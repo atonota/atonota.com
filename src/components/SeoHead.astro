@@ -1,0 +1,136 @@
+---
+// Search engine, social and archive metadata of one page: robots (indexing switch), canonical,
+// hreflang, Open Graph, X (Twitter) card, Dublin Core, theme colour, icons, web app manifest and
+// a schema.org graph. Every value comes from the same records and messages as the visible page.
+import { getImage } from 'astro:assets';
+import { photo } from '../lib/images';
+import { site, company, SITE_URL, SITE_BASE, SEARCH_INDEXING } from '../site.config.mjs';
+import { DEFAULT_LOCALE, absolute, localeInfo } from '../lib/registry.mjs';
+import { recordDate } from '../lib/record-date.mjs';
+import { dublinCore, jsonLdGraph, jsonLdScript, metaDescription, pageType, plainText, robotsContent } from '../lib/seo.mjs';
+
+interface Props {
+  ctx: any;
+  fullTitle: string;
+  title: string;
+  description: string;
+  alternates: { locale: string; path: string; url: string }[];
+  versions: { locale: string; path: string }[];
+  canonical?: string;
+  noindex: boolean;
+  trail?: { label: string; href: string | null }[];
+}
+
+const { ctx, fullTitle, title, description: summary, alternates, versions, canonical, noindex, trail = [] } = Astro.props;
+const description = metaDescription(summary);
+const { locale, route } = ctx;
+const record = route?.record;
+const tr = record ? ctx.tr(record) : null;
+const robots = robotsContent({ indexing: SEARCH_INDEXING, noindex });
+const xDefault = alternates.find((a) => a.locale === DEFAULT_LOCALE);
+const siteUrl = `${SITE_URL}${SITE_BASE}`;
+const url = canonical ?? (route ? absolute(route.path) : `${siteUrl}/`);
+
+// Social image: the page's own photo cropped to 1200 x 630, otherwise the branded default.
+let image = { url: `${siteUrl}/og/default.png`, alt: ctx.t('meta.ogDefaultAlt'), type: 'image/png' };
+if (record?.image) {
+  const p = photo(record.image, `og image of ${route.collection}/${record.id}`);
+  const og = await getImage({ src: p.src, width: 1200, height: 630, fit: 'cover', position: p.crop, format: 'jpg' });
+  image = { url: `${SITE_URL}${og.src}`, alt: p.alt[locale], type: 'image/jpeg' };
+}
+
+const isArticle = route?.collection === 'news' || route?.collection === 'reports';
+// Published: the record's own date. Modified: the last commit of the record's file (else the date
+// the site's statements were checked). The sitemap reads lastmod from DCTERMS.modified below.
+const published = record?.date && record.date <= site.asOf ? record.date : undefined;
+const modified = record && route ? recordDate(route.collection, record.id) : site.asOf;
+const otherLocales = versions.filter((v) => v.locale !== locale).map((v) => localeInfo(v.locale).og);
+const orgName = site.productName;
+const rights = [ctx.t('footer.licence'), ctx.t('footer.noTraining'), company.legal_company_name ? ctx.t('footer.copyright', { year: new Date().getUTCFullYear(), company: company.legal_company_name }) : '']
+  .filter(Boolean)
+  .join(' ');
+const sections = trail.slice(1, -1).map((c) => c.label);
+const dc = dublinCore({
+  title,
+  description,
+  creator: company.legal_company_name || orgName,
+  subject: [orgName, ...sections],
+  date: published ?? modified,
+  url,
+  locale,
+  rights,
+  modified,
+});
+
+// The record this page is about, as a schema.org type.
+let main: any = null;
+if (route?.kind === 'detail') {
+  if (route.collection === 'portfolio') main = { type: 'Organization', url: record.website, foundingDate: String(record.founded) };
+  else if (route.collection === 'news') main = { type: 'NewsArticle', datePublished: published ?? site.asOf };
+  else if (route.collection === 'reports') main = { type: 'Report', datePublished: published };
+  // Google's rules: job posting data only for real openings, never for sample (demo) ads.
+  else if (route.collection === 'jobs' && !record.demo) main = { type: 'JobPosting', descriptionHtml: tr.body_html, datePosted: record.date, location: tr.location_label, employment: 'FULL_TIME' };
+}
+
+// Questions and answers that the page shows (product FAQs and FAQ sections).
+const faq: { q: string; a: string }[] = [];
+for (const item of tr?.faq ?? []) faq.push({ q: item.q, a: plainText(item.a_html) });
+for (const section of (record?.sections ?? []).filter((s: any) => s.type === 'faq')) {
+  for (const item of section.items ?? []) faq.push({ q: tr.texts[item.id].title, a: tr.texts[item.id].text });
+}
+
+const breadcrumbs = trail.length > 1 ? trail.map((c) => ({ name: c.label, url: c.href ? absolute(c.href) : url })) : [{ name: title, url }];
+const graph = jsonLdGraph({
+  siteUrl,
+  url,
+  locale,
+  name: title,
+  description,
+  org: { name: orgName, legalName: company.legal_company_name || undefined, logo: `${siteUrl}/icons/icon-512.png`, sameAs: company.social_links.map((l: any) => l.url) },
+  siteName: orgName,
+  pageType: route?.kind === 'page' ? pageType(route.id) : 'WebPage',
+  breadcrumbs,
+  image: record?.image ? image.url : undefined,
+  modified,
+  main,
+  faq,
+});
+---
+<meta name="description" content={description} />
+{robots && <meta name="robots" content={robots} />}
+{robots && <meta name="googlebot" content={robots} />}
+{canonical && <link rel="canonical" href={canonical} />}
+{!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.url} />)}
+{!noindex && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.url} />}
+<meta name="theme-color" media="(prefers-color-scheme: light)" content={site.themeColor.light} />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content={site.themeColor.dark} />
+<link rel="icon" href={`${SITE_BASE}/favicon.svg`} type="image/svg+xml" />
+<link rel="icon" href={`${SITE_BASE}/icons/icon-192.png`} type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href={`${SITE_BASE}/icons/apple-touch-icon.png`} />
+<link rel="manifest" href={`${SITE_BASE}/site.webmanifest`} />
+<link rel="author" href={`${SITE_BASE}/humans.txt`} />
+{/* Text and data mining rights are reserved (W3C TDMRep); see /.well-known/tdmrep.json and /ai.txt. */}
+<meta name="tdm-reservation" content="1" />
+<meta property="og:type" content={isArticle ? 'article' : 'website'} />
+<meta property="og:site_name" content={site.productName} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:locale" content={localeInfo(locale).og} />
+{otherLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
+<meta property="og:image" content={image.url} />
+<meta property="og:image:type" content={image.type} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={image.alt} />
+{isArticle && published && <meta property="article:published_time" content={published} />}
+{isArticle && <meta property="article:modified_time" content={modified} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image.url} />
+<meta name="twitter:image:alt" content={image.alt} />
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+<link rel="schema.DCTERMS" href="http://purl.org/dc/terms/" />
+{dc.map(([name, content]) => <meta name={name} content={content} />)}
+<script is:inline type="application/ld+json" set:html={jsonLdScript(graph)} />

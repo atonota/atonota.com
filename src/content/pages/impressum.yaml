@@ -1,0 +1,180 @@
+id: impressum
+type: page
+owner: legal
+legal: true
+# Draft legal notice awaiting legal review. Company name, address, e-mail and phone are placeholders (demo).
+# Register entry, VAT and tax numbers, representatives and the person responsible for content are left out on purpose (owner's decision).
+demo: true
+sections:
+  - { id: provider, type: facts, demo: true }
+  - { id: contact, type: prose, demo: true }
+  - { id: disputes, type: prose }
+  - { id: liability-content, type: prose }
+  - { id: liability-links, type: prose }
+  - { id: copyright, type: prose }
+translations:
+  de-DE:
+    status: published
+    title: Impressum
+    summary: "Wer diese Website anbietet und wie Sie uns erreichen: Angaben nach § 5 DDG, Hinweise zur Haftung für Inhalte und Links sowie zum Urheberrecht."
+    texts:
+      provider:
+        title: Anbieter
+        rows:
+          - ["Name", "{{company}}"]
+          - ["Rechtsform", "Aktiengesellschaft nach deutschem Recht"]
+          - ["Anschrift", "{{address}}, Deutschland"]
+          - ["Telefon", "{{phone}}"]
+          - ["E-Mail", "{{email}}"]
+      contact:
+        title: Kontakt
+        md: |
+          Diese Website ist ein Angebot der {{company}} mit Sitz in Frankfurt am Main. Die Angaben auf dieser Seite folgen § 5 des Digitale-Dienste-Gesetzes (DDG).
+
+          Am schnellsten erreichen Sie uns per E-Mail an [{{email}}](mailto:{{email}}) oder telefonisch unter {{phone}}. Anfragen von Investoren, Presse und Bewerbern leiten wir an die zuständige Stelle weiter. Für allgemeine Anliegen steht Ihnen außerdem die [Kontaktseite](/~page/contact) offen.
+      disputes:
+        title: Streitbeilegung
+        md: |
+          Die Plattform der Europäischen Kommission zur Online-Streitbeilegung wurde am 20. Juli 2025 eingestellt. Ein Verweis auf sie entfällt deshalb.
+
+          Diese Website dient der Information. Über sie werden keine Verträge mit Verbraucherinnen und Verbrauchern geschlossen. Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle im Sinne des Verbraucherstreitbeilegungsgesetzes (VSBG) teilzunehmen.
+      liability-content:
+        title: Haftung für Inhalte
+        md: |
+          Wir erstellen die Inhalte dieser Website mit Sorgfalt und prüfen sie regelmäßig. Für ihre Richtigkeit, Vollständigkeit und Aktualität können wir dennoch keine Gewähr übernehmen. Die Inhalte dienen der allgemeinen Information und ersetzen keine rechtliche, steuerliche oder finanzielle Beratung.
+
+          Als Diensteanbieter sind wir für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich. Erfahren wir von einem Rechtsverstoß, entfernen oder korrigieren wir den betreffenden Inhalt unverzüglich. Hinweise nehmen wir unter [{{email}}](mailto:{{email}}) entgegen.
+      liability-links:
+        title: Haftung für Links
+        md: |
+          Diese Website enthält Links zu Websites Dritter, darunter die Websites unserer Portfoliounternehmen und das Code-Repository auf GitHub. Auf die Inhalte dieser Seiten haben wir keinen Einfluss. Für sie ist allein der jeweilige Anbieter verantwortlich.
+
+          Bei der Verlinkung haben wir die fremden Seiten auf erkennbare Rechtsverstöße geprüft und keine gefunden. Eine ständige Kontrolle der verlinkten Seiten ist ohne konkreten Anhaltspunkt nicht zumutbar. Werden uns Rechtsverletzungen bekannt, entfernen wir den betreffenden Link umgehend.
+      copyright:
+        title: Urheberrecht und Lizenzen
+        md: |
+          ### Quellcode
+
+          Der Quellcode dieser Website ist offen und steht unter der MIT-Lizenz. Sie finden ihn unter [{{site_repo}}]({{site_repo}}). Die Lizenz gilt für den Code, nicht für die Texte und Bilder der Website.
+
+          ### Texte
+
+          Die Texte dieser Website sind urheberrechtlich geschützt. Rechteinhaberin ist die {{company}}. Kurze Zitate mit Quellenangabe sind im gesetzlichen Rahmen erlaubt. Jede darüber hinausgehende Vervielfältigung oder Bearbeitung bedarf unserer schriftlichen Zustimmung.
+
+          ### Fotografien
+
+          Die Fotografien stammen von Unsplash und werden nach der Unsplash-Lizenz genutzt. Die Namen der Fotografinnen und Fotografen nennen wir in der Datei [/humans.txt](/humans.txt).
+
+          ### Kein Training von KI-Modellen
+
+          Texte, Bilder und andere Dateien dieser Website sind nicht für das Training von KI-Modellen lizenziert. Den maschinenlesbaren Nutzungsvorbehalt nach § 44b Abs. 3 UrhG erklären wir in der Datei [/ai.txt](/ai.txt). Einzelheiten regeln die [Nutzungsbedingungen](/~page/terms).
+  en-GB:
+    status: published
+    title: Legal notice
+    summary: Who provides this website and how to reach us, as required by § 5 of the German DDG, with notes on liability for content and links and on copyright.
+    texts:
+      provider:
+        title: Provider
+        rows:
+          - ["Name", "{{company}}"]
+          - ["Legal form", "Stock corporation (Aktiengesellschaft) under German law"]
+          - ["Address", "{{address}}, Germany"]
+          - ["Telephone", "{{phone}}"]
+          - ["E-mail", "{{email}}"]
+      contact:
+        title: Contact
+        md: |
+          This website is provided by {{company}}, whose registered office is in Frankfurt am Main. The information on this page follows § 5 of the German Digital Services Act (Digitale-Dienste-Gesetz, DDG).
+
+          The quickest way to reach us is by e-mail to [{{email}}](mailto:{{email}}) or by telephone on {{phone}}. We pass enquiries from investors, journalists and applicants on to the right team. For general matters you are also welcome to use the [contact page](/~page/contact).
+      disputes:
+        title: Dispute resolution
+        md: |
+          The European Commission's online dispute resolution platform was closed on 20 July 2025. A reference to it is therefore no longer given.
+
+          This website exists to inform. No contracts with consumers are concluded through it. We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board within the meaning of the German Consumer Dispute Resolution Act (VSBG).
+      liability-content:
+        title: Liability for content
+        md: |
+          We prepare the content of this website with care and review it regularly. Even so, we cannot guarantee that it is accurate, complete or up to date. The content is general information and does not replace legal, tax or financial advice.
+
+          As a service provider we are responsible for our own content under the general laws. If we learn of an infringement, we remove or correct the content concerned without delay. Please send any notice to [{{email}}](mailto:{{email}}).
+      liability-links:
+        title: Liability for links
+        md: |
+          This website contains links to third-party websites, among them the sites of our portfolio companies and the code repository on GitHub. We have no influence over the content of those sites. Their providers alone are responsible for it.
+
+          When we set a link, we checked the linked site for recognisable infringements and found none. Constant monitoring of linked sites cannot reasonably be expected without a concrete indication of an infringement. If we become aware of one, we remove the link concerned at once.
+      copyright:
+        title: Copyright and licences
+        md: |
+          ### Source code
+
+          The source code of this website is open and licensed under the MIT licence. You will find it at [{{site_repo}}]({{site_repo}}). The licence covers the code, not the texts and images of the website.
+
+          ### Texts
+
+          The texts of this website are protected by copyright. The rights belong to {{company}}. Short quotations with attribution are permitted within the limits of the law. Any further reproduction or adaptation requires our written consent.
+
+          ### Photographs
+
+          The photographs come from Unsplash and are used under the Unsplash licence. The photographers are credited in the file [/humans.txt](/humans.txt).
+
+          ### No training of AI models
+
+          The texts, images and other files of this website are not licensed for training AI models. We declare the machine-readable reservation of rights under § 44b(3) of the German Copyright Act (UrhG) in the file [/ai.txt](/ai.txt). The [terms of use](/~page/terms) set out the details.
+  tr-TR:
+    status: published
+    title: Künye
+    summary: Bu siteyi kimin sunduğu ve bize nasıl ulaşacağınız. Alman DDG 5. madde uyarınca bilgiler, içerik ve bağlantı sorumluluğu ile telif hakkı notları.
+    texts:
+      provider:
+        title: Sağlayıcı
+        rows:
+          - ["Ad", "{{company}}"]
+          - ["Hukuki biçim", "Alman hukukuna tabi anonim şirket (Aktiengesellschaft)"]
+          - ["Adres", "{{address}}, Almanya"]
+          - ["Telefon", "{{phone}}"]
+          - ["E-posta", "{{email}}"]
+      contact:
+        title: İletişim
+        md: |
+          Bu site, merkezi Frankfurt am Main'de bulunan {{company}} tarafından sunulur. Bu sayfadaki bilgiler, Alman Dijital Hizmetler Kanunu'nun (Digitale-Dienste-Gesetz, DDG) 5. maddesine dayanır.
+
+          Bize en hızlı biçimde [{{email}}](mailto:{{email}}) adresine e-posta göndererek ya da {{phone}} numarasını arayarak ulaşırsınız. Yatırımcı, basın ve aday başvurularını ilgili ekibe iletiriz. Genel konular için [iletişim sayfasını](/~page/contact) da kullanabilirsiniz.
+      disputes:
+        title: Uyuşmazlık çözümü
+        md: |
+          Avrupa Komisyonu'nun çevrim içi uyuşmazlık çözüm platformu 20 Temmuz 2025'te kapatıldı. Bu nedenle platforma artık atıf yapılmaz.
+
+          Bu site bilgilendirme amacı taşır. Site üzerinden tüketicilerle sözleşme kurulmaz. Alman Tüketici Uyuşmazlıklarının Çözümü Kanunu (VSBG) kapsamında bir tüketici hakem kurulu önündeki uyuşmazlık çözüm süreçlerine katılmaya ne istekliyiz ne de yükümlüyüz.
+      liability-content:
+        title: İçerik sorumluluğu
+        md: |
+          Bu sitedeki içerikleri özenle hazırlar ve düzenli olarak gözden geçiririz. Yine de içeriklerin doğru, eksiksiz ve güncel olduğunu garanti edemeyiz. İçerikler genel bilgi niteliğindedir. Hukuki, vergisel ya da mali danışmanlığın yerini tutmaz.
+
+          Hizmet sağlayıcı olarak kendi içeriklerimizden genel hükümlere göre sorumluyuz. Bir hukuka aykırılığı öğrendiğimizde ilgili içeriği gecikmeden kaldırır ya da düzeltiriz. Bildirimlerinizi [{{email}}](mailto:{{email}}) adresine gönderebilirsiniz.
+      liability-links:
+        title: Bağlantı sorumluluğu
+        md: |
+          Bu site, üçüncü kişilere ait sitelere bağlantılar içerir. Portföy şirketlerimizin siteleri ve GitHub'daki kod deposu bunlar arasındadır. Bu sitelerin içeriği üzerinde etkimiz yoktur. İçerikten yalnızca ilgili sağlayıcı sorumludur.
+
+          Bağlantıyı koyarken ilgili sayfayı açık bir hukuka aykırılık bakımından inceledik ve böyle bir durum görmedik. Somut bir belirti olmadan bağlantılı sayfaların sürekli denetlenmesi makul biçimde beklenemez. Bir hukuka aykırılıktan haberdar olursak ilgili bağlantıyı hemen kaldırırız.
+      copyright:
+        title: Telif hakkı ve lisanslar
+        md: |
+          ### Kaynak kod
+
+          Bu sitenin kaynak kodu açıktır ve MIT lisansı ile sunulur. Kodu [{{site_repo}}]({{site_repo}}) adresinde bulabilirsiniz. Lisans yalnızca kodu kapsar. Sitedeki metinler ve görseller lisansın dışındadır.
+
+          ### Metinler
+
+          Bu sitedeki metinler telif hakkıyla korunur. Haklar {{company}} şirketine aittir. Kaynak gösterilerek yapılan kısa alıntılar yasal sınırlar içinde serbesttir. Bunun ötesindeki her çoğaltma ve uyarlama için yazılı onayımız gerekir.
+
+          ### Fotoğraflar
+
+          Fotoğraflar Unsplash'ten alınmıştır ve Unsplash lisansıyla kullanılır. Fotoğrafçıların adları [/humans.txt](/humans.txt) dosyasında yer alır.
+
+          ### Yapay zekâ eğitimi yasağı
+
+          Bu sitedeki metinler, görseller ve diğer dosyalar yapay zekâ modellerinin eğitimi için lisanslanmamıştır. Alman Telif Hakkı Kanunu (UrhG) 44b maddesinin 3. fıkrası uyarınca makinece okunabilir hak saklı tutma beyanımız [/ai.txt](/ai.txt) dosyasındadır. Ayrıntılar [kullanım koşullarında](/~page/terms) yer alır.

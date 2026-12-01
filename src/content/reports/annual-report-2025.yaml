@@ -1,0 +1,110 @@
+id: annual-report-2025
+type: report
+owner: investor-relations
+demo: true
+kind: annual
+date: 2026-03-27
+image: report-annual
+pages: 148
+highlights:
+  - { id: hl-nav, value: 52.4, unit: eur_m }
+  - { id: hl-invested, value: 14.5, unit: eur_m }
+  - { id: hl-equity-ratio, value: 96, unit: percent }
+  - { id: hl-people, value: 41 }
+translations:
+  de-DE:
+    status: published
+    title: Geschäftsbericht 2025
+    slug: geschaeftsbericht-2025
+    summary: Das erste volle Geschäftsjahr der {{holding}}. Die Beteiligung an {{corecore}}, ein wachsender Nettoinventarwert und die Lehren aus zwölf Monaten Aufbau.
+    period: Geschäftsjahr 2025
+    body: |
+      Liebe Aktionärinnen und Aktionäre,
+
+      2025 war das Jahr, in dem aus einer These eine Beteiligung wurde. Im März haben wir uns mit 62 Prozent an {{corecore}} beteiligt und 14,5 Mio. Euro zugesagt. Seitdem haben wir gelernt, wie viel Geduld ein offenes SaaS-SDK verlangt: Jede Abkürzung, die wir nicht genommen haben, wird sich in zehn Jahren auszahlen. Der Nettoinventarwert stieg zum Jahresende auf 52,4 Mio. Euro, getragen von einer vorsichtigen Neubewertung nach den IPEV-Leitlinien und nicht von Hoffnung.
+
+      Nicht alles gelang im ersten Anlauf. Der Aufbau des Teams dauerte länger als geplant, weil wir lieber eine Stelle offen ließen, als sie mit dem Zweitbesten zu besetzen. Im Bericht nennen wir die Verzögerungen beim Namen und erklären, was wir daraus gelernt haben.
+
+      Unsere Bilanz bleibt bewusst schlicht. Mit einer Eigenkapitalquote von 96 Prozent und ohne Bankkredite können wir Entscheidungen treffen, ohne auf einen Fälligkeitstermin zu schielen. Vorstand und Aufsichtsrat schlagen vor, den Bilanzgewinn vollständig auf neue Rechnung vorzutragen.
+
+      Wir danken Ihnen für Ihr Vertrauen, und den 41 Menschen in unserem Portfolio für ein Jahr, das man nicht in Zahlen allein erzählen kann.
+
+      Dr. Helena Vossberg, Murat Karaaslan und Charlotte Ainsworth, Vorstand
+    contents:
+      - Brief des Vorstands
+      - Die Holding im Überblick
+      - Portfoliobericht {{corecore}}
+      - Bewertung und Nettoinventarwert
+      - Chancen und Risiken
+      - Bericht des Aufsichtsrats
+      - Jahres- und Konzernabschluss
+      - Bestätigungsvermerk des Abschlussprüfers
+    texts:
+      hl-nav: { title: Nettoinventarwert zum 31. Dezember 2025 }
+      hl-invested: { title: "zugesagt für {{corecore}}" }
+      hl-equity-ratio: { title: Eigenkapitalquote }
+      hl-people: { title: Menschen im Portfolio }
+  en-GB:
+    status: published
+    title: Annual report 2025
+    slug: annual-report-2025
+    summary: The first full financial year of {{holding}}. The investment in {{corecore}}, a growing net asset value and the lessons of twelve months spent building.
+    period: Financial year 2025
+    body: |
+      Dear shareholders,
+
+      2025 was the year in which a thesis became an investment. In March we acquired a 62 per cent stake in {{corecore}} and committed EUR 14.5 million. Since then we have learnt how much patience an open SaaS SDK demands: every shortcut we did not take will pay for itself in ten years. Net asset value rose to EUR 52.4 million by the year end, carried by a cautious revaluation under the IPEV guidelines rather than by hope.
+
+      Not everything worked first time. Building the team took longer than planned, because we preferred to leave a role open rather than fill it with the second best. In the report we name the delays plainly and explain what we have learnt from them.
+
+      Our balance sheet remains deliberately simple. With an equity ratio of 96 per cent and no bank loans, we can make decisions without one eye on a repayment date. The executive and supervisory boards propose to carry the entire profit forward.
+
+      We thank you for your trust, and the 41 people across our portfolio for a year that cannot be told in figures alone.
+
+      Dr Helena Vossberg, Murat Karaaslan and Charlotte Ainsworth, Executive Board
+    contents:
+      - Letter from the executive board
+      - The holding at a glance
+      - Portfolio report {{corecore}}
+      - Valuation and net asset value
+      - Opportunities and risks
+      - Report of the supervisory board
+      - Annual and consolidated financial statements
+      - Independent auditor's report
+    texts:
+      hl-nav: { title: net asset value at 31 December 2025 }
+      hl-invested: { title: "committed to {{corecore}}" }
+      hl-equity-ratio: { title: equity ratio }
+      hl-people: { title: people across the portfolio }
+  tr-TR:
+    status: published
+    title: 2025 faaliyet raporu
+    slug: faaliyet-raporu-2025
+    summary: "{{holding}}'nın ilk tam hesap dönemi. {{corecore}} yatırımı, büyüyen net aktif değer ve on iki aylık kuruluş sürecinden çıkan dersler."
+    period: 2025 hesap dönemi
+    body: |
+      Değerli pay sahiplerimiz,
+
+      2025, bir tezin bir yatırıma dönüştüğü yıl oldu. Mart ayında {{corecore}}'un yüzde 62'sine ortak olduk ve 14,5 milyon Euro taahhüt ettik. O günden bu yana açık bir SaaS SDK'nın ne kadar sabır istediğini öğrendik. Kullanmadığımız her kestirme yol, on yıl sonra karşılığını verecek. Net aktif değer yıl sonunda 52,4 milyon Euro'ya yükseldi. Bu artışı umut değil, IPEV ilkelerine göre yapılmış temkinli bir yeniden değerleme taşıdı.
+
+      Her şey ilk denemede yolunda gitmedi. Ekibi kurmak planladığımızdan uzun sürdü, çünkü bir pozisyonu ikinci en iyi adayla doldurmaktansa boş bırakmayı tercih ettik. Raporda gecikmeleri açıkça adlandırıyor ve onlardan ne öğrendiğimizi anlatıyoruz.
+
+      Bilançomuz bilerek sade. Yüzde 96'lık özkaynak oranıyla ve hiç banka kredisi kullanmadan, gözümüz bir vade tarihinde kalmadan karar verebiliyoruz. İcra Kurulu ve Denetim Kurulu, kârın tamamının gelecek yıla devredilmesini öneriyor.
+
+      Güveniniz için size, rakamlarla tek başına anlatılamayacak bir yıl için de portföyümüzdeki 41 kişiye teşekkür ediyoruz.
+
+      Dr. Helena Vossberg, Murat Karaaslan ve Charlotte Ainsworth, İcra Kurulu
+    contents:
+      - İcra Kurulu'nun mektubu
+      - Bir bakışta holding
+      - "{{corecore}} portföy raporu"
+      - Değerleme ve net aktif değer
+      - Fırsatlar ve riskler
+      - Denetim Kurulu raporu
+      - Yıllık ve konsolide finansal tablolar
+      - Bağımsız denetçi raporu
+    texts:
+      hl-nav: { title: "31 Aralık 2025 itibarıyla net aktif değer" }
+      hl-invested: { title: "{{corecore}} için taahhüt" }
+      hl-equity-ratio: { title: özkaynak oranı }
+      hl-people: { title: portföydeki çalışan sayısı }

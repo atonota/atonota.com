@@ -1,0 +1,104 @@
+id: presentation-capital-markets-day-2026
+type: report
+owner: investor-relations
+demo: true
+kind: presentation
+date: 2026-10-08
+image: report-presentation
+pages: 64
+highlights:
+  - { id: hl-nav, value: 61.2, unit: eur_m }
+  - { id: hl-committed, value: 48, unit: eur_m }
+  - { id: hl-target-companies, value: 5 }
+  - { id: hl-horizon, value: 12, suffix: "+" }
+translations:
+  de-DE:
+    status: published
+    title: Präsentation zum Kapitalmarkttag 2026
+    slug: praesentation-kapitalmarkttag-2026
+    summary: Die Folien des Kapitalmarkttags in Frankfurt. Strategie bis 2030, ein Blick in die Werkstatt von {{corecore}} und warum Identität zum Fundament gehört.
+    period: Kapitalmarkttag, Frankfurt am Main, 8. Oktober 2026
+    body: |
+      Diese 64 Folien begleiteten einen Tag, an dem wir weniger erzählt und mehr gezeigt haben. Am Morgen stellte Dr. Helena Vossberg die Strategie bis 2030 vor: bis zu fünf Beteiligungen, alle in offener Unternehmenssoftware, jede so gewählt, dass sie die anderen stärker macht. Nicht mehr, weil Aufmerksamkeit die knappste Ressource einer Holding ist.
+
+      Selim Aydemir zeigte, wo {{corecore}} steht und wohin es will. Jeder Mandant mit eigener Frappe-Site und eigener Datenbank, Anmeldung über OIDC, ein KI-Assistent, der vorschlägt und erst nach menschlicher Zustimmung handelt. Die Folien zum Fahrplan nennen keine Termine, die wir nicht halten können, und unterscheiden sauber zwischen Gebautem und Geplantem.
+
+      Am Nachmittag sprach Mira Kandemir als Gast über Anmeldung als Fundament jeder Geschäftsanwendung. Ihr Satz, dass Anmelden noch keine Erlaubnis zum Handeln ist, blieb vielen im Gedächtnis. Charlotte Ainsworth schloss mit dem Nettoinventarwert von 61,2 Mio. Euro und der Frage, wofür die verbleibenden Zusagen eingesetzt werden.
+
+      Die Präsentation enthält zukunftsgerichtete Aussagen. Bitte beachten Sie die Hinweise auf der Seite Präsentationen.
+    contents:
+      - Begrüßung und Strategie 2030
+      - "{{corecore}}: Produkt, Architektur und Fahrplan"
+      - Identität als Fundament (Gastvortrag)
+      - Nettoinventarwert und Bewertung
+      - Kapitalallokation und verbleibende Zusagen
+      - Fragen und Antworten
+    texts:
+      hl-nav:
+        title: Nettoinventarwert zum 30. September 2026
+      hl-committed:
+        title: zugesagtes Kapital
+      hl-target-companies:
+        title: Beteiligungen bis 2030 angestrebt
+      hl-horizon:
+        title: Jahre Anlagehorizont
+  en-GB:
+    status: published
+    title: Capital markets day 2026 presentation
+    slug: capital-markets-day-2026-presentation
+    summary: The slides from our capital markets day in Frankfurt. Strategy to 2030, a look inside the {{corecore}} workshop and why identity belongs in the foundations.
+    period: Capital markets day, Frankfurt am Main, 8 October 2026
+    body: |
+      These 64 slides accompanied a day on which we told less and showed more. In the morning Dr Helena Vossberg presented the strategy to 2030: up to five investments, all in open business software, each chosen so that it makes the others stronger. No more than that, because attention is the scarcest resource a holding has.
+
+      Selim Aydemir showed where {{corecore}} stands and where it is heading. Every tenant with its own Frappe site and database, sign-in over OIDC, and an AI assistant that proposes and acts only once a human has approved. The roadmap slides name no dates we cannot keep and draw a clean line between what has been built and what is planned.
+
+      In the afternoon Mira Kandemir spoke as a guest about sign-in as the foundation of every business application. Her remark that signing in is not permission to act stayed with many in the room. Charlotte Ainsworth closed with a net asset value of EUR 61.2 million and the question of how the remaining commitments will be deployed.
+
+      The presentation contains forward-looking statements. Please note the disclaimers on the presentations page.
+    contents:
+      - Welcome and strategy 2030
+      - "{{corecore}}: product, architecture and roadmap"
+      - Identity as a foundation (guest talk)
+      - Net asset value and valuation
+      - Capital allocation and remaining commitments
+      - Questions and answers
+    texts:
+      hl-nav:
+        title: net asset value at 30 September 2026
+      hl-committed:
+        title: committed capital
+      hl-target-companies:
+        title: investments targeted by 2030
+      hl-horizon:
+        title: years of investment horizon
+  tr-TR:
+    status: published
+    title: 2026 sermaye piyasaları günü sunumu
+    slug: sermaye-piyasalari-gunu-2026-sunumu
+    summary: Frankfurt'taki sermaye piyasaları gününün sunumu. 2030 stratejisi, {{corecore}} atölyesine bir bakış ve kimliğin neden temelin parçası olduğu.
+    period: Sermaye piyasaları günü, Frankfurt am Main, 8 Ekim 2026
+    body: |
+      Bu 64 sayfalık sunum, daha az anlattığımız ve daha çok gösterdiğimiz bir güne eşlik etti. Sabah Dr. Helena Vossberg 2030'a uzanan stratejiyi sundu. Hepsi açık kurumsal yazılım alanında olan, her biri ötekileri güçlendirecek biçimde seçilmiş en fazla beş iştirak. Daha fazlası değil, çünkü bir holdingin en kıt kaynağı dikkattir.
+
+      Selim Aydemir, {{corecore}}'un bugün nerede durduğunu ve nereye gittiğini gösterdi. Her müşteri için ayrı bir Frappe sitesi ve veri tabanı, OIDC ile giriş ve öneren ama ancak bir insan onayladıktan sonra harekete geçen bir yapay zekâ asistanı. Yol haritası sayfaları tutamayacağımız hiçbir tarih vermiyor, yapılmış olanla planlananı da birbirinden açıkça ayırıyor.
+
+      Öğleden sonra Mira Kandemir konuk olarak, her iş uygulamasının temeli olan giriş üzerine konuştu. Giriş yapmanın henüz işlem yapma izni olmadığı sözü salondaki pek çok kişinin aklında kaldı. Charlotte Ainsworth günü 61,2 milyon Euro'luk net aktif değerle ve kalan taahhütlerin nereye yatırılacağı sorusuyla kapattı.
+
+      Sunum geleceğe yönelik ifadeler içerir. Lütfen sunumlar sayfasındaki uyarılara göz atın.
+    contents:
+      - Açılış ve 2030 stratejisi
+      - "{{corecore}}: ürün, mimari ve yol haritası"
+      - Temel olarak kimlik (konuk konuşması)
+      - Net aktif değer ve değerleme
+      - Sermaye dağılımı ve kalan taahhütler
+      - Soru ve cevap
+    texts:
+      hl-nav:
+        title: 30 Eylül 2026 itibarıyla net aktif değer
+      hl-committed:
+        title: taahhüt edilen sermaye
+      hl-target-companies:
+        title: 2030'a kadar hedeflenen iştirak sayısı
+      hl-horizon:
+        title: yıllık yatırım ufku

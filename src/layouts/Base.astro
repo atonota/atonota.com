@@ -1,0 +1,241 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SeoHead from '../components/SeoHead.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { site } from '../site.config.mjs';
+// Only the face used above the fold is preloaded (Outfit, latin subset).
+import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+
+interface Props {
+  ctx: any;
+  title: string;
+  description: string;
+  /** Indexed language versions of this page for hreflang: [{ locale, path, url }]. */
+  alternates: { locale: string; path: string; url: string }[];
+  /** Every published version (indexed or not) for the language selector. */
+  versions: { locale: string; path: string }[];
+  /** Absolute canonical address; omitted for pages that are not indexed. */
+  canonical?: string;
+  noindex?: boolean;
+  home?: boolean;
+  /** Pages such as 404 bring their own minimal header and footer through the slots of the same name. */
+  minimal?: boolean;
+  /** Breadcrumb trail of the page (home first) for the structured data. */
+  trail?: { label: string; href: string | null }[];
+}
+
+const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail } = Astro.props;
+const { locale } = ctx;
+const fullTitle = home ? `${site.productName}: ${title}` : `${title} | ${site.productName}`;
+const theme = {
+  auto: ctx.t('meta.themeToLight'),
+  light: ctx.t('meta.themeToDark'),
+  dark: ctx.t('meta.themeToAuto'),
+};
+---
+<!doctype html>
+<html lang={locale} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <SeoHead ctx={ctx} fullTitle={fullTitle} title={title} description={description} alternates={alternates} versions={versions} canonical={canonical} noindex={noindex} trail={trail} />
+    <link rel="preload" href={outfitLatin} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script is:inline>
+      // Runs before first paint: stored theme, the js flag and the central keyboard focus mode.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var choice = 'auto';
+        try {
+          var saved = localStorage.getItem('atonota-theme');
+          if (saved === 'light' || saved === 'dark') choice = saved;
+        } catch (e) {}
+        if (choice !== 'auto') d.setAttribute('data-theme', choice);
+        d.setAttribute('data-theme-choice', choice);
+        // Only Tab and Shift+Tab turn the visible focus mode on; pointer input turns it off.
+        addEventListener('keydown', function (e) {
+          if (e.key === 'Tab') d.setAttribute('data-kbd', '');
+        }, true);
+        var off = function () { d.removeAttribute('data-kbd'); };
+        addEventListener('pointerdown', off, { capture: true, passive: true });
+        addEventListener('touchstart', off, { capture: true, passive: true });
+        // Some browsers have no hyphenation dictionary for the page language (Linux WebKit, for
+        // example). WebKit then ignores overflow-wrap while hyphens is auto, so a long word would
+        // push the page sideways. A long word in a narrow test box shows whether hyphenation works;
+        // if not, html.no-hyphenation switches the text to the last-resort word break.
+        var check = window.checkHyphenation = function () {
+          var t = document.createElement('span');
+          t.lang = d.lang;
+          t.style.cssText = 'position:absolute;visibility:hidden;display:block;width:6em;font-size:16px;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:auto;-webkit-hyphens:auto;';
+          var words = { en: 'internationalisation', tr: 'sorumluluklarımızdan' };
+          t.textContent = words[d.lang.slice(0, 2)] || 'Auftragsverarbeitungsvertrag';
+          d.appendChild(t);
+          d.classList.toggle('no-hyphenation', t.scrollWidth > t.clientWidth + 1);
+          d.removeChild(t);
+        };
+        check();
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ctx.t('meta.skip')}</a>
+    <ConsentBanner ctx={ctx} />
+    {minimal ? <slot name="header" /> : <Header ctx={ctx} versions={versions} />}
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {minimal ? <slot name="footer" /> : <Footer ctx={ctx} />}
+    <script is:inline define:vars={{ themeNames: theme }}>
+      // Progressive enhancement: theme button, menu disclosure, dropdowns and the wide-header check.
+      (function () {
+        var d = document.documentElement;
+        var KEY = 'atonota-theme';
+
+        var themeBtn = document.querySelector('.theme-toggle');
+        if (themeBtn) {
+          var order = ['auto', 'light', 'dark'];
+          var label = themeBtn.querySelector('.theme-label');
+          var render = function (choice) {
+            themeBtn.setAttribute('data-choice', choice);
+            label.textContent = themeNames[choice];
+          };
+          render(d.getAttribute('data-theme-choice') || 'auto');
+          themeBtn.hidden = false;
+          themeBtn.addEventListener('click', function () {
+            var next = order[(order.indexOf(themeBtn.getAttribute('data-choice')) + 1) % order.length];
+            if (next === 'auto') d.removeAttribute('data-theme');
+            else d.setAttribute('data-theme', next);
+            d.setAttribute('data-theme-choice', next);
+            render(next);
+            try {
+              if (next === 'auto') localStorage.removeItem(KEY);
+              else localStorage.setItem(KEY, next);
+            } catch (e) {}
+          });
+        }
+
+        // Disclosure buttons: the main menu and every dropdown. State changes at once.
+        var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-disclosure]'));
+        var panelOf = function (b) { return document.getElementById(b.getAttribute('aria-controls')); };
+        // The main menu panel stays in the layout on wide screens, so it uses data-open;
+        // dropdown lists use the hidden attribute.
+        var isMenu = function (b) { return b.getAttribute('data-disclosure') === 'menu'; };
+        var setOpen = function (b, open) {
+          b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          var p = panelOf(b);
+          if (!p) return;
+          if (isMenu(b)) {
+            if (open) p.setAttribute('data-open', '');
+            else p.removeAttribute('data-open');
+          } else p.hidden = !open;
+        };
+        // Dropdowns are never nested, so opening one closes the others; the main menu stays open.
+        var closeOthers = function (keep) {
+          buttons.forEach(function (b) {
+            if (b !== keep && b.getAttribute('data-disclosure') === 'dropdown') setOpen(b, false);
+          });
+        };
+        buttons.forEach(function (b) {
+          var p = panelOf(b);
+          b.hidden = false;
+          var alt = b.parentElement && b.parentElement.querySelector(':scope > .disclosure-label');
+          if (alt) alt.hidden = true;
+          if (p && !isMenu(b)) p.hidden = b.getAttribute('aria-expanded') !== 'true';
+          b.addEventListener('click', function () {
+            var open = b.getAttribute('aria-expanded') !== 'true';
+            if (open) closeOthers(b);
+            setOpen(b, open);
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          // Close the innermost open disclosure that holds the focus, else any open one.
+          var open = buttons.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+          if (!open.length) return;
+          var active = document.activeElement;
+          var target = open.filter(function (b) { var p = panelOf(b); return p && p.contains(active); }).pop() || open.filter(function (b) { return b === active; }).pop() || open[open.length - 1];
+          setOpen(target, false);
+          target.focus();
+        });
+        document.addEventListener('click', function (e) {
+          buttons.forEach(function (b) {
+            if (b.getAttribute('data-disclosure') !== 'dropdown' || b.getAttribute('aria-expanded') !== 'true') return;
+            var p = panelOf(b);
+            if (!b.contains(e.target) && !(p && p.contains(e.target))) setOpen(b, false);
+          });
+        });
+
+
+        // Tabs (WAI-ARIA APG, automatic activation). Without JavaScript every panel is shown in
+        // order under its own heading; with it the tab list appears and one panel is visible.
+        Array.prototype.slice.call(document.querySelectorAll('[data-tabs]')).forEach(function (box) {
+          var list = box.querySelector('[role="tablist"]');
+          var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+          var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+          panels.forEach(function (p, i) {
+            p.setAttribute('role', 'tabpanel');
+            p.setAttribute('aria-labelledby', tabs[i].id);
+            p.tabIndex = 0;
+          });
+          var select = function (i, focus) {
+            tabs.forEach(function (t, k) {
+              t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+              t.tabIndex = k === i ? 0 : -1;
+              panels[k].hidden = k !== i;
+            });
+            if (focus) tabs[i].focus();
+          };
+          list.hidden = false;
+          box.classList.add('tabs-on');
+          select(0, false);
+          tabs.forEach(function (t, i) {
+            t.addEventListener('click', function () { select(i, false); });
+            t.addEventListener('keydown', function (e) {
+              var n = tabs.length;
+              var to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+              if (to < 0) return;
+              e.preventDefault();
+              select(to, true);
+            });
+          });
+        });
+
+        // Scroll boxes (tables) join the Tab order only while they really overflow.
+        var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-box]'));
+        var fit = function () {
+          boxes.forEach(function (b) {
+            if (b.scrollWidth > b.clientWidth + 1) b.tabIndex = 0;
+            else b.removeAttribute('tabindex');
+          });
+        };
+        if (boxes.length) {
+          fit();
+          if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.body);
+        }
+
+        // Wide header only when the navigation really fits; otherwise the menu disclosure is used.
+        var header = document.querySelector('.site-header');
+        var row = header && header.querySelector('.header-main');
+        if (header && row && 'ResizeObserver' in window) {
+          var check = function () {
+            header.removeAttribute('data-compact');
+            if (getComputedStyle(row).getPropertyValue('--wide').trim() !== '1') return;
+            if (row.scrollWidth > row.clientWidth + 1) header.setAttribute('data-compact', '');
+          };
+          var queued = false;
+          new ResizeObserver(function () {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(function () { queued = false; check(); });
+          }).observe(header);
+          check();
+        }
+      })();
+    </script>
+  </body>
+</html>

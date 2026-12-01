@@ -1,0 +1,390 @@
+---
+// Accessible form built from src/lib/forms.mjs. Without a configured endpoint (demo mode)
+// the form never sends data: fields carry no name, and submitting opens the thank-you page.
+// With JavaScript: intent-dependent fields, inline errors, an error summary and focus handling.
+// Without JavaScript: native validation of the always-required fields.
+import { FORMS } from '../lib/forms.mjs';
+import { company } from '../site.config.mjs';
+import { CONTACT_CONTEXT_FIELDS } from '../lib/registry.mjs';
+import Icon from './Icon.astro';
+
+interface Props {
+  ctx: any;
+  form: keyof typeof FORMS;
+  /** Fixed context values, for example the job a person applies for. */
+  fixed?: Record<string, string>;
+}
+const { ctx, form, fixed = {} } = Astro.props;
+const def = FORMS[form];
+const endpoint = company.contact_channels.form_endpoint;
+const demo = !endpoint;
+const thanks = ctx.page('thank_you');
+if (!thanks) throw new Error('The thank-you page must be published for forms to work.');
+const fid = `form-${form}`;
+const opt = (field: any, value: string) => (field.name === 'intent' ? ctx.t(`contact.intent.${value}`) : ctx.t(`form.option.${field.name}.${value}`));
+const has = (key: string) => {
+  try {
+    ctx.t(key);
+    return true;
+  } catch {
+    return false;
+  }
+};
+const hint = (field: any) => (has(`form.hint.${field.name}`) ? ctx.t(`form.hint.${field.name}`) : '');
+// The submitted name; in demo mode nothing is named, so nothing can be sent.
+const nameOf = (field: any) => (demo ? undefined : field.name);
+
+// Labels for the context line read from the query ("Your enquiry is about ...").
+const labels: Record<string, any> = {};
+if (form === 'contact') {
+  const map = (collection: string) =>
+    Object.fromEntries(ctx.records[collection].filter((r: any) => r.translations[ctx.locale].status === 'published').map((r: any) => [r.id, r.translations[ctx.locale].title]));
+  labels.intent = { __tpl: ctx.t('contact.contextIntent', { value: '{value}' }), ...Object.fromEntries(def.fields[0].options.map((o: string) => [o, ctx.t(`contact.intent.${o}`)])) };
+  labels.company_id = { __tpl: ctx.t('contact.contextCompany', { value: '{value}' }), ...map('portfolio') };
+  labels.report_id = { __tpl: ctx.t('contact.contextReport', { value: '{value}' }), ...map('reports') };
+}
+const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}'), other: ctx.tp('form.errorSummary', 2).replace('2', '{count}') };
+---
+<form
+  class="form"
+  id={fid}
+  data-form={form}
+  data-thanks={thanks}
+  data-demo={demo ? '' : undefined}
+  data-labels={form === 'contact' ? JSON.stringify(labels) : undefined}
+  data-error-one={errorForms.one}
+  data-error-other={errorForms.other}
+  action={demo ? thanks : endpoint}
+  method={demo ? 'get' : 'post'}
+>
+  <div class="form-errors" tabindex="-1" hidden>
+    <h3 class="form-errors-title"></h3>
+    <ul></ul>
+  </div>
+
+  {form === 'contact' && (
+    <div class="form-context" data-context hidden>
+      <p class="form-context-title">{ctx.t('contact.contextTitle')}</p>
+      <ul></ul>
+    </div>
+  )}
+
+  {!demo && def.context.map((name: string) => <input type="hidden" name={name} value={fixed[name] ?? ''} data-context-field={name} />)}
+
+  {
+    def.fields.map((field: any) => {
+      const id = `${fid}-${field.name}`;
+      const intents = field.intents ? field.intents.join(' ') : undefined;
+      const req = field.required ? <span class="req">{ctx.t('form.required')}</span> : null;
+      const errorId = `${id}-error`;
+      const hintText = hint(field);
+      const hintId = hintText ? `${id}-hint` : undefined;
+      const describedBy = [hintId, errorId].filter(Boolean).join(' ');
+      // Intent-specific fields are required only when they are shown (checked by the script).
+      const nativeRequired = field.required && !field.intents;
+      const dataset = {
+        'data-field-box': field.name,
+        'data-intents': intents,
+        'data-required': field.required ? 'true' : undefined,
+        'data-error-required': ctx.t(field.type === 'choice' ? 'form.error.choice' : field.type === 'consent' ? 'form.error.consent' : 'form.error.required'),
+        'data-error-type': field.type === 'email' ? ctx.t('form.error.email') : field.type === 'url' ? ctx.t('form.error.url') : undefined,
+      };
+      if (field.type === 'choice') {
+        return (
+          <fieldset class="field field-choice" {...dataset} aria-describedby={describedBy} data-combobox={`${id}-legend`}>
+            <legend id={`${id}-legend`}>{ctx.t(`form.field.${field.name}`)} {req}</legend>
+            {hintText && <p class="hint" id={hintId}>{hintText}</p>}
+            <div class="choices">
+              {field.options.map((value: string, i: number) => (
+                <label class="choice">
+                  <input
+                    type="radio"
+                    id={i === 0 ? id : undefined}
+                    name={demo ? `${fid}-${field.name}` : field.name}
+                    form={demo ? `${fid}-demo` : undefined}
+                    value={value}
+                    data-field={field.name}
+                    checked={field.defaultValue === value}
+                    required={nativeRequired && !demo}
+                  />
+                  <span>{opt(field, value)}</span>
+                </label>
+              ))}
+            </div>
+            <p class="field-error" id={errorId} hidden></p>
+          </fieldset>
+        );
+      }
+      if (field.type === 'consent') {
+        return (
+          <div class="field field-consent" {...dataset}>
+            <label class="choice" for={id}>
+              <input type="checkbox" id={id} name={nameOf(field)} value="yes" data-field={field.name} required={nativeRequired} aria-describedby={describedBy} />
+              <span>{ctx.t(`form.field.${field.name}`)} {req}</span>
+            </label>
+            {ctx.page('privacy') && <p class="hint"><a class="more" href={ctx.page('privacy')}>{ctx.t('form.privacyLink')}</a></p>}
+            <p class="field-error" id={errorId} hidden></p>
+          </div>
+        );
+      }
+      return (
+        <div class="field" {...dataset}>
+          <label for={id}>{ctx.t(`form.field.${field.name}`)} {req}</label>
+          {hintText && <p class="hint" id={hintId}>{hintText}</p>}
+          {field.type === 'textarea' ? (
+            <textarea id={id} name={nameOf(field)} rows="6" data-field={field.name} required={nativeRequired} aria-describedby={describedBy} />
+          ) : (
+            <input
+              id={id}
+              type={field.type}
+              name={nameOf(field)}
+              autocomplete={field.autocomplete}
+              data-field={field.name}
+              required={nativeRequired}
+              aria-describedby={describedBy}
+              spellcheck={field.type === 'email' || field.type === 'url' ? 'false' : undefined}
+            />
+          )}
+          <p class="field-error" id={errorId} hidden></p>
+        </div>
+      );
+    })
+  }
+
+  <template data-chevron><Icon name="chevron" class="chevron" /></template>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{ctx.t(`form.submit.${form}`)}</button>
+  </div>
+</form>
+
+<script is:inline define:vars={{ fid, contextFields: CONTACT_CONTEXT_FIELDS }}>
+  (function () {
+    var form = document.getElementById(fid);
+    if (!form) return;
+    form.noValidate = true;
+    var q = new URLSearchParams(location.search);
+    var lang = document.documentElement.lang;
+    var all = function (sel, root) { return Array.prototype.slice.call((root || form).querySelectorAll(sel)); };
+
+    // Pre-select the intent from the query and show only the fields for that intent.
+    var intents = all('input[data-field="intent"]');
+    var wanted = q.get('intent');
+    intents.forEach(function (r) { if (wanted && r.value === wanted) r.checked = true; });
+    var update = function () {
+      var current = intents.filter(function (r) { return r.checked; }).map(function (r) { return r.value; })[0];
+      all('[data-intents]').forEach(function (box) {
+        var on = !!current && box.getAttribute('data-intents').split(' ').indexOf(current) >= 0;
+        box.hidden = !on;
+        all('input, textarea', box).forEach(function (el) { el.disabled = !on; });
+      });
+    };
+    intents.forEach(function (r) { r.addEventListener('change', update); });
+    if (intents.length) update();
+
+    // Branded select-only combobox (WAI-ARIA APG) in place of each radio group. The radios stay in
+    // the form (hidden), so the submitted name and value and the intent logic do not change.
+    var chevron = form.querySelector('template[data-chevron]');
+    all('fieldset[data-combobox]').forEach(function (fs, n) {
+      var radios = all('input[type="radio"]', fs);
+      var choices = fs.querySelector('.choices');
+      if (!radios.length || !choices) return;
+      var base = fid + '-cb' + n;
+      var wrap = document.createElement('div');
+      wrap.className = 'select';
+      var combo = document.createElement('div');
+      combo.className = 'select-button';
+      combo.id = base;
+      combo.setAttribute('role', 'combobox');
+      combo.tabIndex = 0;
+      combo.setAttribute('aria-haspopup', 'listbox');
+      combo.setAttribute('aria-expanded', 'false');
+      combo.setAttribute('aria-controls', base + '-list');
+      combo.setAttribute('aria-labelledby', fs.getAttribute('data-combobox') + ' ' + base + '-value');
+      if (fs.getAttribute('aria-describedby')) combo.setAttribute('aria-describedby', fs.getAttribute('aria-describedby'));
+      var value = document.createElement('span');
+      value.className = 'select-value';
+      value.id = base + '-value';
+      combo.appendChild(value);
+      if (chevron) combo.appendChild(chevron.content.cloneNode(true));
+      var list = document.createElement('ul');
+      list.className = 'select-list';
+      list.id = base + '-list';
+      list.setAttribute('role', 'listbox');
+      list.setAttribute('aria-labelledby', fs.getAttribute('data-combobox'));
+      list.tabIndex = -1;
+      list.hidden = true;
+      var options = radios.map(function (r, i) {
+        var li = document.createElement('li');
+        li.id = base + '-opt' + i;
+        li.setAttribute('role', 'option');
+        li.textContent = r.parentElement.textContent.trim();
+        li.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+        li.addEventListener('click', function () { choose(i); close(); combo.focus(); });
+        list.appendChild(li);
+        return li;
+      });
+      wrap.appendChild(combo);
+      wrap.appendChild(list);
+      choices.hidden = true;
+      choices.parentNode.insertBefore(wrap, choices);
+      var active = 0;
+      var current = function () { var i = radios.findIndex(function (r) { return r.checked; }); return i < 0 ? 0 : i; };
+      var render = function () {
+        var cur = current();
+        value.textContent = options[cur].textContent;
+        options.forEach(function (o, i) {
+          o.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+          o.classList.toggle('is-active', i === active && !list.hidden);
+        });
+        if (!list.hidden) combo.setAttribute('aria-activedescendant', options[active].id);
+        else combo.removeAttribute('aria-activedescendant');
+      };
+      var choose = function (i) {
+        if (radios[i].checked) return;
+        radios[i].checked = true;
+        radios[i].dispatchEvent(new Event('change', { bubbles: true }));
+        radios[i].dispatchEvent(new Event('input', { bubbles: true }));
+        render();
+      };
+      var open = function (at) {
+        list.hidden = false;
+        combo.setAttribute('aria-expanded', 'true');
+        active = at == null ? current() : at;
+        render();
+        options[active].scrollIntoView({ block: 'nearest' });
+      };
+      var close = function () {
+        list.hidden = true;
+        combo.setAttribute('aria-expanded', 'false');
+        render();
+      };
+      var move = function (i) {
+        active = Math.max(0, Math.min(options.length - 1, i));
+        render();
+        options[active].scrollIntoView({ block: 'nearest' });
+      };
+      var typed = '';
+      var typedAt = 0;
+      var typeAhead = function (ch) {
+        var now = Date.now();
+        typed = now - typedAt > 600 ? ch : typed + ch;
+        typedAt = now;
+        var from = list.hidden ? current() : active;
+        var order = options.map(function (_, k) { return (from + 1 + k) % options.length; });
+        if (typed.length > 1) order.unshift(from);
+        var hit = order.find(function (k) { return options[k].textContent.toLocaleLowerCase(document.documentElement.lang).indexOf(typed.toLocaleLowerCase(document.documentElement.lang)) === 0; });
+        if (hit == null) return;
+        if (list.hidden) open(hit);
+        else move(hit);
+      };
+      combo.addEventListener('click', function () { if (list.hidden) open(); else close(); });
+      combo.addEventListener('blur', function () { if (!list.hidden) close(); });
+      combo.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (list.hidden) {
+          if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter' || k === ' ') { e.preventDefault(); open(); return; }
+          if (k === 'Home') { e.preventDefault(); open(0); return; }
+          if (k === 'End') { e.preventDefault(); open(options.length - 1); return; }
+        } else {
+          if (k === 'ArrowDown') { e.preventDefault(); if (e.altKey) return; move(active + 1); return; }
+          if (k === 'ArrowUp') { e.preventDefault(); if (e.altKey) { choose(active); close(); return; } move(active - 1); return; }
+          if (k === 'Home') { e.preventDefault(); move(0); return; }
+          if (k === 'End') { e.preventDefault(); move(options.length - 1); return; }
+          if (k === 'PageDown') { e.preventDefault(); move(active + 10); return; }
+          if (k === 'PageUp') { e.preventDefault(); move(active - 10); return; }
+          if (k === 'Enter' || k === ' ') { e.preventDefault(); choose(active); close(); return; }
+          if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+          if (k === 'Tab') { choose(active); close(); return; }
+        }
+        if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && k !== ' ') { e.preventDefault(); typeAhead(k); }
+      });
+      radios.forEach(function (r) { r.addEventListener('change', render); });
+      render();
+    });
+
+    // "Your enquiry is about ..." from the query parameters; values come from known lists only.
+    var box = form.querySelector('[data-context]');
+    if (box) {
+      var labels = JSON.parse(form.getAttribute('data-labels') || '{}');
+      var list = box.querySelector('ul');
+      contextFields.forEach(function (key) {
+        var value = q.get(key);
+        var known = labels[key] && value && Object.prototype.hasOwnProperty.call(labels[key], value) && value !== '__tpl';
+        if (!known) return;
+        var li = document.createElement('li');
+        li.textContent = labels[key].__tpl.replace('{value}', labels[key][value]);
+        list.appendChild(li);
+        var hidden = form.querySelector('[data-context-field="' + key + '"]');
+        if (hidden) hidden.value = value;
+      });
+      box.hidden = !list.children.length;
+    }
+
+    var setError = function (fieldBox, message) {
+      var err = fieldBox.querySelector('.field-error');
+      var inputs = all('input, textarea', fieldBox);
+      err.textContent = message || '';
+      err.hidden = !message;
+      inputs.concat(all('[role="combobox"]', fieldBox)).forEach(function (el) {
+        if (message) el.setAttribute('aria-invalid', 'true');
+        else el.removeAttribute('aria-invalid');
+      });
+    };
+    var check = function (fieldBox) {
+      if (fieldBox.hidden) return '';
+      var inputs = all('input, textarea', fieldBox);
+      var required = fieldBox.getAttribute('data-required') === 'true';
+      var first = inputs[0];
+      if (first.type === 'radio') {
+        return required && !inputs.some(function (r) { return r.checked; }) ? fieldBox.getAttribute('data-error-required') : '';
+      }
+      if (first.type === 'checkbox') return required && !first.checked ? fieldBox.getAttribute('data-error-required') : '';
+      var value = first.value.trim();
+      if (!value) return required ? fieldBox.getAttribute('data-error-required') : '';
+      if (first.validity && first.validity.typeMismatch) return fieldBox.getAttribute('data-error-type');
+      return '';
+    };
+    // A shown error clears while the person types or picks, never on blur: a message that
+    // disappears on blur would move the next control away from a pointer that is about to click it.
+    all('[data-field-box]').forEach(function (fieldBox) {
+      fieldBox.addEventListener('input', function () { if (fieldBox.querySelector('[aria-invalid]') && !check(fieldBox)) setError(fieldBox, ''); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      var summary = form.querySelector('.form-errors');
+      var items = summary.querySelector('ul');
+      items.textContent = '';
+      var failed = [];
+      all('[data-field-box]').forEach(function (fieldBox) {
+        var message = check(fieldBox);
+        setError(fieldBox, message);
+        if (message) failed.push({ box: fieldBox, message: message });
+      });
+      if (failed.length) {
+        e.preventDefault();
+        var form1 = new Intl.PluralRules(lang).select(failed.length) === 'one' ? 'data-error-one' : 'data-error-other';
+        summary.querySelector('.form-errors-title').textContent = form.getAttribute(form1).replace('{count}', new Intl.NumberFormat(lang).format(failed.length));
+        failed.forEach(function (f) {
+          var target = f.box.querySelector('[role="combobox"]') || f.box.querySelector('input, textarea');
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + target.id;
+          a.textContent = f.message;
+          a.addEventListener('click', function (ev) { ev.preventDefault(); target.focus(); });
+          li.appendChild(a);
+          items.appendChild(li);
+        });
+        summary.hidden = false;
+        summary.focus();
+        return;
+      }
+      summary.hidden = true;
+      if (form.hasAttribute('data-demo')) {
+        // Demo mode: nothing is sent anywhere; the visitor sees the thank-you page.
+        e.preventDefault();
+        location.assign(form.getAttribute('data-thanks'));
+      }
+    });
+  })();
+</script>

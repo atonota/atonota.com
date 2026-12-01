@@ -1,0 +1,35 @@
+---
+// A registry page: page head (the home page brings its own hero), the draft notice for legal
+// texts, the optional body, the sections and, on the sitemap page, the generated page list.
+import PageHead from '../components/PageHead.astro';
+import DraftNotice from '../components/DraftNotice.astro';
+import Sections from '../components/Sections.astro';
+import SiteMapList from '../components/SiteMapList.astro';
+
+interface Props {
+  ctx: any;
+  record: any;
+  trail: { label: string; href: string | null }[];
+}
+const { ctx, record, trail } = Astro.props;
+const tr = ctx.tr(record);
+const where = `pages/${record.id}`;
+const hero = record.sections?.[0]?.type === 'hero';
+---
+{!hero && <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} />}
+{
+  record.legal && (
+    <section class="section section-tight" aria-label={ctx.t('notice.draftLegalTitle')}>
+      <div class="wrap"><DraftNotice ctx={ctx} /></div>
+    </section>
+  )
+}
+{
+  tr.body_html && (
+    <div class="section">
+      <div class="wrap"><div class="prose prose-col" set:html={ctx.html(tr.body_html, where)} /></div>
+    </div>
+  )
+}
+<Sections ctx={ctx} record={record} where={where} />
+{record.id === 'site_map' && <SiteMapList ctx={ctx} record={record} />}

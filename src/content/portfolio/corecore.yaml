@@ -1,0 +1,244 @@
+id: corecore
+type: portfolio_company
+owner: portfolio-team
+order: 1
+demo: true
+image: portfolio-corecore
+website: https://corecore.dev
+founded: 2025
+invested: 2025-03-14
+stake: 62
+ceo: { name: Selim Aydemir, photo: portrait-selim-aydemir }
+links:
+  - { id: link-dev, url: "{{corecore_dev}}" }
+  - { id: link-app, url: "{{corecore_app}}" }
+  - { id: link-repo, url: "https://github.com/atonota/corecore" }
+figures:
+  - { id: fig-commitment, value: 14.5, unit: eur_m }
+  - { id: fig-stake, value: 62, unit: percent }
+  - { id: fig-people, value: 41 }
+  - { id: fig-founded, value: 2025, unit: year }
+allocation:
+  - { id: alloc-product, value: 45 }
+  - { id: alloc-team, value: 35 }
+  - { id: alloc-markets, value: 20 }
+milestones:
+  - { id: ms-founding, date: "2025-01" }
+  - { id: ms-investment, date: "2025-03" }
+  - { id: ms-open, date: "2025-11" }
+  - { id: ms-hrms, date: "2026-04" }
+  - { id: ms-idpass, date: "2026-11" }
+translations:
+  de-DE:
+    status: published
+    title: corecore
+    slug: corecore
+    summary: Ein offenes SaaS-SDK mit Headless Panel auf Frappe. Jeder Mandant erhält eine eigene Site und Datenbank. MIT-lizenziert, im Aufbau, noch nicht live.
+    tagline: Das Fundament, auf dem Geschäftssoftware stehen kann
+    sector: Unternehmenssoftware
+    stage_label: Im Aufbau, noch nicht live
+    hq: Frankfurt am Main
+    body: |
+      Am Anfang stand ein Ärgernis, das jede Softwarefirma kennt. Wer ein Produkt für Unternehmen baut, verbringt die ersten Monate mit Dingen, die niemand bestellt hat: Anmeldung, Rechte, Mandantentrennung, Rechnungen, Druckansichten. Erst wenn dieser Keller gegossen ist, darf das eigentliche Haus wachsen. Selim Aydemir und sein Gründungsteam haben diesen Keller zu oft gebaut, um ihn noch einmal von Hand zu mauern.
+
+      ### Was {{corecore}} baut
+
+      {{corecore}} ist ein offenes SaaS-SDK, ein Werkzeugkasten, mit dem Entwicklerinnen und Entwickler eigene Geschäftssoftware bauen. Das Backend ruht auf Frappe. Jeder Mandant erhält eine eigene Frappe-Site mit eigener Datenbank, sodass die Daten zweier Kunden nie im selben Topf liegen. Press verwaltet Sites, Tarife und Rechnungen, die Server stehen bei Hetzner in Deutschland. Darüber liegt ein vollständig headless gebautes Panel. Es spricht nur über die API mit dem Backend und setzt Listen und Formulare aus den Metadaten der DocTypes zusammen.
+
+      Angemeldet wird über OIDC. Voreingestellt ist {{idpass}}, doch jeder andere OIDC-Anbieter lässt sich anschließen. Ein KI-Assistent schlägt Aktionen vor und handelt erst, wenn ein Mensch zustimmt, und jede Aktion landet im Protokoll. Die erste Anwendung auf diesem Fundament ist HRMS TR, eine Personalsoftware für die Türkei, die gerade entsteht. Der eigene Code steht unter der MIT-Lizenz und ist für alle lesbar.
+
+      ### Wofür das Kapital von {{holding}} arbeitet
+
+      {{holding}} hat sich im März 2025 mit 62 Prozent beteiligt und 14,5 Mio. Euro zugesagt. Rund 45 Prozent fließen in das Produkt, also in Plattformkern, Panel und die erste Anwendung. 35 Prozent tragen das Team, 20 Prozent ebnen den Weg in die ersten Märkte. Eine Frist für den Ausstieg steht in keinem Vertrag.
+
+      Und weil Offenheit beim eigenen Stand beginnt: {{corecore}} ist noch nicht live. Es gibt weder Registrierung noch Zahlung. Wer heute vorbeischaut, findet offenen Code, eine wachsende Dokumentation und ein Team, das lieber ein Jahr länger am Fundament arbeitet, als ein Haus auf Sand zu verkaufen.
+    thesis:
+      - title: Ein Fundament, das jeder prüfen darf
+        text: Der eigene Code steht unter der MIT-Lizenz. Einkäuferinnen, Prüfer und Entwickler lesen jede Zeile, bevor sie sich festlegen, und genau das schafft Vertrauen.
+      - title: Trennung als Bauprinzip
+        text: Jeder Mandant bekommt eine eigene Frappe-Site und eine eigene Datenbank. Datensparsamkeit und DSGVO stehen damit im Grundriss, nicht in einer Fußnote.
+      - title: Der Mensch behält das letzte Wort
+        text: Der KI-Assistent schlägt vor, ein Mensch entscheidet, das Protokoll erinnert sich. So wird künstliche Intelligenz zum Werkzeug und nicht zum Risiko.
+    texts:
+      fig-commitment: { title: "von {{holding}} zugesagt" }
+      fig-stake: { title: "Anteil von {{holding}}" }
+      fig-people: { title: Menschen im Team }
+      fig-founded: { title: Gründungsjahr }
+      alloc-product:
+        title: Produkt
+        text: Plattformkern, Headless Panel und die erste Anwendung HRMS TR
+      alloc-team:
+        title: Team
+        text: Entwicklung, Sicherheit und Betrieb in Frankfurt und Istanbul
+      alloc-markets:
+        title: Märkte
+        text: Dokumentation, Partnernetz und der Weg zu den ersten Kunden
+      ms-founding:
+        title: Gründung
+        text: Ein kleines Team beschließt, den Unterbau für Geschäftssoftware ein einziges Mal richtig zu bauen, offen und auf Frappe.
+      ms-investment:
+        title: Beteiligung von {{holding}}
+        text: "{{holding}} übernimmt 62 Prozent und sagt 14,5 Mio. Euro zu. Es ist die erste Beteiligung der Holding."
+      ms-open:
+        title: Der Code wird offen
+        text: Das SDK erscheint unter der MIT-Lizenz. Jede Zeile lässt sich lesen, ändern und weitergeben.
+      ms-hrms:
+        title: Arbeit an HRMS TR beginnt
+        text: Die erste Anwendung auf {{corecore}} nimmt Gestalt an, eine Personalsoftware für die Türkei auf Basis von Frappe HRMS.
+      ms-idpass:
+        title: Schwester für die Anmeldung
+        text: "{{holding}} beteiligt sich an {{idpass}}, der voreingestellten Anmeldung von {{corecore}}. Was das eine baut, schützt das andere."
+      link-dev:
+        title: corecore.dev
+        text: Produkt, Architektur und Dokumentation für Entwicklerinnen und Entwickler.
+      link-app:
+        title: corecore.app
+        text: Die Seite für Unternehmen, die mit {{corecore}} arbeiten wollen.
+      link-repo:
+        title: GitHub
+        text: Der offene Quellcode unter MIT-Lizenz, mit Fehlerberichten und Diskussionen.
+      quote:
+        quote: Wir gießen den Keller, den niemand sieht und auf den sich alle verlassen. Wenn uns das gelingt, spricht keiner über {{corecore}}, sondern über die Software, die darauf steht.
+        role: CEO, {{corecore}}
+  en-GB:
+    status: published
+    title: corecore
+    slug: corecore
+    summary: An open SaaS SDK with a headless panel, built on Frappe. Every tenant gets its own site and database. MIT-licensed, in development, not yet live.
+    tagline: The foundation business software can stand on
+    sector: Business software
+    stage_label: In development, not yet live
+    hq: Frankfurt am Main
+    body: |
+      It began with an irritation every software company knows. Build a product for businesses and you spend your first months on things nobody ordered: sign-in, permissions, tenant separation, invoices, print layouts. Only once that basement is poured may the house itself rise. Selim Aydemir and his founding team had poured it too many times to lay the bricks by hand once more.
+
+      ### What {{corecore}} builds
+
+      {{corecore}} is an open SaaS SDK, a toolkit with which developers build business software of their own. The backend rests on Frappe. Every tenant receives its own Frappe site with its own database, so two customers' data never share a drawer. Press looks after sites, plans and invoices, and the servers stand at Hetzner in Germany. Above all this sits a fully headless panel. It speaks to the backend only through the API and assembles lists and forms from the metadata of each DocType.
+
+      Sign-in runs over OIDC. {{idpass}} is the default, yet any other OIDC provider can be plugged in. An AI assistant proposes actions and acts only once a person approves, and every action is written to the log. The first application on this foundation is HRMS TR, HR software for Türkiye, now taking shape. The company's own code is released under the MIT licence and open for anyone to read.
+
+      ### What {{holding}}'s capital pays for
+
+      {{holding}} took a 62 per cent stake in March 2025 and committed EUR 14.5 million. Around 45 per cent goes into the product: the platform core, the panel and the first application. 35 per cent funds the team, 20 per cent clears the path into the first markets. No contract names an exit date.
+
+      And because openness starts with one's own progress: {{corecore}} is not yet live. There is no sign-up and no payment. Visit today and you will find open code, growing documentation and a team that would rather spend another year on the foundation than sell a house built on sand.
+    thesis:
+      - title: A foundation anyone may inspect
+        text: The company's own code is MIT-licensed. Buyers, auditors and developers read every line before they commit, and that is precisely what earns trust.
+      - title: Separation as a design principle
+        text: Each tenant gets its own Frappe site and its own database. Data minimisation and GDPR are drawn into the floor plan, not tucked into a footnote.
+      - title: People keep the final word
+        text: The AI assistant proposes, a person decides, the log remembers. That is how artificial intelligence becomes a tool rather than a liability.
+    texts:
+      fig-commitment: { title: "committed by {{holding}}" }
+      fig-stake: { title: "{{holding}}'s stake" }
+      fig-people: { title: people on the team }
+      fig-founded: { title: year founded }
+      alloc-product:
+        title: Product
+        text: Platform core, headless panel and the first application, HRMS TR
+      alloc-team:
+        title: Team
+        text: Engineering, security and operations in Frankfurt and Istanbul
+      alloc-markets:
+        title: Markets
+        text: Documentation, a partner network and the road to the first customers
+      ms-founding:
+        title: Founded
+        text: A small team resolves to build the groundwork for business software once and properly, in the open and on Frappe.
+      ms-investment:
+        title: "{{holding}} invests"
+        text: "{{holding}} takes a 62 per cent stake and commits EUR 14.5 million. It is the holding's first investment."
+      ms-open:
+        title: The code opens
+        text: The SDK is released under the MIT licence. Every line may be read, changed and passed on.
+      ms-hrms:
+        title: Work on HRMS TR begins
+        text: The first application on {{corecore}} takes shape, HR software for Türkiye built on Frappe HRMS.
+      ms-idpass:
+        title: A sister company for sign-in
+        text: "{{holding}} invests in {{idpass}}, the default sign-in for {{corecore}}. What the one builds, the other protects."
+      link-dev:
+        title: corecore.dev
+        text: Product, architecture and documentation for developers.
+      link-app:
+        title: corecore.app
+        text: The site for businesses that want to work with {{corecore}}.
+      link-repo:
+        title: GitHub
+        text: The open source code under the MIT licence, with issues and discussions.
+      quote:
+        quote: We are pouring the basement nobody sees and everybody relies on. If we get it right, nobody will talk about {{corecore}}. They will talk about the software standing on it.
+        role: CEO, {{corecore}}
+  tr-TR:
+    status: published
+    title: corecore
+    slug: corecore
+    summary: Frappe üzerine kurulu, headless panelli açık bir SaaS SDK. Her müşteriye ayrı site ve veritabanı. MIT lisanslı, geliştiriliyor, henüz yayında değil.
+    tagline: İş yazılımının üzerinde yükseleceği temel
+    sector: Kurumsal yazılım
+    stage_label: Geliştiriliyor, henüz yayında değil
+    hq: Frankfurt am Main
+    body: |
+      Her şey, her yazılım şirketinin iyi tanıdığı bir sıkıntıyla başladı. Şirketler için ürün geliştiren herkes ilk aylarını kimsenin sipariş etmediği işlerle geçirir: giriş, yetkiler, müşteri verilerinin ayrılması, faturalar, baskı görünümleri. Bu bodrum katı dökülmeden asıl bina yükselemez. Selim Aydemir ve kurucu ekibi bu bodrumu o kadar çok kez dökmüştü ki bir kez daha tuğla tuğla örmek istemedi.
+
+      ### {{corecore}} ne inşa ediyor
+
+      {{corecore}}, açık bir SaaS SDK'dır. Yani geliştiricilerin kendi iş yazılımlarını kurdukları bir araç kutusudur. Arka uç Frappe üzerinde durur. Her müşteri kendi veritabanına sahip ayrı bir Frappe sitesi alır, böylece iki müşterinin verisi asla aynı çekmeceye girmez. Siteleri, planları ve faturaları Press yönetir, sunucular Almanya'da Hetzner'dedir. Bütün bunların üstünde tamamen headless bir panel yer alır. Panel arka uçla yalnızca API üzerinden konuşur, listeleri ve formları DocType tanımlarındaki bilgilerden kendisi kurar.
+
+      Giriş OIDC ile yapılır. Varsayılan sağlayıcı {{idpass}}'tir, ama dilediğiniz başka bir OIDC sağlayıcısını da bağlayabilirsiniz. Bir yapay zekâ asistanı işlem önerir, ancak bir insan onay verdikten sonra harekete geçer ve her işlem kayda geçer. Bu temel üzerindeki ilk uygulama HRMS TR'dir. Türkiye için geliştirilen bu insan kaynakları yazılımı şu anda şekilleniyor. Şirketin kendi kodu MIT lisansıyla yayımlanır ve herkesin okumasına açıktır.
+
+      ### {{holding}}'nın sermayesi neyi finanse ediyor
+
+      {{holding}}, Mart 2025'te yüzde 62 pay aldı ve 14,5 milyon Euro taahhüt etti. Bu tutarın yaklaşık yüzde 45'i ürüne, yani platform çekirdeğine, panele ve ilk uygulamaya gidiyor. Yüzde 35'i ekibi taşıyor, yüzde 20'si ilk pazarlara giden yolu açıyor. Hiçbir sözleşmede bir çıkış tarihi yazmıyor.
+
+      Açıklık insanın kendi durumunu dürüstçe söylemesiyle başlar. {{corecore}} henüz yayında değil. Ne kayıt ne de ödeme var. Bugün uğrayan biri açık kod, büyüyen bir belge arşivi ve kumdan bir ev satmaktansa temele bir yıl daha emek vermeyi seçen bir ekip bulur.
+    thesis:
+      - title: Herkesin inceleyebileceği bir temel
+        text: Şirketin kendi kodu MIT lisanslıdır. Satın almacılar, denetçiler ve geliştiriciler karar vermeden önce her satırı okur. Güveni yaratan da tam olarak budur.
+      - title: Ayrılığı tasarımın merkezine almak
+        text: Her müşteri kendi Frappe sitesini ve kendi veritabanını alır. Veri koruma ve KVKK böylece bir dipnotta değil, yapı planının tam ortasında durur.
+      - title: Son söz insanda kalır
+        text: Yapay zekâ asistanı önerir, insan karar verir, kayıt her şeyi hatırlar. Yapay zekâ böylece bir risk değil, güvenilir bir araç olur.
+    texts:
+      fig-commitment: { title: "{{holding}}'nın taahhüdü" }
+      fig-stake: { title: "{{holding}}'nın payı" }
+      fig-people: { title: ekipteki kişi sayısı }
+      fig-founded: { title: kuruluş yılı }
+      alloc-product:
+        title: Ürün
+        text: Platform çekirdeği, headless panel ve ilk uygulama HRMS TR
+      alloc-team:
+        title: Ekip
+        text: Frankfurt ve İstanbul'da geliştirme, güvenlik ve işletim
+      alloc-markets:
+        title: Pazarlar
+        text: Belgeler, iş ortağı ağı ve ilk müşterilere uzanan yol
+      ms-founding:
+        title: Kuruluş
+        text: Küçük bir ekip, iş yazılımının altyapısını bir kez ve doğru biçimde, açık kaynakla ve Frappe üzerinde kurmaya karar verir.
+      ms-investment:
+        title: "{{holding}} ortak oluyor"
+        text: "{{holding}} yüzde 62 pay alır ve 14,5 milyon Euro taahhüt eder. Bu, holdingin ilk yatırımıdır."
+      ms-open:
+        title: Kod herkese açılıyor
+        text: SDK, MIT lisansıyla yayımlanır. Her satır okunabilir, değiştirilebilir ve paylaşılabilir.
+      ms-hrms:
+        title: HRMS TR çalışması başlıyor
+        text: "{{corecore}} üzerindeki ilk uygulama şekillenmeye başlar. Frappe HRMS tabanlı bu yazılım Türkiye için insan kaynakları işlerini kapsar."
+      ms-idpass:
+        title: Giriş için bir kardeş şirket
+        text: "{{holding}}, {{corecore}}'un varsayılan giriş ürünü {{idpass}}'e yatırım yapar. Birinin inşa ettiğini öteki korur."
+      link-dev:
+        title: corecore.dev
+        text: Geliştiriciler için ürün, mimari ve belgeler.
+      link-app:
+        title: corecore.app
+        text: "{{corecore}} ile çalışmak isteyen şirketler için hazırlanan site."
+      link-repo:
+        title: GitHub
+        text: MIT lisanslı açık kaynak kod, hata kayıtları ve tartışmalarla birlikte.
+      quote:
+        quote: Kimsenin görmediği ama herkesin güvendiği bodrum katını döküyoruz. Bunu başarırsak kimse {{corecore}}'dan söz etmez. Herkes onun üzerinde duran yazılımı konuşur.
+        role: CEO, {{corecore}}

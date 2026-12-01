@@ -1,0 +1,227 @@
+// Cookie consent banner (TUR4.md section 5): shown to a first-time visitor at the bottom, 30 to 45 %
+// of the viewport, inverse theme, equal "accept all" and "reject all", settings with categories,
+// the choice kept on the device, reopened from the footer, no tracker and no cookie at any time.
+// It is a labelled region, not a modal: focus is never trapped.
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { BASE_URL } from '../playwright.config';
+import { CONSENT_KEY, focusIndicatorProblem, open, openFresh, pageOverflow, tabKeys } from './helpers';
+
+const origin = new URL(BASE_URL).origin;
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+const LABELS = {
+  de: { path: 'de', title: 'Ihre Privatsphäre, Ihre Entscheidung', accept: 'Alle akzeptieren', reject: 'Alle ablehnen', settings: 'Einstellungen', save: 'Auswahl speichern', footer: 'Cookie-Einstellungen', policy: '/de/rechtliches/cookies' },
+  'en-gb': { path: 'en-gb', title: 'Your privacy, your decision', accept: 'Accept all', reject: 'Reject all', settings: 'Settings', save: 'Save selection', footer: 'Cookie settings', policy: '/en-gb/legal/cookies' },
+  tr: { path: 'tr', title: 'Gizliliğiniz, sizin kararınız', accept: 'Tümünü kabul et', reject: 'Tümünü reddet', settings: 'Ayarlar', save: 'Seçimi kaydet', footer: 'Çerez ayarları', policy: '/tr/yasal/cerezler' },
+} as const;
+
+const banner = (page: Page) => page.locator('#consent');
+const settled = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+const stored = (page: Page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), CONSENT_KEY);
+
+test('a first visit shows the banner as a labelled region in every language; a returning visitor does not see it', async ({ page }) => {
+  for (const l of Object.values(LABELS)) {
+    await openFresh(page, l.path);
+    const region = page.getByRole('region', { name: l.title });
+    await expect(region).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
+    await expect(region.getByRole('link', { name: /./ })).toHaveAttribute('href', l.policy);
+    // Not a modal: no dialog role, no inert page.
+    expect(await page.locator('[aria-modal="true"], dialog[open]').count()).toBe(0);
+    expect(await page.locator('[inert]').count()).toBe(0);
+  }
+  const returning = await page.context().newPage();
+  await open(returning, 'de');
+  await expect(returning.locator('#consent')).toBeHidden();
+  await returning.close();
+});
+
+for (const [width, height] of [[390, 844], [1366, 900], [320, 568], [768, 1024]] as const) {
+  test(`at ${width} x ${height} the banner sits at the bottom and covers 30 to 45 % of the viewport`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openFresh(page, 'de');
+    await expect(banner(page)).toBeVisible();
+    await settled(page);
+    const box = (await banner(page).boundingBox())!;
+    expect(box.height / height, `share of ${height}px`).toBeGreaterThanOrEqual(0.3 - 0.005);
+    expect(box.height / height, `share of ${height}px`).toBeLessThanOrEqual(0.45 + 0.005);
+    expect(Math.round(box.y + box.height)).toBe(height);
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+  });
+}
+
+test('accept and reject have equal size and style in every language; settings is there', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const l of Object.values(LABELS)) {
+    await openFresh(page, l.path);
+    const accept = banner(page).getByRole('button', { name: l.accept });
+    const reject = banner(page).getByRole('button', { name: l.reject });
+    await expect(accept).toBeVisible();
+    await expect(reject).toBeVisible();
+    const look = (el: Element) => {
+      const s = getComputedStyle(el);
+      return [s.backgroundColor, s.color, s.fontSize, s.fontWeight, s.paddingTop, s.paddingInlineStart, s.borderRadius, s.borderTopWidth, s.borderTopColor].join('|');
+    };
+    expect(await accept.evaluate(look)).toBe(await reject.evaluate(look));
+    const a = (await accept.boundingBox())!;
+    const r = (await reject.boundingBox())!;
+    expect(Math.abs(a.height - r.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(a.width - r.width)).toBeLessThanOrEqual(1);
+    await expect(banner(page).getByRole('button', { name: l.settings, exact: true })).toBeVisible();
+  }
+});
+
+test('inverse theme: a darker banner in the light theme and a lighter banner in the dark theme; axe passes', async ({ page }) => {
+  const lum = (rgb: string) => {
+    const [r, g, b] = rgb.match(/[\d.]+/g)!.map(Number);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await openFresh(page, 'en-gb');
+    await settled(page);
+    const bg = await banner(page).evaluate((el) => getComputedStyle(el).backgroundColor);
+    const body = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    if (scheme === 'light') expect(lum(bg), `${bg} darker than ${body}`).toBeLessThan(lum(body));
+    else expect(lum(bg), `${bg} lighter than ${body}`).toBeGreaterThan(lum(body));
+    await banner(page).getByRole('button', { name: 'Settings', exact: true }).click();
+    const result = await new AxeBuilder({ page }).include('#consent').withTags(TAGS).analyze();
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), scheme).toEqual([]);
+  }
+});
+
+test('settings show three categories; necessary is on and fixed; save stores the choice and fires consentchange', async ({ page }) => {
+  await openFresh(page, 'de');
+  await page.evaluate(() => {
+    (window as any).events = [];
+    document.addEventListener('consentchange', (e: any) => (window as any).events.push(e.detail));
+  });
+  expect(await page.evaluate(() => (window as any).consent)).toMatchObject({ necessary: true, analytics: false, marketing: false, decided: false });
+  const settings = banner(page).getByRole('button', { name: 'Einstellungen', exact: true });
+  await expect(settings).toHaveAttribute('aria-expanded', 'false');
+  await settings.click();
+  await expect(settings).toHaveAttribute('aria-expanded', 'true');
+  const boxes = banner(page).locator('input[type="checkbox"][data-category]');
+  await expect(boxes).toHaveCount(3);
+  expect(await boxes.evaluateAll((els) => els.map((e) => e.getAttribute('data-category')))).toEqual(['necessary', 'analytics', 'marketing']);
+  const necessary = banner(page).locator('input[data-category="necessary"]');
+  await expect(necessary).toBeChecked();
+  await expect(necessary).toBeDisabled();
+  await expect(banner(page).locator('input[data-category="analytics"]')).not.toBeChecked();
+  await banner(page).locator('label.switch', { has: page.locator('input[data-category="analytics"]') }).click();
+  await banner(page).getByRole('button', { name: 'Auswahl speichern' }).click();
+  await expect(banner(page)).toBeHidden();
+  expect(await stored(page)).toMatchObject({ v: 1, analytics: true, marketing: false, date: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
+  expect(await page.evaluate(() => (window as any).consent)).toMatchObject({ analytics: true, marketing: false, decided: true });
+  expect(await page.evaluate(() => (window as any).events)).toEqual([expect.objectContaining({ analytics: true, marketing: false })]);
+  // A reload keeps the choice: no banner.
+  await page.reload();
+  await expect(page.locator('html')).not.toHaveAttribute('data-consent-shown', /.*/);
+  await expect(banner(page)).toBeHidden();
+  expect(await page.evaluate(() => (window as any).consent)).toMatchObject({ analytics: true, decided: true });
+});
+
+test('reject all is stored; the footer button reopens the banner by keyboard and focus comes back', async ({ page, context, browserName }) => {
+  const keys = tabKeys(browserName);
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+  await openFresh(page, 'en-gb');
+  await banner(page).getByRole('button', { name: 'Reject all' }).click();
+  await expect(banner(page)).toBeHidden();
+  expect(await stored(page)).toMatchObject({ v: 1, analytics: false, marketing: false });
+
+  await page.goto('en-gb/portfolio');
+  await expect(banner(page)).toBeHidden();
+  const reopen = page.locator('footer').getByRole('button', { name: 'Cookie settings' });
+  await expect(reopen).toBeVisible();
+  await reopen.focus();
+  await page.keyboard.press(keys.prev);
+  await page.keyboard.press(keys.next);
+  await expect(reopen).toBeFocused();
+  expect(await focusIndicatorProblem(page)).toBe('');
+  await page.keyboard.press('Enter');
+  await expect(banner(page)).toBeVisible();
+  // Focus moves into the banner, and the earlier choice is shown.
+  expect(await page.evaluate(() => !!document.activeElement?.closest('#consent'))).toBe(true);
+  await banner(page).getByRole('button', { name: 'Accept all' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(banner(page)).toBeHidden();
+  await expect(reopen).toBeFocused();
+  expect(await stored(page)).toMatchObject({ analytics: true, marketing: true });
+
+  // Nothing ever leaves the site: no cookie and no request to another host, before or after.
+  expect(await context.cookies()).toEqual([]);
+  expect(requests.filter((u) => !u.startsWith(origin) && !u.startsWith('data:'))).toEqual([]);
+});
+
+test('focus is never trapped: Tab leaves the banner and reaches the page', async ({ page, browserName }) => {
+  const keys = tabKeys(browserName);
+  await openFresh(page, 'de');
+  await banner(page).getByRole('button', { name: 'Alle akzeptieren' }).focus();
+  let left = false;
+  for (let i = 0; i < 8 && !left; i += 1) {
+    await page.keyboard.press(keys.next);
+    left = await page.evaluate(() => !!document.activeElement && document.activeElement !== document.body && !document.activeElement.closest('#consent'));
+  }
+  expect(left, 'Tab moves on past the banner').toBe(true);
+  await expect(banner(page)).toBeVisible();
+  // Escape closes the settings panel only; the decision stays with the visitor.
+  await banner(page).getByRole('button', { name: 'Einstellungen', exact: true }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#consent-settings')).toBeHidden();
+  await expect(banner(page)).toBeVisible();
+});
+
+test('reduced motion: the slide-in takes no longer than 1 ms; otherwise it uses the shared curve', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openFresh(page, 'de');
+  const durations = await banner(page).evaluate((el) => getComputedStyle(el).transitionDuration);
+  expect(durations.split(',').every((d) => parseFloat(d) * (d.trim().endsWith('ms') ? 1 : 1000) <= 1), durations).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const easing = await banner(page).evaluate((el) => getComputedStyle(el).transitionTimingFunction);
+  for (const e of easing.split(/,(?![^(]*\))/)) expect(e.trim()).toBe('cubic-bezier(0.65, 0, 0.35, 1)');
+});
+
+test('readable at 200 % text: no horizontal overflow, every button can be reached and used', async ({ page }) => {
+  for (const [width, height] of [[320, 568], [390, 844]] as const) {
+    await page.setViewportSize({ width, height });
+    await openFresh(page, 'de');
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+    await page.waitForTimeout(50);
+    expect(await pageOverflow(page), `${width}px`).toBeLessThanOrEqual(0);
+    const wide = await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLElement>('#consent *'))
+        .filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+        .map((el) => `${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 20)}"`),
+    );
+    expect(wide, `${width}px`).toEqual([]);
+    const reject = banner(page).getByRole('button', { name: 'Alle ablehnen' });
+    await reject.scrollIntoViewIfNeeded();
+    await expect(reject).toBeInViewport();
+    await reject.click();
+    await expect(banner(page)).toBeHidden();
+  }
+});
+
+test('the page works when storage throws, and without JavaScript the banner stays hidden', async ({ page, browser }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); }, configurable: true });
+  });
+  await openFresh(page, 'de');
+  await banner(page).getByRole('button', { name: 'Alle ablehnen' }).click();
+  await expect(banner(page)).toBeHidden();
+  expect(errors).toEqual([]);
+
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const nojs = await context.newPage();
+  await nojs.goto('de');
+  await expect(nojs.locator('#consent')).toBeHidden();
+  // The footer button needs JavaScript and stays hidden; the cookie policy is still one link away.
+  await expect(nojs.locator('footer button[data-consent-open]')).toBeHidden();
+  await expect(nojs.locator('footer').getByRole('link', { name: 'Cookie-Richtlinie' })).toHaveAttribute('href', LABELS.de.policy);
+  await context.close();
+});

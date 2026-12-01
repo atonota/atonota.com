@@ -1,0 +1,26 @@
+---
+// Root address: GitHub Pages cannot answer with a 301, so this page sends visitors to the
+// German home page with a meta refresh, a canonical link and a visible link (noindex).
+// Never redirect by browser language or location.
+import Base from '../layouts/Base.astro';
+import { loadSite } from '../lib/content';
+import { makeContext } from '../lib/context.mjs';
+import { DEFAULT_LOCALE, absolute } from '../lib/registry.mjs';
+
+const { records, routes } = await loadSite();
+const ctx = makeContext({ locale: DEFAULT_LOCALE, records, routes, route: null });
+const target = ctx.page('home');
+const versions = routes.filter((r) => r.collection === 'pages' && r.id === 'home').map((r) => ({ locale: r.locale, path: r.path }));
+---
+<Base ctx={ctx} title={ctx.t('redirect.title')} description={ctx.t('redirect.text')} alternates={[]} versions={versions} canonical={absolute(target)} noindex>
+  <meta slot="head" http-equiv="refresh" content={`0; url=${target}`} />
+  <section class="section" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="not-found">
+        <h1 id="page-title">{ctx.t('redirect.title')}</h1>
+        <p class="lead">{ctx.t('redirect.text')}</p>
+        <p><a class="btn btn-primary" href={target}>{ctx.t('redirect.link')}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

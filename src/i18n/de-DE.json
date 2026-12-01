@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "skip": "Zum Inhalt springen",
+    "homeName": "Startseite",
+    "mainNav": "Hauptnavigation",
+    "breadcrumb": "Brotkrumen",
+    "footerNav": "Seitenübersicht",
+    "legalNav": "Rechtliches",
+    "socialNav": "Soziale Netzwerke",
+    "menu": "Menü",
+    "language": "Sprache",
+    "notAvailable": "Noch nicht verfügbar",
+    "currentLanguage": "aktuelle Sprache",
+    "themeToLight": "Helles Design",
+    "themeToDark": "Dunkles Design",
+    "themeToAuto": "Design wie im System",
+    "ogDefaultAlt": "Das Zeichen von AtonotA: ein Gipfel, durchzogen von einer Horizontlinie.",
+    "externalLink": "(externe Website)"
+  },
+  "nav": {
+    "about": "Über AtonotA",
+    "investors": "Investor Relations",
+    "primaryAction": "Kontakt aufnehmen"
+  },
+  "footer": {
+    "holding": "Holding",
+    "investors": "Investoren",
+    "company": "Unternehmen",
+    "portfolioSites": "Portfolio-Websites",
+    "cookieSettings": "Cookie-Einstellungen",
+    "summary": "Unabhängige Holding für offene europäische Unternehmenssoftware. Geduldiges Kapital, gelebte Partnerschaft.",
+    "licence": "Quellcode unter MIT-Lizenz.",
+    "noTraining": "Die Texte dieser Website dürfen nicht zum Training von KI-Modellen verwendet werden.",
+    "checked": "Stand der Angaben: {date}.",
+    "copyright": "© {year} {company}"
+  },
+  "notice": {
+    "draftLegalTitle": "Entwurf: rechtliche Prüfung ausstehend",
+    "draftLegalText": "Dieser Text ist ein Entwurf vom {date} und wird vor der Veröffentlichung juristisch geprüft."
+  },
+  "listing": {
+    "count": {
+      "one": "{count} Eintrag",
+      "other": "{count} Einträge"
+    },
+    "readMore": "Weiterlesen",
+    "filter": "Nach Art filtern",
+    "all": "Alle",
+    "open": {
+      "news": "Meldung lesen",
+      "reports": "Bericht ansehen",
+      "jobs": "Stelle ansehen",
+      "portfolio": "Profil ansehen"
+    }
+  },
+  "kind": {
+    "news": {
+      "press": "Pressemitteilung",
+      "news": "Unternehmensnachricht",
+      "ir": "Investor News"
+    },
+    "reports": {
+      "annual": "Geschäftsbericht",
+      "interim": "Halbjahresbericht",
+      "esg": "Nachhaltigkeitsbericht",
+      "presentation": "Präsentation"
+    }
+  },
+  "calendar": {
+    "upcoming": "Kommende Termine",
+    "past": "Vergangene Termine",
+    "kind": {
+      "report": "Bericht",
+      "agm": "Hauptversammlung",
+      "conference": "Konferenz",
+      "results": "Ergebnisse",
+      "dividend": "Dividende"
+    }
+  },
+  "portfolio": {
+    "founded": "Gegründet",
+    "invested": "Beteiligt seit",
+    "stake": "Anteil von AtonotA",
+    "stage": "Phase",
+    "hq": "Sitz",
+    "profile": "Profil von {name}",
+    "visit": "{host} besuchen",
+    "figures": "{name} in Zahlen",
+    "allocation": "Wofür das Kapital arbeitet",
+    "allocationText": "So verteilt sich die Zusage von AtonotA an {name}.",
+    "quoteLabel": "Stimme aus der Geschäftsführung von {name}",
+    "milestones": "Wegmarken",
+    "thesis": "Warum wir investiert haben",
+    "links": "Websites und Quellcode",
+    "news": "Meldungen zu {name}",
+    "ctaTitle": "Mit {name} zusammenarbeiten",
+    "ctaText": "Partnerschaften, Pilotprojekte oder Fragen zur Beteiligung: Wir stellen den Kontakt her.",
+    "ctaButton": "Anfrage stellen"
+  },
+  "report": {
+    "pages": {
+      "one": "{count} Seite",
+      "other": "{count} Seiten"
+    },
+    "published": "veröffentlicht am {date}",
+    "request": "Druckfassung anfordern",
+    "requestText": "Die vollständige Fassung erhalten Aktionärinnen, Aktionäre und Co-Investoren auf Anfrage.",
+    "highlights": "Kennzahlen im Überblick",
+    "contents": "Inhalt"
+  },
+  "job": {
+    "role": "Stelle",
+    "team": "Bereich",
+    "location": "Standort",
+    "type": "Umfang",
+    "posted": "ausgeschrieben am {date}",
+    "applyNow": "Jetzt bewerben",
+    "apply": "Ihre Bewerbung",
+    "applyText": "Ein Lebenslauf genügt für den Anfang. Ein Anschreiben lesen wir gern, verlangen es aber nicht.",
+    "facts": "Auf einen Blick"
+  },
+  "news": {
+    "companies": "Unternehmen in dieser Meldung",
+    "pressContact": "Pressekontakt",
+    "pressContactText": "Für Rückfragen, Interviews und Bildmaterial ist unser Presseteam werktags erreichbar.",
+    "pressContactLink": "Presseanfrage senden"
+  },
+  "detail": {
+    "aside": "Ergänzende Angaben",
+    "back": {
+      "portfolio": "Zum Portfolio",
+      "news": "Alle Meldungen",
+      "reports": "Alle Berichte",
+      "jobs": "Alle offenen Stellen"
+    },
+    "more": {
+      "news": "Weitere Meldungen",
+      "reports": "Weitere Berichte",
+      "jobs": "Weitere offene Stellen"
+    }
+  },
+  "contact": {
+    "intent": {
+      "investor": "Investor Relations",
+      "founder": "Gründung und Beteiligung",
+      "press": "Presse",
+      "partnership": "Partnerschaft",
+      "careers": "Karriere",
+      "general": "Allgemeine Anfrage"
+    },
+    "contextTitle": "Ihre Anfrage bezieht sich auf:",
+    "contextIntent": "Anliegen: {value}",
+    "contextCompany": "Unternehmen: {value}",
+    "contextReport": "Bericht: {value}"
+  },
+  "form": {
+    "required": "(Pflichtfeld)",
+    "privacyLink": "Datenschutzhinweis lesen",
+    "errorSummary": {
+      "one": "Bitte prüfen Sie {count} Angabe:",
+      "other": "Bitte prüfen Sie {count} Angaben:"
+    },
+    "error": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "choice": "Bitte wählen Sie eine Option.",
+      "consent": "Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.",
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@example.com.",
+      "url": "Bitte geben Sie eine vollständige Adresse ein, die mit https:// beginnt."
+    },
+    "field": {
+      "intent": "Ihr Anliegen",
+      "name": "Name",
+      "email": "E-Mail-Adresse",
+      "organisation": "Organisation",
+      "investor_type": "Sie sind",
+      "venture": "Name Ihres Unternehmens oder Vorhabens",
+      "website": "Website",
+      "stage": "Phase Ihres Unternehmens",
+      "publication": "Redaktion oder Medium",
+      "deadline": "Redaktionsschluss",
+      "partner_type": "Art der Partnerschaft",
+      "message": "Ihre Nachricht",
+      "privacy": "Ich bin einverstanden, dass AtonotA meine Angaben zur Bearbeitung meiner Anfrage verarbeitet.",
+      "profile": "Profil oder Lebenslauf (Link)",
+      "start": "Frühester Beginn"
+    },
+    "hint": {
+      "website": "Mit https:// am Anfang.",
+      "deadline": "Zum Beispiel 12. Dezember, 16 Uhr.",
+      "profile": "Zum Beispiel Ihr Profil in einem Berufsnetzwerk oder ein geteilter Ordner."
+    },
+    "option": {
+      "investor_type": {
+        "private": "Privatperson",
+        "family_office": "Family Office",
+        "institutional": "Institutioneller Investor",
+        "shareholder": "Aktionärin oder Aktionär"
+      },
+      "stage": {
+        "idea": "Idee und Team",
+        "product": "Erstes Produkt",
+        "revenue": "Erste Umsätze",
+        "growth": "Wachstum"
+      },
+      "partner_type": {
+        "co_investor": "Co-Investment",
+        "technology": "Technologie",
+        "research": "Forschung und Lehre",
+        "advisor": "Beratung"
+      },
+      "start": {
+        "now": "Sofort",
+        "three": "In drei Monaten",
+        "six": "In sechs Monaten",
+        "later": "Später"
+      }
+    },
+    "submit": {
+      "contact": "Nachricht senden",
+      "application": "Bewerbung senden"
+    }
+  },
+  "consent": {
+    "title": "Ihre Privatsphäre, Ihre Entscheidung",
+    "text": "Diese Website lädt heute keine Analyse- oder Werbedienste. Falls wir sie künftig einsetzen, geschieht das nur mit Ihrer Einwilligung. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ am Seitenende ändern.",
+    "policy": "Cookie-Richtlinie lesen",
+    "categories": "Kategorien",
+    "necessary": "Notwendig",
+    "necessaryText": "Speichert Ihre Wahl und Ihr Design auf diesem Gerät. Immer aktiv.",
+    "analytics": "Analyse",
+    "analyticsText": "Hilft uns zu verstehen, welche Seiten gelesen werden.",
+    "marketing": "Marketing",
+    "marketingText": "Erlaubt Werbung auf anderen Websites, die zu Ihren Interessen passt.",
+    "accept": "Alle akzeptieren",
+    "reject": "Alle ablehnen",
+    "settings": "Einstellungen",
+    "save": "Auswahl speichern"
+  },
+  "sitemap": {
+    "total": {
+      "one": "{count} Seite auf Deutsch",
+      "other": "{count} Seiten auf Deutsch"
+    },
+    "count": {
+      "one": "{count} Seite",
+      "other": "{count} Seiten"
+    }
+  },
+  "notFound": {
+    "eyebrow": "Fehler 404",
+    "title": "Diese Seite gibt es nicht",
+    "text": "Vielleicht wurde sie verschoben, vielleicht hat sich ein Tippfehler eingeschlichen. Von der Startseite oder der Sitemap aus finden Sie weiter.",
+    "home": "Zur Startseite",
+    "map": "Zur Sitemap"
+  },
+  "redirect": {
+    "title": "Weiter zu AtonotA",
+    "text": "Sie werden zur deutschen Startseite weitergeleitet.",
+    "link": "Zur deutschen Startseite"
+  }
+}

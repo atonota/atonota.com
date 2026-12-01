@@ -1,0 +1,428 @@
+id: approach
+type: page
+owner: holding-team
+image: head-approach
+sections:
+  - { id: intro, type: statement }
+  - id: convictions
+    type: pillars
+    items:
+      - { id: conv-open, icon: code }
+      - { id: conv-sovereign, icon: shield }
+      - { id: conv-patient, icon: growth }
+      - { id: conv-trust, icon: key }
+  - { id: criteria, type: table, demo: true }
+  - id: process
+    type: steps
+    demo: true
+    items:
+      - { id: step-conversation }
+      - { id: step-deepen }
+      - { id: step-review }
+      - { id: step-terms }
+      - { id: step-closing }
+  - id: sectors
+    type: tabs
+    items:
+      - { id: sector-platforms }
+      - { id: sector-identity }
+      - { id: sector-data }
+      - { id: sector-vertical }
+  - id: cio-quote
+    type: quote
+    demo: true
+    person: Murat Karaaslan
+    photo: portrait-murat-karaaslan
+  - id: founder-faq
+    type: faq
+    demo: true
+    items:
+      - { id: faq-revenue }
+      - { id: faq-duration }
+      - { id: faq-open-source }
+      - { id: faq-control }
+      - { id: faq-coinvest }
+      - { id: faq-materials }
+  - { id: cta, type: cta, target: contact, intent: founder }
+translations:
+  de-DE:
+    status: published
+    title: Unser Investmentansatz
+    summary: Wir investieren in wenige offene Softwareunternehmen aus Europa, mit Kapital für viele Jahre und einem klaren Bild davon, was wir suchen und was nicht.
+    texts:
+      intro:
+        title: Wenige Wetten, aber mit ganzem Herzen
+        lead: Ein Wagniskapitalfonds braucht zehn Versuche, damit einer gelingt. Wir brauchen zehn Jahre, damit eines gelingt, und geben ihm diese Zeit.
+        md: |
+          Unser Geschäftsmodell ist bewusst unspektakulär. Wir suchen Unternehmen, die Software für andere Unternehmen bauen, offen, prüfbar und in Europa betrieben. Wir beteiligen uns mit einer Mehrheit oder einer starken Minderheit, und dann bleiben wir. Kein Fonds läuft aus, kein Verkaufsprozess ist eingeplant.
+
+          Das verändert die Gespräche. Wer weiß, dass sein Investor in fünf Jahren nicht verkaufen muss, baut anders. Er investiert in Dokumentation, die erst in drei Jahren gelesen wird. In Sicherheit, die kein Kunde auf der Rechnung sieht. In Menschen, die erst lernen müssen, bevor sie liefern.
+
+          Unsere beiden ersten Beteiligungen zeigen, was wir meinen. [{{corecore}}](/~portfolio/corecore) baut das Fundament, auf dem Geschäftsanwendungen laufen, [{{idpass}}](/~portfolio/idp-pass) bewacht die Tür davor. Zusammen bilden sie eine kleine, aber stimmige Antwort auf die Frage, wie europäische Unternehmenssoftware aussehen sollte.
+      convictions:
+        title: Vier Überzeugungen, ausführlich erklärt
+        text: Jede dieser Überzeugungen hat uns schon ein verlockendes Angebot gekostet. Genau daran erkennen wir, dass sie ernst gemeint sind.
+      conv-open:
+        title: Offenheit ist ein Wettbewerbsvorteil
+        text: Offener Quellcode ist kein Geschenk an die Konkurrenz, sondern ein Versprechen an die Kundschaft. Wer jede Zeile lesen darf, muss nicht blind vertrauen. Eine Einkaufsabteilung, die den Code prüfen lässt, unterschreibt schneller und bleibt länger. Und ein Unternehmen, das jederzeit gehen könnte, bleibt am liebsten.
+      conv-sovereign:
+        title: Europäische Daten gehören nach Europa
+        text: DSGVO und KVKK sind für uns kein Hindernis, sondern ein Bauplan. Wir fördern Software, die in europäischen Rechenzentren läuft, deren Datenflüsse sich auf einer Seite erklären lassen und deren Betreiber weiß, wo jede Sicherung liegt.
+      conv-patient:
+        title: Geduld ist eine Strategie
+        text: Gute Unternehmenssoftware braucht Jahre, bis sie das Vertrauen großer Kunden verdient. Wir planen mit zwölf Jahren und mehr und halten Kapital für spätere Runden bereit, damit niemand in einem schwachen Jahr zu schlechten Bedingungen verkaufen muss.
+      conv-trust:
+        title: Sicherheit beginnt bei der Anmeldung
+        text: Die meisten Sicherheitsvorfälle beginnen nicht mit raffiniertem Code, sondern mit einer geliehenen Identität. Deshalb prüfen wir bei jeder Beteiligung zuerst, wer sich wie anmeldet und wer was tun darf. Angemeldet sein heißt noch lange nicht, handeln zu dürfen.
+      criteria:
+        title: Was wir suchen
+        text: Klare Kriterien sparen allen Beteiligten Zeit. Wenn Ihr Unternehmen nicht passt, sagen wir es Ihnen in der ersten Woche.
+        caption: Investitionskriterien der {{company}}
+        head: [Kriterium, Was wir suchen, Was wir anderen überlassen]
+        rows:
+          - ["Phase", "Vom funktionierenden Prototyp bis zur Series B", "Ideen ohne Code und späte Runden kurz vor dem Börsengang"]
+          - ["Erstinvestment", "2–15 Mio. Euro", "Kleine Tickets für Business Angels, große Übernahmen für Private Equity"]
+          - ["Folgefinanzierung", "Eine Reserve mindestens in Höhe des Erstinvestments", "Runden, bei denen wir nicht mitziehen könnten"]
+          - ["Sektoren", "Business-Software-Plattformen, Identität und Sicherheit, Dateninfrastruktur, vertikales SaaS für den Mittelstand", "Konsumenten-Apps, Krypto, Werbetechnologie und Hardware"]
+          - ["Regionen", "Deutschland, Österreich, Schweiz, Türkei, Vereinigtes Königreich und die übrige EU", "Modelle, die Kundendaten außerhalb Europas verarbeiten müssen"]
+          - ["Beteiligungshöhe", "Mehrheit oder starke Minderheit ab 25 Prozent", "Splitterbeteiligungen ohne Stimme"]
+          - ["Rolle im Gremium", "Ein Sitz im Beirat oder Aufsichtsrat, die Geschäftsführung bleibt beim Gründerteam", "Das operative Tagesgeschäft"]
+          - ["Lizenz und Technik", "Offener Quellcode oder ein glaubwürdiger Weg dorthin, eine prüfbare Architektur", "Geschlossene Systeme, die Kundendaten festhalten"]
+          - ["Horizont", "Zwölf Jahre und mehr, ohne vorab geplanten Ausstieg", "Pläne, die auf einen schnellen Verkauf zugeschnitten sind"]
+        note: Richtwerte, keine Zusage. Über jede Beteiligung entscheidet der Vorstand, ab 10 Mio. Euro mit Zustimmung des Aufsichtsrats.
+      process:
+        title: Vom Erstgespräch zur Beteiligung
+        text: Fünf Schritte in fester Reihenfolge. Sie wissen an jedem Punkt, wo Sie stehen und was als Nächstes kommt.
+      step-conversation:
+        title: Ein erstes Gespräch
+        text: Eine Stunde, kein Pitch Deck nötig. Wir wollen verstehen, welches Problem Sie lösen und warum gerade Sie es lösen sollten.
+      step-deepen:
+        title: Einander kennenlernen
+        text: Zwei bis drei Arbeitstreffen mit dem ganzen Gründerteam. Wir sprechen mit Kundinnen, sehen uns das Produkt an und Sie lernen unser Team kennen.
+      step-review:
+        title: Gründliche Prüfung
+        text: Unsere Fachleute lesen Code, Architektur, Verträge und Zahlen. Den Prüfbericht erhalten Sie vollständig, auch wenn wir am Ende absagen.
+      step-terms:
+        title: Faire Bedingungen
+        text: Ein kurzes Term Sheet in verständlicher Sprache. Der Vorstand entscheidet, große Beteiligungen bestätigt der Aufsichtsrat.
+      step-closing:
+        title: Vollzug und Aufbruch
+        text: Nach der Unterschrift beginnt die eigentliche Arbeit. Gemeinsam legen wir die Prioritäten der ersten 100 Tage fest.
+      sectors:
+        title: Wo wir genauer hinsehen
+        text: Vier Felder, in denen offene Software einen besonders großen Unterschied macht.
+      sector-platforms:
+        title: Plattformen
+        md: |
+          **Business-Software-Plattformen** sind die Fundamente, auf denen andere Anwendungen bauen. Wer hier ein offenes Angebot macht, verändert einen ganzen Markt.
+
+          Unser Beispiel ist {{corecore}}: ein quelloffenes SaaS-SDK mit Headless Panel auf Basis von Frappe. Jeder Mandant erhält eine eigene Frappe-Site und eine eigene Datenbank. Die Server stehen bei Hetzner in Deutschland.
+
+          Wir suchen weitere Teams, die Werkzeuge für Entwickler und Betreiber von Geschäftssoftware bauen, etwa für Mandantenverwaltung, Abrechnung oder Bereitstellung.
+      sector-identity:
+        title: Identität
+        md: |
+          **Identität und Sicherheit** entscheiden darüber, ob eine Geschäftsanwendung Vertrauen verdient. Die schwächste Stelle ist fast immer die Anmeldung.
+
+          Unser Beispiel ist {{idpass}}: eine Anmeldung auf Basis von Keycloak mit passwortlosem Zugang, zusätzlicher Prüfung bei heiklen Aktionen und Firmenanmeldung für B2B-SaaS. Eine E-Mail-Adresse allein verbindet bei {{idpass}} niemals zwei Konten.
+
+          Wir interessieren uns für Berechtigungen, Prüfprotokolle, Schlüsselverwaltung und alles, was Angreifern das Leben schwer macht, ohne Nutzern das Leben schwer zu machen.
+      sector-data:
+        title: Dateninfrastruktur
+        md: |
+          **Dateninfrastruktur** ist das Leitungsnetz unter jeder Software. Sicherungen, Replikation, Beobachtbarkeit und offene Datenformate sind wenig glamourös und doch unverzichtbar.
+
+          Hier haben wir noch keine Beteiligung. Wir suchen Teams, die europäischen Unternehmen helfen, ihre Daten verlässlich und nachvollziehbar zu speichern, zu bewegen und wieder mitzunehmen.
+
+          Besonders gefallen uns Lösungen, die mit offenen Standards arbeiten und sich in einer Stunde erklären lassen.
+      sector-vertical:
+        title: Vertikales SaaS
+        md: |
+          **Vertikales SaaS für den Mittelstand** löst die Probleme einer Branche gründlicher, als es eine allgemeine Lösung je könnte. Handwerk, Logistik, Lebensmittel, Verwaltung im Gesundheitswesen.
+
+          Ein erstes Beispiel entsteht gerade im eigenen Haus: HRMS TR, eine Personalsoftware für die Türkei, die als erste Anwendung auf {{corecore}} entwickelt wird. Sie ist noch in Arbeit.
+
+          Wir suchen Gründerinnen und Gründer, die ihre Branche von innen kennen und die Abkürzungen der Kunden nicht erst nachschlagen müssen.
+      cio-quote:
+        label: Stimme des Investmentchefs
+        quote: Das wichtigste Werkzeug in unserer Prüfung ist nicht die Tabellenkalkulation, sondern die Frage, was ein Team tut, wenn niemand zusieht. Offener Code beantwortet sie erstaunlich gut.
+        role: Chief Investment Officer, {{holding}}
+      founder-faq:
+        title: Fragen von Gründerinnen und Gründern
+        text: Die Fragen, die uns am häufigsten gestellt werden, mit ehrlichen Antworten.
+      faq-revenue:
+        title: Müssen wir schon Umsatz machen?
+        text: Nein. Wir brauchen ein funktionierendes Produkt und erste Menschen, die es ernsthaft nutzen oder erproben. Umsatz ist willkommen, aber kein Eintrittsbillett. Auch {{corecore}} war bei unserer Beteiligung noch nicht live.
+      faq-duration:
+        title: Wie lange dauert es bis zur Zusage?
+        text: Vom ersten Gespräch bis zur Unterschrift vergehen meist acht bis zwölf Wochen. Wenn wir früh merken, dass es nicht passt, sagen wir es Ihnen in der ersten Woche.
+      faq-open-source:
+        title: Müssen wir unseren Code offenlegen?
+        text: Nicht sofort. Wir erwarten einen glaubwürdigen Weg zu offenem Quellcode für den Kern des Produkts. Wann und unter welcher Lizenz, entscheiden wir gemeinsam mit Ihnen.
+      faq-control:
+        title: Wer führt das Unternehmen nach der Beteiligung?
+        text: Sie. Wir übernehmen einen Sitz im Beirat oder Aufsichtsrat und stimmen über große Entscheidungen mit ab. Das Tagesgeschäft, die Produktstrategie und die Einstellungen bleiben beim Gründerteam.
+      faq-coinvest:
+        title: Investieren Sie allein oder mit anderen?
+        text: Wir führen jede Runde und laden oft Co-Investoren ein, die etwas Besonderes mitbringen, etwa Branchenkenntnis oder Zugang zu einem Markt. Sieben Co-Investoren begleiten uns bereits.
+      faq-materials:
+        title: Was sollen wir zum ersten Gespräch mitbringen?
+        text: Neugier und ein paar ehrliche Zahlen. Ein Pitch Deck ist nicht nötig. Schreiben Sie uns über das Kontaktformular oder an {{email}}, wir antworten persönlich.
+      cta:
+        title: Erzählen Sie uns, woran Sie bauen
+        text: Am besten schon, bevor die erste Folie fertig ist. Wir antworten meist innerhalb einer Woche.
+        button: Gespräch anfragen
+  en-GB:
+    status: published
+    title: Our investment approach
+    summary: We invest in a few open European software companies, with capital for many years and a clear view of what we look for and what we do not.
+    texts:
+      intro:
+        title: Few bets, placed wholeheartedly
+        lead: A venture fund needs ten attempts for one to succeed. We need ten years for one to succeed, and we give it that time.
+        md: |
+          Our business model is deliberately unspectacular. We look for companies that build software for other companies, open, auditable and run in Europe. We take a majority or a strong minority stake, and then we stay. No fund winds down, no sale is pencilled in.
+
+          That changes the conversation. Founders who know their investor need not sell in five years build differently. They invest in documentation that will only be read in three years' time. In security that no customer sees on the invoice. In people who need to learn before they can deliver.
+
+          Our first two investments show what we mean. [{{corecore}}](/~portfolio/corecore) builds the foundation that business applications run on, and [{{idpass}}](/~portfolio/idp-pass) guards the door in front of it. Together they form a small but coherent answer to the question of what European business software should look like.
+      convictions:
+        title: Four convictions, explained in full
+        text: Each of these convictions has already cost us a tempting offer. That is how we know we mean them.
+      conv-open:
+        title: Openness is a competitive advantage
+        text: Open source code is not a gift to the competition but a promise to customers. Those who may read every line need not trust blindly. A procurement team that can have the code audited signs sooner and stays longer. And a customer who could leave at any time tends to stay.
+      conv-sovereign:
+        title: European data belongs in Europe
+        text: To us, GDPR and KVKK are a blueprint, not a hurdle. We back software that runs in European data centres, whose data flows can be explained on a single page and whose operators know where every backup lives.
+      conv-patient:
+        title: Patience is a strategy
+        text: Good business software takes years to earn the trust of large customers. We plan for twelve years and more, and hold capital in reserve for later rounds, so that nobody is forced to sell on poor terms in a weak year.
+      conv-trust:
+        title: Security begins at sign-in
+        text: Most security incidents do not begin with clever code but with a borrowed identity. So in every investment we first examine who signs in, how, and who may do what. Being signed in is not the same as being allowed to act.
+      criteria:
+        title: What we look for
+        text: Clear criteria save everyone time. If your company is not a fit, we will tell you within the first week.
+        caption: Investment criteria of {{company}}
+        head: [Criterion, What we look for, What we leave to others]
+        rows:
+          - ["Stage", "From a working prototype to Series B", "Ideas without code, and late rounds shortly before an IPO"]
+          - ["First ticket", "EUR 2–15 million", "Small cheques for business angels, large buyouts for private equity"]
+          - ["Follow-on capacity", "A reserve at least as large as the first ticket", "Rounds in which we could not follow our money"]
+          - ["Sectors", "Business software platforms, identity and security, data infrastructure, vertical SaaS for the German Mittelstand", "Consumer apps, crypto, advertising technology and hardware"]
+          - ["Regions", "Germany, Austria, Switzerland, Türkiye, the United Kingdom and the rest of the EU", "Models that must process customer data outside Europe"]
+          - ["Ownership", "A majority or a strong minority from 25 per cent", "Token stakes without a vote"]
+          - ["Board role", "A seat on the advisory or supervisory board, while management stays with the founders", "Day-to-day operations"]
+          - ["Licence and technology", "Open source code or a credible path to it, and an auditable architecture", "Closed systems that hold customer data hostage"]
+          - ["Horizon", "Twelve years and more, with no exit planned in advance", "Plans tailored to a quick sale"]
+        note: Guidelines, not a commitment. The executive board decides on every investment, with supervisory board approval from EUR 10 million.
+      process:
+        title: From first conversation to investment
+        text: Five steps in a fixed order. At every point you know where you stand and what comes next.
+      step-conversation:
+        title: A first conversation
+        text: One hour, no pitch deck required. We want to understand which problem you solve and why you are the people to solve it.
+      step-deepen:
+        title: Getting to know each other
+        text: Two or three working sessions with the whole founding team. We talk to customers, look at the product, and you meet our team.
+      step-review:
+        title: Thorough review
+        text: Our specialists read code, architecture, contracts and accounts. You receive the full review report, even if we decline in the end.
+      step-terms:
+        title: Fair terms
+        text: A short term sheet in plain language. The executive board decides, and the supervisory board confirms larger investments.
+      step-closing:
+        title: Completion and departure
+        text: After signing, the real work begins. Together we set the priorities for the first 100 days.
+      sectors:
+        title: Where we look more closely
+        text: Four fields in which open software makes a particularly large difference.
+      sector-platforms:
+        title: Platforms
+        md: |
+          **Business software platforms** are the foundations on which other applications are built. An open offer here can change an entire market.
+
+          Our example is {{corecore}}: an open-source SaaS SDK with a headless panel built on Frappe. Each tenant gets its own Frappe site and its own database. The servers are at Hetzner in Germany.
+
+          We are looking for more teams who build tools for the developers and operators of business software, for tenant management, billing or provisioning, for instance.
+      sector-identity:
+        title: Identity
+        md: |
+          **Identity and security** decide whether a business application deserves trust. The weakest point is almost always the sign-in.
+
+          Our example is {{idpass}}: a Keycloak-based sign-in with passwordless access, step-up verification for sensitive actions and company-enforced sign-in for B2B SaaS. At {{idpass}}, an e-mail address alone never links two accounts.
+
+          We are interested in permissions, audit trails, key management and anything that makes life hard for attackers without making it hard for users.
+      sector-data:
+        title: Data infrastructure
+        md: |
+          **Data infrastructure** is the plumbing beneath every piece of software. Backups, replication, observability and open data formats are hardly glamorous, yet indispensable.
+
+          We have no investment here yet. We are looking for teams who help European companies store, move and take their data with them, reliably and traceably.
+
+          We are particularly fond of solutions that rely on open standards and can be explained in an hour.
+      sector-vertical:
+        title: Vertical SaaS
+        md: |
+          **Vertical SaaS for the Mittelstand**, Germany's backbone of mid-sized firms, solves the problems of one industry more thoroughly than any general solution could. Trades, logistics, food, healthcare administration.
+
+          A first example is taking shape within our own family: HRMS TR, HR software for Türkiye, is being built as the first application on {{corecore}}. It is still in development.
+
+          We are looking for founders who know their industry from the inside and never have to look up their customers' acronyms.
+      cio-quote:
+        label: A word from our chief investment officer
+        quote: The most important tool in our review is not the spreadsheet. It is the question of what a team does when nobody is watching. Open code answers it remarkably well.
+        role: Chief Investment Officer, {{holding}}
+      founder-faq:
+        title: Questions from founders
+        text: The questions we are asked most often, with honest answers.
+      faq-revenue:
+        title: Do we need revenue already?
+        text: No. We need a working product and the first people who use or trial it in earnest. Revenue is welcome, but it is not an entry ticket. {{corecore}} was not live yet when we invested either.
+      faq-duration:
+        title: How long does it take to get a decision?
+        text: From the first conversation to signing usually takes eight to twelve weeks. If we realise early that it is not a fit, we tell you within the first week.
+      faq-open-source:
+        title: Do we have to open our code?
+        text: Not straight away. We expect a credible path to open source code for the core of the product. When, and under which licence, we decide together with you.
+      faq-control:
+        title: Who runs the company after the investment?
+        text: You do. We take a seat on the advisory or supervisory board and vote on major decisions. Day-to-day business, product strategy and hiring stay with the founding team.
+      faq-coinvest:
+        title: Do you invest alone or with others?
+        text: We lead every round and often invite co-investors who bring something special, such as industry knowledge or access to a market. Seven co-investors already work alongside us.
+      faq-materials:
+        title: What should we bring to the first conversation?
+        text: Curiosity and a few honest figures. A pitch deck is not necessary. Write to us through the contact form or at {{email}}, and we will reply in person.
+      cta:
+        title: Tell us what you are building
+        text: Ideally before the first slide is finished. We usually reply within a week.
+        button: Request a conversation
+  tr-TR:
+    status: published
+    title: Yatırım yaklaşımımız
+    summary: Avrupa'daki az sayıda açık yazılım şirketine, uzun yıllara yetecek sermayeyle ve neyi arayıp neyi aramadığımızı açıkça bilerek yatırım yapıyoruz.
+    texts:
+      intro:
+        title: Az sayıda bahis, ama bütün kalbimizle
+        lead: Bir girişim sermayesi fonu, birinin tutması için on deneme yapar. Bizim ise birinin tutması için on yıla ihtiyacımız var ve o zamanı tanıyoruz.
+        md: |
+          İş modelimiz bilerek gösterişsizdir. Başka şirketler için yazılım geliştiren, açık, denetlenebilir ve Avrupa'da işletilen şirketleri ararız. Çoğunluk payı ya da güçlü bir azınlık payı alırız ve sonra kalırız. Vadesi dolan bir fon da, takvime yazılmış bir satış da yoktur.
+
+          Bu, konuşmaların doğasını değiştirir. Yatırımcısının beş yıl içinde satmak zorunda olmadığını bilen kurucu, farklı inşa eder. Ancak üç yıl sonra okunacak belgelere yatırım yapar. Hiçbir müşterinin faturada görmediği güvenliğe yatırım yapar. Üretmeden önce öğrenmesi gereken insanlara yatırım yapar.
+
+          İlk iki yatırımımız ne demek istediğimizi gösteriyor. [{{corecore}}](/~portfolio/corecore), iş uygulamalarının üzerinde çalıştığı temeli inşa ediyor. [{{idpass}}](/~portfolio/idp-pass) ise bu temelin kapısını bekliyor. İkisi birlikte, Avrupa kurumsal yazılımının nasıl olması gerektiği sorusuna küçük ama tutarlı bir cevap oluşturuyor.
+      convictions:
+        title: Dört inanç, ayrıntılarıyla
+        text: Bu inançların her biri bize şimdiden cazip bir teklife mal oldu. Ciddi olduğumuzu tam da buradan anlıyoruz.
+      conv-open:
+        title: Açıklık bir rekabet üstünlüğüdür
+        text: Açık kaynak kod, rakibe verilmiş bir hediye değil, müşteriye verilmiş bir sözdür. Her satırı okuyabilen kişi körü körüne güvenmek zorunda kalmaz. Kodu denetletebilen bir satın alma ekibi daha hızlı imzalar ve daha uzun kalır. İstediği an gidebilecek bir müşteri de çoğu zaman kalmayı seçer.
+      conv-sovereign:
+        title: Avrupa'nın verisi Avrupa'da kalmalı
+        text: GDPR ve KVKK bizim için bir engel değil, bir yapı planıdır. Avrupa'daki veri merkezlerinde çalışan, veri akışları tek sayfada anlatılabilen ve her yedeğin nerede durduğunu bilen ekiplerin yazılımlarını destekleriz.
+      conv-patient:
+        title: Sabır da bir stratejidir
+        text: İyi bir kurumsal yazılımın büyük müşterilerin güvenini kazanması yıllar alır. On iki yıl ve ötesi için plan yapar, sonraki turlar için sermaye ayırırız. Böylece kimse zayıf bir yılda kötü koşullarla satmak zorunda kalmaz.
+      conv-trust:
+        title: Güvenlik girişte başlar
+        text: Güvenlik olaylarının çoğu usta işi bir kodla değil, ödünç alınmış bir kimlikle başlar. Bu yüzden her yatırımda önce kimin nasıl giriş yaptığına ve kimin neyi yapabileceğine bakarız. Giriş yapmış olmak, işlem yapma izni anlamına gelmez.
+      criteria:
+        title: Neler arıyoruz
+        text: Açık kriterler herkesin zamanını korur. Şirketiniz bize uymuyorsa bunu ilk hafta içinde söyleriz.
+        caption: "{{company}} yatırım kriterleri"
+        head: [Kriter, Aradığımız, Başkalarına bıraktığımız]
+        rows:
+          - ["Aşama", "Çalışan bir prototipten B serisine kadar", "Kodu olmayan fikirler ve halka arzın hemen öncesindeki geç turlar"]
+          - ["İlk yatırım", "2–15 milyon Euro", "Melek yatırımcılara küçük biletler, özel sermaye fonlarına büyük satın almalar"]
+          - ["Ek yatırım kapasitesi", "En az ilk yatırım kadar bir rezerv", "Arkasından gelemeyeceğimiz turlar"]
+          - ["Sektörler", "İş yazılımı platformları, kimlik ve güvenlik, veri altyapısı, Alman Mittelstand şirketleri için dikey SaaS", "Tüketici uygulamaları, kripto, reklam teknolojisi ve donanım"]
+          - ["Bölgeler", "Almanya, Avusturya, İsviçre, Türkiye, Birleşik Krallık ve AB'nin geri kalanı", "Müşteri verisini Avrupa dışında işlemek zorunda olan modeller"]
+          - ["Pay oranı", "Çoğunluk ya da yüzde 25'ten başlayan güçlü bir azınlık", "Oy hakkı olmayan küçük paylar"]
+          - ["Kuruldaki rol", "Danışma ya da denetim kurulunda bir koltuk, yönetim kurucu ekipte kalır", "Günlük operasyon"]
+          - ["Lisans ve teknoloji", "Açık kaynak kod ya da oraya giden inandırıcı bir yol, denetlenebilir bir mimari", "Müşteri verisini rehin tutan kapalı sistemler"]
+          - ["Ufuk", "On iki yıl ve ötesi, önceden planlanmış bir çıkış olmadan", "Hızlı bir satışa göre biçilmiş planlar"]
+        note: Bunlar yol gösterici değerlerdir, taahhüt değildir. Her yatırıma icra kurulu karar verir. 10 milyon Euro'dan itibaren denetim kurulunun onayı gerekir.
+      process:
+        title: İlk görüşmeden ortaklığa
+        text: Sabit sırayla ilerleyen beş adım. Her noktada nerede durduğunuzu ve sırada ne olduğunu bilirsiniz.
+      step-conversation:
+        title: İlk görüşme
+        text: Bir saat sürer, sunum dosyası gerekmez. Hangi sorunu çözdüğünüzü ve bu sorunu neden sizin çözmeniz gerektiğini anlamak isteriz.
+      step-deepen:
+        title: Birbirimizi tanımak
+        text: Kurucu ekibin tamamıyla iki ya da üç çalışma toplantısı yaparız. Müşterilerle konuşur, ürünü inceleriz. Siz de ekibimizi tanırsınız.
+      step-review:
+        title: Titiz inceleme
+        text: Uzmanlarımız kodu, mimariyi, sözleşmeleri ve rakamları okur. Sonunda hayır desek bile inceleme raporunun tamamını size veririz.
+      step-terms:
+        title: Adil koşullar
+        text: Anlaşılır bir dille yazılmış kısa bir ön protokol hazırlarız. İcra kurulu karar verir, büyük yatırımları denetim kurulu onaylar.
+      step-closing:
+        title: Kapanış ve yola çıkış
+        text: İmzadan sonra asıl iş başlar. İlk 100 günün önceliklerini birlikte belirleriz.
+      sectors:
+        title: Daha yakından baktığımız alanlar
+        text: Açık yazılımın özellikle büyük fark yarattığı dört alan.
+      sector-platforms:
+        title: Platformlar
+        md: |
+          **İş yazılımı platformları**, başka uygulamaların üzerine kurulduğu temellerdir. Burada açık bir teklif sunan, bütün bir pazarı değiştirebilir.
+
+          Örneğimiz {{corecore}}: Frappe üzerine kurulu, headless panele sahip açık kaynak bir SaaS SDK. Her kiracı kendi Frappe sitesini ve kendi veritabanını alır. Sunucular Almanya'da, Hetzner'dedir.
+
+          İş yazılımı geliştiren ve işleten ekipler için araç üreten yeni takımlar arıyoruz. Örneğin kiracı yönetimi, faturalama ya da kurulum alanlarında.
+      sector-identity:
+        title: Kimlik
+        md: |
+          **Kimlik ve güvenlik**, bir iş uygulamasının güveni hak edip etmediğini belirler. En zayıf nokta neredeyse her zaman giriştir.
+
+          Örneğimiz {{idpass}}: Keycloak tabanlı, parolasız erişim, hassas işlemlerde ek doğrulama ve B2B SaaS için şirket zorunlu giriş sunan bir giriş ürünü. {{idpass}}'te bir e-posta adresi tek başına iki hesabı asla birleştirmez.
+
+          Yetkiler, denetim kayıtları, anahtar yönetimi ve kullanıcıyı yormadan saldırganın işini zorlaştıran her şey ilgimizi çekiyor.
+      sector-data:
+        title: Veri altyapısı
+        md: |
+          **Veri altyapısı**, her yazılımın altındaki tesisattır. Yedekler, çoğaltma, gözlemlenebilirlik ve açık veri biçimleri pek göz alıcı değildir, ama vazgeçilmezdir.
+
+          Bu alanda henüz bir yatırımımız yok. Avrupalı şirketlerin verilerini güvenilir ve izlenebilir biçimde saklamasına, taşımasına ve gerektiğinde yanında götürmesine yardım eden ekipler arıyoruz.
+
+          Açık standartlarla çalışan ve bir saatte anlatılabilen çözümleri özellikle seviyoruz.
+      sector-vertical:
+        title: Dikey SaaS
+        md: |
+          **Mittelstand için dikey SaaS**, yani Almanya'nın omurgasını oluşturan orta ölçekli şirketlere yönelik yazılım, bir sektörün sorunlarını genel bir çözümün asla yapamayacağı kadar derinden çözer. Zanaat, lojistik, gıda, sağlık yönetimi gibi.
+
+          İlk örnek kendi çatımız altında şekilleniyor: Türkiye için bir insan kaynakları yazılımı olan HRMS TR, {{corecore}} üzerinde geliştirilen ilk uygulama. Hâlâ geliştirme aşamasında.
+
+          Sektörünü içeriden tanıyan, müşterilerinin kısaltmalarını sözlükte aramak zorunda kalmayan kurucular arıyoruz.
+      cio-quote:
+        label: Yatırım direktörümüzden
+        quote: İncelememizdeki en önemli araç hesap tablosu değil. Bir ekibin kimse bakmıyorken ne yaptığı sorusu. Açık kod bu soruyu şaşırtıcı derecede iyi yanıtlıyor.
+        role: Yatırım Direktörü, {{holding}}
+      founder-faq:
+        title: Kuruculardan gelen sorular
+        text: Bize en sık sorulan sorular ve dürüst cevapları.
+      faq-revenue:
+        title: Gelirimizin olması gerekiyor mu?
+        text: Hayır. Çalışan bir ürüne ve onu ciddi biçimde kullanan ya da deneyen ilk insanlara ihtiyacımız var. Gelir memnuniyetle karşılanır, ama giriş bileti değildir. Yatırım yaptığımızda {{corecore}} da henüz yayında değildi.
+      faq-duration:
+        title: Karar ne kadar sürer?
+        text: İlk görüşmeden imzaya kadar genellikle sekiz ila on iki hafta geçer. Uyuşmadığımızı erkenden fark edersek bunu ilk hafta içinde söyleriz.
+      faq-open-source:
+        title: Kodumuzu açmak zorunda mıyız?
+        text: Hemen değil. Ürünün çekirdeği için açık kaynağa giden inandırıcı bir yol bekleriz. Ne zaman ve hangi lisansla olacağına sizinle birlikte karar veririz.
+      faq-control:
+        title: Yatırımdan sonra şirketi kim yönetir?
+        text: Siz. Biz danışma ya da denetim kurulunda bir koltuk alır, büyük kararlarda oy kullanırız. Günlük iş, ürün stratejisi ve işe alımlar kurucu ekipte kalır.
+      faq-coinvest:
+        title: Tek başınıza mı, başkalarıyla mı yatırım yaparsınız?
+        text: Her tura biz liderlik ederiz ve sektör bilgisi ya da bir pazara erişim gibi özel bir katkı getiren ortak yatırımcıları sık sık davet ederiz. Şu anda yedi ortak yatırımcı yanımızda.
+      faq-materials:
+        title: İlk görüşmeye ne getirmeliyiz?
+        text: Merak ve birkaç dürüst rakam. Sunum dosyası gerekmez. Bize iletişim formundan ya da {{email}} adresinden yazın, bizzat yanıt veririz.
+      cta:
+        title: Ne inşa ettiğinizi bize anlatın
+        text: Tercihen ilk sunum sayfası hazır olmadan. Genellikle bir hafta içinde yanıt veririz.
+        button: Görüşme isteyin

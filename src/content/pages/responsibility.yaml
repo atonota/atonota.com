@@ -1,0 +1,302 @@
+id: responsibility
+type: page
+owner: holding-team
+image: head-responsibility
+sections:
+  - { id: intro, type: statement }
+  - id: kpis
+    type: stats
+    band: ink
+    demo: true
+    items:
+      - { id: kpi-renewable, value: 100, unit: percent }
+      - { id: kpi-women, value: 42, unit: percent }
+      - { id: kpi-training, value: 38 }
+      - { id: kpi-policy, value: 100, unit: percent }
+  - id: pillars
+    type: pillars
+    items:
+      - { id: esg-environment, icon: leaf }
+      - { id: esg-social, icon: people }
+      - { id: esg-governance, icon: scale }
+      - { id: esg-open, icon: code }
+  - { id: climate, type: split, photo: resp-climate }
+  - { id: community, type: split, photo: resp-community, reverse: true, demo: true }
+  - { id: targets, type: table, demo: true }
+  - id: more
+    type: cards
+    items:
+      - { id: card-esg-report, target: "/~reports/esg-report-2025", photo: report-esg }
+      - { id: card-governance, target: "/~page/governance", photo: head-governance }
+  - { id: cta, type: cta, target: contact, intent: general }
+translations:
+  de-DE:
+    status: published
+    title: Verantwortung, die man nachprüfen kann
+    summary: Wie {{holding}} über Klima, Menschen und gute Führung denkt, welche Ziele wir uns für 2027 gesetzt haben und wo wir heute ehrlicherweise stehen.
+    texts:
+      intro:
+        title: Langfristig investieren heißt, an die Folgen zu denken
+        lead: Wer zwölf Jahre bleiben will, kann die Rechnung nicht an die nächste Generation weiterreichen. Er sitzt selbst noch am Tisch, wenn sie kommt.
+        md: |
+          Nachhaltigkeit ist für uns kein Kapitel im Geschäftsbericht, sondern eine Frage der Geduld. Ein Unternehmen, das seine Mitarbeitenden verschleißt, seine Kundendaten leichtfertig behandelt oder Energie verschwendet, wird irgendwann teuer. Wir wollen diese Rechnung gar nicht erst entstehen lassen.
+
+          Unsere Portfoliounternehmen sind klein, und wir übertreiben nicht, was sie bewirken können. Aber Software ist ein Hebel. Was in {{corecore}} als Standard eingebaut ist, nutzen später alle Kunden. Was {{idpass}} bei der Anmeldung schützt, schützt jeden, der sich anmeldet.
+
+          Deshalb setzen wir uns messbare Ziele, berichten jedes Jahr darüber und sagen auch, wo wir sie verfehlen. Die Einzelheiten stehen in unserem [Nachhaltigkeitsbericht 2025](/~reports/esg-report-2025).
+      kpis:
+        title: Wo wir heute stehen
+        text: Vier Kennzahlen aus unserem Nachhaltigkeitsbericht, ohne Schönfärberei.
+        note: Stand 30. September 2026, ungeprüft. Der Stromanteil beruht auf Angaben der Hosting-Anbieter und ist nicht unabhängig zertifiziert.
+      kpi-renewable:
+        title: Strom aus erneuerbaren Quellen im Hosting
+        text: laut Angaben der Rechenzentrumsbetreiber
+      kpi-women:
+        title: Frauen in Führungsrollen
+        text: in Holding und Portfoliounternehmen
+      kpi-training:
+        title: Weiterbildungsstunden pro Kopf
+        text: im Jahr 2026 bisher
+      kpi-policy:
+        title: Portfoliounternehmen mit ESG-Richtlinie
+        text: beide Unternehmen, seit dem ersten Jahr
+      pillars:
+        title: Vier Felder unserer Verantwortung
+        text: Die klassischen drei Buchstaben und ein vierter, der für Softwareunternehmen besonders zählt.
+      esg-environment:
+        title: Umwelt
+        text: Rechenzentren in Europa, sparsame Architekturen und Reisen, die sich lohnen. Wir messen den Energiebedarf unserer Unternehmen und wollen ihn senken, bevor wir ihn ausgleichen.
+      esg-social:
+        title: Soziales
+        text: Faire Bezahlung, Beteiligung am Erfolg und Arbeit, die Menschen nicht ausbrennt. Dazu barrierefreie Software, die niemanden an der Anmeldung scheitern lässt.
+      esg-governance:
+        title: Governance
+        text: Zwei getrennte Organe, ein unabhängiger Aufsichtsrat und eine Hinweisgeberstelle, die allen offensteht. Unsere Regeln sind öffentlich, unsere Abweichungen auch.
+      esg-open:
+        title: Offener Code als Gemeingut
+        text: Quellcode unter MIT-Lizenz kann jeder lesen, prüfen und weiterverwenden. Wir sehen darin einen Beitrag zur digitalen Souveränität Europas, nicht nur ein Geschäftsmodell.
+      climate:
+        title: Rechenzentren in Europa, Strom aus Wind und Sonne
+        md: |
+          Die Server von {{corecore}} stehen bei Hetzner in Deutschland. Der Anbieter gibt an, seine deutschen Rechenzentren mit Strom aus erneuerbaren Quellen zu betreiben. Wir nehmen diese Angabe ernst, aber wir verwechseln sie nicht mit einem Nachweis.
+
+          Unser Ziel ist deshalb, bis Ende 2027 für das gesamte Hosting unserer Portfoliounternehmen einen überprüfbaren Nachweis über erneuerbaren Strom vorzulegen. Bis dahin berichten wir die Angaben der Anbieter und kennzeichnen sie als solche.
+
+          Mindestens ebenso wichtig ist, was gar nicht erst verbraucht wird. Wir achten darauf, dass ruhende Mandanten möglichst wenig Rechenleistung binden. Und eine Videokonferenz zwischen Frankfurt und Istanbul ersetzt viele Flüge, die keiner vermisst.
+      community:
+        title: Wissen weitergeben, Türen öffnen
+        md: |
+          Unsere Teams in Frankfurt, Istanbul und London betreuen jedes Jahr Studierende, die zum ersten Mal an echter Unternehmenssoftware arbeiten. Sie erhalten bezahlte Praktika, einen festen Mentor und am Ende eine ehrliche Rückmeldung.
+
+          Zweimal im Jahr öffnen wir unser Istanbuler Büro für einen Abend mit Gründerinnen und Gründern, die noch nicht wissen, ob sie Kapital brauchen. Es gibt Tee, Fragen und keine Verkaufsgespräche.
+
+          Wer zu den Open-Source-Projekten unseres Portfolios beitragen will, findet dort offene Aufgaben für Einsteiger. Jede angenommene Änderung trägt den Namen ihres Autors.
+      targets:
+        title: Unsere ESG-Ziele bis 2027
+        text: Messbare Ziele, damit Sie uns beim Wort nehmen können.
+        caption: ESG-Ziele der {{company}} und ihrer Portfoliounternehmen
+        head: [Ziel, Messgröße, Stand]
+        rows:
+          - ["Nachweisbar erneuerbarer Strom im gesamten Hosting", "Anteil des Hosting-Stroms mit überprüfbarem Herkunftsnachweis", "Angaben der Anbieter liegen vor, Nachweis in Vorbereitung"]
+          - ["Ausgewogene Führung", "Anteil von Frauen in Führungsrollen, Ziel mindestens 45 Prozent", "42 Prozent erreicht"]
+          - ["Beteiligung für alle", "Anteil der Mitarbeitenden mit Zugang zu einem Beteiligungsprogramm, Ziel 100 Prozent", "{{corecore}} umgesetzt, {{idpass}} in Planung"]
+          - ["Barrierefreie Anmeldung", "Anmeldeseiten von {{idpass}} nach WCAG 2.2 AA geprüft", "Externe Prüfung beauftragt"]
+          - ["Unabhängige Sicherheitsprüfung", "Jährlicher Penetrationstest in jedem Portfoliounternehmen", "Für beide Unternehmen geplant"]
+          - ["Offener Kern", "Kernprodukte aller Portfoliounternehmen unter einer offenen Lizenz", "Beide Kernprodukte stehen unter der MIT-Lizenz"]
+          - ["Weiterbildung", "Mindestens 40 Stunden pro Kopf und Jahr", "38 Stunden bis Ende September"]
+        note: Stand 30. November 2026. Über den Fortschritt berichten wir jährlich im Nachhaltigkeitsbericht.
+      more:
+        title: Mehr erfahren
+        text: Der ausführliche Bericht und die Regeln, nach denen wir geführt werden.
+      card-esg-report:
+        title: Nachhaltigkeitsbericht 2025
+        text: Alle Kennzahlen, Ziele und Abweichungen des Jahres 2025, ausführlich erläutert.
+        cta: Bericht lesen
+      card-governance:
+        title: Unternehmensführung
+        text: Organe, Ausschüsse, Hinweisgeberstelle und unsere freiwillige Entsprechenserklärung.
+        cta: Zur Governance
+      cta:
+        title: Ideen, Kritik oder Fragen zu unserer Verantwortung?
+        text: Wir lesen jede Nachricht und antworten, auch wenn die Antwort unbequem ist.
+        button: Kontakt aufnehmen
+  en-GB:
+    status: published
+    title: Responsibility you can check
+    summary: How {{holding}} thinks about climate, people and good governance, the targets we have set ourselves for 2027 and where we honestly stand today.
+    texts:
+      intro:
+        title: Investing for the long term means thinking about the consequences
+        lead: Anyone who means to stay for twelve years cannot pass the bill on to the next generation. They will still be at the table when it arrives.
+        md: |
+          For us, sustainability is not a chapter in the annual report but a question of patience. A company that wears out its people, treats customer data carelessly or wastes energy will become expensive sooner or later. We would rather that bill never ran up at all.
+
+          Our portfolio companies are small, and we do not exaggerate what they can achieve. But software is a lever. Whatever is built into {{corecore}} as a default is later used by every customer. Whatever {{idpass}} protects at sign-in protects everyone who signs in.
+
+          That is why we set ourselves measurable targets, report on them every year and say where we fall short. The details are in our [ESG report 2025](/~reports/esg-report-2025).
+      kpis:
+        title: Where we stand today
+        text: Four indicators from our ESG report, without embellishment.
+        note: As at 30 September 2026, unaudited. The electricity share is based on information from hosting providers and has not been independently certified.
+      kpi-renewable:
+        title: renewable electricity in hosting
+        text: as stated by the data centre operators
+      kpi-women:
+        title: women in leadership roles
+        text: across the holding and portfolio companies
+      kpi-training:
+        title: training hours per person
+        text: in 2026 so far
+      kpi-policy:
+        title: portfolio companies with an ESG policy
+        text: both companies, from their first year
+      pillars:
+        title: Four fields of responsibility
+        text: The three familiar letters, and a fourth that matters particularly for software companies.
+      esg-environment:
+        title: Environment
+        text: Data centres in Europe, lean architectures and journeys that are worth making. We measure our companies' energy use and aim to reduce it before we offset it.
+      esg-social:
+        title: Social
+        text: Fair pay, a share in success and work that does not burn people out. And accessible software, so that nobody is turned away at the sign-in.
+      esg-governance:
+        title: Governance
+        text: Two separate boards, an independent supervisory board and a whistleblowing channel open to all. Our rules are public, and so are our departures from them.
+      esg-open:
+        title: Open code as a public good
+        text: Source code under the MIT licence can be read, checked and reused by anyone. We see it as a contribution to Europe's digital sovereignty, not merely a business model.
+      climate:
+        title: Data centres in Europe, power from wind and sun
+        md: |
+          The servers of {{corecore}} are at Hetzner in Germany. The provider states that its German data centres run on electricity from renewable sources. We take that statement seriously, but we do not mistake it for proof.
+
+          Our aim, therefore, is to present verifiable evidence of renewable electricity for all hosting across our portfolio companies by the end of 2027. Until then we report the providers' own statements and label them as such.
+
+          What is never consumed matters at least as much. We take care that dormant tenants tie up as little computing power as possible. And a video call between Frankfurt and Istanbul replaces many flights that nobody misses.
+      community:
+        title: Passing on knowledge, opening doors
+        md: |
+          Every year our teams in Frankfurt, Istanbul and London mentor students who are working on real business software for the first time. They receive paid internships, a dedicated mentor and, at the end, honest feedback.
+
+          Twice a year we open our Istanbul office for an evening with founders who do not yet know whether they need capital. There is tea, there are questions, and there is no sales pitch.
+
+          Anyone who wants to contribute to the open source projects in our portfolio will find tasks there for newcomers. Every accepted change carries its author's name.
+      targets:
+        title: Our ESG targets for 2027
+        text: Measurable targets, so that you can hold us to our word.
+        caption: ESG targets of {{company}} and its portfolio companies
+        head: [Target, Measure, Status]
+        rows:
+          - ["Verifiably renewable electricity for all hosting", "Share of hosting electricity with verifiable proof of origin", "Provider statements available, evidence in preparation"]
+          - ["Balanced leadership", "Share of women in leadership roles, target at least 45 per cent", "42 per cent reached"]
+          - ["Ownership for everyone", "Share of employees with access to a share scheme, target 100 per cent", "Done at {{corecore}}, planned at {{idpass}}"]
+          - ["Accessible sign-in", "{{idpass}} sign-in screens audited against WCAG 2.2 AA", "External audit commissioned"]
+          - ["Independent security testing", "Annual penetration test at every portfolio company", "Planned for both companies"]
+          - ["Open core", "Core products of all portfolio companies under an open licence", "Both core products are under the MIT licence"]
+          - ["Training", "At least 40 hours per person per year", "38 hours by the end of September"]
+        note: As at 30 November 2026. We report on progress every year in our ESG report.
+      more:
+        title: Find out more
+        text: The full report, and the rules by which we are governed.
+      card-esg-report:
+        title: ESG report 2025
+        text: Every indicator, target and shortfall of 2025, explained in detail.
+        cta: Read the report
+      card-governance:
+        title: Corporate governance
+        text: Boards, committees, our whistleblowing channel and our voluntary declaration of conformity.
+        cta: Read about governance
+      cta:
+        title: Ideas, criticism or questions about our responsibility?
+        text: We read every message and reply, even when the answer is uncomfortable.
+        button: Get in touch
+  tr-TR:
+    status: published
+    title: Doğrulanabilir bir sorumluluk
+    summary: "{{holding}}'nın iklim, insan ve iyi yönetim hakkında nasıl düşündüğü, 2027 için koyduğu hedefler ve bugün dürüstçe nerede durduğumuz."
+    texts:
+      intro:
+        title: Uzun vadeli yatırım, sonuçları düşünmek demektir
+        lead: On iki yıl kalmak isteyen, faturayı bir sonraki kuşağa devredemez. Fatura geldiğinde kendisi de hâlâ masadadır.
+        md: |
+          Sürdürülebilirlik bizim için faaliyet raporunun bir bölümü değil, bir sabır meselesidir. Çalışanlarını yıpratan, müşteri verisine özensiz davranan ya da enerjiyi israf eden bir şirket er geç pahalıya patlar. Biz bu faturanın hiç oluşmamasını istiyoruz.
+
+          Portföy şirketlerimiz küçüktür ve yapabileceklerini abartmayız. Ama yazılım bir kaldıraçtır. {{corecore}}'a varsayılan olarak eklenen her şeyi daha sonra bütün müşteriler kullanır. {{idpass}}'in girişte koruduğu her şey, giriş yapan herkesi korur.
+
+          Bu yüzden kendimize ölçülebilir hedefler koyar, her yıl raporlar ve nerede geride kaldığımızı da söyleriz. Ayrıntıları [2025 Sürdürülebilirlik Raporumuzda](/~reports/esg-report-2025) bulabilirsiniz.
+      kpis:
+        title: Bugün nerede duruyoruz
+        text: Sürdürülebilirlik raporumuzdan dört gösterge, süslemeden.
+        note: 30 Eylül 2026 itibarıyla, denetlenmemiş veriler. Elektrik payı, barındırma sağlayıcılarının beyanına dayanır ve bağımsız olarak belgelenmemiştir.
+      kpi-renewable:
+        title: barındırmada yenilenebilir elektrik
+        text: veri merkezi işletmecilerinin beyanına göre
+      kpi-women:
+        title: kadın yönetici oranı
+        text: holdingde ve portföy şirketlerinde
+      kpi-training:
+        title: kişi başı eğitim saati
+        text: 2026'da şu ana kadar
+      kpi-policy:
+        title: ESG politikası olan portföy şirketi
+        text: iki şirket de, ilk yıllarından beri
+      pillars:
+        title: Sorumluluğumuzun dört alanı
+        text: Bilinen üç harf ve yazılım şirketleri için özellikle önemli olan dördüncü bir alan.
+      esg-environment:
+        title: Çevre
+        text: Avrupa'daki veri merkezleri, tutumlu mimariler ve gerçekten değecek yolculuklar. Şirketlerimizin enerji ihtiyacını ölçer, telafi etmeden önce azaltmayı hedefleriz.
+      esg-social:
+        title: Toplum
+        text: Adil ücret, başarıya ortaklık ve insanı tüketmeyen bir çalışma düzeni. Bir de kimsenin girişte takılıp kalmadığı erişilebilir yazılım.
+      esg-governance:
+        title: Yönetişim
+        text: Birbirinden ayrı iki kurul, bağımsız bir denetim kurulu ve herkese açık bir ihbar kanalı. Kurallarımız da, bu kurallardan sapmalarımız da kamuya açıktır.
+      esg-open:
+        title: Ortak bir değer olarak açık kod
+        text: MIT lisanslı kaynak kodu herkes okuyabilir, denetleyebilir ve yeniden kullanabilir. Bunu yalnızca bir iş modeli olarak değil, Avrupa'nın dijital egemenliğine bir katkı olarak görüyoruz.
+      climate:
+        title: Avrupa'da veri merkezleri, rüzgârdan ve güneşten elektrik
+        md: |
+          {{corecore}}'un sunucuları Almanya'da, Hetzner'dedir. Sağlayıcı, Almanya'daki veri merkezlerini yenilenebilir kaynaklardan elde edilen elektrikle işlettiğini belirtiyor. Bu beyanı ciddiye alıyoruz, ama onu bir kanıtla karıştırmıyoruz.
+
+          Bu yüzden hedefimiz, 2027 sonuna kadar portföy şirketlerimizin bütün barındırma hizmetleri için yenilenebilir elektriğe dair doğrulanabilir bir belge sunmak. O zamana kadar sağlayıcıların beyanlarını raporluyor ve bunları beyan olarak işaretliyoruz.
+
+          Hiç tüketilmeyen enerji en az bunun kadar önemlidir. Kullanılmayan kiracıların olabildiğince az işlem gücü tüketmesine özen gösteriyoruz. Frankfurt ile İstanbul arasındaki bir görüntülü görüşme de kimsenin özlemediği pek çok uçuşun yerini tutar.
+      community:
+        title: Bilgiyi aktarmak, kapıları açmak
+        md: |
+          Frankfurt, İstanbul ve Londra'daki ekiplerimiz her yıl ilk kez gerçek bir kurumsal yazılım üzerinde çalışan öğrencilere rehberlik ediyor. Öğrenciler ücretli staj, sabit bir mentor ve sonunda dürüst bir geri bildirim alıyor.
+
+          Yılda iki kez İstanbul ofisimizi, sermayeye ihtiyaçları olup olmadığını henüz bilmeyen kurucularla geçireceğimiz bir akşam için açıyoruz. Çay var, sorular var, satış konuşması yok.
+
+          Portföyümüzdeki açık kaynak projelere katkı vermek isteyenler, orada yeni başlayanlara uygun görevler bulur. Kabul edilen her değişiklik, yazarının adını taşır.
+      targets:
+        title: 2027'ye kadar ESG hedeflerimiz
+        text: Bizi sözümüzle tutabilmeniz için ölçülebilir hedefler.
+        caption: "{{company}} ve portföy şirketlerinin ESG hedefleri"
+        head: [Hedef, Ölçüt, Durum]
+        rows:
+          - ["Bütün barındırmada belgelenebilir yenilenebilir elektrik", "Doğrulanabilir kaynak belgesi olan barındırma elektriğinin payı", "Sağlayıcı beyanları mevcut, belge hazırlanıyor"]
+          - ["Dengeli yönetim", "Kadın yönetici oranı, hedef en az yüzde 45", "Yüzde 42'ye ulaşıldı"]
+          - ["Herkes için ortaklık", "Pay programına erişimi olan çalışanların oranı, hedef yüzde 100", "{{corecore}}'da hayata geçti, {{idpass}}'te planlanıyor"]
+          - ["Erişilebilir giriş", "{{idpass}} giriş ekranlarının WCAG 2.2 AA'ya göre denetlenmesi", "Bağımsız denetim için görevlendirme yapıldı"]
+          - ["Bağımsız güvenlik testi", "Her portföy şirketinde yıllık sızma testi", "İki şirket için de planlandı"]
+          - ["Açık çekirdek", "Bütün portföy şirketlerinin çekirdek ürünlerinin açık bir lisansla sunulması", "İki çekirdek ürün de MIT lisanslıdır"]
+          - ["Eğitim", "Kişi başı yılda en az 40 saat", "Eylül sonuna kadar 38 saat"]
+        note: 30 Kasım 2026 itibarıyla. İlerlemeyi her yıl sürdürülebilirlik raporumuzda paylaşırız.
+      more:
+        title: Daha fazlasını öğrenin
+        text: Ayrıntılı rapor ve bizi yöneten kurallar.
+      card-esg-report:
+        title: 2025 Sürdürülebilirlik Raporu
+        text: 2025 yılının bütün göstergeleri, hedefleri ve sapmaları, ayrıntılı açıklamalarıyla.
+        cta: Raporu okuyun
+      card-governance:
+        title: Kurumsal yönetim
+        text: Kurullar, komiteler, ihbar kanalı ve gönüllü uyum beyanımız.
+        cta: Kurumsal yönetime gidin
+      cta:
+        title: Sorumluluğumuzla ilgili fikir, eleştiri ya da sorunuz mu var?
+        text: Her mesajı okur ve cevap rahatsız edici olsa bile yanıt veririz.
+        button: Bize ulaşın

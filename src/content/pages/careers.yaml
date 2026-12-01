@@ -1,0 +1,321 @@
+id: careers
+type: page
+owner: people-team
+image: head-careers
+sections:
+  - { id: intro, type: statement }
+  - id: benefits
+    type: icons
+    demo: true
+    items:
+      - { id: benefit-hybrid, icon: compass }
+      - { id: benefit-learning, icon: book }
+      - { id: benefit-shares, icon: growth }
+      - { id: benefit-mobility, icon: globe }
+      - { id: benefit-parents, icon: heart }
+      - { id: benefit-sabbatical, icon: leaf }
+      - { id: benefit-equipment, icon: code }
+      - { id: benefit-health, icon: shield }
+  - id: values
+    type: pillars
+    items:
+      - { id: value-candour, icon: eye }
+      - { id: value-patience, icon: growth }
+      - { id: value-craft, icon: layers }
+      - { id: value-care, icon: users }
+  - { id: roles, type: collection, source: jobs, layout: table }
+  - { id: life, type: split, photo: resp-people }
+  - id: voices
+    type: quotes
+    demo: true
+    items:
+      - { id: voice-deniz, person: Deniz Ertürk, photo: portrait-deniz-erturk }
+      - { id: voice-felix, person: Felix Brandauer, photo: portrait-felix-brandauer }
+  - id: process
+    type: steps
+    items:
+      - { id: step-apply }
+      - { id: step-talk }
+      - { id: step-task }
+      - { id: step-offer }
+  - { id: cta, type: cta, target: contact, intent: careers }
+translations:
+  de-DE:
+    status: published
+    title: Arbeit, die in zehn Jahren noch zählt
+    summary: Karriere bei {{holding}} und in unserem Portfolio, in Frankfurt, Istanbul und London. Offene Stellen, gelebte Werte und ein Bewerbungsweg ohne Umwege.
+    texts:
+      intro:
+        title: Warum Menschen zu uns kommen
+        lead: Manche suchen den schnellsten Aufstieg. Die Menschen, die bei uns bleiben, suchen etwas anderes, eine Arbeit, deren Spuren man noch in zehn Jahren findet.
+        md: |
+          {{holding}} ist klein, und das mit Absicht. In der Holding arbeitet ein überschaubares Team zwischen Frankfurt, Istanbul und London, in den Portfoliounternehmen sind es 64 Menschen. Jede und jeder hier sieht, wofür die eigene Arbeit gut ist: für ein Investment, das sauber geprüft ist, für einen Bericht, dem Anlegerinnen glauben, für ein Produkt, das Unternehmen tragen soll.
+
+          Wir erwarten Sorgfalt, Neugier und den Mut, eine unbequeme Frage zu stellen. Dafür bekommen Sie Zeit zum Lernen, Kolleginnen, die ihr Wissen gern teilen, und einen Arbeitgeber, der genauso geduldig mit Menschen ist wie mit Kapital.
+      benefits:
+        title: Was wir bieten
+        text: Acht Zusagen, die für die Holding gelten und an denen sich unsere Portfoliounternehmen orientieren.
+      benefit-hybrid:
+        title: Hybrid arbeiten
+        text: Zwei Tage im Büro, der Rest dort, wo Sie am besten denken.
+      benefit-learning:
+        title: Lernbudget
+        text: 3.000 Euro im Jahr für Kurse, Konferenzen und Bücher, dazu fünf freie Lerntage.
+      benefit-shares:
+        title: Mitarbeiterbeteiligung
+        text: Ein Beteiligungsprogramm macht Sie zur Mitinhaberin oder zum Mitinhaber von {{holding}}.
+      benefit-mobility:
+        title: Drei Städte, ein Team
+        text: Wechsel zwischen Frankfurt, Istanbul und London auf Zeit oder für immer.
+      benefit-parents:
+        title: Elternzeit
+        text: Zwölf Wochen voll bezahlte Elternzeit für alle Eltern, zusätzlich zum gesetzlichen Anspruch.
+      benefit-sabbatical:
+        title: Sabbatical
+        text: Nach fünf Jahren drei Monate Auszeit, ohne dass jemand nach dem Grund fragt.
+      benefit-equipment:
+        title: Gutes Werkzeug
+        text: Ein Rechner Ihrer Wahl und ein Zuschuss für den Arbeitsplatz zu Hause.
+      benefit-health:
+        title: Gesundheit
+        text: Zuschuss zu Sport und Vorsorge sowie vertrauliche psychologische Beratung.
+      values:
+        title: Was uns im Alltag leitet
+        text: Werte stehen schnell auf einer Wand. Diese vier messen wir daran, wie wir an einem gewöhnlichen Dienstag miteinander umgehen.
+      value-candour:
+        title: Offenheit
+        text: Wir sagen, was wir denken, und begründen es. Schlechte Nachrichten reisen bei uns schneller als gute.
+      value-patience:
+        title: Geduld
+        text: Wir geben Ideen, Menschen und Unternehmen Zeit zu wachsen und verwechseln Tempo nicht mit Fortschritt.
+      value-craft:
+        title: Handwerk
+        text: Ob Bewertungsmodell, Vertrag oder Code, wir liefern Arbeit ab, die einer zweiten Prüfung standhält.
+      value-care:
+        title: Fürsorge
+        text: Wir achten aufeinander. Niemand muss beweisen, dass er nachts um zwei noch E-Mails beantwortet.
+      roles:
+        title: Offene Stellen
+        text: Aktuelle Stellen in der Holding. Stellen in den Portfoliounternehmen finden Sie auf deren eigenen Websites.
+      life:
+        title: Leben bei {{holding}}
+        md: |
+          Montags beginnt die Woche in Frankfurt mit einem Frühstück, zu dem Istanbul und London per Video dazukommen. Niemand hält dort Vorträge. Man erzählt, woran man arbeitet und wo man festhängt, und meist hat jemand am Tisch eine Idee.
+
+          Einmal im Quartal treffen sich alle an einem der drei Standorte. Dann wird gestritten, gelacht und gemeinsam gekocht, und auf dem Heimweg weiß jede und jeder ein wenig besser, warum wir tun, was wir tun.
+
+          Wer neu anfängt, bekommt eine Patin oder einen Paten aus einem anderen Team und in den ersten sechs Wochen Gespräche mit allen Vorstandsmitgliedern. So versteht man schnell, wie die Holding denkt, und nicht nur, wie sie arbeitet.
+      voices:
+        title: Aus dem Team
+        text: Zwei Stimmen aus dem Team erzählen, was sie hier hält.
+      voice-deniz:
+        quote: Ich habe vorher in einem großen Fonds gearbeitet, in dem ich ein Unternehmen nach dem Abschluss kaum wiedergesehen habe. Hier fängt die eigentliche Arbeit nach der Unterschrift erst an, und das gefällt mir.
+        role: Leitung Portfolioentwicklung, Istanbul
+      voice-felix:
+        quote: Bei {{holding}} sitzt die Rechtsabteilung nicht am Ende der Kette, sondern am Anfang. Wir dürfen Verträge mitgestalten, statt nur Feuer zu löschen.
+        role: General Counsel, Frankfurt am Main
+      process:
+        title: So bewerben Sie sich
+        text: Vier Schritte, ehrlich und zügig. Sie erfahren nach jedem Schritt, woran Sie sind.
+      step-apply:
+        title: Bewerbung senden
+        text: Ein Lebenslauf und ein paar Sätze, warum Sie diese Aufgabe reizt, genügen. Ein formelles Anschreiben brauchen wir nicht.
+      step-talk:
+        title: Erstes Gespräch
+        text: Ein offenes Gespräch mit der künftigen Führungskraft, per Video oder vor Ort, über Ihre Erfahrung und unsere Arbeit.
+      step-task:
+        title: Fachgespräch
+        text: Eine kleine Aufgabe aus dem echten Alltag, die wir gemeinsam besprechen. Sie bereiten dafür höchstens zwei Stunden vor.
+      step-offer:
+        title: Kennenlernen und Angebot
+        text: Sie treffen das Team. Passt es für beide Seiten, erhalten Sie ein schriftliches Angebot mit allen Bedingungen.
+      cta:
+        title: Keine passende Stelle dabei?
+        text: Schreiben Sie uns trotzdem. Gute Menschen finden bei uns oft eine Aufgabe, bevor es die Stelle dafür gibt.
+        button: Initiativ bewerben
+  en-GB:
+    status: published
+    title: Work that will still matter in ten years
+    summary: Careers at {{holding}} and across our portfolio, in Frankfurt, Istanbul and London. Open roles, values we live by and an application process without detours.
+    texts:
+      intro:
+        title: Why people join us
+        lead: Some look for the fastest climb. The people who stay with us are after something else, work whose traces will still be found in ten years.
+        md: |
+          {{holding}} is small, and deliberately so. A compact team at the holding works between Frankfurt, Istanbul and London, while 64 people work across the portfolio companies. Everyone here can see what their work is for: an investment that has been examined properly, a report investors believe, a product businesses are meant to rely on.
+
+          We expect care, curiosity and the courage to ask an awkward question. In return you get time to learn, colleagues who like to share what they know, and an employer as patient with people as it is with capital.
+      benefits:
+        title: What we offer
+        text: Eight commitments that apply at the holding and guide our portfolio companies.
+      benefit-hybrid:
+        title: Hybrid working
+        text: Two days in the office, the rest wherever you think best.
+      benefit-learning:
+        title: Learning budget
+        text: EUR 3,000 a year for courses, conferences and books, plus five days set aside for learning.
+      benefit-shares:
+        title: Employee share programme
+        text: A share programme makes you a co-owner of {{holding}}.
+      benefit-mobility:
+        title: Three cities, one team
+        text: Move between Frankfurt, Istanbul and London for a season or for good.
+      benefit-parents:
+        title: Parental leave
+        text: Twelve weeks of fully paid parental leave for every parent, on top of the statutory entitlement.
+      benefit-sabbatical:
+        title: Sabbatical
+        text: Three months off after five years, and nobody asks why.
+      benefit-equipment:
+        title: Good tools
+        text: A computer of your choice and an allowance for your desk at home.
+      benefit-health:
+        title: Health
+        text: Support for sport and check-ups, and confidential counselling when you need it.
+      values:
+        title: What guides us day to day
+        text: Values are easily painted on a wall. We measure these four by how we treat each other on an ordinary Tuesday.
+      value-candour:
+        title: Candour
+        text: We say what we think and give our reasons. Bad news travels faster here than good.
+      value-patience:
+        title: Patience
+        text: We give ideas, people and companies time to grow, and never mistake speed for progress.
+      value-craft:
+        title: Craft
+        text: A valuation model, a contract or a line of code, we deliver work that survives a second look.
+      value-care:
+        title: Care
+        text: We look out for one another. Nobody has to prove they still answer e-mails at two in the morning.
+      roles:
+        title: Open roles
+        text: Current vacancies at the holding. Roles in our portfolio companies are listed on their own websites.
+      life:
+        title: Life at {{holding}}
+        md: |
+          On Mondays the week begins in Frankfurt with breakfast, joined on video by Istanbul and London. Nobody gives speeches there. People say what they are working on and where they are stuck, and usually someone at the table has an idea.
+
+          Once a quarter everyone meets in one of the three cities. There is arguing, laughing and cooking together, and on the way home each of us knows a little better why we do what we do.
+
+          Newcomers are paired with a mentor from another team and, in their first six weeks, meet every member of the executive board. That way you quickly understand how the holding thinks, not just how it works.
+      voices:
+        title: From the team
+        text: Two colleagues on what keeps them here.
+      voice-deniz:
+        quote: I used to work at a large fund where I barely saw a company again once the deal had closed. Here the real work only begins after the signature, and I love that.
+        role: Head of Portfolio Development, Istanbul
+      voice-felix:
+        quote: At {{holding}} the legal team does not sit at the end of the chain but at the beginning. We get to shape contracts instead of merely putting out fires.
+        role: General Counsel, Frankfurt am Main
+      process:
+        title: How to apply
+        text: Four steps, honest and brisk. After each one you will know where you stand.
+      step-apply:
+        title: Send your application
+        text: A CV and a few lines on why the role appeals to you are enough. We do not need a formal cover letter.
+      step-talk:
+        title: First conversation
+        text: An open conversation with your future manager, on video or in person, about your experience and our work.
+      step-task:
+        title: Professional conversation
+        text: A small task drawn from real work, which we discuss together. You will need at most two hours to prepare.
+      step-offer:
+        title: Meet the team and receive an offer
+        text: You meet the team. If it suits both sides, you receive a written offer setting out every term.
+      cta:
+        title: No role that fits?
+        text: Write to us anyway. Good people often find a task with us before the role for it exists.
+        button: Apply speculatively
+  tr-TR:
+    status: published
+    title: On yıl sonra da anlamını koruyan işler
+    summary: Frankfurt, İstanbul ve Londra'da {{holding}}'da ve portföy şirketlerimizde kariyer. Açık pozisyonlar, yaşadığımız değerler ve dolambaçsız bir başvuru süreci.
+    texts:
+      intro:
+        title: İnsanlar neden bize katılıyor
+        lead: Bazıları en hızlı yükselişin peşindedir. Bizimle kalanlar ise başka bir şey arar. On yıl sonra bile izleri görülen bir işi.
+        md: |
+          {{holding}} küçük bir holdingdir ve bu bilinçli bir tercihtir. Holdingde Frankfurt, İstanbul ve Londra arasında çalışan derli toplu bir ekip var, portföy şirketlerinde ise 64 kişi çalışıyor. Burada herkes emeğinin neye yaradığını görür: titizlikle incelenmiş bir yatırıma, yatırımcıların güvendiği bir rapora, şirketlerin dayanacağı bir ürüne.
+
+          Sizden özen, merak ve rahatsız edici bir soruyu sorma cesareti bekliyoruz. Karşılığında öğrenmek için zaman, bildiklerini seve seve paylaşan meslektaşlar ve sermayeye gösterdiği sabrı insanlara da gösteren bir işveren buluyorsunuz.
+      benefits:
+        title: Neler sunuyoruz
+        text: Holdingde geçerli olan ve portföy şirketlerimize de yol gösteren sekiz söz.
+      benefit-hybrid:
+        title: Hibrit çalışma
+        text: Haftada iki gün ofiste, kalan günler en iyi düşündüğünüz yerde.
+      benefit-learning:
+        title: Eğitim bütçesi
+        text: Kurslar, konferanslar ve kitaplar için yılda 3.000 Euro, ayrıca beş öğrenme günü.
+      benefit-shares:
+        title: Çalışan pay programı
+        text: Bir pay programıyla {{holding}}'nın ortaklarından biri olursunuz.
+      benefit-mobility:
+        title: Üç şehir, tek ekip
+        text: Frankfurt, İstanbul ve Londra arasında bir dönemliğine ya da kalıcı olarak yer değiştirebilirsiniz.
+      benefit-parents:
+        title: Ebeveyn izni
+        text: Yasal haklara ek olarak her ebeveyne on iki hafta tam ücretli izin.
+      benefit-sabbatical:
+        title: Uzun izin
+        text: Beş yılın sonunda, kimse nedenini sormadan üç ay ara verebilirsiniz.
+      benefit-equipment:
+        title: İyi araçlar
+        text: Seçtiğiniz bir bilgisayar ve evdeki çalışma alanınız için destek.
+      benefit-health:
+        title: Sağlık
+        text: Spor ve sağlık kontrolleri için destek, gerektiğinde gizli psikolojik danışmanlık.
+      values:
+        title: Gündelik işimize yön verenler
+        text: Değerleri bir duvara yazmak kolaydır. Biz bu dördünü sıradan bir salı günü birbirimize nasıl davrandığımızla ölçüyoruz.
+      value-candour:
+        title: Açık sözlülük
+        text: Ne düşündüğümüzü söyler, gerekçesini de anlatırız. Bizde kötü haber iyi haberden hızlı yayılır.
+      value-patience:
+        title: Sabır
+        text: Fikirlere, insanlara ve şirketlere büyümeleri için zaman tanırız. Hızı ilerlemeyle karıştırmayız.
+      value-craft:
+        title: Ustalık
+        text: Değerleme modeli, sözleşme ya da kod fark etmez, ikinci bir incelemeye dayanan işler teslim ederiz.
+      value-care:
+        title: Özen
+        text: Birbirimizi gözetiriz. Kimse gece ikide hâlâ e-posta yanıtladığını kanıtlamak zorunda değildir.
+      roles:
+        title: Açık pozisyonlar
+        text: Holdingdeki güncel pozisyonlar. Portföy şirketlerinin ilanlarını kendi web sitelerinde bulabilirsiniz.
+      life:
+        title: "{{holding}}'da hayat"
+        md: |
+          Pazartesi sabahları hafta Frankfurt'ta bir kahvaltıyla başlar. İstanbul ve Londra görüntülü bağlantıyla masaya katılır. Orada kimse konuşma yapmaz. Herkes neyle uğraştığını ve nerede takıldığını anlatır. Masada çoğu zaman birinin aklına iyi bir fikir gelir.
+
+          Üç ayda bir herkes üç şehirden birinde bir araya gelir. Tartışılır, gülünür, birlikte yemek pişirilir. Eve dönerken herkes yaptığımız işi neden yaptığımızı biraz daha iyi anlamış olur.
+
+          Yeni başlayan herkese başka bir ekipten bir yol arkadaşı verilir. İlk altı haftada yönetim kurulunun bütün üyeleriyle görüşme yapılır. Böylece holdingin yalnızca nasıl çalıştığını değil, nasıl düşündüğünü de çabucak kavrarsınız.
+      voices:
+        title: Ekipten sesler
+        text: İki meslektaşımız burada kalmalarının nedenini anlatıyor.
+      voice-deniz:
+        quote: Daha önce büyük bir fonda çalışıyordum. Anlaşma kapandıktan sonra şirketi neredeyse hiç görmezdim. Burada asıl iş imzadan sonra başlıyor ve bunu çok seviyorum.
+        role: Portföy Geliştirme Direktörü, İstanbul
+      voice-felix:
+        quote: "{{holding}}'da hukuk ekibi zincirin sonunda değil, başında durur. Yalnızca yangın söndürmüyor, sözleşmeleri baştan birlikte şekillendiriyoruz."
+        role: Hukuk Direktörü (General Counsel), Frankfurt am Main
+      process:
+        title: Nasıl başvurabilirsiniz
+        text: Dürüst ve hızlı dört adım. Her adımdan sonra nerede durduğunuzu bilirsiniz.
+      step-apply:
+        title: Başvurunuzu gönderin
+        text: Bir özgeçmiş ve bu görevi neden çekici bulduğunuzu anlatan birkaç cümle yeterli. Resmî bir ön yazıya gerek yok.
+      step-talk:
+        title: İlk görüşme
+        text: Gelecekteki yöneticinizle görüntülü ya da yüz yüze, deneyiminiz ve işimiz üzerine açık bir sohbet.
+      step-task:
+        title: Mesleki görüşme
+        text: Gerçek işten alınmış küçük bir görevi birlikte konuşuruz. Hazırlık için en fazla iki saat ayırmanız yeterli.
+      step-offer:
+        title: Ekiple tanışma ve teklif
+        text: Ekiple tanışırsınız. İki taraf da uygun bulursa bütün koşulları içeren yazılı bir teklif alırsınız.
+      cta:
+        title: Size uygun bir pozisyon yok mu?
+        text: Yine de bize yazın. İyi insanlar bizde çoğu zaman pozisyon açılmadan önce bir görev bulur.
+        button: Açık başvuru yapın

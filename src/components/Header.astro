@@ -1,0 +1,130 @@
+---
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import { site } from '../site.config.mjs';
+import { HEADER_NAV, LOCALES, PRIMARY_ACTION, registryLabel } from '../lib/registry.mjs';
+
+interface Props {
+  ctx: any;
+  /** Every published version of the current record (indexed or not): [{ locale, path }]. */
+  versions: { locale: string; path: string }[];
+}
+const { ctx, versions } = Astro.props;
+const { locale, route } = ctx;
+const here = route?.path ?? '';
+
+// Navigation entries in the owner's order; unpublished pages and empty dropdowns disappear.
+const isCurrent = (href: string | null) => !!href && (here === href || here.startsWith(`${href}/`));
+const items = HEADER_NAV.map((entry) => {
+  if (entry.type === 'link') {
+    const href = ctx.page(entry.page);
+    return href ? { kind: 'link', id: entry.id, label: registryLabel(entry.page, locale), href, current: isCurrent(href) } : null;
+  }
+  const links = entry.pages
+    .map((id) => ({ id, href: ctx.page(id), label: registryLabel(id, locale) }))
+    .filter((l) => l.href)
+    .map((l) => ({ ...l, current: isCurrent(l.href) }));
+  return links.length ? { kind: 'dropdown', id: entry.id, label: ctx.t(entry.label), links, current: links.some((l) => l.current) } : null;
+}).filter(Boolean) as any[];
+
+// The primary action carries the product, service or solution of the current page.
+const context: Record<string, string> = { intent: PRIMARY_ACTION.intent };
+if (route?.kind === 'detail' && route.collection === 'portfolio') context.company_id = route.id;
+const cta = ctx.page(PRIMARY_ACTION.page, context);
+
+const languages = LOCALES.map((l) => ({ ...l, version: versions.find((v) => v.locale === l.code) }));
+const current = LOCALES.find((l) => l.code === locale)!;
+---
+<header class="site-header">
+  <div class="wrap header-wrap">
+    <div class="header-main">
+      <a class="brand" href={ctx.page('home')}>
+        <Mark />
+        <span class="wordmark">{site.holdingName}</span>
+        <span class="sr-only">, {ctx.t('meta.homeName')}</span>
+      </a>
+
+      <!-- Without JavaScript the toggle stays hidden and the navigation is always shown. -->
+      <button class="nav-toggle" type="button" data-disclosure="menu" aria-expanded="false" aria-controls="site-nav" hidden>
+        <Icon name="menu" class="icon-menu" />
+        <Icon name="close" class="icon-close" />
+        <span>{ctx.t('meta.menu')}</span>
+      </button>
+
+      <div id="site-nav" class="site-nav">
+        <nav class="nav-main" aria-label={ctx.t('meta.mainNav')}>
+          <ul class="nav-list">
+            {
+              items.map((item) =>
+                item.kind === 'link' ? (
+                  <li class="nav-item">
+                    <a class="nav-link" href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+                  </li>
+                ) : (
+                  <li class="nav-item nav-group" data-current={item.current ? '' : undefined}>
+                    <span class="disclosure-label nav-group-label">{item.label}</span>
+                    <button class="nav-group-btn" type="button" data-disclosure="dropdown" aria-expanded="false" aria-controls={`dd-${item.id}`} hidden>
+                      <span>{item.label}</span>
+                      <Icon name="chevron" class="chevron" />
+                    </button>
+                    <ul id={`dd-${item.id}`} class="nav-sub">
+                      {item.links.map((link: any) => (
+                        <li>
+                          <a class="nav-link" href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ),
+              )
+            }
+          </ul>
+        </nav>
+
+        <div class="nav-group lang-group">
+          <span class="disclosure-label nav-group-label">{ctx.t('meta.language')}</span>
+          <button class="nav-group-btn lang-btn" type="button" data-disclosure="dropdown" aria-expanded="false" aria-controls="dd-language" hidden>
+            <Icon name="globe" />
+            <span><span class="sr-only">{ctx.t('meta.language')}: </span><span lang={current.code}>{current.name}</span></span>
+            <Icon name="chevron" class="chevron" />
+          </button>
+          <ul id="dd-language" class="nav-sub lang-list" aria-label={ctx.t('meta.language')}>
+            {
+              languages.map((l) =>
+                l.code === locale ? (
+                  <li>
+                    <span class="lang-option lang-current" aria-current="true">
+                      <span lang={l.code}>{l.name}</span>
+                      <span class="sr-only"> ({ctx.t('meta.currentLanguage')})</span>
+                      <Icon name="check" />
+                    </span>
+                  </li>
+                ) : l.version ? (
+                  <li>
+                    <a class="nav-link lang-option" href={l.version.path} hreflang={l.code} lang={l.code}>{l.name}</a>
+                  </li>
+                ) : (
+                  <li>
+                    <span class="lang-option lang-off" aria-disabled="true">
+                      <span lang={l.code}>{l.name}</span>
+                      <span class="lang-note">{ctx.t('meta.notAvailable')}</span>
+                    </span>
+                  </li>
+                ),
+              )
+            }
+          </ul>
+        </div>
+
+        <button class="icon-btn theme-toggle" type="button" data-choice="auto" hidden>
+          <Icon name="auto" class="icon-auto" />
+          <Icon name="sun" class="icon-light" />
+          <Icon name="moon" class="icon-dark" />
+          <span class="theme-label">{ctx.t('meta.themeToLight')}</span>
+        </button>
+      </div>
+
+      {cta && <a class="btn btn-primary header-cta" href={cta}>{ctx.t(PRIMARY_ACTION.label)}</a>}
+    </div>
+  </div>
+</header>

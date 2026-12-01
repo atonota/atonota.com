@@ -1,0 +1,21 @@
+---
+// Breadcrumbs from the parent relation: home, then the parent pages, then the current page.
+interface Props {
+  ctx: any;
+  trail: { label: string; href: string | null }[];
+}
+const { ctx, trail } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label={ctx.t('meta.breadcrumb')}>
+  <ol>
+    {
+      trail.map((step, i) =>
+        i === trail.length - 1 ? (
+          <li><span aria-current="page">{step.label}</span></li>
+        ) : (
+          <li><a class="crumb" href={step.href}>{step.label}</a></li>
+        ),
+      )
+    }
+  </ol>
+</nav>

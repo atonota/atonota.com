@@ -1,0 +1,180 @@
+/*
+ * AtonotA design tokens. Components read only these custom properties; no raw colour or size
+ * in components. Identity: calm, institutional, long horizon. A cool mist ground, deep pine ink,
+ * the turquoise-green primary (#1DB992, HSL 165 73 42) for fills, a darker shade (#0B6D55) for
+ * text and links on light grounds and a lighter one (#5FE0BD) for links on dark grounds.
+ * Dark ink on primary-filled buttons keeps AA contrast (about 5.9:1).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Colour, light theme */
+  --c-bg: #f5f7f6;
+  --c-surface: #ffffff;
+  --c-surface-2: #e9f0ec;
+  --c-surface-3: #d9e4de;
+  --c-ink: #0f2620;
+  --c-ink-2: #44554f;
+  --c-line: #c9d5cf;
+  --c-line-strong: #8fa39a;
+  --c-primary: #1db992;
+  --c-primary-hover: #19a481;
+  --c-primary-press: #158d6f;
+  --c-on-primary: #052e23;
+  --c-primary-ink: #0b6d55;
+  --c-primary-ink-hover: #085641;
+  --c-primary-soft: #d5f3ea;
+  --c-focus: #0b6d55;
+  /* Inverse surfaces: the ink band, the footer and the consent banner. */
+  --c-inverse: #0f2620;
+  --c-inverse-2: #173a31;
+  --c-on-inverse: #eaf3ef;
+  --c-on-inverse-2: #b4c9c0;
+  --c-inverse-link: #5fe0bd;
+  --c-inverse-line: #2e5247;
+  --c-inverse-focus: #5fe0bd;
+  /* Text over photographs sits on this scrim. */
+  --c-scrim: rgb(6 22 18 / 0.62);
+  --c-scrim-strong: rgb(6 22 18 / 0.82);
+  --c-on-scrim: #ffffff;
+  --c-error: #b3261e;
+  --c-error-soft: #fbe9e7;
+
+  /* Type: Outfit for everything, JetBrains Mono for code. */
+  --font-sans: "Outfit Variable", "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --fs-small: 0.875rem;
+  --fs-body: 1rem;
+  --fs-text: 1.0625rem;
+  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --fs-h3: 1.25rem;
+  --fs-h2: clamp(1.625rem, 1.15rem + 1.9vw, 2.75rem);
+  --fs-h1: clamp(2rem, 1.25rem + 3.4vw, 4rem);
+  --fs-hero: clamp(2.25rem, 1.2rem + 4.6vw, 5.25rem);
+  --fs-stat: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);
+  --fs-quote: clamp(1.375rem, 1.05rem + 1.4vw, 2.25rem);
+  --lh-body: 1.6;
+  --lh-head: 1.08;
+  --fw-light: 300;
+  --fw-book: 350;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-strong: 600;
+  --ls-tight: -0.022em;
+  --ls-head: -0.012em;
+
+  /* Space */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 5.5rem;
+  --sp-10: 7rem;
+  --gutter: 1rem;
+  --section: var(--sp-8);
+  --page-max: 76rem;
+  --text-max: 40rem;
+  --measure: 46rem;
+
+  /* Shape and depth: small radii, flat fills, one soft shadow step for floating panels. */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+  --sh-1: 0 1px 2px rgb(15 38 32 / 0.06);
+  --sh-2: 0 14px 40px rgb(15 38 32 / 0.14);
+  --line-w: 1px;
+
+  /* Interaction: visible size and real hit area are separate tokens. */
+  --hit: 44px;
+  --control-h: 3rem;
+  --focus-bar: 3px;
+
+  /* Motion: owner's contract, symmetric easeInOut cubic, positive durations both ways. */
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 260ms;
+  --dur-slow: 480ms;
+}
+
+@media (any-pointer: coarse) {
+  :root { --hit: 48px; }
+}
+
+@media (min-width: 48rem) {
+  :root { --gutter: 1.5rem; --section: var(--sp-9); }
+}
+
+@media (min-width: 80rem) {
+  :root { --gutter: 2.5rem; --section: var(--sp-10); }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-bg: #0a1613;
+    --c-surface: #10201c;
+    --c-surface-2: #162b25;
+    --c-surface-3: #1f3832;
+    --c-ink: #e6efeb;
+    --c-ink-2: #a9bbb4;
+    --c-line: #2b443d;
+    --c-line-strong: #557067;
+    --c-primary: #1db992;
+    --c-primary-hover: #33c7a2;
+    --c-primary-press: #4fd3b1;
+    --c-on-primary: #052e23;
+    --c-primary-ink: #5fe0bd;
+    --c-primary-ink-hover: #8aead0;
+    --c-primary-soft: #123a30;
+    --c-focus: #5fe0bd;
+    --c-inverse: #e9f2ee;
+    --c-inverse-2: #d6e5de;
+    --c-on-inverse: #0f2620;
+    --c-on-inverse-2: #3a4d46;
+    --c-inverse-link: #0b6d55;
+    --c-inverse-line: #b4c9c0;
+    --c-inverse-focus: #0b6d55;
+    --c-error: #ffb4a9;
+    --c-error-soft: #3d1512;
+    --sh-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --sh-2: 0 14px 40px rgb(0 0 0 / 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --c-bg: #0a1613;
+  --c-surface: #10201c;
+  --c-surface-2: #162b25;
+  --c-surface-3: #1f3832;
+  --c-ink: #e6efeb;
+  --c-ink-2: #a9bbb4;
+  --c-line: #2b443d;
+  --c-line-strong: #557067;
+  --c-primary: #1db992;
+  --c-primary-hover: #33c7a2;
+  --c-primary-press: #4fd3b1;
+  --c-on-primary: #052e23;
+  --c-primary-ink: #5fe0bd;
+  --c-primary-ink-hover: #8aead0;
+  --c-primary-soft: #123a30;
+  --c-focus: #5fe0bd;
+  --c-inverse: #e9f2ee;
+  --c-inverse-2: #d6e5de;
+  --c-on-inverse: #0f2620;
+  --c-on-inverse-2: #3a4d46;
+  --c-inverse-link: #0b6d55;
+  --c-inverse-line: #b4c9c0;
+  --c-inverse-focus: #0b6d55;
+  --c-error: #ffb4a9;
+  --c-error-soft: #3d1512;
+  --sh-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --sh-2: 0 14px 40px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 1ms; --dur: 1ms; --dur-slow: 1ms; }
+}

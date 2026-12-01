@@ -1,0 +1,12 @@
+---
+// A whole message sentence with its {date} placeholder rendered as a <time> element.
+interface Props {
+  ctx: any;
+  key: string;
+  iso: string;
+  params?: Record<string, string | number>;
+}
+const { ctx, key, iso, params = {} } = Astro.props;
+const [before, after = ''] = ctx.t(key, { ...params, date: '\u0000' }).split('\u0000');
+---
+{before}<time datetime={iso}>{ctx.date(iso)}</time>{after}

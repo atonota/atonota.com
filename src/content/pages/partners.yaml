@@ -1,0 +1,351 @@
+id: partners
+type: page
+owner: holding-team
+image: head-partners
+sections:
+  - { id: intro, type: statement }
+  - id: circles
+    type: tabs
+    demo: true
+    items:
+      - { id: tab-coinvestors }
+      - { id: tab-technology }
+      - { id: tab-research }
+      - { id: tab-advisors }
+  - id: wall
+    type: logos
+    demo: true
+    items: [Rheinwerk Capital, Bosporus Ventures, Kestrel Family Office, Lindwurm Partners, Hanse Growth Fund, Marmara Teknoloji Yatırım, Northbridge Angels, Albion Software Trust]
+  - id: cio-quote
+    type: quote
+    demo: true
+    person: Murat Karaaslan
+    photo: portrait-murat-karaaslan
+  - id: beginning
+    type: steps
+    items:
+      - { id: step-contact }
+      - { id: step-fit }
+      - { id: step-terms }
+      - { id: step-together }
+  - id: benefits
+    type: pillars
+    items:
+      - { id: benefit-insight, icon: eye }
+      - { id: benefit-deals, icon: handshake }
+      - { id: benefit-network, icon: globe }
+      - { id: benefit-candour, icon: book }
+  - id: questions
+    type: faq
+    items:
+      - { id: faq-minimum }
+      - { id: faq-reporting }
+      - { id: faq-exclusive }
+      - { id: faq-technology }
+      - { id: faq-research }
+      - { id: faq-conflict }
+  - { id: cta, type: cta, target: contact, intent: partnership }
+translations:
+  de-DE:
+    status: published
+    title: Partner, die den langen Weg mitgehen
+    summary: Co-Investoren, Technologiepartner, Hochschulen und Beratende begleiten {{holding}}. Wie eine Partnerschaft beginnt und was sie Ihnen bringt.
+    texts:
+      intro:
+        title: Niemand baut ein Fundament allein
+        lead: Ein Gewölbe trägt nur, wenn die Widerlager halten. Unsere Partner sind diese Widerlager, unauffällig, belastbar und unverzichtbar.
+        md: |
+          {{holding}} investiert mit eigenem Kapital, doch kaum eine gute Entscheidung fällt bei uns im eigenen Saft. Co-Investoren teilen Risiko und Urteilskraft. Technologiepartner sorgen dafür, dass offene Software auf offenen Gemeinschaften ruht. Hochschulen bringen Fragen, die uns im Tagesgeschäft nicht einfallen würden. Und eine Handvoll Beraterinnen und Berater sagt uns, was wir nicht hören wollen.
+
+          Wir suchen Partner, die in Jahrzehnten denken, Offenheit nicht nur dulden, sondern schätzen und lieber gründlich als schnell sind. Wer das teilt, findet bei uns einen Tisch, an dem Zahlen, Code und Zweifel gleichermaßen auf den Tisch kommen.
+      circles:
+        title: Vier Kreise, ein Anspruch
+        text: Unsere Partnerschaften sind so verschieden wie die Fragen, bei denen sie helfen.
+      tab-coinvestors:
+        title: Co-Investoren
+        md: |
+          Sieben Co-Investoren haben uns in mindestens einer Runde begleitet, darunter Family Offices aus Deutschland und der Türkei, ein Wachstumsfonds aus Hamburg und ein Kreis erfahrener Business Angels aus London.
+
+          Sie investieren an unserer Seite zu denselben Bedingungen, erhalten dieselben Berichte und dieselbe Einladung zu den Strategietagen. Mehr zu den Zahlen finden Sie im [Portfolio](/~page/portfolio) und im [Halbjahresbericht 2026](/~reports/half-year-report-2026).
+      tab-technology:
+        title: Technologie
+        md: |
+          Unsere Portfoliounternehmen bauen auf offenen Projekten wie Frappe und Keycloak. Wir verstehen uns als Teil dieser Gemeinschaften, nicht als ihre stillen Nutznießer: Wer davon lebt, gibt Fehlerberichte, Übersetzungen und Code zurück.
+
+          Mit Anbietern von Infrastruktur und Sicherheitsprüfungen arbeiten wir dort zusammen, wo es um Rechenzentren in Europa, unabhängige Tests und verlässlichen Betrieb geht.
+      tab-research:
+        title: Hochschulen
+        md: |
+          Mit Hochschulen in Frankfurt, Istanbul und London sprechen wir über Abschlussarbeiten, Gastvorträge und Werkstudentenstellen. Uns interessieren besonders Identität und Zugang, Datenschutz durch Technik und die Frage, wie KI-Assistenten Menschen unterstützen, ohne ihnen das Urteil abzunehmen.
+
+          Studierende, die an solchen Fragen arbeiten, sind bei uns willkommen, auch mit einer halb fertigen Idee.
+      tab-advisors:
+        title: Beratende
+        md: |
+          Ein kleiner Kreis von Beraterinnen und Beratern begleitet uns aus Sicherheitsforschung, Datenschutzrecht und dem Vertrieb von Unternehmenssoftware. Sie sitzen nicht in unseren Gremien und haben kein Weisungsrecht.
+
+          Ihre Aufgabe ist schlicht und wertvoll: Sie stellen die unbequeme Frage, bevor ein Kunde sie stellt.
+      wall:
+        title: Wer mit uns arbeitet
+        text: Co-Investoren und Partner, die uns in den vergangenen beiden Jahren begleitet haben.
+      cio-quote:
+        label: Stimme des Chief Investment Officer
+        quote: Ein guter Co-Investor ist wie ein zweites Paar Augen auf einer langen Nachtfahrt. Er greift nicht ins Lenkrad, aber er sagt rechtzeitig, wenn die Straße enger wird.
+        role: Chief Investment Officer, {{holding}}
+      beginning:
+        title: Wie eine Partnerschaft beginnt
+        text: Vier Schritte, ohne Formularstapel. Am Anfang steht ein Gespräch, am Ende ein Handschlag, dem beide Seiten trauen.
+      step-contact:
+        title: Kennenlernen
+        text: Sie schreiben uns oder wir Ihnen. In einem ersten Gespräch klären wir, was Sie suchen und was wir bieten können.
+      step-fit:
+        title: Passung prüfen
+        text: Wir legen offen, wie wir investieren, berichten und entscheiden. Sie prüfen uns so gründlich, wie wir unsere Unternehmen prüfen.
+      step-terms:
+        title: Vereinbaren
+        text: Wir halten die Bedingungen schriftlich fest, klar und ohne Kleingedrucktes, und benennen auf beiden Seiten feste Ansprechpartner.
+      step-together:
+        title: Gemeinsam arbeiten
+        text: Regelmäßige Berichte, ein Strategietag im Jahr und ein kurzer Draht, wenn es darauf ankommt.
+      benefits:
+        title: Was Partner von uns bekommen
+        text: Eine Partnerschaft lohnt sich nur, wenn beide Seiten klüger daraus hervorgehen.
+      benefit-insight:
+        title: Einblick statt Hochglanz
+        text: Sie sehen dieselben Kennzahlen, Risiken und Rückschläge wie unser Vorstand, nicht eine geschönte Fassung davon.
+      benefit-deals:
+        title: Zugang zu Beteiligungen
+        text: Co-Investoren erhalten in passenden Runden ein Angebot, zu denselben Bedingungen wie {{holding}}.
+      benefit-network:
+        title: Ein Netz über drei Städte
+        text: Teams in Frankfurt, Istanbul und London öffnen Türen zu Kunden, Talenten und Behörden in drei Märkten.
+      benefit-candour:
+        title: Ehrliche Antworten
+        text: Wenn wir Nein sagen, erklären wir warum. Diese Offenheit erwarten wir auch umgekehrt.
+      questions:
+        title: Häufige Fragen
+        text: Was Interessierte uns am Anfang einer Partnerschaft am häufigsten fragen.
+      faq-minimum:
+        title: Gibt es eine Mindestsumme für Co-Investoren?
+        text: Eine feste Untergrenze haben wir nicht. Entscheidender ist, ob Sie unseren langen Anlagehorizont teilen. Die Höhe besprechen wir für jede Runde einzeln.
+      faq-reporting:
+        title: Wie oft berichten Sie?
+        text: Partner erhalten einen Halbjahres- und einen Jahresbericht sowie eine Einladung zum jährlichen Strategietag. Bei wesentlichen Ereignissen informieren wir sofort.
+      faq-exclusive:
+        title: Müssen Partner exklusiv mit Ihnen arbeiten?
+        text: Nein. Wir erwarten nur, dass Sie mögliche Interessenkonflikte offenlegen, damit beide Seiten sauber entscheiden können.
+      faq-technology:
+        title: Kann mein Unternehmen Technologiepartner werden?
+        text: Gern, wenn Ihr Angebot zu offener europäischer Unternehmenssoftware passt. Schreiben Sie uns kurz, was Sie anbieten und wem es hilft.
+      faq-research:
+        title: Betreuen Sie Abschlussarbeiten?
+        text: Ja, gemeinsam mit den Hochschulen und meist mit einem Thema aus unserem Portfolio. Bewerben Sie sich mit einer kurzen Skizze Ihrer Frage.
+      faq-conflict:
+        title: Wie gehen Sie mit Interessenkonflikten um?
+        text: Jeder Konflikt wird dem Aufsichtsrat gemeldet und dokumentiert. Wer betroffen ist, nimmt an der Entscheidung nicht teil.
+      cta:
+        title: Lassen Sie uns über eine Partnerschaft sprechen
+        text: Ob Co-Investment, Technologie oder Forschung, wir hören zuerst zu.
+        button: Partnerschaft anfragen
+  en-GB:
+    status: published
+    title: Partners who go the long way with us
+    summary: Co-investors, technology partners, universities and advisors stand alongside {{holding}}. How a partnership begins and what it gives you.
+    texts:
+      intro:
+        title: Nobody builds a foundation alone
+        lead: A vault stands only as long as its abutments hold. Our partners are those abutments, unassuming, resilient and indispensable.
+        md: |
+          {{holding}} invests its own capital, yet hardly a good decision here is made in isolation. Co-investors share risk and judgement. Technology partners make sure open software rests on open communities. Universities bring questions that would never occur to us in the daily round. And a handful of advisors tell us what we would rather not hear.
+
+          We look for partners who think in decades, who do not merely tolerate openness but value it, and who prefer thorough to quick. If that sounds like you, there is a table here at which figures, code and doubts are laid out alike.
+      circles:
+        title: Four circles, one standard
+        text: Our partnerships are as varied as the questions they help us answer.
+      tab-coinvestors:
+        title: Co-investors
+        md: |
+          Seven co-investors have joined us in at least one round, among them family offices from Germany and Türkiye, a growth fund from Hamburg and a circle of experienced business angels in London.
+
+          They invest alongside us on the same terms, receive the same reports and the same invitation to our strategy days. You will find more on the figures in the [portfolio](/~page/portfolio) and in the [2026 half-year report](/~reports/half-year-report-2026).
+      tab-technology:
+        title: Technology
+        md: |
+          Our portfolio companies build on open projects such as Frappe and Keycloak. We see ourselves as part of these communities, not as their silent beneficiaries: whoever lives off them gives back bug reports, translations and code.
+
+          We work with providers of infrastructure and security testing wherever European data centres, independent tests and dependable operations are at stake.
+      tab-research:
+        title: Universities
+        md: |
+          With universities in Frankfurt, Istanbul and London we discuss theses, guest lectures and student placements. We are particularly drawn to identity and access, privacy by design and the question of how AI assistants can support people without taking their judgement away.
+
+          Students working on such questions are welcome here, even with an idea that is only half formed.
+      tab-advisors:
+        title: Advisors
+        md: |
+          A small circle of advisors accompanies us from security research, data protection law and the sale of business software. They hold no seat on our boards and have no power to give instructions.
+
+          Their task is simple and precious: they ask the awkward question before a customer does.
+      wall:
+        title: Who works with us
+        text: Co-investors and partners who have accompanied us over the past two years.
+      cio-quote:
+        label: A word from our Chief Investment Officer
+        quote: A good co-investor is like a second pair of eyes on a long night drive. They never grab the wheel, but they tell you in good time when the road narrows.
+        role: Chief Investment Officer, {{holding}}
+      beginning:
+        title: How a partnership begins
+        text: Four steps and no pile of forms. It starts with a conversation and ends with a handshake both sides can trust.
+      step-contact:
+        title: Get acquainted
+        text: You write to us, or we to you. In a first conversation we establish what you are looking for and what we can offer.
+      step-fit:
+        title: Test the fit
+        text: We set out how we invest, report and decide. You examine us as thoroughly as we examine our companies.
+      step-terms:
+        title: Agree
+        text: We put the terms in writing, clearly and without small print, and name fixed contacts on both sides.
+      step-together:
+        title: Work together
+        text: Regular reports, one strategy day a year and a direct line when it matters.
+      benefits:
+        title: What partners gain
+        text: A partnership is worth having only if both sides come out of it wiser.
+      benefit-insight:
+        title: Insight, not gloss
+        text: You see the same figures, risks and setbacks as our executive board, not a polished version of them.
+      benefit-deals:
+        title: Access to investments
+        text: Co-investors receive an offer in suitable rounds, on the same terms as {{holding}}.
+      benefit-network:
+        title: A network across three cities
+        text: Teams in Frankfurt, Istanbul and London open doors to customers, talent and authorities in three markets.
+      benefit-candour:
+        title: Honest answers
+        text: When we say no, we explain why. We hope for the same candour in return.
+      questions:
+        title: Frequently asked questions
+        text: What prospective partners most often ask us at the start.
+      faq-minimum:
+        title: Is there a minimum ticket for co-investors?
+        text: We have no fixed floor. What matters more is whether you share our long investment horizon. We discuss the amount for each round individually.
+      faq-reporting:
+        title: How often do you report?
+        text: Partners receive a half-year and an annual report as well as an invitation to the yearly strategy day. We inform you at once about material events.
+      faq-exclusive:
+        title: Do partners have to work with you exclusively?
+        text: No. We only ask that you disclose possible conflicts of interest so that both sides can decide cleanly.
+      faq-technology:
+        title: Can my company become a technology partner?
+        text: Gladly, if your offer suits open European business software. Write to us briefly about what you offer and whom it helps.
+      faq-research:
+        title: Do you supervise theses?
+        text: Yes, together with the universities and usually on a topic from our portfolio. Apply with a short outline of your question.
+      faq-conflict:
+        title: How do you handle conflicts of interest?
+        text: Every conflict is reported to the supervisory board and recorded. Anyone affected takes no part in the decision.
+      cta:
+        title: Let us talk about a partnership
+        text: Co-investment, technology or research, we listen first.
+        button: Discuss a partnership
+  tr-TR:
+    status: published
+    title: Uzun yolu bizimle yürüyen ortaklar
+    summary: Ortak yatırımcılar, teknoloji ortakları, üniversiteler ve danışmanlar {{holding}}'nın yanında. Bir ortaklık nasıl başlar ve size ne kazandırır?
+    texts:
+      intro:
+        title: Hiç kimse bir temeli tek başına kurmaz
+        lead: Bir kemer, ancak ayakları sağlam durduğu sürece ayakta kalır. Ortaklarımız bu ayaklardır. Gösterişsiz, dayanıklı ve vazgeçilmezdirler.
+        md: |
+          {{holding}} kendi sermayesiyle yatırım yapar, ama bizde iyi kararların neredeyse hiçbiri kapalı kapılar ardında alınmaz. Ortak yatırımcılar riski ve muhakemeyi paylaşır. Teknoloji ortakları, açık yazılımın açık topluluklar üzerinde durmasını sağlar. Üniversiteler, günlük işlerin telaşında aklımıza gelmeyecek sorular getirir. Bir avuç danışman da duymak istemediklerimizi bize söyler.
+
+          On yıllarla düşünen, açıklığa yalnızca katlanmayan, ona değer veren ve hızı değil özeni seçen ortaklar arıyoruz. Bu size tanıdık geliyorsa, rakamların, kodun ve şüphelerin aynı açıklıkla masaya konduğu bir masamız var.
+      circles:
+        title: Dört çevre, tek bir ölçü
+        text: Ortaklıklarımız, yardımcı oldukları sorular kadar çeşitlidir.
+      tab-coinvestors:
+        title: Ortak yatırımcılar
+        md: |
+          Yedi ortak yatırımcı en az bir turda yanımızda yer aldı. Aralarında Almanya ve Türkiye'den aile ofisleri, Hamburg'dan bir büyüme fonu ve Londra'dan deneyimli melek yatırımcılar var.
+
+          Bizimle aynı koşullarda yatırım yapar, aynı raporları alır ve strateji günlerimize aynı biçimde davet edilirler. Rakamların ayrıntısını [portföy](/~page/portfolio) sayfasında ve [2026 ara dönem raporunda](/~reports/half-year-report-2026) bulabilirsiniz.
+      tab-technology:
+        title: Teknoloji
+        md: |
+          Portföy şirketlerimiz Frappe ve Keycloak gibi açık projelerin üzerine inşa ediyor. Kendimizi bu toplulukların sessiz yararlanıcısı değil, bir parçası olarak görüyoruz. Onlardan beslenen, hata kayıtlarıyla, çevirilerle ve kodla karşılık verir.
+
+          Avrupa'daki veri merkezleri, bağımsız testler ve güvenilir işletim söz konusu olduğunda altyapı ve güvenlik denetimi sağlayıcılarıyla birlikte çalışıyoruz.
+      tab-research:
+        title: Üniversiteler
+        md: |
+          Frankfurt, İstanbul ve Londra'daki üniversitelerle bitirme tezlerini, konuk derslerini ve öğrenci pozisyonlarını konuşuyoruz. Özellikle kimlik ve erişim, tasarımdan itibaren veri koruma ve yapay zekâ asistanlarının insanların yargısını elinden almadan onlara nasıl destek olabileceği sorusu ilgimizi çekiyor.
+
+          Bu sorular üzerinde çalışan öğrencilere kapımız açık, fikirleri henüz yarım olsa bile.
+      tab-advisors:
+        title: Danışmanlar
+        md: |
+          Güvenlik araştırması, veri koruma hukuku ve kurumsal yazılım satışı alanlarından küçük bir danışman grubu bize eşlik ediyor. Kurullarımızda yer almazlar ve talimat verme yetkileri yoktur.
+
+          Görevleri yalın ve değerlidir. Rahatsız edici soruyu bir müşteri sormadan önce onlar sorar.
+      wall:
+        title: Bizimle çalışanlar
+        text: Son iki yılda bize eşlik eden ortak yatırımcılar ve iş ortakları.
+      cio-quote:
+        label: Yatırım Direktörümüzden
+        quote: İyi bir ortak yatırımcı, uzun bir gece yolculuğunda ikinci bir çift göz gibidir. Direksiyona asla uzanmaz, ama yol daralmaya başladığında bunu vaktinde söyler.
+        role: Yatırım Direktörü (CIO), {{holding}}
+      beginning:
+        title: Bir ortaklık nasıl başlar
+        text: Dört adım, form yığını yok. Her şey bir sohbetle başlar, iki tarafın da güvendiği bir el sıkışmayla biter.
+      step-contact:
+        title: Tanışmak
+        text: Siz bize yazarsınız ya da biz size. İlk görüşmede ne aradığınızı ve neler sunabileceğimizi konuşuruz.
+      step-fit:
+        title: Uyumu sınamak
+        text: Nasıl yatırım yaptığımızı, nasıl raporladığımızı ve nasıl karar verdiğimizi açıkça anlatırız. Siz de bizi, bizim şirketlerimizi incelediğimiz titizlikle incelersiniz.
+      step-terms:
+        title: Anlaşmak
+        text: Koşulları açık, küçük puntosuz bir dille yazıya dökeriz ve iki tarafta da sabit muhataplar belirleriz.
+      step-together:
+        title: Birlikte çalışmak
+        text: Düzenli raporlar, yılda bir strateji günü ve önemli anlarda kısa bir iletişim hattı.
+      benefits:
+        title: Ortaklarımız neler kazanır
+        text: Bir ortaklık, ancak iki taraf da ondan daha bilge çıkarsa değerlidir.
+      benefit-insight:
+        title: Parlatılmış değil, gerçek bilgi
+        text: Yönetim kurulumuzun gördüğü rakamları, riskleri ve aksilikleri aynen görürsünüz, süslenmiş bir özetini değil.
+      benefit-deals:
+        title: Yatırımlara erişim
+        text: Ortak yatırımcılar uygun turlarda {{holding}} ile aynı koşullarda teklif alır.
+      benefit-network:
+        title: Üç şehre yayılan bir ağ
+        text: Frankfurt, İstanbul ve Londra'daki ekipler üç pazarda müşterilere, yeteneklere ve kurumlara kapı açar.
+      benefit-candour:
+        title: Dürüst cevaplar
+        text: Hayır dediğimizde nedenini açıklarız. Aynı açık sözlülüğü sizden de bekleriz.
+      questions:
+        title: Sık sorulan sorular
+        text: Bir ortaklığın başında bize en sık sorulanlar.
+      faq-minimum:
+        title: Ortak yatırımcılar için bir alt tutar var mı?
+        text: Sabit bir alt sınırımız yok. Asıl önemli olan, uzun yatırım ufkumuzu paylaşıp paylaşmadığınızdır. Tutarı her tur için ayrıca konuşuruz.
+      faq-reporting:
+        title: Ne sıklıkla raporlama yapıyorsunuz?
+        text: Ortaklarımız bir ara dönem raporu, bir yıllık rapor ve yıllık strateji gününe davet alır. Önemli gelişmeleri ise hemen bildiririz.
+      faq-exclusive:
+        title: Ortakların yalnızca sizinle çalışması gerekir mi?
+        text: Hayır. İki tarafın da temiz karar verebilmesi için olası çıkar çatışmalarını açıklamanızı bekleriz, o kadar.
+      faq-technology:
+        title: Şirketim teknoloji ortağınız olabilir mi?
+        text: Memnuniyetle, sunduğunuz hizmet açık Avrupa kurumsal yazılımına uyuyorsa. Neyi kime sunduğunuzu kısaca yazmanız yeterli.
+      faq-research:
+        title: Bitirme tezlerine danışmanlık yapıyor musunuz?
+        text: Evet, üniversitelerle birlikte ve çoğunlukla portföyümüzden bir konu üzerinde. Sorunuzu anlatan kısa bir taslakla başvurabilirsiniz.
+      faq-conflict:
+        title: Çıkar çatışmalarını nasıl yönetiyorsunuz?
+        text: Her çatışma denetim kuruluna bildirilir ve kayda geçer. Çatışmadan etkilenen kişi karara katılmaz.
+      cta:
+        title: Bir ortaklığı konuşalım
+        text: Ortak yatırım, teknoloji ya da araştırma, önce sizi dinleriz.
+        button: Ortaklık için yazın

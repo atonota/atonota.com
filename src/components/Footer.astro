@@ -1,0 +1,96 @@
+---
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import DateText from './DateText.astro';
+import { site, company } from '../site.config.mjs';
+import { FOOTER_BOTTOM, FOOTER_COLUMNS, registryLabel } from '../lib/registry.mjs';
+
+interface Props {
+  ctx: any;
+}
+const { ctx } = Astro.props;
+const { locale } = ctx;
+
+// Only pages published in this locale; a column without links disappears.
+const columns = FOOTER_COLUMNS.map((col) => ({
+  title: ctx.t(col.label),
+  links: col.pages.map((id) => ({ href: ctx.page(id), label: registryLabel(id, locale) })).filter((l) => l.href),
+})).filter((col) => col.links.length);
+const bottom = FOOTER_BOTTOM.map((id) => ({ href: ctx.page(id), label: registryLabel(id, locale) })).filter((l) => l.href);
+const social = company.social_links.filter((s) => s.url && s.platform);
+const channels = company.contact_channels;
+const year = new Date().getUTCFullYear();
+const portfolio = ctx.records.portfolio.filter((p: any) => p.translations[locale].status === 'published');
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-mark">
+          <Mark />
+          <span class="wordmark">{site.holdingName}</span>
+        </p>
+        <p>{ctx.t('footer.summary')}</p>
+        <address class="footer-company">
+          {company.legal_company_name && <span>{company.legal_company_name}</span>}
+          {company.registered_address && <span>{company.registered_address}</span>}
+          {channels.email && <a class="footer-link" href={`mailto:${channels.email}`}><Icon name="mail" />{channels.email}</a>}
+          {channels.phone && <a class="footer-link" href={`tel:${channels.phone.replace(/\s+/g, '')}`}><Icon name="phone" />{channels.phone}</a>}
+        </address>
+      </div>
+      <nav class="footer-nav" aria-label={ctx.t('meta.footerNav')}>
+        {
+          columns.map((col, i) => (
+            <div class="footer-col">
+              <h2 id={`footer-col-${i}`}>{col.title}</h2>
+              <ul aria-labelledby={`footer-col-${i}`}>
+                {col.links.map((link) => (
+                  <li>
+                    <a class="footer-link" href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+        {portfolio.length > 0 && (
+          <div class="footer-col">
+            <h2 id="footer-col-sites">{ctx.t('footer.portfolioSites')}</h2>
+            <ul aria-labelledby="footer-col-sites">
+              {portfolio.map((p: any) => (
+                <li>
+                  <a class="footer-link" href={p.website} lang="en">
+                    {p.translations[locale].title}
+                    <Icon name="external" />
+                    <span class="sr-only">{ctx.t('meta.externalLink')}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <nav aria-label={ctx.t('meta.legalNav')}>
+        <ul class="footer-inline">
+          {bottom.map((link) => <li><a class="footer-link" href={link.href}>{link.label}</a></li>)}
+          <li><button class="footer-link footer-button" type="button" data-consent-open hidden>{ctx.t('footer.cookieSettings')}</button></li>
+        </ul>
+      </nav>
+      {social.length > 0 && (
+        <nav aria-label={ctx.t('meta.socialNav')}>
+          <ul class="footer-inline">
+            {social.map((s) => <li><a class="footer-link" href={s.url}>{s.platform}</a></li>)}
+          </ul>
+        </nav>
+      )}
+      <div class="footer-notes">
+        <p>{ctx.t('footer.licence')} {ctx.t('footer.noTraining')}</p>
+        <p><DateText ctx={ctx} key="footer.checked" iso={site.asOf} /></p>
+        {company.legal_company_name && <p>{ctx.t('footer.copyright', { year, company: company.legal_company_name })}</p>}
+      </div>
+    </div>
+  </div>
+</footer>

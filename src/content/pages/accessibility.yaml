@@ -1,0 +1,182 @@
+id: accessibility
+type: page
+owner: legal
+legal: true
+# Draft accessibility statement awaiting legal review. Statement date: 1 December 2026.
+sections:
+  - { id: commitment, type: prose }
+  - { id: status, type: prose }
+  - { id: testing, type: table }
+  - { id: limits, type: prose }
+  - { id: feedback, type: prose }
+  - { id: enforcement, type: prose }
+  - { id: date, type: prose }
+translations:
+  de-DE:
+    status: published
+    title: Erklärung zur Barrierefreiheit
+    summary: Wie zugänglich diese Website ist, wie wir das prüfen, wo wir noch Grenzen kennen und wie Sie uns eine Barriere melden. Unser Ziel ist WCAG 2.2 AA.
+    texts:
+      commitment:
+        title: Unser Anspruch
+        md: |
+          Diese Website soll für alle Menschen gut nutzbar sein, unabhängig davon, ob sie mit Maus, Tastatur, Touchscreen, Vergrößerung oder Screenreader arbeiten. Wir richten uns nach den Web Content Accessibility Guidelines (WCAG) 2.2 auf Stufe AA. Das sind die international anerkannten Richtlinien für barrierefreie Webinhalte.
+
+          Das Barrierefreiheitsstärkungsgesetz (BFSG) gilt für bestimmte Dienstleistungen im elektronischen Geschäftsverkehr mit Verbrauchern. Diese Website bietet solche Dienstleistungen nicht an. Wir folgen den Anforderungen dennoch freiwillig.
+      status:
+        title: Stand der Vereinbarkeit
+        md: |
+          Diese Website ist nach unserer eigenen Prüfung **teilweise mit WCAG 2.2 AA vereinbar**. Eine unabhängige Prüfung durch Dritte hat noch nicht stattgefunden.
+
+          Die Seiten sind ohne JavaScript lesbar und vollständig mit der Tastatur bedienbar. Der Tastaturfokus ist sichtbar, ein Sprunglink führt direkt zum Inhalt. Die Darstellung passt sich ab einer Breite von 320 CSS-Pixeln an, Texte bleiben bei 200 % Schriftgröße lesbar. Wer in seinem System reduzierte Bewegung eingestellt hat, sieht keine Animationen.
+      testing:
+        title: Wie wir prüfen
+        text: Die Prüfungen laufen automatisch vor jeder Veröffentlichung der Website.
+        caption: Prüfverfahren für diese Website
+        head: ["Prüfung", "Was sie abdeckt", "Umgebung"]
+        rows:
+          - ["Automatische Prüfung mit axe", "jede Seite im hellen und dunklen Design, bei 320 und 1366 CSS-Pixeln Breite", "Chromium und WebKit"]
+          - ["Tastaturbedienung", "Fokusreihenfolge, sichtbarer Fokus, Menüs und Formulare mit Tab, Umschalt+Tab, Enter und Escape", "Chromium und WebKit"]
+          - ["Kleine Bildschirme", "Darstellung ohne waagerechtes Scrollen ab 320 CSS-Pixeln, dazu Querformat, Tablet und Desktop", "Chromium und WebKit"]
+          - ["Vergrößerter Text", "Lesbarkeit und Bedienbarkeit bei 200 % Schriftgröße", "Chromium und WebKit"]
+          - ["Reduzierte Bewegung", "keine Übergänge und Animationen, wenn die Systemeinstellung aktiv ist", "Chromium und WebKit"]
+        note: Automatische Prüfungen erkennen nur einen Teil der möglichen Barrieren. Volle Konformität weisen sie nicht nach.
+      limits:
+        title: Bekannte Grenzen
+        md: |
+          - Die Website wurde noch nicht mit Menschen getestet, die im Alltag assistive Technologien wie Screenreader, Sprachsteuerung oder Schaltersteuerung nutzen.
+          - Die Prüfungen laufen in Browser-Engines auf Desktop-Rechnern. Auf echten Geräten mit iOS und Android haben wir noch nicht geprüft.
+          - Verlinkte Dokumente und Websites anderer Anbieter, auch die unserer Portfoliounternehmen, liegen außerhalb dieser Erklärung.
+
+          Wir arbeiten daran, diese Lücken zu schließen, und aktualisieren diese Erklärung, sobald neue Ergebnisse vorliegen.
+      feedback:
+        title: Barrieren melden
+        md: |
+          Ist Ihnen eine Barriere aufgefallen, oder brauchen Sie einen Inhalt in einer anderen Form? Wir freuen uns über jeden Hinweis.
+
+          - Öffentlich: Beschreiben Sie das Problem in einem [Issue im Repository dieser Website]({{issues}}). Bitte teilen Sie dort keine persönlichen Angaben.
+          - Vertraulich: Schreiben Sie an [{{email}}](mailto:{{email}}).
+
+          Wir bestätigen den Eingang und melden uns innerhalb von zwei Wochen mit einer Antwort oder einem Zeitplan.
+      enforcement:
+        title: Durchsetzungsverfahren
+        md: |
+          Die Schlichtungsstelle nach § 16 des Behindertengleichstellungsgesetzes (BGG) ist für Streitigkeiten mit öffentlichen Stellen des Bundes zuständig. Für private Unternehmen wie die {{company}} ist sie nicht zuständig.
+
+          Bitte wenden Sie sich deshalb zuerst an uns. Wir prüfen jede Beschwerde und suchen mit Ihnen eine Lösung. Ihre sonstigen gesetzlichen Rechte bleiben unberührt.
+      date:
+        title: Erstellung dieser Erklärung
+        md: |
+          Diese Erklärung wurde am 1. Dezember 2026 erstellt. Sie beruht auf einer Selbstbewertung und den oben beschriebenen automatischen Prüfungen. Diese Fassung ist ein Entwurf und wird derzeit rechtlich geprüft.
+  en-GB:
+    status: published
+    title: Accessibility statement
+    summary: How accessible this website is, how we test it, the limits we know of and how to report a barrier to us. Our goal is WCAG 2.2 at level AA.
+    texts:
+      commitment:
+        title: Our commitment
+        md: |
+          This website should work well for everyone, whether they use a mouse, a keyboard, a touchscreen, magnification or a screen reader. We follow the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, the internationally recognised guidelines for accessible web content.
+
+          The German Accessibility Strengthening Act (BFSG) applies to certain e-commerce services offered to consumers. This website offers no such services. We nevertheless follow its requirements voluntarily.
+      status:
+        title: Compliance status
+        md: |
+          Based on our own assessment, this website is **partially compliant with WCAG 2.2 AA**. No independent third-party audit has yet taken place.
+
+          The pages can be read without JavaScript and used entirely with the keyboard. Keyboard focus is visible, and a skip link leads straight to the content. The layout adapts from a width of 320 CSS pixels, and text remains readable at 200 % text size. If you have set reduced motion in your system, you see no animations.
+      testing:
+        title: How we test
+        text: The checks run automatically before every release of the website.
+        caption: Test procedures for this website
+        head: ["Check", "What it covers", "Environment"]
+        rows:
+          - ["Automated checks with axe", "every page in the light and dark theme, at widths of 320 and 1366 CSS pixels", "Chromium and WebKit"]
+          - ["Keyboard use", "focus order, visible focus, menus and forms with Tab, Shift+Tab, Enter and Escape", "Chromium and WebKit"]
+          - ["Small screens", "layout without horizontal scrolling from 320 CSS pixels, plus landscape, tablet and desktop", "Chromium and WebKit"]
+          - ["Enlarged text", "readability and operation at 200 % text size", "Chromium and WebKit"]
+          - ["Reduced motion", "no transitions or animations when the system setting is on", "Chromium and WebKit"]
+        note: Automated checks detect only some of the possible barriers. They do not prove full conformance.
+      limits:
+        title: Known limits
+        md: |
+          - The website has not yet been tested with people who use assistive technologies such as screen readers, voice control or switch access in their daily lives.
+          - The checks run in browser engines on desktop computers. We have not yet tested on real iOS and Android devices.
+          - Linked documents and websites of other providers, including those of our portfolio companies, fall outside this statement.
+
+          We are working to close these gaps and will update this statement as soon as new results are available.
+      feedback:
+        title: Reporting a barrier
+        md: |
+          Have you come across a barrier, or do you need content in a different format? We welcome every report.
+
+          - In public: describe the problem in an [issue in this website's repository]({{issues}}). Please do not share personal details there.
+          - In confidence: write to [{{email}}](mailto:{{email}}).
+
+          We acknowledge receipt and reply within two weeks with an answer or a timetable.
+      enforcement:
+        title: Enforcement procedure
+        md: |
+          The conciliation body under § 16 of the German Disability Equality Act (BGG) handles disputes with federal public bodies. It is not responsible for private companies such as {{company}}.
+
+          Please therefore contact us first. We review every complaint and work with you to find a solution. Your other statutory rights remain unaffected.
+      date:
+        title: Preparation of this statement
+        md: |
+          This statement was prepared on 1 December 2026. It is based on a self-assessment and the automated checks described above. This version is a draft and is currently under legal review.
+  tr-TR:
+    status: published
+    title: Erişilebilirlik beyanı
+    summary: Bu sitenin ne kadar erişilebilir olduğu, bunu nasıl denetlediğimiz, bilinen sınırlar ve bize bir engeli nasıl bildireceğiniz. Hedefimiz WCAG 2.2 AA.
+    texts:
+      commitment:
+        title: Hedefimiz
+        md: |
+          Bu site herkes için rahatça kullanılabilir olmalıdır. Fare, klavye, dokunmatik ekran, büyütme aracı ya da ekran okuyucu kullanmanız fark etmez. Web İçeriği Erişilebilirlik Yönergeleri (WCAG) 2.2 sürümünün AA düzeyini esas alırız. Bu yönergeler, erişilebilir web içeriği için uluslararası kabul görmüş kurallardır.
+
+          Alman Erişilebilirliği Güçlendirme Kanunu (BFSG), tüketicilere sunulan bazı elektronik ticaret hizmetleri için geçerlidir. Bu site böyle hizmetler sunmaz. Yine de kanunun gereklerine gönüllü olarak uyarız.
+      status:
+        title: Uyum durumu
+        md: |
+          Kendi değerlendirmemize göre bu site **WCAG 2.2 AA ile kısmen uyumludur**. Bağımsız bir kuruluş henüz denetim yapmadı.
+
+          Sayfalar JavaScript olmadan okunabilir ve tamamen klavyeyle kullanılabilir. Klavye odağı görünür. Bir atlama bağlantısı doğrudan içeriğe götürür. Görünüm 320 CSS pikselden itibaren ekrana uyum sağlar. Metinler yüzde 200 yazı boyutunda da okunur kalır. Sisteminizde hareketi azaltma ayarı açıksa animasyon görmezsiniz.
+      testing:
+        title: Nasıl denetliyoruz
+        text: Denetimler, site her yayımlanmadan önce kendiliğinden çalışır.
+        caption: Bu sitenin denetim yöntemleri
+        head: ["Denetim", "Kapsamı", "Ortam"]
+        rows:
+          - ["axe ile otomatik denetim", "her sayfa açık ve koyu temada, 320 ve 1366 CSS piksel genişlikte", "Chromium ve WebKit"]
+          - ["Klavye kullanımı", "odak sırası, görünür odak, Tab, Shift+Tab, Enter ve Escape ile menüler ve formlar", "Chromium ve WebKit"]
+          - ["Küçük ekranlar", "320 CSS pikselden itibaren yatay kaydırma olmadan görünüm, ayrıca yatay telefon, tablet ve masaüstü", "Chromium ve WebKit"]
+          - ["Büyütülmüş metin", "yüzde 200 yazı boyutunda okunabilirlik ve kullanım", "Chromium ve WebKit"]
+          - ["Azaltılmış hareket", "sistem ayarı açıkken geçiş ve animasyon olmaması", "Chromium ve WebKit"]
+        note: Otomatik denetimler olası engellerin yalnızca bir bölümünü bulur. Tam uyumu kanıtlamaz.
+      limits:
+        title: Bilinen sınırlar
+        md: |
+          - Site henüz günlük hayatta ekran okuyucu, sesli komut ya da anahtar erişimi gibi yardımcı teknolojiler kullanan kişilerle denenmedi.
+          - Denetimler masaüstü bilgisayarlardaki tarayıcı motorlarında çalışır. Gerçek iOS ve Android cihazlarda henüz denetim yapmadık.
+          - Bağlantı verilen belgeler ve başka sağlayıcıların siteleri bu beyanın dışındadır. Portföy şirketlerimizin siteleri de buna dahildir.
+
+          Bu eksikleri kapatmak için çalışıyoruz. Yeni sonuçlar çıktığında bu beyanı güncelleriz.
+      feedback:
+        title: Engel bildirme
+        md: |
+          Bir engelle mi karşılaştınız ya da bir içeriğe başka bir biçimde mi ihtiyacınız var? Her bildirimi memnuniyetle karşılarız.
+
+          - Herkese açık bildirim için sorunu [bu sitenin deposunda bir kayıt (issue) açarak]({{issues}}) anlatın. Lütfen orada kişisel bilgi paylaşmayın.
+          - Gizli bildirim için [{{email}}](mailto:{{email}}) adresine yazın.
+
+          Bildiriminizin geldiğini onaylarız. İki hafta içinde bir yanıtla ya da bir zaman planıyla size döneriz.
+      enforcement:
+        title: Uygulama süreci
+        md: |
+          Alman Engellilerin Eşitliği Kanunu (BGG) 16. maddesindeki uzlaştırma kurulu, federal kamu kurumlarıyla ilgili uyuşmazlıklara bakar. {{company}} gibi özel şirketler için yetkili değildir.
+
+          Bu nedenle lütfen önce bize başvurun. Her şikâyeti inceler ve sizinle birlikte bir çözüm ararız. Diğer yasal haklarınız saklıdır.
+      date:
+        title: Bu beyanın hazırlanması
+        md: |
+          Bu beyan 1 Aralık 2026'da hazırlandı. Beyan, kendi değerlendirmemize ve yukarıda anlatılan otomatik denetimlere dayanır. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir.

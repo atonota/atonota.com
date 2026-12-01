@@ -1,0 +1,133 @@
+---
+// Cookie consent banner (round 4, owner's rules). It slides in from the bottom and covers between
+// 30 and 45 percent of the viewport height, in the inverse theme. "Accept all" and "Reject all" have
+// equal weight; "Settings" opens the category switches (necessary always on; analytics; marketing).
+// The choice is kept on this device (localStorage, guarded) and the footer link reopens the banner.
+// No tracker is ever loaded: the state is only exposed as window.consent and a "consentchange" event.
+// It is a labelled region, not a modal: focus is never trapped and the page stays usable.
+// Without JavaScript nothing is stored and nothing could be loaded, so the banner stays hidden.
+interface Props {
+  ctx: any;
+}
+const { ctx } = Astro.props;
+const policy = ctx.page('cookies');
+---
+<section class="consent" id="consent" aria-labelledby="consent-title" data-consent hidden>
+  <div class="consent-inner">
+    <div class="consent-text">
+      <h2 id="consent-title">{ctx.t('consent.title')}</h2>
+      <p>{ctx.t('consent.text')}</p>
+      {policy && <p><a class="consent-link" href={policy}>{ctx.t('consent.policy')}</a></p>}
+    </div>
+    <div class="consent-settings" id="consent-settings" hidden>
+      <fieldset>
+        <legend>{ctx.t('consent.categories')}</legend>
+        <label class="switch">
+          <input type="checkbox" checked disabled data-category="necessary" />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="switch-text">
+            <span class="switch-title">{ctx.t('consent.necessary')}</span>
+            <span class="switch-note">{ctx.t('consent.necessaryText')}</span>
+          </span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-category="analytics" />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="switch-text">
+            <span class="switch-title">{ctx.t('consent.analytics')}</span>
+            <span class="switch-note">{ctx.t('consent.analyticsText')}</span>
+          </span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-category="marketing" />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="switch-text">
+            <span class="switch-title">{ctx.t('consent.marketing')}</span>
+            <span class="switch-note">{ctx.t('consent.marketingText')}</span>
+          </span>
+        </label>
+      </fieldset>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn-consent" type="button" data-consent-action="accept">{ctx.t('consent.accept')}</button>
+      <button class="btn btn-consent" type="button" data-consent-action="reject">{ctx.t('consent.reject')}</button>
+      <button class="btn btn-consent-quiet" type="button" data-consent-action="settings" aria-expanded="false" aria-controls="consent-settings">{ctx.t('consent.settings')}</button>
+      <button class="btn btn-consent-quiet" type="button" data-consent-action="save" hidden>{ctx.t('consent.save')}</button>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var KEY = 'atonota-consent';
+    var box = document.querySelector('[data-consent]');
+    if (!box) return;
+    var d = document.documentElement;
+    var read = function () {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+        return v && v.v === 1 ? v : null;
+      } catch (e) {
+        return null;
+      }
+    };
+    var state = read();
+    var publish = function (s) {
+      window.consent = { necessary: true, analytics: !!(s && s.analytics), marketing: !!(s && s.marketing), decided: !!s, date: s ? s.date : null };
+      document.dispatchEvent(new CustomEvent('consentchange', { detail: window.consent }));
+    };
+    var settings = box.querySelector('#consent-settings');
+    var btn = function (name) { return box.querySelector('[data-consent-action="' + name + '"]'); };
+    var toggles = { analytics: box.querySelector('[data-category="analytics"]'), marketing: box.querySelector('[data-category="marketing"]') };
+    var show = function () {
+      toggles.analytics.checked = !!(state && state.analytics);
+      toggles.marketing.checked = !!(state && state.marketing);
+      box.hidden = false;
+      // The next frame starts the slide-in transition from the closed position.
+      requestAnimationFrame(function () { requestAnimationFrame(function () { d.setAttribute('data-consent-shown', ''); }); });
+    };
+    var hide = function () {
+      d.removeAttribute('data-consent-shown');
+      var done = function () { if (!d.hasAttribute('data-consent-shown')) box.hidden = true; };
+      var ms = parseFloat(getComputedStyle(box).transitionDuration) * 1000 || 0;
+      setTimeout(done, ms + 20);
+    };
+    var save = function (analytics, marketing) {
+      state = { v: 1, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10) };
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      publish(state);
+      var opener = document.querySelector('button[data-consent-open]');
+      var hadFocus = box.contains(document.activeElement);
+      hide();
+      if (hadFocus && opener) opener.focus();
+    };
+    btn('accept').addEventListener('click', function () { save(true, true); });
+    btn('reject').addEventListener('click', function () { save(false, false); });
+    btn('save').addEventListener('click', function () { save(toggles.analytics.checked, toggles.marketing.checked); });
+    btn('settings').addEventListener('click', function () {
+      var open = settings.hidden;
+      settings.hidden = !open;
+      btn('settings').setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn('save').hidden = !open;
+    });
+    box.addEventListener('keydown', function (e) {
+      // Escape closes the settings panel only; the decision itself stays with the visitor.
+      if (e.key === 'Escape' && !settings.hidden) {
+        settings.hidden = true;
+        btn('save').hidden = true;
+        btn('settings').setAttribute('aria-expanded', 'false');
+        btn('settings').focus();
+      }
+    });
+    var opener = document.querySelector('button[data-consent-open]');
+    if (opener) {
+      opener.hidden = false;
+      opener.addEventListener('click', function () {
+        show();
+        btn('accept').focus();
+      });
+    }
+    publish(state);
+    if (!state) show();
+  })();
+</script>

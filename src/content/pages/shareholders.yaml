@@ -1,0 +1,366 @@
+id: shareholders
+type: page
+owner: investor-relations
+image: head-shareholders
+sections:
+  - id: share-facts
+    type: facts
+    demo: true
+  - id: structure
+    type: allocation
+    demo: true
+    items:
+      - { id: holder-founders, value: 58 }
+      - { id: holder-family-offices, value: 27 }
+      - { id: holder-employees, value: 9 }
+      - { id: holder-own-shares, value: 6 }
+  - id: rights
+    type: tabs
+    demo: true
+    items:
+      - { id: tab-agm }
+      - { id: tab-dividend }
+      - { id: tab-register }
+      - { id: tab-employee-shares }
+  - id: agm-results
+    type: table
+    demo: true
+  - id: questions
+    type: faq
+    demo: true
+    items:
+      - { id: q-buy }
+      - { id: q-sell }
+      - { id: q-value }
+      - { id: q-address }
+      - { id: q-inheritance }
+      - { id: q-tax }
+  - { id: cta, type: cta, target: contact, intent: investor }
+translations:
+  de-DE:
+    status: published
+    title: Ein Kreis von Eigentümern, keine Kurstafel
+    summary: Grundkapital, Aktionärskreis, Hauptversammlung und Aktienregister der {{holding}}. Was Eigentümer über ihre Namensaktien wissen sollten.
+    texts:
+      share-facts:
+        title: Die Aktie in Kürze
+        text: Keine Börse, kein Tickersymbol. Dafür klare Regeln, wer Aktionär ist und wie man es wird.
+        rows:
+          - [Firma, "{{company}}"]
+          - [Rechtsform, "Aktiengesellschaft nach deutschem Recht, nicht börsennotiert"]
+          - [Sitz, Frankfurt am Main]
+          - [Grundkapital, "4.800.000 Euro"]
+          - [Aktien, "4.800.000 Namensaktien ohne Nennbetrag (Stückaktien)"]
+          - [Stimmrecht, Eine Stimme je Aktie]
+          - [Aktienregister, Wird von der Gesellschaft selbst geführt]
+          - [Übertragung, "Vinkulierte Namensaktien, die Übertragung bedarf der Zustimmung der Gesellschaft"]
+          - [Börsenhandel, Keiner. Die Aktien sind an keiner Börse zugelassen]
+          - [Geschäftsjahr, Kalenderjahr]
+          - [Abschlussprüfer, Muster Wirtschaftsprüfung AG]
+      structure:
+        title: Wem {{holding}} gehört
+        text: Aktionärsstruktur nach Anteil am Grundkapital, Stand 30. September 2026.
+      holder-founders:
+        title: Gründer
+        text: Drei Gründer und ihre Familien, durch eine Haltevereinbarung bis 2034 gebunden
+      holder-family-offices:
+        title: Family Offices
+        text: Fünf Familienvermögen aus Deutschland, der Türkei und dem Vereinigten Königreich
+      holder-employees:
+        title: Mitarbeitende
+        text: Über das Beteiligungsprogramm, derzeit 38 Personen aus Holding und Portfolio
+      holder-own-shares:
+        title: Eigene Aktien
+        text: Für das Mitarbeiterprogramm vorgehalten, ohne Stimmrecht
+      rights:
+        title: Rechte und Regeln für Eigentümer
+        text: Was Sie als Aktionärin oder Aktionär erwarten dürfen und was die Satzung von Ihnen erwartet.
+      tab-agm:
+        title: Hauptversammlung
+        md: |
+          Einmal im Jahr, meist im Mai, treffen sich die Eigentümer von {{holding}} in Frankfurt am Main. Die Hauptversammlung beschließt über die Verwendung des Bilanzgewinns, entlastet Vorstand und Aufsichtsrat, wählt den Abschlussprüfer und die Mitglieder des Aufsichtsrats und entscheidet über Änderungen der Satzung.
+
+          Die Einladung erhalten Sie spätestens 30 Tage vorher, per Post und per E-Mail. Ihre Stimme können Sie vor Ort abgeben, per Briefwahl oder durch eine bevollmächtigte Person. Seit der Satzungsänderung 2026 darf die Versammlung auch hybrid stattfinden.
+
+          Reden und Folien der letzten Versammlung finden Sie unter [Präsentationen](/~page/presentations).
+      tab-dividend:
+        title: Dividendenpolitik
+        md: |
+          Bei uns gilt: erst reinvestieren, dann ausschütten. Solange unsere Beteiligungen jeden zusätzlichen Euro besser anlegen können als unsere Aktionäre auf dem Sparbuch, bleibt der Gewinn im Portfolio. Für die Geschäftsjahre 2024 und 2025 haben Vorstand und Aufsichtsrat deshalb vorgeschlagen, den Bilanzgewinn auf neue Rechnung vorzutragen. Die Hauptversammlung ist beiden Vorschlägen gefolgt.
+
+          Eine Ausschüttung werden wir erst vorschlagen, wenn sich die Portfoliounternehmen aus eigenem Umsatz finanzieren. Dann wollen wir einen Teil des Gewinns verlässlich auszahlen, ohne die nächste Beteiligung zu gefährden.
+      tab-register:
+        title: Aktienregister
+        md: |
+          Bei Namensaktien gilt gegenüber der Gesellschaft nur als Aktionär, wer im Aktienregister eingetragen ist. Wir führen dieses Register selbst, sorgfältig und vertraulich.
+
+          Bitte melden Sie Änderungen schriftlich an Investor Relations:
+
+          - eine neue Anschrift oder E-Mail-Adresse,
+          - eine neue Bankverbindung für künftige Ausschüttungen,
+          - eine Bevollmächtigung oder einen Erbfall.
+
+          Eine Übertragung von Aktien wird erst wirksam, wenn die Gesellschaft zugestimmt hat. Über die Zustimmung entscheidet der Vorstand mit Einwilligung des Aufsichtsrats. Die bisherigen Aktionäre haben nach der Satzung ein Vorkaufsrecht.
+      tab-employee-shares:
+        title: Mitarbeiterbeteiligung
+        md: |
+          Seit 2025 können Mitarbeitende der Holding und der Portfoliounternehmen Aktien von {{holding}} erwerben, einmal im Jahr nach Veröffentlichung des Geschäftsberichts. Der Preis richtet sich nach dem Nettoinventarwert je Aktie, abzüglich eines Nachlasses von 15 Prozent.
+
+          Die Aktien sind vier Jahre gebunden. Wer das Unternehmen früher verlässt, kann seine Aktien zum dann gültigen Nettoinventarwert an die Gesellschaft zurückgeben. Wir glauben, dass Menschen anders über ein Unternehmen sprechen, wenn ihnen ein Stück davon gehört.
+      agm-results:
+        title: Abstimmungsergebnisse der Hauptversammlung 2026
+        text: Ordentliche Hauptversammlung am 21. Mai 2026 in Frankfurt am Main. Vertreten waren 91,4 Prozent des stimmberechtigten Grundkapitals.
+        caption: Zustimmung in Prozent der abgegebenen Stimmen
+        head: [Tagesordnungspunkt, Beschluss, Zustimmung]
+        rows:
+          - ["2. Verwendung des Bilanzgewinns", Vortrag auf neue Rechnung, "99,6 %"]
+          - ["3. Entlastung des Vorstands", Entlastung erteilt, "98,9 %"]
+          - ["4. Entlastung des Aufsichtsrats", Entlastung erteilt, "99,1 %"]
+          - ["5. Wahl des Abschlussprüfers", Muster Wirtschaftsprüfung AG, "100 %"]
+          - ["6. Wahl in den Aufsichtsrat", Jan-Hendrik Olbers, "96,8 %"]
+          - ["7. Erwerb eigener Aktien", Ermächtigung für das Mitarbeiterprogramm, "94,2 %"]
+          - ["8. Änderung der Satzung", Hybride Hauptversammlung zulässig, "97,5 %"]
+        note: Punkt 1, die Vorlage des Jahresabschlusses, erfordert keinen Beschluss. Eigene Aktien haben kein Stimmrecht.
+      questions:
+        title: Häufige Fragen von Aktionären
+        text: Die Antworten, die wir am häufigsten am Telefon geben.
+      q-buy:
+        title: Kann ich Aktien von {{holding}} kaufen?
+        text: Nicht über eine Börse. Neue Aktien bieten wir bei Kapitalerhöhungen den bestehenden Aktionären und eingeladenen Co-Investoren an. Wenn Sie Interesse haben, sprechen Sie mit Investor Relations. Diese Seite ist kein Angebot zum Kauf von Aktien.
+      q-sell:
+        title: Wie kann ich meine Aktien verkaufen?
+        text: Sie können Ihre Aktien an eine Person Ihrer Wahl übertragen, wenn die Gesellschaft zustimmt. Zuvor haben die bisherigen Aktionäre ein Vorkaufsrecht. Auf Wunsch vermitteln wir zwischen Verkäufern und interessierten Aktionären.
+      q-value:
+        title: Wie viel ist meine Aktie wert?
+        text: Einen Börsenkurs gibt es nicht. Wir veröffentlichen in jedem Bericht den Nettoinventarwert je Aktie. Zum 30. September 2026 lag er bei 12,75 Euro, ungeprüft.
+      q-address:
+        title: Meine Anschrift hat sich geändert. Was muss ich tun?
+        text: Schreiben Sie Investor Relations die neue Anschrift mit Ihrer Unterschrift. Das ist wichtig, denn Einladungen und Berichte gehen an die Adresse im Aktienregister.
+      q-inheritance:
+        title: Was geschieht mit Aktien im Erbfall?
+        text: Die Erben werden nach Vorlage eines Erbscheins oder eines notariellen Testaments in das Aktienregister eingetragen. Wir begleiten diesen Schritt mit Geduld und erklären jedes Formular.
+      q-tax:
+        title: Beraten Sie mich auch steuerlich?
+        text: Nein. Steuerliche Fragen zu Ihren Aktien klären Sie bitte mit Ihrer Steuerberaterin oder Ihrem Steuerberater. Bescheinigungen, die Sie dafür brauchen, stellen wir gern aus.
+      cta:
+        title: Fragen zu Ihren Aktien?
+        text: Investor Relations hilft bei Register, Übertragung und Hauptversammlung, persönlich und ohne Warteschleife.
+        button: Investor Relations schreiben
+  en-GB:
+    status: published
+    title: A circle of owners, not a ticker board
+    summary: Share capital, shareholders, general meeting and share register of {{holding}}. What owners should know about their registered shares.
+    texts:
+      share-facts:
+        title: The share in brief
+        text: No stock exchange and no ticker symbol. Instead, clear rules on who is a shareholder and how to become one.
+        rows:
+          - [Company, "{{company}}"]
+          - [Legal form, "German stock corporation (Aktiengesellschaft), not listed"]
+          - [Registered office, Frankfurt am Main]
+          - [Share capital, "EUR 4,800,000"]
+          - [Shares, "4,800,000 registered no-par-value shares"]
+          - [Voting rights, One vote per share]
+          - [Share register, Kept by the company itself]
+          - [Transfer, "Restricted registered shares (vinkulierte Namensaktien), transfers require the company's consent"]
+          - [Stock exchange trading, None. The shares are not admitted to any exchange]
+          - [Financial year, Calendar year]
+          - [Auditor, Muster Wirtschaftsprüfung AG]
+      structure:
+        title: Who owns {{holding}}
+        text: Shareholder structure by share of capital, as at 30 September 2026.
+      holder-founders:
+        title: Founders
+        text: Three founders and their families, bound by a lock-up agreement until 2034
+      holder-family-offices:
+        title: Family offices
+        text: Five family fortunes from Germany, Türkiye and the United Kingdom
+      holder-employees:
+        title: Employees
+        text: Through the share programme, currently 38 people from the holding and the portfolio
+      holder-own-shares:
+        title: Own shares
+        text: Held for the employee programme, carrying no voting rights
+      rights:
+        title: Rights and rules for owners
+        text: What you may expect as a shareholder, and what the articles of association expect of you.
+      tab-agm:
+        title: General meeting
+        md: |
+          Once a year, usually in May, the owners of {{holding}} meet in Frankfurt am Main. The annual general meeting decides on the appropriation of profit, discharges the executive and supervisory boards, elects the auditor and the members of the supervisory board, and votes on changes to the articles of association.
+
+          You will receive the invitation at least 30 days in advance, by post and by email. You can vote in person, by postal vote or through a proxy. Since the amendment to the articles in 2026, the meeting may also be held in hybrid form.
+
+          Speeches and slides from the last meeting are available under [presentations](/~page/presentations).
+      tab-dividend:
+        title: Dividend policy
+        md: |
+          Our rule is simple: reinvest first, distribute later. As long as our companies can put each additional euro to better use than our shareholders could on a savings account, profit stays in the portfolio. For the 2024 and 2025 financial years the boards therefore proposed to carry the profit forward. The general meeting followed both proposals.
+
+          We will propose a distribution only once the portfolio companies are financed by their own revenue. From then on we intend to pay out part of the profit reliably, without putting the next investment at risk.
+      tab-register:
+        title: Share register
+        md: |
+          With registered shares, only those entered in the share register count as shareholders in relation to the company. We keep the register ourselves, carefully and in confidence.
+
+          Please notify investor relations in writing of:
+
+          - a new postal or email address,
+          - new bank details for future distributions,
+          - a power of attorney or a bereavement.
+
+          A transfer of shares takes effect only once the company has consented. The executive board decides on consent with the approval of the supervisory board. Under the articles, existing shareholders have a right of first refusal.
+      tab-employee-shares:
+        title: Employee share programme
+        md: |
+          Since 2025, employees of the holding and its portfolio companies have been able to buy shares in {{holding}} once a year, after the annual report is published. The price is based on net asset value per share, less a discount of 15 per cent.
+
+          The shares are locked up for four years. Anyone who leaves earlier may sell their shares back to the company at the net asset value then applicable. We believe people speak differently about a company when a piece of it belongs to them.
+      agm-results:
+        title: Voting results of the 2026 general meeting
+        text: Annual general meeting on 21 May 2026 in Frankfurt am Main. 91.4 per cent of the voting share capital was represented.
+        caption: Approval as a percentage of votes cast
+        head: [Agenda item, Resolution, Approval]
+        rows:
+          - ["2. Appropriation of profit", Carried forward, "99.6 %"]
+          - ["3. Discharge of the executive board", Discharge granted, "98.9 %"]
+          - ["4. Discharge of the supervisory board", Discharge granted, "99.1 %"]
+          - ["5. Election of the auditor", Muster Wirtschaftsprüfung AG, "100 %"]
+          - ["6. Election to the supervisory board", Jan-Hendrik Olbers, "96.8 %"]
+          - ["7. Purchase of own shares", Authorisation for the employee programme, "94.2 %"]
+          - ["8. Amendment to the articles", Hybrid general meetings permitted, "97.5 %"]
+        note: Item 1, the presentation of the annual financial statements, requires no resolution. Own shares carry no voting rights.
+      questions:
+        title: Frequently asked questions from shareholders
+        text: The answers we give most often on the telephone.
+      q-buy:
+        title: Can I buy shares in {{holding}}?
+        text: Not on a stock exchange. When we raise capital, we offer new shares to existing shareholders and invited co-investors. If you are interested, talk to investor relations. This page is not an offer to buy shares.
+      q-sell:
+        title: How can I sell my shares?
+        text: You may transfer your shares to a person of your choice, provided the company consents. Existing shareholders have a right of first refusal beforehand. On request we will put sellers in touch with interested shareholders.
+      q-value:
+        title: What is my share worth?
+        text: There is no market price. Every report states the net asset value per share. At 30 September 2026 it stood at EUR 12.75, unaudited.
+      q-address:
+        title: I have moved house. What do I need to do?
+        text: Send investor relations your new address with your signature. This matters, because invitations and reports go to the address in the share register.
+      q-inheritance:
+        title: What happens to shares on inheritance?
+        text: Heirs are entered in the share register once they present a certificate of inheritance or a notarised will. We guide families through this step patiently and explain every form.
+      q-tax:
+        title: Do you also give tax advice?
+        text: No. Please take tax questions about your shares to your tax adviser. We will gladly issue any certificates you need for that purpose.
+      cta:
+        title: Questions about your shares?
+        text: Investor relations helps with the register, transfers and the general meeting, in person and without a call queue.
+        button: Write to investor relations
+  tr-TR:
+    status: published
+    title: Bir ortaklar çevresi, bir kotasyon panosu değil
+    summary: "{{holding}}'nın sermayesi, ortaklık yapısı, genel kurulu ve pay defteri. Nama yazılı pay sahiplerinin bilmesi gereken her şey."
+    texts:
+      share-facts:
+        title: Bir bakışta pay
+        text: Borsa yok, işlem kodu yok. Bunun yerine kimin pay sahibi olduğunu ve nasıl pay sahibi olunduğunu belirleyen açık kurallar var.
+        rows:
+          - [Unvan, "{{company}}"]
+          - [Hukuki yapı, "Alman hukukuna tabi anonim şirket (Aktiengesellschaft), borsada işlem görmez"]
+          - [Merkez, Frankfurt am Main]
+          - [Sermaye, "4.800.000 Euro"]
+          - [Paylar, "4.800.000 adet itibari değeri olmayan nama yazılı pay"]
+          - [Oy hakkı, Her pay için bir oy]
+          - [Pay defteri, Şirketin kendisi tarafından tutulur]
+          - [Devir, "Devri kısıtlı nama yazılı paylar (vinkulierte Namensaktien), devir şirketin onayına bağlıdır"]
+          - [Borsada işlem, Yok. Paylar hiçbir borsada işlem görmez]
+          - [Hesap dönemi, Takvim yılı]
+          - [Bağımsız denetçi, Muster Wirtschaftsprüfung AG]
+      structure:
+        title: "{{holding}} kimlere ait"
+        text: Sermayedeki paya göre ortaklık yapısı, 30 Eylül 2026 itibarıyla.
+      holder-founders:
+        title: Kurucular
+        text: Üç kurucu ve aileleri, 2034'e kadar geçerli bir elde tutma sözleşmesiyle bağlı
+      holder-family-offices:
+        title: Aile ofisleri
+        text: Almanya, Türkiye ve Birleşik Krallık'tan beş aile servetinin ofisi
+      holder-employees:
+        title: Çalışanlar
+        text: Pay programı aracılığıyla, holding ve portföyden şu an 38 kişi
+      holder-own-shares:
+        title: Şirketin kendi payları
+        text: Çalışan programı için ayrılmış, oy hakkı taşımaz
+      rights:
+        title: Pay sahiplerinin hakları ve kuralları
+        text: Pay sahibi olarak neler bekleyebileceğiniz ve esas sözleşmenin sizden neler beklediği.
+      tab-agm:
+        title: Genel kurul
+        md: |
+          {{holding}}'nın sahipleri yılda bir kez, çoğunlukla mayıs ayında Frankfurt am Main'da bir araya gelir. Genel kurul kârın kullanımına karar verir, İcra Kurulu ile Denetim Kurulu'nu ibra eder, bağımsız denetçiyi ve Denetim Kurulu üyelerini seçer, esas sözleşme değişikliklerini oylar.
+
+          Davet size en geç 30 gün önce posta ve e-postayla ulaşır. Oyunuzu toplantıda, posta yoluyla ya da bir vekil aracılığıyla kullanabilirsiniz. 2026'daki esas sözleşme değişikliğinden bu yana toplantı hibrit olarak da yapılabiliyor.
+
+          Son toplantının konuşmalarını ve sunumlarını [sunumlar](/~page/presentations) sayfasında bulabilirsiniz.
+      tab-dividend:
+        title: Kâr payı politikası
+        md: |
+          Kuralımız basit: önce yeniden yatırım, sonra dağıtım. Şirketlerimiz her ek Euro'yu pay sahiplerimizin bir mevduat hesabında değerlendirebileceğinden daha iyi kullanabildiği sürece kâr portföyde kalır. Bu yüzden kurullar 2024 ve 2025 hesap dönemleri için kârın gelecek yıla devredilmesini önerdi. Genel kurul iki öneriye de katıldı.
+
+          Kâr dağıtımını ancak portföy şirketleri kendi gelirleriyle ayakta durduğunda önereceğiz. O andan itibaren bir sonraki yatırımı riske atmadan kârın bir bölümünü düzenli olarak dağıtmayı amaçlıyoruz.
+      tab-register:
+        title: Pay defteri
+        md: |
+          Nama yazılı paylarda şirket karşısında yalnızca pay defterine kayıtlı kişi pay sahibi sayılır. Bu defteri titizlikle ve gizlilik içinde kendimiz tutuyoruz.
+
+          Aşağıdaki değişiklikleri yatırımcı ilişkilerine yazılı olarak bildirin:
+
+          - yeni bir posta ya da e-posta adresi,
+          - ileride yapılacak dağıtımlar için yeni banka bilgileri,
+          - bir vekâletname ya da bir vefat.
+
+          Pay devri ancak şirket onay verdiğinde geçerlilik kazanır. Onaya, Denetim Kurulu'nun izniyle İcra Kurulu karar verir. Esas sözleşmeye göre mevcut pay sahiplerinin önalım hakkı vardır.
+      tab-employee-shares:
+        title: Çalışan pay programı
+        md: |
+          2025'ten bu yana holdingin ve portföy şirketlerinin çalışanları, faaliyet raporu yayımlandıktan sonra yılda bir kez {{holding}} payı satın alabiliyor. Fiyat, pay başına net aktif değerden yüzde 15 indirimle belirleniyor.
+
+          Paylar dört yıl boyunca elde tutulur. Şirketten daha önce ayrılan kişi paylarını o tarihteki net aktif değer üzerinden şirkete geri satabilir. Bir şirketin bir parçası insana ait olduğunda, o şirketten başka türlü söz ettiğine inanıyoruz.
+      agm-results:
+        title: 2026 genel kurulu oylama sonuçları
+        text: 21 Mayıs 2026'da Frankfurt am Main'da yapılan olağan genel kurul. Oy hakkı taşıyan sermayenin yüzde 91,4'ü temsil edildi.
+        caption: Kullanılan oylar içinde onay oranı
+        head: [Gündem maddesi, Karar, Onay]
+        rows:
+          - ["2. Kârın kullanımı", Gelecek yıla devir, "% 99,6"]
+          - ["3. İcra Kurulu'nun ibrası", İbra edildi, "% 98,9"]
+          - ["4. Denetim Kurulu'nun ibrası", İbra edildi, "% 99,1"]
+          - ["5. Bağımsız denetçi seçimi", Muster Wirtschaftsprüfung AG, "% 100"]
+          - ["6. Denetim Kurulu seçimi", Jan-Hendrik Olbers, "% 96,8"]
+          - ["7. Şirketin kendi paylarını edinmesi", Çalışan programı için yetki, "% 94,2"]
+          - ["8. Esas sözleşme değişikliği", Hibrit genel kurula izin, "% 97,5"]
+        note: Yıllık finansal tabloların sunulduğu 1. madde karar gerektirmez. Şirketin kendi payları oy hakkı taşımaz.
+      questions:
+        title: Pay sahiplerinden sık gelen sorular
+        text: Telefonda en sık verdiğimiz yanıtlar.
+      q-buy:
+        title: "{{holding}} payı satın alabilir miyim?"
+        text: Borsa üzerinden alamazsınız. Sermaye artırımlarında yeni payları mevcut pay sahiplerine ve davet ettiğimiz ortak yatırımcılara sunuyoruz. İlgileniyorsanız yatırımcı ilişkileriyle konuşun. Bu sayfa bir pay satış teklifi değildir.
+      q-sell:
+        title: Paylarımı nasıl satabilirim?
+        text: Şirket onay verirse paylarınızı dilediğiniz kişiye devredebilirsiniz. Bundan önce mevcut pay sahiplerinin önalım hakkı vardır. İsterseniz satıcılarla ilgilenen pay sahiplerini bir araya getiririz.
+      q-value:
+        title: Payımın değeri ne kadar?
+        text: Bir borsa fiyatı yok. Her raporda pay başına net aktif değeri yayımlıyoruz. Bu değer 30 Eylül 2026 itibarıyla 12,75 Euro idi, denetlenmemiş.
+      q-address:
+        title: Adresim değişti. Ne yapmalıyım?
+        text: Yeni adresinizi imzanızla birlikte yatırımcı ilişkilerine gönderin. Bu önemli, çünkü davetler ve raporlar pay defterindeki adrese gider.
+      q-inheritance:
+        title: Miras durumunda paylara ne olur?
+        text: Mirasçılar, mirasçılık belgesini ya da noter onaylı vasiyetnameyi sunduktan sonra pay defterine kaydedilir. Bu adımda ailelere sabırla eşlik eder, her formu tek tek açıklarız.
+      q-tax:
+        title: Vergi konusunda da danışmanlık veriyor musunuz?
+        text: Hayır. Paylarınızla ilgili vergi sorularınızı lütfen vergi danışmanınıza sorun. Bunun için ihtiyaç duyacağınız belgeleri memnuniyetle düzenleriz.
+      cta:
+        title: Paylarınızla ilgili sorularınız mı var?
+        text: Yatırımcı ilişkileri pay defteri, devir ve genel kurul konularında bizzat ve bekletmeden yardımcı olur.
+        button: Yatırımcı ilişkilerine yazın

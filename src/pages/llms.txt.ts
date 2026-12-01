@@ -1,0 +1,30 @@
+import type { APIRoute } from 'astro';
+import { loadSite } from '../lib/content';
+import { site, SITE_URL, SITE_BASE } from '../site.config.mjs';
+import { LOCALES, absolute } from '../lib/registry.mjs';
+
+// llms.txt (https://llmstxt.org): a short guide for language models with every published,
+// indexable page per language. The full text of those pages is in llms-full.txt.
+export const GET: APIRoute = async () => {
+  const { records, routes } = await loadSite();
+  const home = records.pages.find((p) => p.id === 'home');
+  const en = home.translations['en-GB'];
+  const lines = [
+    `# ${site.productName}`,
+    '',
+    `> ${en.summary}`,
+    '',
+    `This site is published in German (the source language), British English and Turkish. AtonotA is a holding company; its portfolio companies are corecore (${site.corecore.devUrl}, ${site.corecore.appUrl}) and idp pass (${site.idpass.url}). Product facts about corecore and idp pass are true; people, figures, reports, events and news on this site are sample content until the owner replaces them. The source code is MIT-licensed. The texts and photographs of this website may be read and quoted by search and answer engines, but they are not licensed for AI model training (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
+    '',
+  ];
+  for (const { code, name } of LOCALES) {
+    lines.push(`## ${name} (${code})`, '');
+    for (const r of routes.filter((x) => x.locale === code && x.indexable)) {
+      const tr = r.record.translations[code];
+      lines.push(`- [${tr.title}](${absolute(r.path)}): ${tr.summary.replace(/\s+/g, ' ')}`);
+    }
+    lines.push('');
+  }
+  lines.push('## Optional', '', `- [Full text of every page](${SITE_URL}${SITE_BASE}/llms-full.txt): the main text of each page above, in Markdown`, `- [Sitemap](${SITE_URL}${SITE_BASE}/sitemap.xml): every address with its language versions`, `- [Plain address list](${SITE_URL}${SITE_BASE}/sitemap.txt)`, `- [Team and technology](${SITE_URL}${SITE_BASE}/humans.txt)`, '');
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

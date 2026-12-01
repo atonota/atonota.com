@@ -1,0 +1,94 @@
+---
+// One 404 page for every address (GitHub Pages serves a single 404.html). It has a minimal
+// header and footer with the logo and the three locale homes, and one block per language in
+// the order Deutsch, English (UK), Türkçe. A small script reads the path prefix, moves the
+// matching block first and sets the page language and title. Without JavaScript the order stays.
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import { loadSite } from '../lib/content';
+import { makeContext } from '../lib/context.mjs';
+import { LOCALES } from '../lib/registry.mjs';
+import { site, SITE_BASE } from '../site.config.mjs';
+
+const { records, routes } = await loadSite();
+const blocks = LOCALES.map((l) => {
+  const ctx = makeContext({ locale: l.code, records, routes, route: null });
+  return { ...l, ctx, home: ctx.page('home'), map: ctx.page('site_map'), title: `${ctx.t('notFound.title')} | ${site.productName}` };
+});
+const [de] = blocks;
+const versions = routes.filter((r) => r.collection === 'pages' && r.id === 'home').map((r) => ({ locale: r.locale, path: r.path }));
+const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
+---
+<Base ctx={de.ctx} title={de.ctx.t('notFound.title')} description={de.ctx.t('notFound.text')} alternates={[]} versions={versions} noindex minimal>
+  <header class="site-header site-header-minimal" slot="header">
+    <div class="wrap header-wrap">
+      <div class="header-min">
+        <a class="brand" href={de.home}>
+          <Mark />
+          <span class="wordmark">{site.holdingName}</span>
+        </a>
+        <ul class="min-langs">
+          {blocks.map((b) => <li><a class="nav-link" href={b.home} hreflang={b.code} lang={b.code}>{b.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  {
+    blocks.map((b, i) => (
+      <section class="section nf-block" lang={b.code} data-title={b.title} data-home={b.home} data-skip={b.ctx.t('meta.skip')} aria-labelledby={`nf-${b.code}`}>
+        <div class="wrap">
+          <div class="not-found">
+            <p class="kicker">{b.ctx.t('notFound.eyebrow')}</p>
+            {i === 0 ? <h1 id={`nf-${b.code}`}>{b.ctx.t('notFound.title')}</h1> : <h2 id={`nf-${b.code}`}>{b.ctx.t('notFound.title')}</h2>}
+            <p class="lead">{b.ctx.t('notFound.text')}</p>
+            <div class="actions">
+              <a class="btn btn-primary" href={b.home}>{b.ctx.t('notFound.home')}</a>
+              {b.map && <a class="btn btn-secondary" href={b.map}>{b.ctx.t('notFound.map')}</a>}
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <footer class="site-footer site-footer-minimal" slot="footer">
+    <div class="wrap">
+      <p class="footer-mark">
+        <Mark />
+        <span class="wordmark">{site.holdingName}</span>
+      </p>
+      <ul class="footer-inline">
+        {blocks.map((b) => <li><a class="footer-link" href={b.home} lang={b.code}>{b.ctx.t('meta.homeName')}</a></li>)}
+      </ul>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ base: SITE_BASE, prefixes }}>
+    (function () {
+      var path = location.pathname.slice(base.length);
+      var code = null;
+      Object.keys(prefixes).forEach(function (p) {
+        if (path === p || path.indexOf(p + '/') === 0) code = prefixes[p];
+      });
+      var blocks = Array.prototype.slice.call(document.querySelectorAll('.nf-block'));
+      var target = blocks.filter(function (b) { return b.getAttribute('lang') === code; })[0];
+      if (!target || target === blocks[0]) return;
+      var retag = function (el, tag) {
+        var n = document.createElement(tag);
+        n.id = el.id;
+        n.textContent = el.textContent;
+        el.replaceWith(n);
+      };
+      retag(blocks[0].querySelector('h1'), 'h2');
+      retag(target.querySelector('h2'), 'h1');
+      blocks[0].parentNode.insertBefore(target, blocks[0]);
+      document.documentElement.lang = code;
+      document.title = target.getAttribute('data-title');
+      var skip = document.querySelector('.skip-link');
+      if (skip) skip.textContent = target.getAttribute('data-skip');
+      var brand = document.querySelector('.site-header .brand');
+      if (brand) brand.setAttribute('href', target.getAttribute('data-home'));
+    })();
+  </script>
+</Base>

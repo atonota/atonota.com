@@ -1,0 +1,123 @@
+// Page registry, locales, header and footer structure of the AtonotA holding site.
+// The owner's information architecture (BILGI-MIMARISI.yaml, DIL-VE-GILT.md) adapted to a holding:
+// pages, portfolio, investor relations, press, careers and legal pages.
+// Pure data and URL helpers: Astro pages and the Node tests both import this file.
+import { SITE_URL, SITE_BASE } from '../site.config.mjs';
+
+/** Locales in the owner's order. The first one is the default and source locale. */
+export const LOCALES = [
+  { code: 'de-DE', prefix: '/de', name: 'Deutsch', short: 'DE', og: 'de_DE' },
+  { code: 'en-GB', prefix: '/en-gb', name: 'English (UK)', short: 'EN', og: 'en_GB' },
+  { code: 'tr-TR', prefix: '/tr', name: 'Türkçe', short: 'TR', og: 'tr_TR' },
+];
+export const DEFAULT_LOCALE = 'de-DE';
+export const LOCALE_CODES = LOCALES.map((l) => l.code);
+export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
+
+/** id -> menu label and path per locale (paths start with "/" or are empty for the home page). */
+export const PAGE_REGISTRY = {
+  home: { 'de-DE': ['Startseite', ''], 'en-GB': ['Home', ''], 'tr-TR': ['Ana sayfa', ''] },
+  about: { 'de-DE': ['Über uns', '/ueber-uns'], 'en-GB': ['About us', '/about'], 'tr-TR': ['Hakkımızda', '/hakkimizda'] },
+  approach: { 'de-DE': ['Investmentansatz', '/investmentansatz'], 'en-GB': ['Investment approach', '/investment-approach'], 'tr-TR': ['Yatırım yaklaşımı', '/yatirim-yaklasimi'] },
+  portfolio: { 'de-DE': ['Portfolio', '/portfolio'], 'en-GB': ['Portfolio', '/portfolio'], 'tr-TR': ['Portföy', '/portfoy'] },
+  value_creation: { 'de-DE': ['Wie wir begleiten', '/wertschoepfung'], 'en-GB': ['How we support', '/how-we-support'], 'tr-TR': ['Nasıl destekliyoruz', '/nasil-destekliyoruz'] },
+  leadership: { 'de-DE': ['Vorstand und Aufsichtsrat', '/ueber-uns/fuehrung'], 'en-GB': ['Leadership and board', '/about/leadership'], 'tr-TR': ['Yönetim ve kurul', '/hakkimizda/yonetim'] },
+  governance: { 'de-DE': ['Corporate Governance', '/ueber-uns/corporate-governance'], 'en-GB': ['Corporate governance', '/about/governance'], 'tr-TR': ['Kurumsal yönetim', '/hakkimizda/kurumsal-yonetim'] },
+  responsibility: { 'de-DE': ['Verantwortung', '/verantwortung'], 'en-GB': ['Responsibility', '/responsibility'], 'tr-TR': ['Sorumluluk', '/sorumluluk'] },
+  investors: { 'de-DE': ['Investor Relations', '/investor-relations'], 'en-GB': ['Investor relations', '/investor-relations'], 'tr-TR': ['Yatırımcı ilişkileri', '/yatirimci-iliskileri'] },
+  reports: { 'de-DE': ['Berichte und Publikationen', '/investor-relations/berichte'], 'en-GB': ['Reports and publications', '/investor-relations/reports'], 'tr-TR': ['Raporlar ve yayınlar', '/yatirimci-iliskileri/raporlar'] },
+  calendar: { 'de-DE': ['Finanzkalender', '/investor-relations/finanzkalender'], 'en-GB': ['Financial calendar', '/investor-relations/financial-calendar'], 'tr-TR': ['Finansal takvim', '/yatirimci-iliskileri/finansal-takvim'] },
+  shareholders: { 'de-DE': ['Aktionärsinformationen', '/investor-relations/aktionaersinformationen'], 'en-GB': ['Shareholder information', '/investor-relations/shareholder-information'], 'tr-TR': ['Pay sahibi bilgileri', '/yatirimci-iliskileri/pay-sahibi-bilgileri'] },
+  presentations: { 'de-DE': ['Präsentationen', '/investor-relations/praesentationen'], 'en-GB': ['Presentations', '/investor-relations/presentations'], 'tr-TR': ['Sunumlar', '/yatirimci-iliskileri/sunumlar'] },
+  news: { 'de-DE': ['Presse und Neuigkeiten', '/presse'], 'en-GB': ['News and press', '/news'], 'tr-TR': ['Haberler ve basın', '/haberler'] },
+  careers: { 'de-DE': ['Karriere', '/karriere'], 'en-GB': ['Careers', '/careers'], 'tr-TR': ['Kariyer', '/kariyer'] },
+  partners: { 'de-DE': ['Partner', '/partner'], 'en-GB': ['Partners', '/partners'], 'tr-TR': ['İş ortakları', '/is-ortaklari'] },
+  contact: { 'de-DE': ['Kontakt', '/kontakt'], 'en-GB': ['Contact', '/contact'], 'tr-TR': ['İletişim', '/iletisim'] },
+  impressum: { 'de-DE': ['Impressum', '/impressum'], 'en-GB': ['Legal notice', '/legal-notice'], 'tr-TR': ['Künye', '/kunye'] },
+  privacy: { 'de-DE': ['Datenschutzhinweis', '/rechtliches/datenschutz'], 'en-GB': ['Privacy notice', '/legal/privacy'], 'tr-TR': ['Gizlilik bildirimi', '/yasal/gizlilik'] },
+  cookies: { 'de-DE': ['Cookie-Richtlinie', '/rechtliches/cookies'], 'en-GB': ['Cookie policy', '/legal/cookies'], 'tr-TR': ['Çerez politikası', '/yasal/cerezler'] },
+  terms: { 'de-DE': ['Nutzungsbedingungen', '/rechtliches/nutzungsbedingungen'], 'en-GB': ['Terms of use', '/legal/terms'], 'tr-TR': ['Kullanım koşulları', '/yasal/kullanim-kosullari'] },
+  accessibility: { 'de-DE': ['Barrierefreiheit', '/barrierefreiheit'], 'en-GB': ['Accessibility', '/accessibility'], 'tr-TR': ['Erişilebilirlik', '/erisilebilirlik'] },
+  site_map: { 'de-DE': ['Sitemap', '/sitemap'], 'en-GB': ['Sitemap', '/sitemap'], 'tr-TR': ['Site haritası', '/site-haritasi'] },
+  thank_you: { 'de-DE': ['Danke', '/danke'], 'en-GB': ['Thank you', '/thank-you'], 'tr-TR': ['Teşekkürler', '/tesekkurler'] },
+};
+
+/** System pages are never indexed and never listed in navigation or sitemaps. */
+export const SYSTEM_PAGES = new Set(['thank_you']);
+
+/** Detail templates: collection -> parent listing page id. Paths reuse the parent path. */
+export const DETAIL_TEMPLATES = {
+  portfolio: { parent: 'portfolio', type: 'portfolio_company' },
+  news: { parent: 'news', type: 'news_item' },
+  reports: { parent: 'reports', type: 'report' },
+  jobs: { parent: 'careers', type: 'job' },
+};
+
+/** Parent page of each registry page (for breadcrumbs); missing means the home page. */
+export const PAGE_PARENT = {
+  leadership: 'about',
+  governance: 'about',
+  reports: 'investors',
+  calendar: 'investors',
+  shareholders: 'investors',
+  presentations: 'investors',
+};
+
+/** Header navigation (maximum depth two). Labels for dropdowns live in the message files. */
+export const HEADER_NAV = [
+  { id: 'about_menu', type: 'dropdown', label: 'nav.about', pages: ['about', 'approach', 'value_creation', 'leadership', 'governance', 'responsibility'] },
+  { id: 'portfolio_link', type: 'link', page: 'portfolio' },
+  { id: 'investors_menu', type: 'dropdown', label: 'nav.investors', pages: ['investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'news_link', type: 'link', page: 'news' },
+  { id: 'careers_link', type: 'link', page: 'careers' },
+];
+export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', intent: 'general' };
+
+/** Footer structure. Empty columns are removed. */
+export const FOOTER_COLUMNS = [
+  { label: 'footer.holding', pages: ['about', 'approach', 'portfolio', 'value_creation', 'partners'] },
+  { label: 'footer.investors', pages: ['investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { label: 'footer.company', pages: ['leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
+];
+export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'];
+
+/** Sitemap page groups (human sitemap): heading key -> page ids. Detail records follow their parent. */
+export const SITEMAP_GROUPS = [
+  { id: 'holding', pages: ['home', 'about', 'approach', 'value_creation', 'leadership', 'governance', 'responsibility'] },
+  { id: 'portfolio', pages: ['portfolio'] },
+  { id: 'investors', pages: ['investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'press', pages: ['news', 'careers', 'partners', 'contact'] },
+  { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },
+];
+
+/** Contact intents and the query parameters the contact page reads. */
+export const CONTACT_INTENTS = ['investor', 'founder', 'press', 'partnership', 'careers', 'general'];
+export const CONTACT_CONTEXT_FIELDS = ['intent', 'company_id', 'report_id'];
+
+/** Site-relative path (with the base path) for a locale and a path inside it. */
+export function localPath(locale, path = '') {
+  return `${SITE_BASE}${localeInfo(locale).prefix}${path}`;
+}
+
+/** Absolute address on the configured site for a site-relative path. */
+export function absolute(sitePath) {
+  return `${SITE_URL}${sitePath}`;
+}
+
+/** Path of a registry page inside a locale (no base, no prefix). */
+export function registryPath(id, locale) {
+  const entry = PAGE_REGISTRY[id];
+  if (!entry) throw new Error(`Unknown page id: ${id}`);
+  return entry[locale][1];
+}
+
+export function registryLabel(id, locale) {
+  return PAGE_REGISTRY[id][locale][0];
+}
+
+/** Path of a detail record inside a locale (no base, no prefix). */
+export function detailPath(collection, slug, locale) {
+  const tpl = DETAIL_TEMPLATES[collection];
+  if (!tpl) throw new Error(`Unknown detail collection: ${collection}`);
+  return `${registryPath(tpl.parent, locale)}/${slug}`;
+}

@@ -1,0 +1,121 @@
+id: presentations
+type: page
+owner: investor-relations
+image: head-presentations
+sections:
+  - { id: decks, type: collection, source: reports, kinds: [presentation], layout: grid }
+  - id: capital-markets-day
+    type: split
+    photo: news-capital-markets-day
+    demo: true
+  - id: notes
+    type: prose
+    demo: true
+  - id: cta
+    type: cta
+    target: contact
+    intent: investor
+    demo: true
+translations:
+  de-DE:
+    status: published
+    title: Folien, Reden und ein Tag im Maschinenraum
+    summary: Unternehmenspräsentation, Hauptversammlung und Kapitalmarkttag der {{holding}}. Zum Nachlesen, Nachhören und für die nächste gute Frage.
+    texts:
+      decks:
+        title: Alle Präsentationen
+        text: Jede Präsentation erscheint am Tag ihres Vortrags, mit den Folien, die tatsächlich gezeigt wurden.
+      capital-markets-day:
+        title: Kapitalmarkttag 2026
+        md: |
+          Am 8. Oktober 2026 kamen 62 Aktionärinnen, Aktionäre und künftige Co-Investoren nach Frankfurt, und sie bekamen keinen Reigen polierter Folien zu sehen. Selim Aydemir öffnete eine Testumgebung von {{corecore}} und legte vor aller Augen einen neuen Mandanten an, mit eigener Datenbank und Anmeldung über {{idpass}}. Danach schlug der KI-Assistent eine Änderung vor und wartete, bis ein Mensch zustimmte. Es wurde still im Saal, dann wurde viel gefragt.
+
+          Am Nachmittag erklärte Mira Kandemir, damals noch im Gespräch mit uns, warum eine E-Mail-Adresse allein bei {{idpass}} niemals zwei Konten verbindet. Charlotte Ainsworth führte durch den Nettoinventarwert, Zeile für Zeile. Die Fragerunde hatte kein Zeitlimit und endete erst, als die letzte Hand unten blieb.
+
+          [Präsentation des Kapitalmarkttags lesen](/~reports/presentation-capital-markets-day-2026)
+      notes:
+        title: Aufzeichnungen und rechtliche Hinweise
+        md: |
+          ### Aufzeichnungen
+
+          Hauptversammlung und Kapitalmarkttag zeichnen wir vollständig auf. Eingetragene Aktionäre erhalten die Aufzeichnung auf Anfrage bei [Investor Relations](mailto:{{ir_email}}) und können sie zwölf Monate lang ansehen. Eine Mitschrift gibt es auf Deutsch, Englisch und Türkisch. Öffentlich gestreamt wird nicht, denn Fragen werden offener gestellt, wenn nicht die ganze Welt zuhört.
+
+          ### Zukunftsgerichtete Aussagen
+
+          Unsere Präsentationen enthalten Aussagen über die Zukunft, etwa über Produkte, Märkte, Bewertungen und Finanzierungsbedarf. Sie beruhen auf den Annahmen, die der Vorstand am Tag des Vortrags für vernünftig hielt. Solche Aussagen unterliegen Risiken und Unsicherheiten, viele davon außerhalb unseres Einflusses. Die tatsächliche Entwicklung kann deutlich abweichen. Wir aktualisieren ältere Präsentationen nicht, es sei denn, das Gesetz verlangt es.
+
+          ### Kein Angebot
+
+          Keine Präsentation auf dieser Seite ist ein Angebot zum Verkauf oder eine Aufforderung zum Kauf von Aktien. Die Aktien von {{holding}} sind nicht börsennotiert, und ihre Übertragung bedarf der Zustimmung der Gesellschaft. Mehr dazu unter [Aktionärsinformationen](/~page/shareholders).
+      cta:
+        title: Beim nächsten Kapitalmarkttag dabei sein
+        text: Am 7. Oktober 2027 öffnen wir wieder die Türen in Frankfurt. Plätze vergeben wir an Aktionäre und eingeladene Co-Investoren.
+        button: Platz anfragen
+  en-GB:
+    status: published
+    title: Slides, speeches and a day in the engine room
+    summary: Company presentation, general meeting and capital markets day of {{holding}}. To read again, to listen again and to prompt the next good question.
+    texts:
+      decks:
+        title: All presentations
+        text: Each presentation is published on the day it is given, with the slides that were actually shown.
+      capital-markets-day:
+        title: Capital markets day 2026
+        md: |
+          On 8 October 2026, 62 shareholders and prospective co-investors came to Frankfurt, and what they saw was not a parade of polished slides. Selim Aydemir opened a test environment of {{corecore}} and, in front of everyone, created a new tenant with its own database and sign-in through {{idpass}}. Then the AI assistant proposed a change and waited until a human approved it. The room fell silent, and then the questions came.
+
+          In the afternoon Mira Kandemir, still in talks with us at the time, explained why an email address alone never links two accounts in {{idpass}}. Charlotte Ainsworth walked through net asset value line by line. The question session had no time limit and ended only when the last hand stayed down.
+
+          [Read the capital markets day presentation](/~reports/presentation-capital-markets-day-2026)
+      notes:
+        title: Recordings and legal notices
+        md: |
+          ### Recordings
+
+          We record the general meeting and the capital markets day in full. Registered shareholders can request the recording from [investor relations](mailto:{{ir_email}}) and watch it for twelve months. Transcripts are available in German, English and Turkish. We do not stream publicly, because questions are asked more freely when the whole world is not listening.
+
+          ### Forward-looking statements
+
+          Our presentations contain statements about the future, for instance about products, markets, valuations and funding needs. They rest on assumptions that the executive board considered reasonable on the day of the presentation. Such statements are subject to risks and uncertainties, many of them beyond our control. Actual developments may differ materially. We do not update older presentations unless the law requires us to.
+
+          ### No offer
+
+          No presentation on this page is an offer to sell or a solicitation to buy shares. The shares of {{holding}} are not listed, and any transfer requires the company's consent. More under [shareholder information](/~page/shareholders).
+      cta:
+        title: Join us at the next capital markets day
+        text: On 7 October 2027 we open our doors in Frankfurt again. Places go to shareholders and invited co-investors.
+        button: Request a place
+  tr-TR:
+    status: published
+    title: Sunumlar, konuşmalar ve makine dairesinde bir gün
+    summary: "{{holding}}'nın şirket sunumu, genel kurulu ve sermaye piyasaları günü. Yeniden okumak, yeniden dinlemek ve bir sonraki iyi soru için."
+    texts:
+      decks:
+        title: Bütün sunumlar
+        text: Her sunum, yapıldığı gün ve gerçekten gösterilen sayfalarla yayımlanır.
+      capital-markets-day:
+        title: 2026 sermaye piyasaları günü
+        md: |
+          8 Ekim 2026'da 62 pay sahibi ve olası ortak yatırımcı Frankfurt'a geldi ve karşılarında parlak sunum sayfalarından oluşan bir geçit töreni bulmadı. Selim Aydemir, {{corecore}}'un bir test ortamını açtı ve herkesin gözü önünde kendi veri tabanı olan, {{idpass}} ile giriş yapılan yeni bir müşteri alanı oluşturdu. Ardından yapay zekâ asistanı bir değişiklik önerdi ve bir insan onay verene kadar bekledi. Salona önce sessizlik çöktü, sonra sorular yağdı.
+
+          Öğleden sonra, o sırada henüz bizimle görüşmeleri süren Mira Kandemir, {{idpass}}'te bir e-posta adresinin tek başına neden hiçbir zaman iki hesabı birbirine bağlamadığını anlattı. Charlotte Ainsworth net aktif değeri satır satır açıkladı. Soru oturumunun süre sınırı yoktu ve ancak son el de inik kaldığında sona erdi.
+
+          [Sermaye piyasaları günü sunumunu okuyun](/~reports/presentation-capital-markets-day-2026)
+      notes:
+        title: Kayıtlar ve yasal uyarılar
+        md: |
+          ### Kayıtlar
+
+          Genel kurulu ve sermaye piyasaları gününü baştan sona kaydediyoruz. Kayıtlı pay sahipleri kaydı [yatırımcı ilişkilerinden](mailto:{{ir_email}}) isteyebilir ve on iki ay boyunca izleyebilir. Konuşmaların yazılı dökümü Almanca, İngilizce ve Türkçe olarak hazırlanır. Herkese açık yayın yapmıyoruz, çünkü bütün dünya dinlemediğinde sorular daha açık sorulur.
+
+          ### Geleceğe yönelik ifadeler
+
+          Sunumlarımız ürünler, pazarlar, değerlemeler ve finansman ihtiyacı gibi konularda geleceğe yönelik ifadeler içerir. Bu ifadeler, İcra Kurulu'nun sunum günü makul gördüğü varsayımlara dayanır. Bunlar, çoğu bizim etkimizin dışında kalan risklere ve belirsizliklere tabidir. Gerçekleşen gelişmeler önemli ölçüde farklı olabilir. Yasa gerektirmedikçe eski sunumları güncellemiyoruz.
+
+          ### Teklif değildir
+
+          Bu sayfadaki hiçbir sunum pay satışı için bir teklif ya da pay alımı için bir davet değildir. {{holding}} payları borsada işlem görmez ve devirleri şirketin onayına bağlıdır. Ayrıntılar [pay sahibi bilgileri](/~page/shareholders) sayfasındadır.
+      cta:
+        title: Bir sonraki sermaye piyasaları gününde yerinizi alın
+        text: 7 Ekim 2027'de Frankfurt'ta kapılarımızı yeniden açıyoruz. Yerler pay sahiplerine ve davetli ortak yatırımcılara ayrılıyor.
+        button: Yer isteyin

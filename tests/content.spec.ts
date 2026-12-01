@@ -1,0 +1,131 @@
+import { expect, test } from '@playwright/test';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { company } from '../src/site.config.mjs';
+import { PAGES, RECORDS, ROUTES, label, open, rel } from './helpers';
+
+const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
+
+test('home pages present both portfolio companies with links to their own sites', async ({ page }) => {
+  for (const path of ['de', 'en-gb', 'tr']) {
+    await open(page, path);
+    const text = await page.locator('main').innerText();
+    for (const p of RECORDS.portfolio) {
+      const locale = path === 'de' ? 'de-DE' : path === 'en-gb' ? 'en-GB' : 'tr-TR';
+      expect(text, `${path}: ${p.id}`).toContain(p.translations[locale].title);
+      expect(await page.locator(`main a[href="${p.website}"]`).count(), `${path} links to ${p.website}`).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('legal pages start with the draft notice in their language', async ({ page }) => {
+  const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft: awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
+  const legal = ROUTES.filter((x) => x.kind === 'page' && x.record.legal);
+  expect(legal.length, 'legal pages in three languages').toBeGreaterThanOrEqual(15);
+  for (const r of legal) {
+    await open(page, rel(r.path));
+    const first = page.locator('main .notice').first();
+    await expect(first).toContainText(notice[r.locale]);
+    const order = await page.evaluate(() => {
+      const n = document.querySelector('main .notice');
+      const h2 = Array.from(document.querySelectorAll('main h2')).find((h) => !h.closest('.sr-only'));
+      return !!n && (!h2 || !!(n.compareDocumentPosition(h2) & Node.DOCUMENT_POSITION_FOLLOWING));
+    });
+    expect(order, `draft notice first on ${r.path}`).toBe(true);
+  }
+});
+
+test('the site sets no cookies and loads no third-party script', async ({ page, context }) => {
+  for (const path of PAGES.filter((_, i) => i % 5 === 0)) await open(page, path);
+  expect(await context.cookies()).toEqual([]);
+  const external = await page.evaluate(() => Array.from(document.scripts).filter((s) => s.src).map((s) => s.src));
+  expect(external).toEqual([]);
+});
+
+test('demo contact data uses only example domains and placeholder names', async () => {
+  const offenders: string[] = [];
+  for (const file of [...walk('src/content'), 'src/site.config.mjs']) {
+    const text = readFileSync(file, 'utf8');
+    for (const m of text.matchAll(/[\w.+-]+@([\w-]+\.)+[a-z]{2,}/gi)) {
+      if (!/@example\.(com|org|net)$/i.test(m[0]) && !/@users\.noreply\.github\.com$/.test(m[0])) offenders.push(`${file}: ${m[0]}`);
+    }
+  }
+  expect(offenders).toEqual([]);
+});
+
+test('plain-language rules: no semicolons, long dashes or "-mektedir" forms in visible text', async ({ page }) => {
+  const problems: string[] = [];
+  for (const path of PAGES) {
+    await open(page, path);
+    const text = await page.evaluate(() => {
+      const clone = document.body.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('script, style, pre, code, svg').forEach((n) => n.remove());
+      return clone.textContent || '';
+    });
+    if (text.includes(';')) problems.push(`${label(path)}: semicolon`);
+    if (/[—–]/.test(text)) problems.push(`${label(path)}: long dash`);
+    if (/(mekte|makta)d[ıi]r/i.test(text)) problems.push(`${label(path)}: -mektedir form`);
+    if (/\s(→|->)\s/.test(text)) problems.push(`${label(path)}: arrow joining ideas`);
+  }
+  expect(problems).toEqual([]);
+});
+
+// Addresses come from src/site.config.mjs (content uses tokens such as {{corecore_dev}}), so a new
+// domain changes one file. Plain mentions of a domain name in running text are fine.
+test('site and portfolio addresses live only in the config file', async () => {
+  const offenders: string[] = [];
+  for (const file of walk('src')) {
+    if (file.endsWith('site.config.mjs')) continue;
+    const body = readFileSync(file, 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/(^|\s)\/\/.*$/gm, '$1')
+      .replace(/^\s*#.*$/gm, '');
+    for (const m of body.matchAll(/https?:\/\/(atonota\.com|(www\.)?github\.com\/atonota|corecore\.dev|corecore\.app|idpass\.dev|atonota\.github\.io)\b[^\s"'`)]*/g)) offenders.push(`${file}: ${m[0]}`);
+  }
+  expect(offenders).toEqual([]);
+});
+
+test('the Turkish theme button names change with each state', async ({ page }) => {
+  const messages = JSON.parse(readFileSync('src/i18n/tr-TR.json', 'utf8'));
+  const names = [messages.meta.themeToLight, messages.meta.themeToDark, messages.meta.themeToAuto];
+  expect(new Set(names).size).toBe(3);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await open(page, 'tr');
+  const button = page.locator('.theme-toggle');
+  await expect(button).toHaveAccessibleName(names[0]);
+  await button.click();
+  await expect(button).toHaveAccessibleName(names[1]);
+  await button.click();
+  await expect(button).toHaveAccessibleName(names[2]);
+});
+
+// Plain Turkish never joins ideas with "·", "/" or "→". Code, links and standard names such as
+// "ISO/IEC" are exempt.
+test('Turkish main text joins no ideas with a middle dot, slash or arrow', async ({ page }) => {
+  const problems: string[] = [];
+  for (const path of PAGES.filter((p) => p === 'tr' || p.startsWith('tr/'))) {
+    await open(page, path);
+    const text = await page.evaluate(() => {
+      const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
+      main.querySelectorAll('code, pre, a, script, style, [lang]:not([lang="tr-TR"])').forEach((n) => n.remove());
+      return main.textContent || '';
+    });
+    const cleaned = text.replace(/\b[A-Z]{2,}\/[A-Z]{2,}\b/g, '');
+    if (cleaned.includes('·')) problems.push(`/${path}: middle dot`);
+    if (cleaned.includes('→')) problems.push(`/${path}: arrow`);
+    const slash = cleaned.match(/\p{L}\s*\/\s*\p{L}/u);
+    if (slash) problems.push(`/${path}: slash "${slash[0]}"`);
+  }
+  expect(problems).toEqual([]);
+});
+
+test('the contact page shows the e-mail address, telephone and postal address from the settings in every language', async ({ page }) => {
+  for (const path of ['de/kontakt', 'en-gb/contact', 'tr/iletisim']) {
+    await open(page, path);
+    const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+    expect(text, path).toContain(company.contact_channels.email);
+    expect(text, path).toContain(company.contact_channels.phone);
+    expect(text, path).toContain(company.registered_address.split(',')[0]);
+  }
+});

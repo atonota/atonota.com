@@ -1,0 +1,143 @@
+# İçerik nasıl düzenlenir?
+
+Bu belge site sahibi için yazıldı. Belge, sitedeki metinleri nasıl değiştireceğinizi anlatır.
+
+## İçerik nerede durur?
+
+Her sayfa ve her kayıt tek bir dosyadır. Dosyalar `src/content` klasöründedir.
+
+- `pages` klasöründe sabit sayfalar durur. Ana sayfa, şirket, iletişim ve yasal sayfalar buradadır.
+- `products` klasöründe ürünler durur.
+- `services` klasöründe hizmetler durur.
+- `solutions` klasöründe çözümler durur.
+- `customer_stories` klasöründe müşteri hikâyeleri durur.
+- `resources` klasöründe rehberler, makaleler, etkinlikler ve haberler durur.
+- `jobs` klasöründe iş ilanları durur.
+
+Menü adları ve sayfa adresleri `src/lib/registry.mjs` dosyasındadır. Arayüz metinleri `src/i18n` klasöründeki üç dosyadadır. Ürün adı, adresler ve şirket bilgileri `src/site.config.mjs` dosyasındadır.
+
+## Bir dosyanın yapısı
+
+Her dosyada üç dil bölümü vardır. Bölümlerin adları `de-DE`, `en-GB` ve `tr-TR` olur. Her bölümde şu alanlar bulunur:
+
+- `status` alanı yayın durumunu belirler. `published` yazarsanız sayfa yayımlanır. `draft` yazarsanız sayfa yayımlanmaz.
+- `title` alanı sayfanın başlığını tutar.
+- `summary` alanı başlığın altındaki kısa açıklamayı tutar.
+- `slug` alanı ayrıntı sayfasının adresini tutar. Bu alanda küçük harf ve tire kullanın. Türkçe harf kullanmayın.
+- `texts` alanı sayfa bölümlerinin metinlerini tutar.
+
+Ürün adını dosyaya yazmayın. Onun yerine `{{product}}` yazın. Kimlik ürününün adı için `{{idp}}` yazın. Site bu işaretleri derlerken doldurur.
+
+## Örnek içerik nasıl değiştirilir?
+
+Sitedeki birçok metin örnektir. Örnek metin uydurma şirketler, kişiler ve rakamlar içerir. Bu metinler `demo: true` işaretini taşır.
+
+1. Listeyi üretin: `npm run demo:report`. Liste `DEMO-ICERIK-LISTESI.md` dosyasına yazılır. Listede taslak kayıtlar da vardır. Taslak kayıtlar sitede görünmez.
+2. Listedeki dosyayı açın.
+3. Örnek metni gerçek bilgiyle değiştirin. Bunu üç dilde de yapın.
+4. `demo: true` satırını silin.
+5. Siteyi derleyin ve kontrol edin: `npm run build && npm run preview`.
+
+## Fotoğraflar nasıl değiştirilir?
+
+Sitedeki fotoğraflar ücretsiz fotoğraf sitelerinden indirildi. Hepsi örnek içeriktir. Örnek içerik listesi her fotoğrafı gösterir.
+
+Fotoğraf dosyaları `src/assets/images` klasöründedir. Her fotoğrafın bilgisi `src/data/images.yaml` dosyasındadır. Bu dosyada her fotoğrafın bir kimliği vardır. Örneğin ana sayfanın fotoğrafının kimliği `hero-team-laptop` olur.
+
+Sayfalar fotoğrafı kimliğiyle çağırır. Bir kaydın kendi fotoğrafı `image:` satırındadır. Ekip, müşteri sözü ve ofis kartlarındaki fotoğraf `photo:` satırındadır.
+
+Bir fotoğrafı değiştirmek için şu adımları izleyin:
+
+1. Yeni fotoğrafı `src/assets/images` klasöründeki doğru alt klasöre koyun. Dosya adında küçük harf, rakam ve tire kullanın. Fotoğrafın uzun kenarı en çok 2400 piksel olsun.
+2. `src/data/images.yaml` dosyasında o fotoğrafın kaydını açın.
+3. `file` satırına yeni dosyanın adını yazın.
+4. Kaynak bilgilerini yazın. Bu bilgiler `page`, `author`, `author_page`, `licence` ve `downloaded` satırlarıdır.
+5. Fotoğraf sizinse `licence` satırına `Own photo` yazın. `page` satırına fotoğrafın nereden geldiğini kısaca yazın.
+6. `alt` bölümüne fotoğrafın kısa açıklamasını üç dilde yazın. Görme engelli okurlar bu metni dinler.
+7. Fotoğraf yayına hazırsa `demo: true` satırını silin. Hazır bir fotoğrafı bırakırsanız aynı kayda `approved: true` yazın. Örnek içerik listesi onaysız hazır fotoğrafı göstermeye devam eder.
+8. Kaynak listesini yenileyin: `npm run images:credits`. Liste `GORSEL-KAYNAKLARI.md` dosyasına yazılır.
+9. Siteyi derleyin ve kontrol edin: `npm run build && npm run preview`.
+
+Site her fotoğrafı kendisi küçültür. Telefon küçük dosyayı alır. Geniş ekran büyük dosyayı alır. Bunun için ek bir iş yapmanız gerekmez.
+
+### Kişi fotoğrafları neden yayımlanamaz?
+
+Ekip kartlarında ve müşteri sözlerinde bir ad, bir unvan ve bir fotoğraf yan yana durur. Bugün bu fotoğraflar hazır fotoğraflardır. Fotoğraftaki kişi o adın sahibi değildir. Bu kişi o sözü de söylemedi.
+
+Böyle bir fotoğrafı yayımlarsanız ziyaretçi yanılır. Fotoğraftaki kişinin de hakkı zarar görür. Pexels lisansı bunu açıkça yasaklar. Unsplash da bunu yapmamanızı önerir. Bu yüzden kişi fotoğraflarını yalnız Unsplash'ten seçtik. Örnek içerik listesi bu fotoğrafları da gösterir.
+
+Yayından önce şunu yapın:
+
+1. Her kişi fotoğrafını o kişinin gerçek fotoğrafıyla değiştirin.
+2. Kişiden fotoğrafın sitede kullanılması için izin alın.
+3. Gerçek kişi yoksa o kartı siteden kaldırın.
+
+## Yayın ve arama motorları
+
+Site `https://corecore.dev` adresinde yayımlanır. Adres alan adının köküdür. `main` dalına yapılan her gönderim siteyi günceller. GitHub üzerindeki yayın akışı önce testleri çalıştırır. Testler geçerse site yayımlanır.
+
+Site bugün arama motorlarına kapalıdır. Bunu `src/site.config.mjs` dosyasındaki tek bir ayar belirler. Ayarın adı `SEARCH_INDEXING` olur.
+
+- Ayar `false` ise her sayfada `noindex, nofollow` etiketi bulunur. Bu etiket, sayfanın arama sonuçlarına girmesini engeller. Arama motoru sayfadaki bağlantıları da izlemez.
+- Ayar `true` ise bu etiket kalkar. Teşekkür sayfası ve bulunamayan sayfa yine arama sonuçlarına girmez. Yayın akışı her yayından sonra adresleri IndexNow ile Bing ve Yandex'e bildirir.
+
+`robots.txt` dosyası taramaya her iki durumda da izin verir. Arama motoru etiketi ancak sayfayı okursa görür.
+
+Siteyi arama motorlarına açmak için şu adımları izleyin:
+
+1. `src/site.config.mjs` dosyasını açın.
+2. `SEARCH_INDEXING = false` satırını `SEARCH_INDEXING = true` yapın.
+3. `tests/scripts.test.mjs` dosyasında `the owner has not switched indexing on yet` satırını silin.
+4. Değişikliği `main` dalına gönderin.
+
+Yayından önce şu bilgileri de tamamlayın:
+
+1. Örnek içerikleri değiştirin ve `demo: true` satırlarını silin. `npm run demo:report` komutu kalan örnek içeriği listeler.
+2. `src/site.config.mjs` dosyasında `legal_company_name`, `registered_address` ve `registration_number` alanlarına gerçek bilgileri yazın. Bugün bu alanlarda "Muster" ile başlayan örnek değerler var. Sonra aynı bölümdeki `demo: true` satırını silin. Alt bilgideki telif satırı şirket adından ve yıldan oluşur.
+3. Aynı dosyada `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın.
+4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
+5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.
+
+## Arama motoru ve paylaşım bilgileri
+
+Her sayfa arama motorları, sosyal ağlar ve yapay zekâ araçları için ek bilgi taşır. Bu bilgiler sayfadaki içerikten kendiliğinden üretilir. Ayrıca bir şey yazmanız gerekmez.
+
+- Sayfa başlığı ve kısa açıklama her dilde ayrıdır.
+- Paylaşım görseli, sayfanın kendi fotoğrafından üretilir. Fotoğrafı olmayan sayfa marka görselini kullanır.
+- schema.org bilgisi sayfanın türünü anlatır. Örneğin ürün sayfası bir yazılım ürününü anlatır. Müşteri sözlerinden puan ya da yorum bilgisi üretilmez.
+- Dublin Core bilgisi sayfanın başlığını, dilini, tarihini ve lisansını anlatır.
+- `llms.txt` dosyası yapay zekâ araçları için bütün sayfaları listeler. `llms-full.txt` dosyası bütün sayfaların metnini taşır.
+- Site haritası derlemeden sonra üretilir. Harita yalnız gerçekten var olan sayfaları listeler. Kayıtlı bir sayfa eksikse derleme durur.
+- Arama motorları ve yapay zekâ arama botları siteyi okuyabilir. Model eğitimi yapan botlar siteyi kullanamaz. Bunu `robots.txt`, `ai.txt` ve `.well-known/tdmrep.json` dosyaları söyler. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
+- Bot listesi `src/lib/crawlers.mjs` dosyasındadır.
+
+Marka görselini ve uygulama simgelerini `public` klasörü tutar. Ürün adı ya da logo değişirse bu görselleri yeniden üretin: `npm run brand:images`.
+
+## Formlar nasıl çalışır?
+
+Form gönderim adresi boşken formlar örnek modda çalışır. Bu modda form hiçbir veri göndermez. Ziyaretçi formu gönderince yalnız teşekkür sayfası açılır.
+
+Gönderim adresini yazınca formlar bu adrese veri gönderir.
+
+## Derleme ne üretir?
+
+Derleme her sayfayı tek bir dosya olarak yazar. Örneğin Almanca ana sayfa `de.html` dosyasıdır. Bazı sayfaların aynı adla bir klasörü de vardır. Örneğin `de` klasöründe ürün sayfaları durur. Derleme bu sayfaların bir kopyasını klasöre `index.html` adıyla yazar. Böylece `/de` ve `/de/` adresleri aynı sayfayı açar. Kopyalar site haritasına girmez.
+
+Bulunamayan sayfa için tek bir 404 sayfası vardır. Sayfa üç dilde yazılır. Ziyaretçinin adresi `/en-gb` ile başlıyorsa İngilizce bölüm öne gelir. Adres `/tr` ile başlıyorsa Türkçe bölüm öne gelir.
+
+## Bir çeviri nasıl yayımlanır?
+
+1. Dosyada ilgili dilin bölümünü açın.
+2. Başlığı, açıklamayı ve metinleri yazın.
+3. `status` alanını `published` yapın.
+
+Bir çeviri taslaksa o dil menüde görünmez. Dil seçicide o dil "Henüz mevcut değil" notuyla görünür. Bugün `src/content/resources/glossary.yaml` kaydının Türkçe bölümü taslaktır.
+
+## Bugün taslak olan içerikler
+
+- `src/content/resources/glossary.yaml` dosyasında Türkçe bölüm taslaktır.
+- `src/content/resources/news-draft-release.yaml` dosyasında üç dil de taslaktır. Bu kayıt bir haber örneğidir.
+
+## Impressum
+
+Almanca yayın için Impressum sayfası gerekir. Sayfa `src/content/pages/impressum.yaml` dosyasındadır. Sayfadaki şirket bilgileri bugün yer tutucudur. Gerçek şirket bilgilerini yayından önce yazın.

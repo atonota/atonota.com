@@ -1,0 +1,96 @@
+id: thank_you
+type: page
+owner: holding-team
+sections:
+  - { id: next-steps, type: prose }
+  - id: onward
+    type: cards
+    items:
+      - { id: card-home, target: "/~page/home" }
+      - { id: card-portfolio, target: "/~page/portfolio" }
+      - { id: card-news, target: "/~page/news" }
+translations:
+  de-DE:
+    status: published
+    title: Danke für Ihre Nachricht
+    summary: Ihre Nachricht ist bei uns angekommen. Ein Mensch aus unserem Team liest sie und antwortet Ihnen innerhalb von fünf Arbeitstagen.
+    texts:
+      next-steps:
+        title: Wie es jetzt weitergeht
+        md: |
+          Ihre Nachricht liegt nicht in einem anonymen Postfach. Noch heute oder am nächsten Arbeitstag liest sie ein Mitglied unseres Teams und gibt sie an die Person weiter, die Ihnen am besten antworten kann.
+
+          Innerhalb von fünf Arbeitstagen erhalten Sie eine persönliche Antwort, mit dem Namen der Person, die sich um Ihr Anliegen kümmert. Braucht eine gründliche Antwort länger, sagen wir Ihnen das und nennen einen Termin.
+
+          Haben Sie etwas vergessen? Schreiben Sie einfach noch einmal. Wir führen beide Nachrichten zusammen.
+      onward:
+        title: Bis dahin
+        text: Vielleicht möchten Sie sich in der Zwischenzeit umsehen.
+      card-home:
+        title: Zur Startseite
+        text: Wer wir sind, woran wir glauben und wie aus einem Gespräch eine Beteiligung wird.
+        cta: Startseite
+      card-portfolio:
+        title: Unser Portfolio
+        text: Zwei Unternehmen, ein Gedanke. Was das eine baut, schützt das andere.
+        cta: Portfolio ansehen
+      card-news:
+        title: Presse und Neuigkeiten
+        text: Die jüngsten Meldungen aus der Holding und ihren Unternehmen.
+        cta: Neuigkeiten lesen
+  en-GB:
+    status: published
+    title: Thank you for your message
+    summary: Your message has reached us. A member of our team will read it and reply to you personally within five working days.
+    texts:
+      next-steps:
+        title: What happens next
+        md: |
+          Your message has not disappeared into an anonymous inbox. Today or on the next working day, a member of our team will read it and pass it to the person best placed to answer.
+
+          Within five working days you will receive a personal reply, with the name of the person looking after your request. If a thorough answer takes longer, we will tell you so and give you a date.
+
+          Forgotten something? Simply write again. We will bring both messages together.
+      onward:
+        title: In the meantime
+        text: You may wish to look around while you wait.
+      card-home:
+        title: Back to the home page
+        text: Who we are, what we believe and how a conversation becomes an investment.
+        cta: Home page
+      card-portfolio:
+        title: Our portfolio
+        text: Two companies, one idea. What the one builds, the other protects.
+        cta: View the portfolio
+      card-news:
+        title: News and press
+        text: The latest announcements from the holding and its companies.
+        cta: Read the news
+  tr-TR:
+    status: published
+    title: Mesajınız için teşekkür ederiz
+    summary: Mesajınız bize ulaştı. Ekibimizden bir kişi mesajınızı okuyacak ve beş iş günü içinde size bizzat yanıt verecek.
+    texts:
+      next-steps:
+        title: Bundan sonra ne olacak
+        md: |
+          Mesajınız isimsiz bir posta kutusunda beklemiyor. Bugün ya da bir sonraki iş günü ekibimizden biri mesajınızı okuyacak. Sonra mesajınızı size en iyi yanıtı verecek kişiye iletecek.
+
+          Beş iş günü içinde size kişisel bir yanıt göndereceğiz. Yanıtta talebinizle ilgilenen kişinin adı da yer alacak. Ayrıntılı bir yanıt daha uzun sürerse bunu size bildirecek ve bir tarih vereceğiz.
+
+          Bir şeyi yazmayı mı unuttunuz? Bize yeniden yazmanız yeterli. İki mesajınızı birlikte ele alırız.
+      onward:
+        title: Bu arada
+        text: Beklerken sitemizde biraz gezinmek isteyebilirsiniz.
+      card-home:
+        title: Ana sayfaya dönün
+        text: Kim olduğumuzu, neye inandığımızı ve bir görüşmenin nasıl yatırıma dönüştüğünü anlatıyoruz.
+        cta: Ana sayfa
+      card-portfolio:
+        title: Portföyümüz
+        text: İki şirket, tek bir düşünce. Birinin inşa ettiğini öteki koruyor.
+        cta: Portföyü görün
+      card-news:
+        title: Haberler ve basın
+        text: Holdingden ve şirketlerinden en yeni duyurular.
+        cta: Haberleri okuyun

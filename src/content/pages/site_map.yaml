@@ -1,0 +1,64 @@
+id: site_map
+type: page
+owner: holding-team
+translations:
+  de-DE:
+    status: published
+    title: Sitemap
+    summary: Alle Seiten von {{holding}} auf einen Blick, geordnet nach Holding, Portfolio, Investoren, Presse und Rechtlichem. Für alle, die lieber direkt ans Ziel wollen.
+    texts:
+      group-holding:
+        title: Die Holding
+        text: Wer wir sind, wie wir investieren, wer uns führt und wofür wir Verantwortung übernehmen.
+      group-portfolio:
+        title: Portfolio
+        text: Die Unternehmen, an denen wir beteiligt sind, und wie wir ihren Wert gemeinsam mit ihnen steigern.
+      group-investors:
+        title: Investoren
+        text: Berichte, Finanzkalender, Präsentationen und alles, was Aktionärinnen und Aktionäre wissen sollten.
+      group-press:
+        title: Presse und Karriere
+        text: Neuigkeiten, offene Stellen, Partner und der direkte Weg zu uns.
+      group-legal:
+        title: Rechtliches
+        text: Impressum, Datenschutz, Cookies, Nutzungsbedingungen und unsere Erklärung zur Barrierefreiheit.
+  en-GB:
+    status: published
+    title: Sitemap
+    summary: Every page of the {{holding}} website at a glance, arranged by holding, portfolio, investors, press and legal. For those who prefer to go straight there.
+    texts:
+      group-holding:
+        title: The holding
+        text: Who we are, how we invest, who leads us and what we take responsibility for.
+      group-portfolio:
+        title: Portfolio
+        text: The companies we hold stakes in, and how we build their value alongside them.
+      group-investors:
+        title: Investors
+        text: Reports, the financial calendar, presentations and everything shareholders should know.
+      group-press:
+        title: Press and careers
+        text: News, open positions, partners and the direct way to reach us.
+      group-legal:
+        title: Legal
+        text: Legal notice, privacy, cookies, terms of use and our accessibility statement.
+  tr-TR:
+    status: published
+    title: Site haritası
+    summary: "{{holding}} sitesindeki bütün sayfalar tek bakışta. Sayfalar holding, portföy, yatırımcılar, basın ve yasal bilgiler başlıkları altında sıralanıyor."
+    texts:
+      group-holding:
+        title: Holding
+        text: Kim olduğumuz, nasıl yatırım yaptığımız, bizi kimlerin yönettiği ve hangi sorumlulukları üstlendiğimiz.
+      group-portfolio:
+        title: Portföy
+        text: Ortağı olduğumuz şirketler ve onların değerini birlikte nasıl artırdığımız.
+      group-investors:
+        title: Yatırımcılar
+        text: Raporlar, finansal takvim, sunumlar ve pay sahiplerinin bilmesi gereken her şey.
+      group-press:
+        title: Basın ve kariyer
+        text: Haberler, açık pozisyonlar, iş ortakları ve bize ulaşmanın en kısa yolu.
+      group-legal:
+        title: Yasal bilgiler
+        text: Künye, gizlilik, çerezler, kullanım koşulları ve erişilebilirlik beyanımız.

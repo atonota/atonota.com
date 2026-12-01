@@ -1,0 +1,74 @@
+id: half-year-2026
+type: news_item
+owner: communications
+demo: true
+kind: ir
+date: 2026-08-28
+image: news-annual-report
+translations:
+  de-DE:
+    status: published
+    title: Halbjahresbericht 2026 zeigt ein Portfolio, das in Ruhe wächst
+    slug: halbjahresbericht-2026-veroeffentlicht
+    summary: "{{holding}} legt den Halbjahresbericht 2026 vor. Er zeigt, wie {{corecore}} sein Fundament ausbaut, und erklärt, warum der Bericht noch keine Umsätze zeigt."
+    location: Frankfurt am Main
+    body: |
+      **Frankfurt am Main, 28. August 2026.** {{holding}} hat heute ihren Halbjahresbericht 2026 veröffentlicht. Er umfasst die ersten sechs Monate des Jahres bis zum 30. Juni 2026 und ist ungeprüft. Wer Rekordzahlen erwartet, wird enttäuscht. Wer wissen will, wie ein Softwareunternehmen Stein auf Stein gesetzt wird, findet darin eine ehrliche Baustellenbesichtigung.
+
+      Im Mittelpunkt steht {{corecore}}. Das Unternehmen hat im ersten Halbjahr an seinem offenen SDK auf Basis von Frappe weitergebaut. Jeder Mandant erhält eine eigene Frappe-Site mit eigener Datenbank, betrieben auf Servern von Hetzner in Deutschland. Zugleich arbeitet das Team an HRMS TR, der ersten Anwendung auf diesem Fundament. Ihr erster Baustein ist der Urlaubsantrag mit Genehmigungsablauf. {{corecore}} ist noch nicht live, nimmt also weder Anmeldungen noch Zahlungen entgegen. Der Bericht weist deshalb bewusst noch keine Umsätze aus.
+
+      Im Juni stiegen die Kapitalzusagen an die Holding von 30 auf 48 Mio. Euro. Fünf weitere Co-Investoren kamen hinzu, und erstmals konnten auch Mitarbeitende der Portfoliounternehmen Aktien zeichnen. Von der Zusage an {{corecore}} über 14,5 Mio. Euro floss der größte Teil, wie vereinbart, in das Produkt, gefolgt von Team und Markteintritt. Den Anteil an {{corecore}} führt die Holding weiterhin zu Anschaffungskosten. Eine Neubewertung wird es erst geben, wenn belastbare Marktdaten vorliegen.
+
+      > „Ein Halbjahresbericht ist für uns kein Zeugnis, sondern ein Bautagebuch. Wir schreiben hinein, was fertig ist, was noch fehlt und wo wir uns geirrt haben. Gerade der letzte Teil ist für Investoren oft der wertvollste.“ Charlotte Ainsworth, Finanzvorständin der {{holding}}
+
+      Auch die Holding selbst hat sich weiterentwickelt. Die Vorbereitungen für ein Büro in Istanbul-Levent laufen, und das Team in Frankfurt am Main ist um zwei Fachleute für Recht und Finanzen gewachsen. „Wir bauen die Holding so schlank wie möglich und so stark wie nötig“, sagt Dr. Helena Vossberg, Vorsitzende des Vorstands.
+
+      Den vollständigen [Halbjahresbericht 2026](/~reports/half-year-report-2026) finden Sie im Bereich für Investoren. Fragen beantwortet unser Team für Investor Relations unter {{ir_email}}.
+
+      ### Über AtonotA
+
+      {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und einem Büro in London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehört {{corecore}}.
+  en-GB:
+    status: published
+    title: Half-year report 2026 shows a portfolio growing at its own pace
+    slug: half-year-report-2026-published
+    summary: "{{holding}} publishes its half-year report 2026. It shows how {{corecore}} is building its foundation and explains why it reports no revenue yet."
+    location: Frankfurt am Main
+    body: |
+      **Frankfurt am Main, 28 August 2026.** {{holding}} today published its half-year report 2026. It covers the first six months of the year to 30 June 2026 and is unaudited. Readers hoping for record figures will be disappointed. Readers who want to see how a software company is built, brick by brick, will find an honest tour of the building site.
+
+      At its centre is {{corecore}}. During the first half the company continued work on its open SDK built on Frappe. Each tenant receives its own Frappe site with its own database, running on Hetzner servers in Germany. At the same time the team is working on HRMS TR, the first application on that foundation. Its first building block is the leave request with an approval flow. {{corecore}} is not yet live and accepts neither sign-ups nor payments. The report therefore deliberately shows no revenue yet.
+
+      In June, capital committed to the holding rose from EUR 30 million to EUR 48 million. Five more co-investors joined, and for the first time employees of the portfolio companies were able to subscribe for shares. Of the EUR 14.5 million committed to {{corecore}}, the largest share went, as agreed, into the product, followed by team and market entry. The holding continues to carry its stake in {{corecore}} at cost. It will revalue the stake only when reliable market data are available.
+
+      > "To us, a half-year report is not a school report but a builder's diary. We write down what is finished, what is still missing and where we were wrong. That last part is often the most valuable to investors." Charlotte Ainsworth, Chief Financial Officer of {{holding}}
+
+      The holding itself has moved on as well. Preparations for an office in Istanbul's Levent district are under way, and the team in Frankfurt am Main has gained two specialists in law and finance. "We are building the holding as lean as possible and as strong as necessary," says Dr Helena Vossberg, Chief Executive Officer.
+
+      You will find the full [half-year report 2026](/~reports/half-year-report-2026) in the investor section. Our investor relations team answers questions at {{ir_email}}.
+
+      ### About AtonotA
+
+      {{holding}} is an independent holding company for open European business software, headquartered in Frankfurt am Main with an office in London. It invests patient capital, over a horizon of more than twelve years, in companies built on open source, European data sovereignty and secure identity. Its portfolio comprises {{corecore}}.
+  tr-TR:
+    status: published
+    title: 2026 ara dönem raporu, kendi temposunda büyüyen bir portföy gösteriyor
+    slug: 2026-ara-donem-raporu-yayimlandi
+    summary: "{{holding}}, 2026 ara dönem raporunu yayımladı. Rapor, {{corecore}}'un temelini nasıl güçlendirdiğini ve neden henüz gelir göstermediğini anlatıyor."
+    location: Frankfurt am Main
+    body: |
+      **Frankfurt am Main, 28 Ağustos 2026.** {{holding}}, 2026 ara dönem raporunu bugün yayımladı. Rapor, yılın 30 Haziran 2026'ya kadar olan ilk altı ayını kapsıyor ve bağımsız denetimden geçmedi. Rekor rakamlar bekleyen okur hayal kırıklığına uğrayabilir. Bir yazılım şirketinin taş üstüne taş konarak nasıl kurulduğunu merak eden okur ise raporda dürüst bir şantiye gezisi bulacak.
+
+      Raporun merkezinde {{corecore}} var. Şirket ilk yarıda Frappe tabanlı açık SDK'sı üzerinde çalışmayı sürdürdü. SDK, geliştiricilerin kendi yazılımlarını kurmak için kullandığı bir araç takımıdır. Her müşteri kendi Frappe sitesini ve kendi veritabanını alıyor. Bu siteler Almanya'daki Hetzner sunucularında çalışıyor. Ekip aynı zamanda bu temel üzerindeki ilk uygulama HRMS TR'yi geliştiriyor. HRMS TR'nin ilk parçası, onay akışıyla birlikte izin talebi. {{corecore}} henüz canlıda değil. Bu yüzden ne kayıt ne de ödeme alıyor. Rapor da bilinçli olarak henüz gelir göstermiyor.
+
+      Haziranda holdinge taahhüt edilen sermaye 30 milyon Euro'dan 48 milyon Euro'ya yükseldi. Beş yeni ortak yatırımcı katıldı. Portföy şirketlerinin çalışanları da ilk kez pay alabildi. {{corecore}}'a taahhüt edilen 14,5 milyon Euro'nun en büyük bölümü, kararlaştırıldığı gibi ürüne gitti. Onu ekip ve pazara giriş izledi. Holding, {{corecore}}'daki payını hâlâ maliyet bedeliyle izliyor. Güvenilir piyasa verileri oluşunca payı yeniden değerleyecek.
+
+      > “Ara dönem raporu bizim için bir karne değil, bir şantiye defteri. İçine neyin bittiğini, neyin eksik kaldığını ve nerede yanıldığımızı yazıyoruz. Yatırımcılar için en değerli bölüm çoğu zaman sonuncusu oluyor.” Charlotte Ainsworth, {{holding}} Finans Direktörü (CFO)
+
+      Holdingin kendisi de yol aldı. İstanbul Levent'teki ofisin hazırlıkları sürüyor. Frankfurt am Main'deki ekibe hukuk ve finans alanında iki uzman katıldı. CEO Dr. Helena Vossberg şöyle diyor: “Holdingi olabildiğince yalın, gerektiği kadar da güçlü kuruyoruz.”
+
+      [2026 ara dönem raporunun](/~reports/half-year-report-2026) tamamını yatırımcı bölümünde bulabilirsiniz. Yatırımcı ilişkileri ekibimiz sorularınızı {{ir_email}} adresinden yanıtlıyor.
+
+      ### AtonotA hakkında
+
+      {{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Merkezi Frankfurt am Main kentindedir. Londra'da da bir ofisi vardır. Holding, on iki yılı aşan bir ufukla ve sabırlı sermayeyle yatırım yapar. Açık kaynak koda, Avrupa veri egemenliğine ve güvenli kimliğe dayanan şirketleri destekler. Portföyünde {{corecore}} bulunur.

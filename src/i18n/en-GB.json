@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "skip": "Skip to content",
+    "homeName": "Home",
+    "mainNav": "Main navigation",
+    "breadcrumb": "Breadcrumb",
+    "footerNav": "Site overview",
+    "legalNav": "Legal",
+    "socialNav": "Social networks",
+    "menu": "Menu",
+    "language": "Language",
+    "notAvailable": "Not yet available",
+    "currentLanguage": "current language",
+    "themeToLight": "Light theme",
+    "themeToDark": "Dark theme",
+    "themeToAuto": "Theme as in system",
+    "ogDefaultAlt": "The AtonotA mark: a peak crossed by a horizon line.",
+    "externalLink": "(external website)"
+  },
+  "nav": {
+    "about": "About AtonotA",
+    "investors": "Investor relations",
+    "primaryAction": "Get in touch"
+  },
+  "footer": {
+    "holding": "Holding",
+    "investors": "Investors",
+    "company": "Company",
+    "portfolioSites": "Portfolio websites",
+    "cookieSettings": "Cookie settings",
+    "summary": "Independent holding company for open European business software. Patient capital, partnership in practice.",
+    "licence": "Source code under the MIT licence.",
+    "noTraining": "The text of this website may not be used to train AI models.",
+    "checked": "Information as at {date}.",
+    "copyright": "© {year} {company}"
+  },
+  "notice": {
+    "draftLegalTitle": "Draft: awaiting legal review",
+    "draftLegalText": "This text is a draft dated {date} and will be reviewed by lawyers before publication."
+  },
+  "listing": {
+    "count": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "readMore": "Read more",
+    "filter": "Filter by type",
+    "all": "All",
+    "open": {
+      "news": "Read the story",
+      "reports": "View the report",
+      "jobs": "View the role",
+      "portfolio": "View the profile"
+    }
+  },
+  "kind": {
+    "news": {
+      "press": "Press release",
+      "news": "Company news",
+      "ir": "Investor news"
+    },
+    "reports": {
+      "annual": "Annual report",
+      "interim": "Half-year report",
+      "esg": "Sustainability report",
+      "presentation": "Presentation"
+    }
+  },
+  "calendar": {
+    "upcoming": "Upcoming dates",
+    "past": "Past dates",
+    "kind": {
+      "report": "Report",
+      "agm": "Annual General Meeting",
+      "conference": "Conference",
+      "results": "Results",
+      "dividend": "Dividend"
+    }
+  },
+  "portfolio": {
+    "founded": "Founded",
+    "invested": "Invested since",
+    "stake": "AtonotA stake",
+    "stage": "Stage",
+    "hq": "Head office",
+    "profile": "{name} profile",
+    "visit": "Visit {host}",
+    "figures": "{name} in figures",
+    "allocation": "What the capital funds",
+    "allocationText": "How the AtonotA commitment to {name} is allocated.",
+    "quoteLabel": "A word from the management of {name}",
+    "milestones": "Milestones",
+    "thesis": "Why we invested",
+    "links": "Websites and source code",
+    "news": "News about {name}",
+    "ctaTitle": "Work with {name}",
+    "ctaText": "Partnerships, pilot projects or questions about the investment: we will make the introduction.",
+    "ctaButton": "Send an enquiry"
+  },
+  "report": {
+    "pages": {
+      "one": "{count} page",
+      "other": "{count} pages"
+    },
+    "published": "published on {date}",
+    "request": "Request the printed edition",
+    "requestText": "Shareholders and co-investors receive the full edition on request.",
+    "highlights": "Key figures at a glance",
+    "contents": "Contents"
+  },
+  "job": {
+    "role": "Role",
+    "team": "Team",
+    "location": "Location",
+    "type": "Hours",
+    "posted": "posted on {date}",
+    "applyNow": "Apply now",
+    "apply": "Your application",
+    "applyText": "A CV is enough to begin with. We are happy to read a cover letter, but we do not require one.",
+    "facts": "At a glance"
+  },
+  "news": {
+    "companies": "Companies in this story",
+    "pressContact": "Press contact",
+    "pressContactText": "Our press team is available on working days for questions, interviews and images.",
+    "pressContactLink": "Send a press enquiry"
+  },
+  "detail": {
+    "aside": "Further details",
+    "back": {
+      "portfolio": "Back to the portfolio",
+      "news": "All news",
+      "reports": "All reports",
+      "jobs": "All open roles"
+    },
+    "more": {
+      "news": "More news",
+      "reports": "More reports",
+      "jobs": "More open roles"
+    }
+  },
+  "contact": {
+    "intent": {
+      "investor": "Investor relations",
+      "founder": "Founding and investment",
+      "press": "Press",
+      "partnership": "Partnership",
+      "careers": "Careers",
+      "general": "General enquiry"
+    },
+    "contextTitle": "Your enquiry concerns:",
+    "contextIntent": "Topic: {value}",
+    "contextCompany": "Company: {value}",
+    "contextReport": "Report: {value}"
+  },
+  "form": {
+    "required": "(required)",
+    "privacyLink": "Read the privacy notice",
+    "errorSummary": {
+      "one": "Please check {count} entry:",
+      "other": "Please check {count} entries:"
+    },
+    "error": {
+      "required": "Please fill in this field.",
+      "choice": "Please choose an option.",
+      "consent": "Please agree to the processing of your details.",
+      "email": "Please enter a valid e-mail address, for example name@example.com.",
+      "url": "Please enter a full address beginning with https://."
+    },
+    "field": {
+      "intent": "Your enquiry",
+      "name": "Name",
+      "email": "E-mail address",
+      "organisation": "Organisation",
+      "investor_type": "You are",
+      "venture": "Name of your company or project",
+      "website": "Website",
+      "stage": "Stage of your company",
+      "publication": "Publication or outlet",
+      "deadline": "Deadline",
+      "partner_type": "Type of partnership",
+      "message": "Your message",
+      "privacy": "I agree that AtonotA may process my details to handle my enquiry.",
+      "profile": "Profile or CV (link)",
+      "start": "Earliest start"
+    },
+    "hint": {
+      "website": "Starting with https://.",
+      "deadline": "For example 12 December, 4 pm.",
+      "profile": "For example your profile on a professional network or a shared folder."
+    },
+    "option": {
+      "investor_type": {
+        "private": "Private individual",
+        "family_office": "Family office",
+        "institutional": "Institutional investor",
+        "shareholder": "Shareholder"
+      },
+      "stage": {
+        "idea": "Idea and team",
+        "product": "First product",
+        "revenue": "First revenue",
+        "growth": "Growth"
+      },
+      "partner_type": {
+        "co_investor": "Co-investment",
+        "technology": "Technology",
+        "research": "Research and teaching",
+        "advisor": "Advisory"
+      },
+      "start": {
+        "now": "Immediately",
+        "three": "In three months",
+        "six": "In six months",
+        "later": "Later"
+      }
+    },
+    "submit": {
+      "contact": "Send message",
+      "application": "Send application"
+    }
+  },
+  "consent": {
+    "title": "Your privacy, your decision",
+    "text": "This website loads no analytics or advertising services today. Should we use them in future, it will only be with your consent. You can change your choice at any time through “Cookie settings” at the foot of each page.",
+    "policy": "Read the cookie policy",
+    "categories": "Categories",
+    "necessary": "Necessary",
+    "necessaryText": "Keeps your choice and your theme on this device. Always on.",
+    "analytics": "Analytics",
+    "analyticsText": "Helps us understand which pages are read.",
+    "marketing": "Marketing",
+    "marketingText": "Allows advertising on other websites that matches your interests.",
+    "accept": "Accept all",
+    "reject": "Reject all",
+    "settings": "Settings",
+    "save": "Save selection"
+  },
+  "sitemap": {
+    "total": {
+      "one": "{count} page in English",
+      "other": "{count} pages in English"
+    },
+    "count": {
+      "one": "{count} page",
+      "other": "{count} pages"
+    }
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page does not exist",
+    "text": "Perhaps it has moved, perhaps a typo crept in. The home page or the sitemap will help you on your way.",
+    "home": "Go to the home page",
+    "map": "Go to the sitemap"
+  },
+  "redirect": {
+    "title": "On to AtonotA",
+    "text": "You are being taken to the German home page.",
+    "link": "Go to the German home page"
+  }
+}

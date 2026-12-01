@@ -1,0 +1,113 @@
+id: working-student-finance
+type: job
+owner: people-team
+demo: true
+team: finance
+location: frankfurt
+date: 2026-11-24
+translations:
+  de-DE:
+    status: published
+    title: Werkstudent/in Finanzen (m/w/d)
+    slug: werkstudent-finanzen
+    summary: Sie lernen Finanzen einer Holding von innen kennen, vom Monatsabschluss bis zum Jahresbericht. Teilzeit in Frankfurt am Main, bis 20 Stunden pro Woche.
+    team_label: Finanzen
+    location_label: Frankfurt am Main, hybrid
+    employment_label: Teilzeit, Werkstudent/in
+    body: |
+      Wer verstehen will, wie Kapital arbeitet, lernt das am besten dort, wo es gezählt, geplant und berichtet wird. Als Werkstudentin oder Werkstudent in unserem Finanzteam schauen Sie der Holding über die Schulter und packen vom ersten Tag an mit an. Sie arbeiten im Team von Charlotte Ainsworth, unserer Finanzvorständin.
+
+      ### Ihre Aufgaben
+
+      - Sie unterstützen beim Monats- und Jahresabschluss und bei der Abstimmung mit unseren Portfoliounternehmen.
+      - Sie pflegen Kennzahlen und Auswertungen für den Vorstand und den Aufsichtsrat.
+      - Sie helfen bei der Vorbereitung des Halbjahres- und Jahresberichts.
+      - Sie übernehmen eigene kleine Projekte, etwa die Verbesserung einer Auswertung, die bisher zu viel Handarbeit kostet.
+
+      ### Ihr Profil
+
+      - Sie studieren Betriebswirtschaft, Finance, Wirtschaftsinformatik oder ein verwandtes Fach und sind eingeschrieben.
+      - Tabellen machen Ihnen keine Angst, und Sie fragen nach, wenn eine Zahl nicht stimmt.
+      - Sie können zwischen 15 und 20 Stunden pro Woche arbeiten, in den Semesterferien gern mehr.
+      - Gutes Deutsch und Englisch.
+
+      ### Was wir bieten
+
+      - Echte Aufgaben statt Ablage und eine feste Ansprechperson im Team.
+      - Flexible Arbeitszeiten, die sich nach Ihren Prüfungen richten.
+      - Betreuung einer Abschlussarbeit, wenn das Thema zu uns passt.
+      - Einladung zu unseren Teamtreffen in Frankfurt, Istanbul und London.
+
+      ### So bewerben Sie sich
+
+      Senden Sie Ihren Lebenslauf, eine aktuelle Immatrikulationsbescheinigung und ein paar Sätze zu Ihrer Motivation an karriere@example.com, oder nutzen Sie das Formular unten. Wir melden uns innerhalb von zehn Arbeitstagen.
+  en-GB:
+    status: published
+    title: Working Student, Finance
+    slug: working-student-finance
+    summary: Learn the finances of a holding company from the inside, from month-end close to the annual report. Part-time in Frankfurt am Main, up to 20 hours a week.
+    team_label: Finance
+    location_label: Frankfurt am Main, hybrid
+    employment_label: Part-time, working student
+    body: |
+      If you want to understand how capital works, the best place to learn is where it is counted, planned and reported. As a working student in our finance team you look over the holding's shoulder and lend a hand from the first day. You work in the team of Charlotte Ainsworth, our Chief Financial Officer.
+
+      ### Your role
+
+      - Support the monthly and annual close and the reconciliation with our portfolio companies.
+      - Maintain metrics and analyses for the executive and supervisory boards.
+      - Help prepare the half-year and annual reports.
+      - Take on small projects of your own, such as improving an analysis that still takes too much manual work.
+
+      ### What you bring
+
+      - You are enrolled in business administration, finance, business informatics or a related subject.
+      - Spreadsheets hold no fear for you, and you ask when a number does not add up.
+      - You can work between 15 and 20 hours a week, and more during the semester break if you like.
+      - Good German and English.
+
+      ### What we offer
+
+      - Real tasks rather than filing, and a fixed contact person in the team.
+      - Flexible hours that fit around your exams.
+      - Supervision of your thesis if the topic suits us.
+      - An invitation to our team gatherings in Frankfurt, Istanbul and London.
+
+      ### How to apply
+
+      Send your CV, a current certificate of enrolment and a few lines on your motivation to karriere@example.com, or use the form below. We will reply within ten working days.
+  tr-TR:
+    status: published
+    title: Finans Ekibinde Çalışan Öğrenci
+    slug: finans-ekibinde-calisan-ogrenci
+    summary: Bir holdingin finansını aylık kapanıştan yıllık rapora kadar içeriden öğreneceksiniz. Frankfurt am Main'da yarı zamanlı, haftada en fazla 20 saat.
+    team_label: Finans
+    location_label: Frankfurt am Main, hibrit
+    employment_label: Yarı zamanlı, çalışan öğrenci
+    body: |
+      Sermayenin nasıl çalıştığını anlamak isteyen biri, bunu en iyi sayıldığı, planlandığı ve raporlandığı yerde öğrenir. Finans ekibimizde çalışan öğrenci olarak holdingin işleyişini yakından izler, ilk günden işin ucundan tutarsınız. Finans Direktörümüz Charlotte Ainsworth'ün ekibinde çalışırsınız.
+
+      ### Görevleriniz
+
+      - Aylık ve yıllık kapanışa ve portföy şirketleriyle yapılan mutabakata destek olursunuz.
+      - Yönetim kurulu ve denetim kurulu için ölçümleri ve analizleri güncel tutarsınız.
+      - Ara dönem ve yıllık raporların hazırlanmasına yardım edersiniz.
+      - Hâlâ çok fazla elle yapılan bir analizi iyileştirmek gibi küçük projeleri kendiniz üstlenirsiniz.
+
+      ### Aradığımız profil
+
+      - İşletme, finans, yönetim bilişim sistemleri ya da benzer bir bölümde kayıtlı öğrencisiniz.
+      - Tablolardan korkmaz, tutmayan bir rakam gördüğünüzde soru sorarsınız.
+      - Haftada 15 ile 20 saat arasında, dönem aralarında dilerseniz daha fazla çalışabilirsiniz.
+      - İyi düzeyde Almanca ve İngilizce.
+
+      ### Sunduklarımız
+
+      - Dosyalama yerine gerçek görevler ve ekipte sabit bir muhatap.
+      - Sınavlarınıza göre ayarlanan esnek çalışma saatleri.
+      - Konusu bize uyuyorsa bitirme tezinize danışmanlık.
+      - Frankfurt, İstanbul ve Londra'daki ekip buluşmalarımıza davet.
+
+      ### Nasıl başvurabilirsiniz
+
+      Özgeçmişinizi, güncel öğrenci belgenizi ve motivasyonunuzu anlatan birkaç cümleyi karriere@example.com adresine gönderin ya da aşağıdaki formu kullanın. On iş günü içinde size dönüş yaparız.

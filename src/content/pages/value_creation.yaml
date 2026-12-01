@@ -1,0 +1,450 @@
+id: value_creation
+type: page
+owner: holding-team
+image: head-value-creation
+sections:
+  - { id: intro, type: split, photo: resp-people }
+  - id: areas
+    type: icons
+    items:
+      - { id: area-product, icon: code }
+      - { id: area-market, icon: target }
+      - { id: area-finance, icon: euro }
+      - { id: area-legal, icon: scale }
+      - { id: area-people, icon: people }
+      - { id: area-security, icon: lock }
+      - { id: area-network, icon: handshake }
+      - { id: area-shared, icon: layers }
+  - id: functions
+    type: tabs
+    demo: true
+    items:
+      - { id: fn-product }
+      - { id: fn-market }
+      - { id: fn-finance }
+      - { id: fn-people }
+      - { id: fn-security }
+  - id: numbers
+    type: stats
+    band: true
+    demo: true
+    items:
+      - { id: num-hours, value: 2400 }
+      - { id: num-intros, value: 38 }
+      - { id: num-services, value: 9 }
+      - { id: num-strategy, value: 6 }
+  - id: voices
+    type: quotes
+    demo: true
+    items:
+      - { id: quote-selim, person: Selim Aydemir, photo: portrait-selim-aydemir }
+      - { id: quote-mira, person: Mira Kandemir, photo: portrait-mira-kandemir }
+  - id: first-100
+    type: steps
+    demo: true
+    items:
+      - { id: day-arrive }
+      - { id: day-inventory }
+      - { id: day-priorities }
+      - { id: day-results }
+      - { id: day-review }
+  - id: companies
+    type: cards
+    items:
+      - { id: card-corecore, target: "/~portfolio/corecore", photo: portfolio-corecore }
+      - { id: card-idpass, target: "/~portfolio/idp-pass", photo: portfolio-idpass }
+  - { id: cta, type: cta, target: contact, intent: founder }
+translations:
+  de-DE:
+    status: published
+    title: Wie wir unsere Unternehmen begleiten
+    summary: Kapital ist der Anfang. Danach kommen Fachleute, Kontakte und gemeinsame Dienste, die unsere Unternehmen schneller und sicherer wachsen lassen.
+    texts:
+      intro:
+        title: Ein Investor, der am Dienstagmorgen ans Telefon geht
+        md: |
+          Die meisten Gründerinnen und Gründer kennen das Muster. Vor der Unterschrift ist der Investor überall, danach meldet er sich zur Quartalssitzung. Wir halten es umgekehrt. Die eigentliche Arbeit beginnt, wenn die Tinte trocken ist.
+
+          Jedes Unternehmen hat bei {{holding}} eine feste Ansprechperson und Zugang zu einem kleinen Team von Spezialisten für Recht, Finanzen, Sicherheit, Personal und Vertrieb. Sie arbeiten nicht nach Stundenzettel, sondern nach Bedarf. Mal ist es eine Vertragsprüfung bis Freitag, mal ein halbes Jahr gemeinsamer Aufbau eines Vertriebs in der Türkei.
+
+          Wir sitzen im Beirat, nicht am Steuer. Entscheidungen trifft das Team, das das Unternehmen führt. Wir sorgen dafür, dass es dafür die besten Informationen, die richtigen Kontakte und genug Ruhe hat.
+      areas:
+        title: Acht Felder, in denen wir mit anpacken
+        text: Nicht jedes Unternehmen braucht alles. Aber jedes weiß, dass es fragen darf.
+      area-product:
+        title: Produkt und Technik
+        text: Architekturberatung, Code-Reviews durch erfahrene Ingenieure und eine zweite Meinung, bevor eine teure Entscheidung fällt.
+      area-market:
+        title: Markteintritt
+        text: Preisgestaltung, Positionierung und der Weg zu den ersten zehn Kunden, die bleiben.
+      area-finance:
+        title: Finanzen
+        text: Buchhaltung, Planung und Berichtswesen nach einem gemeinsamen Standard, damit Gründer Zahlen lesen statt Tabellen bauen.
+      area-legal:
+        title: Recht
+        text: Verträge, Lizenzen und Datenschutz, von der MIT-Lizenz bis zum Auftragsverarbeitungsvertrag nach DSGVO und KVKK.
+      area-people:
+        title: Menschen und Führung
+        text: Hilfe bei Schlüsseleinstellungen, Beteiligungsprogrammen und dem ersten Mal, dass jemand Führungskraft wird.
+      area-security:
+        title: Sicherheit und Compliance
+        text: Penetrationstests, Notfallpläne und die Vorbereitung auf Zertifizierungen, die große Kunden verlangen.
+      area-network:
+        title: Netzwerk
+        text: Einführungen bei Kundinnen, Partnern und Co-Investoren in Deutschland, der Türkei und dem Vereinigten Königreich.
+      area-shared:
+        title: Gemeinsame Dienste
+        text: Lohnabrechnung, Einkauf, Büroflächen und Werkzeuge, die sich zwei kleine Unternehmen allein nicht leisten würden.
+      functions:
+        title: Was das konkret heißt
+        text: Beispiele aus der Arbeit mit {{corecore}} und {{idpass}}. Ausgewählt, weil sie typisch sind, nicht weil sie glänzen.
+      fn-product:
+        title: Produkt und Technik
+        md: |
+          Bei {{corecore}} haben wir die Entscheidung begleitet, jedem Mandanten eine eigene Frappe-Site und eine eigene Datenbank zu geben. Teurer im Betrieb, aber eine Trennung, die ein Kunde auf einer Seite verstehen kann. Unser Architekturteam hat die Varianten durchgerechnet und die Kosten für Hetzner-Server gegengeprüft.
+
+          Bei {{idpass}} haben wir ein externes Review der Anmeldeseiten organisiert, die mit Keycloakify gebaut werden. Schwerpunkt war die Barrierefreiheit, denn eine Anmeldung, die nicht jeder bedienen kann, ist keine sichere Anmeldung.
+      fn-market:
+        title: Markt
+        md: |
+          Für HRMS TR, die erste Anwendung auf {{corecore}}, hat unser Team in Istanbul Gespräche mit Personaldienstleistern und Steuerberatungen vermittelt. Aus ihnen ist eine Liste von Anforderungen geworden, die kein Lastenheft so genau hätte beschreiben können.
+
+          Mit {{idpass}} haben wir die Frage geklärt, wen man zuerst anspricht. Die Antwort waren Anbieter von B2B-SaaS, die ihren Firmenkunden eine erzwungene Firmenanmeldung versprechen müssen, und nicht die großen Konzerne, die schon eine Lösung haben.
+      fn-finance:
+        title: Finanzen und Recht
+        md: |
+          Beide Unternehmen nutzen dieselbe Buchhaltung, denselben Kontenrahmen und dasselbe Monatsreporting. Das spart Kosten und macht Zahlen vergleichbar.
+
+          Unser Rechtsteam hat für {{corecore}} die Veröffentlichung unter der MIT-Lizenz vorbereitet, Beitragsrichtlinien geschrieben und Vorlagen für Auftragsverarbeitungsverträge nach DSGVO und KVKK entworfen. {{idpass}} hat dieselben Vorlagen übernommen und an die eigenen Datenflüsse angepasst.
+      fn-people:
+        title: Menschen
+        md: |
+          Wir haben beiden Unternehmen bei den ersten Schlüsselrollen geholfen, von der Stellenanzeige bis zum letzten Gespräch. Ein gemeinsamer Talentpool sorgt dafür, dass gute Bewerbungen nicht verloren gehen, nur weil gerade die falsche Firma sucht.
+
+          Für {{corecore}} haben wir ein Beteiligungsprogramm für Mitarbeitende entworfen, das auch in der Türkei steuerlich verständlich bleibt. Neue Führungskräfte in beiden Teams erhalten ein Jahr lang ein vertrauliches Coaching.
+      fn-security:
+        title: Sicherheit
+        md: |
+          Bei {{corecore}} schlägt der KI-Assistent Aktionen nur vor und handelt erst, wenn ein Mensch zugestimmt hat. Jede Aktion wird protokolliert. Wir haben geholfen, dieses Prinzip in Prüfregeln zu übersetzen, die ein externer Prüfer nachvollziehen kann.
+
+          Für {{idpass}} finanzieren wir Penetrationstests und die Vorbereitung auf Sicherheitszertifizierungen. Ein Fünftel unserer Zusage ist genau dafür reserviert. Denn wer andere schützen will, muss sich zuerst selbst prüfen lassen.
+      numbers:
+        title: Begleitung in Zahlen
+        text: Was zwischen den Gremiensitzungen passiert.
+        note: Zeitraum 1. Januar bis 30. September 2026, ungeprüft.
+      num-hours:
+        title: Expertenstunden
+        text: von Recht bis Sicherheit, ohne gesonderte Rechnung
+      num-intros:
+        title: Kundenkontakte
+        text: vermittelt an beide Portfoliounternehmen
+      num-services:
+        title: gemeinsame Dienste
+        text: von Lohnabrechnung bis Rechtsvorlagen
+      num-strategy:
+        title: Strategietage
+        text: mit Gründerteams und Aufsichtsrat
+      voices:
+        title: Was die Unternehmen sagen
+        text: Zwei Stimmen aus dem Portfolio, ungeschönt.
+      quote-selim:
+        quote: Ich hatte Investoren erwartet, die Folien wollen. Bekommen habe ich jemanden, der mit mir drei Abende lang über Mandantentrennung gestritten hat und am Ende recht hatte, zumindest zur Hälfte.
+        role: CEO, {{corecore}}
+      quote-mira:
+        quote: Sicherheit ist teuer, bevor sie sich auszahlt. {{holding}} hat das nicht nur verstanden, sondern das Budget für unsere Prüfungen festgeschrieben, bevor wir danach fragen mussten.
+        role: CEO, {{idpass}}
+      first-100:
+        title: Die ersten 100 Tage nach einer Beteiligung
+        text: Ein fester Ablauf, damit Kapital schnell zu Wirkung wird und niemand raten muss, was als Nächstes kommt.
+      day-arrive:
+        title: Ankommen, Tag 1 bis 10
+        text: Eine feste Ansprechperson, Zugang zu allen gemeinsamen Diensten und ein erstes Treffen mit dem Spezialistenteam.
+      day-inventory:
+        title: Bestandsaufnahme, bis Tag 30
+        text: Wir prüfen gemeinsam Sicherheit, Finanzen und Verträge und halten fest, was gut ist und was dringend.
+      day-priorities:
+        title: Prioritäten, bis Tag 60
+        text: Ein Plan mit höchstens fünf Zielen, verbunden mit dem Budget aus der Beteiligungsvereinbarung.
+      day-results:
+        title: Erste Ergebnisse, bis Tag 90
+        text: Die wichtigsten Stellen sind ausgeschrieben, die dringendsten Lücken geschlossen, die ersten Kundengespräche geführt.
+      day-review:
+        title: Rückblick an Tag 100
+        text: Ein Strategietag mit Gründerteam und Aufsichtsrat. Was hat getragen, was nicht, und wie sieht das nächste Jahr aus?
+      companies:
+        title: Die Unternehmen, die wir begleiten
+        text: Lesen Sie ihre Geschichten ausführlich auf den Seiten unseres Portfolios.
+      card-corecore:
+        title: "{{corecore}}"
+        text: Ein offenes SaaS-SDK und Headless Panel auf Basis von Frappe, unter MIT-Lizenz.
+        cta: Zu {{corecore}}
+      card-idpass:
+        title: "{{idpass}}"
+        text: Eine Anmeldung auf Basis von Keycloak, die Konten nie allein über die E-Mail-Adresse verknüpft.
+        cta: Zu {{idpass}}
+      cta:
+        title: Suchen Sie einen Partner, der mitarbeitet?
+        text: Erzählen Sie uns, wobei Sie Hilfe brauchen könnten. Oft ist es nicht das, was im Pitch Deck steht.
+        button: Gespräch anfragen
+  en-GB:
+    status: published
+    title: How we support our companies
+    summary: Capital is only the start. After it come specialists, introductions and shared services that help our companies grow faster and more securely.
+    texts:
+      intro:
+        title: An investor who answers the phone on a Tuesday morning
+        md: |
+          Most founders know the pattern. Before signing, the investor is everywhere. Afterwards, they turn up for the quarterly board meeting. We do it the other way round. The real work starts once the ink is dry.
+
+          Every company has a dedicated contact at {{holding}} and access to a small team of specialists in law, finance, security, people and sales. They do not work to a timesheet but to need. Sometimes that means a contract review by Friday, sometimes six months of building a sales team in Türkiye together.
+
+          We sit on the advisory board, not in the driving seat. Decisions are made by the team that runs the company. Our job is to make sure that team has the best information, the right contacts and enough calm to decide well.
+      areas:
+        title: Eight areas where we roll up our sleeves
+        text: Not every company needs everything. But every company knows it may ask.
+      area-product:
+        title: Product and engineering
+        text: Architecture advice, code reviews by experienced engineers and a second opinion before an expensive decision is made.
+      area-market:
+        title: Go-to-market
+        text: Pricing, positioning and the road to the first ten customers who stay.
+      area-finance:
+        title: Finance
+        text: Bookkeeping, planning and reporting to a shared standard, so founders read figures instead of building spreadsheets.
+      area-legal:
+        title: Legal
+        text: Contracts, licences and data protection, from the MIT licence to data processing agreements under GDPR and KVKK.
+      area-people:
+        title: People and leadership
+        text: Help with key hires, employee share schemes and the first time someone becomes a manager.
+      area-security:
+        title: Security and compliance
+        text: Penetration tests, incident plans and preparation for the certifications that large customers ask for.
+      area-network:
+        title: Network
+        text: Introductions to customers, partners and co-investors in Germany, Türkiye and the United Kingdom.
+      area-shared:
+        title: Shared services
+        text: Payroll, purchasing, office space and tools that two small companies could not afford on their own.
+      functions:
+        title: What that means in practice
+        text: Examples from our work with {{corecore}} and {{idpass}}. Chosen because they are typical, not because they shine.
+      fn-product:
+        title: Product and engineering
+        md: |
+          At {{corecore}} we supported the decision to give every tenant its own Frappe site and its own database. More expensive to run, but a separation a customer can understand on a single page. Our architecture team modelled the options and checked the costs of Hetzner servers against them.
+
+          At {{idpass}} we arranged an external review of the sign-in screens, which are built with Keycloakify. The focus was accessibility, because a sign-in that not everyone can use is not a secure sign-in.
+      fn-market:
+        title: Go-to-market
+        md: |
+          For HRMS TR, the first application on {{corecore}}, our Istanbul team arranged conversations with HR service providers and tax advisers. They produced a list of requirements more precise than any specification could have been.
+
+          With {{idpass}} we settled the question of whom to approach first. The answer was B2B SaaS providers who must promise their business customers company-enforced sign-in, not the large corporations that already have a solution.
+      fn-finance:
+        title: Finance and legal
+        md: |
+          Both companies use the same bookkeeping, the same chart of accounts and the same monthly reporting. That saves money and makes the figures comparable.
+
+          Our legal team prepared the release of {{corecore}} under the MIT licence, wrote its contribution guidelines and drafted templates for data processing agreements under GDPR and KVKK. {{idpass}} adopted the same templates and adapted them to its own data flows.
+      fn-people:
+        title: People and leadership
+        md: |
+          We helped both companies fill their first key roles, from the job advertisement to the final interview. A shared talent pool means good applications are not lost simply because the wrong company happened to be hiring.
+
+          For {{corecore}} we designed an employee share scheme that stays clear on tax in Türkiye too. New managers in both teams receive a year of confidential coaching.
+      fn-security:
+        title: Security and compliance
+        md: |
+          At {{corecore}}, the AI assistant only proposes actions and acts once a person has approved them. Every action is logged. We helped turn this principle into audit rules that an external auditor can follow.
+
+          For {{idpass}} we fund penetration tests and the preparation for security certifications. A fifth of our commitment is reserved for exactly that. Anyone who wants to protect others must first submit to scrutiny.
+      numbers:
+        title: Support in figures
+        text: What happens between board meetings.
+        note: Period 1 January to 30 September 2026, unaudited.
+      num-hours:
+        title: specialist hours
+        text: from legal to security, with no separate invoice
+      num-intros:
+        title: customer introductions
+        text: made for both portfolio companies
+      num-services:
+        title: shared services
+        text: from payroll to legal templates
+      num-strategy:
+        title: strategy days
+        text: with founding teams and the supervisory board
+      voices:
+        title: What the companies say
+        text: Two voices from the portfolio, unvarnished.
+      quote-selim:
+        quote: I expected investors who wanted slides. What I got was someone who argued with me for three evenings about tenant isolation and turned out to be right, about half of it at least.
+        role: CEO, {{corecore}}
+      quote-mira:
+        quote: Security is expensive long before it pays off. {{holding}} not only understood that, they ring-fenced the budget for our audits before we had to ask.
+        role: CEO, {{idpass}}
+      first-100:
+        title: The first 100 days after an investment
+        text: A fixed routine, so that capital takes effect quickly and nobody has to guess what comes next.
+      day-arrive:
+        title: Arrival, days 1 to 10
+        text: A dedicated contact, access to every shared service and a first meeting with the specialist team.
+      day-inventory:
+        title: Stocktake, by day 30
+        text: Together we review security, finance and contracts, and record what is sound and what is urgent.
+      day-priorities:
+        title: Priorities, by day 60
+        text: A plan with no more than five goals, tied to the budget in the investment agreement.
+      day-results:
+        title: First results, by day 90
+        text: The key roles are advertised, the most pressing gaps closed and the first customer conversations held.
+      day-review:
+        title: Review on day 100
+        text: A strategy day with the founding team and the supervisory board. What held, what did not, and what does the next year look like?
+      companies:
+        title: The companies we support
+        text: Read their stories in full on our portfolio pages.
+      card-corecore:
+        title: "{{corecore}}"
+        text: An open SaaS SDK and headless panel built on Frappe, under the MIT licence.
+        cta: Go to {{corecore}}
+      card-idpass:
+        title: "{{idpass}}"
+        text: A Keycloak-based sign-in that never links accounts by e-mail address alone.
+        cta: Go to {{idpass}}
+      cta:
+        title: Looking for a partner who pitches in?
+        text: Tell us where you could use help. It is often not what the pitch deck says.
+        button: Request a conversation
+  tr-TR:
+    status: published
+    title: Şirketlerimize nasıl destek oluyoruz
+    summary: Sermaye yalnızca başlangıçtır. Ardından uzmanlar, bağlantılar ve ortak hizmetler gelir, şirketlerimiz böylece daha hızlı ve daha güvenli büyür.
+    texts:
+      intro:
+        title: Salı sabahı telefonu açan bir yatırımcı
+        md: |
+          Kurucuların çoğu bu düzeni bilir. İmzadan önce yatırımcı her yerdedir, imzadan sonra ise yalnızca çeyrek dönem toplantısında görünür. Biz tersini yaparız. Asıl iş, mürekkep kuruduğunda başlar.
+
+          Her şirketin {{holding}}'da sabit bir muhatabı vardır. Hukuk, finans, güvenlik, insan kaynakları ve satış alanlarında küçük bir uzman ekibe de erişimi vardır. Bu ekip saat çizelgesine göre değil, ihtiyaca göre çalışır. Bazen cumaya kadar bitmesi gereken bir sözleşme incelemesidir bu, bazen de Türkiye'de birlikte bir satış ekibi kurmaya adanmış altı ay.
+
+          Danışma kurulunda otururuz, direksiyonda değil. Kararları şirketi yöneten ekip verir. Biz o ekibin en iyi bilgiye, doğru bağlantılara ve iyi karar verecek kadar sükûnete sahip olmasını sağlarız.
+      areas:
+        title: Kolları sıvadığımız sekiz alan
+        text: Her şirketin her şeye ihtiyacı yoktur. Ama her şirket sorabileceğini bilir.
+      area-product:
+        title: Ürün ve mühendislik
+        text: Mimari danışmanlık, deneyimli mühendislerden kod incelemesi ve pahalı bir karardan önce ikinci bir görüş.
+      area-market:
+        title: Pazara giriş
+        text: Fiyatlandırma, konumlandırma ve kalıcı olan ilk on müşteriye giden yol.
+      area-finance:
+        title: Finans
+        text: Ortak bir standarda göre muhasebe, planlama ve raporlama. Böylece kurucular tablo kurmak yerine rakam okur.
+      area-legal:
+        title: Hukuk
+        text: Sözleşmeler, lisanslar ve veri koruma. MIT lisansından GDPR ve KVKK uyumlu veri işleme sözleşmelerine kadar.
+      area-people:
+        title: İnsan ve liderlik
+        text: Kilit işe alımlarda, çalışan pay programlarında ve birinin ilk kez yönetici olduğu dönemde destek.
+      area-security:
+        title: Güvenlik ve uyum
+        text: Sızma testleri, olay müdahale planları ve büyük müşterilerin istediği sertifikalara hazırlık.
+      area-network:
+        title: Bağlantılar
+        text: Almanya, Türkiye ve Birleşik Krallık'taki müşterilere, iş ortaklarına ve ortak yatırımcılara tanıştırma.
+      area-shared:
+        title: Ortak hizmetler
+        text: Bordro, satın alma, ofis alanı ve iki küçük şirketin tek başına karşılayamayacağı araçlar.
+      functions:
+        title: Bu somut olarak ne demek
+        text: "{{corecore}} ve {{idpass}} ile yaptığımız işlerden örnekler. Parladıkları için değil, tipik oldukları için seçildiler."
+      fn-product:
+        title: Ürün ve mühendislik
+        md: |
+          {{corecore}}'da her kiracıya kendi Frappe sitesini ve kendi veritabanını verme kararına eşlik ettik. İşletmesi daha pahalı, ama bir müşterinin tek sayfada anlayabileceği bir ayrım. Mimari ekibimiz seçenekleri hesapladı ve Hetzner sunucularının maliyetiyle karşılaştırdı.
+
+          {{idpass}}'te, Keycloakify ile geliştirilen giriş ekranları için bağımsız bir inceleme düzenledik. Odak noktası erişilebilirlikti. Çünkü herkesin kullanamadığı bir giriş, güvenli bir giriş değildir.
+      fn-market:
+        title: Pazar
+        md: |
+          {{corecore}} üzerindeki ilk uygulama olan HRMS TR için İstanbul ekibimiz, insan kaynakları hizmet sağlayıcıları ve mali müşavirlerle görüşmeler ayarladı. Bu görüşmelerden, hiçbir şartnamenin bu kadar net yazamayacağı bir gereksinim listesi çıktı.
+
+          {{idpass}} ile önce kime gidileceği sorusunu netleştirdik. Cevap, kurumsal müşterilerine şirket zorunlu giriş sözü vermek zorunda olan B2B SaaS sağlayıcılarıydı. Zaten bir çözümü olan büyük holdingler değil.
+      fn-finance:
+        title: Finans ve hukuk
+        md: |
+          İki şirket de aynı muhasebeyi, aynı hesap planını ve aynı aylık raporlamayı kullanıyor. Bu hem maliyeti düşürüyor hem de rakamları karşılaştırılabilir kılıyor.
+
+          Hukuk ekibimiz {{corecore}}'un MIT lisansıyla yayımlanmasını hazırladı, katkı kurallarını yazdı ve GDPR ile KVKK'ya uygun veri işleme sözleşmesi şablonları taslakladı. {{idpass}} aynı şablonları devraldı ve kendi veri akışlarına uyarladı.
+      fn-people:
+        title: İnsanlar
+        md: |
+          İki şirkete de ilk kilit pozisyonlarında, ilandan son görüşmeye kadar yardım ettik. Ortak bir yetenek havuzu, iyi başvuruların sırf o sırada yanlış şirket arıyor diye kaybolmamasını sağlıyor.
+
+          {{corecore}} için Türkiye'de de vergi açısından anlaşılır kalan bir çalışan pay programı tasarladık. İki ekipteki yeni yöneticiler bir yıl boyunca gizli koçluk alıyor.
+      fn-security:
+        title: Güvenlik
+        md: |
+          {{corecore}}'da yapay zekâ asistanı işlemleri yalnızca önerir ve ancak bir insan onayladıktan sonra harekete geçer. Her işlem kayda geçer. Bu ilkeyi, bağımsız bir denetçinin izleyebileceği denetim kurallarına dönüştürmeye yardım ettik.
+
+          {{idpass}} için sızma testlerini ve güvenlik sertifikalarına hazırlığı finanse ediyoruz. Taahhüdümüzün beşte biri tam olarak bunun için ayrıldı. Başkalarını korumak isteyen, önce kendini denetime açmalıdır.
+      numbers:
+        title: Rakamlarla destek
+        text: Kurul toplantılarının arasında olup bitenler.
+        note: 1 Ocak ile 30 Eylül 2026 arasındaki dönem, denetlenmemiş veriler.
+      num-hours:
+        title: uzman saati
+        text: hukuktan güvenliğe, ayrıca faturalanmadan
+      num-intros:
+        title: müşteri tanıştırması
+        text: iki portföy şirketi için yapıldı
+      num-services:
+        title: ortak hizmet
+        text: bordrodan hukuki şablonlara
+      num-strategy:
+        title: strateji günü
+        text: kurucu ekipler ve denetim kuruluyla
+      voices:
+        title: Şirketler ne diyor
+        text: Portföyümüzden iki ses, süssüz.
+      quote-selim:
+        quote: Sunum isteyen yatırımcılar bekliyordum. Karşıma ise kiracı ayrımı üzerine üç akşam boyunca benimle tartışan ve sonunda haklı çıkan biri çıktı, en azından yarı yarıya.
+        role: CEO, {{corecore}}
+      quote-mira:
+        quote: Güvenlik, kendini amorti etmeden çok önce pahalıdır. {{holding}} bunu yalnızca anlamakla kalmadı, biz sormak zorunda kalmadan denetimlerimizin bütçesini güvenceye aldı.
+        role: CEO, {{idpass}}
+      first-100:
+        title: Yatırımdan sonraki ilk 100 gün
+        text: Sermaye hızla etkisini göstersin ve kimse sırada ne olduğunu tahmin etmek zorunda kalmasın diye sabit bir akış.
+      day-arrive:
+        title: Tanışma, 1. günden 10. güne
+        text: Sabit bir muhatap, bütün ortak hizmetlere erişim ve uzman ekiple ilk toplantı.
+      day-inventory:
+        title: Durum tespiti, 30. güne kadar
+        text: Güvenliği, finansı ve sözleşmeleri birlikte inceler, neyin sağlam neyin acil olduğunu kayda geçiririz.
+      day-priorities:
+        title: Öncelikler, 60. güne kadar
+        text: Yatırım sözleşmesindeki bütçeye bağlı, en fazla beş hedeften oluşan bir plan.
+      day-results:
+        title: İlk sonuçlar, 90. güne kadar
+        text: Kilit pozisyonların ilanı çıkmış, en acil açıklar kapanmış, ilk müşteri görüşmeleri yapılmıştır.
+      day-review:
+        title: 100. günde değerlendirme
+        text: Kurucu ekip ve denetim kuruluyla bir strateji günü. Ne işe yaradı, ne yaramadı ve gelecek yıl nasıl görünüyor?
+      companies:
+        title: Destek verdiğimiz şirketler
+        text: Hikâyelerinin tamamını portföy sayfalarımızda okuyabilirsiniz.
+      card-corecore:
+        title: "{{corecore}}"
+        text: Frappe üzerine kurulu, MIT lisanslı açık bir SaaS SDK ve headless panel.
+        cta: "{{corecore}} sayfasına gidin"
+      card-idpass:
+        title: "{{idpass}}"
+        text: Hesapları asla yalnızca e-posta adresiyle birleştirmeyen, Keycloak tabanlı bir giriş ürünü.
+        cta: "{{idpass}} sayfasına gidin"
+      cta:
+        title: Birlikte çalışan bir ortak mı arıyorsunuz?
+        text: Hangi konuda yardıma ihtiyaç duyabileceğinizi anlatın. Çoğu zaman sunum dosyasında yazandan farklıdır.
+        button: Görüşme isteyin

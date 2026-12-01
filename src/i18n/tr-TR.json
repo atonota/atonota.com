@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "skip": "İçeriğe geç",
+    "homeName": "Ana sayfa",
+    "mainNav": "Ana menü",
+    "breadcrumb": "Sayfa yolu",
+    "footerNav": "Site özeti",
+    "legalNav": "Yasal bilgiler",
+    "socialNav": "Sosyal ağlar",
+    "menu": "Menü",
+    "language": "Dil",
+    "notAvailable": "Henüz mevcut değil",
+    "currentLanguage": "geçerli dil",
+    "themeToLight": "Açık tema",
+    "themeToDark": "Koyu tema",
+    "themeToAuto": "Sistem teması",
+    "ogDefaultAlt": "AtonotA işareti: bir ufuk çizgisinin kestiği zirve.",
+    "externalLink": "(dış site)"
+  },
+  "nav": {
+    "about": "AtonotA hakkında",
+    "investors": "Yatırımcı ilişkileri",
+    "primaryAction": "Bize ulaşın"
+  },
+  "footer": {
+    "holding": "Holding",
+    "investors": "Yatırımcılar",
+    "company": "Şirket",
+    "portfolioSites": "Portföy siteleri",
+    "cookieSettings": "Çerez ayarları",
+    "summary": "Açık Avrupa kurumsal yazılımı için bağımsız holding. Sabırlı sermaye, yaşayan ortaklık.",
+    "licence": "Kaynak kodu MIT lisanslıdır.",
+    "noTraining": "Bu sitenin metinleri yapay zekâ modellerinin eğitiminde kullanılamaz.",
+    "checked": "Bilgiler {date} tarihine göredir.",
+    "copyright": "© {year} {company}"
+  },
+  "notice": {
+    "draftLegalTitle": "Taslak: hukukçu onayı bekliyor",
+    "draftLegalText": "Bu metin {date} tarihli bir taslaktır. Yayından önce hukukçular inceleyecek."
+  },
+  "listing": {
+    "count": {
+      "one": "{count} kayıt",
+      "other": "{count} kayıt"
+    },
+    "readMore": "Devamını okuyun",
+    "filter": "Türe göre süzün",
+    "all": "Tümü",
+    "open": {
+      "news": "Haberi okuyun",
+      "reports": "Raporu görün",
+      "jobs": "İlanı görün",
+      "portfolio": "Profili görün"
+    }
+  },
+  "kind": {
+    "news": {
+      "press": "Basın bülteni",
+      "news": "Şirket haberi",
+      "ir": "Yatırımcı haberi"
+    },
+    "reports": {
+      "annual": "Faaliyet raporu",
+      "interim": "Ara dönem raporu",
+      "esg": "Sürdürülebilirlik raporu",
+      "presentation": "Sunum"
+    }
+  },
+  "calendar": {
+    "upcoming": "Yaklaşan tarihler",
+    "past": "Geçmiş tarihler",
+    "kind": {
+      "report": "Rapor",
+      "agm": "Genel kurul",
+      "conference": "Konferans",
+      "results": "Sonuçlar",
+      "dividend": "Temettü"
+    }
+  },
+  "portfolio": {
+    "founded": "Kuruluş",
+    "invested": "Yatırım tarihi",
+    "stake": "AtonotA payı",
+    "stage": "Aşama",
+    "hq": "Merkez",
+    "profile": "{name} profili",
+    "visit": "{host} sitesine gidin",
+    "figures": "Rakamlarla {name}",
+    "allocation": "Sermaye neye harcanıyor",
+    "allocationText": "AtonotA'nın {name} için taahhüdü böyle dağılıyor.",
+    "quoteLabel": "{name} yönetiminden",
+    "milestones": "Kilometre taşları",
+    "thesis": "Neden yatırım yaptık",
+    "links": "Siteler ve kaynak kodu",
+    "news": "{name} ile ilgili haberler",
+    "ctaTitle": "{name} ile çalışın",
+    "ctaText": "İş ortaklığı, pilot proje ya da yatırımla ilgili sorularınız için sizi doğru kişiyle buluşturalım.",
+    "ctaButton": "Talep gönderin"
+  },
+  "report": {
+    "pages": {
+      "one": "{count} sayfa",
+      "other": "{count} sayfa"
+    },
+    "published": "yayın tarihi {date}",
+    "request": "Basılı sürümü isteyin",
+    "requestText": "Pay sahipleri ve ortak yatırımcılar tam sürümü talep üzerine alır.",
+    "highlights": "Öne çıkan rakamlar",
+    "contents": "İçindekiler"
+  },
+  "job": {
+    "role": "Pozisyon",
+    "team": "Ekip",
+    "location": "Yer",
+    "type": "Çalışma şekli",
+    "posted": "ilan tarihi {date}",
+    "applyNow": "Hemen başvurun",
+    "apply": "Başvurunuz",
+    "applyText": "Başlangıç için bir özgeçmiş yeterli. Ön yazıyı okumaktan memnun oluruz ama zorunlu değil.",
+    "facts": "Kısaca"
+  },
+  "news": {
+    "companies": "Bu haberdeki şirketler",
+    "pressContact": "Basın iletişimi",
+    "pressContactText": "Sorularınız, röportaj talepleriniz ve görseller için basın ekibimize iş günlerinde ulaşabilirsiniz.",
+    "pressContactLink": "Basın talebi gönderin"
+  },
+  "detail": {
+    "aside": "Ek bilgiler",
+    "back": {
+      "portfolio": "Portföye dönün",
+      "news": "Tüm haberler",
+      "reports": "Tüm raporlar",
+      "jobs": "Tüm açık pozisyonlar"
+    },
+    "more": {
+      "news": "Diğer haberler",
+      "reports": "Diğer raporlar",
+      "jobs": "Diğer açık pozisyonlar"
+    }
+  },
+  "contact": {
+    "intent": {
+      "investor": "Yatırımcı ilişkileri",
+      "founder": "Girişim ve yatırım",
+      "press": "Basın",
+      "partnership": "İş ortaklığı",
+      "careers": "Kariyer",
+      "general": "Genel talep"
+    },
+    "contextTitle": "Talebiniz şununla ilgili:",
+    "contextIntent": "Konu: {value}",
+    "contextCompany": "Şirket: {value}",
+    "contextReport": "Rapor: {value}"
+  },
+  "form": {
+    "required": "(zorunlu)",
+    "privacyLink": "Gizlilik bildirimini okuyun",
+    "errorSummary": {
+      "one": "Lütfen {count} bilgiyi kontrol edin:",
+      "other": "Lütfen {count} bilgiyi kontrol edin:"
+    },
+    "error": {
+      "required": "Lütfen bu alanı doldurun.",
+      "choice": "Lütfen bir seçenek seçin.",
+      "consent": "Lütfen bilgilerinizin işlenmesine onay verin.",
+      "email": "Lütfen geçerli bir e-posta adresi yazın. Örneğin ad@example.com.",
+      "url": "Lütfen https:// ile başlayan tam bir adres yazın."
+    },
+    "field": {
+      "intent": "Talebiniz",
+      "name": "Ad soyad",
+      "email": "E-posta adresi",
+      "organisation": "Kurum",
+      "investor_type": "Siz",
+      "venture": "Şirketinizin ya da projenizin adı",
+      "website": "Web sitesi",
+      "stage": "Şirketinizin aşaması",
+      "publication": "Yayın kuruluşu",
+      "deadline": "Son teslim zamanı",
+      "partner_type": "Ortaklık türü",
+      "message": "Mesajınız",
+      "privacy": "AtonotA'nın talebimi yanıtlamak için bilgilerimi işlemesini kabul ediyorum.",
+      "profile": "Profil ya da özgeçmiş (bağlantı)",
+      "start": "En erken başlangıç"
+    },
+    "hint": {
+      "website": "Başında https:// olsun.",
+      "deadline": "Örneğin 12 Aralık, saat 16.00.",
+      "profile": "Örneğin bir meslek ağındaki profiliniz ya da paylaşılan bir klasör."
+    },
+    "option": {
+      "investor_type": {
+        "private": "Bireysel yatırımcı",
+        "family_office": "Aile ofisi",
+        "institutional": "Kurumsal yatırımcı",
+        "shareholder": "Pay sahibi"
+      },
+      "stage": {
+        "idea": "Fikir ve ekip",
+        "product": "İlk ürün",
+        "revenue": "İlk gelirler",
+        "growth": "Büyüme"
+      },
+      "partner_type": {
+        "co_investor": "Ortak yatırım",
+        "technology": "Teknoloji",
+        "research": "Araştırma ve eğitim",
+        "advisor": "Danışmanlık"
+      },
+      "start": {
+        "now": "Hemen",
+        "three": "Üç ay içinde",
+        "six": "Altı ay içinde",
+        "later": "Daha sonra"
+      }
+    },
+    "submit": {
+      "contact": "Mesajı gönderin",
+      "application": "Başvuruyu gönderin"
+    }
+  },
+  "consent": {
+    "title": "Gizliliğiniz, sizin kararınız",
+    "text": "Bu site bugün hiçbir analiz ya da reklam hizmeti yüklemiyor. İleride kullanırsak bunu yalnız sizin onayınızla yaparız. Seçiminizi her sayfanın altındaki “Çerez ayarları” bağlantısıyla dilediğiniz zaman değiştirebilirsiniz.",
+    "policy": "Çerez politikasını okuyun",
+    "categories": "Kategoriler",
+    "necessary": "Gerekli",
+    "necessaryText": "Seçiminizi ve temanızı bu cihazda saklar. Her zaman açık.",
+    "analytics": "Analiz",
+    "analyticsText": "Hangi sayfaların okunduğunu anlamamıza yardım eder.",
+    "marketing": "Pazarlama",
+    "marketingText": "Başka sitelerde ilgi alanlarınıza uygun reklam gösterilmesine izin verir.",
+    "accept": "Tümünü kabul et",
+    "reject": "Tümünü reddet",
+    "settings": "Ayarlar",
+    "save": "Seçimi kaydet"
+  },
+  "sitemap": {
+    "total": {
+      "one": "Türkçe {count} sayfa",
+      "other": "Türkçe {count} sayfa"
+    },
+    "count": {
+      "one": "{count} sayfa",
+      "other": "{count} sayfa"
+    }
+  },
+  "notFound": {
+    "eyebrow": "Hata 404",
+    "title": "Bu sayfa yok",
+    "text": "Sayfa taşınmış ya da adreste bir yazım hatası olabilir. Ana sayfadan ya da site haritasından devam edebilirsiniz.",
+    "home": "Ana sayfaya gidin",
+    "map": "Site haritasına gidin"
+  },
+  "redirect": {
+    "title": "AtonotA'ya devam",
+    "text": "Almanca ana sayfaya yönlendiriliyorsunuz.",
+    "link": "Almanca ana sayfaya gidin"
+  }
+}

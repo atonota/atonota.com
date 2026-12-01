@@ -1,0 +1,286 @@
+id: investors
+type: page
+owner: investor-relations
+image: head-investors
+sections:
+  - id: story
+    type: statement
+    demo: true
+  - id: key-figures
+    type: stats
+    band: ink
+    demo: true
+    items:
+      - { id: kf-nav, value: 61.2, unit: eur_m }
+      - { id: kf-committed, value: 48, unit: eur_m }
+      - { id: kf-invested, value: 21.5, unit: eur_m }
+      - { id: kf-equity-ratio, value: 94, unit: percent }
+  - id: areas
+    type: cards
+    items:
+      - { id: area-reports, target: "/~page/reports", photo: head-reports }
+      - { id: area-calendar, target: "/~page/calendar", photo: head-calendar }
+      - { id: area-shareholders, target: "/~page/shareholders", photo: head-shareholders }
+      - { id: area-presentations, target: "/~page/presentations", photo: head-presentations }
+  - { id: latest-reports, type: collection, source: reports, layout: featured, limit: 4 }
+  - id: next-dates
+    type: calendar
+    demo: true
+    items:
+      - { id: next-annual-report, date: 2027-03-26, kind: report }
+      - { id: next-investor-day, date: 2027-04-22, kind: conference }
+      - { id: next-agm, date: 2027-05-20, kind: agm }
+  - id: cfo-quote
+    type: quote
+    demo: true
+    person: Charlotte Ainsworth
+    photo: portrait-charlotte-ainsworth
+  - { id: ir-contact, type: facts }
+  - { id: cta, type: cta, target: contact, intent: investor }
+translations:
+  de-DE:
+    status: published
+    title: Geduldiges Kapital, offen erklärt
+    summary: Wie {{holding}} investiert, wofür das Kapital arbeitet und wie die Holding geführt wird. Berichte, Termine und Aktionärsinformationen an einem Ort.
+    texts:
+      story:
+        title: Die Geschichte hinter unserem Kapital
+        lead: Wer Aktionär von {{holding}} wird, kauft keine Wette auf einen schnellen Verkauf. Er erwirbt einen Anteil an Werkzeugen, auf denen europäische Unternehmen auch in zwanzig Jahren noch arbeiten sollen.
+        md: |
+          {{holding}} ist eine nicht börsennotierte Aktiengesellschaft mit Sitz in Frankfurt am Main. Ihre Namensaktien liegen bei den Gründern, bei einer Handvoll Family Offices und bei Mitarbeitenden, die mit eigenem Geld an die Sache glauben. Es gibt keinen Kurs, der morgens nervös zuckt, und keinen Fonds, der nach sieben Jahren zurückgezahlt werden muss. Diese Freiheit ist unser wertvollstes Kapital.
+
+          Mit ihr haben wir uns an zwei Unternehmen beteiligt, die zusammengehören wie Schloss und Schlüssel. {{corecore}} baut ein offenes SaaS-SDK mit Headless Panel auf Frappe, in dem jeder Mandant seine eigene Datenbank erhält. {{idpass}} sorgt dafür, dass nur die Richtigen hineinkommen, und auch sie nur so weit, wie sie dürfen. Unser Geld finanziert in beiden Fällen dasselbe Dreieck: das Produkt, das Team, das es baut, und die Märkte, in denen es sich bewähren muss.
+
+          Die Holding führt nicht das Tagesgeschäft ihrer Beteiligungen. Sie hält die Mehrheit, sitzt in den Beiräten, stellt Recht, Finanzen und Kontakte bereit und lässt die Geschäftsführungen ihre Arbeit tun. Vorstand und Aufsichtsrat folgen einer Geschäftsordnung, die jede Investition ab einer Million Euro an die Zustimmung des Aufsichtsrats bindet. Den Aktionären berichten wir zweimal im Jahr ausführlich und einmal im Quartal in einem Brief des Vorstands.
+
+          [Mehr zu Vorstand, Aufsichtsrat und Kontrolle](/~page/governance)
+      key-figures:
+        title: Kennzahlen auf einen Blick
+        text: Vier Zahlen, die zeigen, wie die Holding dasteht.
+        note: Stand 30. September 2026, ungeprüft. Das investierte Kapital enthält die im November 2026 vereinbarte Beteiligung an {{idpass}}.
+      kf-nav:
+        title: Nettoinventarwert
+        text: Beteiligungen und liquide Mittel, abzüglich aller Verbindlichkeiten
+      kf-committed:
+        title: zugesagtes Kapital
+        text: von Gründern, Family Offices und Mitarbeitenden
+      kf-invested:
+        title: investiert
+        text: in {{corecore}} und {{idpass}}
+      kf-equity-ratio:
+        title: Eigenkapitalquote
+        text: Die Holding finanziert sich fast ohne Kredite
+      areas:
+        title: Alles für Aktionärinnen und Aktionäre
+        text: Vier Räume, jeder mit einer eigenen Aufgabe. Treten Sie dort ein, wo Ihre Frage wohnt.
+      area-reports:
+        title: Berichte und Publikationen
+        text: Geschäfts-, Halbjahres- und Nachhaltigkeitsberichte, geschrieben wie Briefe an Eigentümer.
+        cta: Zu den Berichten
+      area-calendar:
+        title: Finanzkalender
+        text: Hauptversammlung, Berichtstermine und Kapitalmarkttage, früh angekündigt und verlässlich gehalten.
+        cta: Zum Kalender
+      area-shareholders:
+        title: Aktionärsinformationen
+        text: Grundkapital, Aktionärskreis, Aktienregister und die Regeln, nach denen Anteile den Besitzer wechseln.
+        cta: Zu den Aktionärsinformationen
+      area-presentations:
+        title: Präsentationen
+        text: Folien und Aufzeichnungen von Hauptversammlung, Kapitalmarkttag und Unternehmensvorstellung.
+        cta: Zu den Präsentationen
+      latest-reports:
+        title: Zuletzt veröffentlicht
+        text: Der neueste Bericht steht vorn. Dahinter warten die Präsentationen und Berichte der vergangenen Monate.
+      next-dates:
+        title: Die nächsten Termine
+        text: Drei Daten, die Sie schon heute in Ihren Kalender schreiben können.
+      next-annual-report:
+        title: Geschäftsbericht 2026
+        text: Veröffentlichung um 7:30 Uhr auf dieser Website
+      next-investor-day:
+        title: Investorentag in Istanbul
+        text: Büro Levent, mit Produktvorführungen von {{corecore}} und {{idpass}}
+      next-agm:
+        title: Ordentliche Hauptversammlung 2027
+        text: Frankfurt am Main, mit Übertragung für angemeldete Aktionäre
+      cfo-quote:
+        label: Stimme der Finanzvorständin
+        quote: Unsere Bilanz ist mit Absicht langweilig. Fast nur Eigenkapital, keine Kredite, die zur Unzeit fällig werden. Diese Ruhe ist kein Selbstzweck. Sie erlaubt unseren Unternehmen, Entscheidungen für das nächste Jahrzehnt zu treffen statt für das nächste Quartal.
+        role: Finanzvorständin, {{holding}}
+      ir-contact:
+        title: Ihr Draht zu Investor Relations
+        text: Fragen zu Berichten, Aktienregister oder Hauptversammlung beantworten wir persönlich und vertraulich.
+        rows:
+          - [Ansprechpartner, Investor Relations]
+          - [E-Mail, "{{ir_email}}"]
+          - [Telefon, "{{phone}}"]
+          - [Anschrift, "{{address}}"]
+      cta:
+        title: Sprechen wir über Ihre Beteiligung
+        text: Ob Sie bereits Aktionär sind oder als Co-Investor an unserer Seite stehen möchten, wir nehmen uns Zeit für Ihre Fragen.
+        button: Investor Relations schreiben
+  en-GB:
+    status: published
+    title: Patient capital, plainly explained
+    summary: How {{holding}} invests, what its capital is put to work on and how the holding is governed. Reports, dates and shareholder information in one place.
+    texts:
+      story:
+        title: The story behind our capital
+        lead: Becoming a shareholder in {{holding}} is not a bet on a quick sale. It is a stake in the tools on which European companies should still be running their business twenty years from now.
+        md: |
+          {{holding}} is an unlisted German stock corporation with its registered office in Frankfurt am Main. Its registered shares are held by the founders, by a handful of family offices and by employees who back the idea with their own money. There is no share price twitching nervously each morning and no fund that must be wound up after seven years. That freedom is the most valuable capital we have.
+
+          We have used it to invest in two companies that belong together like lock and key. {{corecore}} builds an open SaaS SDK and headless panel on Frappe, giving every tenant a database of its own. {{idpass}} makes sure that only the right people get in, and only as far as they are allowed to go. In both cases our money funds the same triangle: the product, the team that builds it and the markets in which it has to prove itself.
+
+          The holding does not run the day-to-day business of its companies. It holds the majority, sits on the advisory boards, provides legal, financial and commercial support, and lets management get on with the job. The executive board and the supervisory board work to rules of procedure that require supervisory board approval for every investment of one million euros or more. Shareholders receive a full report twice a year and a letter from the executive board every quarter.
+
+          [More on the boards and how they are held to account](/~page/governance)
+      key-figures:
+        title: Key figures at a glance
+        text: Four numbers that show where the holding stands.
+        note: As at 30 September 2026, unaudited. Capital invested includes the investment in {{idpass}} agreed in November 2026.
+      kf-nav:
+        title: net asset value
+        text: investments and cash, less all liabilities
+      kf-committed:
+        title: committed capital
+        text: from founders, family offices and employees
+      kf-invested:
+        title: invested
+        text: in {{corecore}} and {{idpass}}
+      kf-equity-ratio:
+        title: equity ratio
+        text: the holding runs almost entirely without debt
+      areas:
+        title: Everything for shareholders
+        text: Four rooms, each with a purpose of its own. Step into the one where your question lives.
+      area-reports:
+        title: Reports and publications
+        text: Annual, half-year and sustainability reports, written like letters to owners.
+        cta: Read the reports
+      area-calendar:
+        title: Financial calendar
+        text: The annual general meeting, reporting dates and capital markets days, announced early and kept faithfully.
+        cta: See the calendar
+      area-shareholders:
+        title: Shareholder information
+        text: Share capital, the circle of shareholders, the share register and the rules by which shares change hands.
+        cta: Shareholder information
+      area-presentations:
+        title: Presentations
+        text: Slides and recordings from the AGM, the capital markets day and our company presentation.
+        cta: See the presentations
+      latest-reports:
+        title: Recently published
+        text: The newest report comes first. Behind it wait the presentations and reports of recent months.
+      next-dates:
+        title: Coming up
+        text: Three dates worth putting in your diary today.
+      next-annual-report:
+        title: Annual report 2026
+        text: Published on this website at 7.30 am CET
+      next-investor-day:
+        title: Investor day in Istanbul
+        text: Levent office, with product demonstrations from {{corecore}} and {{idpass}}
+      next-agm:
+        title: Annual general meeting 2027
+        text: Frankfurt am Main, streamed for registered shareholders
+      cfo-quote:
+        label: A word from our chief financial officer
+        quote: Our balance sheet is boring on purpose. Almost entirely equity, no loans falling due at the worst possible moment. That calm is not an end in itself. It lets our companies make decisions for the next decade rather than the next quarter.
+        role: Chief Financial Officer, {{holding}}
+      ir-contact:
+        title: Your line to investor relations
+        text: We answer questions about reports, the share register or the general meeting personally and in confidence.
+        rows:
+          - [Contact, Investor Relations]
+          - [Email, "{{ir_email}}"]
+          - [Telephone, "{{phone}}"]
+          - [Address, "{{address}}"]
+      cta:
+        title: Let us talk about your stake
+        text: Whether you are already a shareholder or would like to join us as a co-investor, we will make time for your questions.
+        button: Write to investor relations
+  tr-TR:
+    status: published
+    title: Sabırlı sermaye, açıkça anlatılmış
+    summary: "{{holding}}'nın nasıl yatırım yaptığı, sermayenin neye hizmet ettiği ve holdingin nasıl yönetildiği. Raporlar, takvim ve pay sahibi bilgileri tek bir yerde."
+    texts:
+      story:
+        title: Sermayemizin ardındaki hikâye
+        lead: "{{holding}}'ya pay sahibi olmak, hızlı bir satışa oynanan bir bahis değildir. Avrupalı şirketlerin yirmi yıl sonra da işlerini üzerinde yürüteceği araçlara ortak olmaktır."
+        md: |
+          {{holding}}, merkezi Frankfurt am Main'da bulunan, borsada işlem görmeyen bir Alman anonim şirketidir. Nama yazılı payları kurucuların, birkaç aile ofisinin ve bu fikre kendi parasıyla inanan çalışanların elindedir. Her sabah sinirli sinirli kıpırdayan bir hisse fiyatı da, yedi yıl sonra tasfiye edilmesi gereken bir fon da yoktur. Bu özgürlük, sahip olduğumuz en değerli sermayedir.
+
+          Bu özgürlükle, kilit ile anahtar gibi birbirini tamamlayan iki şirkete ortak olduk. {{corecore}}, Frappe üzerinde açık bir SaaS SDK ve headless panel geliştiriyor, her müşteriye kendi veri tabanını veriyor. {{idpass}} ise içeriye yalnızca doğru kişilerin girmesini, onların da ancak izin verilen yere kadar ilerlemesini sağlıyor. Paramız iki şirkette de aynı üçgeni besliyor: ürünü, onu inşa eden ekibi ve ürünün kendini kanıtlaması gereken pazarları.
+
+          Holding, şirketlerinin günlük işlerini yürütmez. Çoğunluk payını elinde tutar, danışma kurullarında yer alır, hukuk, finans ve iş bağlantıları konusunda destek verir, yönetimin işini yapmasına alan bırakır. İcra Kurulu ile Denetim Kurulu, bir milyon Euro ve üzerindeki her yatırımı Denetim Kurulu onayına bağlayan bir iç yönergeye göre çalışır. Pay sahiplerine yılda iki kez kapsamlı rapor, her çeyrekte de İcra Kurulu'ndan bir mektup gönderiyoruz.
+
+          [Kurullar ve denetim hakkında daha fazlası](/~page/governance)
+      key-figures:
+        title: Bir bakışta temel rakamlar
+        text: Holdingin bugün nerede durduğunu gösteren dört rakam.
+        note: 30 Eylül 2026 itibarıyla, denetlenmemiş veriler. Yatırıma dönüşen sermayeye Kasım 2026'da üzerinde anlaşılan {{idpass}} yatırımı da dahildir.
+      kf-nav:
+        title: net aktif değer
+        text: iştirakler ve nakit, bütün yükümlülükler düşüldükten sonra
+      kf-committed:
+        title: taahhüt edilen sermaye
+        text: kuruculardan, aile ofislerinden ve çalışanlardan
+      kf-invested:
+        title: yatırıma dönüştü
+        text: "{{corecore}} ve {{idpass}} şirketlerinde"
+      kf-equity-ratio:
+        title: özkaynak oranı
+        text: holding neredeyse hiç borç kullanmadan finanse ediliyor
+      areas:
+        title: Pay sahipleri için her şey
+        text: Her biri kendi işini gören dört oda. Sorunuz hangisinde yaşıyorsa o kapıdan girin.
+      area-reports:
+        title: Raporlar ve yayınlar
+        text: Faaliyet, ara dönem ve sürdürülebilirlik raporları, ortaklara yazılmış mektuplar gibi.
+        cta: Raporlara gidin
+      area-calendar:
+        title: Finansal takvim
+        text: Genel kurul, rapor tarihleri ve sermaye piyasaları günleri, erkenden duyurulur ve sözüne sadık kalınır.
+        cta: Takvimi görün
+      area-shareholders:
+        title: Pay sahibi bilgileri
+        text: Sermaye, ortaklık yapısı, pay defteri ve payların el değiştirmesini düzenleyen kurallar.
+        cta: Bilgilere gidin
+      area-presentations:
+        title: Sunumlar
+        text: Genel kurul, sermaye piyasaları günü ve şirket tanıtımından sunumlar ile kayıtlar.
+        cta: Sunumları görün
+      latest-reports:
+        title: Son yayımlananlar
+        text: En yeni rapor en önde duruyor. Arkasında son ayların sunumları ve raporları sırasını bekliyor.
+      next-dates:
+        title: Yaklaşan tarihler
+        text: Ajandanıza bugünden yazabileceğiniz üç tarih.
+      next-annual-report:
+        title: 2026 faaliyet raporu
+        text: Bu sitede, Türkiye saatiyle 9.30'da yayımlanır
+      next-investor-day:
+        title: İstanbul'da yatırımcı günü
+        text: Levent ofisi, {{corecore}} ve {{idpass}} ürün tanıtımlarıyla
+      next-agm:
+        title: 2027 olağan genel kurulu
+        text: Frankfurt am Main, kayıtlı pay sahipleri için canlı yayınla
+      cfo-quote:
+        label: Finans direktörümüzden
+        quote: Bilançomuz bilerek sıkıcı. Neredeyse tamamen özkaynak, en kötü anda vadesi gelen kredi yok. Bu sükûnet kendi başına bir amaç değil. Şirketlerimizin bir sonraki çeyrek için değil, bir sonraki on yıl için karar vermesini sağlıyor.
+        role: Finans Direktörü (CFO), {{holding}}
+      ir-contact:
+        title: Yatırımcı ilişkilerine doğrudan ulaşın
+        text: Raporlar, pay defteri ya da genel kurulla ilgili sorularınızı bizzat ve gizlilik içinde yanıtlıyoruz.
+        rows:
+          - [İletişim, Investor Relations]
+          - [E-posta, "{{ir_email}}"]
+          - [Telefon, "{{phone}}"]
+          - [Adres, "{{address}}"]
+      cta:
+        title: Ortaklığınızı konuşalım
+        text: İster pay sahibimiz olun ister ortak yatırımcı olarak yanımızda yer almak isteyin, sorularınıza zaman ayırırız.
+        button: Yatırımcı ilişkilerine yazın

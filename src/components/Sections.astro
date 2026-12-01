@@ -1,0 +1,571 @@
+---
+// Renders the `sections` list of a page record. Each section reads its text from the translation's
+// `texts` map in the page locale: texts[section.id] for the section, texts[item.id] for each item.
+// Section types and their fields are described in ICERIK.md (section "Bölüm türleri").
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import Form from './Form.astro';
+import RecordList from './RecordList.astro';
+import PortfolioShowcase from './PortfolioShowcase.astro';
+import { site } from '../site.config.mjs';
+import { collectionRecords } from '../lib/site-data.mjs';
+import { formatStat } from '../lib/stats.mjs';
+
+interface Props {
+  ctx: any;
+  record: any;
+  where: string;
+}
+const { ctx, record, where } = Astro.props;
+const tr = ctx.tr(record);
+const text = (id: string) => tr.texts?.[id] ?? {};
+// A collection section without published records is left out (no empty listings).
+const sections = (record.sections ?? []).filter(
+  (s: any) => s.type !== 'collection' || collectionRecords(ctx.records, s.source, ctx.locale, { kinds: s.kinds }).length > 0,
+);
+const stat = (item: any) => formatStat(ctx.locale, item);
+const today = site.asOf;
+const monthShort = (iso: string) => new Intl.DateTimeFormat(ctx.locale, { month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const dayOf = (iso: string) => new Intl.DateTimeFormat(ctx.locale, { day: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const yearOf = (iso: string) => iso.slice(0, 4);
+// Timeline dates are a year ("2024") or a month ("2026-03"); months are written out in the page locale.
+const when = (value: string) => {
+  const v = String(value);
+  if (/^\d{4}$/.test(v)) return v;
+  return new Intl.DateTimeFormat(ctx.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${v}-01T00:00:00Z`));
+};
+const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : '');
+---
+{
+  sections.map((s: any) => {
+    const head = text(s.id);
+    const hid = `sec-${s.id}`;
+    const cls = `section section-${s.type}${tone(s)}`;
+    const Head = () =>
+      head.title ? (
+        <div class="section-head">
+          <h2 id={hid}>{head.title}</h2>
+          {head.text && <p class="section-lead">{head.text}</p>}
+        </div>
+      ) : null;
+
+    if (s.type === 'hero') {
+      return (
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-media">
+            <Photo ctx={ctx} id={record.image} preset="full" priority where={where} />
+          </div>
+          <div class="wrap hero-inner">
+            <div class="hero-copy">
+              <h1 id="page-title">{tr.title}</h1>
+              <p class="hero-lead">{tr.summary}</p>
+              <div class="actions">
+                {s.primary && <a class="btn btn-primary" href={ctx.target(s.primary, where)}>{head.primary}<Icon name="arrow" /></a>}
+                {s.secondary && <a class="btn btn-ghost-inverse" href={ctx.target(s.secondary, where)}>{head.secondary}</a>}
+              </div>
+            </div>
+            {s.facts && (
+              <dl class="hero-facts">
+                {s.facts.map((f: any) => (
+                  <div>
+                    <dt>{text(f.id).title}</dt>
+                    <dd>{stat(f)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'statement') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap statement">
+            <h2 id={hid} class="statement-title">{head.title}</h2>
+            <div class="statement-body">
+              {head.lead && <p class="statement-lead">{head.lead}</p>}
+              {head.html && <div class="prose" set:html={ctx.html(head.html, where)} />}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'stats') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <dl class="stats">
+              {s.items.map((item: any) => (
+                <div class="stat">
+                  <dt class="stat-label">{text(item.id).title}</dt>
+                  <dd class="stat-value">{stat(item)}</dd>
+                  {text(item.id).text && <dd class="stat-note">{text(item.id).text}</dd>}
+                </div>
+              ))}
+            </dl>
+            {head.note && <p class="footnote">{head.note}</p>}
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'portfolio') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <PortfolioShowcase ctx={ctx} head={head} next={s.next} where={where} />
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'pillars' || s.type === 'bento') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <ul class={s.type === 'bento' ? 'bento' : 'pillars'} role="list">
+              {s.items.map((item: any, i: number) => (
+                <li class={`pillar${item.photo ? ' pillar-photo' : ''}`}>
+                  {item.photo && <Photo ctx={ctx} id={item.photo} preset="card" decorative where={where} />}
+                  {item.icon && <span class="pillar-icon"><Icon name={item.icon} /></span>}
+                  <h3>{text(item.id).title}</h3>
+                  <p>{text(item.id).text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'icons') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <ul class="icon-list" role="list">
+              {s.items.map((item: any) => (
+                <li>
+                  <span class="icon-badge"><Icon name={item.icon} /></span>
+                  <div>
+                    <h3>{text(item.id).title}</h3>
+                    <p>{text(item.id).text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'steps') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <ol class="steps">
+              {s.items.map((item: any) => (
+                <li>
+                  <h3>{text(item.id).title}</h3>
+                  <p>{text(item.id).text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'timeline') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <ol class="timeline">
+              {s.items.map((item: any) => (
+                <li>
+                  <p class="timeline-date"><time datetime={String(item.date)}>{when(item.date)}</time></p>
+                  <div class="timeline-body">
+                    <h3>{text(item.id).title}</h3>
+                    <p>{text(item.id).text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'people') {
+      const groups = s.groups ?? [null];
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            {groups.map((g: string | null) => (
+              <div class="people-group">
+                {g && head.groups?.[g] && <h3 class="group-title">{head.groups[g]}</h3>}
+                <ul class="people" role="list">
+                  {s.items
+                    .filter((p: any) => !g || p.group === g)
+                    .map((p: any) => (
+                      <li class="person">
+                        <Photo ctx={ctx} id={p.photo} preset="portrait" decorative where={where} />
+                        <div class="person-text">
+                          <p class="person-name">{p.name}</p>
+                          <p class="person-role">{text(p.id).role}</p>
+                          {text(p.id).text && <p class="person-bio">{text(p.id).text}</p>}
+                        </div>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'quote') {
+      return (
+        <section class={cls} aria-label={head.label ?? s.person}>
+          <div class="wrap">
+            <figure class="quote">
+              <blockquote>
+                <p>{head.quote}</p>
+              </blockquote>
+              <figcaption>
+                {s.photo && <Photo ctx={ctx} id={s.photo} preset="avatar" decorative where={where} />}
+                <span>
+                  <span class="quote-name">{s.person}</span>
+                  <span class="quote-role">{head.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'quotes') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <ul class="quotes" role="list">
+              {s.items.map((q: any) => (
+                <li>
+                  <figure class="quote quote-small">
+                    <blockquote>
+                      <p>{text(q.id).quote}</p>
+                    </blockquote>
+                    <figcaption>
+                      {q.photo && <Photo ctx={ctx} id={q.photo} preset="avatar" decorative where={where} />}
+                      <span>
+                        <span class="quote-name">{q.person}</span>
+                        <span class="quote-role">{text(q.id).role}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'cards' || s.type === 'paths') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <ul class={s.type === 'paths' ? 'paths' : 'grid'} role="list">
+              {s.items.map((item: any) => {
+                const href = item.intent ? ctx.page('contact', { intent: item.intent }) : ctx.target(item.target, where);
+                const external = /^https?:/.test(href);
+                return (
+                  <li>
+                    <a class={`card${item.photo ? ' card-with-media' : ''}${s.type === 'paths' ? ' path' : ''}`} href={href}>
+                      {item.photo && <span class="card-media"><Photo ctx={ctx} id={item.photo} preset="card" decorative where={where} /></span>}
+                      {item.icon && <span class="path-icon"><Icon name={item.icon} /></span>}
+                      <h3 class="card-title">{text(item.id).title}</h3>
+                      <p>{text(item.id).text}</p>
+                      <span class="card-more">
+                        {text(item.id).cta ?? ctx.t('listing.readMore')}
+                        <Icon name={external ? 'external' : 'arrow'} />
+                        {external && <span class="sr-only">{ctx.t('meta.externalLink')}</span>}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'collection') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <RecordList ctx={ctx} section={s} headingId={hid} />
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'tabs') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <div class="tabs" data-tabs>
+              <div class="tab-list" role="tablist" aria-labelledby={hid} hidden>
+                {s.items.map((item: any, i: number) => (
+                  <button type="button" role="tab" id={`tab-${item.id}`} aria-controls={`panel-${item.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                    {text(item.id).title}
+                  </button>
+                ))}
+              </div>
+              {s.items.map((item: any) => (
+                <div class="tab-panel" id={`panel-${item.id}`} data-tab-panel>
+                  <h3 class="tab-heading">{text(item.id).title}</h3>
+                  <div class="prose" set:html={ctx.html(text(item.id).html, where)} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'faq') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap faq-layout">
+            <Head />
+            <div class="faq">
+              {s.items.map((item: any) => (
+                <details>
+                  <summary>
+                    <span>{text(item.id).title}</span>
+                    <Icon name="chevron" class="chevron" />
+                  </summary>
+                  <p>{text(item.id).text}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'table') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <div class="table-wrap" role="region" aria-labelledby={hid} tabindex="0" data-scroll-box>
+              <table>
+                {head.caption && <caption>{head.caption}</caption>}
+                <thead>
+                  <tr>{head.head.map((h: string) => <th scope="col">{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {head.rows.map((row: string[]) => (
+                    <tr>
+                      {row.map((cell: string, i: number) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {head.note && <p class="footnote">{head.note}</p>}
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'facts') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <dl class="facts">
+              {head.rows.map((row: string[]) => (
+                <div>
+                  <dt>{row[0]}</dt>
+                  <dd>{row[1]}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'allocation') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap split-head">
+            <Head />
+            <ul class="allocation" role="list">
+              {s.items.map((item: any) => (
+                <li style={`--share: ${item.value}%`}>
+                  <span class="allocation-label">{text(item.id).title}</span>
+                  <span class="allocation-value">{ctx.number(item.value / 100, { style: 'percent' })}</span>
+                  <span class="allocation-bar" aria-hidden="true"><span /></span>
+                  {text(item.id).text && <span class="allocation-note">{text(item.id).text}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'calendar') {
+      const upcoming = s.items.filter((e: any) => e.date >= today).sort((a: any, b: any) => a.date.localeCompare(b.date));
+      const past = s.items.filter((e: any) => e.date < today).sort((a: any, b: any) => b.date.localeCompare(a.date));
+      const Row = ({ e }: any) => (
+        <li class="event">
+          <time class="event-date" datetime={e.date}>
+            <span class="event-day">{dayOf(e.date)}</span>
+            <span class="event-month">{monthShort(e.date)}</span>
+            <span class="event-year">{yearOf(e.date)}</span>
+          </time>
+          <div class="event-body">
+            <p class="chip">{ctx.t(`calendar.kind.${e.kind}`)}</p>
+            <h4>{text(e.id).title}</h4>
+            {text(e.id).text && <p>{text(e.id).text}</p>}
+            <p class="event-full">{ctx.date(e.date)}</p>
+          </div>
+        </li>
+      );
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            {upcoming.length > 0 && (
+              <div class="event-group">
+                <h3 class="group-title">{ctx.t('calendar.upcoming')}</h3>
+                <ol class="events">{upcoming.map((e: any) => <Row e={e} />)}</ol>
+              </div>
+            )}
+            {past.length > 0 && (
+              <div class="event-group">
+                <h3 class="group-title">{ctx.t('calendar.past')}</h3>
+                <ol class="events events-past">{past.map((e: any) => <Row e={e} />)}</ol>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'logos') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <ul class="logos" role="list">
+              {s.items.map((name: string, i: number) => (
+                <li class={`logo logo-${(i % 4) + 1}`}>{name}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'offices') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap">
+            <Head />
+            <ul class="grid" role="list">
+              {s.items.map((o: any) => (
+                <li class="office">
+                  <Photo ctx={ctx} id={o.photo} preset="card" where={where} />
+                  <h3>{text(o.id).title}</h3>
+                  {text(o.id).html && <div class="prose" set:html={ctx.html(text(o.id).html, where)} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'split') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class={`wrap split${s.reverse ? ' split-reverse' : ''}`}>
+            <div class="split-media">
+              <Photo ctx={ctx} id={s.photo} preset="wide" where={where} />
+            </div>
+            <div class="split-text">
+              <h2 id={hid}>{head.title}</h2>
+              {head.html && <div class="prose" set:html={ctx.html(head.html, where)} />}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'prose') {
+      return (
+        <section class={cls} aria-labelledby={head.title ? hid : undefined} aria-label={head.title ? undefined : tr.title}>
+          <div class="wrap">
+            <div class="prose-col">
+              {head.title && <h2 id={hid}>{head.title}</h2>}
+              <div class="prose" set:html={ctx.html(head.html, where)} />
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'form') {
+      return (
+        <section class={cls} aria-labelledby={hid}>
+          <div class="wrap form-layout">
+            <div class="form-intro">
+              <h2 id={hid}>{head.title}</h2>
+              {head.html && <div class="prose" set:html={ctx.html(head.html, where)} />}
+            </div>
+            <Form ctx={ctx} form={s.form} />
+          </div>
+        </section>
+      );
+    }
+
+    if (s.type === 'cta') {
+      const href = s.target ? ctx.page(s.target, s.intent ? { intent: s.intent } : undefined) : null;
+      return href ? (
+        <section class="section section-cta" aria-labelledby={hid}>
+          <div class="wrap">
+            <div class="cta">
+              <h2 id={hid}>{head.title}</h2>
+              {head.text && <p>{head.text}</p>}
+              <a class="btn btn-primary" href={href}>{head.button}<Icon name="arrow" /></a>
+            </div>
+          </div>
+        </section>
+      ) : null;
+    }
+
+    throw new Error(`${where}: unknown section type "${s.type}"`);
+  })
+}

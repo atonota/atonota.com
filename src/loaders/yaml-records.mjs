@@ -1,0 +1,70 @@
+// Content loader: one YAML file per record, with translations per locale.
+// Brand values are written as tokens ({{holding}}, {{corecore}}, {{idpass}}, ...) and filled from site.config.mjs,
+// so content files never hard-code the product name or an address.
+// Markdown fields are rendered at build time: `body`, `blocks.<key>.md`, `texts.<id>.md` and `faq[].a`.
+import { readFile, readdir } from 'node:fs/promises';
+import { parse } from 'yaml';
+import { site, company, SITE_BASE } from '../site.config.mjs';
+
+export const TOKENS = {
+  holding: site.holdingName,
+  corecore: site.corecore.name,
+  idpass: site.idpass.name,
+  corecore_dev: site.corecore.devUrl,
+  corecore_app: site.corecore.appUrl,
+  idpass_url: site.idpass.url,
+  github: site.githubOrgUrl,
+  site_repo: site.siteRepoUrl,
+  issues: site.siteIssuesUrl,
+  github_privacy: site.githubPrivacyUrl,
+  security_txt: `${SITE_BASE}/.well-known/security.txt`,
+  company: company.legal_company_name,
+  address: company.registered_address,
+  email: company.contact_channels.email,
+  ir_email: company.contact_channels.investor_email,
+  press_email: company.contact_channels.press_email,
+  phone: company.contact_channels.phone,
+};
+
+/** Replaces {{token}} in every string of a parsed record. Unknown tokens stop the build. */
+export function fillTokens(value, where) {
+  if (typeof value === 'string') {
+    return value.replace(/\{\{\s*([a-z_]+)\s*\}\}/g, (m, name) => {
+      if (!(name in TOKENS)) throw new Error(`${where}: unknown token {{${name}}}`);
+      return TOKENS[name];
+    });
+  }
+  if (Array.isArray(value)) return value.map((v) => fillTokens(v, where));
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fillTokens(v, where)]));
+  }
+  return value;
+}
+
+export function yamlRecords(folder) {
+  return {
+    name: 'yaml-records',
+    async load({ store, parseData, renderMarkdown, generateDigest, config }) {
+      const dir = new URL(`src/content/${folder}/`, config.root);
+      const files = (await readdir(dir)).filter((f) => f.endsWith('.yaml')).sort();
+      store.clear();
+      const html = async (md) => (md ? (await renderMarkdown(String(md))).html : '');
+      for (const file of files) {
+        const url = new URL(file, dir);
+        const text = await readFile(url, 'utf8');
+        const where = `src/content/${folder}/${file}`;
+        const raw = fillTokens(parse(text), where);
+        if (!raw || !raw.id) throw new Error(`${where}: the record has no id`);
+        if (`${raw.id}.yaml` !== file) throw new Error(`${where}: the file name must be "${raw.id}.yaml"`);
+        for (const tr of Object.values(raw.translations ?? {})) {
+          tr.body_html = await html(tr.body);
+          for (const block of Object.values(tr.blocks ?? {})) block.html = await html(block.md);
+          for (const text of Object.values(tr.texts ?? {})) if (text && typeof text === 'object' && text.md) text.html = await html(text.md);
+          for (const item of tr.faq ?? []) item.a_html = await html(item.a);
+        }
+        const data = await parseData({ id: raw.id, data: raw, filePath: where });
+        store.set({ id: raw.id, data, digest: generateDigest(text), filePath: where });
+      }
+    },
+  };
+}

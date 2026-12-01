@@ -1,0 +1,277 @@
+id: calendar
+type: page
+owner: investor-relations
+image: head-calendar
+sections:
+  - id: events
+    type: calendar
+    demo: true
+    items:
+      - { id: ev-agm-2026, date: 2026-05-21, kind: agm }
+      - { id: ev-esg-2025, date: 2026-06-15, kind: report }
+      - { id: ev-half-year-2026, date: 2026-08-28, kind: results }
+      - { id: ev-cmd-2026, date: 2026-10-08, kind: conference }
+      - { id: ev-letter-q3-2026, date: 2026-11-20, kind: report }
+      - { id: ev-annual-2026, date: 2027-03-26, kind: report }
+      - { id: ev-investor-day-2027, date: 2027-04-22, kind: conference }
+      - { id: ev-agm-2027, date: 2027-05-20, kind: agm }
+      - { id: ev-esg-2026, date: 2027-06-14, kind: report }
+      - { id: ev-half-year-2027, date: 2027-08-27, kind: results }
+      - { id: ev-cmd-2027, date: 2027-10-07, kind: conference }
+  - id: notes
+    type: prose
+    demo: true
+  - id: questions
+    type: faq
+    demo: true
+    items:
+      - { id: q-time-of-day }
+      - { id: q-invitation }
+      - { id: q-changes }
+      - { id: q-attend-cmd }
+      - { id: q-follow-agm }
+  - { id: cta, type: cta, target: contact, intent: investor }
+translations:
+  de-DE:
+    status: published
+    title: Termine, auf die Verlass ist
+    summary: Hauptversammlung, Berichte und Kapitalmarkttage der {{holding}} im Überblick. Wir kündigen jeden Termin früh an und verschieben ihn nur aus gutem Grund.
+    texts:
+      events:
+        title: Finanzkalender 2026 und 2027
+        text: Ein Jahr der Holding in elf Daten, vom Frühling in Frankfurt bis zum Herbst des nächsten Jahres.
+      ev-agm-2026:
+        title: Ordentliche Hauptversammlung 2026
+        text: Frankfurt am Main, Präsenzversammlung mit Übertragung
+      ev-esg-2025:
+        title: Nachhaltigkeitsbericht 2025
+        text: Veröffentlichung auf dieser Website
+      ev-half-year-2026:
+        title: Halbjahresbericht 2026
+        text: Veröffentlichung um 7:30 Uhr, Telefonkonferenz um 11 Uhr
+      ev-cmd-2026:
+        title: Kapitalmarkttag 2026
+        text: Frankfurt am Main, mit Vorführungen aus dem Portfolio
+      ev-letter-q3-2026:
+        title: Aktionärsbrief zum dritten Quartal 2026
+        text: Versand per E-Mail an alle eingetragenen Aktionäre
+      ev-annual-2026:
+        title: Geschäftsbericht 2026
+        text: Veröffentlichung um 7:30 Uhr, Telefonkonferenz um 11 Uhr
+      ev-investor-day-2027:
+        title: Investorentag in Istanbul
+        text: Büro Levent, für Aktionäre und eingeladene Co-Investoren
+      ev-agm-2027:
+        title: Ordentliche Hauptversammlung 2027
+        text: Frankfurt am Main, Einladung spätestens 30 Tage vorher
+      ev-esg-2026:
+        title: Nachhaltigkeitsbericht 2026
+        text: Veröffentlichung auf dieser Website
+      ev-half-year-2027:
+        title: Halbjahresbericht 2027
+        text: Veröffentlichung um 7:30 Uhr, Telefonkonferenz um 11 Uhr
+      ev-cmd-2027:
+        title: Kapitalmarkttag 2027
+        text: Frankfurt am Main, Anmeldung über Investor Relations
+      notes:
+        title: Ruhephasen und Kalendereinträge
+        md: |
+          ### Wann wir schweigen, und warum
+
+          Vier Wochen vor jedem Geschäfts- und Halbjahresbericht beginnt bei uns eine Ruhephase. In dieser Zeit sprechen Vorstand und Investor Relations nicht über den Geschäftsverlauf, weder mit Aktionären noch mit künftigen Co-Investoren noch mit der Presse. Das ist keine Unhöflichkeit, sondern Fairness: Alle sollen dieselben Zahlen zur selben Stunde erhalten.
+
+          Fragen zu Formalien beantworten wir auch dann, etwa zum Aktienregister, zu einer Adressänderung oder zur Anmeldung für die Hauptversammlung.
+
+          ### So kommen die Termine in Ihren Kalender
+
+          Auf Wunsch senden wir Ihnen alle Termine des Jahres als Kalenderdatei im iCalendar-Format (.ics). Schreiben Sie dazu an [{{ir_email}}](mailto:{{ir_email}}).
+
+          1. Öffnen Sie die Datei aus unserer E-Mail.
+          2. Wählen Sie den Kalender, in den die Termine sollen, etwa in Outlook, Apple Kalender oder Google Kalender.
+          3. Bestätigen Sie den Import. Die Termine erscheinen mit Uhrzeit und Ort.
+
+          Verschiebt sich ein Termin, erhalten Sie eine neue Datei, die den alten Eintrag ersetzt. Doppelte Einträge bleiben so aus.
+      questions:
+        title: Fragen zum Finanzkalender
+        text: Kurze Antworten auf das, was vor einem Termin häufig unklar ist.
+      q-time-of-day:
+        title: Zu welcher Uhrzeit erscheinen Berichte?
+        text: Um 7:30 Uhr mitteleuropäischer Zeit, also vor Arbeitsbeginn in Frankfurt und um 9:30 Uhr in Istanbul. Die Telefonkonferenz mit dem Vorstand folgt um 11 Uhr am selben Tag.
+      q-invitation:
+        title: Wann erhalte ich die Einladung zur Hauptversammlung?
+        text: Spätestens 30 Tage vor der Versammlung, per Post und per E-Mail an die Adresse, die im Aktienregister steht. Mit der Einladung kommen Tagesordnung, Beschlussvorschläge und Vollmachtsformular.
+      q-changes:
+        title: Was geschieht, wenn sich ein Termin verschiebt?
+        text: Wir ändern ihn auf dieser Seite, vermerken das Datum der Änderung und benachrichtigen alle eingetragenen Aktionäre per E-Mail. Verschiebungen kündigen wir mindestens zwei Wochen vorher an.
+      q-attend-cmd:
+        title: Kann ich am Kapitalmarkttag teilnehmen?
+        text: Der Kapitalmarkttag steht Aktionären und eingeladenen künftigen Co-Investoren offen. Die Plätze sind begrenzt, deshalb bitten wir um Anmeldung bei Investor Relations. Die Aufzeichnung finden Sie danach unter Präsentationen.
+      q-follow-agm:
+        title: Kann ich die Hauptversammlung von zu Hause verfolgen?
+        text: Ja. Angemeldete Aktionäre erhalten einen persönlichen Zugang zur Übertragung. Abstimmen können Sie vor Ort, per Briefwahl oder durch eine bevollmächtigte Person Ihres Vertrauens.
+      cta:
+        title: Einen Termin verpasst?
+        text: Wir schicken Ihnen Unterlagen und Aufzeichnung gern nach, ohne Umweg und ohne Formular.
+        button: Unterlagen anfordern
+  en-GB:
+    status: published
+    title: Dates you can rely on
+    summary: The annual general meeting, reports and capital markets days of {{holding}} at a glance. We announce every date early and move one only for good reason.
+    texts:
+      events:
+        title: Financial calendar 2026 and 2027
+        text: A year in the life of the holding in eleven dates, from spring in Frankfurt to the autumn of the following year.
+      ev-agm-2026:
+        title: Annual general meeting 2026
+        text: Frankfurt am Main, in person and streamed
+      ev-esg-2025:
+        title: Sustainability report 2025
+        text: Published on this website
+      ev-half-year-2026:
+        title: Half-year report 2026
+        text: Published at 7.30 am CET, conference call at 11 am
+      ev-cmd-2026:
+        title: Capital markets day 2026
+        text: Frankfurt am Main, with demonstrations from the portfolio
+      ev-letter-q3-2026:
+        title: Shareholder letter for the third quarter of 2026
+        text: Sent by email to every registered shareholder
+      ev-annual-2026:
+        title: Annual report 2026
+        text: Published at 7.30 am CET, conference call at 11 am
+      ev-investor-day-2027:
+        title: Investor day in Istanbul
+        text: Levent office, for shareholders and invited co-investors
+      ev-agm-2027:
+        title: Annual general meeting 2027
+        text: Frankfurt am Main, invitation at least 30 days ahead
+      ev-esg-2026:
+        title: Sustainability report 2026
+        text: Published on this website
+      ev-half-year-2027:
+        title: Half-year report 2027
+        text: Published at 7.30 am CET, conference call at 11 am
+      ev-cmd-2027:
+        title: Capital markets day 2027
+        text: Frankfurt am Main, registration through investor relations
+      notes:
+        title: Quiet periods and calendar entries
+        md: |
+          ### When we fall silent, and why
+
+          Four weeks before every annual and half-year report, a quiet period begins. During that time the executive board and investor relations do not discuss how the business is going, not with shareholders, not with prospective co-investors and not with the press. This is not discourtesy but fairness: everyone should receive the same figures at the same hour.
+
+          We still answer practical questions during a quiet period, for example about the share register, a change of address or registering for the general meeting.
+
+          ### Putting the dates in your diary
+
+          On request we will send you every date of the year as a calendar file in iCalendar format (.ics). Simply write to [{{ir_email}}](mailto:{{ir_email}}).
+
+          1. Open the file attached to our email.
+          2. Choose the calendar the dates should go into, for instance Outlook, Apple Calendar or Google Calendar.
+          3. Confirm the import. The dates appear with time and place.
+
+          If a date moves, you will receive a new file that replaces the old entry, so nothing turns up twice.
+      questions:
+        title: Questions about the financial calendar
+        text: Short answers to what is often unclear before an event.
+      q-time-of-day:
+        title: At what time are reports published?
+        text: At 7.30 am Central European Time, which is before the working day starts in Frankfurt and 9.30 am in Istanbul. The conference call with the executive board follows at 11 am on the same day.
+      q-invitation:
+        title: When will I receive the invitation to the general meeting?
+        text: At least 30 days before the meeting, by post and by email to the address held in the share register. The invitation comes with the agenda, the proposed resolutions and a proxy form.
+      q-changes:
+        title: What happens if a date moves?
+        text: We change it on this page, note the date of the change and inform every registered shareholder by email. We announce any postponement at least two weeks in advance.
+      q-attend-cmd:
+        title: Can I attend the capital markets day?
+        text: The capital markets day is open to shareholders and invited prospective co-investors. Places are limited, so please register with investor relations. Afterwards you will find the recording under presentations.
+      q-follow-agm:
+        title: Can I follow the general meeting from home?
+        text: Yes. Registered shareholders receive personal access to the stream. You can vote in person, by postal vote or through a proxy of your choice.
+      cta:
+        title: Missed a date?
+        text: We will gladly send you the documents and the recording, directly and without a form.
+        button: Request documents
+  tr-TR:
+    status: published
+    title: Güvenebileceğiniz tarihler
+    summary: "{{holding}}'nın genel kurulu, raporları ve sermaye piyasaları günleri tek bakışta. Her tarihi erkenden duyurur, ancak geçerli bir neden varsa değiştiririz."
+    texts:
+      events:
+        title: 2026 ve 2027 finansal takvimi
+        text: Frankfurt'taki bahardan bir sonraki yılın sonbaharına, holdingin bir yılı on bir tarihte.
+      ev-agm-2026:
+        title: 2026 olağan genel kurulu
+        text: Frankfurt am Main, fiziki toplantı ve canlı yayın
+      ev-esg-2025:
+        title: 2025 sürdürülebilirlik raporu
+        text: Bu sitede yayımlandı
+      ev-half-year-2026:
+        title: 2026 ara dönem raporu
+        text: Türkiye saatiyle 9.30'da yayın, 13.00'te telefon konferansı
+      ev-cmd-2026:
+        title: 2026 sermaye piyasaları günü
+        text: Frankfurt am Main, portföyden ürün tanıtımlarıyla
+      ev-letter-q3-2026:
+        title: 2026 üçüncü çeyrek pay sahibi mektubu
+        text: Kayıtlı bütün pay sahiplerine e-postayla gönderildi
+      ev-annual-2026:
+        title: 2026 faaliyet raporu
+        text: Türkiye saatiyle 9.30'da yayın, 13.00'te telefon konferansı
+      ev-investor-day-2027:
+        title: İstanbul'da yatırımcı günü
+        text: Levent ofisi, pay sahipleri ve davetli ortak yatırımcılar için
+      ev-agm-2027:
+        title: 2027 olağan genel kurulu
+        text: Frankfurt am Main, davet en geç 30 gün önceden
+      ev-esg-2026:
+        title: 2026 sürdürülebilirlik raporu
+        text: Bu sitede yayımlanacak
+      ev-half-year-2027:
+        title: 2027 ara dönem raporu
+        text: Türkiye saatiyle 9.30'da yayın, 13.00'te telefon konferansı
+      ev-cmd-2027:
+        title: 2027 sermaye piyasaları günü
+        text: Frankfurt am Main, kayıt yatırımcı ilişkileri üzerinden
+      notes:
+        title: Sessiz dönemler ve takvim kayıtları
+        md: |
+          ### Ne zaman susuyoruz ve neden
+
+          Her faaliyet raporundan ve ara dönem raporundan dört hafta önce sessiz dönem başlar. Bu süre boyunca İcra Kurulu ve yatırımcı ilişkileri ekibi işlerin gidişatını ne pay sahipleriyle ne olası ortak yatırımcılarla ne de basınla konuşur. Bu bir nezaketsizlik değil, hakkaniyettir. Herkes aynı rakamları aynı saatte öğrenmelidir.
+
+          Pay defteri, adres değişikliği ya da genel kurula kayıt gibi işlemsel sorularınızı sessiz dönemde de yanıtlıyoruz.
+
+          ### Tarihleri takviminize nasıl eklersiniz
+
+          İsterseniz yılın bütün tarihlerini iCalendar biçiminde (.ics) bir takvim dosyası olarak size gönderiyoruz. Bunun için [{{ir_email}}](mailto:{{ir_email}}) adresine yazmanız yeterli.
+
+          1. E-postamızdaki dosyayı açın.
+          2. Tarihlerin ekleneceği takvimi seçin, örneğin Outlook, Apple Takvim ya da Google Takvim.
+          3. İçe aktarmayı onaylayın. Tarihler saat ve yer bilgisiyle görünür.
+
+          Bir tarih değişirse eski kaydın yerini alan yeni bir dosya gönderiyoruz. Böylece hiçbir kayıt iki kez görünmez.
+      questions:
+        title: Finansal takvim hakkında sorular
+        text: Bir etkinlikten önce çoğu zaman belirsiz kalan konulara kısa yanıtlar.
+      q-time-of-day:
+        title: Raporlar saat kaçta yayımlanıyor?
+        text: Orta Avrupa saatiyle 7.30'da, yani Frankfurt'ta mesai başlamadan, İstanbul'da ise 9.30'da. İcra Kurulu ile telefon konferansı aynı gün Türkiye saatiyle 13.00'te yapılır.
+      q-invitation:
+        title: Genel kurul davetini ne zaman alırım?
+        text: Toplantıdan en geç 30 gün önce, pay defterinde kayıtlı adresinize posta ve e-postayla. Davetle birlikte gündem, karar önerileri ve vekâlet formu da gelir.
+      q-changes:
+        title: Bir tarih değişirse ne olur?
+        text: Tarihi bu sayfada günceller, değişikliğin yapıldığı günü not eder ve kayıtlı bütün pay sahiplerine e-posta göndeririz. Her ertelemeyi en az iki hafta önceden duyururuz.
+      q-attend-cmd:
+        title: Sermaye piyasaları gününe katılabilir miyim?
+        text: Sermaye piyasaları günü pay sahiplerine ve davet edilen olası ortak yatırımcılara açıktır. Yer sınırlı olduğu için yatırımcı ilişkilerine kaydolmanızı rica ediyoruz. Kaydı daha sonra sunumlar sayfasında bulabilirsiniz.
+      q-follow-agm:
+        title: Genel kurulu evden izleyebilir miyim?
+        text: Evet. Kayıt yaptıran pay sahiplerine canlı yayın için kişisel bir erişim verilir. Oyunuzu toplantıda, posta yoluyla ya da güvendiğiniz bir vekil aracılığıyla kullanabilirsiniz.
+      cta:
+        title: Bir tarihi mi kaçırdınız?
+        text: Belgeleri ve kaydı size memnuniyetle gönderiyoruz, form doldurmanıza gerek kalmadan.
+        button: Belgeleri isteyin

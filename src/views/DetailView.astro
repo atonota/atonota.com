@@ -1,0 +1,261 @@
+---
+// A detail record: a portfolio company, a news item, a report or a job.
+// Every detail page links back to its listing page; relations are shown in both directions
+// (a portfolio company lists its news, a news item names its companies).
+// Repeated building blocks (figures, bars, quote, milestones) reuse the section renderer
+// with a small section list built from the record.
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Sections from '../components/Sections.astro';
+import Form from '../components/Form.astro';
+import RecordList from '../components/RecordList.astro';
+import { DETAIL_TEMPLATES } from '../lib/registry.mjs';
+import { publishedList } from '../lib/site-data.mjs';
+import { formatStat } from '../lib/stats.mjs';
+
+interface Props {
+  ctx: any;
+  route: any;
+  trail: { label: string; href: string | null }[];
+}
+const { ctx, route, trail } = Astro.props;
+const { record, collection } = route;
+const { records, locale } = ctx;
+const tr = ctx.tr(record);
+const where = `${collection}/${record.id}`;
+const listing = ctx.page(DETAIL_TEMPLATES[collection].parent);
+const html = (value: string | undefined) => ctx.html(value ?? '', where);
+const host = (url: string) => new URL(url).host;
+const monthYear = (iso: string) => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+
+// A small page record for the section renderer: the same translation texts, plus section headings.
+const synthetic = (sections: any[], heads: Record<string, any>) => ({
+  id: record.id,
+  sections,
+  translations: { [locale]: { ...tr, texts: { ...(tr.texts ?? {}), ...heads } } },
+});
+
+let blocks: any = null;
+let eyebrow: string | undefined;
+const relatedNews = collection === 'portfolio' ? publishedList(records, 'news', locale, (n: any) => (n.company_ids ?? []).includes(record.id)) : [];
+const companies = collection === 'news' ? (record.company_ids ?? []).map((id: string) => records.portfolio.find((p: any) => p.id === id)).filter((p: any) => p && p.translations[locale].status === 'published') : [];
+
+if (collection === 'portfolio') {
+  eyebrow = tr.sector;
+  const sections: any[] = [];
+  if (record.figures?.length) sections.push({ id: 'figures', type: 'stats', band: 'ink', items: record.figures });
+  blocks = { before: synthetic(sections, { figures: { title: ctx.t('portfolio.figures', { name: tr.title }) } }) };
+  const after: any[] = [];
+  if (record.allocation?.length) after.push({ id: 'allocation', type: 'allocation', items: record.allocation });
+  if (record.ceo && tr.texts?.quote) after.push({ id: 'quote', type: 'quote', person: record.ceo.name, photo: record.ceo.photo });
+  if (record.milestones?.length) after.push({ id: 'milestones', type: 'timeline', items: record.milestones });
+  blocks.after = synthetic(after, {
+    allocation: { title: ctx.t('portfolio.allocation'), text: ctx.t('portfolio.allocationText', { name: tr.title }) },
+    quote: { ...tr.texts?.quote, label: ctx.t('portfolio.quoteLabel', { name: tr.title }) },
+    milestones: { title: ctx.t('portfolio.milestones') },
+  });
+}
+if (collection === 'news') eyebrow = ctx.t(`kind.news.${record.kind}`);
+if (collection === 'reports') eyebrow = ctx.t(`kind.reports.${record.kind}`);
+if (collection === 'jobs') eyebrow = tr.team_label;
+
+const others = (coll: string) => publishedList(records, coll, locale, (r: any) => r.id !== record.id);
+const moreSection = (coll: string, kinds?: string[]) => ({ id: `more-${coll}`, type: 'collection', source: coll, limit: 3, exclude: [record.id], kinds });
+const requestReport = collection === 'reports' ? ctx.page('contact', { intent: 'investor', report_id: record.id }) : null;
+const companyContact = collection === 'portfolio' ? ctx.page('contact', { intent: 'partnership', company_id: record.id }) : null;
+---
+<PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={record.image} where={where} titleLang={collection === 'portfolio' ? 'en' : undefined}>
+  {collection === 'portfolio' && (
+    <dl class="head-facts">
+      <div><dt>{ctx.t('portfolio.founded')}</dt><dd>{record.founded}</dd></div>
+      <div><dt>{ctx.t('portfolio.invested')}</dt><dd>{monthYear(record.invested)}</dd></div>
+      <div><dt>{ctx.t('portfolio.stake')}</dt><dd>{ctx.number(record.stake / 100, { style: 'percent' })}</dd></div>
+      <div><dt>{ctx.t('portfolio.stage')}</dt><dd>{tr.stage_label}</dd></div>
+      {tr.hq && <div><dt>{ctx.t('portfolio.hq')}</dt><dd>{tr.hq}</dd></div>}
+    </dl>
+  )}
+  {collection === 'news' && (
+    <p class="detail-meta">
+      <time datetime={record.date}>{ctx.date(record.date)}</time>
+      {tr.location && <span>{tr.location}</span>}
+    </p>
+  )}
+  {collection === 'reports' && (
+    <p class="detail-meta">
+      <span>{tr.period}</span>
+      <time datetime={record.date}>{ctx.t('report.published', { date: ctx.date(record.date) })}</time>
+      {record.pages && <span>{ctx.tp('report.pages', record.pages)}</span>}
+    </p>
+  )}
+  {collection === 'jobs' && (
+    <p class="detail-meta">
+      <span>{tr.location_label}</span>
+      <span>{tr.employment_label}</span>
+      <time datetime={record.date}>{ctx.t('job.posted', { date: ctx.date(record.date) })}</time>
+    </p>
+  )}
+  <div class="actions">
+    {collection === 'portfolio' && (
+      <a class="btn btn-primary" href={record.website}>
+        {ctx.t('portfolio.visit', { host: host(record.website) })}
+        <Icon name="external" />
+        <span class="sr-only">{ctx.t('meta.externalLink')}</span>
+      </a>
+    )}
+    {collection === 'jobs' && <a class="btn btn-primary" href="#apply">{ctx.t('job.applyNow')}<Icon name="arrow-down" /></a>}
+    {requestReport && <a class="btn btn-primary" href={requestReport}>{ctx.t('report.request')}<Icon name="arrow" /></a>}
+    {listing && <a class="btn btn-secondary" href={listing}>{ctx.t(`detail.back.${collection}`)}</a>}
+  </div>
+</PageHead>
+
+{blocks?.before && <Sections ctx={ctx} record={blocks.before} where={where} />}
+
+{
+  collection === 'reports' && record.highlights?.length > 0 && (
+    <section class="section band-ink section-stats" aria-labelledby="report-highlights">
+      <div class="wrap">
+        <div class="section-head"><h2 id="report-highlights">{ctx.t('report.highlights')}</h2></div>
+        <dl class="stats">
+          {record.highlights.map((h: any) => (
+            <div class="stat">
+              <dt class="stat-label">{tr.texts?.[h.id]?.title}</dt>
+              <dd class="stat-value">{formatStat(locale, h)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+<div class="section">
+  <div class="wrap article-layout">
+    <article class="article">
+      <div class="prose prose-article" set:html={html(tr.body_html)} />
+    </article>
+    <aside class="article-aside" aria-label={ctx.t('detail.aside')}>
+      {collection === 'portfolio' && tr.thesis?.length > 0 && (
+        <div class="aside-block">
+          <h2 class="aside-title">{ctx.t('portfolio.thesis')}</h2>
+          <ol class="thesis">
+            {tr.thesis.map((t: any) => (
+              <li>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {collection === 'portfolio' && record.links?.length > 0 && (
+        <div class="aside-block">
+          <h2 class="aside-title">{ctx.t('portfolio.links')}</h2>
+          <ul class="link-list" role="list">
+            {record.links.map((l: any) => (
+              <li>
+                <a class="link-row" href={l.url}>
+                  <span class="link-row-title">{tr.texts?.[l.id]?.title ?? host(l.url)}<Icon name="external" /></span>
+                  {tr.texts?.[l.id]?.text && <span class="link-row-text">{tr.texts[l.id].text}</span>}
+                  <span class="sr-only">{ctx.t('meta.externalLink')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {collection === 'news' && companies.length > 0 && (
+        <div class="aside-block">
+          <h2 class="aside-title">{ctx.t('news.companies')}</h2>
+          <ul class="link-list" role="list">
+            {companies.map((p: any) => (
+              <li>
+                <a class="link-row" href={ctx.record('portfolio', p.id)}>
+                  <span class="link-row-title" lang="en">{p.translations[locale].title}<Icon name="arrow" /></span>
+                  <span class="link-row-text">{p.translations[locale].tagline}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {collection === 'news' && (
+        <div class="aside-block">
+          <h2 class="aside-title">{ctx.t('news.pressContact')}</h2>
+          <p>{ctx.t('news.pressContactText')}</p>
+          {ctx.page('contact') && <p><a class="more" href={ctx.page('contact', { intent: 'press' })}>{ctx.t('news.pressContactLink')}<Icon name="arrow" /></a></p>}
+        </div>
+      )}
+      {collection === 'reports' && tr.contents?.length > 0 && (
+        <div class="aside-block">
+          <h2 class="aside-title">{ctx.t('report.contents')}</h2>
+          <ol class="contents-list">
+            {tr.contents.map((c: string) => <li>{c}</li>)}
+          </ol>
+          <p class="footnote">{ctx.t('report.requestText')}</p>
+        </div>
+      )}
+      {collection === 'jobs' && (
+        <div class="aside-block">
+          <h2 class="aside-title">{ctx.t('job.facts')}</h2>
+          <dl class="facts facts-compact">
+            <div><dt>{ctx.t('job.team')}</dt><dd>{tr.team_label}</dd></div>
+            <div><dt>{ctx.t('job.location')}</dt><dd>{tr.location_label}</dd></div>
+            <div><dt>{ctx.t('job.type')}</dt><dd>{tr.employment_label}</dd></div>
+          </dl>
+        </div>
+      )}
+    </aside>
+  </div>
+</div>
+
+{blocks?.after && <Sections ctx={ctx} record={blocks.after} where={where} />}
+
+{
+  collection === 'jobs' && (
+    <section class="section band" id="apply" aria-labelledby="apply-title" tabindex="-1">
+      <div class="wrap form-layout">
+        <div class="form-intro">
+          <h2 id="apply-title">{ctx.t('job.apply')}</h2>
+          <p>{ctx.t('job.applyText')}</p>
+        </div>
+        <Form ctx={ctx} form="application" fixed={{ job_id: record.id }} />
+      </div>
+    </section>
+  )
+}
+
+{
+  relatedNews.length > 0 && (
+    <section class="section" aria-labelledby="company-news">
+      <div class="wrap">
+        <div class="section-head"><h2 id="company-news">{ctx.t('portfolio.news', { name: tr.title })}</h2></div>
+        <RecordList ctx={ctx} section={{ id: 'company-news', source: 'news', limit: 3, exclude: [] , kinds: undefined, only: relatedNews.map((n: any) => n.id) }} headingId="company-news" />
+      </div>
+    </section>
+  )
+}
+
+{
+  collection !== 'portfolio' && others(collection).length > 0 && (
+    <section class="section band" aria-labelledby="more-records">
+      <div class="wrap">
+        <div class="section-head"><h2 id="more-records">{ctx.t(`detail.more.${collection}`)}</h2></div>
+        <RecordList ctx={ctx} section={moreSection(collection)} headingId="more-records" />
+      </div>
+    </section>
+  )
+}
+
+{
+  companyContact && (
+    <section class="section section-cta" aria-labelledby="company-cta">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="company-cta">{ctx.t('portfolio.ctaTitle', { name: tr.title })}</h2>
+          <p>{ctx.t('portfolio.ctaText')}</p>
+          <a class="btn btn-primary" href={companyContact}>{ctx.t('portfolio.ctaButton')}<Icon name="arrow" /></a>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,89 @@
+---
+// The portfolio showcase: one large panel per portfolio company (photo, name, line, key facts,
+// links to the profile and to the company's own site), then a panel that keeps a place free
+// for the next company. Facts come from the portfolio records; nothing is listed by hand.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { publishedList } from '../lib/site-data.mjs';
+
+interface Props {
+  ctx: any;
+  head: any;
+  next?: boolean;
+  where: string;
+  exclude?: string[];
+}
+const { ctx, head, next = false, where, exclude = [] } = Astro.props;
+const companies = publishedList(ctx.records, 'portfolio', ctx.locale, (r: any) => !exclude.includes(r.id));
+const host = (url: string) => new URL(url).host;
+const founderHref = ctx.page('contact', { intent: 'founder' });
+---
+<ul class="showcase" role="list">
+  {
+    companies.map((r: any, i: number) => {
+      const tr = ctx.tr(r);
+      const href = ctx.record('portfolio', r.id);
+      return (
+        <li class={`venture${i % 2 ? ' venture-reverse' : ''}`}>
+          <div class="venture-media">
+            <Photo ctx={ctx} id={r.image} preset="wide" where={`portfolio/${r.id}`} />
+          </div>
+          <div class="venture-text">
+            <p class="venture-sector">{tr.sector}</p>
+            <h3 class="venture-name" lang="en">{tr.title}</h3>
+            <p class="venture-line">{tr.tagline}</p>
+            <p>{tr.summary}</p>
+            <dl class="venture-facts">
+              <div>
+                <dt>{ctx.t('portfolio.founded')}</dt>
+                <dd>{r.founded}</dd>
+              </div>
+              <div>
+                <dt>{ctx.t('portfolio.invested')}</dt>
+                <dd>{new Intl.DateTimeFormat(ctx.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${r.invested}T00:00:00Z`))}</dd>
+              </div>
+              <div>
+                <dt>{ctx.t('portfolio.stake')}</dt>
+                <dd>{ctx.number(r.stake / 100, { style: 'percent' })}</dd>
+              </div>
+              <div>
+                <dt>{ctx.t('portfolio.stage')}</dt>
+                <dd>{tr.stage_label}</dd>
+              </div>
+            </dl>
+            <div class="actions">
+              <a class="btn btn-primary" href={href}>
+                {ctx.t('portfolio.profile', { name: tr.title })}
+                <Icon name="arrow" />
+              </a>
+              <a class="btn btn-secondary" href={r.website}>
+                {host(r.website)}
+                <Icon name="external" />
+                <span class="sr-only">{ctx.t('meta.externalLink')}</span>
+              </a>
+            </div>
+          </div>
+        </li>
+      );
+    })
+  }
+  {
+    next && head.next_title && (
+      <li class="venture venture-next">
+        <div class="venture-media">
+          <Photo ctx={ctx} id="portfolio-next" preset="wide" where={where} />
+        </div>
+        <div class="venture-text">
+          <p class="venture-sector">{head.next_label}</p>
+          <h3 class="venture-name">{head.next_title}</h3>
+          <p>{head.next_text}</p>
+          {founderHref && (
+            <div class="actions">
+              <a class="btn btn-secondary" href={founderHref}>{head.next_cta}<Icon name="arrow" /></a>
+            </div>
+          )}
+        </div>
+      </li>
+    )
+  }
+</ul>

@@ -1,0 +1,55 @@
+---
+// One photograph from the registry, delivered by astro:assets as AVIF and WebP with a JPEG
+// fallback, several widths, explicit width and height, and a cover crop for its preset.
+// Mobile first: `sizes` describes the 320 px layout first and the wider layouts after it.
+// Only the page's head photo is a priority image; every other photo is lazy and decodes async.
+import { Picture } from 'astro:assets';
+import { photo } from '../lib/images';
+
+interface Props {
+  ctx: any;
+  id: string;
+  preset: 'full' | 'head' | 'wide' | 'card' | 'portrait' | 'avatar';
+  /** Decorative photos (card thumbnails, portraits next to a name) get alt="". */
+  decorative?: boolean;
+  priority?: boolean;
+  where: string;
+  class?: string;
+}
+
+// Box ratios and widths follow the layouts in global.css (hero and page head columns, card grid).
+const PRESETS = {
+  // Full-bleed home hero: the photo fills the viewport width behind the headline.
+  full: { width: 1920, height: 1080, widths: [480, 720, 960, 1280, 1600, 1920], sizes: '100vw' },
+  // Page head: wide band under the title, the whole content width.
+  head: { width: 1600, height: 640, widths: [400, 640, 960, 1280, 1600], sizes: '(min-width: 76rem) 72rem, calc(100vw - 2rem)' },
+  // Portfolio showcase and split sections: about half the content width on wide screens.
+  wide: { width: 1200, height: 900, widths: [360, 540, 720, 960, 1200], sizes: '(min-width: 64rem) 36rem, calc(100vw - 2rem)' },
+  // The card grid shows two columns from about 40rem and three on wide screens (max 23rem each).
+  card: { width: 800, height: 520, widths: [320, 480, 640, 800], sizes: '(min-width: 64rem) 23rem, (min-width: 40rem) calc(50vw - 2rem), calc(100vw - 2rem)' },
+  portrait: { width: 600, height: 720, widths: [240, 360, 480, 600], sizes: '(min-width: 64rem) 17rem, (min-width: 40rem) calc(33vw - 2rem), calc(50vw - 1.5rem)' },
+  avatar: { width: 192, height: 192, widths: [64, 128, 192], sizes: '4rem' },
+} as const;
+
+const { ctx, id, preset, decorative = false, priority = false, where, class: className } = Astro.props;
+const p = photo(id, where);
+const cfg = PRESETS[preset];
+const alt = decorative ? '' : p.alt[ctx.locale] ?? '';
+if (!decorative && !alt) throw new Error(`${where}: image ${id} has no ${ctx.locale} alt text`);
+---
+<Picture
+  src={p.src}
+  alt={alt}
+  width={cfg.width}
+  height={cfg.height}
+  widths={[...cfg.widths]}
+  sizes={cfg.sizes}
+  fit="cover"
+  position={p.crop}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  loading={priority ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={priority ? 'high' : undefined}
+  class={`photo photo-${preset}${className ? ` ${className}` : ''}`}
+/>

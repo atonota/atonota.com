@@ -1,0 +1,150 @@
+{
+  "about": "Agreed terms for the three locales. German is the source. Brand and product names come from src/site.config.mjs and are never translated.",
+  "keepAsIs": [
+    "HRMS TR",
+    "Frappe",
+    "ERPNext",
+    "Press",
+    "Keycloak",
+    "platform_core",
+    "OIDC",
+    "OpenAPI",
+    "API",
+    "SaaS",
+    "SDK"
+  ],
+  "terms": [
+    {
+      "id": "saas",
+      "de-DE": "SaaS",
+      "en-GB": "SaaS",
+      "tr-TR": "SaaS"
+    },
+    {
+      "id": "sdk",
+      "de-DE": "SDK",
+      "en-GB": "SDK",
+      "tr-TR": "SDK"
+    },
+    {
+      "id": "tenant",
+      "de-DE": "Mandant",
+      "en-GB": "tenant",
+      "tr-TR": "kiracı"
+    },
+    {
+      "id": "tenant-site",
+      "de-DE": "Mandanten-Site",
+      "en-GB": "tenant site",
+      "tr-TR": "kiracı sitesi"
+    },
+    {
+      "id": "workspace",
+      "de-DE": "Arbeitsbereich",
+      "en-GB": "workspace",
+      "tr-TR": "çalışma alanı"
+    },
+    {
+      "id": "sign-in",
+      "de-DE": "Anmeldung",
+      "en-GB": "sign-in",
+      "tr-TR": "giriş"
+    },
+    {
+      "id": "permission",
+      "de-DE": "Berechtigung",
+      "en-GB": "permission",
+      "tr-TR": "yetki"
+    },
+    {
+      "id": "approval",
+      "de-DE": "Freigabe",
+      "en-GB": "approval",
+      "tr-TR": "onay"
+    },
+    {
+      "id": "plan",
+      "de-DE": "Tarif",
+      "en-GB": "plan",
+      "tr-TR": "plan"
+    },
+    {
+      "id": "headless-panel",
+      "de-DE": "Headless Panel",
+      "en-GB": "headless panel",
+      "tr-TR": "headless panel"
+    },
+    {
+      "id": "metadata",
+      "de-DE": "Metadaten",
+      "en-GB": "metadata",
+      "tr-TR": "meta veri"
+    },
+    {
+      "id": "doctype",
+      "de-DE": "DocType",
+      "en-GB": "DocType",
+      "tr-TR": "DocType"
+    },
+    {
+      "id": "contract",
+      "de-DE": "API-Vertrag",
+      "en-GB": "API contract",
+      "tr-TR": "API sözleşmesi"
+    },
+    {
+      "id": "pull-request",
+      "de-DE": "Pull Request",
+      "en-GB": "pull request",
+      "tr-TR": "PR"
+    },
+    {
+      "id": "vulnerability",
+      "de-DE": "Sicherheitslücke",
+      "en-GB": "vulnerability",
+      "tr-TR": "güvenlik açığı"
+    },
+    {
+      "id": "personal-data",
+      "de-DE": "personenbezogene Daten",
+      "en-GB": "personal data",
+      "tr-TR": "kişisel veri"
+    },
+    {
+      "id": "draft",
+      "de-DE": "Entwurf",
+      "en-GB": "draft",
+      "tr-TR": "taslak"
+    },
+    {
+      "id": "phase",
+      "de-DE": "Phase",
+      "en-GB": "phase",
+      "tr-TR": "faz"
+    },
+    {
+      "id": "environment",
+      "de-DE": "Umgebung",
+      "en-GB": "environment",
+      "tr-TR": "ortam"
+    },
+    {
+      "id": "ready",
+      "de-DE": "Verfügbar",
+      "en-GB": "Available",
+      "tr-TR": "Hazır"
+    },
+    {
+      "id": "in-progress",
+      "de-DE": "In Entwicklung",
+      "en-GB": "In development",
+      "tr-TR": "Geliştiriliyor"
+    },
+    {
+      "id": "planned",
+      "de-DE": "Geplant",
+      "en-GB": "Planned",
+      "tr-TR": "Planlandı"
+    }
+  ]
+}

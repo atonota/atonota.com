@@ -1,0 +1,267 @@
+import { expect, test, type Page } from '@playwright/test';
+import { site } from '../src/site.config.mjs';
+import { PAGES, SAMPLE_PAGES, focusIndicatorProblem, focusShown, label, open, tabKeys } from './helpers';
+
+const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+
+let KEYS = tabKeys('chromium');
+test.beforeEach(({ browserName }) => {
+  KEYS = tabKeys(browserName);
+});
+
+const html = (page: Page) => page.locator('html');
+
+test.describe('focus mode', () => {
+  test('starts off, Tab turns it on, pointerdown turns it off', async ({ page }) => {
+    await open(page, 'de');
+    await expect(html(page)).not.toHaveAttribute('data-kbd', /.*/);
+    await page.keyboard.press(KEYS.next);
+    await expect(html(page)).toHaveAttribute('data-kbd', '');
+    await page.mouse.move(5, 400);
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(html(page)).not.toHaveAttribute('data-kbd', /.*/);
+  });
+
+  test('Shift+Tab also turns it on; arrows, Escape and typing do not', async ({ page }) => {
+    await open(page, 'en-gb');
+    for (const key of ['ArrowDown', 'Escape', 'a', 'Enter']) {
+      await page.keyboard.press(key);
+      await expect(html(page), `after ${key}`).not.toHaveAttribute('data-kbd', /.*/);
+    }
+    await page.keyboard.press(KEYS.prev);
+    await expect(html(page)).toHaveAttribute('data-kbd', '');
+  });
+
+  test('a mouse click on a control shows no focus indicator', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await open(page, 'de/portfolio');
+    await page.locator('.nav-group-btn').first().click();
+    expect(await focusShown(page)).toBe(false);
+  });
+
+  for (const width of [1366, 320]) {
+    for (const path of SAMPLE_PAGES) {
+      test(`every Tab stop on ${label(path)} at ${width} shows one non-enclosing indicator`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await open(page, path);
+        const seen = new Set<string>();
+        const problems: string[] = [];
+        for (let i = 0; i < 200; i += 1) {
+          await page.keyboard.press(KEYS.next);
+          const key = await page.evaluate(() => {
+            const el = document.activeElement as HTMLElement;
+            return el === document.body ? 'body' : `${el.tagName}|${el.id}|${el.getAttribute('href') ?? ''}|${(el.textContent || '').trim().slice(0, 20)}|${Math.round(el.getBoundingClientRect().top + scrollY)}`;
+          });
+          if (key === 'body' || seen.has(key)) break;
+          seen.add(key);
+          const problem = await focusIndicatorProblem(page);
+          if (problem) problems.push(problem);
+        }
+        expect(seen.size, 'number of Tab stops').toBeGreaterThan(4);
+        expect(problems).toEqual([]);
+      });
+    }
+  }
+});
+
+test('the skip link is first and moves focus to the main content', async ({ page }) => {
+  await open(page, 'tr/portfoy');
+  await page.keyboard.press(KEYS.next);
+  const skip = page.locator('.skip-link');
+  await expect(skip).toBeFocused();
+  await expect(skip).toHaveText('İçeriğe geç');
+  await expect(skip).toBeInViewport();
+  expect(await focusIndicatorProblem(page)).toBe('');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main#main')).toBeFocused();
+});
+
+test.describe('menu disclosure at 320', () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  test('Enter and Space open it, Escape closes it and returns focus', async ({ page }) => {
+    await open(page, 'de/ueber-uns');
+    const toggle = page.locator('.nav-toggle');
+    const nav = page.locator('#site-nav');
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toHaveAttribute('aria-controls', 'site-nav');
+    await expect(nav).toBeHidden();
+    // The primary action stays visible without opening the menu.
+    await expect(page.locator('.header-cta')).toBeVisible();
+
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    expect(await toggle.getAttribute('aria-expanded')).toBe('true');
+    await expect(nav).toBeVisible();
+
+    // Submenus are expandable lists inside the menu.
+    const group = nav.locator('.nav-group-btn').first();
+    await page.keyboard.press(KEYS.next);
+    await expect(group).toBeFocused();
+    await page.keyboard.press('Enter');
+    expect(await group.getAttribute('aria-expanded')).toBe('true');
+    await expect(nav.getByRole('link', { name: 'Über uns', exact: true })).toHaveAttribute('aria-current', 'page');
+    // Escape closes the submenu first, then the menu, and focus goes back each time.
+    await page.keyboard.press(KEYS.next);
+    await page.keyboard.press('Escape');
+    expect(await group.getAttribute('aria-expanded')).toBe('false');
+    await expect(group).toBeFocused();
+    await page.keyboard.press('Escape');
+    expect(await toggle.getAttribute('aria-expanded')).toBe('false');
+    await expect(toggle).toBeFocused();
+    await expect(nav).toBeHidden();
+
+    await page.keyboard.press('Space');
+    expect(await toggle.getAttribute('aria-expanded')).toBe('true');
+    await page.keyboard.press('Space');
+    expect(await toggle.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  test('without JavaScript every navigation link is visible', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
+    const page = await context.newPage();
+    await page.goto('en-gb');
+    await expect(page.locator('.nav-toggle')).toBeHidden();
+    await expect(page.locator('.theme-toggle')).toBeHidden();
+    await expect(page.locator('#site-nav')).toBeVisible();
+    for (const name of ['About us', 'Investment approach', 'How we support', 'Leadership and board', 'Portfolio', 'Investor relations', 'Reports and publications', 'Financial calendar', 'News and press', 'Careers']) {
+      await expect(page.locator('#site-nav').getByRole('link', { name, exact: true }).first()).toBeVisible();
+    }
+    await context.close();
+  });
+});
+
+test.describe('dropdowns at 1366', () => {
+  test.use({ viewport: { width: 1366, height: 900 } });
+
+  test('buttons open real links, Escape closes and returns focus, one at a time', async ({ page }) => {
+    await open(page, 'en-gb');
+    await expect(page.locator('.nav-toggle')).toBeHidden();
+    const buttons = page.locator('.nav-main .nav-group-btn');
+    expect(await buttons.count()).toBeGreaterThanOrEqual(3);
+    const first = buttons.nth(0);
+    const second = buttons.nth(1);
+    await first.focus();
+    await page.keyboard.press('Enter');
+    expect(await first.getAttribute('aria-expanded')).toBe('true');
+    const panel = page.locator(`#${await first.getAttribute('aria-controls')}`);
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole('link').first()).toHaveAttribute('href', /\/en-gb\//);
+    await page.keyboard.press(KEYS.next);
+    await page.keyboard.press('Escape');
+    expect(await first.getAttribute('aria-expanded')).toBe('false');
+    await expect(first).toBeFocused();
+    // Opening one dropdown closes the other; a click outside closes it too.
+    await first.click();
+    await second.click();
+    expect(await first.getAttribute('aria-expanded')).toBe('false');
+    expect(await second.getAttribute('aria-expanded')).toBe('true');
+    await page.mouse.click(10, 600);
+    expect(await second.getAttribute('aria-expanded')).toBe('false');
+    // Hover alone never opens a dropdown.
+    await second.hover();
+    expect(await second.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  test('the German header fits or falls back to the menu, never overflows', async ({ page }) => {
+    for (const width of [1024, 1280, 1366, 1600]) {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page, 'de/ueber-uns');
+      const fits = await page.evaluate(() => {
+        const row = document.querySelector('.header-main') as HTMLElement;
+        return row.scrollWidth <= row.clientWidth + 1;
+      });
+      expect(fits, `header row at ${width}`).toBe(true);
+    }
+  });
+});
+
+test.describe('theme button', () => {
+  test('cycles auto, light and dark; its name says the next state; the choice is kept', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await open(page, 'de');
+    const button = page.locator('.theme-toggle');
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAccessibleName('Helles Design');
+    await button.click();
+    await expect(html(page)).toHaveAttribute('data-theme', 'light');
+    await expect(button).toHaveAccessibleName('Dunkles Design');
+    await button.click();
+    await expect(html(page)).toHaveAttribute('data-theme', 'dark');
+    await expect(button).toHaveAccessibleName('Design wie im System');
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(rgb(site.themeColor.dark));
+    await page.reload();
+    await expect(html(page)).toHaveAttribute('data-theme', 'dark');
+    await button.click();
+    await expect(html(page)).not.toHaveAttribute('data-theme', /.*/);
+    expect(await page.evaluate(() => localStorage.getItem('atonota-theme'))).toBeNull();
+  });
+
+  test('the page works when storage throws', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('blocked'); }, configurable: true });
+    });
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await open(page, 'en-gb');
+    await page.locator('.theme-toggle').click();
+    await expect(html(page)).toHaveAttribute('data-theme', 'light');
+    expect(errors).toEqual([]);
+  });
+
+  test('follows the system scheme while on auto', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await open(page, 'tr');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(rgb(site.themeColor.dark));
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(rgb(site.themeColor.light));
+  });
+});
+
+test('details elements open and close by keyboard', async ({ page }) => {
+  let checked = 0;
+  for (const path of ['de/investmentansatz', 'en-gb/investor-relations/financial-calendar', 'tr/iletisim']) {
+    await open(page, path);
+    const count = await page.locator('details').count();
+    for (let i = 0; i < count; i += 1) {
+      const details = page.locator('details').nth(i);
+      const summary = details.locator('summary');
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      await expect(details).toHaveAttribute('open', '');
+      await page.keyboard.press('Space');
+      await expect(details).not.toHaveAttribute('open', /.*/);
+      checked += 1;
+    }
+  }
+  expect(checked).toBeGreaterThan(3);
+});
+
+test('pages render without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const path of SAMPLE_PAGES) {
+    await page.goto(path);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('main')).not.toBeEmpty();
+  }
+  await page.goto('de');
+  await page.keyboard.press(KEYS.next);
+  await page.keyboard.press(KEYS.next);
+  expect(await focusIndicatorProblem(page)).toBe('');
+  await context.close();
+});
+
+test('no console errors on any page', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/404 \(Not Found\)/.test(m.text())) errors.push(`${page.url()}: ${m.text()}`);
+  });
+  for (const path of PAGES) await open(page, path);
+  expect(errors).toEqual([]);
+});

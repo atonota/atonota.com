@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageView from '../views/PageView.astro';
+import DetailView from '../views/DetailView.astro';
+import { loadSite } from '../lib/content';
+import { makeContext } from '../lib/context.mjs';
+import { alternatesOf } from '../lib/site-data.mjs';
+import { DETAIL_TEMPLATES, PAGE_PARENT, absolute, registryLabel } from '../lib/registry.mjs';
+import { SITE_BASE } from '../site.config.mjs';
+
+export async function getStaticPaths() {
+  const { routes } = await loadSite();
+  return routes.map((route) => ({ params: { path: route.path.slice(SITE_BASE.length + 1) }, props: { route } }));
+}
+
+const { route } = Astro.props;
+const { records, routes } = await loadSite();
+const ctx = makeContext({ locale: route.locale, records, routes, route });
+const tr = ctx.tr(route.record);
+const versions = routes.filter((r) => r.collection === route.collection && r.id === route.id).map((r) => ({ locale: r.locale, path: r.path }));
+const alternates = route.indexable ? alternatesOf(routes, route.collection, route.id) : [];
+const canonical = route.indexable ? absolute(route.path) : undefined;
+
+// Breadcrumb trail from the parent relation.
+const crumb = (id: string) => ({ label: registryLabel(id, route.locale), href: ctx.page(id) });
+const chain = (id: string): string[] => (PAGE_PARENT[id as keyof typeof PAGE_PARENT] ? [...chain(PAGE_PARENT[id as keyof typeof PAGE_PARENT]), id] : [id]);
+const trail =
+  route.kind === 'page'
+    ? route.id === 'home'
+      ? []
+      : [crumb('home'), ...chain(route.id).slice(0, -1).map(crumb), { label: tr.title, href: null }]
+    : [crumb('home'), ...chain(DETAIL_TEMPLATES[route.template].parent).map(crumb), { label: tr.title, href: null }];
+---
+<Base
+  ctx={ctx}
+  title={tr.title}
+  description={tr.summary}
+  alternates={alternates}
+  versions={versions}
+  canonical={canonical}
+  noindex={!route.indexable}
+  home={route.kind === 'page' && route.id === 'home'}
+  trail={trail.length ? trail : [{ label: tr.title, href: null }]}
+>
+  {route.kind === 'page' ? <PageView ctx={ctx} record={route.record} trail={trail} /> : <DetailView ctx={ctx} route={route} trail={trail} />}
+</Base>

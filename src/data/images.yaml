@@ -1,0 +1,616 @@
+# Every photograph on the site, one entry per file under src/assets/images.
+# Content refers to a photo by its id. demo: true marks downloaded stock photos (demo content).
+# To keep a stock photo, remove demo: true and write approved: true. For the owner's own photo, write licence: Own photo.
+# crop: where the cover crop keeps the subject (sharp position: centre, north, south, east, west, attention).
+images:
+  - id: hero-home
+    file: scenes/hero-home.jpg
+    demo: true
+    crop: east
+    page: https://unsplash.com/photos/a-tall-blue-building-with-a-sky-in-the-background-MNkJpgjDfHo
+    author: "Jayanth Muppaneni"
+    author_page: https://unsplash.com/@jay_5
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Die gläserne Ecke eines modernen Bürogebäudes ragt in einen hellen, klaren Morgenhimmel."
+      en-GB: "The glass corner of a modern office building rises into a bright, clear morning sky."
+      tr-TR: "Modern bir ofis binasının cam köşesi açık ve aydınlık gökyüzüne yükseliyor."
+  - id: head-about
+    file: scenes/head-about.jpg
+    demo: true
+    crop: west
+    page: https://unsplash.com/photos/three-men-in-office-meeting-TcXssK5bchg
+    author: "GB The Green Brand"
+    author_page: https://unsplash.com/@gb_the_green_brand
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Drei Männer sprechen an einem langen Besprechungstisch in einem hellen Büro mit Holzwand."
+      en-GB: "Three men talk at a long meeting table in a bright office with a wooden wall."
+      tr-TR: "Üç adam aydınlık bir ofiste uzun bir toplantı masasında konuşuyor."
+  - id: head-approach
+    file: scenes/head-approach.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/city-skyline-through-office-window-BDpWA6jDx-k
+    author: "Welldone Izere"
+    author_page: https://unsplash.com/@izere_visuals
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Blick aus einem großen Bürofenster auf eine grüne Stadtlandschaft unter blauem Himmel."
+      en-GB: "View from a large office window over a green cityscape under a blue sky."
+      tr-TR: "Büyük bir ofis penceresinden yeşil bir şehir ve mavi gökyüzü görünüyor."
+  - id: head-portfolio
+    file: scenes/head-portfolio.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/three-women-sitting-around-table-using-laptops-7Zy2KV76Mts
+    author: "CoWomen"
+    author_page: https://unsplash.com/@cowomen
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Drei Frauen arbeiten von oben gesehen mit Laptops an einem Holztisch."
+      en-GB: "Seen from above, three women work on laptops at a wooden table."
+      tr-TR: "Üç kadın tahta bir masada dizüstü bilgisayarla çalışıyor. Fotoğraf yukarıdan çekilmiş."
+  - id: head-value-creation
+    file: scenes/head-value-creation.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/man-presenting-ideas-on-whiteboard-to-colleagues-QiUWAuFleVg
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Mann zeichnet an einem Whiteboard, während Kolleginnen und Kollegen am Tisch zusehen."
+      en-GB: "A man sketches on a whiteboard while colleagues at the table look on."
+      tr-TR: "Bir adam beyaz tahtaya çiziyor. Masadaki iş arkadaşları onu izliyor."
+  - id: head-leadership
+    file: scenes/head-leadership.jpg
+    demo: true
+    crop: attention
+    page: https://unsplash.com/photos/men-walking-in-modern-office-workspace-upiory-QQU4
+    author: "Centre for Ageing Better"
+    author_page: https://unsplash.com/@ageing_better
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zwei Männer gehen im Gespräch durch ein helles, offenes Büro."
+      en-GB: "Two men walk and talk through a bright open-plan office."
+      tr-TR: "İki adam aydınlık ve açık bir ofiste yürürken konuşuyor."
+  - id: head-governance
+    file: scenes/head-governance.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/oval-brown-wooden-conference-table-and-chairs-inside-conference-room-GWe0dlVD9e0
+    author: "Benjamin Child"
+    author_page: https://unsplash.com/@bchild311
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein leerer Konferenzraum mit langem Tisch, hellen Drehstühlen und bodentiefen Fenstern."
+      en-GB: "An empty boardroom with a long table, light swivel chairs and floor-to-ceiling windows."
+      tr-TR: "Uzun masası ve büyük pencereleri olan boş bir toplantı odası."
+  - id: head-responsibility
+    file: scenes/head-responsibility.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/family-walking-on-forest-path-Pw7i-YVg5uM
+    author: "Juliane Liebermann"
+    author_page: https://unsplash.com/@jule_42
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Erwachsene und Kinder gehen auf einem grünen Waldweg spazieren."
+      en-GB: "An adult and children walk along a green forest path."
+      tr-TR: "Bir yetişkin ve çocuklar yeşil bir orman yolunda yürüyor."
+  - id: head-investors
+    file: scenes/head-investors.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/new-york-city-skyline-at-dusk-with-water-reflection-o7K512566Qg
+    author: "Sebastian Schuster"
+    author_page: https://unsplash.com/@sschusterphotoart
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Die Skyline eines Finanzviertels spiegelt sich in der Dämmerung im Wasser."
+      en-GB: "A financial district skyline reflects in the water at dusk."
+      tr-TR: "Bir finans bölgesinin silueti akşam vakti suya yansıyor."
+  - id: head-reports
+    file: scenes/head-reports.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/office-desk-with-smartphone-and-financial-charts-heiYgqp0Tsk
+    author: "Jakub Żerdzicki"
+    author_page: https://unsplash.com/@jakubzerdzicki
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Auf einem Schreibtisch liegen ausgedruckte Diagramme, ein Notizbuch und ein Smartphone mit Taschenrechner."
+      en-GB: "Printed charts, a notebook and a smartphone showing a calculator lie on a desk."
+      tr-TR: "Masada basılı grafikler, bir defter ve bir telefon duruyor."
+  - id: head-calendar
+    file: scenes/head-calendar.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/white-printer-paper-beside-white-ceramic-mug-7jFMs5vzsSQ
+    author: "Paico Oficial"
+    author_page: https://unsplash.com/@paicooficial
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Wochenplaner liegt neben einer Tasse Kaffee und einer Vase auf einem hellen Tisch."
+      en-GB: "A weekly planner lies beside a cup of coffee and a vase on a light table."
+      tr-TR: "Açık renkli bir masada haftalık plan, bir fincan kahve ve bir vazo duruyor."
+  - id: head-shareholders
+    file: scenes/head-shareholders.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-group-of-people-sitting-in-front-of-a-projection-screen-ZXx-aoBPYuM
+    author: "Thomas Delacrétaz"
+    author_page: https://unsplash.com/@zhamot
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zuhörende sitzen von hinten gesehen in einem Saal vor einer großen Leinwand."
+      en-GB: "Seen from behind, an audience sits in a hall facing a large screen."
+      tr-TR: "Bir salonda insanlar büyük bir perdeye bakıyor. Fotoğraf arkadan çekilmiş."
+  - id: head-presentations
+    file: scenes/head-presentations.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/person-speaking-on-stage-at-event-H_ozK0U7ZIE
+    author: "Jametlene Reskp"
+    author_page: https://unsplash.com/@reskp
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Person spricht auf einer blau beleuchteten Bühne vor einem Publikum."
+      en-GB: "A person speaks on a blue-lit stage in front of an audience."
+      tr-TR: "Bir kişi mavi ışıklı bir sahnede dinleyicilere konuşuyor."
+  - id: head-news
+    file: scenes/head-news.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-microphone-on-a-stand-MsCiikhkx1Y
+    author: "Akshay Chauhan"
+    author_page: https://unsplash.com/@akshayspaceship
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Mehrere Mikrofone stehen auf einem Tisch für eine Pressekonferenz bereit."
+      en-GB: "Several microphones stand ready on a table for a press conference."
+      tr-TR: "Bir basın toplantısı için masada birkaç mikrofon hazır duruyor."
+  - id: head-careers
+    file: scenes/head-careers.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-group-of-people-sitting-around-a-wooden-table-H9O-IEwuXjQ
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein junges Team lacht gemeinsam an einem Arbeitstisch in einem Büro mit Backsteinwand."
+      en-GB: "A young team laughs together at a work table in an office with a brick wall."
+      tr-TR: "Genç bir ekip, tuğla duvarlı bir ofiste masada birlikte gülüyor."
+  - id: head-partners
+    file: scenes/head-partners.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/two-businessmen-shaking-hands-across-a-table-lZXX-QVdyXY
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Zwei Männer geben sich an einem Besprechungstisch die Hand."
+      en-GB: "Two men shake hands across a meeting table."
+      tr-TR: "İki adam bir toplantı masasında el sıkışıyor."
+  - id: head-contact
+    file: scenes/head-contact.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/modern-lounge-interior-with-plants-and-chairs-p_kICQCOM4s
+    author: "Copernico"
+    author_page: https://unsplash.com/@copernicowork
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein heller Empfangs- und Loungebereich mit Pflanzen, Sesseln und großen Fenstern."
+      en-GB: "A bright reception and lounge area with plants, armchairs and large windows."
+      tr-TR: "Bitkileri, koltukları ve büyük pencereleri olan aydınlık bir giriş alanı."
+  - id: portfolio-corecore
+    file: portfolio/portfolio-corecore.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/people-sitting-on-chair-in-front-of-computer-monitor-Fa9b57hffnM
+    author: "Compagnons"
+    author_page: https://unsplash.com/@sigmund
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Entwickler arbeiten an mehreren Bildschirmen in einem hellen Großraumbüro."
+      en-GB: "Developers work at several screens in a bright open-plan office."
+      tr-TR: "Yazılımcılar aydınlık bir ofiste birkaç ekran başında çalışıyor."
+  - id: portfolio-idpass
+    file: portfolio/portfolio-idpass.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/man-in-black-crew-neck-top-using-smartphone-8pCtwj37VB4
+    author: "Jonas Leupe"
+    author_page: https://unsplash.com/@jonasleupe
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Mann im dunklen T-Shirt tippt mit beiden Händen auf seinem Smartphone."
+      en-GB: "A man in a dark T-shirt types on his smartphone with both hands."
+      tr-TR: "Koyu tişörtlü bir adam iki eliyle telefonuna yazıyor."
+  - id: portfolio-next
+    file: portfolio/portfolio-next.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/modern-white-interior-with-large-columns-and-windows-jdsSkQNTPuo
+    author: "Declan Sun"
+    author_page: https://unsplash.com/@declansun
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein leerer, weißer Raum mit Säulen und großen Fenstern im Tageslicht."
+      en-GB: "An empty white space with columns and large windows in daylight."
+      tr-TR: "Sütunları ve büyük pencereleri olan boş, beyaz ve aydınlık bir alan."
+  - id: portrait-helena-vossberg
+    file: people/portrait-helena-vossberg.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-woman-in-a-red-shirt-and-black-jacket-OswNOXPNU1k
+    author: "Tony Luginsland"
+    author_page: https://unsplash.com/@tonyluginsland
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer lächelnden Frau mit blondem Haar in schwarzem Blazer und roter Bluse vor grauem Hintergrund."
+      en-GB: "Portrait of a smiling woman with blonde hair in a black blazer and red blouse against a grey background."
+      tr-TR: "Gri arka planda siyah ceketli ve kırmızı bluzlu, gülümseyen sarışın bir kadın."
+  - id: portrait-murat-karaaslan
+    file: people/portrait-murat-karaaslan.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-man-in-a-blue-suit-sitting-in-a-chair-857QZOer6Ps
+    author: "Acesso DesignerFlix"
+    author_page: https://unsplash.com/@designerflix
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt eines Mannes in blauem Sakko und weißem Hemd an einem hellen Fenster."
+      en-GB: "Portrait of a man in a blue jacket and white shirt by a bright window."
+      tr-TR: "Aydınlık bir pencerenin önünde mavi ceketli ve beyaz gömlekli bir adam."
+  - id: portrait-charlotte-ainsworth
+    file: people/portrait-charlotte-ainsworth.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-smiling-woman-in-a-white-jacket-and-brown-pants-ERbgk96BOGg
+    author: "Kawê Rodrigues"
+    author_page: https://unsplash.com/@kawerodriguess
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer lächelnden Frau mit langem, grau-blondem Haar in hellem Blazer vor heller Wand."
+      en-GB: "Portrait of a smiling woman with long grey-blonde hair in a light blazer against a pale wall."
+      tr-TR: "Açık renk duvarın önünde açık renk ceketli, uzun saçlı, gülümseyen bir kadın."
+  - id: portrait-deniz-erturk
+    file: people/portrait-deniz-erturk.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-woman-sitting-at-a-desk-with-a-laptop-computer-5SAUtrUsuBs
+    author: "Dana Hatch"
+    author_page: https://unsplash.com/@dhatchcc
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer Frau mit langem dunklem Haar in dunkelblauem Blazer."
+      en-GB: "Portrait of a woman with long dark hair in a navy blazer."
+      tr-TR: "Lacivert ceketli, uzun koyu saçlı bir kadın."
+  - id: portrait-felix-brandauer
+    file: people/portrait-felix-brandauer.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-man-in-a-suit-and-tie-sitting-at-a-table-_SbVzarnLxE
+    author: "Dima Kapralov"
+    author_page: https://unsplash.com/@kapralph
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt eines Mannes mit Brille und grauem Bart in dunklem Anzug vor grauem Hintergrund."
+      en-GB: "Portrait of a man with glasses and a grey beard in a dark suit against a grey background."
+      tr-TR: "Gri arka planda koyu takım elbiseli, gözlüklü ve kır sakallı bir adam."
+  - id: portrait-margarethe-lindqvist
+    file: people/portrait-margarethe-lindqvist.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-woman-with-white-hair-sitting-on-a-chair-eGbWStueZXU
+    author: "Jennifer Kalenberg"
+    author_page: https://unsplash.com/@jkalen71
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer lächelnden Frau mit weißem Haar, die das Kinn auf ihre Hände stützt."
+      en-GB: "Portrait of a smiling woman with white hair resting her chin on her hands."
+      tr-TR: "Beyaz saçlı, çenesini ellerine dayamış, gülümseyen bir kadın."
+  - id: portrait-ahmet-sezgin
+    file: people/portrait-ahmet-sezgin.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/man-in-blue-blazer-and-glasses-smiles-indoors-dZQR7xy_Kic
+    author: "Md Ishak Rahman"
+    author_page: https://unsplash.com/@mdishakrahman
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt eines lächelnden Mannes mit Brille in hellblauem Sakko neben einer Zimmerpflanze."
+      en-GB: "Portrait of a smiling man with glasses in a light blue jacket beside a potted plant."
+      tr-TR: "Bir saksı bitkisinin yanında açık mavi ceketli, gözlüklü, gülümseyen bir adam."
+  - id: portrait-eleanor-whitcombe
+    file: people/portrait-eleanor-whitcombe.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/a-woman-with-dark-hair-0NDVW4wO1Ms
+    author: "Davide Aracri"
+    author_page: https://unsplash.com/@davieees
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer lächelnden Frau mit dunklem, schulterlangem Haar im gemusterten Hemd im Freien."
+      en-GB: "Portrait of a smiling woman with dark shoulder-length hair in a patterned shirt outdoors."
+      tr-TR: "Dışarıda desenli gömlekli, omuz boyu koyu saçlı, gülümseyen bir kadın."
+  - id: portrait-jan-hendrik-olbers
+    file: people/portrait-jan-hendrik-olbers.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/man-standing-beside-wall-pAtA8xe_iVM
+    author: "LinkedIn Sales Solutions"
+    author_page: https://unsplash.com/@linkedinsalesnavigator
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt eines Mannes mit dunkler Brille in dunklem Sakko und weißem Hemd in einem hellen Gebäude."
+      en-GB: "Portrait of a man with dark-rimmed glasses in a dark jacket and white shirt in a bright building."
+      tr-TR: "Aydınlık bir binada koyu ceketli ve beyaz gömlekli, gözlüklü bir adam."
+  - id: portrait-selim-aydemir
+    file: people/portrait-selim-aydemir.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/man-in-blazer-against-grey-background-qS5gUIgcZRU
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt eines jungen Mannes mit hellem Hemd und dunklem Sakko vor grauem Hintergrund."
+      en-GB: "Portrait of a young man in a light shirt and dark jacket against a grey background."
+      tr-TR: "Gri arka planda açık renk gömlekli ve koyu ceketli genç bir adam."
+  - id: portrait-mira-kandemir
+    file: people/portrait-mira-kandemir.jpg
+    demo: true
+    crop: north
+    page: https://unsplash.com/photos/woman-in-gray-and-yellow-pussybow-top-_5_CBVCLBsY
+    author: "Christina @ wocintechchat.com M"
+    author_page: https://unsplash.com/@wocintechchat
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Porträt einer lächelnden Frau mit kurzem lockigem Haar in gemusterter Bluse vor einer Glaswand."
+      en-GB: "Portrait of a smiling woman with short curly hair in a patterned blouse in front of a glass wall."
+      tr-TR: "Cam duvarın önünde desenli bluzlu, kısa kıvırcık saçlı, gülümseyen bir kadın."
+  - id: news-annual-report
+    file: news/news-annual-report.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/white-printer-paper-on-black-table-im08hUXmedQ
+    author: "Julian Hochgesang"
+    author_page: https://unsplash.com/@julianhochgesang
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Gestapelte gedruckte Berichte liegen auf einem dunklen Regal."
+      en-GB: "Stacks of printed reports lie on a dark shelf."
+      tr-TR: "Koyu bir rafta üst üste konmuş basılı raporlar duruyor."
+  - id: news-idpass-investment
+    file: news/news-idpass-investment.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-close-up-of-a-cell-phone-on-a-table-vlZT9WZM0HU
+    author: "ENG-HS"
+    author_page: https://unsplash.com/@rtldtu05
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein dunkles Smartphone zeigt ein leuchtendes Fingerabdrucksymbol auf dem Bildschirm."
+      en-GB: "A dark smartphone shows a glowing fingerprint symbol on its screen."
+      tr-TR: "Koyu renkli bir telefonun ekranında parlayan bir parmak izi işareti var."
+  - id: news-corecore-launch
+    file: news/news-corecore-launch.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/diverse-group-of-colleagues-celebrating-success-in-office-ljG-4b5OXIM
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Team feiert mit erhobenen Händen in einem hellen Büro mit Glaswänden."
+      en-GB: "A team celebrates with raised hands in a bright office with glass walls."
+      tr-TR: "Bir ekip cam duvarlı aydınlık bir ofiste elleri havada kutlama yapıyor."
+  - id: news-istanbul-office
+    file: news/news-istanbul-office.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-bridge-over-a-body-of-water-with-a-building-in-the-background-NYwMBnDAAlo
+    author: "reza hoque"
+    author_page: https://unsplash.com/@unsunghero
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Moschee am Ufer des Bosporus mit einer Hängebrücke im Hintergrund."
+      en-GB: "A mosque on the shore of the Bosphorus with a suspension bridge behind it."
+      tr-TR: "Boğaz kıyısında bir cami ve arkasında bir asma köprü."
+  - id: news-esg-report
+    file: news/news-esg-report.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/gray-concrete-building-covered-trees-dqXiw7nCb9Q
+    author: "Danist Soh"
+    author_page: https://unsplash.com/@danist07
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Gebäude mit begrünten Terrassen, auf denen Pflanzen über die Brüstungen wachsen."
+      en-GB: "A building with green terraces where plants grow over the balustrades."
+      tr-TR: "Teraslarından bitkiler sarkan yeşil bir bina."
+  - id: news-capital-markets-day
+    file: news/news-capital-markets-day.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/empty-theater-seats-with-a-central-aisle-and-stage-NwWVvPDlC2I
+    author: "ARTO SURAJ"
+    author_page: https://unsplash.com/@artosuraj
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein leerer Veranstaltungssaal mit ansteigenden Sitzreihen und einer Bühne."
+      en-GB: "An empty event hall with tiered rows of seats and a stage."
+      tr-TR: "Basamaklı koltuk sıraları ve sahnesi olan boş bir salon."
+  - id: office-frankfurt
+    file: offices/office-frankfurt.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/frankfurt-cityscape-with-skyscrapers-river-bridge-and-cloudy-sky-XTUbGv_2FdA
+    author: "Haonan Wei"
+    author_page: https://unsplash.com/@haonanwei
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Die Hochhäuser des Frankfurter Bankenviertels hinter dem Main und einer Brücke."
+      en-GB: "The towers of Frankfurt's financial district behind the River Main and a bridge."
+      tr-TR: "Frankfurt'un yüksek binaları, Main nehri ve bir köprünün arkasında yükseliyor."
+  - id: office-istanbul
+    file: offices/office-istanbul.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-city-next-to-a-body-of-water-tO0gb4QlVWg
+    author: "engin akyurt"
+    author_page: https://unsplash.com/@enginakyurt
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Hochhäuser des Istanbuler Geschäftsviertels hinter dem Bosporusufer."
+      en-GB: "High-rise towers of Istanbul's business district behind the Bosphorus shore."
+      tr-TR: "İstanbul'un iş merkezi gökdelenleri Boğaz kıyısının arkasında yükseliyor."
+  - id: office-london
+    file: offices/office-london.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/modern-skyscrapers-behind-historic-london-buildings-3fAQEsmSTaw
+    author: "Daniel Höhe"
+    author_page: https://unsplash.com/@beyondxphotography
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Moderne Hochhäuser der City of London hinter historischen Mauern und Bäumen."
+      en-GB: "Modern towers of the City of London rise behind historic walls and trees."
+      tr-TR: "Londra'nın modern gökdelenleri tarihi duvarların ve ağaçların arkasında yükseliyor."
+  - id: report-annual
+    file: reports/report-annual.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-building-with-wavy-lines-on-it-against-a-blue-sky-T5nXYXCf50I
+    author: "Maarten Deckers"
+    author_page: https://unsplash.com/@maartendeckers
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine geschwungene, silbrig geflochtene Fassade vor blauem Himmel."
+      en-GB: "A curved, silvery woven facade against a blue sky."
+      tr-TR: "Mavi gökyüzünün önünde kıvrımlı ve gümüş renkli bir bina cephesi."
+  - id: report-interim
+    file: reports/report-interim.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/architectural-photography-of-glass-building-T0iFfJw-rB0
+    author: "Christian Ladewig"
+    author_page: https://unsplash.com/@dozy_de
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Nahaufnahme einer hellblauen Glasfassade mit spiegelnden Scheiben."
+      en-GB: "Close-up of a pale blue glass facade with reflecting panes."
+      tr-TR: "Açık mavi bir cam cephenin yakın çekimi."
+  - id: report-esg
+    file: reports/report-esg.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/a-close-up-view-of-a-green-leaf-fdSJH2f7E8I
+    author: "Bence Balla-Schottner"
+    author_page: https://unsplash.com/@ballaschottner
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Nahaufnahme eines grünen Blattes mit feinen Blattadern."
+      en-GB: "Close-up of a green leaf with fine veins."
+      tr-TR: "İnce damarları görünen yeşil bir yaprağın yakın çekimi."
+  - id: report-presentation
+    file: reports/report-presentation.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/audience-watching-speaker-on-bright-screen--NXNaE9lu6w
+    author: "Kevin Gonzalez"
+    author_page: https://unsplash.com/@typegon
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Silhouetten eines Publikums vor einer hell leuchtenden Bühnenleinwand."
+      en-GB: "Silhouettes of an audience in front of a brightly lit stage screen."
+      tr-TR: "Parlak bir sahne perdesinin önünde dinleyicilerin siluetleri."
+  - id: resp-climate
+    file: responsibility/resp-climate.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/white-electic-windmill-pONBhDyOFoM
+    author: "Nicholas Doherty"
+    author_page: https://unsplash.com/@nrdoherty
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Windkraftanlagen stehen in ruhigem, blauem Meer bis zum Horizont."
+      en-GB: "Wind turbines stand in a calm blue sea as far as the horizon."
+      tr-TR: "Sakin ve mavi denizde ufka kadar rüzgâr türbinleri uzanıyor."
+  - id: resp-people
+    file: responsibility/resp-people.jpg
+    demo: true
+    crop: attention
+    page: https://unsplash.com/photos/man-presenting-to-colleagues-in-a-modern-office-meeting-room-TCZ12fCpFVw
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Ein Mann leitet eine Schulung vor Teilnehmenden an Tischen in einem hellen Raum."
+      en-GB: "A man leads a training session for participants seated at tables in a bright room."
+      tr-TR: "Bir adam aydınlık bir odada masalarda oturan kişilere eğitim veriyor."
+  - id: resp-community
+    file: responsibility/resp-community.jpg
+    demo: true
+    crop: centre
+    page: https://unsplash.com/photos/diverse-group-of-students-collaborating-around-a-laptop--X4Qx4_4iMU
+    author: "Vitaly Gariev"
+    author_page: https://unsplash.com/@silverkblack
+    licence: Unsplash License
+    downloaded: 2026-12-01
+    alt:
+      de-DE: "Eine Gruppe junger Studierender schaut gemeinsam lächelnd auf einen Laptop."
+      en-GB: "A group of young students smile as they look at a laptop together."
+      tr-TR: "Bir grup genç öğrenci gülümseyerek birlikte dizüstü bilgisayara bakıyor."

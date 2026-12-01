@@ -1,0 +1,288 @@
+id: contact
+type: page
+owner: holding-team
+image: head-contact
+sections:
+  - id: routes
+    type: paths
+    items:
+      - { id: route-investor, intent: investor, icon: chart }
+      - { id: route-founder, intent: founder, icon: compass }
+      - { id: route-press, intent: press, icon: doc }
+      - { id: route-careers, intent: careers, icon: people }
+  - { id: enquiry, type: form, form: contact }
+  - id: offices
+    type: offices
+    demo: true
+    items:
+      - { id: office-frankfurt, photo: office-frankfurt }
+      - { id: office-istanbul, photo: office-istanbul }
+      - { id: office-london, photo: office-london }
+  - id: direct
+    type: facts
+    demo: true
+  - id: questions
+    type: faq
+    items:
+      - { id: faq-reply }
+      - { id: faq-deck }
+      - { id: faq-confidential }
+      - { id: faq-focus }
+      - { id: faq-press-deadline }
+      - { id: faq-application }
+translations:
+  de-DE:
+    status: published
+    title: Sprechen Sie mit uns
+    summary: Ob Beteiligung, Presseanfrage oder Bewerbung, hier finden Sie den kürzesten Weg zu uns. Jede Nachricht liest ein Mensch, und jede erhält eine Antwort.
+    texts:
+      routes:
+        title: Was führt Sie zu uns?
+        text: Wählen Sie Ihr Anliegen. Das Formular weiter unten ist dann schon passend ausgefüllt.
+      route-investor:
+        title: Ich bin Investorin oder Investor
+        text: Fragen zu Berichten, Beteiligungen oder zur Hauptversammlung beantwortet Investor Relations.
+        cta: Frage an Investor Relations
+      route-founder:
+        title: Ich baue ein Softwareunternehmen
+        text: Erzählen Sie uns von Ihrem Vorhaben, gern bevor die erste Folie fertig ist.
+        cta: Gespräch anfragen
+      route-press:
+        title: Ich schreibe für die Presse
+        text: Interviews, Hintergründe und Bildmaterial vermittelt unsere Pressestelle.
+        cta: Presseanfrage stellen
+      route-careers:
+        title: Ich suche eine neue Aufgabe
+        text: Fragen zu offenen Stellen und zur Bewerbung beantwortet unser People-Team.
+        cta: Frage zur Karriere
+      enquiry:
+        title: Schreiben Sie uns
+        md: |
+          Hinter diesem Formular sitzt kein Automat. Jede Anfrage liest ein Mensch aus unserem Team, und Sie erhalten innerhalb von fünf Arbeitstagen eine persönliche Antwort, oft schon früher.
+
+          Je genauer Sie Ihr Anliegen beschreiben, desto schneller landet es bei der richtigen Person. Wie wir mit Ihren Angaben umgehen, lesen Sie in unserer [Datenschutzerklärung](/~page/privacy).
+      offices:
+        title: Unsere Büros
+        text: Drei Städte, ein Team. Besuche vereinbaren Sie bitte vorab.
+      office-frankfurt:
+        title: Frankfurt am Main
+        md: |
+          {{address}}
+
+          Telefon {{phone}}
+
+          Unser Hauptsitz liegt mitten im Finanzviertel, ein paar Schritte vom Main entfernt.
+      office-istanbul:
+        title: Istanbul
+        md: |
+          Örnek Caddesi 1, 34330 Levent, İstanbul
+
+          Telefon +90 212 123 45 67
+
+          Von hier aus begleitet unser Team die Portfoliounternehmen auf ihrem Weg zu Kunden in der Türkei.
+      office-london:
+        title: London
+        md: |
+          1 Example Street, London EC2A 1AA
+
+          Telefon +44 20 7946 0000
+
+          In London pflegen wir die Beziehungen zu Co-Investoren und Partnern im Vereinigten Königreich.
+      direct:
+        title: Direkte Kontakte
+        rows:
+          - [Allgemeine Anfragen, "{{email}}"]
+          - [Investor Relations, "{{ir_email}}"]
+          - [Presse, "{{press_email}}"]
+          - [Telefon, "{{phone}}"]
+      questions:
+        title: Häufige Fragen
+        text: Was Sie vor Ihrer Nachricht vielleicht wissen möchten.
+      faq-reply:
+        title: Wie schnell erhalte ich eine Antwort?
+        text: Innerhalb von fünf Arbeitstagen. Jede Anfrage liest ein Mensch, und wer Ihnen antwortet, nennt Ihnen seinen Namen.
+      faq-deck:
+        title: Kann ich eine Präsentation oder einen Businessplan mitschicken?
+        text: Das Formular nimmt keine Anhänge an. Fügen Sie einen Link in Ihre Nachricht ein oder schreiben Sie uns, dann nennen wir Ihnen einen sicheren Weg für vertrauliche Unterlagen.
+      faq-confidential:
+        title: Behandeln Sie meine Angaben vertraulich?
+        text: Ja. Was Sie uns über Ihr Unternehmen erzählen, bleibt bei den Menschen, die es für die Antwort brauchen. Nach einem ersten Gespräch unterzeichnen wir auf Wunsch eine Vertraulichkeitsvereinbarung.
+      faq-focus:
+        title: In welche Unternehmen investiert {{holding}}?
+        text: In Unternehmen, die offene Software für europäische Unternehmen bauen, mit einem Horizont von mehr als zwölf Jahren. Wenn Ihr Vorhaben nicht zu uns passt, sagen wir es Ihnen offen und nennen Ihnen den Grund.
+      faq-press-deadline:
+        title: Ich habe als Journalistin oder Journalist eine knappe Frist. Was tun?
+        text: Nennen Sie Ihre Frist in der Nachricht oder rufen Sie die Pressestelle direkt an. Kurzfristige Anfragen beantworten wir, so schnell es seriös möglich ist.
+      faq-application:
+        title: Kann ich mich über dieses Formular bewerben?
+        text: Am besten bewerben Sie sich direkt auf eine Stelle auf unserer Karriereseite. Für Initiativbewerbungen und Fragen zum Ablauf ist dieses Formular der richtige Ort.
+  en-GB:
+    status: published
+    title: Talk to us
+    summary: Whether it is an investment, a press enquiry or an application, here is the shortest way to reach us. A person reads every message, and every one is answered.
+    texts:
+      routes:
+        title: What brings you here?
+        text: Choose your topic, and the form below will already be filled in to match.
+      route-investor:
+        title: I am an investor
+        text: Investor relations will answer your questions on reports, holdings or the general meeting.
+        cta: Ask investor relations
+      route-founder:
+        title: I am building a software company
+        text: Tell us about your plans, ideally before the first slide is finished.
+        cta: Request a conversation
+      route-press:
+        title: I write for the press
+        text: Our press office arranges interviews, background briefings and images.
+        cta: Make a press enquiry
+      route-careers:
+        title: I am looking for a new role
+        text: Our people team answers questions on open positions and how to apply.
+        cta: Ask about careers
+      enquiry:
+        title: Write to us
+        md: |
+          There is no machine behind this form. A member of our team reads every enquiry, and you will receive a personal reply within five working days, often sooner.
+
+          The more precisely you describe your request, the faster it reaches the right person. Our [privacy notice](/~page/privacy) explains how we handle the details you give us.
+      offices:
+        title: Our offices
+        text: Three cities, one team. Please arrange visits in advance.
+      office-frankfurt:
+        title: Frankfurt am Main
+        md: |
+          {{address}}
+
+          Telephone {{phone}}
+
+          Our headquarters sits in the heart of the financial district, a short walk from the river Main.
+      office-istanbul:
+        title: Istanbul
+        md: |
+          Örnek Caddesi 1, 34330 Levent, İstanbul
+
+          Telephone +90 212 123 45 67
+
+          From here our team supports the portfolio companies on their way to customers across Türkiye.
+      office-london:
+        title: London
+        md: |
+          1 Example Street, London EC2A 1AA
+
+          Telephone +44 20 7946 0000
+
+          In London we look after our relationships with co-investors and partners in the United Kingdom.
+      direct:
+        title: Direct contacts
+        rows:
+          - [General enquiries, "{{email}}"]
+          - [Investor relations, "{{ir_email}}"]
+          - [Press, "{{press_email}}"]
+          - [Telephone, "{{phone}}"]
+      questions:
+        title: Frequently asked questions
+        text: What you may wish to know before you write.
+      faq-reply:
+        title: How quickly will I hear back?
+        text: Within five working days. A person reads every enquiry, and whoever replies will give you their name.
+      faq-deck:
+        title: Can I send a presentation or business plan?
+        text: The form does not accept attachments. Add a link to your message, or write to us and we will suggest a secure way to share confidential documents.
+      faq-confidential:
+        title: Will you treat my information confidentially?
+        text: Yes. What you tell us about your company stays with the people who need it to reply. After a first conversation we are happy to sign a non-disclosure agreement.
+      faq-focus:
+        title: What kind of companies does {{holding}} invest in?
+        text: Companies building open software for European businesses, over a horizon of more than twelve years. If your plans are not a fit, we will tell you so plainly and explain why.
+      faq-press-deadline:
+        title: I am a journalist on a tight deadline. What should I do?
+        text: Mention your deadline in the message or call the press office directly. We answer urgent enquiries as quickly as we responsibly can.
+      faq-application:
+        title: Can I apply for a job through this form?
+        text: It is best to apply directly for a position on our careers page. For speculative applications and questions about the process, this form is the right place.
+  tr-TR:
+    status: published
+    title: Bizimle konuşun
+    summary: Yatırım, basın talebi ya da iş başvurusu için bize en kısa yoldan buradan ulaşırsınız. Her mesajı bir insan okur ve her mesaj yanıt alır.
+    texts:
+      routes:
+        title: Sizi buraya ne getirdi?
+        text: Konunuzu seçin. Aşağıdaki form konunuza göre doldurulmuş olarak açılır.
+      route-investor:
+        title: Yatırımcıyım
+        text: Raporlar, yatırımlar ya da genel kurul hakkındaki sorularınızı yatırımcı ilişkileri ekibi yanıtlar.
+        cta: Yatırımcı ilişkilerine sorun
+      route-founder:
+        title: Bir yazılım şirketi kuruyorum
+        text: Planınızı bize anlatın. İlk sunum sayfası hazır olmadan da yazabilirsiniz.
+        cta: Görüşme isteyin
+      route-press:
+        title: Basın için yazıyorum
+        text: Röportaj, arka plan bilgisi ve görsel taleplerinizi basın ofisimiz karşılar.
+        cta: Basın talebi gönderin
+      route-careers:
+        title: Yeni bir görev arıyorum
+        text: Açık pozisyonlar ve başvuru süreci hakkındaki sorularınızı insan kaynakları ekibimiz yanıtlar.
+        cta: Kariyer sorusu sorun
+      enquiry:
+        title: Bize yazın
+        md: |
+          Bu formun arkasında bir makine yok. Her talebi ekibimizden bir kişi okur. Beş iş günü içinde size kişisel bir yanıt veririz. Çoğu zaman yanıtımız daha erken gelir.
+
+          Talebinizi ne kadar ayrıntılı anlatırsanız, talebiniz doğru kişiye o kadar hızlı ulaşır. Bilgilerinizi nasıl kullandığımızı [gizlilik bildirimimizde](/~page/privacy) okuyabilirsiniz.
+      offices:
+        title: Ofislerimiz
+        text: Üç şehir, tek ekip. Ziyaret etmek isterseniz lütfen önceden randevu alın.
+      office-frankfurt:
+        title: Frankfurt am Main
+        md: |
+          {{address}}
+
+          Telefon {{phone}}
+
+          Merkezimiz finans bölgesinin tam ortasında, Main nehrine birkaç adım uzaklıkta.
+      office-istanbul:
+        title: İstanbul
+        md: |
+          Örnek Caddesi 1, 34330 Levent, İstanbul
+
+          Telefon +90 212 123 45 67
+
+          Ekibimiz buradan portföy şirketlerine Türkiye'deki müşterilere ulaşma yolunda eşlik ediyor.
+      office-london:
+        title: Londra
+        md: |
+          1 Example Street, London EC2A 1AA
+
+          Telefon +44 20 7946 0000
+
+          Londra'da Birleşik Krallık'taki ortak yatırımcılarla ve iş ortaklarıyla ilişkilerimizi sürdürüyoruz.
+      direct:
+        title: Doğrudan iletişim
+        rows:
+          - [Genel talepler, "{{email}}"]
+          - [Yatırımcı ilişkileri, "{{ir_email}}"]
+          - [Basın, "{{press_email}}"]
+          - [Telefon, "{{phone}}"]
+      questions:
+        title: Sık sorulan sorular
+        text: Bize yazmadan önce bilmek isteyebileceğiniz konular.
+      faq-reply:
+        title: Ne kadar sürede yanıt alırım?
+        text: Beş iş günü içinde yanıt alırsınız. Her talebi bir insan okur. Size yanıt veren kişi adını da yazar.
+      faq-deck:
+        title: Sunum ya da iş planı gönderebilir miyim?
+        text: Form ek dosya kabul etmiyor. Mesajınıza bir bağlantı ekleyebilirsiniz. Gizli belgeler için bize yazın, size güvenli bir paylaşım yolu öneririz.
+      faq-confidential:
+        title: Bilgilerimi gizli tutuyor musunuz?
+        text: Evet. Şirketiniz hakkında anlattıklarınızı yalnızca yanıt için bu bilgilere ihtiyaç duyan kişiler görür. İlk görüşmeden sonra isterseniz bir gizlilik sözleşmesi imzalarız.
+      faq-focus:
+        title: "{{holding}} hangi şirketlere yatırım yapar?"
+        text: "{{holding}}, Avrupa'daki şirketler için açık yazılım geliştiren şirketlere yatırım yapar. Yatırım ufku on iki yılı aşar. Planınız bize uymuyorsa bunu açıkça söyler ve nedenini de açıklarız."
+      faq-press-deadline:
+        title: Gazeteciyim ve teslim sürem kısa. Ne yapmalıyım?
+        text: Teslim tarihinizi mesajınıza yazın ya da basın ofisini doğrudan arayın. Acil talepleri, özenden ödün vermeden olabildiğince hızlı yanıtlarız.
+      faq-application:
+        title: Bu formla iş başvurusu yapabilir miyim?
+        text: En iyisi, kariyer sayfamızdaki ilana doğrudan başvurmanızdır. Açık başvurular ve başvuru süreciyle ilgili sorular için bu form doğru yerdir.

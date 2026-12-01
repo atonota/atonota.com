@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  title: string;
+  tone?: 'accent' | 'neutral';
+  icon?: 'info' | 'draft' | 'shield';
+}
+const { title, tone = 'accent', icon = 'info' } = Astro.props;
+---
+<div class={`notice${tone === 'neutral' ? ' notice-neutral' : ''}`}>
+  <Icon name={icon} />
+  <div class="stack text">
+    <p class="notice-title">{title}</p>
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,101 @@
+id: presentation-company-2026
+type: report
+owner: investor-relations
+demo: true
+kind: presentation
+date: 2026-12-01
+image: head-presentations
+pages: 24
+highlights:
+  - { id: hl-companies, value: 2 }
+  - { id: hl-committed, value: 48, unit: eur_m }
+  - { id: hl-invested, value: 21.5, unit: eur_m }
+  - { id: hl-people, value: 64 }
+translations:
+  de-DE:
+    status: published
+    title: Unternehmenspräsentation 2026
+    slug: unternehmenspraesentation-2026
+    summary: "{{holding}} in 24 Folien. Wer wir sind, woran wir glauben, warum {{corecore}} und {{idpass}} zusammengehören und wie man mit uns investiert."
+    period: Unternehmenspräsentation, Stand Dezember 2026
+    body: |
+      Manche Menschen haben zwanzig Minuten und eine einzige Frage: Was ist {{holding}}, und warum sollte mich das interessieren? Für sie ist diese Präsentation geschrieben. Sie ersetzt keinen Geschäftsbericht, aber sie erzählt die Geschichte in der Reihenfolge, in der wir sie selbst am Tisch erzählen würden.
+
+      Zuerst die Überzeugungen: Offenheit als Wettbewerbsvorteil, europäische Daten in Europa, Geduld als Strategie und Sicherheit, die bei der Anmeldung beginnt. Dann das Portfolio. {{corecore}} baut das offene SaaS-SDK, {{idpass}} schützt den Zugang, seit November 2026 ebenfalls mit {{holding}} als Mehrheitsaktionär. Was das eine baut, schützt das andere.
+
+      Zum Schluss zeigen wir, wie die Holding geführt wird, wem sie gehört und wie künftige Co-Investoren mit uns ins Gespräch kommen. Die Zahlen auf den Folien sind ungeprüft und geben den Stand vom 30. September 2026 wieder, ergänzt um die Beteiligung an {{idpass}}.
+    contents:
+      - Wer wir sind
+      - Vier Überzeugungen
+      - "{{corecore}}"
+      - "{{idpass}}"
+      - Was das eine baut, schützt das andere
+      - Unternehmensführung und Aktionärskreis
+      - Mit uns investieren
+    texts:
+      hl-companies:
+        title: Portfoliounternehmen
+      hl-committed:
+        title: zugesagtes Kapital
+      hl-invested:
+        title: investiert
+      hl-people:
+        title: Menschen im Portfolio
+  en-GB:
+    status: published
+    title: Company presentation 2026
+    slug: company-presentation-2026
+    summary: "{{holding}} in 24 slides. Who we are, what we believe, why {{corecore}} and {{idpass}} belong together and how to invest alongside us."
+    period: Company presentation, as at December 2026
+    body: |
+      Some people have twenty minutes and a single question: what is {{holding}}, and why should I care? This presentation is written for them. It does not replace an annual report, but it tells the story in the order in which we would tell it ourselves across a table.
+
+      First the convictions: openness as a competitive advantage, European data kept in Europe, patience as a strategy and security that begins at sign-in. Then the portfolio. {{corecore}} builds the open SaaS SDK and {{idpass}} guards the way in, since November 2026 also with {{holding}} as majority shareholder. What the one builds, the other protects.
+
+      Finally we show how the holding is governed, who owns it and how prospective co-investors can open a conversation with us. The figures on the slides are unaudited and reflect the position at 30 September 2026, supplemented by the investment in {{idpass}}.
+    contents:
+      - Who we are
+      - Four convictions
+      - "{{corecore}}"
+      - "{{idpass}}"
+      - What the one builds, the other protects
+      - Governance and shareholders
+      - Investing with us
+    texts:
+      hl-companies:
+        title: portfolio companies
+      hl-committed:
+        title: committed capital
+      hl-invested:
+        title: invested
+      hl-people:
+        title: people across the portfolio
+  tr-TR:
+    status: published
+    title: 2026 şirket sunumu
+    slug: sirket-sunumu-2026
+    summary: "24 sayfada {{holding}}. Kim olduğumuz, neye inandığımız, {{corecore}} ile {{idpass}}'in neden birbirine ait olduğu ve bizimle nasıl yatırım yapılacağı."
+    period: Şirket sunumu, Aralık 2026 itibarıyla
+    body: |
+      Bazı insanların yirmi dakikası ve tek bir sorusu vardır: {{holding}} nedir ve bu beni neden ilgilendirmeli? Bu sunum onlar için yazıldı. Bir faaliyet raporunun yerini tutmaz, ama hikâyeyi bir masada bizzat anlatacağımız sırayla anlatır.
+
+      Önce inançlarımız geliyor. Rekabet üstünlüğü olarak açıklık, Avrupa'da kalan Avrupa verisi, bir strateji olarak sabır ve girişte başlayan güvenlik. Ardından portföy. {{corecore}} açık SaaS SDK'yı inşa ediyor, {{idpass}} ise kapıyı koruyor. Kasım 2026'dan bu yana {{idpass}}'in de çoğunluk pay sahibi {{holding}}. Birinin inşa ettiğini öteki korur.
+
+      Son olarak holdingin nasıl yönetildiğini, kime ait olduğunu ve olası ortak yatırımcıların bizimle nasıl görüşme başlatabileceğini gösteriyoruz. Sayfalardaki rakamlar denetlenmemiştir. 30 Eylül 2026 itibarıyla durumu yansıtır ve {{idpass}} yatırımıyla tamamlanmıştır.
+    contents:
+      - Biz kimiz
+      - Dört inanç
+      - "{{corecore}}"
+      - "{{idpass}}"
+      - Birinin inşa ettiğini öteki korur
+      - Kurumsal yönetim ve ortaklık yapısı
+      - Bizimle yatırım yapmak
+    texts:
+      hl-companies:
+        title: portföy şirketi
+      hl-committed:
+        title: taahhüt edilen sermaye
+      hl-invested:
+        title: yatırıma dönüştü
+      hl-people:
+        title: portföydeki çalışan sayısı

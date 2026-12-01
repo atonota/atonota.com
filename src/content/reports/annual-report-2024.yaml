@@ -1,0 +1,113 @@
+id: annual-report-2024
+type: report
+owner: investor-relations
+demo: true
+kind: annual
+date: 2025-04-25
+image: news-annual-report
+pages: 84
+highlights:
+  - { id: hl-committed, value: 32, unit: eur_m }
+  - { id: hl-nav, value: 31.6, unit: eur_m }
+  - { id: hl-reviewed, value: 41 }
+  - { id: hl-team, value: 6 }
+translations:
+  de-DE:
+    status: published
+    title: Geschäftsbericht 2024
+    slug: geschaeftsbericht-2024
+    summary: Der erste Bericht der {{holding}} über ein Rumpfgeschäftsjahr ohne Beteiligung, aber mit 41 geprüften Unternehmen und einer These, die standhielt.
+    period: Rumpfgeschäftsjahr 2024
+    body: |
+      Liebe Aktionärinnen und Aktionäre,
+
+      ein erster Geschäftsbericht ohne eine einzige Beteiligung mag Sie überraschen. Uns hat er Mut gemacht. 2024 haben wir {{holding}} gegründet, 32 Mio. Euro an Kapitalzusagen eingesammelt und ein Team aus sechs Menschen aufgebaut. Dann haben wir uns 41 Unternehmen genau angesehen, und 41 Mal Nein gesagt.
+
+      Das klingt strenger, als es gemeint war. Viele dieser Unternehmen waren gut, nur passten sie nicht zu einer Holding, die offene Software für Jahrzehnte begleiten will. Mit jedem Nein wurde unsere These schärfer: Wir suchen Software, deren Code man lesen darf, deren Daten in Europa bleiben und deren Gründer kein Interesse an einem schnellen Verkauf haben.
+
+      Nach dem Stichtag hat sich die Geduld ausgezahlt. Im März 2025 haben wir uns an {{corecore}} beteiligt, einem offenen SaaS-SDK auf Basis von Frappe. Darüber berichten wir ausführlich im nächsten Jahr. Der Nettoinventarwert lag zum 31. Dezember 2024 bei 31,6 Mio. Euro, im Wesentlichen eingezahltes Kapital abzüglich der Gründungskosten.
+
+      Die Gründer von {{holding}}, im Namen des Vorstands
+    contents:
+      - Brief der Gründer
+      - Warum es {{holding}} gibt
+      - Unsere Investmentthese
+      - Aufbau der Organisation
+      - Ereignisse nach dem Stichtag
+      - Jahresabschluss für das Rumpfgeschäftsjahr
+      - Bestätigungsvermerk des Abschlussprüfers
+    texts:
+      hl-committed:
+        title: Kapitalzusagen zum Jahresende
+      hl-nav:
+        title: Nettoinventarwert zum 31. Dezember 2024
+      hl-reviewed:
+        title: geprüfte Unternehmen
+      hl-team:
+        title: Menschen im Team der Holding
+  en-GB:
+    status: published
+    title: Annual report 2024
+    slug: annual-report-2024
+    summary: The first report of {{holding}}, covering a short financial year without an investment, but with 41 companies reviewed and a thesis that held firm.
+    period: Short financial year 2024
+    body: |
+      Dear shareholders,
+
+      a first annual report without a single investment may surprise you. It encouraged us. In 2024 we founded {{holding}}, raised EUR 32 million in capital commitments and built a team of six. Then we took a close look at 41 companies, and said no 41 times.
+
+      That sounds sterner than it was meant. Many of those companies were good. They simply did not suit a holding that wants to accompany open software for decades. With every no our thesis grew sharper: we are looking for software whose code may be read, whose data stays in Europe and whose founders have no interest in a quick sale.
+
+      After the balance sheet date, patience paid off. In March 2025 we invested in {{corecore}}, an open SaaS SDK built on Frappe. We will report on it in detail next year. Net asset value stood at EUR 31.6 million at 31 December 2024, essentially paid-in capital less formation costs.
+
+      The founders of {{holding}}, on behalf of the Executive Board
+    contents:
+      - Letter from the founders
+      - Why {{holding}} exists
+      - Our investment thesis
+      - Building the organisation
+      - Events after the balance sheet date
+      - Financial statements for the short financial year
+      - Independent auditor's report
+    texts:
+      hl-committed:
+        title: capital commitments at year end
+      hl-nav:
+        title: net asset value at 31 December 2024
+      hl-reviewed:
+        title: companies reviewed
+      hl-team:
+        title: people on the holding team
+  tr-TR:
+    status: published
+    title: 2024 faaliyet raporu
+    slug: faaliyet-raporu-2024
+    summary: "{{holding}}'nın ilk raporu. Yatırımsız geçen kısa bir hesap dönemi, ama incelenen 41 şirket ve ayakta kalmayı başaran bir tez."
+    period: 2024 kısa hesap dönemi
+    body: |
+      Değerli pay sahiplerimiz,
+
+      tek bir yatırım içermeyen ilk faaliyet raporu sizi şaşırtabilir. Bize ise cesaret verdi. 2024'te {{holding}}'yı kurduk, 32 milyon Euro sermaye taahhüdü topladık ve altı kişilik bir ekip oluşturduk. Ardından 41 şirketi yakından inceledik ve 41 kez hayır dedik.
+
+      Bu, kastettiğimizden daha sert görünüyor. Bu şirketlerin çoğu iyiydi. Yalnızca açık yazılıma on yıllar boyunca eşlik etmek isteyen bir holdinge uymuyorlardı. Her hayırla tezimiz biraz daha keskinleşti. Kodu okunabilen, verisi Avrupa'da kalan ve kurucuları hızlı bir satışla ilgilenmeyen yazılımlar arıyoruz.
+
+      Bilanço gününden sonra sabrımız karşılığını buldu. Mart 2025'te Frappe tabanlı açık bir SaaS SDK olan {{corecore}}'a ortak olduk. Bu yatırımı gelecek yılın raporunda ayrıntılı olarak anlatacağız. Net aktif değer 31 Aralık 2024 itibarıyla 31,6 milyon Euro idi. Bu tutar büyük ölçüde ödenmiş sermayeden kuruluş giderlerinin düşülmesiyle oluşuyor.
+
+      {{holding}}'nın kurucuları, İcra Kurulu adına
+    contents:
+      - Kurucuların mektubu
+      - "{{holding}} neden var"
+      - Yatırım tezimiz
+      - Organizasyonun kuruluşu
+      - Bilanço gününden sonraki olaylar
+      - Kısa hesap dönemi finansal tabloları
+      - Bağımsız denetçi raporu
+    texts:
+      hl-committed:
+        title: yıl sonu itibarıyla sermaye taahhüdü
+      hl-nav:
+        title: 31 Aralık 2024 itibarıyla net aktif değer
+      hl-reviewed:
+        title: incelenen şirket
+      hl-team:
+        title: holding ekibindeki kişi sayısı

@@ -1,0 +1,75 @@
+id: corecore-open-source
+type: news_item
+owner: communications
+demo: true
+kind: press
+date: 2025-11-18
+image: news-corecore-launch
+company_ids: [corecore]
+translations:
+  de-DE:
+    status: published
+    title: "{{corecore}} veröffentlicht sein SDK unter der MIT-Lizenz"
+    slug: corecore-sdk-unter-mit-lizenz
+    summary: "{{corecore}} legt den Code seines SaaS-SDK offen. Jede Zeile steht unter der MIT-Lizenz und darf gelesen, geändert und weitergegeben werden."
+    location: Frankfurt am Main
+    body: |
+      **Frankfurt am Main, 18. November 2025.** {{corecore}}, das erste Portfoliounternehmen der {{holding}}, hat den Code seines SaaS-SDK veröffentlicht. Der eigene Code von {{corecore}} steht unter der MIT-Lizenz. Jede Entwicklerin und jeder Entwickler darf ihn lesen, verändern, in eigene Produkte einbauen und weitergeben. Der Quellcode liegt öffentlich unter {{github}}/corecore.
+
+      Ein SDK ist ein Werkzeugkasten, mit dem Entwicklerinnen und Entwickler ihre eigene Software bauen. Der Werkzeugkasten von {{corecore}} ruht auf Frappe, einem bewährten Framework für Geschäftsanwendungen. Jeder Mandant erhält eine eigene Frappe-Site mit eigener Datenbank, sodass die Daten verschiedener Kunden sauber getrennt bleiben. Sites, Tarife und Rechnungen verwaltet Press. Die Server stehen bei Hetzner in Deutschland.
+
+      Darüber liegt ein vollständig entkoppeltes Panel, eine eigene React-Anwendung, die nur über die Programmierschnittstelle mit dem Backend spricht. Listen und Formulare baut es aus den Definitionen der Datenmodelle selbst. Die Anmeldung läuft über OIDC, den offenen Standard, mit dem Anwendungen eine Anmeldung prüfen. Welcher Anbieter dahintersteht, kann jedes Unternehmen selbst entscheiden.
+
+      > „Wir hätten unseren Code auch hinter Schloss und Riegel halten können. Aber Unternehmen vertrauen keiner Software, in die sie nicht hineinschauen dürfen. Mit der MIT-Lizenz geben wir ihnen den Schlüssel gleich mit.“ Selim Aydemir, CEO von {{corecore}}
+
+      Zum SDK gehört ein KI-Assistent, der Handlungen vorschlägt, aber erst ausführt, wenn ein Mensch zugestimmt hat. Jede dieser Handlungen wird protokolliert. Als erste Anwendung auf dem Fundament entsteht HRMS TR, eine Personalsoftware für die Türkei. {{corecore}} ist noch in der Entwicklung und nicht live. Anmeldungen und Zahlungen sind noch nicht möglich. Bausteine Dritter, etwa ERPNext oder Frappe HRMS, behalten ihre eigenen Lizenzen.
+
+      Für {{holding}} ist die Veröffentlichung die Probe aufs Exempel ihrer Investmentthese. „Wir haben immer gesagt, dass Offenheit ein Wettbewerbsvorteil ist“, sagt Dr. Helena Vossberg, Vorsitzende des Vorstands der {{holding}}. „Heute zeigt {{corecore}}, dass wir es ernst gemeint haben.“ Mehr über das Unternehmen lesen Sie im [Porträt von {{corecore}}](/~portfolio/corecore) und auf {{corecore_dev}}.
+
+      ### Über AtonotA
+
+      {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehört {{corecore}}.
+  en-GB:
+    status: published
+    title: "{{corecore}} publishes its SDK under the MIT licence"
+    slug: corecore-sdk-released-under-mit-licence
+    summary: "{{corecore}} opens the code of its SaaS SDK. Every line is published under the MIT licence and may be read, changed and passed on by anyone."
+    location: Frankfurt am Main
+    body: |
+      **Frankfurt am Main, 18 November 2025.** {{corecore}}, the first portfolio company of {{holding}}, has published the code of its SaaS SDK. The code {{corecore}} writes is released under the MIT licence. Any developer may read it, change it, build it into their own products and pass it on. The source code is publicly available at {{github}}/corecore.
+
+      An SDK is a toolkit that developers use to build their own software. The {{corecore}} toolkit rests on Frappe, a proven framework for business applications. Each tenant receives its own Frappe site with its own database, so that different customers' data stay neatly apart. Press manages the sites, plans and invoices. The servers are hosted by Hetzner in Germany.
+
+      On top sits a fully headless panel: a separate React application that talks to the backend only through the programming interface. It builds lists and forms from the definitions of the data models themselves. Sign-in runs over OIDC, the open standard by which applications verify a sign-in. Each company can decide for itself which provider stands behind it.
+
+      > "We could have kept our code under lock and key. But companies do not trust software they are not allowed to look inside. With the MIT licence, we hand them the key as well." Selim Aydemir, CEO of {{corecore}}
+
+      The SDK includes an AI assistant that proposes actions but carries them out only once a person has approved. Every one of those actions is logged. HRMS TR, HR software for Türkiye, is taking shape as the first application on the foundation. {{corecore}} is still in development and not live. Sign-ups and payments are not yet possible. Third-party components, such as ERPNext or Frappe HRMS, keep their own licences.
+
+      For {{holding}}, the release puts its investment thesis to the test. "We have always said that openness is a competitive advantage," says Dr Helena Vossberg, Chief Executive Officer of {{holding}}. "Today {{corecore}} shows that we meant it." You can read more in our [profile of {{corecore}}](/~portfolio/corecore) and at {{corecore_dev}}.
+
+      ### About AtonotA
+
+      {{holding}} is an independent holding company for open European business software, headquartered in Frankfurt am Main. It invests patient capital, over a horizon of more than twelve years, in companies built on open source, European data sovereignty and secure identity. Its portfolio comprises {{corecore}}.
+  tr-TR:
+    status: published
+    title: "{{corecore}}, SDK'sını MIT lisansıyla yayımladı"
+    slug: corecore-sdk-mit-lisansiyla-yayimlandi
+    summary: "{{corecore}}, SaaS SDK'sının kodunu açtı. Her satır MIT lisansıyla yayımlanıyor. Herkes kodu okuyabilir, değiştirebilir ve paylaşabilir."
+    location: Frankfurt am Main
+    body: |
+      **Frankfurt am Main, 18 Kasım 2025.** {{holding}}'nın ilk portföy şirketi {{corecore}}, SaaS SDK'sının kodunu yayımladı. {{corecore}}'un kendi kodu MIT lisansıyla yayımlanıyor. Her geliştirici bu kodu okuyabilir, değiştirebilir, kendi ürünlerine ekleyebilir ve başkalarıyla paylaşabilir. Kaynak kod {{github}}/corecore adresinde herkese açık.
+
+      SDK, geliştiricilerin kendi yazılımlarını kurmak için kullandığı bir araç takımıdır. {{corecore}}'un araç takımı, iş uygulamaları için kendini kanıtlamış bir çatı olan Frappe üzerine kurulu. Her müşteri kendi Frappe sitesini ve kendi veritabanını alıyor. Böylece farklı müşterilerin verileri birbirinden temiz biçimde ayrı kalıyor. Siteleri, planları ve faturaları Press yönetiyor. Sunucular Almanya'da, Hetzner'de duruyor.
+
+      Bunun üzerinde tamamen bağımsız bir panel yer alıyor. Panel ayrı bir React uygulaması ve arka uçla yalnızca programlama arayüzü üzerinden konuşuyor. Listeleri ve formları, veri modellerinin tanımlarından kendisi oluşturuyor. Giriş, OIDC üzerinden yapılıyor. OIDC, uygulamaların girişi doğrulamak için kullandığı açık standarttır. Arkasında hangi sağlayıcının duracağına her şirket kendisi karar verebiliyor.
+
+      > “Kodumuzu kilit altında da tutabilirdik. Ama şirketler, içine bakamadıkları yazılıma güvenmez. MIT lisansıyla onlara anahtarı da veriyoruz.” Selim Aydemir, {{corecore}} CEO'su
+
+      SDK'nın içinde bir yapay zekâ asistanı da var. Asistan işlemler önerir. Bir işlemi ancak bir insan onay verdikten sonra yürütür. Bu işlemlerin her biri kayda geçer. Bu temel üzerindeki ilk uygulama olarak HRMS TR şekilleniyor. HRMS TR, Türkiye için bir insan kaynakları yazılımı. {{corecore}} hâlâ geliştirme aşamasında ve canlıda değil. Henüz kayıt olunamıyor ve ödeme yapılamıyor. ERPNext ya da Frappe HRMS gibi üçüncü taraf parçalar kendi lisanslarını koruyor.
+
+      {{holding}} için bu yayın, yatırım tezinin sınandığı an. {{holding}} CEO'su Dr. Helena Vossberg şöyle diyor: “Açıklığın bir rekabet avantajı olduğunu hep söyledik. {{corecore}} bugün bunu ciddi olarak söylediğimizi gösteriyor.” Şirketi [{{corecore}} tanıtım sayfasında](/~portfolio/corecore) ve {{corecore_dev}} adresinde daha yakından tanıyabilirsiniz.
+
+      ### AtonotA hakkında
+
+      {{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Merkezi Frankfurt am Main kentindedir. Holding, on iki yılı aşan bir ufukla ve sabırlı sermayeyle yatırım yapar. Açık kaynak koda, Avrupa veri egemenliğine ve güvenli kimliğe dayanan şirketleri destekler. Portföyünde {{corecore}} bulunur.

@@ -1,0 +1,70 @@
+---
+// Human sitemap: the published pages of the current locale in clear groups, each with a heading,
+// a one-sentence description and a page count. Detail records follow their listing page.
+// Compact multi-column layout on wide screens, one column at 320 px. Generated, never hand-listed.
+import { SITEMAP_GROUPS, registryLabel, DETAIL_TEMPLATES } from '../lib/registry.mjs';
+import { sortByText } from '../i18n/index.mjs';
+
+interface Props {
+  ctx: any;
+  record: any;
+}
+const { ctx, record } = Astro.props;
+const { locale, routes } = ctx;
+const texts = ctx.tr(record).texts ?? {};
+const mine = routes.filter((r: any) => r.locale === locale && r.indexable);
+const childTemplate = (id: string) => Object.entries(DETAIL_TEMPLATES).find(([, t]: any) => t.parent === id)?.[0];
+const groups = SITEMAP_GROUPS.map((g) => {
+  const pages = g.pages
+    .map((id) => {
+      const page = mine.find((r: any) => r.kind === 'page' && r.id === id);
+      if (!page) return null;
+      const tpl = childTemplate(id);
+      const children = tpl
+        ? sortByText(locale, mine.filter((r: any) => r.kind === 'detail' && r.collection === tpl), (r: any) => r.record.translations[locale].title)
+        : [];
+      return {
+        label: registryLabel(id, locale),
+        href: page.path,
+        summary: page.record.translations[locale].summary,
+        children: children.map((c: any) => ({ label: c.record.translations[locale].title, href: c.path })),
+      };
+    })
+    .filter(Boolean) as any[];
+  const count = pages.reduce((n: number, p: any) => n + 1 + p.children.length, 0);
+  return { id: g.id, title: texts[`group-${g.id}`]?.title ?? g.id, text: texts[`group-${g.id}`]?.text, pages, count };
+}).filter((g) => g.pages.length);
+const total = groups.reduce((n, g) => n + g.count, 0);
+---
+<div class="section">
+  <div class="wrap">
+    <p class="sitemap-total">{ctx.tp('sitemap.total', total)}</p>
+    <div class="sitemap-grid">
+      {
+        groups.map((g) => (
+          <nav class="sitemap-group" aria-labelledby={`sitemap-${g.id}`}>
+            <div class="sitemap-group-head">
+              <h2 id={`sitemap-${g.id}`}>{g.title}</h2>
+              <p class="sitemap-count">{ctx.tp('sitemap.count', g.count)}</p>
+            </div>
+            {g.text && <p class="sitemap-text">{g.text}</p>}
+            <ul class="sitemap-list" role="list">
+              {g.pages.map((p: any) => (
+                <li>
+                  <a class="map-link" href={p.href}>{p.label}</a>
+                  {p.children.length > 0 && (
+                    <ul class="sitemap-children" role="list">
+                      {p.children.map((c: any) => (
+                        <li><a class="map-link map-child" href={c.href}>{c.label}</a></li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+  </div>
+</div>

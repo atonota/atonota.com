@@ -1,0 +1,12 @@
+---
+import Notice from './Notice.astro';
+import DateText from './DateText.astro';
+import { site } from '../site.config.mjs';
+interface Props {
+  ctx: any;
+}
+const { ctx } = Astro.props;
+---
+<Notice title={ctx.t('notice.draftLegalTitle')} icon="draft">
+  <p><DateText ctx={ctx} key="notice.draftLegalText" iso={site.asOf} /></p>
+</Notice>

@@ -1,0 +1,187 @@
+// Search engine and metadata helpers shared by the layout (src/components/SeoHead.astro), the
+// machine-readable endpoints and the tests. Pure functions: every value comes from the same records
+// and messages as the visible page. No ratings or reviews are ever produced.
+
+/**
+ * Robots meta value for a page. While the site-wide switch (SEARCH_INDEXING in site.config.mjs) is
+ * false, every page says "noindex, nofollow". Once it is true, only pages that are never indexed
+ * (the thank-you page, the root redirect and the 404 page) say "noindex"; the others allow large
+ * image previews.
+ */
+export function robotsContent({ indexing, noindex }) {
+  if (!indexing) return 'noindex, nofollow';
+  // Large image previews are allowed only once the pages may be indexed.
+  return noindex ? 'noindex' : 'max-image-preview:large';
+}
+
+/**
+ * Meta description from the page summary: at most 160 characters (Bing and Google show about that
+ * much). A longer summary is cut after its last whole sentence that fits, else at a word, with "…".
+ */
+export function metaDescription(text, max = 160) {
+  const s = String(text).replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const head = s.slice(0, max);
+  const sentence = head.match(/^(.*[.!?])\s/)?.[1];
+  if (sentence && sentence.length >= 70) return sentence;
+  return `${head.slice(0, head.lastIndexOf(' ', max - 1)).replace(/[,:]$/, '')}…`;
+}
+
+/** Plain text from rendered HTML (for descriptions inside structured data). */
+export function plainText(html = '') {
+  return String(html)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** WebPage subtype for a registry page id. */
+export function pageType(id) {
+  if (['about', 'leadership'].includes(id)) return 'AboutPage';
+  if (id === 'contact') return 'ContactPage';
+  if (['portfolio', 'news', 'careers', 'reports', 'presentations'].includes(id)) return 'CollectionPage';
+  return 'WebPage';
+}
+
+/**
+ * Dublin Core and DCMI Terms meta tags for one page: [[name, content], ...].
+ * @param {{ title: string, description: string, creator: string, subject: string[], date: string,
+ *   url: string, locale: string, rights: string, modified?: string }} page
+ */
+export function dublinCore(page) {
+  const tags = [
+    ['DC.title', page.title],
+    ['DC.description', page.description],
+    ['DC.creator', page.creator],
+    ['DC.publisher', page.creator],
+    ['DC.subject', page.subject.filter(Boolean).join(', ')],
+    ['DC.date', page.date],
+    ['DC.type', 'Text'],
+    ['DC.format', 'text/html'],
+    ['DC.identifier', page.url],
+    ['DC.language', page.locale],
+    ['DC.rights', page.rights],
+  ];
+  if (page.modified) tags.push(['DCTERMS.modified', page.modified]);
+  return tags;
+}
+
+/**
+ * The schema.org graph of one page.
+ * @param {object} p
+ * @param {string} p.siteUrl     origin and base, no trailing slash ("https://corecore.dev")
+ * @param {string} p.url         absolute address of this page
+ * @param {string} p.locale      "de-DE" ...
+ * @param {string} p.name        page title
+ * @param {string} p.description page summary
+ * @param {{ name: string, legalName?: string, logo: string, sameAs: string[] }} p.org
+ * @param {string} p.siteName
+ * @param {string} p.pageType    WebPage, AboutPage, ContactPage or CollectionPage
+ * @param {{ name: string, url: string }[]} p.breadcrumbs  home first, this page last
+ * @param {string} [p.image]     absolute image address
+ * @param {string} [p.modified]  ISO date
+ * @param {object} [p.main]      the record this page is about: { type, ... } (see below)
+ * @param {{ q: string, a: string }[]} [p.faq]
+ */
+export function jsonLdGraph(p) {
+  const orgId = `${p.siteUrl}/#organization`;
+  const siteId = `${p.siteUrl}/#website`;
+  const pageId = `${p.url}#webpage`;
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: p.org.name,
+      ...(p.org.legalName ? { legalName: p.org.legalName } : {}),
+      url: `${p.siteUrl}/`,
+      logo: { '@type': 'ImageObject', url: p.org.logo, width: 512, height: 512 },
+      ...(p.org.sameAs.length ? { sameAs: p.org.sameAs } : {}),
+    },
+    { '@type': 'WebSite', '@id': siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: { '@id': orgId }, inLanguage: ['de-DE', 'en-GB', 'tr-TR'] },
+    {
+      '@type': p.pageType,
+      '@id': pageId,
+      url: p.url,
+      name: p.name,
+      description: p.description,
+      inLanguage: p.locale,
+      isPartOf: { '@id': siteId },
+      publisher: { '@id': orgId },
+      ...(p.image ? { primaryImageOfPage: { '@type': 'ImageObject', url: p.image } } : {}),
+      ...(p.modified ? { dateModified: p.modified } : {}),
+      ...(p.breadcrumbs.length > 1 ? { breadcrumb: { '@id': `${p.url}#breadcrumb` } } : {}),
+    },
+  ];
+  if (p.breadcrumbs.length > 1) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${p.url}#breadcrumb`,
+      itemListElement: p.breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: b.url })),
+    });
+  }
+  const m = p.main;
+  if (m) {
+    const common = { name: p.name, description: p.description, url: p.url, inLanguage: p.locale, mainEntityOfPage: { '@id': pageId }, ...(p.image ? { image: p.image } : {}) };
+    if (m.type === 'Organization') {
+      graph.push({ '@type': 'Organization', name: p.name, description: p.description, url: m.url, foundingDate: m.foundingDate, ...(p.image ? { image: p.image } : {}), parentOrganization: { '@id': orgId }, subjectOf: { '@id': pageId } });
+    } else if (m.type === 'SoftwareApplication') {
+      graph.push({ '@type': 'SoftwareApplication', ...common, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', publisher: { '@id': orgId } });
+    } else if (m.type === 'Service') {
+      graph.push({ '@type': 'Service', ...common, provider: { '@id': orgId }, ...(m.serviceType ? { serviceType: m.serviceType } : {}) });
+    } else if (m.type === 'Article' || m.type === 'NewsArticle' || m.type === 'Report') {
+      graph.push({
+        '@type': m.type,
+        headline: p.name,
+        ...common,
+        author: { '@id': orgId },
+        publisher: { '@id': orgId },
+        ...(m.datePublished ? { datePublished: m.datePublished } : {}),
+        ...(p.modified ? { dateModified: p.modified } : {}),
+      });
+    } else if (m.type === 'Event') {
+      graph.push({
+        '@type': 'Event',
+        ...common,
+        startDate: m.startDate,
+        eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+        eventStatus: 'https://schema.org/EventScheduled',
+        location: { '@type': 'VirtualLocation', url: p.url },
+        organizer: { '@id': orgId },
+      });
+    } else if (m.type === 'JobPosting') {
+      graph.push({
+        '@type': 'JobPosting',
+        title: p.name,
+        description: m.descriptionHtml || p.description,
+        datePosted: m.datePosted,
+        url: p.url,
+        inLanguage: p.locale,
+        hiringOrganization: { '@id': orgId },
+        ...(m.location ? { jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: m.location } } } : {}),
+        ...(m.employment ? { employmentType: m.employment } : {}),
+        directApply: false,
+      });
+    }
+  }
+  if (p.faq && p.faq.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${p.url}#faq`,
+      url: p.url,
+      inLanguage: p.locale,
+      mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+/** JSON for a <script type="application/ld+json"> block: "<" is escaped so no tag can close early. */
+export function jsonLdScript(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}

@@ -1,0 +1,113 @@
+id: half-year-report-2026
+type: report
+owner: investor-relations
+demo: true
+kind: interim
+date: 2026-08-28
+image: report-interim
+pages: 56
+highlights:
+  - { id: hl-nav, value: 57.9, unit: eur_m }
+  - { id: hl-nav-growth, value: 10.5, unit: percent }
+  - { id: hl-equity-ratio, value: 95, unit: percent }
+  - { id: hl-people, value: 52 }
+translations:
+  de-DE:
+    status: published
+    title: Halbjahresbericht 2026
+    slug: halbjahresbericht-2026
+    summary: Sechs Monate, in denen {{corecore}} um elf Köpfe wuchs und die Holding ihren nächsten Schritt vorbereitete. Mit ungeprüftem Zwischenabschluss.
+    period: Erstes Halbjahr 2026 (1. Januar bis 30. Juni 2026)
+    body: |
+      Liebe Aktionärinnen und Aktionäre,
+
+      ein Halbjahr ist zu kurz, um ein Urteil zu fällen, aber lang genug, um eine Richtung zu erkennen. Die Richtung stimmt. Der Nettoinventarwert stieg seit Jahresbeginn um 10,5 Prozent auf 57,9 Mio. Euro. Bei {{corecore}} arbeiten inzwischen 52 Menschen, und das Headless Panel trägt erstmals eine vollständige Fachanwendung: HRMS TR, die Personalsoftware für die Türkei, die derzeit entsteht.
+
+      Wir haben in diesen Monaten auch Nein gesagt, zu zwei Beteiligungen, die gut ausgesehen hätten und schlecht gepasst hätten. Stattdessen prüfen wir seit dem Frühjahr eine Beteiligung im Bereich Identität und Anmeldung. Wenn Software das Haus ist, dann ist die Anmeldung die Haustür, und an Haustüren sparen wir nicht.
+
+      Für das zweite Halbjahr erwarten wir keine Wunder, sondern Arbeit. Im September eröffnen wir unser Büro in Istanbul-Levent, im Oktober laden wir zum Kapitalmarkttag nach Frankfurt. Die Zahlen dieses Berichts sind ungeprüft. Wir haben sie deshalb mit derselben Vorsicht ermittelt wie die geprüften.
+
+      Charlotte Ainsworth, Finanzvorständin, im Namen des Vorstands
+    contents:
+      - Brief des Vorstands
+      - Das Halbjahr im Überblick
+      - Entwicklung von {{corecore}}
+      - Nettoinventarwert und Bewertung
+      - Liquidität und Finanzierung
+      - Ausblick auf das zweite Halbjahr
+      - Verkürzter Zwischenabschluss (ungeprüft)
+    texts:
+      hl-nav:
+        title: Nettoinventarwert zum 30. Juni 2026
+      hl-nav-growth:
+        title: Wachstum des Nettoinventarwerts seit Jahresbeginn
+      hl-equity-ratio:
+        title: Eigenkapitalquote
+      hl-people:
+        title: Menschen im Portfolio
+  en-GB:
+    status: published
+    title: Half-year report 2026
+    slug: half-year-report-2026
+    summary: Six months in which {{corecore}} grew by eleven people and the holding prepared its next step. With unaudited condensed interim statements.
+    period: First half of 2026 (1 January to 30 June 2026)
+    body: |
+      Dear shareholders,
+
+      half a year is too short to pass judgement, but long enough to see a direction. The direction is right. Net asset value rose by 10.5 per cent since the start of the year to EUR 57.9 million. {{corecore}} now employs 52 people, and for the first time its headless panel carries a complete business application: HRMS TR, the HR software for Türkiye that is currently being built.
+
+      In these months we also said no, to two investments that would have looked good and fitted badly. Instead, since the spring, we have been examining an investment in identity and sign-in. If software is the house, sign-in is the front door, and front doors are not where we economise.
+
+      For the second half we expect no miracles, only work. In September we open our office in Istanbul's Levent district, and in October we welcome you to our capital markets day in Frankfurt. The figures in this report are unaudited. That is precisely why we have prepared them with the same caution as the audited ones.
+
+      Charlotte Ainsworth, Chief Financial Officer, on behalf of the Executive Board
+    contents:
+      - Letter from the executive board
+      - The half-year at a glance
+      - How {{corecore}} developed
+      - Net asset value and valuation
+      - Liquidity and funding
+      - Outlook for the second half
+      - Condensed interim financial statements (unaudited)
+    texts:
+      hl-nav:
+        title: net asset value at 30 June 2026
+      hl-nav-growth:
+        title: growth in net asset value since the start of the year
+      hl-equity-ratio:
+        title: equity ratio
+      hl-people:
+        title: people across the portfolio
+  tr-TR:
+    status: published
+    title: 2026 ara dönem raporu
+    slug: ara-donem-raporu-2026
+    summary: "{{corecore}}'un ekibine on bir kişi kattığı, holdingin bir sonraki adımına hazırlandığı altı ay. Denetlenmemiş özet ara dönem tablolarıyla."
+    period: 2026'nın ilk yarısı (1 Ocak – 30 Haziran 2026)
+    body: |
+      Değerli pay sahiplerimiz,
+
+      altı ay bir hüküm vermek için kısa, ama bir yönü görmek için yeterince uzun. Yön doğru. Net aktif değer yılbaşından bu yana yüzde 10,5 artarak 57,9 milyon Euro'ya ulaştı. {{corecore}}'da artık 52 kişi çalışıyor ve headless panel ilk kez eksiksiz bir iş uygulamasını taşıyor: Türkiye için geliştirilmekte olan insan kaynakları yazılımı HRMS TR.
+
+      Bu aylarda hayır da dedik. İyi görünecek ama kötü oturacak iki yatırımı geri çevirdik. Onun yerine bahardan bu yana kimlik ve giriş alanında bir yatırımı inceliyoruz. Yazılım bir evse giriş onun kapısıdır ve biz kapıdan tasarruf etmeyiz.
+
+      İkinci yarı için mucize değil, emek bekliyoruz. Eylülde İstanbul Levent'teki ofisimizi açıyor, ekimde sizi Frankfurt'taki sermaye piyasaları gününe davet ediyoruz. Bu rapordaki rakamlar denetlenmemiştir. Tam da bu yüzden onları denetlenmiş rakamlar kadar özenle hazırladık.
+
+      Charlotte Ainsworth, Finans Direktörü (CFO), İcra Kurulu adına
+    contents:
+      - İcra Kurulu'nun mektubu
+      - Bir bakışta ilk yarı
+      - "{{corecore}}'daki gelişmeler"
+      - Net aktif değer ve değerleme
+      - Likidite ve finansman
+      - İkinci yarıya bakış
+      - Özet ara dönem finansal tabloları (denetlenmemiş)
+    texts:
+      hl-nav:
+        title: 30 Haziran 2026 itibarıyla net aktif değer
+      hl-nav-growth:
+        title: yılbaşından bu yana net aktif değer artışı
+      hl-equity-ratio:
+        title: özkaynak oranı
+      hl-people:
+        title: portföydeki çalışan sayısı

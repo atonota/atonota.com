@@ -1,0 +1,350 @@
+id: privacy
+type: page
+owner: legal
+legal: true
+# Draft privacy notice awaiting legal review. The controller's name, address and e-mail are placeholders (demo).
+sections:
+  - { id: overview, type: prose }
+  - { id: controller, type: facts, demo: true }
+  - { id: hosting, type: prose }
+  - { id: storage, type: table }
+  - { id: tracking, type: prose }
+  - { id: forms, type: prose }
+  - { id: email, type: prose }
+  - { id: applications, type: prose }
+  - { id: rights, type: table }
+  - { id: exercise, type: prose }
+  - { id: authorities, type: prose }
+  - { id: transfers, type: prose }
+  - { id: changes, type: prose }
+translations:
+  de-DE:
+    status: published
+    title: Datenschutzhinweis
+    summary: Welche Daten beim Besuch dieser Website anfallen, wer sie verarbeitet und welche Rechte Sie nach DSGVO und KVKK haben. Kurz gesagt, sehr wenige.
+    texts:
+      overview:
+        title: Das Wichtigste vorab
+        md: |
+          Diese Website ist eine statische Website. Sie wird bei GitHub Pages bereitgestellt und besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
+
+          Wir setzen keine Cookies. Wir laden keine Analyse- oder Werbewerkzeuge und keine Skripte, Schriften oder Bilder anderer Anbieter. Im Speicher Ihres Browsers legen wir nur zwei Einstellungen ab, die Ihr Gerät nicht verlassen. Die Formulare senden derzeit keine Daten.
+
+          Dieser Hinweis erklärt die Verarbeitung nach der Datenschutz-Grundverordnung (DSGVO) und nach dem türkischen Gesetz Nr. 6698 über den Schutz personenbezogener Daten (KVKK).
+      controller:
+        title: Verantwortlicher
+        rows:
+          - ["Name", "{{company}}"]
+          - ["Anschrift", "{{address}}, Deutschland"]
+          - ["E-Mail", "{{email}}"]
+          - ["Rolle", "Verantwortlicher nach Art. 4 Nr. 7 DSGVO und Verantwortlicher (veri sorumlusu) nach Art. 3 KVKK"]
+      hosting:
+        title: Bereitstellung und Server-Protokolle
+        md: |
+          Diese Website wird über GitHub Pages ausgeliefert. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.
+
+          Wenn Sie eine Seite aufrufen, verarbeitet GitHub technisch notwendige Daten. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem. GitHub protokolliert die IP-Adresse nach eigenen Angaben aus Sicherheitsgründen, auch wenn Sie kein GitHub-Konto haben. Auf diese Protokolle haben wir keinen Zugriff.
+
+          Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Auslieferung der Website (Art. 6 Abs. 1 lit. f DSGVO, Art. 5 Abs. 2 lit. f KVKK). Wie lange GitHub die Daten speichert und wie es sie schützt, beschreibt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
+      storage:
+        title: Einstellungen im lokalen Speicher
+        text: Zwei Einträge im lokalen Speicher (localStorage) Ihres Browsers, keine Cookies.
+        caption: Einträge, die diese Website im Browser ablegt
+        head: ["Eintrag", "Zweck", "Speicherdauer", "Art"]
+        rows:
+          - ["Design-Wahl", "merkt sich, ob Sie das helle oder das dunkle Design gewählt haben", "bis Sie die Einstellung zurücksetzen oder den Browserspeicher leeren", "lokaler Speicher, unbedingt erforderlich"]
+          - ["Einwilligungsentscheidung", "merkt sich Ihre Entscheidung im Cookie-Hinweis", "bis Sie die Entscheidung ändern oder den Browserspeicher leeren", "lokaler Speicher, unbedingt erforderlich"]
+        note: Beide Einträge bleiben auf Ihrem Gerät und werden an keinen Server übertragen.
+      tracking:
+        title: Keine Analyse, keine Werbung
+        md: |
+          Wir messen keine Besuche und erstellen keine Nutzungsprofile. Es gibt keine Zählpixel, keine eingebetteten Videos, Karten oder Social-Media-Schaltflächen und keine Schriften von fremden Servern.
+
+          Die beiden Einstellungen im lokalen Speicher sind unbedingt erforderlich, um eine von Ihnen ausdrücklich gewünschte Funktion bereitzustellen. Sie beruhen auf § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO.
+
+          Sollten wir später Analyse- oder Marketingdienste einsetzen, geschieht das nur mit Ihrer Einwilligung. Welche Dienste dafür vorgesehen sind und wie Sie Ihre Wahl jederzeit ändern, erklärt unsere [Cookie-Richtlinie](/~page/cookies).
+      forms:
+        title: Kontaktformulare
+        md: |
+          ### Heute: Demonstrationsmodus
+
+          Die Formulare auf dieser Website sind noch mit keinem Empfänger verbunden. Wenn Sie ein Formular absenden, verlassen Ihre Eingaben Ihren Browser nicht. Wir erhalten und speichern nichts.
+
+          ### Sobald die Formulare aktiv sind
+
+          Wir verarbeiten dann die Angaben, die Sie eintragen. Das sind Ihr Name, Ihre E-Mail-Adresse, Ihre Nachricht und freiwillig Ihre Organisation. Wir nutzen sie ausschließlich, um Ihre Anfrage zu beantworten.
+
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage auf einen Vertrag zielt, sonst unser berechtigtes Interesse an der Beantwortung nach Art. 6 Abs. 1 lit. f DSGVO. Nach dem KVKK stützen wir uns auf Art. 5 Abs. 2 lit. c und lit. f.
+
+          Wir löschen die Angaben, wenn Ihr Anliegen erledigt ist, spätestens sechs Monate nach unserer letzten Nachricht. Gesetzliche Aufbewahrungspflichten gehen vor. Bevor ein Formular aktiv wird, ergänzen wir diesen Hinweis um den technischen Dienstleister, der die Nachrichten zustellt.
+      email:
+        title: Kontakt per E-Mail und Telefon
+        md: |
+          Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihrer Nachricht, um Ihr Anliegen zu bearbeiten. Rechtsgrundlagen und Löschfristen entsprechen denen für die Kontaktformulare.
+
+          Geschäftliche Korrespondenz bewahren wir auf, soweit Handels- und Steuerrecht es verlangen. Das sind nach § 257 HGB und § 147 AO bis zu zehn Jahre.
+      applications:
+        title: Bewerbungen
+        md: |
+          Bewerbungen per E-Mail oder über das Bewerbungsformular nutzen wir nur für das Auswahlverfahren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil die Verarbeitung der Anbahnung eines Arbeitsverhältnisses dient. Nach dem KVKK stützen wir uns auf Art. 5 Abs. 2 lit. c.
+
+          Zugriff haben nur die Personen, die an der Auswahl beteiligt sind. Sagen wir ab, löschen wir Ihre Unterlagen sechs Monate nach der Absage. Diese Frist erlaubt uns, auf mögliche Ansprüche nach dem Allgemeinen Gleichbehandlungsgesetz zu reagieren. Möchten Sie in unseren Talentpool aufgenommen werden, fragen wir Sie gesondert um Ihre Einwilligung.
+      rights:
+        title: Ihre Rechte
+        text: Die Rechte nach DSGVO und KVKK im Vergleich.
+        caption: Betroffenenrechte und ihre Grundlage
+        head: ["Recht", "DSGVO", "KVKK"]
+        rows:
+          - ["Auskunft über Ihre Daten", "Art. 15", "Art. 11 Abs. 1 lit. a, b, c und ç"]
+          - ["Berichtigung", "Art. 16", "Art. 11 Abs. 1 lit. d"]
+          - ["Löschung", "Art. 17", "Art. 11 Abs. 1 lit. e in Verbindung mit Art. 7"]
+          - ["Einschränkung der Verarbeitung", "Art. 18", "keine eigene Regelung"]
+          - ["Mitteilung an Empfänger", "Art. 19", "Art. 11 Abs. 1 lit. f"]
+          - ["Datenübertragbarkeit", "Art. 20", "keine eigene Regelung"]
+          - ["Widerspruch", "Art. 21", "Art. 11 Abs. 1 lit. g, gegen Ergebnisse einer ausschließlich automatisierten Auswertung"]
+          - ["Schadensersatz", "Art. 82", "Art. 11 Abs. 1 lit. ğ"]
+        note: Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO).
+      exercise:
+        title: So machen Sie Ihre Rechte geltend
+        md: |
+          Eine formlose Nachricht an [{{email}}](mailto:{{email}}) genügt. Damit wir Ihre Daten keiner falschen Person herausgeben, fragen wir bei Bedarf nach einem Nachweis Ihrer Identität.
+
+          Wir antworten innerhalb eines Monats (Art. 12 Abs. 3 DSGVO). Anträge nach dem KVKK beantworten wir innerhalb von 30 Tagen und grundsätzlich kostenlos (Art. 13 KVKK).
+      authorities:
+        title: Aufsichtsbehörden
+        md: |
+          Sie können sich bei jeder Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Gustav-Stresemann-Ring 1, 65189 Wiesbaden, [datenschutz.hessen.de](https://datenschutz.hessen.de).
+
+          In der Türkei ist der Datenschutzrat (Kişisel Verileri Koruma Kurulu) zuständig, [kvkk.gov.tr](https://www.kvkk.gov.tr). Nach Art. 14 KVKK wenden Sie sich zuerst an uns. Lehnen wir Ihren Antrag ab oder antworten wir nicht fristgerecht, können Sie innerhalb von 30 Tagen nach unserer Antwort, spätestens 60 Tage nach Ihrem Antrag, Beschwerde einlegen.
+      transfers:
+        title: Übermittlung in Drittländer
+        md: |
+          GitHub, Inc. hat ihren Sitz in den USA. Für die USA besteht ein Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, dem GitHub nach eigenen Angaben beigetreten ist. Ergänzend gelten Standardvertragsklauseln.
+
+          Für Besucherinnen und Besucher aus der Türkei richtet sich die Übermittlung ins Ausland nach Art. 9 KVKK in der seit dem 1. Juni 2024 geltenden Fassung. Darüber hinaus übermitteln wir keine personenbezogenen Daten in Drittländer.
+      changes:
+        title: Änderungen
+        md: |
+          Wir passen diesen Hinweis an, wenn sich die Website, ihre Dienste oder die Rechtslage ändern. Es gilt die hier veröffentlichte Fassung.
+
+          Stand: 1. Dezember 2026. Diese Fassung ist ein Entwurf und wird derzeit rechtlich geprüft.
+  en-GB:
+    status: published
+    title: Privacy notice
+    summary: What data arises when you visit this website, who processes it and what rights you have under the GDPR and the KVKK. In short, very little.
+    texts:
+      overview:
+        title: The essentials first
+        md: |
+          This is a static website. It is served by GitHub Pages and consists of finished pages that are simply delivered when you visit.
+
+          We set no cookies. We load no analytics or advertising tools and no scripts, fonts or images from other providers. In your browser's storage we keep only two settings, and they never leave your device. The forms currently send no data.
+
+          This notice explains the processing under the General Data Protection Regulation (GDPR) and under the Turkish Law No. 6698 on the Protection of Personal Data (KVKK).
+      controller:
+        title: Controller
+        rows:
+          - ["Name", "{{company}}"]
+          - ["Address", "{{address}}, Germany"]
+          - ["E-mail", "{{email}}"]
+          - ["Role", "Controller under Art. 4(7) GDPR and data controller (veri sorumlusu) under Art. 3 KVKK"]
+      hosting:
+        title: Hosting and server logs
+        md: |
+          This website is delivered through GitHub Pages. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.
+
+          When you open a page, GitHub processes the data that is technically necessary. This includes your IP address, the date and time, the address requested and details of your browser and operating system. According to GitHub, it logs the IP address for security purposes, even if you have no GitHub account. We have no access to these logs.
+
+          The legal basis is our legitimate interest in delivering the website securely and reliably (Art. 6(1)(f) GDPR, Art. 5(2)(f) KVKK). How long GitHub keeps the data and how it protects it is described in [GitHub's privacy statement]({{github_privacy}}).
+      storage:
+        title: Settings in local storage
+        text: Two entries in your browser's local storage (localStorage), no cookies.
+        caption: Entries this website keeps in the browser
+        head: ["Entry", "Purpose", "Storage period", "Type"]
+        rows:
+          - ["Theme choice", "remembers whether you chose the light or the dark theme", "until you reset the setting or clear your browser storage", "local storage, strictly necessary"]
+          - ["Consent decision", "remembers your choice in the cookie notice", "until you change your choice or clear your browser storage", "local storage, strictly necessary"]
+        note: Both entries stay on your device and are never sent to a server.
+      tracking:
+        title: No analytics, no advertising
+        md: |
+          We do not count visits and we build no usage profiles. There are no tracking pixels, no embedded videos, maps or social media buttons, and no fonts from third-party servers.
+
+          The two settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)(f) GDPR.
+
+          Should we use analytics or marketing services in future, we will do so only with your consent. Our [cookie policy](/~page/cookies) explains which services are planned and how you can change your choice at any time.
+      forms:
+        title: Contact forms
+        md: |
+          ### Today: demonstration mode
+
+          The forms on this website are not yet connected to any recipient. When you submit a form, what you entered does not leave your browser. We receive and store nothing.
+
+          ### Once the forms are active
+
+          We will then process the details you enter. These are your name, your e-mail address, your message and, if you wish, your organisation. We use them only to answer your enquiry.
+
+          The legal basis is Art. 6(1)(b) GDPR where your enquiry concerns a contract, and otherwise our legitimate interest in replying under Art. 6(1)(f) GDPR. Under the KVKK we rely on Art. 5(2)(c) and (f).
+
+          We delete the details once your matter is settled, at the latest six months after our last message. Statutory retention duties take precedence. Before a form goes live, we will add to this notice the technical service provider that delivers the messages.
+      email:
+        title: Contact by e-mail and telephone
+        md: |
+          When you write to us or call, we process your contact details and the content of your message in order to deal with your matter. The legal bases and deletion periods are the same as for the contact forms.
+
+          We keep business correspondence for as long as commercial and tax law require. Under § 257 of the German Commercial Code (HGB) and § 147 of the Fiscal Code (AO) this is up to ten years.
+      applications:
+        title: Applications
+        md: |
+          We use applications sent by e-mail or through the application form only for the selection process. The legal basis is Art. 6(1)(b) GDPR, because the processing serves steps prior to an employment relationship. Under the KVKK we rely on Art. 5(2)(c).
+
+          Only the people involved in the selection have access. If we decline your application, we delete your documents six months after our decision. This period allows us to respond to possible claims under the German General Equal Treatment Act (AGG). If you would like to join our talent pool, we will ask for your consent separately.
+      rights:
+        title: Your rights
+        text: Your rights under the GDPR and the KVKK side by side.
+        caption: Data subject rights and their legal basis
+        head: ["Right", "GDPR", "KVKK"]
+        rows:
+          - ["Access to your data", "Art. 15", "Art. 11(1)(a), (b), (c) and (ç)"]
+          - ["Rectification", "Art. 16", "Art. 11(1)(d)"]
+          - ["Erasure", "Art. 17", "Art. 11(1)(e) together with Art. 7"]
+          - ["Restriction of processing", "Art. 18", "no separate provision"]
+          - ["Notification of recipients", "Art. 19", "Art. 11(1)(f)"]
+          - ["Data portability", "Art. 20", "no separate provision"]
+          - ["Objection", "Art. 21", "Art. 11(1)(g), against results of solely automated analysis"]
+          - ["Compensation", "Art. 82", "Art. 11(1)(ğ)"]
+        note: You may withdraw any consent you have given at any time with effect for the future (Art. 7(3) GDPR).
+      exercise:
+        title: How to exercise your rights
+        md: |
+          An informal message to [{{email}}](mailto:{{email}}) is enough. So that we never hand your data to the wrong person, we may ask for proof of your identity.
+
+          We reply within one month (Art. 12(3) GDPR). We answer requests under the KVKK within 30 days and, as a rule, free of charge (Art. 13 KVKK).
+      authorities:
+        title: Supervisory authorities
+        md: |
+          You may lodge a complaint with any data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is the Hessian Commissioner for Data Protection and Freedom of Information, Gustav-Stresemann-Ring 1, 65189 Wiesbaden, Germany, [datenschutz.hessen.de](https://datenschutz.hessen.de).
+
+          In Türkiye the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu) is responsible, [kvkk.gov.tr](https://www.kvkk.gov.tr). Under Art. 14 KVKK you first contact us. If we reject your request or do not reply in time, you may complain within 30 days of our reply, and at the latest 60 days after your request.
+      transfers:
+        title: Transfers to third countries
+        md: |
+          GitHub, Inc. is based in the USA. For the USA there is an adequacy decision of the European Commission on the EU-US Data Privacy Framework, which GitHub states it has joined. Standard contractual clauses apply in addition.
+
+          For visitors from Türkiye, transfers abroad are governed by Art. 9 KVKK as in force since 1 June 2024. We transfer no other personal data to third countries.
+      changes:
+        title: Changes
+        md: |
+          We update this notice when the website, its services or the law change. The version published here applies.
+
+          As at 1 December 2026. This version is a draft and is currently under legal review.
+  tr-TR:
+    status: published
+    title: Gizlilik bildirimi
+    summary: Bu siteyi ziyaret ettiğinizde hangi verilerin oluştuğu, bunları kimin işlediği ve GDPR ile KVKK kapsamındaki haklarınız. Kısacası çok az veri.
+    texts:
+      overview:
+        title: Önce en önemlisi
+        md: |
+          Bu site statik bir sitedir. GitHub Pages üzerinden sunulur. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
+
+          Çerez kullanmayız. Analiz ya da reklam aracı yüklemeyiz. Başka sağlayıcılara ait betik, yazı tipi ya da görsel de yüklemeyiz. Tarayıcınızın belleğinde yalnızca iki ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Formlar şu anda hiçbir veri göndermez.
+
+          Bu bildirim, işlemeyi Genel Veri Koruma Tüzüğü (GDPR) ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) çerçevesinde açıklar.
+      controller:
+        title: Veri sorumlusu
+        rows:
+          - ["Ad", "{{company}}"]
+          - ["Adres", "{{address}}, Almanya"]
+          - ["E-posta", "{{email}}"]
+          - ["Rol", "GDPR 4. madde 7. bent ve KVKK 3. madde anlamında veri sorumlusu"]
+      hosting:
+        title: Barındırma ve sunucu kayıtları
+        md: |
+          Bu site GitHub Pages üzerinden sunulur. Sağlayıcı GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, ABD adresindedir.
+
+          Bir sayfayı açtığınızda GitHub teknik olarak gerekli verileri işler. IP adresiniz, tarih ve saat, açılan adres ile tarayıcınıza ve işletim sisteminize ilişkin bilgiler bunlar arasındadır. GitHub kendi açıklamasına göre IP adresini güvenlik amacıyla kaydeder. GitHub hesabınız olmasa da bu kayıt tutulur. Bu kayıtlara erişimimiz yoktur.
+
+          Hukuki dayanak, sitenin güvenli ve kesintisiz sunulmasındaki meşru menfaatimizdir (GDPR 6. madde 1. fıkra f bendi, KVKK 5. madde 2. fıkra f bendi). GitHub'ın verileri ne kadar sakladığını ve nasıl koruduğunu [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
+      storage:
+        title: Yerel bellekteki ayarlar
+        text: Tarayıcınızın yerel belleğinde (localStorage) iki kayıt bulunur. Çerez kullanılmaz.
+        caption: Bu sitenin tarayıcıda sakladığı kayıtlar
+        head: ["Kayıt", "Amaç", "Saklama süresi", "Tür"]
+        rows:
+          - ["Tema tercihi", "açık ya da koyu temayı seçip seçmediğinizi hatırlar", "ayarı sıfırlayana ya da tarayıcı belleğini temizleyene kadar", "yerel bellek, zorunlu"]
+          - ["Onay kararı", "çerez bildirimindeki kararınızı hatırlar", "kararınızı değiştirene ya da tarayıcı belleğini temizleyene kadar", "yerel bellek, zorunlu"]
+        note: İki kayıt da cihazınızda kalır ve hiçbir sunucuya gönderilmez.
+      tracking:
+        title: Analiz yok, reklam yok
+        md: |
+          Ziyaretleri saymayız ve kullanım profili oluşturmayız. Sitede izleme pikseli, gömülü video, harita ya da sosyal medya düğmesi yoktur. Yazı tipleri de başka sunuculardan yüklenmez.
+
+          Yerel bellekteki iki ayar, açıkça istediğiniz bir işlevi sunmak için zorunludur. Bu ayarlar Alman TDDDG 25. madde 2. fıkra 2. bent ile GDPR 6. madde 1. fıkra f bendine dayanır.
+
+          İleride analiz ya da pazarlama hizmetleri kullanırsak bunu yalnızca onayınızla yaparız. Hangi hizmetlerin öngörüldüğünü ve tercihinizi nasıl değiştireceğinizi [çerez politikamız](/~page/cookies) açıklar.
+      forms:
+        title: İletişim formları
+        md: |
+          ### Bugün: tanıtım modu
+
+          Bu sitedeki formlar henüz hiçbir alıcıya bağlı değildir. Bir formu gönderdiğinizde girdiğiniz bilgiler tarayıcınızdan çıkmaz. Hiçbir veri almayız ve saklamayız.
+
+          ### Formlar etkinleştiğinde
+
+          O zaman girdiğiniz bilgileri işleriz. Bunlar adınız, e-posta adresiniz, mesajınız ve isterseniz kurumunuzdur. Bu bilgileri yalnızca talebinizi yanıtlamak için kullanırız.
+
+          Talebiniz bir sözleşmeyle ilgiliyse hukuki dayanak GDPR 6. madde 1. fıkra b bendidir. Diğer durumlarda dayanak, yanıt vermedeki meşru menfaatimizdir (GDPR 6. madde 1. fıkra f bendi). KVKK kapsamında 5. madde 2. fıkra c ve f bentlerine dayanırız.
+
+          Talebiniz sonuçlanınca bilgileri sileriz. Silme en geç son mesajımızdan altı ay sonra gerçekleşir. Yasal saklama yükümlülükleri bunun önündedir. Bir form etkinleşmeden önce mesajları ileten teknik hizmet sağlayıcıyı bu bildirime ekleriz.
+      email:
+        title: E-posta ve telefonla iletişim
+        md: |
+          Bize yazdığınızda ya da bizi aradığınızda, talebinizi yürütmek için iletişim bilgilerinizi ve mesajınızın içeriğini işleriz. Hukuki dayanaklar ve silme süreleri iletişim formlarıyla aynıdır.
+
+          Ticari yazışmaları ticaret ve vergi hukukunun gerektirdiği süre boyunca saklarız. Alman Ticaret Kanunu (HGB) 257. madde ve Vergi Usul Kanunu (AO) 147. madde uyarınca bu süre on yıla kadar çıkabilir.
+      applications:
+        title: İş başvuruları
+        md: |
+          E-postayla ya da başvuru formuyla gelen başvuruları yalnızca seçme süreci için kullanırız. Hukuki dayanak GDPR 6. madde 1. fıkra b bendidir. Çünkü işleme, bir iş ilişkisinin kurulmasından önceki adımlara hizmet eder. KVKK kapsamında 5. madde 2. fıkra c bendine dayanırız.
+
+          Başvurunuza yalnızca seçme sürecindeki kişiler erişir. Başvurunuzu olumsuz yanıtlarsak belgelerinizi kararımızdan altı ay sonra sileriz. Bu süre, Alman Genel Eşit Muamele Kanunu (AGG) kapsamındaki olası taleplere yanıt vermemizi sağlar. Aday havuzumuza katılmak isterseniz onayınızı ayrıca isteriz.
+      rights:
+        title: Haklarınız
+        text: GDPR ve KVKK kapsamındaki haklarınız yan yana.
+        caption: İlgili kişi hakları ve dayanakları
+        head: ["Hak", "GDPR", "KVKK"]
+        rows:
+          - ["Verilerinize ilişkin bilgi alma", "15. madde", "11. madde 1. fıkra a, b, c ve ç bentleri"]
+          - ["Düzeltme", "16. madde", "11. madde 1. fıkra d bendi"]
+          - ["Silme", "17. madde", "11. madde 1. fıkra e bendi ile 7. madde"]
+          - ["İşlemenin kısıtlanması", "18. madde", "ayrı bir düzenleme yok"]
+          - ["Alıcılara bildirim", "19. madde", "11. madde 1. fıkra f bendi"]
+          - ["Veri taşınabilirliği", "20. madde", "ayrı bir düzenleme yok"]
+          - ["İtiraz", "21. madde", "11. madde 1. fıkra g bendi, yalnızca otomatik analiz sonuçlarına karşı"]
+          - ["Tazminat", "82. madde", "11. madde 1. fıkra ğ bendi"]
+        note: Verdiğiniz bir onayı ileriye dönük olarak her zaman geri alabilirsiniz (GDPR 7. madde 3. fıkra).
+      exercise:
+        title: Haklarınızı nasıl kullanırsınız
+        md: |
+          [{{email}}](mailto:{{email}}) adresine kısa bir mesaj yeterlidir. Verilerinizi yanlış kişiye vermemek için gerekirse kimliğinizi doğrulamanızı isteriz.
+
+          Bir ay içinde yanıt veririz (GDPR 12. madde 3. fıkra). KVKK kapsamındaki başvuruları 30 gün içinde ve kural olarak ücretsiz yanıtlarız (KVKK 13. madde).
+      authorities:
+        title: Denetim makamları
+        md: |
+          Her veri koruma denetim makamına şikâyette bulunabilirsiniz (GDPR 77. madde). Bizden sorumlu makam, Hessen Eyaleti Veri Koruma ve Bilgi Edinme Özgürlüğü Görevlisidir. Adresi Gustav-Stresemann-Ring 1, 65189 Wiesbaden, Almanya'dır. Sitesi [datenschutz.hessen.de](https://datenschutz.hessen.de) adresindedir.
+
+          Türkiye'de Kişisel Verileri Koruma Kurulu yetkilidir, [kvkk.gov.tr](https://www.kvkk.gov.tr). KVKK 14. madde uyarınca önce bize başvurursunuz. Başvurunuzu reddedersek ya da süresinde yanıt vermezsek, yanıtımızdan itibaren 30 gün içinde, her durumda başvurunuzdan itibaren en geç 60 gün içinde Kurul'a şikâyette bulunabilirsiniz.
+      transfers:
+        title: Yurt dışına aktarım
+        md: |
+          GitHub, Inc. ABD'de yerleşiktir. ABD için Avrupa Komisyonu'nun AB-ABD Veri Gizliliği Çerçevesi (Data Privacy Framework) hakkında bir yeterlilik kararı vardır. GitHub kendi açıklamasına göre bu çerçeveye katılmıştır. Buna ek olarak standart sözleşme hükümleri uygulanır.
+
+          Türkiye'den gelen ziyaretçiler için yurt dışına aktarım, 1 Haziran 2024'ten beri yürürlükte olan haliyle KVKK 9. maddeye tabidir. Bunun dışında kişisel verileri yurt dışına aktarmayız.
+      changes:
+        title: Değişiklikler
+        md: |
+          Site, hizmetleri ya da hukuki durum değiştiğinde bu bildirimi güncelleriz. Burada yayımlanan sürüm geçerlidir.
+
+          Sürüm tarihi 1 Aralık 2026'dır. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir.

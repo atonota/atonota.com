@@ -1,0 +1,459 @@
+id: governance
+type: page
+owner: legal
+image: head-governance
+sections:
+  - { id: intro, type: statement }
+  - { id: key-facts, type: facts, demo: true }
+  - id: bodies
+    type: tabs
+    demo: true
+    items:
+      - { id: tab-executive }
+      - { id: tab-supervisory }
+      - { id: tab-committees }
+      - { id: tab-compliance }
+      - { id: tab-whistleblowing }
+  - { id: conformity, type: table, demo: true }
+  - id: principles
+    type: pillars
+    items:
+      - { id: gp-transparency, icon: eye }
+      - { id: gp-independence, icon: scale }
+      - { id: gp-accountability, icon: check }
+      - { id: gp-fairness, icon: handshake }
+      - { id: gp-openness, icon: code }
+  - id: faq
+    type: faq
+    demo: true
+    items:
+      - { id: faq-why-ag }
+      - { id: faq-code }
+      - { id: faq-audit }
+      - { id: faq-report }
+      - { id: faq-portfolio }
+      - { id: faq-shares }
+  - id: more
+    type: cards
+    items:
+      - { id: card-reports, target: "/~page/reports", photo: head-reports }
+      - { id: card-leadership, target: "/~page/leadership", photo: head-leadership }
+  - { id: cta, type: cta, target: contact, intent: general }
+translations:
+  de-DE:
+    status: published
+    title: Unternehmensführung und Kontrolle
+    summary: Rechtsform, Organe, Ausschüsse und Regeln der {{company}}. Und warum wir uns freiwillig strengere Maßstäbe setzen, als das Gesetz verlangt.
+    texts:
+      intro:
+        title: Regeln, die wir uns selbst gegeben haben
+        lead: Eine nicht börsennotierte Gesellschaft könnte vieles im Stillen regeln. Wir haben uns bewusst für das Gegenteil entschieden.
+        md: |
+          Unsere Aktionärinnen und Aktionäre vertrauen uns Kapital für ein Jahrzehnt und länger an. Dieses Vertrauen verdient mehr als die gesetzlichen Mindeststandards. Deshalb orientieren wir uns freiwillig am Deutschen Corporate Governance Kodex, der eigentlich für börsennotierte Gesellschaften geschrieben wurde.
+
+          Wo wir abweichen, sagen wir es und erklären, warum. Das Prinzip heißt im Kodex „comply or explain“, und wir finden, dass es auch jenseits der Börse eine gute Haltung ist. Eine Abweichung mit guter Begründung ist ehrlicher als eine Zustimmung, die nur auf dem Papier steht.
+
+          Auf dieser Seite finden Sie die wichtigsten Fakten zu unserer Verfassung, die Aufgaben unserer Organe, unsere freiwillige Entsprechenserklärung und den Weg, auf dem Sie uns vertraulich auf Fehlverhalten hinweisen können.
+      key-facts:
+        title: Auf einen Blick
+        rows:
+          - [Rechtsform, Aktiengesellschaft nach deutschem Recht]
+          - [Firma, "{{company}}"]
+          - [Sitz, "{{address}}"]
+          - [Führungssystem, Dualistisch mit Vorstand und Aufsichtsrat]
+          - [Geschäftsjahr, Kalenderjahr]
+          - [Abschlussprüfer, Muster Wirtschaftsprüfung AG]
+          - [Aktien, "Nicht börsennotierte Namensaktien, das Aktienregister führt die Gesellschaft"]
+          - [Aktionärskreis, "Gründer, Family Offices und Mitarbeitende"]
+          - [Kodex, Freiwillige Orientierung am Deutschen Corporate Governance Kodex]
+      bodies:
+        title: Organe und Zuständigkeiten
+        text: Wer was entscheidet, wer wen kontrolliert und wohin Sie sich wenden können.
+      tab-executive:
+        title: Vorstand
+        md: |
+          Der Vorstand besteht aus drei Mitgliedern und leitet die Gesellschaft in eigener Verantwortung. Er entscheidet über Beteiligungen, führt die Portfoliobetreuung und berichtet dem Aufsichtsrat regelmäßig, zeitnah und umfassend.
+
+          - **Dr. Helena Vossberg**, Vorsitzende, Strategie und Kommunikation
+          - **Murat Karaaslan**, Investitionen und Portfolio
+          - **Charlotte Ainsworth**, Finanzen, Risiko und Investor Relations
+
+          Die Geschäftsordnung legt fest, welche Entscheidungen der Zustimmung des Aufsichtsrats bedürfen, darunter alle Beteiligungen ab 10 Mio. Euro. [Mehr zu den Personen](/~page/leadership)
+      tab-supervisory:
+        title: Aufsichtsrat
+        md: |
+          Der Aufsichtsrat hat vier Mitglieder, die von der Hauptversammlung gewählt werden. Er bestellt den Vorstand, überwacht und berät ihn und prüft den Jahresabschluss.
+
+          Drei der vier Mitglieder sind nach den Kriterien des Kodex unabhängig. Vorsitzende ist Prof. Dr. Margarethe Lindqvist. Der Aufsichtsrat beurteilt seine Arbeit jedes Jahr selbst und alle drei Jahre mit externer Begleitung.
+      tab-committees:
+        title: Ausschüsse
+        md: |
+          Vier Ausschüsse bereiten die Beschlüsse des Aufsichtsrats vor:
+
+          - **Präsidial- und Nominierungsausschuss**: Personalfragen des Vorstands, Nachfolge, Vergütung
+          - **Prüfungsausschuss**: Rechnungslegung, internes Kontrollsystem, Abschlussprüfung
+          - **Investitionsausschuss**: Vorprüfung zustimmungspflichtiger Beteiligungen
+          - **Nachhaltigkeitsausschuss**: Ziele und Berichterstattung zu Umwelt, Sozialem und Governance
+
+          Die Zusammensetzung und die Zahl der Sitzungen finden Sie auf der Seite [Führung und Aufsichtsrat](/~page/leadership).
+      tab-compliance:
+        title: Compliance
+        md: |
+          Unser Verhaltenskodex gilt für alle Mitarbeitenden der Holding und dient den Portfoliounternehmen als Vorlage. Er regelt den Umgang mit Interessenkonflikten, Geschenken, vertraulichen Informationen und personenbezogenen Daten.
+
+          Jedes Mitglied von Vorstand und Aufsichtsrat legt Interessenkonflikte unverzüglich offen. Wer bei einem Beschluss befangen ist, stimmt nicht mit. Der General Counsel berichtet dem Prüfungsausschuss zweimal im Jahr über alle Compliance-Fälle.
+      tab-whistleblowing:
+        title: Hinweisgeberstelle
+        md: |
+          Wer einen Verstoß gegen Gesetze oder unseren Verhaltenskodex beobachtet, kann ihn vertraulich melden, auch ohne Namen. Die Hinweisgeberstelle steht Mitarbeitenden, Geschäftspartnern und allen anderen offen.
+
+          Schreiben Sie an {{company}}, Hinweisgeberstelle, persönlich und vertraulich, {{address}}. Ein digitaler Meldekanal, der auch anonyme Rückfragen erlaubt, befindet sich im Aufbau.
+
+          Jeder Hinweis wird innerhalb von sieben Tagen bestätigt und unabhängig geprüft. Niemand, der in gutem Glauben meldet, muss Nachteile befürchten.
+      conformity:
+        title: Entsprechenserklärung, freiwillig abgegeben
+        text: Wie wir ausgewählten Empfehlungen des Deutschen Corporate Governance Kodex folgen und wo wir bewusst abweichen.
+        caption: Freiwillige Erklärung von Vorstand und Aufsichtsrat zum Deutschen Corporate Governance Kodex
+        head: [Empfehlung des Kodex, Status, Erläuterung]
+        rows:
+          - ["Mehrheit unabhängiger Mitglieder im Aufsichtsrat", "Entsprochen", "Drei von vier Mitgliedern sind unabhängig."]
+          - ["Prüfungsausschuss mit Finanzexpertin oder Finanzexperte", "Entsprochen", "Eleanor Whitcombe leitet den Ausschuss und ist Finanzexpertin."]
+          - ["Regelmäßige Selbstbeurteilung des Aufsichtsrats", "Entsprochen", "Jährlich, zuletzt 2025 mit externer Begleitung."]
+          - ["Erstbestellung von Vorstandsmitgliedern für höchstens drei Jahre", "Abweichung", "Die Gründungsmitglieder wurden 2024 für fünf Jahre bestellt, um die Aufbauphase stabil zu halten."]
+          - ["Altersgrenze für Vorstand und Aufsichtsrat", "Abweichung", "Wir beurteilen Eignung nach Kompetenz und Unabhängigkeit, nicht nach Geburtsjahr."]
+          - ["Veröffentlichung der individualisierten Vergütung", "Teilweise", "Das Vergütungssystem ist öffentlich. Einzelbeträge erhalten die Aktionäre im Geschäftsbericht."]
+          - ["Hinweisgebersystem auch für Dritte", "Entsprochen", "Die Hinweisgeberstelle steht allen offen."]
+          - ["Diversität bei der Besetzung von Vorstand und Aufsichtsrat", "Entsprochen", "Frauen stellen zwei von drei Vorstandsmitgliedern und die Hälfte des Aufsichtsrats. Die Mitglieder bringen vier Nationalitäten mit."]
+        note: Stand 30. November 2026. Die Erklärung wird jährlich mit dem Geschäftsbericht erneuert.
+      principles:
+        title: Grundsätze guter Führung
+        text: Fünf Grundsätze, an denen wir uns messen lassen.
+      gp-transparency:
+        title: Transparenz
+        text: Wir berichten auch über das, was nicht gelungen ist. Ein Bericht, der nur gute Nachrichten enthält, verdient kein Vertrauen.
+      gp-independence:
+        title: Unabhängige Kontrolle
+        text: Der Aufsichtsrat ist mehrheitlich unabhängig und hat jederzeit Zugang zu allen Unterlagen und Personen.
+      gp-accountability:
+        title: Klare Verantwortung
+        text: Jede Entscheidung hat einen Namen. Zuständigkeiten sind schriftlich geregelt und für alle im Haus einsehbar.
+      gp-fairness:
+        title: Fairness für alle Aktionäre
+        text: Kleine Aktionärinnen, etwa Mitarbeitende, erhalten dieselben Informationen zur selben Zeit wie große.
+      gp-openness:
+        title: Offenheit nach außen
+        text: Was wir von unseren Unternehmen beim Code verlangen, verlangen wir von uns bei den Regeln. Unsere Grundsätze sind öffentlich.
+      faq:
+        title: Häufige Fragen zur Governance
+        text: Kurze Antworten auf Fragen, die uns Aktionäre, Partner und Journalisten stellen.
+      faq-why-ag:
+        title: Warum eine Aktiengesellschaft, obwohl Sie nicht an der Börse sind?
+        text: Die AG trennt Führung und Kontrolle klar und erlaubt es, viele Aktionäre fair zu beteiligen, auch Mitarbeitende. Außerdem kennt sie keine Laufzeit. Das passt zu einem Horizont von zwölf Jahren und mehr.
+      faq-code:
+        title: Müssen Sie den Kodex einhalten?
+        text: Nein. Der Kodex richtet sich an börsennotierte Gesellschaften. Wir folgen ihm freiwillig und erklären Abweichungen genauso, wie es eine börsennotierte Gesellschaft tun müsste.
+      faq-audit:
+        title: Wer prüft Ihren Jahresabschluss?
+        text: Die Muster Wirtschaftsprüfung AG. Die Hauptversammlung wählt den Abschlussprüfer auf Vorschlag des Aufsichtsrats, der sich auf die Empfehlung des Prüfungsausschusses stützt.
+      faq-report:
+        title: Wie kann ich einen Verstoß melden?
+        text: Schreiben Sie an unsere Hinweisgeberstelle unter der Anschrift am Hauptsitz, auf Wunsch ohne Namen. Wir bestätigen den Eingang innerhalb von sieben Tagen und prüfen jeden Hinweis unabhängig.
+      faq-portfolio:
+        title: Wie werden die Portfoliounternehmen geführt?
+        text: Jedes Unternehmen hat eine eigene Geschäftsführung und einen Beirat, in dem {{holding}} vertreten ist. Unser Verhaltenskodex und unsere Vorlagen stehen ihnen zur Verfügung, die Verantwortung bleibt bei ihnen.
+      faq-shares:
+        title: Kann ich Aktien von {{holding}} kaufen?
+        text: Unsere Aktien sind nicht börsennotiert. Neue Aktionäre kommen im Rahmen von Kapitalerhöhungen hinzu, die sich an ausgewählte Investoren richten. Wenn Sie Interesse haben, schreiben Sie an {{ir_email}}.
+      more:
+        title: Weiterlesen
+        text: Berichte zum Herunterladen und die Menschen, die für die Einhaltung dieser Regeln einstehen.
+      card-reports:
+        title: Berichte und Veröffentlichungen
+        text: Geschäftsberichte, Halbjahresberichte und Nachhaltigkeitsberichte als PDF.
+        cta: Zu den Berichten
+      card-leadership:
+        title: Führung und Aufsichtsrat
+        text: Lebensläufe, Zuständigkeiten und die Zusammensetzung der Ausschüsse.
+        cta: Zur Führung
+      cta:
+        title: Fragen zu unserer Governance?
+        text: Unser General Counsel und unser Investor-Relations-Team antworten gern.
+        button: Kontakt aufnehmen
+  en-GB:
+    status: published
+    title: Corporate governance
+    summary: The legal form, boards, committees and rules of {{company}}. And why we voluntarily hold ourselves to stricter standards than the law requires.
+    texts:
+      intro:
+        title: Rules we have set ourselves
+        lead: An unlisted company could settle a great deal quietly. We have deliberately chosen the opposite.
+        md: |
+          Our shareholders entrust us with capital for a decade and more. That trust deserves more than the statutory minimum. So we voluntarily follow the German Corporate Governance Code, which was really written for listed companies.
+
+          Where we depart from it, we say so and explain why. The Code calls this principle "comply or explain", and we believe it is a sound attitude well beyond the stock exchange. A deviation with good reasons is more honest than agreement that exists only on paper.
+
+          On this page you will find the key facts about our constitution, the duties of our boards, our voluntary declaration of conformity and the channel through which you can alert us to misconduct in confidence.
+      key-facts:
+        title: At a glance
+        rows:
+          - [Legal form, Stock corporation (Aktiengesellschaft) under German law]
+          - [Company name, "{{company}}"]
+          - [Registered office, "{{address}}"]
+          - [Board structure, "Two-tier, with an executive board and a supervisory board"]
+          - [Financial year, Calendar year]
+          - [Statutory auditor, Muster Wirtschaftsprüfung AG]
+          - [Shares, "Unlisted registered shares, with the share register kept by the company"]
+          - [Shareholders, "Founders, family offices and employees"]
+          - [Code, Voluntary commitment to the German Corporate Governance Code]
+      bodies:
+        title: Boards and responsibilities
+        text: Who decides what, who oversees whom, and where you can turn.
+      tab-executive:
+        title: Executive board
+        md: |
+          The executive board (Vorstand) has three members and manages the company on its own responsibility. It decides on investments, leads the work with the portfolio and reports to the supervisory board regularly, promptly and in full.
+
+          - **Dr. Helena Vossberg**, Chief Executive Officer, strategy and communications
+          - **Murat Karaaslan**, investments and portfolio
+          - **Charlotte Ainsworth**, finance, risk and investor relations
+
+          The rules of procedure set out which decisions require supervisory board approval, including every investment from EUR 10 million. [More about the people](/~page/leadership)
+      tab-supervisory:
+        title: Supervisory board
+        md: |
+          The supervisory board (Aufsichtsrat) has four members elected by the general meeting. It appoints, oversees and advises the executive board and examines the annual financial statements.
+
+          Three of the four members are independent under the criteria of the Code. The chair is Prof. Dr. Margarethe Lindqvist. The board reviews its own work every year, and every three years with external support.
+      tab-committees:
+        title: Committees
+        md: |
+          Four committees prepare the supervisory board's resolutions:
+
+          - **Presiding and nomination committee**: executive board appointments, succession and remuneration
+          - **Audit committee**: financial reporting, internal control and the statutory audit
+          - **Investment committee**: preliminary review of investments that need approval
+          - **Sustainability committee**: environmental, social and governance goals and reporting
+
+          Their membership and the number of meetings are listed on the [leadership and board](/~page/leadership) page.
+      tab-compliance:
+        title: Compliance and ethics
+        md: |
+          Our code of conduct applies to everyone at the holding and serves the portfolio companies as a template. It covers conflicts of interest, gifts, confidential information and personal data.
+
+          Every member of the executive and supervisory boards discloses conflicts of interest without delay. Anyone with a conflict on a resolution does not vote. The General Counsel reports to the audit committee twice a year on every compliance case.
+      tab-whistleblowing:
+        title: Whistleblowing
+        md: |
+          Anyone who observes a breach of the law or of our code of conduct can report it in confidence, without giving a name if they prefer. The channel is open to employees, business partners and everyone else.
+
+          Write to {{company}}, Whistleblowing Office, private and confidential, {{address}}. A digital reporting channel that also allows anonymous follow-up questions is being set up.
+
+          Every report is acknowledged within seven days and reviewed independently. Nobody who reports in good faith need fear any disadvantage.
+      conformity:
+        title: Declaration of conformity, given voluntarily
+        text: How we follow selected recommendations of the German Corporate Governance Code, and where we deliberately depart from them.
+        caption: Voluntary declaration by the executive and supervisory boards on the German Corporate Governance Code
+        head: [Code recommendation, Status, Explanation]
+        rows:
+          - ["Majority of independent members on the supervisory board", "Complied", "Three of the four members are independent."]
+          - ["Audit committee with a financial expert", "Complied", "Eleanor Whitcombe chairs the committee and is its financial expert."]
+          - ["Regular self-assessment of the supervisory board", "Complied", "Every year, most recently in 2025 with external support."]
+          - ["First appointment of executive board members for no more than three years", "Departure", "The founding members were appointed for five years in 2024, to keep the build-up phase stable."]
+          - ["Age limit for executive and supervisory board members", "Departure", "We judge suitability by competence and independence, not by year of birth."]
+          - ["Publication of individual remuneration", "Partly", "The remuneration system is public. Shareholders receive the individual amounts in the annual report."]
+          - ["Whistleblowing channel open to third parties", "Complied", "Our whistleblowing office is open to everyone."]
+          - ["Diversity on the executive and supervisory boards", "Complied", "Women hold two of three executive board seats and half of the supervisory board. Members bring four nationalities."]
+        note: As at 30 November 2026. The declaration is renewed every year with the annual report.
+      principles:
+        title: Principles of good governance
+        text: Five principles by which we ask to be judged.
+      gp-transparency:
+        title: Transparency
+        text: We also report on what did not work. A report that contains only good news deserves no trust.
+      gp-independence:
+        title: Independent oversight
+        text: The supervisory board is mostly independent and has access to every document and every person at any time.
+      gp-accountability:
+        title: Clear accountability
+        text: Every decision has a name attached. Responsibilities are set down in writing and visible to everyone in the company.
+      gp-fairness:
+        title: Fairness to all shareholders
+        text: Small shareholders, employees among them, receive the same information at the same time as large ones.
+      gp-openness:
+        title: Openness to the outside
+        text: What we ask of our companies' code, we ask of our own rules. Our principles are public.
+      faq:
+        title: Frequently asked questions on governance
+        text: Short answers to questions from shareholders, partners and journalists.
+      faq-why-ag:
+        title: Why a stock corporation, when you are not listed?
+        text: The AG separates management and oversight clearly and lets many shareholders take part fairly, employees included. It also has no fixed term, which suits a horizon of twelve years and more.
+      faq-code:
+        title: Are you obliged to follow the Code?
+        text: No. The Code is aimed at listed companies. We follow it voluntarily and explain departures exactly as a listed company would have to.
+      faq-audit:
+        title: Who audits your financial statements?
+        text: Muster Wirtschaftsprüfung AG. The general meeting elects the auditor on the proposal of the supervisory board, which relies on the recommendation of the audit committee.
+      faq-report:
+        title: How can I report a breach?
+        text: Write to our whistleblowing office at our head office address, anonymously if you wish. We acknowledge receipt within seven days and review every report independently.
+      faq-portfolio:
+        title: How are the portfolio companies governed?
+        text: Each company has its own management and an advisory board on which {{holding}} is represented. Our code of conduct and templates are available to them, but responsibility stays with them.
+      faq-shares:
+        title: Can I buy shares in {{holding}}?
+        text: Our shares are not listed. New shareholders join through capital increases offered to selected investors. If you are interested, write to {{ir_email}}.
+      more:
+        title: Read on
+        text: Reports to download, and the people who answer for these rules.
+      card-reports:
+        title: Reports and publications
+        text: Annual reports, half-year reports and sustainability reports as PDF.
+        cta: Go to reports
+      card-leadership:
+        title: Leadership and board
+        text: Biographies, responsibilities and the membership of the committees.
+        cta: Meet the leadership
+      cta:
+        title: Questions about our governance?
+        text: Our General Counsel and our investor relations team will be glad to help.
+        button: Get in touch
+  tr-TR:
+    status: published
+    title: Kurumsal yönetim
+    summary: "{{company}}'nin hukuki yapısı, kurulları, komiteleri ve kuralları. Ve kendimize neden yasanın istediğinden daha sıkı ölçütler koyduğumuz."
+    texts:
+      intro:
+        title: Kendi koyduğumuz kurallar
+        lead: Borsada işlem görmeyen bir şirket pek çok şeyi sessizce halledebilir. Biz bilerek tam tersini seçtik.
+        md: |
+          Pay sahiplerimiz bize on yıl ve daha uzun bir süre için sermaye emanet ediyor. Bu güven, yasal asgari standartlardan fazlasını hak ediyor. Bu yüzden aslında borsada işlem gören şirketler için yazılmış olan Alman Kurumsal Yönetim Kodu'nu gönüllü olarak izliyoruz.
+
+          Koddan ayrıldığımız yerde bunu söylüyor ve nedenini açıklıyoruz. Kod bu ilkeye "uy ya da açıkla" diyor ve biz bunun borsanın ötesinde de sağlıklı bir tutum olduğuna inanıyoruz. İyi gerekçelendirilmiş bir sapma, yalnızca kâğıt üzerinde kalan bir uyumdan daha dürüsttür.
+
+          Bu sayfada yapımıza ilişkin temel bilgileri, kurullarımızın görevlerini, gönüllü uyum beyanımızı ve usulsüzlükleri bize gizlilik içinde bildirebileceğiniz yolu bulacaksınız.
+      key-facts:
+        title: Bir bakışta
+        rows:
+          - [Hukuki yapı, Alman hukukuna tabi anonim şirket (Aktiengesellschaft)]
+          - [Unvan, "{{company}}"]
+          - [Merkez, "{{address}}"]
+          - [Yönetim yapısı, İcra kurulu ve denetim kurulundan oluşan iki kademeli yapı]
+          - [Hesap dönemi, Takvim yılı]
+          - [Bağımsız denetçi, Muster Wirtschaftsprüfung AG]
+          - [Paylar, "Borsada işlem görmeyen nama yazılı paylar, pay defterini şirket tutar"]
+          - [Pay sahipleri, "Kurucular, aile ofisleri ve çalışanlar"]
+          - [Kod, Alman Kurumsal Yönetim Kodu'na gönüllü bağlılık]
+      bodies:
+        title: Kurullar ve sorumluluklar
+        text: Kim neye karar verir, kim kimi denetler ve kime başvurabilirsiniz.
+      tab-executive:
+        title: İcra kurulu
+        md: |
+          İcra kurulu (Vorstand) üç üyeden oluşur ve şirketi kendi sorumluluğunda yönetir. Yatırımlara karar verir, portföyle yürütülen çalışmaları yönetir ve denetim kuruluna düzenli, zamanında ve eksiksiz rapor verir.
+
+          - **Dr. Helena Vossberg**, başkan, strateji ve iletişim
+          - **Murat Karaaslan**, yatırımlar ve portföy
+          - **Charlotte Ainsworth**, finans, risk ve yatırımcı ilişkileri
+
+          İç yönerge, hangi kararların denetim kurulunun onayını gerektirdiğini belirler. 10 milyon Euro ve üzerindeki her yatırım bunlardan biridir. [Kişiler hakkında daha fazlası](/~page/leadership)
+      tab-supervisory:
+        title: Denetim kurulu
+        md: |
+          Denetim kurulu (Aufsichtsrat), genel kurul tarafından seçilen dört üyeden oluşur. İcra kurulunu atar, denetler, ona danışmanlık yapar ve yıllık finansal tabloları inceler.
+
+          Dört üyeden üçü, Kod'un ölçütlerine göre bağımsızdır. Başkan Prof. Dr. Margarethe Lindqvist'tir. Kurul kendi çalışmasını her yıl, üç yılda bir de dış destekle değerlendirir.
+      tab-committees:
+        title: Komiteler
+        md: |
+          Denetim kurulunun kararlarını dört komite hazırlar:
+
+          - **Başkanlık ve aday gösterme komitesi**: icra kurulu atamaları, halefiyet ve ücretlendirme
+          - **Denetimden sorumlu komite**: finansal raporlama, iç kontrol ve bağımsız denetim
+          - **Yatırım komitesi**: onay gerektiren yatırımların ön incelemesi
+          - **Sürdürülebilirlik komitesi**: çevre, toplum ve yönetişim hedefleri ile raporlaması
+
+          Komitelerin üyelerini ve toplantı sayılarını [yönetim ve denetim kurulu](/~page/leadership) sayfasında bulabilirsiniz.
+      tab-compliance:
+        title: Uyum ve etik
+        md: |
+          Davranış kurallarımız holdingdeki herkes için geçerlidir ve portföy şirketlerine örnek olarak sunulur. Çıkar çatışmalarını, hediyeleri, gizli bilgileri ve kişisel verileri düzenler.
+
+          İcra ve denetim kurulunun her üyesi çıkar çatışmalarını gecikmeden bildirir. Bir kararda çıkar çatışması bulunan kişi oy kullanmaz. Hukuk Direktörü, bütün uyum vakalarını yılda iki kez denetimden sorumlu komiteye raporlar.
+      tab-whistleblowing:
+        title: İhbar kanalı
+        md: |
+          Yasaların ya da davranış kurallarımızın ihlal edildiğini gören herkes bunu gizlilik içinde, isterse adını vermeden bildirebilir. Kanal çalışanlara, iş ortaklarına ve herkese açıktır.
+
+          {{company}}, İhbar Birimi, kişiye özel ve gizli, {{address}} adresine yazabilirsiniz. Anonim geri dönüşlere de imkân veren dijital bir bildirim kanalı hazırlanıyor.
+
+          Her bildirimin alındığı yedi gün içinde teyit edilir ve bildirim bağımsız olarak incelenir. İyi niyetle bildirimde bulunan hiç kimse bir zarardan çekinmek zorunda değildir.
+      conformity:
+        title: Gönüllü uyum beyanı
+        text: Alman Kurumsal Yönetim Kodu'nun seçilmiş tavsiyelerine nasıl uyduğumuz ve bilerek nerede ayrıldığımız.
+        caption: İcra kurulu ile denetim kurulunun Alman Kurumsal Yönetim Kodu'na ilişkin gönüllü beyanı
+        head: [Kod tavsiyesi, Durum, Açıklama]
+        rows:
+          - ["Denetim kurulunda bağımsız üyelerin çoğunlukta olması", "Uyuluyor", "Dört üyeden üçü bağımsızdır."]
+          - ["Finans uzmanı bulunan bir denetimden sorumlu komite", "Uyuluyor", "Komiteye finans uzmanı Eleanor Whitcombe başkanlık ediyor."]
+          - ["Denetim kurulunun düzenli öz değerlendirmesi", "Uyuluyor", "Her yıl yapılır, en son 2025'te dış destekle yapıldı."]
+          - ["İcra kurulu üyelerinin ilk atamasının en fazla üç yıl olması", "Sapma", "Kuruluş dönemini istikrarlı tutmak için kurucu üyeler 2024'te beş yıllığına atandı."]
+          - ["İcra ve denetim kurulu üyeleri için yaş sınırı", "Sapma", "Uygunluğu doğum yılına göre değil, yetkinlik ve bağımsızlığa göre değerlendiriyoruz."]
+          - ["Kişi bazında ücretlerin yayımlanması", "Kısmen", "Ücretlendirme sistemi kamuya açıktır. Kişi bazındaki tutarlar pay sahiplerine faaliyet raporunda sunulur."]
+          - ["Üçüncü kişilere de açık ihbar kanalı", "Uyuluyor", "İhbar birimimiz herkese açıktır."]
+          - ["İcra ve denetim kurulunda çeşitlilik", "Uyuluyor", "Kadınlar icra kurulunda üç koltuğun ikisini, denetim kurulunda koltukların yarısını tutar. Üyeler dört ayrı uyruktan gelir."]
+        note: 30 Kasım 2026 itibarıyla. Beyan her yıl faaliyet raporuyla birlikte yenilenir.
+      principles:
+        title: İyi yönetimin ilkeleri
+        text: Bizi ölçmenizi istediğimiz beş ilke.
+      gp-transparency:
+        title: Şeffaflık
+        text: Başaramadıklarımızı da raporlarız. Yalnızca iyi haber içeren bir rapor güveni hak etmez.
+      gp-independence:
+        title: Bağımsız denetim
+        text: Denetim kurulunun çoğunluğu bağımsızdır ve her belgeye, her kişiye her an erişebilir.
+      gp-accountability:
+        title: Açık sorumluluk
+        text: Her kararın bir sahibi vardır. Sorumluluklar yazılıdır ve şirketteki herkes tarafından görülebilir.
+      gp-fairness:
+        title: Bütün pay sahiplerine adalet
+        text: Çalışanlar gibi küçük pay sahipleri de büyüklerle aynı bilgiyi aynı anda alır.
+      gp-openness:
+        title: Dışarıya açıklık
+        text: Şirketlerimizden kod konusunda istediğimizi, kendimizden kurallar konusunda isteriz. İlkelerimiz herkese açıktır.
+      faq:
+        title: Kurumsal yönetim hakkında sık sorulan sorular
+        text: Pay sahiplerinin, iş ortaklarının ve gazetecilerin sorularına kısa cevaplar.
+      faq-why-ag:
+        title: Borsada değilken neden anonim şirket?
+        text: Anonim şirket, yönetimi ve denetimi açıkça birbirinden ayırır ve çalışanlar dahil pek çok pay sahibinin adil biçimde ortak olmasını sağlar. Ayrıca belirli bir süresi yoktur. Bu da on iki yıl ve ötesine uzanan ufkumuza uyar.
+      faq-code:
+        title: Kod'a uymak zorunda mısınız?
+        text: Hayır. Kod, borsada işlem gören şirketlere yöneliktir. Biz ona gönüllü olarak uyar ve sapmaları tıpkı borsada işlem gören bir şirketin yapması gerektiği gibi açıklarız.
+      faq-audit:
+        title: Finansal tablolarınızı kim denetliyor?
+        text: Muster Wirtschaftsprüfung AG. Genel kurul, denetçiyi denetim kurulunun önerisiyle seçer. Denetim kurulu da bu öneriyi denetimden sorumlu komitenin tavsiyesine dayandırır.
+      faq-report:
+        title: Bir ihlali nasıl bildirebilirim?
+        text: Genel merkez adresimizdeki ihbar birimine, dilerseniz adınızı vermeden yazın. Bildiriminizin alındığını yedi gün içinde teyit eder ve her bildirimi bağımsız olarak inceleriz.
+      faq-portfolio:
+        title: Portföy şirketleri nasıl yönetiliyor?
+        text: Her şirketin kendi yönetimi ve {{holding}}'nın temsil edildiği bir danışma kurulu vardır. Davranış kurallarımız ve şablonlarımız onların kullanımına açıktır, ama sorumluluk onlarda kalır.
+      faq-shares:
+        title: "{{holding}} payı satın alabilir miyim?"
+        text: Paylarımız borsada işlem görmez. Yeni pay sahipleri, seçilmiş yatırımcılara yönelik sermaye artırımlarıyla aramıza katılır. İlgileniyorsanız {{ir_email}} adresine yazın.
+      more:
+        title: Okumaya devam edin
+        text: İndirilebilir raporlar ve bu kurallara sahip çıkan insanlar.
+      card-reports:
+        title: Raporlar ve yayınlar
+        text: Faaliyet raporları, ara dönem raporları ve sürdürülebilirlik raporları PDF olarak.
+        cta: Raporlara gidin
+      card-leadership:
+        title: Yönetim ve denetim kurulu
+        text: Özgeçmişler, sorumluluklar ve komitelerin üyeleri.
+        cta: Yönetimi tanıyın
+      cta:
+        title: Kurumsal yönetimimizle ilgili sorularınız mı var?
+        text: Hukuk Direktörümüz ve yatırımcı ilişkileri ekibimiz memnuniyetle yanıtlar.
+        button: Bize ulaşın

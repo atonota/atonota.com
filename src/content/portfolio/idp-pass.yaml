@@ -1,0 +1,244 @@
+id: idp-pass
+type: portfolio_company
+owner: portfolio-team
+order: 2
+demo: true
+image: portfolio-idpass
+website: https://idpass.dev
+founded: 2025
+invested: 2026-11-04
+stake: 51
+ceo: { name: Mira Kandemir, photo: portrait-mira-kandemir }
+links:
+  - { id: link-site, url: "{{idpass_url}}" }
+  - { id: link-repo, url: "https://github.com/atonota/idpass" }
+figures:
+  - { id: fig-commitment, value: 7, unit: eur_m }
+  - { id: fig-stake, value: 51, unit: percent }
+  - { id: fig-people, value: 23 }
+  - { id: fig-founded, value: 2025, unit: year }
+allocation:
+  - { id: alloc-product, value: 50 }
+  - { id: alloc-certification, value: 20 }
+  - { id: alloc-team, value: 20 }
+  - { id: alloc-markets, value: 10 }
+milestones:
+  - { id: ms-founding, date: "2025-06" }
+  - { id: ms-keycloak, date: "2025-09" }
+  - { id: ms-screens, date: "2026-02" }
+  - { id: ms-corecore, date: "2026-06" }
+  - { id: ms-investment, date: "2026-11" }
+translations:
+  de-DE:
+    status: published
+    title: idp pass
+    slug: idp-pass
+    summary: Anmeldung für B2B-SaaS auf Basis von Keycloak, ohne Passwort, mit Bestätigung in Stufen und Regeln, die das Unternehmen setzt. MIT-lizenziert, im Aufbau.
+    tagline: Anmelden heißt noch nicht, handeln zu dürfen
+    sector: Identität und Zugang
+    stage_label: Im Aufbau, noch nicht live
+    hq: Istanbul
+    body: |
+      Jede Geschäftsanwendung hat eine Tür, und an dieser Tür entscheidet sich mehr, als die meisten Teams ahnen. Mira Kandemir hat Jahre damit verbracht, Anmeldungen zu reparieren, die zu bequem gebaut waren: Konten, die sich über eine bloße E-Mail-Adresse verbanden, Sitzungen, die nie endeten, Rechte, die mit dem Login gleich mitgeliefert wurden. 2025 gründete sie mit einem kleinen Team ein Unternehmen, das diese Tür ernst nimmt.
+
+      ### Was {{idpass}} baut
+
+      {{idpass}} ist ein Anmeldeprodukt auf Basis von Keycloak und spricht OIDC, den gängigen Standard, mit dem Anwendungen eine Anmeldung prüfen. Es soll Zugang ohne Passwort ermöglichen, bei heiklen Schritten eine zusätzliche Bestätigung verlangen und B2B-SaaS-Anbietern erlauben, dass ein Kundenunternehmen die Anmeldung seiner Leute selbst vorgibt. Eine E-Mail-Adresse allein verknüpft dabei nie zwei Konten.
+
+      Das Produkt hat zwei Hälften. Keycloak verantwortet Anmeldung, Verfahren und Sitzungen. Ein Frappe-Teil entscheidet über Mitgliedschaften und darüber, wer was tun darf, denn Anmelden ist noch keine Erlaubnis zu handeln. Dieser Frappe-Teil wird mit dem SDK von {{corecore}} fertiggestellt. Die Anmeldemasken entstehen mit Keycloakify, sehen also nicht nach Keycloak aus, während Keycloak im Hintergrund weiter die Sicherheitsabläufe hält. Der eigene Code steht unter der MIT-Lizenz.
+
+      ### Wofür das Kapital von {{holding}} arbeitet
+
+      Im November 2026 hat sich {{holding}} mit 51 Prozent beteiligt und 7 Mio. Euro zugesagt. Die Hälfte fließt ins Produkt. 20 Prozent sind für Sicherheitszertifizierungen und unabhängige Prüfungen reserviert, weil man einer Anmeldung erst glaubt, wenn andere sie angegriffen haben. 20 Prozent gehen ins Team, 10 Prozent in den Markt.
+
+      {{idpass}} ist die voreingestellte Anmeldung von {{corecore}}, und so schließt sich ein Kreis: Was das eine baut, schützt das andere. Das Produkt ist noch im Aufbau und nicht live. Tarife und Preise stehen noch nicht fest, und wir sagen das lieber offen, als eine fertige Tür zu versprechen, deren Schloss noch geprüft wird.
+    thesis:
+      - title: Sicherheit beginnt an der Tür
+        text: Jede Geschäftsanwendung steht und fällt mit der Anmeldung. Wer hier spart, bezahlt später mit Vertrauen, und das ist die teuerste Währung, die ein Softwarehaus kennt.
+      - title: Anmelden ist nicht handeln dürfen
+        text: "{{idpass}} trennt die Frage, wer jemand ist, von der Frage, was er tun darf. Diese Trennung fehlt erstaunlich vielen Produkten, und sie ist schwer nachzurüsten."
+      - title: Ein Schutzschild für das ganze Portfolio
+        text: "{{idpass}} schützt die Anmeldung von {{corecore}} und kann später auch anderen B2B-SaaS-Anbietern dienen. Jede Verbesserung kommt so mehreren Häusern zugute."
+    texts:
+      fig-commitment: { title: "von {{holding}} zugesagt" }
+      fig-stake: { title: "Anteil von {{holding}}" }
+      fig-people: { title: Menschen im Team }
+      fig-founded: { title: Gründungsjahr }
+      alloc-product:
+        title: Produkt
+        text: Anmeldung ohne Passwort, Bestätigung in Stufen, Regeln pro Unternehmen
+      alloc-certification:
+        title: Zertifizierung und Prüfungen
+        text: Unabhängige Sicherheitsprüfungen, Penetrationstests und Zertifizierungen
+      alloc-team:
+        title: Team
+        text: Sicherheitsfachleute und Entwicklung in Istanbul und Frankfurt
+      alloc-markets:
+        title: Markt
+        text: Dokumentation und erste Gespräche mit B2B-SaaS-Anbietern
+      ms-founding:
+        title: Gründung
+        text: Ein kleines Team um Mira Kandemir beschließt, die Anmeldung für Geschäftssoftware so ernst zu nehmen wie die Software selbst.
+      ms-keycloak:
+        title: Entscheidung für Keycloak
+        text: Statt ein eigenes Schloss zu erfinden, baut {{idpass}} auf Keycloak und dem offenen Standard OIDC.
+      ms-screens:
+        title: Eigene Anmeldemasken
+        text: Mit Keycloakify entstehen Masken, die nach {{idpass}} aussehen, während Keycloak die Sicherheitsabläufe behält.
+      ms-corecore:
+        title: Voreinstellung für {{corecore}}
+        text: "{{idpass}} wird die voreingestellte Anmeldung von {{corecore}}. Andere OIDC-Anbieter bleiben möglich."
+      ms-investment:
+        title: Beteiligung von {{holding}}
+        text: "{{holding}} übernimmt 51 Prozent und sagt 7 Mio. Euro zu. Es ist die zweite Beteiligung der Holding."
+      link-site:
+        title: idpass.dev
+        text: Produkt, Grundsätze und der aktuelle Stand der Entwicklung.
+      link-repo:
+        title: GitHub
+        text: Der offene Quellcode unter MIT-Lizenz, mit Fehlerberichten und Diskussionen.
+      quote:
+        quote: Eine Anmeldung ist wie ein Schlüssel an der Pforte. Er öffnet das Haus, aber nicht jedes Zimmer. Wir bauen die Pforte so, dass sie diesen Unterschied nie vergisst.
+        role: CEO, {{idpass}}
+  en-GB:
+    status: published
+    title: idp pass
+    slug: idp-pass
+    summary: Keycloak-based sign-in for B2B SaaS, without passwords, with step-up verification and rules set by each customer company. MIT-licensed, in development.
+    tagline: Signing in is not permission to act
+    sector: Identity and access
+    stage_label: In development, not yet live
+    hq: Istanbul
+    body: |
+      Every business application has a front door, and more is decided at that door than most teams suspect. Mira Kandemir spent years repairing sign-ins that had been built for comfort: accounts that merged on nothing more than an e-mail address, sessions that never ended, permissions handed over together with the login. In 2025 she and a small team founded a company that takes the door seriously.
+
+      ### What {{idpass}} builds
+
+      {{idpass}} is a sign-in product based on Keycloak. It speaks OIDC, the common standard by which applications verify a sign-in. It is designed to offer access without passwords, to ask for an extra confirmation before sensitive steps, and to let B2B SaaS providers give each customer company control over how its own people sign in. An e-mail address alone never links two accounts.
+
+      The product has two halves. Keycloak handles sign-in, sign-in methods and sessions. A Frappe part decides on memberships and on who may do what, because signing in is not permission to act. That Frappe part will be completed with the {{corecore}} SDK. The sign-in screens are built with Keycloakify, so they do not look like Keycloak, while Keycloak keeps guarding the security flows behind them. The company's own code is MIT-licensed.
+
+      ### What {{holding}}'s capital pays for
+
+      In November 2026 {{holding}} took a 51 per cent stake and committed EUR 7 million. Half goes into the product. 20 per cent is set aside for security certification and independent audits, because nobody should trust a sign-in until others have tried to break it. 20 per cent goes to the team and 10 per cent to the market.
+
+      {{idpass}} is the default sign-in for {{corecore}}, and so a circle closes: what the one builds, the other protects. The product is still in development and not live. Plans and prices have not been set, and we would rather say so plainly than promise a finished door whose lock is still being tested.
+    thesis:
+      - title: Security begins at the door
+        text: Every business application stands or falls on its sign-in. Economise here and you pay later in trust, the most expensive currency a software company knows.
+      - title: Signing in is not permission to act
+        text: "{{idpass}} separates the question of who someone is from the question of what they may do. Surprisingly many products lack this separation, and it is hard to retrofit."
+      - title: A shield for the whole portfolio
+        text: "{{idpass}} protects the sign-in of {{corecore}} and may later serve other B2B SaaS providers too. Every improvement benefits more than one house."
+    texts:
+      fig-commitment: { title: "committed by {{holding}}" }
+      fig-stake: { title: "{{holding}}'s stake" }
+      fig-people: { title: people on the team }
+      fig-founded: { title: year founded }
+      alloc-product:
+        title: Product
+        text: Passwordless access, step-up verification, rules per customer company
+      alloc-certification:
+        title: Certification and audits
+        text: Independent security reviews, penetration tests and certification
+      alloc-team:
+        title: Team
+        text: Security specialists and engineering in Istanbul and Frankfurt
+      alloc-markets:
+        title: Market
+        text: Documentation and first conversations with B2B SaaS providers
+      ms-founding:
+        title: Founded
+        text: A small team around Mira Kandemir resolves to treat the sign-in to business software as seriously as the software itself.
+      ms-keycloak:
+        title: Choosing Keycloak
+        text: Rather than invent a lock of its own, {{idpass}} builds on Keycloak and the open OIDC standard.
+      ms-screens:
+        title: Sign-in screens of its own
+        text: With Keycloakify the screens look like {{idpass}}, while Keycloak keeps the security flows.
+      ms-corecore:
+        title: Default for {{corecore}}
+        text: "{{idpass}} becomes the default sign-in for {{corecore}}. Other OIDC providers remain possible."
+      ms-investment:
+        title: "{{holding}} invests"
+        text: "{{holding}} takes a 51 per cent stake and commits EUR 7 million. It is the holding's second investment."
+      link-site:
+        title: idpass.dev
+        text: The product, its principles and where development stands today.
+      link-repo:
+        title: GitHub
+        text: The open source code under the MIT licence, with issues and discussions.
+      quote:
+        quote: A sign-in is like the key to the gatehouse. It opens the house, but not every room. We are building a gate that never forgets the difference.
+        role: CEO, {{idpass}}
+  tr-TR:
+    status: published
+    title: idp pass
+    slug: idp-pass
+    summary: B2B SaaS için Keycloak tabanlı giriş ürünü. Parolasız erişim, adım adım doğrulama ve şirketin koyduğu giriş kuralları. MIT lisanslı, geliştiriliyor.
+    tagline: Giriş yapmak, işlem yapma yetkisi değildir
+    sector: Kimlik ve erişim
+    stage_label: Geliştiriliyor, henüz yayında değil
+    hq: İstanbul
+    body: |
+      Her iş uygulamasının bir kapısı vardır ve o kapıda çoğu ekibin sandığından çok daha fazlası belirlenir. Mira Kandemir yıllarını, kolaylık uğruna fazla gevşek kurulmuş giriş sistemlerini onarmakla geçirdi. Yalnızca bir e-posta adresi yüzünden birleşen hesaplar gördü. Hiç sona ermeyen oturumlar, girişle birlikte kendiliğinden verilen yetkiler gördü. 2025'te küçük bir ekiple bu kapıyı ciddiye alan bir şirket kurdu.
+
+      ### {{idpass}} ne inşa ediyor
+
+      {{idpass}}, Keycloak tabanlı bir giriş ürünüdür. Uygulamaların girişi doğrulamak için kullandığı yaygın standart olan OIDC'yi konuşur. Parolasız erişim sunmak, hassas adımlardan önce ek bir doğrulama istemek ve B2B SaaS sağlayıcılarına, her müşteri şirketin kendi çalışanlarının girişini kendisinin belirlemesine izin vermek için tasarlandı. Bir e-posta adresi tek başına iki hesabı asla birbirine bağlamaz.
+
+      Ürünün iki yarısı vardır. Keycloak girişi, giriş yöntemlerini ve oturumları yönetir. Frappe tarafı ise üyeliklere ve kimin neyi yapabileceğine karar verir, çünkü giriş yapmak işlem yapma yetkisi değildir. Bu Frappe tarafı {{corecore}} SDK'sı ile tamamlanacak. Giriş ekranları Keycloakify ile yazılıyor. Bu yüzden ekranlar Keycloak'a benzemiyor, güvenlik akışlarını ise arka planda yine Keycloak koruyor. Şirketin kendi kodu MIT lisanslıdır.
+
+      ### {{holding}}'nın sermayesi neyi finanse ediyor
+
+      {{holding}}, Kasım 2026'da yüzde 51 pay aldı ve 7 milyon Euro taahhüt etti. Tutarın yarısı ürüne gidiyor. Yüzde 20'si güvenlik sertifikaları ve bağımsız denetimler için ayrıldı, çünkü bir giriş sistemine ancak başkaları onu kırmayı denedikten sonra güvenilir. Yüzde 20'si ekibe, yüzde 10'u pazara harcanıyor.
+
+      {{idpass}}, {{corecore}}'un varsayılan giriş ürünüdür. Böylece bir çember tamamlanıyor: Birinin inşa ettiğini öteki korur. Ürün hâlâ geliştiriliyor ve henüz yayında değil. Plan ve fiyatlar henüz belli değil. Kilidi hâlâ sınanan bir kapıyı bitmiş gibi göstermektense bunu açıkça söylemeyi tercih ediyoruz.
+    thesis:
+      - title: Güvenlik kapıda başlar
+        text: Her iş uygulaması girişiyle ayakta kalır ya da çöker. Burada tasarruf eden, bedelini sonra güvenle öder. Güven ise bir yazılım şirketinin bildiği en pahalı para birimidir.
+      - title: Giriş yapmak, işlem yetkisi değildir
+        text: "{{idpass}}, birinin kim olduğu sorusunu ne yapabileceği sorusundan ayırır. Bu ayrım şaşırtıcı sayıda üründe eksiktir ve sonradan eklemek zordur."
+      - title: Bütün portföy için bir kalkan
+        text: "{{idpass}}, {{corecore}}'un girişini korur ve ileride başka B2B SaaS sağlayıcılarına da hizmet edebilir. Her iyileştirme böylece birden fazla şirkete yarar."
+    texts:
+      fig-commitment: { title: "{{holding}}'nın taahhüdü" }
+      fig-stake: { title: "{{holding}}'nın payı" }
+      fig-people: { title: ekipteki kişi sayısı }
+      fig-founded: { title: kuruluş yılı }
+      alloc-product:
+        title: Ürün
+        text: Parolasız erişim, adım adım doğrulama ve şirkete özel giriş kuralları
+      alloc-certification:
+        title: Sertifika ve denetimler
+        text: Bağımsız güvenlik incelemeleri, sızma testleri ve sertifikalar
+      alloc-team:
+        title: Ekip
+        text: İstanbul ve Frankfurt'ta güvenlik uzmanları ve geliştiriciler
+      alloc-markets:
+        title: Pazar
+        text: Belgeler ve B2B SaaS sağlayıcılarıyla ilk görüşmeler
+      ms-founding:
+        title: Kuruluş
+        text: Mira Kandemir ve küçük ekibi, iş yazılımına girişi yazılımın kendisi kadar ciddiye almaya karar verir.
+      ms-keycloak:
+        title: Keycloak kararı
+        text: "{{idpass}}, kendi kilidini icat etmek yerine Keycloak'u ve açık OIDC standardını temel alır."
+      ms-screens:
+        title: Kendine ait giriş ekranları
+        text: Keycloakify ile ekranlar {{idpass}}'e benzer, güvenlik akışları ise Keycloak'ta kalır.
+      ms-corecore:
+        title: "{{corecore}} için varsayılan giriş"
+        text: "{{idpass}}, {{corecore}}'un varsayılan giriş ürünü olur. Başka OIDC sağlayıcıları da kullanılabilir."
+      ms-investment:
+        title: "{{holding}} ortak oluyor"
+        text: "{{holding}} yüzde 51 pay alır ve 7 milyon Euro taahhüt eder. Bu, holdingin ikinci yatırımıdır."
+      link-site:
+        title: idpass.dev
+        text: Ürün, ilkeleri ve geliştirmenin bugünkü durumu.
+      link-repo:
+        title: GitHub
+        text: MIT lisanslı açık kaynak kod, hata kayıtları ve tartışmalarla birlikte.
+      quote:
+        quote: Giriş, bahçe kapısının anahtarı gibidir. Evi açar ama her odayı açmaz. Biz bu farkı hiç unutmayan bir kapı inşa ediyoruz.
+        role: CEO, {{idpass}}

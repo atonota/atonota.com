@@ -1,0 +1,159 @@
+---
+// Published records of one collection (news, reports, jobs, portfolio) in the page locale.
+// Layouts: "grid" (three columns on wide screens), "featured" (first record large, then the grid),
+// "timeline" (grouped by year along a line) and "table" (open roles). With `filters: true` the
+// visitor can narrow the list by kind with chip buttons; they are radio buttons, so no JavaScript.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { collectionRecords } from '../lib/site-data.mjs';
+
+interface Props {
+  ctx: any;
+  section: any;
+  headingId: string;
+}
+const { ctx, section: s, headingId } = Astro.props;
+const source: string = s.source;
+let list = collectionRecords(ctx.records, source, ctx.locale, { kinds: s.kinds, exclude: s.exclude ?? [] });
+if (s.only) list = list.filter((r: any) => s.only.includes(r.id));
+if (s.limit) list = list.slice(0, s.limit);
+const layout: string = s.layout ?? 'grid';
+const kinds: string[] = [...new Set(list.map((r: any) => r.kind).filter(Boolean))] as string[];
+const kindLabel = (k: string) => ctx.t(`kind.${source}.${k}`);
+const filterName = `filter-${s.id}`;
+const featured = layout === 'featured' || s.featured ? list[0] : null;
+const rest = featured ? list.slice(1) : list;
+const years = layout === 'timeline' ? [...new Set(rest.map((r: any) => String(r.date).slice(0, 4)))] : [];
+const companyName = (id: string) => ctx.records.portfolio.find((p: any) => p.id === id)?.translations[ctx.locale].title;
+
+const meta = (r: any) => {
+  const tr = ctx.tr(r);
+  if (source === 'jobs') return [tr.location_label, tr.employment_label].filter(Boolean);
+  if (source === 'reports') return [tr.period, r.pages ? ctx.tp('report.pages', r.pages) : null].filter(Boolean);
+  if (source === 'news') return (r.company_ids ?? []).map(companyName).filter(Boolean);
+  return [];
+};
+---
+{
+  s.filters && kinds.length > 1 && (
+    <fieldset class="chips" data-filter-for={`${s.id}-list`}>
+      <legend class="chips-legend">{ctx.t('listing.filter')}</legend>
+      <label class="chip-option">
+        <input type="radio" name={filterName} value="all" checked />
+        <span>{ctx.t('listing.all')}</span>
+      </label>
+      {kinds.map((k) => (
+        <label class="chip-option">
+          <input type="radio" name={filterName} value={k} />
+          <span>{kindLabel(k)}</span>
+        </label>
+      ))}
+    </fieldset>
+  )
+}
+
+{
+  featured && (
+    <article class="feature-story" data-kind={featured.kind}>
+      {featured.image && (
+        <div class="feature-media">
+          <Photo ctx={ctx} id={featured.image} preset="wide" decorative where={`${source}/${featured.id}`} />
+        </div>
+      )}
+      <div class="feature-text">
+        <p class="card-meta">
+          {featured.kind && <span class="chip">{kindLabel(featured.kind)}</span>}
+          {featured.date && <time datetime={featured.date}>{ctx.date(featured.date)}</time>}
+        </p>
+        <h3 class="feature-title"><a href={ctx.record(source, featured.id)}>{ctx.tr(featured).title}</a></h3>
+        <p>{ctx.tr(featured).summary}</p>
+        <a class="more" href={ctx.record(source, featured.id)} aria-describedby={`ft-${featured.id}`}>
+          {ctx.t(`listing.open.${source}`)}<Icon name="arrow" />
+        </a>
+        <span id={`ft-${featured.id}`} hidden>{ctx.tr(featured).title}</span>
+      </div>
+    </article>
+  )
+}
+
+{
+  layout === 'table' ? (
+    <div class="table-wrap" role="region" aria-labelledby={headingId} tabindex="0" data-scroll-box>
+      <table class="roles">
+        <thead>
+          <tr>
+            <th scope="col">{ctx.t('job.role')}</th>
+            <th scope="col">{ctx.t('job.team')}</th>
+            <th scope="col">{ctx.t('job.location')}</th>
+            <th scope="col">{ctx.t('job.type')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rest.map((r: any) => (
+            <tr>
+              <th scope="row"><a href={ctx.record(source, r.id)}>{ctx.tr(r).title}</a></th>
+              <td>{ctx.tr(r).team_label}</td>
+              <td>{ctx.tr(r).location_label}</td>
+              <td>{ctx.tr(r).employment_label}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : layout === 'timeline' ? (
+    <div class="news-timeline" id={`${s.id}-list`} data-filterable={s.filters ? '' : undefined}>
+      {years.map((y) => (
+        <div class="news-year">
+          <h3 class="news-year-title">{y}</h3>
+          <ol class="news-items">
+            {rest
+              .filter((r: any) => String(r.date).startsWith(y))
+              .map((r: any) => (
+                <li data-kind={r.kind}>
+                  <time class="news-date" datetime={r.date}>{ctx.date(r.date)}</time>
+                  <a class="news-item" href={ctx.record(source, r.id)}>
+                    {r.image && <span class="news-thumb"><Photo ctx={ctx} id={r.image} preset="card" decorative where={`${source}/${r.id}`} /></span>}
+                    <span class="news-copy">
+                      <span class="chip">{kindLabel(r.kind)}</span>
+                      <span class="news-title">{ctx.tr(r).title}</span>
+                      <span class="news-summary">{ctx.tr(r).summary}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <ul class="grid cards" role="list" id={`${s.id}-list`} data-filterable={s.filters ? '' : undefined}>
+      {rest.map((r: any) => {
+        const tr = ctx.tr(r);
+        const href = ctx.record(source, r.id);
+        return (
+          <li data-kind={r.kind}>
+            <a class={`card${r.image ? ' card-with-media' : ''}`} href={href}>
+              {r.image && (
+                <span class="card-media">
+                  <Photo ctx={ctx} id={r.image} preset="card" decorative where={`${source}/${r.id}`} />
+                </span>
+              )}
+              <span class="card-meta">
+                {r.kind && <span class="chip">{kindLabel(r.kind)}</span>}
+                {r.date && <time datetime={r.date}>{ctx.date(r.date)}</time>}
+              </span>
+              <h3 class="card-title">{tr.title}</h3>
+              <p>{tr.summary}</p>
+              {meta(r).length > 0 && (
+                <ul class="card-facts" role="list">
+                  {meta(r).map((m: string) => <li>{m}</li>)}
+                </ul>
+              )}
+              <span class="card-more">{ctx.t(`listing.open.${source}`)}<Icon name="arrow" /></span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

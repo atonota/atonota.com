@@ -1,0 +1,74 @@
+id: esg-report-2025-published
+type: news_item
+owner: communications
+demo: true
+kind: news
+date: 2026-06-15
+image: news-esg-report
+translations:
+  de-DE:
+    status: published
+    title: Erster ESG-Bericht legt offen, was nachhaltige Software wirklich kostet
+    slug: erster-esg-bericht-veroeffentlicht
+    summary: "{{holding}} veröffentlicht freiwillig ihren ersten ESG-Bericht. Er beschreibt Umwelt, Menschen und Unternehmensführung im Geschäftsjahr 2025, Lücken eingeschlossen."
+    location: Frankfurt am Main
+    body: |
+      **Frankfurt am Main, 15. Juni 2026.** {{holding}} hat heute ihren ersten ESG-Bericht veröffentlicht. Er beschreibt das Geschäftsjahr 2025 und folgt freiwillig den europäischen Standards für Nachhaltigkeitsberichte, kurz ESRS. Gesetzlich verpflichtet ist die Holding dazu nicht. Sie tut es trotzdem, weil sie von ihren Portfoliounternehmen Offenheit verlangt und diese Offenheit zuerst selbst zeigen will.
+
+      Software hinterlässt keinen Rauch über dem Schornstein, aber sie hinterlässt Spuren. Der Bericht beginnt deshalb bei den Rechenzentren. {{corecore}} betreibt seine Server bei Hetzner in Deutschland, und die Daten der Kunden bleiben in Europa. Der Bericht legt offen, welche Emissionen sich bereits messen lassen, welche nur geschätzt sind und wo noch belastbare Zahlen fehlen.
+
+      Das zweite Kapitel handelt von Menschen. Es beschreibt, wie die Holding und {{corecore}} Talente gewinnen, bezahlen und halten, und wie Mitarbeitende künftig über ein Beteiligungsprogramm am Erfolg teilhaben sollen. Ein eigener Abschnitt widmet sich dem offenen Quellcode: Der Code von {{corecore}} steht unter der MIT-Lizenz und ist damit ein Werkzeug, das jede Entwicklerin und jeder Entwickler frei nutzen kann.
+
+      > „Ein guter Bericht beschönigt nichts. Wir haben in jedes Kapitel geschrieben, was wir noch nicht wissen, und wir werden uns im nächsten Jahr daran messen lassen.“ Eleanor Whitcombe, Vorsitzende des Prüfungsausschusses im Aufsichtsrat der {{holding}}
+
+      Im dritten Kapitel geht es um Unternehmensführung: um die Arbeit von Vorstand und Aufsichtsrat, um den Umgang mit Interessenkonflikten und um die Regeln, nach denen die Holding Beteiligungen eingeht. „Nachhaltigkeit beginnt nicht beim Ökostromvertrag, sondern bei der Frage, für wie lange man sich bindet“, sagt Dr. Helena Vossberg, Vorsitzende des Vorstands. „Ein Investor ohne Exit-Druck kann sich Entscheidungen leisten, die erst in zehn Jahren Früchte tragen.“
+
+      Den vollständigen [ESG-Bericht 2025](/~reports/esg-report-2025) finden Sie im Bereich für Investoren. Künftig erscheint der Bericht jedes Jahr, jeweils nach derselben Methode, damit sich die Zahlen über die Jahre vergleichen lassen.
+
+      ### Über AtonotA
+
+      {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und einem Büro in London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehört {{corecore}}.
+  en-GB:
+    status: published
+    title: First ESG report sets out what sustainable software really costs
+    slug: first-esg-report-published
+    summary: "{{holding}} voluntarily publishes its first ESG report, covering environment, people and governance in the 2025 financial year, gaps included."
+    location: Frankfurt am Main
+    body: |
+      **Frankfurt am Main, 15 June 2026.** {{holding}} today published its first ESG report. It covers the 2025 financial year and voluntarily follows the European Sustainability Reporting Standards, known as ESRS. The holding is not required by law to report. It does so all the same, because it asks its portfolio companies for openness and wants to show that openness itself first.
+
+      Software sends no smoke up a chimney, yet it leaves a trace. The report therefore begins in the data centre. {{corecore}} runs its servers at Hetzner in Germany, and customer data stays in Europe. The report sets out which emissions can already be measured, which are only estimated and where reliable figures are still missing.
+
+      The second chapter is about people. It describes how the holding and {{corecore}} attract, pay and keep talent, and how employees are to share in success through a planned equity programme. A separate section is devoted to open source: the code of {{corecore}} is published under the MIT licence, which makes it a tool that any developer may use freely.
+
+      > "A good report glosses over nothing. In every chapter we have written down what we do not yet know, and next year we will be held to it." Eleanor Whitcombe, Chair of the Audit Committee of the Supervisory Board of {{holding}}
+
+      The third chapter turns to governance: the work of the executive and supervisory boards, the handling of conflicts of interest and the rules by which the holding takes on new investments. "Sustainability does not begin with a green electricity contract but with the question of how long you are prepared to commit," says Dr Helena Vossberg, Chief Executive Officer. "An investor without exit pressure can afford decisions that only bear fruit ten years later."
+
+      You will find the full [ESG report 2025](/~reports/esg-report-2025) in the investor section. From now on the report will appear every year, prepared by the same method each time, so that the figures can be compared across the years.
+
+      ### About AtonotA
+
+      {{holding}} is an independent holding company for open European business software, headquartered in Frankfurt am Main with an office in London. It invests patient capital, over a horizon of more than twelve years, in companies built on open source, European data sovereignty and secure identity. Its portfolio comprises {{corecore}}.
+  tr-TR:
+    status: published
+    title: İlk ESG raporu, sürdürülebilir yazılımın gerçek bedelini ortaya koyuyor
+    slug: ilk-esg-raporu-yayimlandi
+    summary: "{{holding}}, ilk ESG raporunu gönüllü olarak yayımladı. Rapor, 2025 yılında çevreyi, insanları ve yönetimi eksikleriyle birlikte anlatıyor."
+    location: Frankfurt am Main
+    body: |
+      **Frankfurt am Main, 15 Haziran 2026.** {{holding}}, ilk ESG raporunu bugün yayımladı. ESG kısaltması çevre, toplum ve kurumsal yönetim anlamına gelir. Rapor 2025 mali yılını anlatıyor ve gönüllü olarak Avrupa Sürdürülebilirlik Raporlama Standartlarını, kısaca ESRS'yi izliyor. Holdingin yasal bir raporlama yükümlülüğü yok. Holding yine de bu raporu hazırladı. Çünkü portföy şirketlerinden açıklık bekliyor ve bu açıklığı önce kendisi göstermek istiyor.
+
+      Yazılım bacadan duman çıkarmaz, ama yine de iz bırakır. Bu yüzden rapor veri merkezlerinden başlıyor. {{corecore}}, sunucularını Almanya'da Hetzner'de çalıştırıyor. Müşteri verileri Avrupa'da kalıyor. Rapor, hangi emisyonların ölçülebildiğini, hangilerinin yalnızca tahmin edildiğini ve hangi rakamların henüz eksik olduğunu açıkça gösteriyor.
+
+      İkinci bölüm insanlarla ilgili. Bu bölüm, holdingin ve {{corecore}}'un yetenekleri nasıl bulduğunu, nasıl ücretlendirdiğini ve nasıl elde tuttuğunu anlatıyor. Çalışanların planlanan bir pay programıyla başarıya nasıl ortak olacağını da açıklıyor. Ayrı bir kısım açık kaynak koda ayrılmış. {{corecore}}'un kodu MIT lisansıyla yayımlanıyor. Böylece her geliştirici bu aracı özgürce kullanabiliyor.
+
+      > “İyi bir rapor hiçbir şeyi güzelleştirmez. Her bölüme henüz bilmediklerimizi de yazdık. Gelecek yıl bu yazdıklarımızla ölçüleceğiz.” Eleanor Whitcombe, {{holding}} Denetim Kurulu Denetim Komitesi Başkanı
+
+      Üçüncü bölüm kurumsal yönetimi anlatıyor. Yönetim kurulu ile denetim kurulunun çalışması, çıkar çatışmalarının ele alınışı ve holdingin yeni yatırımlara hangi kurallarla girdiği bu bölümde yer alıyor. CEO Dr. Helena Vossberg şöyle diyor: “Sürdürülebilirlik, yeşil elektrik sözleşmesiyle değil, ne kadar süre bağlı kalacağınız sorusuyla başlar. Çıkış baskısı olmayan bir yatırımcı, meyvesini ancak on yıl sonra verecek kararları göze alabilir.”
+
+      [2025 ESG raporunun](/~reports/esg-report-2025) tamamını yatırımcı bölümünde bulabilirsiniz. Rapor bundan sonra her yıl yayımlanacak. Rakamların yıllar içinde karşılaştırılabilmesi için her seferinde aynı yöntem kullanılacak.
+
+      ### AtonotA hakkında
+
+      {{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Merkezi Frankfurt am Main kentindedir. Londra'da da bir ofisi vardır. Holding, on iki yılı aşan bir ufukla ve sabırlı sermayeyle yatırım yapar. Açık kaynak koda, Avrupa veri egemenliğine ve güvenli kimliğe dayanan şirketleri destekler. Portföyünde {{corecore}} bulunur.

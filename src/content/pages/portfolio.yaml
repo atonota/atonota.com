@@ -1,0 +1,209 @@
+id: portfolio
+type: page
+owner: holding-team
+image: head-portfolio
+sections:
+  - { id: intro, type: statement }
+  - { id: showcase, type: portfolio, next: true }
+  - { id: compare, type: table, demo: true }
+  - id: capital
+    type: allocation
+    demo: true
+    items:
+      - { id: cap-corecore, value: 67 }
+      - { id: cap-idpass, value: 33 }
+  - id: voices
+    type: quotes
+    demo: true
+    items:
+      - { id: voice-selim, person: Selim Aydemir, photo: portrait-selim-aydemir }
+      - { id: voice-mira, person: Mira Kandemir, photo: portrait-mira-kandemir }
+  - id: coinvestors
+    type: logos
+    demo: true
+    items: [Rheinwerk Capital, Bosporus Ventures, Kestrel Family Office, Lindwurm Partners, Hanse Growth Fund, Marmara Teknoloji Yatırım, Northbridge Angels]
+  - { id: cta, type: cta, target: contact, intent: founder }
+translations:
+  de-DE:
+    status: published
+    title: Wenige Unternehmen, ganz bewusst gewählt
+    summary: "Das Portfolio von {{holding}}: {{corecore}} baut das offene Fundament für Geschäftssoftware, {{idpass}} schützt die Anmeldung. Zwei Unternehmen, ein Gedanke."
+    texts:
+      intro:
+        title: Wie wir ein Portfolio bauen
+        lead: Ein Portfolio ist für uns kein Setzkasten, in dem möglichst viele Fächer gefüllt sein sollen. Es ist eher ein Gewölbe, in dem jeder Stein den anderen hält.
+        md: |
+          Wir beteiligen uns an wenigen Unternehmen, und wir suchen sie danach aus, ob sie einander stärken. {{corecore}} baut das offene Fundament, auf dem Geschäftssoftware entsteht. {{idpass}} bewacht die Tür zu diesem Fundament, die Anmeldung. Was das eine baut, schützt das andere.
+
+          Diese Nähe ist kein Zufall und keine Bequemlichkeit. Sie bedeutet, dass ein Sicherheitsbefund bei {{idpass}} sofort {{corecore}} zugutekommt und dass jede Kundin von {{corecore}} eine Anmeldung erlebt, die ernst genommen wird. Beide Unternehmen bleiben dennoch eigenständig, mit eigener Führung, eigenem Code und eigener Rechnung.
+
+          Ein drittes Unternehmen kommt erst hinzu, wenn es in dieses Gewölbe passt. Bis dahin lassen wir die Stelle lieber offen, als sie mit dem erstbesten Stein zu füllen.
+      showcase:
+        title: Die Unternehmen
+        text: Beide Produkte sind im Aufbau und noch nicht live. Ihr Code ist offen und unter der MIT-Lizenz lesbar.
+        next_label: Das nächste Kapitel
+        next_title: Hier ist Platz für ein drittes Unternehmen
+        next_text: Sie bauen offene Software, die Unternehmen tragen soll, und suchen einen Partner, der nicht nach fünf Jahren auf die Uhr schaut? Dann sollten wir uns kennenlernen.
+        next_cta: Gespräch vereinbaren
+      compare:
+        title: Zwei Unternehmen im Vergleich
+        text: Was beide verbindet und worin sie sich unterscheiden, auf einen Blick.
+        caption: "Vergleich der Portfoliounternehmen von {{holding}}, Stand 1. Dezember 2026"
+        head: [Kriterium, "{{corecore}}", "{{idpass}}"]
+        rows:
+          - [Branche, Unternehmenssoftware, Identität und Zugang]
+          - [Gegründet, "2025", "2025"]
+          - ["Anteil von {{holding}}", 62 %, 51 %]
+          - [Stand, "Im Aufbau, noch nicht live", "Im Aufbau, noch nicht live"]
+          - [Lizenz, MIT für den eigenen Code, "MIT für den eigenen Code, Keycloak unter Apache-2.0"]
+          - [Technologie, "Frappe, Headless Panel, Press, Server bei Hetzner in Deutschland", "Keycloak, OIDC, Anmeldemasken mit Keycloakify, Frappe-Teil"]
+          - [Kunden, "Noch keine, Registrierung und Zahlung folgen erst später", "Noch keine, Tarife und Preise sind offen"]
+          - [Website, corecore.dev, idpass.dev]
+        note: Gründungsjahre und Beteiligungsquoten sind Beispielwerte.
+      capital:
+        title: Wohin das zugesagte Kapital fließt
+        text: Verteilung der Zusagen von 21,5 Mio. Euro auf das Portfolio, Stand 30. September 2026, ungeprüft.
+      cap-corecore:
+        title: "{{corecore}}"
+        text: 14,5 Mio. Euro zugesagt, Beteiligung seit März 2025
+      cap-idpass:
+        title: "{{idpass}}"
+        text: 7 Mio. Euro zugesagt, Beteiligung seit November 2026
+      voices:
+        title: Aus den Unternehmen
+        text: Zwei Menschen, die jeden Morgen entscheiden, was aus dem Kapital wird.
+      voice-selim:
+        quote: "{{holding}} hat nie gefragt, wann wir fertig sind. Die Frage war immer, ob das Fundament trägt. Diese Geduld hat uns mutiger gemacht, nicht langsamer."
+        role: CEO, {{corecore}}
+      voice-mira:
+        quote: Bei einer Anmeldung gibt es kein „fast sicher“. Wir hatten das Glück, Investoren zu finden, die das verstehen und uns ein Fünftel des Geldes ausdrücklich für Prüfungen geben.
+        role: CEO, {{idpass}}
+      coinvestors:
+        title: Mit uns investieren
+        text: Sieben Co-Investoren begleiten uns in mindestens einer Runde, von Family Offices bis zu erfahrenen Business Angels.
+      cta:
+        title: Bauen Sie das nächste Fundament?
+        text: Erzählen Sie uns, woran Sie arbeiten. Wir antworten persönlich, meist innerhalb einer Woche.
+        button: Gespräch anfragen
+  en-GB:
+    status: published
+    title: Few companies, chosen with care
+    summary: "The {{holding}} portfolio: {{corecore}} builds the open foundation for business software, {{idpass}} guards the sign-in. Two companies, one idea."
+    texts:
+      intro:
+        title: How we build a portfolio
+        lead: To us a portfolio is not a type case with as many compartments filled as possible. It is closer to a vault, in which every stone holds up the others.
+        md: |
+          We invest in few companies, and we choose them for how they strengthen one another. {{corecore}} builds the open foundation on which business software is made. {{idpass}} guards the door to that foundation, the sign-in. What the one builds, the other protects.
+
+          This closeness is neither accident nor convenience. It means that a security finding at {{idpass}} benefits {{corecore}} at once, and that every {{corecore}} customer meets a sign-in that has been taken seriously. Both companies nonetheless stay independent, with their own leadership, their own code and their own accounts.
+
+          A third company will join only when it fits this vault. Until then we would rather leave the space open than fill it with the first stone that comes to hand.
+      showcase:
+        title: The companies
+        text: Both products are in development and not yet live. Their code is open and readable under the MIT licence.
+        next_label: The next chapter
+        next_title: There is room here for a third company
+        next_text: You build open software that businesses can rely on, and you want a partner who will not glance at the clock after five years? Then we should meet.
+        next_cta: Arrange a conversation
+      compare:
+        title: Two companies side by side
+        text: What unites them and where they differ, at a glance.
+        caption: "Comparison of {{holding}}'s portfolio companies, as at 1 December 2026"
+        head: [Criterion, "{{corecore}}", "{{idpass}}"]
+        rows:
+          - [Sector, Business software, Identity and access]
+          - [Founded, "2025", "2025"]
+          - ["{{holding}}'s stake", 62%, 51%]
+          - [Status, "In development, not yet live", "In development, not yet live"]
+          - [Licence, MIT for its own code, "MIT for its own code, Keycloak under Apache-2.0"]
+          - [Technology, "Frappe, headless panel, Press, servers at Hetzner in Germany", "Keycloak, OIDC, sign-in screens built with Keycloakify, Frappe part"]
+          - [Customers, "None yet, sign-up and payment come later", "None yet, plans and prices are open"]
+          - [Website, corecore.dev, idpass.dev]
+        note: Founding years and stakes are sample values.
+      capital:
+        title: Where the committed capital goes
+        text: How EUR 21.5 million in commitments is spread across the portfolio, as at 30 September 2026, unaudited.
+      cap-corecore:
+        title: "{{corecore}}"
+        text: EUR 14.5 million committed, invested since March 2025
+      cap-idpass:
+        title: "{{idpass}}"
+        text: EUR 7 million committed, invested since November 2026
+      voices:
+        title: From the companies
+        text: Two people who decide every morning what the capital turns into.
+      voice-selim:
+        quote: "{{holding}} never asked when we would be finished. The question was always whether the foundation would hold. That patience has made us bolder, not slower."
+        role: CEO, {{corecore}}
+      voice-mira:
+        quote: With sign-in there is no such thing as “nearly secure”. We were lucky to find investors who understand that and set aside a fifth of the money expressly for audits.
+        role: CEO, {{idpass}}
+      coinvestors:
+        title: Investing alongside us
+        text: Seven co-investors have joined us in at least one round, from family offices to seasoned business angels.
+      cta:
+        title: Are you building the next foundation?
+        text: Tell us what you are working on. We reply in person, usually within a week.
+        button: Request a conversation
+  tr-TR:
+    status: published
+    title: Az sayıda şirket, özenle seçilmiş
+    summary: "{{holding}} portföyü: {{corecore}} iş yazılımı için açık bir temel kurar, {{idpass}} girişi korur. İki şirket, tek bir düşünce ve uzun soluklu bir ortaklık."
+    texts:
+      intro:
+        title: Portföyümüzü nasıl kuruyoruz
+        lead: Bizim için portföy, olabildiğince çok gözünü doldurmaya çalıştığımız bir dizgi kasası değildir. Her taşın ötekini taşıdığı bir kemere daha çok benzer.
+        md: |
+          Az sayıda şirkete yatırım yapıyoruz ve onları birbirini güçlendirip güçlendirmediklerine bakarak seçiyoruz. {{corecore}}, iş yazılımının üzerinde yükseldiği açık temeli inşa ediyor. {{idpass}} ise bu temelin kapısını, yani girişi koruyor. Birinin inşa ettiğini öteki korur.
+
+          Bu yakınlık ne bir tesadüf ne de bir kolaylıktır. {{idpass}}'te bulunan bir güvenlik açığının çözümü hemen {{corecore}}'a da yarar. {{corecore}}'un her müşterisi de ciddiye alınmış bir giriş deneyimiyle karşılaşır. Yine de iki şirket bağımsız kalır. Her birinin kendi yönetimi, kendi kodu ve kendi hesabı vardır.
+
+          Üçüncü bir şirket ancak bu kemere uyduğunda aramıza katılır. O güne kadar o boşluğu elimize geçen ilk taşla doldurmaktansa açık bırakmayı tercih ederiz.
+      showcase:
+        title: Şirketler
+        text: İki ürün de geliştiriliyor ve henüz yayında değil. Kodları açık ve MIT lisansıyla okunabilir.
+        next_label: Sıradaki bölüm
+        next_title: Burada üçüncü bir şirkete yer var
+        next_text: Şirketlerin güvenebileceği açık yazılım geliştiriyor ve beş yıl sonra saatine bakmayacak bir ortak mı arıyorsunuz? O zaman tanışmalıyız.
+        next_cta: Görüşme ayarlayın
+      compare:
+        title: İki şirket yan yana
+        text: İki şirketi neyin birleştirdiği ve nerede ayrıldıkları tek bakışta.
+        caption: "{{holding}} portföy şirketlerinin karşılaştırması, 1 Aralık 2026 itibarıyla"
+        head: [Ölçüt, "{{corecore}}", "{{idpass}}"]
+        rows:
+          - [Sektör, Kurumsal yazılım, Kimlik ve erişim]
+          - [Kuruluş, "2025", "2025"]
+          - ["{{holding}}'nın payı", "%62", "%51"]
+          - [Durum, "Geliştiriliyor, henüz yayında değil", "Geliştiriliyor, henüz yayında değil"]
+          - [Lisans, Kendi kodu için MIT, "Kendi kodu için MIT, Keycloak için Apache-2.0"]
+          - [Teknoloji, "Frappe, headless panel, Press, Almanya'da Hetzner sunucuları", "Keycloak, OIDC, Keycloakify ile giriş ekranları, Frappe tarafı"]
+          - [Müşteriler, "Henüz yok, kayıt ve ödeme daha sonra gelecek", "Henüz yok, plan ve fiyatlar belli değil"]
+          - [Web sitesi, corecore.dev, idpass.dev]
+        note: Kuruluş yılları ve pay oranları örnek değerlerdir.
+      capital:
+        title: Taahhüt edilen sermaye nereye gidiyor
+        text: 21,5 milyon Euro tutarındaki taahhüdün portföye dağılımı, 30 Eylül 2026 itibarıyla, denetlenmemiş veriler.
+      cap-corecore:
+        title: "{{corecore}}"
+        text: 14,5 milyon Euro taahhüt, Mart 2025'ten beri ortaklık
+      cap-idpass:
+        title: "{{idpass}}"
+        text: 7 milyon Euro taahhüt, Kasım 2026'dan beri ortaklık
+      voices:
+        title: Şirketlerden sesler
+        text: Sermayenin neye dönüşeceğine her sabah karar veren iki kişi.
+      voice-selim:
+        quote: "{{holding}} bize hiçbir zaman ne zaman biteceğimizi sormadı. Soru hep temelin yükü taşıyıp taşımayacağıydı. Bu sabır bizi yavaşlatmadı, tam tersine cesaretlendirdi."
+        role: CEO, {{corecore}}
+      voice-mira:
+        quote: Girişte “neredeyse güvenli” diye bir şey yoktur. Bunu anlayan ve paranın beşte birini açıkça denetimlere ayıran yatırımcılar bulduğumuz için şanslıyız.
+        role: CEO, {{idpass}}
+      coinvestors:
+        title: Bizimle birlikte yatırım yapanlar
+        text: Aile ofislerinden deneyimli melek yatırımcılara kadar yedi ortak yatırımcı en az bir turda yanımızda yer aldı.
+      cta:
+        title: Bir sonraki temeli siz mi kuruyorsunuz?
+        text: Üzerinde çalıştığınız işi bize anlatın. Genellikle bir hafta içinde bizzat yanıt veririz.
+        button: Görüşme isteyin

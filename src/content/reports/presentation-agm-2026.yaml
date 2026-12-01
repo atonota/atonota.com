@@ -1,0 +1,98 @@
+id: presentation-agm-2026
+type: report
+owner: investor-relations
+demo: true
+kind: presentation
+date: 2026-05-21
+image: head-shareholders
+pages: 38
+highlights:
+  - { id: hl-represented, value: 91.4, unit: percent }
+  - { id: hl-nav, value: 52.4, unit: eur_m }
+  - { id: hl-retained, value: 100, unit: percent }
+  - { id: hl-shareholders, value: 49 }
+translations:
+  de-DE:
+    status: published
+    title: Präsentation zur Hauptversammlung 2026
+    slug: praesentation-hauptversammlung-2026
+    summary: Rede und Folien der ordentlichen Hauptversammlung in Frankfurt. Das Geschäftsjahr 2025, die Mitarbeiterbeteiligung und alle Beschlussvorschläge.
+    period: Ordentliche Hauptversammlung, Frankfurt am Main, 21. Mai 2026
+    body: |
+      An einem warmen Donnerstag im Mai füllte sich der Saal schneller als erwartet. 91,4 Prozent des stimmberechtigten Kapitals waren vertreten, so viel wie nie, was bei unserer zweiten Hauptversammlung zugegeben nicht schwer war.
+
+      Dr. Helena Vossberg sprach über das erste volle Jahr mit {{corecore}} und darüber, warum wir bewusst langsamer gewachsen sind, als wir gekonnt hätten. Charlotte Ainsworth erläuterte den Nettoinventarwert von 52,4 Mio. Euro und den Vorschlag, den Bilanzgewinn vollständig zu reinvestieren. Murat Karaaslan gab einen vorsichtigen Ausblick auf die nächste Beteiligung, ohne einen Namen zu nennen.
+
+      Die Präsentation enthält die Rede im Wortlaut, alle Folien und die Tagesordnung mit den Beschlussvorschlägen. Die Abstimmungsergebnisse finden Sie auf der Seite [Aktionärsinformationen](/~page/shareholders).
+    contents:
+      - Rede der Vorstandsvorsitzenden
+      - Das Geschäftsjahr 2025 in Zahlen
+      - Portfolio und Ausblick
+      - Mitarbeiterbeteiligung
+      - Tagesordnung und Beschlussvorschläge
+      - Erläuterungen zur Satzungsänderung
+    texts:
+      hl-represented:
+        title: vertretenes stimmberechtigtes Kapital
+      hl-nav:
+        title: Nettoinventarwert zum 31. Dezember 2025
+      hl-retained:
+        title: des Bilanzgewinns reinvestiert
+      hl-shareholders:
+        title: eingetragene Aktionäre
+  en-GB:
+    status: published
+    title: Annual general meeting 2026 presentation
+    slug: agm-2026-presentation
+    summary: Speech and slides from the annual general meeting in Frankfurt. The 2025 financial year, the employee share programme and every proposed resolution.
+    period: Annual general meeting, Frankfurt am Main, 21 May 2026
+    body: |
+      On a warm Thursday in May the hall filled faster than expected. 91.4 per cent of the voting capital was represented, a record, which admittedly was not hard at only our second general meeting.
+
+      Dr Helena Vossberg spoke about the first full year with {{corecore}} and why we deliberately grew more slowly than we could have. Charlotte Ainsworth explained the net asset value of EUR 52.4 million and the proposal to reinvest the entire profit. Murat Karaaslan gave a cautious preview of the next investment, without naming any names.
+
+      The presentation contains the full text of the speech, every slide and the agenda with the proposed resolutions. You will find the voting results on the [shareholder information](/~page/shareholders) page.
+    contents:
+      - Speech by the chief executive
+      - The 2025 financial year in figures
+      - Portfolio and outlook
+      - Employee share programme
+      - Agenda and proposed resolutions
+      - Notes on the amendment to the articles
+    texts:
+      hl-represented:
+        title: voting capital represented
+      hl-nav:
+        title: net asset value at 31 December 2025
+      hl-retained:
+        title: of profit reinvested
+      hl-shareholders:
+        title: registered shareholders
+  tr-TR:
+    status: published
+    title: 2026 genel kurul sunumu
+    slug: genel-kurul-2026-sunumu
+    summary: Frankfurt'taki olağan genel kurulun konuşması ve sunumu. 2025 hesap dönemi, çalışan pay programı ve bütün karar önerileri.
+    period: Olağan genel kurul, Frankfurt am Main, 21 Mayıs 2026
+    body: |
+      Mayıs ayının sıcak bir perşembe gününde salon beklenenden hızlı doldu. Oy hakkı taşıyan sermayenin yüzde 91,4'ü temsil edildi. Bu bir rekordu, gerçi ikinci genel kurulumuzda rekor kırmanın zor olmadığını kabul etmeliyiz.
+
+      Dr. Helena Vossberg, {{corecore}} ile geçen ilk tam yılı ve neden bilerek yapabileceğimizden daha yavaş büyüdüğümüzü anlattı. Charlotte Ainsworth 52,4 milyon Euro'luk net aktif değeri ve kârın tamamının yeniden yatırılması önerisini açıkladı. Murat Karaaslan ise hiçbir isim vermeden bir sonraki yatırıma temkinli bir bakış sundu.
+
+      Sunum, konuşmanın tam metnini, bütün sayfaları ve karar önerileriyle birlikte gündemi içeriyor. Oylama sonuçlarını [pay sahibi bilgileri](/~page/shareholders) sayfasında bulabilirsiniz.
+    contents:
+      - İcra Kurulu Başkanı'nın konuşması
+      - Rakamlarla 2025 hesap dönemi
+      - Portföy ve geleceğe bakış
+      - Çalışan pay programı
+      - Gündem ve karar önerileri
+      - Esas sözleşme değişikliğine ilişkin açıklamalar
+    texts:
+      hl-represented:
+        title: temsil edilen oy hakkı taşıyan sermaye
+      hl-nav:
+        title: 31 Aralık 2025 itibarıyla net aktif değer
+      hl-retained:
+        title: kârın yeniden yatırılan bölümü
+      hl-shareholders:
+        title: kayıtlı pay sahibi

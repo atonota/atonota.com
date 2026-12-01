@@ -1,0 +1,236 @@
+id: terms
+type: page
+owner: legal
+legal: true
+# Draft terms of use awaiting legal review.
+sections:
+  - { id: scope, type: prose }
+  - { id: no-offer, type: prose, demo: true }
+  - { id: forward-looking, type: prose }
+  - { id: no-advice, type: prose }
+  - { id: links, type: prose }
+  - { id: rights, type: prose }
+  - { id: ai, type: prose }
+  - { id: liability, type: prose }
+  - { id: law, type: prose }
+  - { id: changes, type: prose }
+translations:
+  de-DE:
+    status: published
+    title: Nutzungsbedingungen
+    summary: Die Regeln für die Nutzung dieser Website. Sie dient allein der Information, ist kein Angebot von Wertpapieren und keine Anlageberatung.
+    texts:
+      scope:
+        title: Geltungsbereich
+        md: |
+          Diese Bedingungen gelten für die Nutzung der Website atonota.com, die die {{company}} betreibt („wir“). Mit dem Aufruf der Website erkennen Sie sie an.
+
+          Die Website informiert über {{holding}}, unseren Investmentansatz, unsere Portfoliounternehmen und unsere Veröffentlichungen. Sie können sie kostenlos und ohne Anmeldung nutzen. Ein Vertrag über Leistungen kommt durch die Nutzung nicht zustande.
+      no-offer:
+        title: Kein Angebot von Wertpapieren
+        md: |
+          Die Inhalte dieser Website sind weder ein Angebot zum Verkauf noch eine Aufforderung zur Abgabe eines Angebots zum Kauf von Wertpapieren oder anderen Finanzinstrumenten. Sie sind kein Prospekt im Sinne der Verordnung (EU) 2017/1129 und kein Wertpapier-Informationsblatt.
+
+          Die Aktien der {{company}} sind nicht börsennotiert und werden nicht öffentlich angeboten. Das gilt in Deutschland, in der Türkei, im Vereinigten Königreich, in den USA und in jedem anderen Land.
+      forward-looking:
+        title: Zukunftsbezogene Aussagen
+        md: |
+          Diese Website enthält Aussagen über künftige Entwicklungen, etwa über Pläne, Ziele, Produkte und Märkte. Sie beruhen auf unseren heutigen Einschätzungen und Annahmen.
+
+          Solche Aussagen sind mit Risiken und Unsicherheiten verbunden. Die tatsächliche Entwicklung kann wesentlich davon abweichen, zum Beispiel durch Marktveränderungen, technische Verzögerungen, regulatorische Entscheidungen oder den Wettbewerb. Wir übernehmen keine Pflicht, zukunftsbezogene Aussagen zu aktualisieren, soweit das Gesetz es nicht verlangt.
+      no-advice:
+        title: Keine Anlageberatung
+        md: |
+          Nichts auf dieser Website ist eine Anlage-, Rechts- oder Steuerberatung oder eine Empfehlung, eine bestimmte Anlageentscheidung zu treffen. Die Inhalte berücksichtigen nicht Ihre persönlichen Verhältnisse.
+
+          Kennzahlen, die als ungeprüft oder als Beispiel gekennzeichnet sind, dienen der Veranschaulichung. Bitte holen Sie vor jeder Anlageentscheidung unabhängigen fachlichen Rat ein.
+      links:
+        title: Links zu anderen Websites
+        md: |
+          Wir verlinken auf die Websites unserer Portfoliounternehmen, darunter [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) und [{{idpass_url}}]({{idpass_url}}), sowie auf Websites Dritter. Für deren Inhalte und Datenschutz sind die jeweiligen Betreiber verantwortlich.
+
+          Die Portfoliounternehmen sind eigenständige Gesellschaften. Aussagen auf ihren Websites sind ihre eigenen Aussagen und keine Zusicherungen von {{holding}}.
+      rights:
+        title: Geistiges Eigentum
+        md: |
+          ### Quellcode
+
+          Der Quellcode dieser Website ist Open Source und steht unter der MIT-Lizenz. Sie dürfen ihn im Rahmen dieser Lizenz nutzen, verändern und weitergeben. Den Code und den Lizenztext finden Sie unter [{{site_repo}}]({{site_repo}}).
+
+          ### Inhalte
+
+          Texte, Grafiken und Gestaltung der Website sind urheberrechtlich geschützt und fallen nicht unter die MIT-Lizenz. Die Fotografien stammen von Unsplash und werden nach der Unsplash-Lizenz genutzt. Ohne unsere schriftliche Zustimmung dürfen Sie die Inhalte nicht über die gesetzlich erlaubten Zwecke hinaus vervielfältigen, verbreiten oder bearbeiten.
+
+          ### Marken
+
+          {{holding}}, {{corecore}} und {{idpass}} sind Namen von {{holding}} und ihren Portfoliounternehmen. Andere genannte Namen gehören ihren jeweiligen Inhabern.
+      ai:
+        title: Kein Training von KI-Modellen
+        md: |
+          Die Texte, Bilder und sonstigen Dateien dieser Website sind nicht für das Training von KI-Modellen lizenziert. Wir behalten uns die Nutzung für Text und Data Mining nach § 44b Abs. 3 UrhG ausdrücklich vor. Die maschinenlesbare Fassung dieses Vorbehalts steht in der Datei [/ai.txt](/ai.txt).
+
+          Suchmaschinen und KI-gestützte Suchassistenten dürfen die Seiten lesen, auffinden und mit Quellenangabe kurz zitieren. Das Training von Modellen mit unseren Inhalten ist davon nicht umfasst.
+      liability:
+        title: Haftung
+        md: |
+          Wir stellen die Website mit Sorgfalt bereit, übernehmen aber keine Gewähr dafür, dass sie jederzeit verfügbar und fehlerfrei ist.
+
+          Wir haften unbeschränkt für Vorsatz und grobe Fahrlässigkeit sowie für Schäden aus der Verletzung von Leben, Körper oder Gesundheit. Für leichte Fahrlässigkeit haften wir nur bei Verletzung einer wesentlichen Pflicht und begrenzt auf den vorhersehbaren, typischen Schaden. Zwingende gesetzliche Haftung bleibt unberührt.
+      law:
+        title: Anwendbares Recht und Gerichtsstand
+        md: |
+          Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Sind Sie Verbraucherin oder Verbraucher, behalten Sie den Schutz der zwingenden Vorschriften des Staates, in dem Sie Ihren gewöhnlichen Aufenthalt haben.
+
+          Gerichtsstand ist Frankfurt am Main, soweit Sie Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen sind. Gesetzlich zwingende Gerichtsstände bleiben unberührt.
+      changes:
+        title: Änderungen
+        md: |
+          Wir können diese Bedingungen ändern, wenn sich die Website oder die Rechtslage ändert. Es gilt die beim Aufruf veröffentlichte Fassung.
+
+          Stand: 1. Dezember 2026. Diese Fassung ist ein Entwurf und wird derzeit rechtlich geprüft. Fragen beantworten wir unter [{{email}}](mailto:{{email}}).
+  en-GB:
+    status: published
+    title: Terms of use
+    summary: The rules for using this website. It exists solely to inform and is neither an offer of securities nor investment advice.
+    texts:
+      scope:
+        title: Scope
+        md: |
+          These terms apply to the use of the website atonota.com, which is operated by {{company}} ("we"). By opening the website, you accept them.
+
+          The website provides information about {{holding}}, our investment approach, our portfolio companies and our publications. You may use it free of charge and without registering. Using it does not create a contract for any services.
+      no-offer:
+        title: No offer of securities
+        md: |
+          The content of this website is neither an offer to sell nor a solicitation of an offer to buy securities or other financial instruments. It is not a prospectus within the meaning of Regulation (EU) 2017/1129 and not a securities information sheet.
+
+          The shares of {{company}} are not listed on any stock exchange and are not offered to the public. This applies in Germany, Türkiye, the United Kingdom, the United States and every other country.
+      forward-looking:
+        title: Forward-looking statements
+        md: |
+          This website contains statements about future developments, for example about plans, goals, products and markets. They are based on our current assessments and assumptions.
+
+          Such statements involve risks and uncertainties. Actual developments may differ materially, for example because of market changes, technical delays, regulatory decisions or competition. We undertake no obligation to update forward-looking statements unless the law requires it.
+      no-advice:
+        title: No investment advice
+        md: |
+          Nothing on this website is investment, legal or tax advice, or a recommendation to make any particular investment decision. The content does not take your personal circumstances into account.
+
+          Figures marked as unaudited or as examples are for illustration. Please seek independent professional advice before making any investment decision.
+      links:
+        title: Links to other websites
+        md: |
+          We link to the websites of our portfolio companies, including [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) and [{{idpass_url}}]({{idpass_url}}), and to third-party websites. Their operators are responsible for their content and their data protection.
+
+          The portfolio companies are independent companies. Statements on their websites are their own and are not representations made by {{holding}}.
+      rights:
+        title: Intellectual property
+        md: |
+          ### Source code
+
+          The source code of this website is open source and licensed under the MIT licence. You may use, modify and share it within the terms of that licence. The code and the licence text are at [{{site_repo}}]({{site_repo}}).
+
+          ### Content
+
+          The texts, graphics and design of the website are protected by copyright and are not covered by the MIT licence. The photographs come from Unsplash and are used under the Unsplash licence. Without our written consent you may not reproduce, distribute or adapt the content beyond the purposes permitted by law.
+
+          ### Names
+
+          {{holding}}, {{corecore}} and {{idpass}} are names of {{holding}} and its portfolio companies. Other names mentioned belong to their respective owners.
+      ai:
+        title: No training of AI models
+        md: |
+          The texts, images and other files of this website are not licensed for training AI models. We expressly reserve the use for text and data mining under § 44b(3) of the German Copyright Act (UrhG). The machine-readable form of this reservation is in the file [/ai.txt](/ai.txt).
+
+          Search engines and AI search assistants may read and find the pages and quote them briefly with attribution. This does not extend to training models on our content.
+      liability:
+        title: Liability
+        md: |
+          We provide the website with care, but we do not guarantee that it is always available or free of errors.
+
+          We are liable without limitation for intent and gross negligence and for injury to life, body or health. For slight negligence we are liable only for breach of an essential obligation, and only up to the foreseeable, typical damage. Mandatory statutory liability remains unaffected.
+      law:
+        title: Governing law and jurisdiction
+        md: |
+          The law of the Federal Republic of Germany applies, excluding the UN Convention on Contracts for the International Sale of Goods. If you are a consumer, you keep the protection of the mandatory provisions of the country in which you habitually reside.
+
+          The place of jurisdiction is Frankfurt am Main, provided you are a merchant, a legal entity under public law or a special fund under public law. Mandatory statutory places of jurisdiction remain unaffected.
+      changes:
+        title: Changes
+        md: |
+          We may change these terms when the website or the law changes. The version published at the time of your visit applies.
+
+          As at 1 December 2026. This version is a draft and is currently under legal review. We answer questions at [{{email}}](mailto:{{email}}).
+  tr-TR:
+    status: published
+    title: Kullanım koşulları
+    summary: Bu sitenin kullanım kuralları. Site yalnızca bilgi verir. Menkul kıymet satış teklifi ya da yatırım danışmanlığı değildir.
+    texts:
+      scope:
+        title: Kapsam
+        md: |
+          Bu koşullar, {{company}} tarafından işletilen atonota.com sitesinin kullanımı için geçerlidir. Bu metinde şirket "biz" olarak anılır. Siteyi açtığınızda bu koşulları kabul etmiş olursunuz.
+
+          Site, {{holding}} hakkında bilgi verir. Yatırım yaklaşımımızı, portföy şirketlerimizi ve yayınlarımızı da tanıtır. Siteyi ücretsiz ve kayıt olmadan kullanabilirsiniz. Sitenin kullanımıyla herhangi bir hizmet sözleşmesi kurulmaz.
+      no-offer:
+        title: Menkul kıymet teklifi değildir
+        md: |
+          Bu sitenin içeriği, menkul kıymet ya da başka finansal araç satışı için bir teklif değildir. Bu tür araçları satın almak için teklif verme çağrısı da değildir. İçerik, (AB) 2017/1129 sayılı Tüzük anlamında bir izahname ya da bir menkul kıymet bilgi formu değildir.
+
+          {{company}} paylarının hiçbiri borsada işlem görmez ve halka arz edilmez. Bu durum Almanya, Türkiye, Birleşik Krallık, ABD ve diğer bütün ülkeler için geçerlidir.
+      forward-looking:
+        title: Geleceğe yönelik ifadeler
+        md: |
+          Bu site gelecekteki gelişmelere ilişkin ifadeler içerir. Planlar, hedefler, ürünler ve pazarlarla ilgili ifadeler buna örnektir. Bu ifadeler bugünkü değerlendirmelerimize ve varsayımlarımıza dayanır.
+
+          Bu tür ifadeler risk ve belirsizlik taşır. Gerçek gelişme bunlardan önemli ölçüde farklı olabilir. Pazardaki değişiklikler, teknik gecikmeler, düzenleyici kararlar ya da rekabet buna yol açabilir. Yasa gerektirmedikçe geleceğe yönelik ifadeleri güncelleme yükümlülüğü üstlenmeyiz.
+      no-advice:
+        title: Yatırım danışmanlığı değildir
+        md: |
+          Bu sitedeki hiçbir içerik yatırım, hukuk ya da vergi danışmanlığı değildir. Belirli bir yatırım kararı vermeniz için bir öneri de değildir. İçerikler kişisel durumunuzu dikkate almaz.
+
+          Denetlenmemiş ya da örnek olarak işaretlenen rakamlar açıklama amacı taşır. Lütfen her yatırım kararından önce bağımsız bir uzmana danışın.
+      links:
+        title: Başka sitelere bağlantılar
+        md: |
+          Portföy şirketlerimizin sitelerine bağlantı veririz. [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) ve [{{idpass_url}}]({{idpass_url}}) bunlar arasındadır. Üçüncü kişilere ait sitelere de bağlantı veririz. Bu sitelerin içeriğinden ve veri korumasından ilgili işletmeciler sorumludur.
+
+          Portföy şirketleri bağımsız şirketlerdir. Kendi sitelerindeki ifadeler onların kendi ifadeleridir. Bu ifadeler {{holding}} tarafından verilmiş bir güvence değildir.
+      rights:
+        title: Fikri mülkiyet
+        md: |
+          ### Kaynak kod
+
+          Bu sitenin kaynak kodu açık kaynaktır ve MIT lisansı ile sunulur. Kodu bu lisansın koşullarına göre kullanabilir, değiştirebilir ve paylaşabilirsiniz. Kod ve lisans metni [{{site_repo}}]({{site_repo}}) adresindedir.
+
+          ### İçerik
+
+          Sitedeki metinler, grafikler ve tasarım telif hakkıyla korunur. Bunlar MIT lisansının kapsamında değildir. Fotoğraflar Unsplash'ten alınmıştır ve Unsplash lisansıyla kullanılır. Yazılı onayımız olmadan içerikleri yasanın izin verdiği amaçların ötesinde çoğaltamaz, yayamaz ve uyarlayamazsınız.
+
+          ### Adlar
+
+          {{holding}}, {{corecore}} ve {{idpass}}, {{holding}} ile portföy şirketlerinin adlarıdır. Sitede geçen diğer adlar kendi sahiplerine aittir.
+      ai:
+        title: Yapay zekâ eğitimi yasağı
+        md: |
+          Bu sitedeki metinler, görseller ve diğer dosyalar yapay zekâ modellerinin eğitimi için lisanslanmamıştır. Metin ve veri madenciliği için kullanım hakkını Alman Telif Hakkı Kanunu (UrhG) 44b maddesinin 3. fıkrası uyarınca açıkça saklı tutarız. Bu beyanın makinece okunabilir hali [/ai.txt](/ai.txt) dosyasındadır.
+
+          Arama motorları ve yapay zekâ destekli arama yardımcıları sayfaları okuyabilir ve bulabilir. Sayfalardan kaynak göstererek kısa alıntı da yapabilirler. İçeriklerimizle model eğitimi bu izne dahil değildir.
+      liability:
+        title: Sorumluluk
+        md: |
+          Siteyi özenle sunarız. Ancak sitenin her zaman erişilebilir ve hatasız olacağını garanti etmeyiz.
+
+          Kast ve ağır ihmalden, ayrıca yaşama, vücut bütünlüğüne ya da sağlığa verilen zararlardan sınırsız sorumluyuz. Hafif ihmalde yalnızca temel bir yükümlülüğün ihlalinden sorumluyuz. Bu sorumluluk öngörülebilir ve tipik zararla sınırlıdır. Yasadan doğan zorunlu sorumluluk saklıdır.
+      law:
+        title: Uygulanacak hukuk ve yetkili mahkeme
+        md: |
+          Almanya Federal Cumhuriyeti hukuku uygulanır. BM Milletlerarası Mal Satımına İlişkin Sözleşmeler Hakkında Antlaşma uygulanmaz. Tüketiciyseniz, mutad meskeninizin bulunduğu ülkenin emredici hükümlerinin sağladığı koruma sizde kalır.
+
+          Tacir, kamu tüzel kişisi ya da kamu hukukuna tabi özel bir fon iseniz yetkili mahkeme Frankfurt am Main mahkemesidir. Yasanın öngördüğü zorunlu yetki kuralları saklıdır.
+      changes:
+        title: Değişiklikler
+        md: |
+          Site ya da hukuki durum değiştiğinde bu koşulları değiştirebiliriz. Siteyi açtığınız anda yayımlanmış olan sürüm geçerlidir.
+
+          Sürüm tarihi 1 Aralık 2026'dır. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir. Sorularınızı [{{email}}](mailto:{{email}}) adresinden yanıtlarız.
