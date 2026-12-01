@@ -21,10 +21,14 @@ test('the dist artifact between jobs keeps hidden files too', () => {
 
 test('the deploy job publishes the build to Pages at once, with no publish lock (owner, 1 Dec 2026: tests report but do not block)', () => {
   const deploy = workflow.jobs.deploy.steps;
-  const download = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/download-artifact@'));
-  const upload = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/upload-pages-artifact@'));
+  // The Pages artifact is uploaded in the build job, after the build; deploy-pages in the deploy
+  // job then finds it at once (uploading it right before deploy-pages failed in CI).
+  const build = workflow.jobs.build.steps;
+  const built = build.findIndex((s) => String(s.run ?? '').includes('npm run build'));
+  const upload = build.findIndex((s) => String(s.uses ?? '').startsWith('actions/upload-pages-artifact@'));
   const pages = deploy.findIndex((s) => String(s.uses ?? '').startsWith('actions/deploy-pages@'));
-  assert.ok(download >= 0 && upload > download && pages > upload);
+  assert.ok(built >= 0 && upload > built && pages >= 0);
+  assert.ok(!deploy.some((s) => String(s.uses ?? '').startsWith('actions/upload-pages-artifact@')));
   assert.deepEqual(workflow.jobs.deploy.needs, ['build']);
   assert.ok(!steps.some((s) => String(s.run ?? '').includes('check:publish')));
   for (const s of steps.filter((x) => x.uses)) assert.match(s.uses, /@[0-9a-f]{40}$/, `${s.uses} is pinned to a commit`);
