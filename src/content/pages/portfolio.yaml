@@ -55,8 +55,8 @@ translations:
           - [Gegründet, "2025", "2025"]
           - ["Anteil von {{holding}}", 62 %, 51 %]
           - [Stand, "Im Aufbau, noch nicht live", "Im Aufbau, noch nicht live"]
-          - [Lizenz, MIT für den eigenen Code, "MIT für den eigenen Code, Keycloak unter Apache-2.0"]
-          - [Technologie, "Frappe, Headless Panel, Press, Server bei Hetzner in Deutschland", "Keycloak, OIDC, Anmeldemasken mit Keycloakify, Berechtigungen auf Frappe"]
+          - [Lizenz, MIT für den eigenen Code, "MIT für den eigenen Code, Open-Source-Bausteine unter eigenen Lizenzen"]
+          - [Technologie, "Anwendungs-Framework, Headless Panel, Mandanten- und Instanzverwaltung, Rechenzentren in Deutschland (EU)", "Identitäts- und Zugriffsverwaltung, OIDC, Anmeldemasken im eigenen Design, eigene Berechtigungsschicht"]
           - [Kunden, "Noch keine, Registrierung und Zahlung folgen erst später", "Noch keine, Tarife und Preise stehen noch nicht fest"]
           - [Website, corecore.dev, idpass.dev]
         note: Gründungsjahre und Beteiligungsquoten sind Beispielwerte.
@@ -118,8 +118,8 @@ translations:
           - [Founded, "2025", "2025"]
           - ["{{holding}}'s stake", 62%, 51%]
           - [Status, "In development, not yet live", "In development, not yet live"]
-          - [Licence, MIT for its own code, "MIT for its own code, Keycloak under Apache-2.0"]
-          - [Technology, "Frappe, headless panel, Press, servers at Hetzner in Germany", "Keycloak, OIDC, sign-in screens built with Keycloakify, Frappe component"]
+          - [Licence, MIT for its own code, "MIT for its own code, open-source components under their own licences"]
+          - [Technology, "Application framework, headless panel, tenant and site management, data centres in Germany (EU)", "Identity and access management (IAM), OIDC, sign-in screens in its own design, own permission layer"]
           - [Customers, "None yet, sign-up and payment come later", "None yet, plans and prices not yet set"]
           - [Website, corecore.dev, idpass.dev]
         note: Founding years and stakes are sample values.
@@ -181,8 +181,8 @@ translations:
           - [Kuruluş, "2025", "2025"]
           - ["{{holding}} payı", "%62", "%51"]
           - [Durum, "Geliştiriliyor, henüz yayında değil", "Geliştiriliyor, henüz yayında değil"]
-          - [Lisans, Kendi kodu için MIT, "Kendi kodu için MIT, Keycloak için Apache-2.0"]
-          - [Teknoloji, "Frappe, headless panel, Press, Almanya'da Hetzner sunucuları", "Keycloak, OIDC, Keycloakify ile giriş ekranları, Frappe tarafı"]
+          - [Lisans, Kendi kodu için MIT, "Kendi kodu için MIT, açık kaynak parçalar kendi lisanslarıyla"]
+          - [Teknoloji, "Uygulama çatısı, headless panel, kiracı ve site yönetimi, Almanya'daki veri merkezleri (AB)", "Kimlik ve erişim yönetimi, OIDC, kendi tasarımıyla giriş ekranları, kendi yetki katmanı"]
           - [Müşteriler, "Henüz yok, kayıt ve ödeme daha sonra gelecek", "Henüz yok, plan ve fiyatlar belli değil"]
           - [Web sitesi, corecore.dev, idpass.dev]
         note: Kuruluş yılları ve pay oranları örnek değerlerdir.

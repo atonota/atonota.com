@@ -70,7 +70,7 @@ translations:
       tab-technology:
         title: Technologie
         md: |
-          Unsere Portfoliounternehmen bauen auf offenen Projekten wie Frappe und Keycloak. Wir verstehen uns als Teil dieser Gemeinschaften, nicht als ihre stillen Nutznießer: Wer davon lebt, gibt Fehlerberichte, Übersetzungen und Code zurück.
+          Unsere Portfoliounternehmen bauen auf offenen Projekten, etwa einem Anwendungs-Framework und einer Identitäts- und Zugriffsverwaltung. Wir verstehen uns als Teil dieser Gemeinschaften, nicht als ihre stillen Nutznießer: Wer davon lebt, gibt Fehlerberichte, Übersetzungen und Code zurück.
 
           Mit Anbietern von Infrastruktur und Sicherheitsprüfungen arbeiten wir dort zusammen, wo es um Rechenzentren in Europa, unabhängige Tests und verlässlichen Betrieb geht.
       tab-research:
@@ -171,7 +171,7 @@ translations:
       tab-technology:
         title: Technology
         md: |
-          Our portfolio companies build on open projects such as Frappe and Keycloak. We see ourselves as part of these communities, not as their silent beneficiaries. Those who live off them give something back, in bug reports, translations and code.
+          Our portfolio companies build on open projects, such as an application framework and an identity and access management system. We see ourselves as part of these communities, not as their silent beneficiaries. Those who live off them give something back, in bug reports, translations and code.
 
           We work with providers of infrastructure and security testing wherever European data centres, independent testing and dependable operations matter.
       tab-research:
@@ -272,7 +272,7 @@ translations:
       tab-technology:
         title: Teknoloji
         md: |
-          Portföy şirketlerimiz Frappe ve Keycloak gibi açık projelerin üzerine kuruluyor. Kendimizi bu toplulukların sessiz yararlanıcısı değil, bir parçası olarak görüyoruz. Onlardan beslenen, hata kayıtlarıyla, çevirilerle ve kodla karşılık verir.
+          Portföy şirketlerimiz açık projelerin üzerine kuruluyor. Bunlar arasında bir uygulama çatısı ve bir kimlik ve erişim yönetimi sistemi var. Kendimizi bu toplulukların sessiz yararlanıcısı değil, bir parçası olarak görüyoruz. Onlardan beslenen, hata kayıtlarıyla, çevirilerle ve kodla karşılık verir.
 
           Avrupa'daki veri merkezleri, bağımsız testler ve güvenilir işletim söz konusu olduğunda altyapı ve güvenlik denetimi sağlayıcılarıyla birlikte çalışıyoruz.
       tab-research:

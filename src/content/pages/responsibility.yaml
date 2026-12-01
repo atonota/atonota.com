@@ -78,7 +78,7 @@ translations:
       climate:
         title: Rechenzentren in Europa, Strom aus Wind und Sonne
         md: |
-          Die Server von {{corecore}} stehen bei Hetzner in Deutschland. Der Anbieter gibt an, seine deutschen Rechenzentren mit Strom aus erneuerbaren Quellen zu betreiben. Wir nehmen diese Angabe ernst, aber wir verwechseln sie nicht mit einem Nachweis.
+          Die Server von {{corecore}} stehen in Rechenzentren in Deutschland (EU). Der Anbieter gibt an, seine deutschen Rechenzentren mit Strom aus erneuerbaren Quellen zu betreiben. Wir nehmen diese Angabe ernst, aber wir verwechseln sie nicht mit einem Nachweis.
 
           Unser Ziel ist deshalb, bis Ende 2027 für das gesamte Hosting unserer Portfoliounternehmen einen überprüfbaren Nachweis über erneuerbaren Strom vorzulegen. Bis dahin geben wir die Angaben der Anbieter wieder und kennzeichnen sie als solche.
 
@@ -168,7 +168,7 @@ translations:
       climate:
         title: Data centres in Europe, power from wind and sun
         md: |
-          {{corecore}}'s servers are hosted by Hetzner in Germany. The provider states that its German data centres run on electricity from renewable sources. We take that statement seriously, but we do not mistake it for proof.
+          {{corecore}}'s servers are hosted in data centres in Germany (EU). The provider states that its German data centres run on electricity from renewable sources. We take that statement seriously, but we do not mistake it for proof.
 
           Our aim, therefore, is to present verifiable evidence of renewable electricity for all hosting across our portfolio companies by the end of 2027. Until then we report the providers' own statements and label them as such.
 
@@ -258,7 +258,7 @@ translations:
       climate:
         title: Avrupa'da veri merkezleri, rüzgârdan ve güneşten elektrik
         md: |
-          {{corecore}} ürününün sunucuları Almanya'da, Hetzner'dedir. Sağlayıcı, Almanya'daki veri merkezlerini yenilenebilir kaynaklardan elde edilen elektrikle işlettiğini belirtiyor. Bu beyanı ciddiye alıyoruz, ama onu bir kanıtla karıştırmıyoruz.
+          {{corecore}} ürününün sunucuları Almanya'daki veri merkezlerindedir (AB). Sağlayıcı, Almanya'daki veri merkezlerini yenilenebilir kaynaklardan elde edilen elektrikle işlettiğini belirtiyor. Bu beyanı ciddiye alıyoruz, ama onu bir kanıtla karıştırmıyoruz.
 
           Bu yüzden hedefimiz, 2027 sonuna kadar portföy şirketlerimizin bütün barındırma hizmetleri için yenilenebilir elektriğe dair doğrulanabilir bir belge sunmak. O zamana kadar sağlayıcıların beyanlarını raporluyor ve bunları beyan olarak işaretliyoruz.
 

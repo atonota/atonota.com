@@ -15,7 +15,7 @@ translations:
     body: |
       **Frankfurt am Main, 15. Juni 2026.** {{holding}} hat heute ihren ersten ESG-Bericht veröffentlicht. Er beschreibt das Geschäftsjahr 2025 und folgt freiwillig den europäischen Standards für Nachhaltigkeitsberichte, kurz ESRS. Gesetzlich verpflichtet ist die Holding dazu nicht. Sie tut es trotzdem, weil sie von ihren Portfoliounternehmen Offenheit verlangt und diese Offenheit zuerst selbst zeigen will.
 
-      Software hinterlässt keinen Rauch über dem Schornstein, aber sie hinterlässt Spuren. Der Bericht beginnt deshalb bei den Rechenzentren. {{corecore}} betreibt seine Server bei Hetzner in Deutschland, und die Daten der Kunden bleiben in Europa. Der Bericht legt offen, welche Emissionen sich bereits messen lassen, welche nur geschätzt sind und wo noch belastbare Zahlen fehlen.
+      Software hinterlässt keinen Rauch über dem Schornstein, aber sie hinterlässt Spuren. Der Bericht beginnt deshalb bei den Rechenzentren. {{corecore}} betreibt seine Server in Rechenzentren in Deutschland (EU), und die Daten der Kunden bleiben in Europa. Der Bericht legt offen, welche Emissionen sich bereits messen lassen, welche nur geschätzt sind und wo noch belastbare Zahlen fehlen.
 
       Das zweite Kapitel handelt von Menschen. Es beschreibt, wie die Holding und {{corecore}} Talente gewinnen, bezahlen und halten, und wie Mitarbeitende künftig über ein Beteiligungsprogramm am Erfolg teilhaben sollen. Ein eigener Abschnitt widmet sich dem offenen Quellcode: Der Code von {{corecore}} steht unter der MIT-Lizenz und ist damit ein Werkzeug, das jede Entwicklerin und jeder Entwickler frei nutzen kann.
 
@@ -37,7 +37,7 @@ translations:
     body: |
       **Frankfurt am Main, 15 June 2026.** {{holding}} today published its first ESG report. It covers the 2025 financial year and voluntarily follows the European Sustainability Reporting Standards, known as ESRS. The holding is not required by law to report. It does so all the same, because it asks its portfolio companies for openness and wants to lead by example.
 
-      Software sends no smoke up a chimney, yet it leaves a trace. The report therefore begins in the data centre. {{corecore}} runs its servers at Hetzner in Germany, and customer data stays in Europe. The report sets out which emissions can already be measured, which are only estimated and where reliable figures are still missing.
+      Software sends no smoke up a chimney, yet it leaves a trace. The report therefore begins in the data centre. {{corecore}} runs its servers in data centres in Germany (EU), and customer data stays in Europe. The report sets out which emissions can already be measured, which are only estimated and where reliable figures are still missing.
 
       The second chapter is about people. It describes how the holding and {{corecore}} attract, pay and keep talent, and how employees are to share in success through a planned equity programme. A separate section is devoted to open source: the code of {{corecore}} is published under the MIT licence, which makes it a tool that any developer may use freely.
 
@@ -59,7 +59,7 @@ translations:
     body: |
       **Frankfurt am Main, 15 Haziran 2026.** {{holding}}, ilk ESG raporunu bugün yayımladı. ESG kısaltması çevre, toplum ve kurumsal yönetim anlamına gelir. Rapor 2025 mali yılını anlatıyor ve gönüllü olarak Avrupa Sürdürülebilirlik Raporlama Standartlarını, kısaca ESRS'yi izliyor. Holdingin yasal bir raporlama yükümlülüğü yok. Holding yine de bu raporu hazırladı. Çünkü portföy şirketlerinden açıklık bekliyor ve bu açıklığı önce kendisi göstermek istiyor.
 
-      Yazılım bacadan duman çıkarmaz, ama yine de iz bırakır. Bu yüzden rapor veri merkezlerinden başlıyor. {{corecore}}, sunucularını Almanya'da Hetzner'de çalıştırıyor. Müşteri verileri Avrupa'da kalıyor. Rapor, hangi emisyonların ölçülebildiğini, hangilerinin yalnızca tahmin edildiğini ve hangi rakamların henüz eksik olduğunu açıkça gösteriyor.
+      Yazılım bacadan duman çıkarmaz, ama yine de iz bırakır. Bu yüzden rapor veri merkezlerinden başlıyor. {{corecore}}, sunucularını Almanya'daki veri merkezlerinde (AB) çalıştırıyor. Müşteri verileri Avrupa'da kalıyor. Rapor, hangi emisyonların ölçülebildiğini, hangilerinin yalnızca tahmin edildiğini ve hangi rakamların henüz eksik olduğunu açıkça gösteriyor.
 
       İkinci bölüm insanlarla ilgili. Bu bölüm, holdingin ve {{corecore}} ekibinin yetenekli insanları nasıl bulduğunu, onlara nasıl ücret ödediğini ve onları nasıl ekipte tuttuğunu anlatıyor. Çalışanların planlanan bir pay programıyla başarıya nasıl ortak olacağını da açıklıyor. Bölümün bir kısmı da yalnızca açık kaynak koda ayrılmış. {{corecore}} ürününün kodu MIT lisansıyla yayımlanıyor. Böylece her geliştirici bu aracı özgürce kullanabiliyor.
 

@@ -101,9 +101,9 @@ translations:
       fn-product:
         title: Produkt und Technik
         md: |
-          Bei {{corecore}} haben wir die Entscheidung begleitet, jedem Mandanten eine eigene Frappe-Site und eine eigene Datenbank zu geben. Teurer im Betrieb, aber eine Trennung, die ein Kunde auf einer Seite verstehen kann. Unser Architekturteam hat die Varianten durchgerechnet und die Kosten für Hetzner-Server gegengeprüft.
+          Bei {{corecore}} haben wir die Entscheidung begleitet, jedem Mandanten eine eigene Instanz und eine eigene Datenbank zu geben. Teurer im Betrieb, aber eine Trennung, die ein Kunde auf einer Seite verstehen kann. Unser Architekturteam hat die Varianten durchgerechnet und die Kosten der Server in Rechenzentren in Deutschland (EU) gegengeprüft.
 
-          Bei {{idpass}} haben wir eine externe Prüfung der Anmeldeseiten organisiert, die mit Keycloakify gebaut werden. Schwerpunkt war die Barrierefreiheit, denn eine Anmeldung, die nicht jeder bedienen kann, ist keine sichere Anmeldung.
+          Bei {{idpass}} haben wir eine externe Prüfung der Anmeldeseiten organisiert, die das Team im eigenen Design baut. Schwerpunkt war die Barrierefreiheit, denn eine Anmeldung, die nicht jeder bedienen kann, ist keine sichere Anmeldung.
       fn-market:
         title: Markt
         md: |
@@ -176,11 +176,11 @@ translations:
         text: Lesen Sie ihre Geschichten ausführlich auf den Seiten unseres Portfolios.
       card-corecore:
         title: "{{corecore}}"
-        text: Ein offenes SaaS-SDK und Headless Panel auf Basis von Frappe, unter MIT-Lizenz.
+        text: Ein offenes SaaS-SDK und Headless Panel auf Basis eines bewährten Anwendungs-Frameworks, unter MIT-Lizenz.
         cta: Zu {{corecore}}
       card-idpass:
         title: "{{idpass}}"
-        text: Eine Anmeldung auf Basis von Keycloak, die Konten nie allein über die E-Mail-Adresse verknüpft.
+        text: Eine Anmeldung mit eigener Identitäts- und Zugriffsverwaltung, die Konten nie allein über die E-Mail-Adresse verknüpft.
         cta: Zu {{idpass}}
       cta:
         title: Suchen Sie einen Partner, der mitarbeitet?
@@ -232,9 +232,9 @@ translations:
       fn-product:
         title: Product and engineering
         md: |
-          At {{corecore}} we supported the decision to give every tenant its own Frappe site and its own database. More expensive to run, but a separation a customer can understand on a single page. Our architecture team modelled the options and checked the costs of Hetzner servers against them.
+          At {{corecore}} we supported the decision to give every tenant its own instance and its own database. More expensive to run, but a separation a customer can understand on a single page. Our architecture team modelled the options and checked the costs of servers in German data centres (EU) against them.
 
-          At {{idpass}} we arranged an external review of the sign-in screens, which are built with Keycloakify. The focus was accessibility, because a sign-in that not everyone can use is not a secure sign-in.
+          At {{idpass}} we arranged an external review of the sign-in screens, which the team builds in its own design. The focus was accessibility, because a sign-in that not everyone can use is not a secure sign-in.
       fn-market:
         title: Go-to-market
         md: |
@@ -307,11 +307,11 @@ translations:
         text: Read their stories in full on our portfolio pages.
       card-corecore:
         title: "{{corecore}}"
-        text: An open SaaS SDK and headless panel built on Frappe, under the MIT licence.
+        text: An open SaaS SDK and headless panel built on a proven application framework, under the MIT licence.
         cta: Go to {{corecore}}
       card-idpass:
         title: "{{idpass}}"
-        text: A Keycloak-based sign-in that never links accounts by email address alone.
+        text: A sign-in with its own identity and access management (IAM) that never links accounts by email address alone.
         cta: Go to {{idpass}}
       cta:
         title: Looking for a partner who pitches in?
@@ -363,9 +363,9 @@ translations:
       fn-product:
         title: Ürün ve mühendislik
         md: |
-          {{corecore}} ürününde her kiracıya kendi Frappe sitesini ve kendi veri tabanını verme kararına eşlik ettik. İşletmesi daha pahalı, ama bir müşterinin tek sayfada anlayabileceği bir ayrım. Mimari ekibimiz seçenekleri hesapladı ve Hetzner sunucularının maliyetiyle karşılaştırdı.
+          {{corecore}} ürününde her kiracıya kendi örneğini ve kendi veri tabanını verme kararına eşlik ettik. İşletmesi daha pahalı, ama bir müşterinin tek sayfada anlayabileceği bir ayrım. Mimari ekibimiz seçenekleri hesapladı ve Almanya'daki veri merkezlerinde (AB) çalışan sunucuların maliyetiyle karşılaştırdı.
 
-          {{idpass}} ürününde, Keycloakify ile geliştirilen giriş ekranları için bağımsız bir inceleme düzenledik. Odak noktası erişilebilirlikti. Çünkü herkesin kullanamadığı bir giriş, güvenli bir giriş değildir.
+          {{idpass}} ürününde, ekibin kendi tasarımıyla geliştirdiği giriş ekranları için bağımsız bir inceleme düzenledik. Odak noktası erişilebilirlikti. Çünkü herkesin kullanamadığı bir giriş, güvenli bir giriş değildir.
       fn-market:
         title: Pazar
         md: |
@@ -438,11 +438,11 @@ translations:
         text: Hikâyelerinin tamamını portföy sayfalarımızda okuyabilirsiniz.
       card-corecore:
         title: "{{corecore}}"
-        text: Frappe üzerine kurulu, MIT lisanslı açık bir SaaS SDK ve headless panel.
+        text: Kendini kanıtlamış bir uygulama çatısı üzerine kurulu, MIT lisanslı açık bir SaaS SDK ve headless panel.
         cta: "{{corecore}} sayfasına git"
       card-idpass:
         title: "{{idpass}}"
-        text: Hesapları asla yalnızca e-posta adresiyle birleştirmeyen, Keycloak tabanlı bir giriş ürünü.
+        text: Hesapları asla yalnızca e-posta adresiyle birleştirmeyen, kendi kimlik ve erişim yönetimi olan bir giriş ürünü.
         cta: "{{idpass}} sayfasına git"
       cta:
         title: Birlikte çalışan bir ortak mı arıyorsunuz?

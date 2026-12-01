@@ -151,7 +151,7 @@ translations:
         text: "Zwei Gründerinnen, ein Gründer, ein Grundkapital und ein Satz auf einem Whiteboard, der bis heute dort steht: „Offene Software verdient geduldiges Kapital.“"
       ms-corecore:
         title: Erste Beteiligung an {{corecore}}
-        text: "{{holding}} beteiligt sich an {{corecore}}, einem offenen SaaS-SDK auf Basis von Frappe, und finanziert das Headless Panel."
+        text: "{{holding}} beteiligt sich an {{corecore}}, einem offenen SaaS-SDK auf Basis eines bewährten Anwendungs-Frameworks, und finanziert das Headless Panel."
       ms-open:
         title: "{{corecore}} legt seinen Code offen"
         text: Das SDK erscheint unter der MIT-Lizenz. Wer will, kann jede Zeile lesen, verändern und weitergeben.
@@ -160,7 +160,7 @@ translations:
         text: Ein eigenes Team in Levent bringt die Portfoliounternehmen näher an Kundinnen und Partner in der Türkei.
       ms-idpass:
         title: Beteiligung an {{idpass}}
-        text: "{{holding}} investiert in {{idpass}}, die Anmeldung auf Basis von Keycloak, die künftig auch {{corecore}} schützen soll."
+        text: "{{holding}} investiert in {{idpass}}, die Anmeldung mit eigener Identitäts- und Zugriffsverwaltung, die künftig auch {{corecore}} schützen soll."
       paths:
         title: Wobei dürfen wir Ihnen helfen?
         text: Vier Wege durch diese Website, je nachdem, was Sie zu uns führt.
@@ -276,7 +276,7 @@ translations:
         text: Three founders, share capital and one sentence on a whiteboard that is still there today. Open software deserves patient capital.
       ms-corecore:
         title: First investment in {{corecore}}
-        text: "{{holding}} invests in {{corecore}}, an open SaaS SDK built on Frappe, and funds its headless panel."
+        text: "{{holding}} invests in {{corecore}}, an open SaaS SDK built on a proven application framework, and funds its headless panel."
       ms-open:
         title: "{{corecore}} opens its code"
         text: The SDK is released under the MIT licence. Anyone may read, change and pass on every line.
@@ -285,7 +285,7 @@ translations:
         text: A dedicated team in Levent brings the portfolio companies closer to customers and partners in Türkiye.
       ms-idpass:
         title: Investment in {{idpass}}
-        text: "{{holding}} invests in {{idpass}}, the Keycloak-based sign-in intended to protect {{corecore}} as well."
+        text: "{{holding}} invests in {{idpass}}, the sign-in with its own identity and access management, intended to protect {{corecore}} as well."
       paths:
         title: How may we help?
         text: Four routes through this site, depending on what brings you here.
@@ -401,7 +401,7 @@ translations:
         text: "Üç kurucu, bir esas sermaye ve bugün hâlâ beyaz tahtada duran bir cümle: “Açık yazılım sabırlı sermayeyi hak eder.”"
       ms-corecore:
         title: "{{corecore}} şirketine ilk yatırım"
-        text: "{{holding}}, Frappe üzerine kurulu açık bir SaaS SDK geliştiren {{corecore}} şirketine ortak olur ve headless paneli finanse eder."
+        text: "{{holding}}, bir uygulama çatısı üzerine kurulu açık bir SaaS SDK geliştiren {{corecore}} şirketine ortak olur ve headless paneli finanse eder."
       ms-open:
         title: "{{corecore}} kodunu açıyor"
         text: SDK, MIT lisansıyla yayımlanır. Dileyen herkes her satırı okuyabilir, değiştirebilir ve paylaşabilir.
@@ -410,7 +410,7 @@ translations:
         text: Levent'teki ekip, portföy şirketlerini Türkiye'deki müşterilere ve iş ortaklarına yaklaştırıyor.
       ms-idpass:
         title: "{{idpass}} şirketine yatırım"
-        text: "{{holding}}, Keycloak tabanlı giriş ürünü {{idpass}} şirketine yatırım yapar. Bu ürün {{corecore}} ürününü de korur."
+        text: "{{holding}}, kendi kimlik ve erişim yönetimi olan giriş ürünü {{idpass}} şirketine yatırım yapar. Bu ürün {{corecore}} ürününü de korur."
       paths:
         title: Size nasıl yardımcı olabiliriz?
         text: Sizi buraya getiren nedene göre bu sitede dört yol var.

@@ -116,7 +116,7 @@ translations:
         md: |
           **Plattformen für Unternehmenssoftware** sind die Fundamente, auf denen andere Anwendungen bauen. Wer hier Open-Source-Software anbietet, verändert einen ganzen Markt.
 
-          Unser Beispiel ist {{corecore}}: ein quelloffenes SaaS-SDK mit Headless Panel auf Basis von Frappe. Jeder Mandant erhält eine eigene Frappe-Site und eine eigene Datenbank. Die Server stehen bei Hetzner in Deutschland.
+          Unser Beispiel ist {{corecore}}: ein quelloffenes SaaS-SDK mit Headless Panel auf Basis eines bewährten Anwendungs-Frameworks. Jeder Mandant erhält eine eigene Instanz und eine eigene Datenbank. Die Server stehen in Rechenzentren in Deutschland (EU).
 
           Wir suchen weitere Teams, die Werkzeuge für die Entwicklung und den Betrieb von Geschäftssoftware bauen, etwa für Mandantenverwaltung, Abrechnung oder Bereitstellung.
       sector-identity:
@@ -124,7 +124,7 @@ translations:
         md: |
           **Identität und Sicherheit** entscheiden darüber, ob eine Geschäftsanwendung Vertrauen verdient. Die schwächste Stelle ist fast immer die Anmeldung.
 
-          Unser Beispiel ist {{idpass}}: eine Anmeldung auf Basis von Keycloak mit passwortlosem Zugang, zusätzlicher Prüfung bei heiklen Aktionen und Firmenanmeldung für B2B-SaaS. Eine E-Mail-Adresse allein verbindet bei {{idpass}} niemals zwei Konten.
+          Unser Beispiel ist {{idpass}}: eine Anmeldung mit eigener Identitäts- und Zugriffsverwaltung, passwortlosem Zugang, zusätzlicher Prüfung bei heiklen Aktionen und Firmenanmeldung für B2B-SaaS. Eine E-Mail-Adresse allein verbindet bei {{idpass}} niemals zwei Konten.
 
           Wir interessieren uns für Berechtigungen, Prüfprotokolle, Schlüsselverwaltung und alles, was Angreifern das Leben schwer macht, ohne Nutzern das Leben schwer zu machen.
       sector-data:
@@ -243,7 +243,7 @@ translations:
         md: |
           **Business software platforms** are the foundations on which other applications are built. An open product here can change an entire market.
 
-          Our example is {{corecore}}: an open-source SaaS SDK with a headless panel built on Frappe. Each tenant gets its own Frappe site and its own database. The servers are at Hetzner in Germany.
+          Our example is {{corecore}}: an open-source SaaS SDK with a headless panel built on a proven application framework. Each tenant gets its own instance and its own database. The servers are in data centres in Germany (EU).
 
           We are looking for more teams who build tools for the developers and operators of business software, for tenant management, billing or provisioning, for instance.
       sector-identity:
@@ -251,7 +251,7 @@ translations:
         md: |
           **Identity and security** decide whether a business application deserves trust. The weakest point is almost always the sign-in.
 
-          Our example is {{idpass}}: a Keycloak-based sign-in with passwordless access, step-up verification for sensitive actions and company-enforced sign-in for B2B SaaS. At {{idpass}}, an email address alone never links two accounts.
+          Our example is {{idpass}}: a sign-in with its own identity and access management (IAM), passwordless access, step-up verification for sensitive actions and company-enforced sign-in for B2B SaaS. At {{idpass}}, an email address alone never links two accounts.
 
           We are interested in permissions, audit trails, key management and anything that makes life hard for attackers without making it hard for users.
       sector-data:
@@ -370,7 +370,7 @@ translations:
         md: |
           **İş yazılımı platformları**, başka uygulamaların üzerine kurulduğu temellerdir. Burada açık bir teklif sunan, bütün bir pazarı değiştirebilir.
 
-          Örneğimiz {{corecore}}: Frappe üzerine kurulu, headless paneli olan, açık kaynaklı bir SaaS SDK. Her kiracı kendi Frappe sitesini ve kendi veri tabanını alır. Sunucular Almanya'da, Hetzner'dedir.
+          Örneğimiz {{corecore}}: Kendini kanıtlamış bir uygulama çatısı üzerine kurulu, headless paneli olan, açık kaynaklı bir SaaS SDK. Her kiracı kendi örneğini ve kendi veri tabanını alır. Sunucular Almanya'daki veri merkezlerindedir (AB).
 
           İş yazılımı geliştiren ve işleten ekipler için araç üreten yeni takımlar arıyoruz. Örneğin kiracı yönetimi, faturalama ya da kurulum alanlarında.
       sector-identity:
@@ -378,7 +378,7 @@ translations:
         md: |
           **Kimlik ve güvenlik**, bir iş uygulamasının güveni hak edip etmediğini belirler. En zayıf nokta neredeyse her zaman giriştir.
 
-          Örneğimiz {{idpass}}: Keycloak tabanlı bir giriş ürünü. Parolasız giriş, hassas adımlarda ek doğrulama ve B2B SaaS için zorunlu şirket girişi sunar. {{idpass}} ürününde bir e-posta adresi tek başına iki hesabı asla birleştirmez.
+          Örneğimiz {{idpass}}: Kendi kimlik ve erişim yönetimi olan bir giriş ürünü. Parolasız giriş, hassas adımlarda ek doğrulama ve B2B SaaS için zorunlu şirket girişi sunar. {{idpass}} ürününde bir e-posta adresi tek başına iki hesabı asla birleştirmez.
 
           Yetkiler, denetim kayıtları, anahtar yönetimi ve kullanıcıyı yormadan saldırganın işini zorlaştıran her şey ilgimizi çekiyor.
       sector-data:

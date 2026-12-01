@@ -33,7 +33,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: Ein offenes SaaS-SDK mit Headless Panel auf Frappe. Jeder Mandant erhält eine eigene Site und Datenbank. MIT-lizenziert, im Aufbau, noch nicht live.
+    summary: Ein offenes SaaS-SDK mit Headless Panel auf einem bewährten Anwendungs-Framework. Jeder Mandant erhält eine eigene Site und Datenbank. MIT-lizenziert, im Aufbau, noch nicht live.
     tagline: Das Fundament, auf dem Geschäftssoftware stehen kann
     sector: Unternehmenssoftware
     stage_label: Im Aufbau, noch nicht live
@@ -43,7 +43,7 @@ translations:
 
       ### Was {{corecore}} baut
 
-      {{corecore}} ist ein offenes SaaS-SDK, ein Werkzeugkasten, mit dem Entwicklerinnen und Entwickler eigene Geschäftssoftware bauen. Das Backend ruht auf Frappe. Jeder Mandant erhält eine eigene Frappe-Site mit eigener Datenbank, sodass die Daten zweier Kunden nie im selben Topf liegen. Press verwaltet Sites, Tarife und Rechnungen, die Server stehen bei Hetzner in Deutschland. Darüber liegt ein vollständig headless gebautes Panel. Es spricht nur über die API mit dem Backend und setzt Listen und Formulare aus den Metadaten der DocTypes zusammen.
+      {{corecore}} ist ein offenes SaaS-SDK, ein Werkzeugkasten, mit dem Entwicklerinnen und Entwickler eigene Geschäftssoftware bauen. Das Backend ruht auf einem bewährten Anwendungs-Framework. Jeder Mandant erhält eine eigene Instanz mit eigener Datenbank, sodass die Daten zweier Kunden nie im selben Topf liegen. Eine Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen, die Server stehen in Rechenzentren in Deutschland (EU). Darüber liegt ein vollständig headless gebautes Panel. Es spricht nur über die API mit dem Backend und setzt Listen und Formulare aus den Metadaten der Datentypen zusammen.
 
       Angemeldet wird über OIDC. Voreingestellt ist {{idpass}}, doch jeder andere OIDC-Anbieter lässt sich anschließen. Ein KI-Assistent schlägt Aktionen vor und handelt erst, wenn ein Mensch zustimmt, und jede Aktion landet im Protokoll. Die erste Anwendung auf diesem Fundament ist HRMS TR, eine Personalsoftware für die Türkei, die gerade entsteht. Der eigene Code steht unter der MIT-Lizenz und ist für alle lesbar.
 
@@ -56,7 +56,7 @@ translations:
       - title: Ein Fundament, das jeder prüfen darf
         text: Der eigene Code steht unter der MIT-Lizenz. Einkauf, Prüfung und Entwicklung können jede Zeile lesen, bevor sie sich festlegen, und genau das schafft Vertrauen.
       - title: Trennung als Bauprinzip
-        text: Jeder Mandant bekommt eine eigene Frappe-Site und eine eigene Datenbank. Datensparsamkeit und DSGVO stehen damit im Grundriss, nicht in einer Fußnote.
+        text: Jeder Mandant bekommt eine eigene Instanz und eine eigene Datenbank. Datensparsamkeit und DSGVO stehen damit im Grundriss, nicht in einer Fußnote.
       - title: Der Mensch behält das letzte Wort
         text: Der KI-Assistent schlägt vor, ein Mensch entscheidet, das Protokoll erinnert sich. So wird künstliche Intelligenz zum Werkzeug und nicht zum Risiko.
     texts:
@@ -75,7 +75,7 @@ translations:
         text: Dokumentation, Partnernetz und der Weg zu den ersten Kunden
       ms-founding:
         title: Gründung
-        text: Ein kleines Team beschließt, den Unterbau für Geschäftssoftware ein einziges Mal richtig zu bauen, offen und auf Frappe.
+        text: Ein kleines Team beschließt, den Unterbau für Geschäftssoftware ein einziges Mal richtig zu bauen, offen und auf einem bewährten Anwendungs-Framework.
       ms-investment:
         title: Beteiligung von {{holding}}
         text: "{{holding}} übernimmt 62 Prozent und sagt 14,5 Mio. Euro zu. Es ist die erste Beteiligung der Holding."
@@ -84,7 +84,7 @@ translations:
         text: Das SDK erscheint unter der MIT-Lizenz. Jede Zeile lässt sich lesen, ändern und weitergeben.
       ms-hrms:
         title: Arbeit an HRMS TR beginnt
-        text: Die erste Anwendung auf {{corecore}} nimmt Gestalt an, eine Personalsoftware für die Türkei auf Basis von Frappe HRMS.
+        text: Die erste Anwendung auf {{corecore}} nimmt Gestalt an, eine Personalsoftware für die Türkei auf Basis eines offenen HRMS.
       ms-idpass:
         title: Schwester für die Anmeldung
         text: "{{holding}} beteiligt sich an {{idpass}}, der voreingestellten Anmeldung von {{corecore}}. Was das eine baut, schützt das andere."
@@ -104,7 +104,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: An open SaaS SDK with a headless panel, built on Frappe. Every tenant gets its own site and database. MIT-licensed, in development, not yet live.
+    summary: An open SaaS SDK with a headless panel, built on a proven application framework. Every tenant gets its own site and database. MIT-licensed, in development, not yet live.
     tagline: The foundation business software can stand on
     sector: Business software
     stage_label: In development, not yet live
@@ -114,7 +114,7 @@ translations:
 
       ### What {{corecore}} builds
 
-      {{corecore}} is an open SaaS SDK, a toolkit with which developers build business software of their own. The backend rests on Frappe. Every tenant receives its own Frappe site with its own database, so two customers' data never share a drawer. Press looks after sites, plans and invoices, and the servers are hosted by Hetzner in Germany. Above all this sits a fully headless panel. It speaks to the backend only through the API and assembles lists and forms from the metadata of each DocType.
+      {{corecore}} is an open SaaS SDK, a toolkit with which developers build business software of their own. The backend rests on a proven application framework. Every tenant receives its own instance with its own database, so two customers' data never share a drawer. A tenant and site management layer looks after sites, plans and invoices, and the servers are hosted in data centres in Germany (EU). Above all this sits a fully headless panel. It speaks to the backend only through the API and assembles lists and forms from the metadata of each data type.
 
       Sign-in uses OIDC. {{idpass}} is the default, yet any other OIDC provider can be plugged in. An AI assistant proposes actions and acts only once a person approves, and every action is written to the log. The first application on this foundation is HRMS TR, HR software for Türkiye, now taking shape. The company's own code is released under the MIT licence and open for anyone to read.
 
@@ -127,7 +127,7 @@ translations:
       - title: A foundation anyone may inspect
         text: The company's own code is MIT-licensed. Buyers, auditors and developers can read every line before they commit, and that is precisely what earns trust.
       - title: Separation as a design principle
-        text: Each tenant gets its own Frappe site and its own database. Data minimisation and GDPR are drawn into the floor plan, not tucked into a footnote.
+        text: Each tenant gets its own instance and its own database. Data minimisation and GDPR are drawn into the floor plan, not tucked into a footnote.
       - title: People keep the final word
         text: The AI assistant proposes, a person decides, the log remembers. That is how artificial intelligence becomes a tool rather than a liability.
     texts:
@@ -146,7 +146,7 @@ translations:
         text: Documentation, a partner network and the road to the first customers
       ms-founding:
         title: Founded
-        text: A small team resolves to build the groundwork for business software once and properly, in the open and on Frappe.
+        text: A small team resolves to build the groundwork for business software once and properly, in the open and on a proven application framework.
       ms-investment:
         title: "{{holding}} invests"
         text: "{{holding}} takes a 62 per cent stake and commits €14.5 million. It is the holding's first investment."
@@ -155,7 +155,7 @@ translations:
         text: The SDK is released under the MIT licence. Every line may be read, changed and passed on.
       ms-hrms:
         title: Work on HRMS TR begins
-        text: The first application on {{corecore}} takes shape, HR software for Türkiye built on Frappe HRMS.
+        text: The first application on {{corecore}} takes shape, HR software for Türkiye built on an open HRMS.
       ms-idpass:
         title: A sister company for sign-in
         text: "{{holding}} invests in {{idpass}}, the default sign-in for {{corecore}}. What the one builds, the other protects."
@@ -175,7 +175,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: Frappe üzerine kurulu, headless panelli açık bir SaaS SDK. Her müşteriye ayrı site ve veri tabanı. MIT lisanslı, geliştiriliyor, henüz yayında değil.
+    summary: Kendini kanıtlamış bir uygulama çatısı üzerine kurulu, headless panelli açık bir SaaS SDK. Her müşteriye ayrı site ve veri tabanı. MIT lisanslı, geliştiriliyor, henüz yayında değil.
     tagline: İş yazılımının üzerinde yükseleceği temel
     sector: Kurumsal yazılım
     stage_label: Geliştiriliyor, henüz yayında değil
@@ -185,7 +185,7 @@ translations:
 
       ### {{corecore}} ne geliştiriyor?
 
-      {{corecore}}, açık bir SaaS SDK'dır. Yani geliştiricilerin kendi iş yazılımlarını kurdukları bir araç kutusudur. Arka uç Frappe üzerinde durur. Her müşteri, kendi veri tabanı olan ayrı bir Frappe sitesi alır, böylece iki müşterinin verisi asla aynı çekmeceye girmez. Siteleri, planları ve faturaları Press yönetir, sunucular Almanya'da Hetzner'dedir. Bütün bunların üstünde tamamen headless bir panel yer alır. Panel arka uçla yalnızca API üzerinden konuşur, listeleri ve formları DocType tanımlarındaki bilgilerden kendisi kurar.
+      {{corecore}}, açık bir SaaS SDK'dır. Yani geliştiricilerin kendi iş yazılımlarını kurdukları bir araç kutusudur. Arka uç, kendini kanıtlamış bir uygulama çatısı üzerinde durur. Her müşteri, kendi veri tabanı olan ayrı bir örnek alır, böylece iki müşterinin verisi asla aynı çekmeceye girmez. Siteleri, planları ve faturaları bir kiracı ve site yönetimi katmanı yönetir. Sunucular Almanya'daki veri merkezlerindedir (AB). Bütün bunların üstünde tamamen headless bir panel yer alır. Panel arka uçla yalnızca API üzerinden konuşur, listeleri ve formları veri türü tanımlarındaki bilgilerden kendisi kurar.
 
       Giriş OIDC ile yapılır. Varsayılan sağlayıcı {{idpass}} ürünüdür, ama dilediğiniz başka bir OIDC sağlayıcısını da bağlayabilirsiniz. Bir yapay zekâ asistanı işlem önerir, ama yalnızca bir insan onay verdikten sonra harekete geçer ve her işlem kayda geçer. Bu temel üzerindeki ilk uygulama HRMS TR'dir. Türkiye için geliştirilen bu insan kaynakları yazılımı şu anda şekilleniyor. Şirketin kendi kodu MIT lisansıyla yayımlanır ve herkesin okumasına açıktır.
 
@@ -198,7 +198,7 @@ translations:
       - title: Herkesin inceleyebileceği bir temel
         text: Şirketin kendi kodu MIT lisanslıdır. Satın almacılar, denetçiler ve geliştiriciler karar vermeden önce her satırı okur. Güveni yaratan da tam olarak budur.
       - title: Veri ayrımını tasarımın merkezine almak
-        text: Her müşteri kendi Frappe sitesini ve kendi veri tabanını alır. Veri koruma ve KVKK böylece bir dipnotta değil, yapı planının tam ortasında durur.
+        text: Her müşteri kendi örneğini ve kendi veri tabanını alır. Veri koruma ve KVKK böylece bir dipnotta değil, yapı planının tam ortasında durur.
       - title: Son söz insanda kalır
         text: Yapay zekâ asistanı önerir, insan karar verir, kayıt her şeyi hatırlar. Yapay zekâ böylece bir risk değil, güvenilir bir araç olur.
     texts:
@@ -217,7 +217,7 @@ translations:
         text: Belgeler, iş ortağı ağı ve ilk müşterilere uzanan yol
       ms-founding:
         title: Kuruluş
-        text: Küçük bir ekip, iş yazılımının altyapısını bir kez ve doğru biçimde, açık kaynakla ve Frappe üzerinde kurmaya karar verir.
+        text: Küçük bir ekip, iş yazılımının altyapısını bir kez ve doğru biçimde, açık kaynakla ve kendini kanıtlamış bir uygulama çatısı üzerinde kurmaya karar verir.
       ms-investment:
         title: "{{holding}} ortak oluyor"
         text: "{{holding}} yüzde 62 pay alır ve 14,5 milyon avro taahhüt eder. Bu, holdingin ilk yatırımıdır."
@@ -226,7 +226,7 @@ translations:
         text: SDK, MIT lisansıyla yayımlanır. Her satır okunabilir, değiştirilebilir ve paylaşılabilir.
       ms-hrms:
         title: HRMS TR çalışması başlıyor
-        text: "{{corecore}} üzerindeki ilk uygulama şekillenmeye başlar. Frappe HRMS tabanlı bu yazılım Türkiye için insan kaynakları işlerini kapsar."
+        text: "{{corecore}} üzerindeki ilk uygulama şekillenmeye başlar. Açık bir HRMS tabanlı bu yazılım Türkiye için insan kaynakları işlerini kapsar."
       ms-idpass:
         title: Giriş için bir kardeş şirket
         text: "{{holding}}, {{corecore}} ürününün varsayılan giriş ürünü olan {{idpass}} şirketine yatırım yapar. Birinin inşa ettiğini öteki korur."

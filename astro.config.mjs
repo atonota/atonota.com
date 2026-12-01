@@ -5,6 +5,7 @@ import { SITE_URL, SITE_BASE, site } from './src/site.config.mjs';
 import folderIndex from './src/integrations/folder-index.mjs';
 import llmsFull from './src/integrations/llms-full.mjs';
 import sitemap from './src/integrations/sitemap.ts';
+import denyGuard from './src/integrations/deny-guard.mjs';
 import { assetFileNames } from './src/lib/asset-names.mjs';
 
 // Production: the custom domain https://atonota.com at the root (SITE_BASE ""), served by GitHub Pages.
@@ -22,7 +23,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   // Order matters: the sitemap is written from the built pages, and llms-full.txt reads the sitemap.
-  integrations: [folderIndex(), sitemap({ siteUrl: SITE_URL, base: SITE_BASE }), llmsFull({ siteUrl: SITE_URL, base: SITE_BASE, name: site.productName })],
+  integrations: [folderIndex(), sitemap({ siteUrl: SITE_URL, base: SITE_BASE }), llmsFull({ siteUrl: SITE_URL, base: SITE_BASE, name: site.productName }), denyGuard()],
   // Photographs: AVIF and WebP with a JPEG fallback (src/components/Photo.astro picks the widths).
   // Qualities are set per format, because the same number means different things in each encoder.
   image: {

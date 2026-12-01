@@ -66,7 +66,7 @@ translations:
 
           Die Antwort ist {{company}}. Eine nicht börsennotierte Aktiengesellschaft mit Namensaktien, gehalten vom Gründungsteam, von Family Offices und von Mitarbeitenden. Es gibt keine Fondslaufzeit, die uns zum Verkauf drängt, und keinen Quartalsdruck, der Entscheidungen verkürzt. Unser Horizont beginnt bei zwölf Jahren und endet dort, wo ein Unternehmen nicht mehr besser wird.
 
-          Heute gehören zwei Unternehmen zur Holding. [{{corecore}}](/~portfolio/corecore) baut ein offenes SaaS-Fundament auf Frappe, [{{idpass}}](/~portfolio/idp-pass) sorgt dafür, dass nur hereinkommt, wer hereinkommen darf. Was als Gespräch zu dritt begann, ist heute eine Holding mit Büros in Frankfurt, Istanbul und London. In ihren Portfoliounternehmen arbeiten 64 Menschen.
+          Heute gehören zwei Unternehmen zur Holding. [{{corecore}}](/~portfolio/corecore) baut ein offenes SaaS-Fundament auf einem bewährten Anwendungs-Framework, [{{idpass}}](/~portfolio/idp-pass) sorgt dafür, dass nur hereinkommt, wer hereinkommen darf. Was als Gespräch zu dritt begann, ist heute eine Holding mit Büros in Frankfurt, Istanbul und London. In ihren Portfoliounternehmen arbeiten 64 Menschen.
       numbers:
         title: Was in zwei Jahren gewachsen ist
         text: Wenige Zahlen, aber jede steht für eine Entscheidung, die wir gern wieder treffen würden.
@@ -193,7 +193,7 @@ translations:
 
           The answer is {{company}}. An unlisted German stock corporation with registered shares, held by its founders, by family offices and by employees. No fund term pushes us to sell, and no quarterly pressure cuts our decisions short. Our horizon starts at twelve years and ends only where a company stops getting better.
 
-          Today the holding owns two companies. [{{corecore}}](/~portfolio/corecore) builds an open SaaS foundation on Frappe, and [{{idpass}}](/~portfolio/idp-pass) makes sure that only those who should come in, do. What started as a conversation between three people is now a holding company with offices in Frankfurt, Istanbul and London, and 64 people work across its portfolio companies.
+          Today the holding owns two companies. [{{corecore}}](/~portfolio/corecore) builds an open SaaS foundation on a proven application framework, and [{{idpass}}](/~portfolio/idp-pass) makes sure that only those who should come in, do. What started as a conversation between three people is now a holding company with offices in Frankfurt, Istanbul and London, and 64 people work across its portfolio companies.
       numbers:
         title: What two years have built
         text: Only a few figures, but each stands for a decision we would gladly make again.
@@ -320,7 +320,7 @@ translations:
 
           Cevabın adı {{company}}. Borsada işlem görmeyen, nama yazılı paylara sahip bir Alman anonim şirketi. Paylar kurucularda, aile ofislerinde ve çalışanlarda. Bizi satışa zorlayan bir fon vadesi de, kararlarımızı kısaltan bir çeyrek baskısı da yok. Ufkumuz on iki yılda başlar ve ancak bir şirket gelişmeyi bıraktığında biter.
 
-          Bugün holdingin çatısı altında iki şirket var. [{{corecore}}](/~portfolio/corecore), Frappe üzerinde açık bir SaaS temeli inşa ediyor. [{{idpass}}](/~portfolio/idp-pass) ise yalnızca girmesi gerekenlerin içeri girmesini sağlıyor. Üç kişilik bir sohbetle başlayan yolculuk, bugün Frankfurt, İstanbul ve Londra'da ofisleri olan bir holdinge dönüştü. Portföy şirketlerimizde 64 kişi çalışıyor.
+          Bugün holdingin çatısı altında iki şirket var. [{{corecore}}](/~portfolio/corecore), kendini kanıtlamış bir uygulama çatısı üzerinde açık bir SaaS temeli inşa ediyor. [{{idpass}}](/~portfolio/idp-pass) ise yalnızca girmesi gerekenlerin içeri girmesini sağlıyor. Üç kişilik bir sohbetle başlayan yolculuk, bugün Frankfurt, İstanbul ve Londra'da ofisleri olan bir holdinge dönüştü. Portföy şirketlerimizde 64 kişi çalışıyor.
       numbers:
         title: İki yılda neler büyüdü?
         text: Az sayıda rakam. Ama her birinin arkasında, yeniden vermekten çekinmeyeceğimiz bir karar var.
