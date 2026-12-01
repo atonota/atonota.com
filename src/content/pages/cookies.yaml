@@ -244,19 +244,19 @@ translations:
       basis:
         title: Legal basis
         md: |
-          For all services in the analytics and marketing categories, your consent is the legal basis. Storing and reading information on your device rests on § 25(1) of the German Telecommunications Digital Services Data Protection Act (TDDDG, called TTDSG until May 2024). The subsequent processing of personal data rests on Art. 6(1)(a) GDPR.
+          For all services in the analytics and marketing categories, your consent is the legal basis. Storing and reading information on your device rests on § 25(1) of the German Telecommunications Digital Services Data Protection Act (TDDDG, called TTDSG until May 2024). The subsequent processing of personal data rests on Art. 6(1)⁠(a) GDPR.
 
           For visitors from Türkiye, Law No. 6698 on the Protection of Personal Data (KVKK) applies. There the processing rests on your explicit consent under Art. 5(1) KVKK. Any transfer abroad is governed by Art. 9 KVKK.
 
-          Strictly necessary storage rests on § 25(2) no. 2 TDDDG and Art. 6(1)(f) GDPR.
+          Strictly necessary storage rests on § 25(2) no. 2 TDDDG and Art. 6(1)⁠(f) GDPR.
       yandex:
         title: Yandex Metrica
         md: |
           - **Provider:** Yandex LLC, 16 Lva Tolstogo St., Moscow 119021, Russia.
           - **Purpose:** audience measurement. We would see which pages are opened how often, where visitors come from and how they move through the pages.
           - **Data processed:** a pseudonymous browser identifier, IP address, pages visited, referring page, device, browser, screen size, time on page, clicks and scrolling.
-          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
-          - **Transfers to third countries:** the data is processed in Russia. There is no adequacy decision of the European Commission for Russia. An equivalent level of protection is not ensured, and in particular public authorities may access the data without effective remedies being available to you. The transfer would therefore rest solely on your explicit consent under Art. 49(1)(a) GDPR. Whether Art. 9 KVKK permits such a transfer is being settled in the current legal review.
+          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
+          - **Transfers to third countries:** the data is processed in Russia. There is no adequacy decision of the European Commission for Russia. An equivalent level of protection is not ensured, and in particular public authorities may access the data without effective remedies being available to you. The transfer would therefore rest solely on your explicit consent under Art. 49(1)⁠(a) GDPR. Whether Art. 9 KVKK permits such a transfer is being settled in the current legal review.
           - **Retention:** the cookies expire after the periods in the table. Yandex keeps the measurement data under its own rules.
           - **Opt-out and privacy:** [Yandex privacy policy](https://yandex.com/legal/confidential/), [browser add-on to opt out of Yandex Metrica](https://yandex.com/support/metrica/general/opt-out.html).
       yandex-cookies:
@@ -275,7 +275,7 @@ translations:
           - **Provider:** Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. The parent company is Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA.
           - **Purpose:** audience measurement and analysis of use in aggregated form. We would not switch on Google Signals or links to advertising accounts.
           - **Data processed:** a pseudonymous client identifier, pages visited, referring page, device, browser, approximate location and interactions. According to Google, Google Analytics 4 does not log or store the IP addresses of users in the EU.
-          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
+          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
           - **Transfers to third countries:** a transfer to Google LLC in the USA is possible. Google LLC is certified under the EU-US Data Privacy Framework. Standard contractual clauses apply in addition. For Türkiye, Art. 9 KVKK applies.
           - **Retention:** we would choose the shortest retention period for event data, currently 2 months. The cookies expire after the periods in the table.
           - **Opt-out and privacy:** [Google privacy policy](https://policies.google.com/privacy), [browser add-on to opt out of Google Analytics](https://tools.google.com/dlpage/gaoptout).
@@ -294,7 +294,7 @@ translations:
           - **Purpose:** measuring the success of our ads on Facebook and Instagram and building audiences for ads.
           - **Data processed:** a browser identifier, pages visited, referring page, time, IP address, browser and device, and certain actions on the website. If you have a Facebook or Instagram account, Meta may link this data to your account.
           - **Joint controllership:** for collecting the data and transmitting it to Meta, we would be joint controllers with Meta (Art. 26 GDPR), on the basis of Meta's Controller Addendum. Meta alone is responsible for any further processing.
-          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
+          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
           - **Transfers to third countries:** a transfer to Meta Platforms, Inc. in the USA is possible. The company is certified under the EU-US Data Privacy Framework. Standard contractual clauses apply in addition. For Türkiye, Art. 9 KVKK applies.
           - **Retention:** the cookies expire after the periods in the table. Meta keeps the data under its own rules.
           - **Opt-out and privacy:** [Meta privacy policy](https://www.facebook.com/privacy/policy/), [ad preferences on Facebook](https://www.facebook.com/adpreferences).
@@ -312,7 +312,7 @@ translations:
           - **Provider:** Criteo SA, 32 rue Blanche, 75009 Paris, France.
           - **Purpose:** personalised ads on other websites (retargeting) based on the pages you viewed with us, and measuring their success.
           - **Data processed:** pseudonymous identifiers, pages visited, time, IP address, browser and device, and ads shown to you or clicked by you.
-          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
+          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
           - **Transfers to third countries:** Criteo processes the data mainly in the EU. According to Criteo, transfers to group companies outside the EU rely on standard contractual clauses. For Türkiye, Art. 9 KVKK applies.
           - **Retention:** according to Criteo, it keeps the data for 13 months from collection and then deletes or aggregates it.
           - **Opt-out and privacy:** [Criteo privacy information with opt-out](https://www.criteo.com/privacy/).
@@ -330,7 +330,7 @@ translations:
           - **Provider:** NextRoll, Inc., based in San Francisco, California, USA. According to the provider, privacy requests go to its data protection officer: Lucid Privacy Group, Attention: NextRoll Data Protection Officer, 1050 Page Street, San Francisco, CA 94117, USA.
           - **Purpose:** personalised ads on other websites and in social networks (retargeting), and measuring their success.
           - **Data processed:** pseudonymous cookie identifiers, pages visited, time, IP address, browser and device, and ads shown to you or clicked by you.
-          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
+          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
           - **Transfers to third countries:** the data is transferred to NextRoll in the USA. According to the provider, the transfer relies on the European Commission's standard contractual clauses. For Türkiye, Art. 9 KVKK applies.
           - **Retention:** the cookies expire 13 months after your device last accessed a website that uses AdRoll. According to NextRoll, data linked to the identifiers is deleted after 12 months.
           - **Opt-out and privacy:** [NextRoll privacy policy with opt-out](https://www.nextroll.com/privacy).
@@ -349,7 +349,7 @@ translations:
           - **Provider:** Taboola, Inc., 16 Madison Square West, New York, NY 10010, USA.
           - **Purpose:** recommendations and ads on news and content sites of other publishers, and measuring their success.
           - **Data processed:** a pseudonymous user identifier, pages visited, referring page, time, IP address, browser and device, and interactions with recommendations.
-          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
+          - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
           - **Transfers to third countries:** the data is transferred to Taboola in the USA. Taboola states that it is certified under the EU-US Data Privacy Framework and uses standard contractual clauses for further transfers. For Türkiye, Art. 9 KVKK applies.
           - **Retention:** the cookies expire after the periods in the table. Taboola keeps the data under its own rules.
           - **Opt-out and privacy:** [Taboola privacy policy](https://www.taboola.com/policies/privacy-policy), [Taboola cookie policy](https://www.taboola.com/policies/cookie-policy).

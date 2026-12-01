@@ -1634,6 +1634,10 @@ html.js .site-nav:not([data-open]) {
 }
 
 .feature-title a {
+  /* A standalone link: the full hit area even when the title is one short line. */
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--hit);
   color: var(--c-ink);
   text-decoration: none;
 }
@@ -2943,7 +2947,8 @@ html[data-consent-shown] .consent {
 
 /* An e-mail address is one long word: at 200 % text it may break inside the line, never past it. */
 .footer-link {
-  min-inline-size: 0;
+  /* Short links ("Impressum") keep the full hit width; long ones may still shrink to the line. */
+  min-inline-size: var(--hit);
   max-inline-size: 100%;
 }
 

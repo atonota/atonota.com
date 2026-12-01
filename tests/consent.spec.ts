@@ -16,7 +16,7 @@ const LABELS = {
 } as const;
 
 const banner = (page: Page) => page.locator('#consent');
-const settled = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+const settled = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
 const stored = (page: Page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), CONSENT_KEY);
 
 test('a first visit shows the banner as a labelled region in every language; a returning visitor does not see it', async ({ page }) => {

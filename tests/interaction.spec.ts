@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { site } from '../src/site.config.mjs';
-import { HEADER_NAV } from '../src/lib/registry.mjs';
+import { HEADER_NAV, registryLabel } from '../src/lib/registry.mjs';
 import { PAGES, SAMPLE_PAGES, focusIndicatorProblem, focusShown, label, open, tabKeys } from './helpers';
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
@@ -127,7 +127,10 @@ test.describe('menu disclosure at 320', () => {
     await expect(page.locator('.nav-toggle')).toBeHidden();
     await expect(page.locator('.theme-toggle')).toBeHidden();
     await expect(page.locator('#site-nav')).toBeVisible();
-    for (const name of ['About us', 'Investment approach', 'How we support', 'Leadership and board', 'Portfolio', 'Investor relations', 'Reports and publications', 'Financial calendar', 'News and press', 'Careers']) {
+    // Every page of the header registry, by its English label.
+    const names = HEADER_NAV.flatMap((n: any) => (n.type === 'dropdown' ? n.pages : [n.page])).map((id: string) => registryLabel(id, 'en-GB'));
+    expect(names.length).toBeGreaterThanOrEqual(10);
+    for (const name of names) {
       await expect(page.locator('#site-nav').getByRole('link', { name, exact: true }).first()).toBeVisible();
     }
     await context.close();
@@ -185,6 +188,8 @@ test.describe('theme button', () => {
   test('cycles auto, light and dark; its name says the next state; the choice is kept', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await open(page, 'de');
+    // When the navigation does not fit on one row, the theme button sits in the menu.
+    if (await page.locator('.nav-toggle').isVisible()) await page.locator('.nav-toggle').click();
     const button = page.locator('.theme-toggle');
     await expect(button).toBeVisible();
     await expect(button).toHaveAccessibleName('Helles Design');
@@ -198,6 +203,7 @@ test.describe('theme button', () => {
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(rgb(site.themeColor.dark));
     await page.reload();
     await expect(html(page)).toHaveAttribute('data-theme', 'dark');
+    if (await page.locator('.nav-toggle').isVisible()) await page.locator('.nav-toggle').click();
     await button.click();
     await expect(html(page)).not.toHaveAttribute('data-theme', /.*/);
     expect(await page.evaluate(() => localStorage.getItem('atonota-theme'))).toBeNull();

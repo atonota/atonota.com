@@ -155,7 +155,7 @@ translations:
 
           When you open a page, GitHub processes the data that is technically necessary. This includes your IP address, the date and time, the address requested and details of your browser and operating system. According to GitHub, it logs the IP address for security purposes, even if you have no GitHub account. We have no access to these logs.
 
-          The legal basis is our legitimate interest in delivering the website securely and reliably (Art. 6(1)(f) GDPR, Art. 5(2)(f) KVKK). How long GitHub keeps the data and how it protects it is described in [GitHub's privacy statement]({{github_privacy}}).
+          The legal basis is our legitimate interest in delivering the website securely and reliably (Art. 6(1)⁠(f) GDPR, Art. 5(2)⁠(f) KVKK). How long GitHub keeps the data and how it protects it is described in [GitHub's privacy statement]({{github_privacy}}).
       storage:
         title: Settings in local storage
         text: Two entries in your browser's local storage (localStorage), no cookies.
@@ -170,7 +170,7 @@ translations:
         md: |
           We do not count visits and we build no usage profiles. There are no tracking pixels, no embedded videos, maps or social media buttons, and no fonts from third-party servers.
 
-          The two settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)(f) GDPR.
+          The two settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)⁠(f) GDPR.
 
           Should we use analytics or marketing services in future, we will do so only with your consent. Our [cookie policy](/~page/cookies) explains which services are planned and how you can change your choice at any time.
       forms:
@@ -184,7 +184,7 @@ translations:
 
           We will then process the details you enter. These are your name, your email address, your message and, if you wish, your organisation. We use them only to answer your enquiry.
 
-          The legal basis is Art. 6(1)(b) GDPR where your enquiry concerns a contract, and otherwise our legitimate interest in replying under Art. 6(1)(f) GDPR. Under the KVKK we rely on Art. 5(2)(c) and (f).
+          The legal basis is Art. 6(1)⁠(b) GDPR where your enquiry concerns a contract, and otherwise our legitimate interest in replying under Art. 6(1)⁠(f) GDPR. Under the KVKK we rely on Art. 5(2)⁠(c) and (f).
 
           We delete the details once your matter is settled, no later than six months after our last message. Statutory retention duties take precedence. Before a form goes live, we will add to this notice the technical service provider that delivers the messages.
       email:
@@ -196,7 +196,7 @@ translations:
       applications:
         title: Applications
         md: |
-          We use applications sent by email or through the application form only for the selection process. The legal basis is Art. 6(1)(b) GDPR, because the processing serves steps prior to an employment relationship. Under the KVKK we rely on Art. 5(2)(c).
+          We use applications sent by email or through the application form only for the selection process. The legal basis is Art. 6(1)⁠(b) GDPR, because the processing serves steps prior to an employment relationship. Under the KVKK we rely on Art. 5(2)⁠(c).
 
           Only the people involved in the selection have access. If we decline your application, we delete your documents six months after our decision. This period allows us to respond to possible claims under the German General Equal Treatment Act (AGG). If you would like to join our talent pool, we will ask for your consent separately.
       rights:
@@ -205,13 +205,13 @@ translations:
         caption: Data subject rights and their legal basis
         head: ["Right", "GDPR", "KVKK"]
         rows:
-          - ["Access to your data", "Art. 15", "Art. 11(1)(a), (b), (c) and (ç)"]
-          - ["Rectification", "Art. 16", "Art. 11(1)(d)"]
-          - ["Erasure", "Art. 17", "Art. 11(1)(e) together with Art. 7"]
+          - ["Access to your data", "Art. 15", "Art. 11(1)⁠(a), (b), (c) and (ç)"]
+          - ["Rectification", "Art. 16", "Art. 11(1)⁠(d)"]
+          - ["Erasure", "Art. 17", "Art. 11(1)⁠(e) together with Art. 7"]
           - ["Restriction of processing", "Art. 18", "no separate provision"]
-          - ["Notification of recipients", "Art. 19", "Art. 11(1)(f)"]
+          - ["Notification of recipients", "Art. 19", "Art. 11(1)⁠(f)"]
           - ["Data portability", "Art. 20", "no separate provision"]
-          - ["Objection", "Art. 21", "Art. 11(1)(g), against results of solely automated analysis"]
+          - ["Objection", "Art. 21", "Art. 11(1)⁠(g), against results of solely automated analysis"]
           - ["Compensation", "Art. 82", "Art. 11(1)(ğ)"]
         note: You may withdraw any consent you have given at any time with effect for the future (Art. 7(3) GDPR).
       exercise:

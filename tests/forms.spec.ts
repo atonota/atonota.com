@@ -86,7 +86,7 @@ test.describe('contact form', () => {
     await page.fill('#form-contact-email', 'ayse@example.com');
     await page.fill('#form-contact-message', 'Merhaba');
     await page.check('#form-contact-privacy');
-    await page.getByRole('button', { name: 'Mesajı gönderin' }).click();
+    await page.getByRole('button', { name: 'Mesajı gönder' }).click();
     await expect(page.locator('#form-contact-venture')).toHaveAttribute('aria-invalid', 'true');
     await expect(page).toHaveURL(/\/tr\/iletisim\?intent=founder$/);
   });
@@ -134,6 +134,8 @@ test('form fields have their own surface in light and dark, with a 3:1 border', 
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await open(page, 'de/kontakt');
+    // Surfaces change with a short transition; read them settled (scroll-driven ones never finish).
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
     const c = await page.evaluate(() => {
       const probe = (css: string) => {
         const el = document.createElement('div');
@@ -154,6 +156,7 @@ test('form fields have their own surface in light and dark, with a 3:1 border', 
         textarea: bg('#form-contact form textarea, #form-contact textarea'),
         check: bg('#form-contact input[type="checkbox"]'),
         combo: bg('#form-contact [role="combobox"]'),
+        comboFilled: document.querySelector('#form-contact [role="combobox"]')!.parentElement!.hasAttribute('data-filled'),
         filled: probe('var(--c-field-filled)'),
         border: border('#form-contact-name'),
         checkBorder: border('#form-contact input[type="checkbox"]'),
@@ -164,8 +167,8 @@ test('form fields have their own surface in light and dark, with a 3:1 border', 
       expect(c[key], `${scheme} ${key}`).not.toBe(c.page);
       expect(c[key], `${scheme} ${key}`).not.toBe(c.card);
     }
-    // The topic already has a value, so it shows the filled surface.
-    expect(c.combo, `${scheme} combobox`).toBe(c.filled);
+    // The dropdown shows the filled surface once a choice is made, the empty one before.
+    expect(c.combo, `${scheme} combobox`).toBe(c.comboFilled ? c.filled : c.field);
     expect(new Set([c.field, ...c.states]).size, `${scheme}: every state has its own surface`).toBe(6);
     for (const s of c.states) expect([c.page, c.card]).not.toContain(s);
     const lum = (rgb: string) => {
