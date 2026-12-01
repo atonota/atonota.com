@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import type { AstroIntegration } from 'astro';
 import { fillTokens } from '../loaders/yaml-records.mjs';
-import { allRoutes } from '../lib/site-data.mjs';
+import { allRoutes, COLLECTIONS } from '../lib/site-data.mjs';
 
-const COLLECTIONS = ['pages', 'products', 'services', 'solutions', 'customer_stories', 'resources', 'jobs'];
+// The collection list comes from site-data.mjs, so the sitemap check follows the real content folders.
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const attr = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 

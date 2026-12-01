@@ -97,7 +97,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <dl class="stats">
               {s.items.map((item: any) => (
                 <div class="stat">
@@ -117,7 +117,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <PortfolioShowcase ctx={ctx} head={head} next={s.next} where={where} />
           </div>
         </section>
@@ -128,7 +128,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <ul class={s.type === 'bento' ? 'bento' : 'pillars'} role="list">
               {s.items.map((item: any, i: number) => (
                 <li class={`pillar${item.photo ? ' pillar-photo' : ''}`}>
@@ -148,7 +148,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <ul class="icon-list" role="list">
               {s.items.map((item: any) => (
                 <li>
@@ -169,7 +169,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <ol class="steps">
               {s.items.map((item: any) => (
                 <li>
@@ -187,7 +187,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <ol class="timeline">
               {s.items.map((item: any) => (
                 <li>
@@ -209,7 +209,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             {groups.map((g: string | null) => (
               <div class="people-group">
                 {g && head.groups?.[g] && <h3 class="group-title">{head.groups[g]}</h3>}
@@ -259,7 +259,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <ul class="quotes" role="list">
               {s.items.map((q: any) => (
                 <li>
@@ -287,7 +287,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <ul class={s.type === 'paths' ? 'paths' : 'grid'} role="list">
               {s.items.map((item: any) => {
                 const href = item.intent ? ctx.page('contact', { intent: item.intent }) : ctx.target(item.target, where);
@@ -318,7 +318,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <RecordList ctx={ctx} section={s} headingId={hid} />
           </div>
         </section>
@@ -329,7 +329,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <div class="tabs" data-tabs>
               <div class="tab-list" role="tablist" aria-labelledby={hid} hidden>
                 {s.items.map((item: any, i: number) => (
@@ -354,7 +354,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap faq-layout">
-            <Head />
+            {Head()}
             <div class="faq">
               {s.items.map((item: any) => (
                 <details>
@@ -375,7 +375,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <div class="table-wrap" role="region" aria-labelledby={hid} tabindex="0" data-scroll-box>
               <table>
                 {head.caption && <caption>{head.caption}</caption>}
@@ -401,7 +401,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <dl class="facts">
               {head.rows.map((row: string[]) => (
                 <div>
@@ -419,7 +419,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap split-head">
-            <Head />
+            {Head()}
             <ul class="allocation" role="list">
               {s.items.map((item: any) => (
                 <li style={`--share: ${item.value}%`}>
@@ -456,17 +456,17 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             {upcoming.length > 0 && (
               <div class="event-group">
                 <h3 class="group-title">{ctx.t('calendar.upcoming')}</h3>
-                <ol class="events">{upcoming.map((e: any) => <Row e={e} />)}</ol>
+                <ol class="events">{upcoming.map((e: any) => Row({ e }))}</ol>
               </div>
             )}
             {past.length > 0 && (
               <div class="event-group">
                 <h3 class="group-title">{ctx.t('calendar.past')}</h3>
-                <ol class="events events-past">{past.map((e: any) => <Row e={e} />)}</ol>
+                <ol class="events events-past">{past.map((e: any) => Row({ e }))}</ol>
               </div>
             )}
           </div>
@@ -478,7 +478,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <ul class="logos" role="list">
               {s.items.map((name: string, i: number) => (
                 <li class={`logo logo-${(i % 4) + 1}`}>{name}</li>
@@ -493,7 +493,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
-            <Head />
+            {Head()}
             <ul class="grid" role="list">
               {s.items.map((o: any) => (
                 <li class="office">
