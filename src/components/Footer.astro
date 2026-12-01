@@ -34,8 +34,8 @@ const portfolio = ctx.records.portfolio.filter((p: any) => p.translations[locale
         <address class="footer-company">
           {company.legal_company_name && <span>{company.legal_company_name}</span>}
           {company.registered_address && <span>{company.registered_address}</span>}
-          {channels.email && <a class="footer-link" href={`mailto:${channels.email}`}><Icon name="mail" />{channels.email}</a>}
-          {channels.phone && <a class="footer-link" href={`tel:${channels.phone.replace(/\s+/g, '')}`}><Icon name="phone" />{channels.phone}</a>}
+          {channels.email && <a class="footer-link" href={`mailto:${channels.email}`}><Icon name="mail" /><span class="footer-link-text">{channels.email}</span></a>}
+          {channels.phone && <a class="footer-link" href={`tel:${channels.phone.replace(/\s+/g, '')}`}><Icon name="phone" /><span class="footer-link-text">{channels.phone}</span></a>}
         </address>
       </div>
       <nav class="footer-nav" aria-label={ctx.t('meta.footerNav')}>

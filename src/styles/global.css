@@ -275,9 +275,21 @@ textarea {
 
 /* ---------- Layout ---------- */
 
+/* Every grid and flex child may shrink below its longest word (zero specificity, so explicit
+   minimums win): at 320 px with 200 % text a long word wraps or hyphenates inside its box
+   instead of pushing the page sideways. Tables keep their own sizing and scroll in their box. */
+:where(body *:not(table, thead, tbody, tfoot, tr, th, td, caption)) {
+  min-inline-size: 0;
+}
+
+/* Children of start-aligned grids size to their content: they never grow past their column. */
+:where(.news-copy, .event-date, .event-body, .cta) > * {
+  max-inline-size: 100%;
+}
+
 /* Grid and flex children may shrink below their longest word, so a long German word or a large
    text size wraps inside its box instead of pushing the page sideways. */
-:where(.grid, .pillars, .bento, .icon-list, .icon-list > li, .steps, .timeline > li, .people, .person, .quotes, .paths, .stats, .stat, .facts, .facts > div, .allocation > li, .events, .event, .logos, .split, .statement, .showcase, .venture, .venture-text, .venture-facts, .venture-facts > div, .hero-inner, .hero-copy, .hero-facts, .hero-facts > div, .head-facts, .head-facts > div, .actions, .card, .card-meta, .feature-story, .feature-text, .news-items > li, .news-item, .news-copy, .article-layout, .form-layout, .form, .field, .choices, .footer-grid, .footer-nav, .footer-brand, .sitemap-grid, .sitemap-group, .sitemap-group-head, .section-head, .cta, .consent-inner, .consent-actions, .switch, .switch-text, .tab-list, .faq-layout, .split-head, .detail-meta, .link-row, .chips) > * {
+:where(.grid, .pillars, .bento, .icon-list, .icon-list > li, .steps, .timeline, .timeline > li, .people, .person, .quotes, .paths, .paths > li, .stats, .stat, .facts, .facts > div, .allocation > li, .events, .event, .logos, .split, .statement, .showcase, .venture, .venture-text, .venture-facts, .venture-facts > div, .hero-inner, .hero-copy, .hero-facts, .hero-facts > div, .head-facts, .head-facts > div, .actions, .card, .card-meta, .feature-story, .feature-text, .news-items > li, .news-item, .news-copy, .article-layout, .form-layout, .form, .field, .choices, .footer-grid, .footer-nav, .footer-brand, .sitemap-grid, .sitemap-group, .sitemap-group-head, .section-head, .cta, .consent-inner, .consent-actions, .switch, .switch-text, .tab-list, .faq-layout, .split-head, .detail-meta, .link-row, .chips) > * {
   min-width: 0;
 }
 
@@ -393,7 +405,8 @@ main:focus {
   justify-content: center;
   gap: var(--sp-2);
   min-height: var(--hit);
-  padding: var(--sp-2) var(--sp-5);
+  /* Side padding gives way on a narrow screen with large text, so a button never pushes the page sideways. */
+  padding: var(--sp-2) min(var(--sp-5), 5vw);
   border: var(--line-w) solid transparent;
   border-radius: var(--r-sm);
   font-weight: var(--fw-medium);
@@ -1817,6 +1830,8 @@ td {
   text-align: start;
   vertical-align: top;
   word-break: normal;
+  /* Cookie names and hosts stay whole: a too-wide table scrolls inside its own box instead. */
+  overflow-wrap: normal;
 }
 
 thead th {
@@ -2845,6 +2860,22 @@ html[data-consent-shown] .consent {
   min-height: var(--hit);
   color: var(--c-on-inverse-2);
   text-decoration: none;
+}
+
+/* An e-mail address is one long word: at 200 % text it may break inside the line, never past it. */
+.footer-link {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.footer-link-text {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+/* Icon first, then text: here the text column is the one that may shrink. */
+html.no-hyphenation .footer-company .footer-link {
+  grid-template-columns: max-content minmax(0, max-content);
 }
 
 .footer-link:hover {

@@ -119,14 +119,18 @@ const policy = ctx.page('cookies');
         btn('settings').focus();
       }
     });
-    var opener = document.querySelector('button[data-consent-open]');
-    if (opener) {
+    // The banner comes first in the document, so the footer button exists only once parsing is done.
+    var wire = function () {
+      var opener = document.querySelector('button[data-consent-open]');
+      if (!opener) return;
       opener.hidden = false;
       opener.addEventListener('click', function () {
         show();
         btn('accept').focus();
       });
-    }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+    else wire();
     publish(state);
     if (!state) show();
   })();
