@@ -82,6 +82,14 @@ const policy = ctx.page('cookies');
     var settings = box.querySelector('#consent-settings');
     var btn = function (name) { return box.querySelector('[data-consent-action="' + name + '"]'); };
     var toggles = { analytics: box.querySelector('[data-category="analytics"]'), marketing: box.querySelector('[data-category="marketing"]') };
+    // The banner may take at most --consent-max; the action row always keeps its full height, and
+    // the text part gets what is left ("chrome" = everything in the banner except the text part).
+    var body = box.querySelector('.consent-body');
+    var fitBody = function () {
+      if (box.hidden || !body) return;
+      d.style.setProperty('--consent-chrome', (box.offsetHeight - body.offsetHeight) + 'px');
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(fitBody).observe(box);
     var showToken = 0;
     var show = function () {
       toggles.analytics.checked = !!(state && state.analytics);
@@ -117,8 +125,9 @@ const policy = ctx.page('cookies');
       btn('settings').setAttribute('aria-expanded', open ? 'true' : 'false');
       btn('save').hidden = !open;
     });
-    box.addEventListener('keydown', function (e) {
-      // Escape closes the settings panel only; the decision itself stays with the visitor.
+    // Escape closes the settings panel only; the decision itself stays with the visitor. It listens
+    // on the document: Safari does not focus a button on click, so focus may be outside the banner.
+    document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !settings.hidden) {
         settings.hidden = true;
         btn('save').hidden = true;

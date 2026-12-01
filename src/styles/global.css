@@ -2726,7 +2726,6 @@ tbody th {
   display: flex;
   flex-direction: column;
   min-height: var(--consent-min);
-  max-height: var(--consent-max);
   overflow: hidden;
   background: var(--c-inverse);
   color: var(--c-on-inverse);
@@ -2759,6 +2758,8 @@ html[data-consent-shown] .consent {
 /* Heading, text, policy link and the category switches scroll inside the banner. */
 .consent-body {
   min-height: 0;
+  /* The banner stays within --consent-max; with very large text the buttons win and the text part shrinks. */
+  max-height: max(0px, calc(var(--consent-max) - var(--consent-chrome, 10rem)));
   overflow-y: auto;
   overscroll-behavior: contain;
   display: grid;
@@ -2809,13 +2810,19 @@ html[data-consent-shown] .consent {
 
 .consent-actions {
   display: grid;
-  /* Accept and reject side by side with equal weight; settings below them on a narrow screen. */
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Accept and reject side by side with equal weight (at most two columns); settings below them.
+     When a button would not fit half the row (very large text), every button takes a full row. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 40%)), 1fr));
   gap: var(--sp-2) var(--sp-3);
 }
 
 .consent-actions .btn-consent-quiet {
   grid-column: 1 / -1;
+}
+
+/* With the settings open, "Settings" and "Save selection" share a row. */
+.consent-actions:has([data-consent-action="save"]:not([hidden])) .btn-consent-quiet {
+  grid-column: auto;
 }
 
 /* Accept and reject carry exactly the same weight (GDPR, EDPB guidance). */
