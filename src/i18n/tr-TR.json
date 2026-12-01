@@ -120,7 +120,7 @@
     "facts": "Kısaca",
     "tableCaption": "Açık pozisyonların ekibi, yeri ve çalışma şekli",
     "level": "Seviye",
-    "filterLevel": "Seviyeye göre süzün",
+    "filterLevel": "Seviyeye göre süz",
     "levels": {
       "junior": "Junior",
       "mid": "Mid-Level",
@@ -151,17 +151,17 @@
       "news": {
         "title": "Bu haberle ilgili sorunuz mu var?",
         "text": "Basın ekibimiz sorularınızı yanıtlar. Holding ve şirketlerle görüşme de ayarlar.",
-        "button": "Basın ekibine yazın"
+        "button": "Basın ekibine yaz"
       },
       "jobs": {
         "title": "Başvuruyla ilgili sorunuz mu var?",
-        "text": "İnsan kaynakları ekibimiz pozisyon, süreç ve başlangıç hakkındaki sorularınızı yanıtlar.",
-        "button": "Soru sorun"
+        "text": "İnsan kaynakları ekibimiz pozisyon, başvuru süreci ve işe başlangıç hakkındaki sorularınızı yanıtlar.",
+        "button": "Soru sor"
       },
       "reports": {
         "title": "Bu raporla ilgili sorunuz mu var?",
-        "text": "Yatırımcı ilişkileri ekibimiz rakamları ve arka planlarını açıklar.",
-        "button": "Yatırımcı ilişkilerine yazın"
+        "text": "Yatırımcı ilişkileri ekibimiz rakamları ve ardındaki nedenleri açıklar.",
+        "button": "Yatırımcı ilişkilerine yaz"
       }
     }
   },

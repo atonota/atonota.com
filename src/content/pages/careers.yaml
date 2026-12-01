@@ -142,7 +142,7 @@ translations:
         title: Why people join us
         lead: "Some look for the fastest climb. The people who stay with us are after something else: work whose traces will still be found in ten years."
         md: |
-          {{holding}} is small, and deliberately so. A compact team at the holding is spread across Frankfurt, Istanbul and London, while 64 people work across the portfolio companies. Everyone here can see what their work is for: an investment that has been examined properly, a report investors believe, a product businesses are meant to rely on.
+          {{holding}} is small, and deliberately so. A compact team at the holding is spread across Frankfurt, Istanbul and London, while 64 people work in the portfolio companies. Everyone here can see what their work is for: an investment that has been examined properly, a report investors believe, a product businesses are meant to rely on.
 
           We expect care, curiosity and the courage to ask an awkward question. In return you get time to learn, colleagues who like to share what they know, and an employer as patient with people as it is with capital.
       benefits:
@@ -235,7 +235,7 @@ translations:
         title: İnsanlar neden bize katılıyor?
         lead: Bazıları en hızlı yükselişin peşindedir. Bizimle kalanlar ise başka bir şey arar. On yıl sonra bile izleri görülen bir işi.
         md: |
-          {{holding}} küçük bir holdingdir ve bu bilinçli bir tercihtir. Frankfurt, İstanbul ve Londra'ya dağılmış derli toplu bir ekibimiz var. Portföy şirketlerimizde ise 64 kişi çalışıyor. Burada herkes emeğinin neye yaradığını görür: titizlikle incelenmiş bir yatırıma, yatırımcıların güvendiği bir rapora, şirketlerin dayanacağı bir ürüne.
+          {{holding}} olarak küçük bir holdingiz ve bunu bilerek seçtik. Frankfurt, İstanbul ve Londra'ya dağılmış derli toplu bir ekibimiz var. Portföy şirketlerimizde ise 64 kişi çalışıyor. Burada herkes emeğinin neye yaradığını görür: titizlikle incelenmiş bir yatırıma, yatırımcıların güvendiği bir rapora, şirketlerin dayanacağı bir ürüne.
 
           Sizden özen, merak ve rahatsız edici bir soruyu sorma cesareti bekliyoruz. Karşılığında öğrenmek için zaman, bildiklerini seve seve paylaşan meslektaşlar ve sermayeye gösterdiği sabrı insanlara da gösteren bir işveren buluyorsunuz.
       benefits:

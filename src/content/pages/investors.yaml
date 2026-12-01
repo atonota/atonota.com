@@ -211,7 +211,7 @@ translations:
         title: Sermayemizin ardındaki hikâye
         lead: "{{holding}} şirketinde pay sahibi olmak, hızlı bir satışa oynanan bir bahis değildir. Avrupalı şirketlerin yirmi yıl sonra da işlerini üzerinde yürüteceği araçlara ortak olmaktır."
         md: |
-          {{holding}}, merkezi Frankfurt am Main'de bulunan, borsada işlem görmeyen bir Alman anonim şirketidir. Nama yazılı payları kurucuların, birkaç aile ofisinin ve bu fikre kendi parasıyla inanan çalışanların elindedir. Her sabah sinirli sinirli kıpırdayan bir hisse fiyatı da, yedi yıl sonra tasfiye edilmesi gereken bir fon da yoktur. Bu özgürlük, sahip olduğumuz en değerli sermayedir.
+          {{holding}}, merkezi Frankfurt am Main'de bulunan, borsada işlem görmeyen bir Alman anonim şirketidir. Nama yazılı payları kurucuların, birkaç aile ofisinin ve bu fikre kendi parasıyla inanan çalışanların elindedir. Her sabah sinirli sinirli kıpırdayan bir hisse fiyatı da, yedi yıl sonra tasfiye edilmesi gereken bir fon da yoktur. Bu özgürlük, en değerli sermayemizdir.
 
           Bu özgürlükle, kilit ile anahtar gibi birbirini tamamlayan iki şirkete ortak olduk. {{corecore}}, Frappe üzerinde açık bir SaaS SDK ve headless panel geliştiriyor, her müşteriye kendi veri tabanını verecek biçimde kuruluyor. {{idpass}} ise içeriye yalnızca doğru kişilerin girmesini, onların da ancak izin verilen yere kadar ilerlemesini sağlıyor. Paramız iki şirkette de aynı üçgeni besliyor: ürünü, onu inşa eden ekibi ve ürünün kendini kanıtlaması gereken pazarları.
 

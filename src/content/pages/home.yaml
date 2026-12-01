@@ -391,7 +391,7 @@ translations:
         text: Hep aynı muhatap, uzmanlardan oluşan bir ağ ve düzenli strateji günleri. Danışma kurulunda otururuz, direksiyonda değil.
       ceo-quote:
         label: İcra kurulu başkanından
-        quote: "{{holding}} şirketini kurduk, çünkü iyi yazılım nadiren fikir eksikliğinden, çoğu zaman sabırsızlıktan batar. Bizim katkımız zaman satın almak: yirmi yıl sonra da yük taşıyacak bir temel için zaman."
+        quote: "{{holding}} şirketini kurduk, çünkü iyi yazılım nadiren fikir eksikliğinden, çoğunlukla sabırsızlıktan batar. Bizim katkımız zaman satın almak: yirmi yıl sonra da yük taşıyacak bir temel için zaman."
         role: İcra Kurulu Başkanı, {{holding}}
       milestones:
         title: Kilometre taşları
@@ -435,5 +435,5 @@ translations:
         text: Duyurular, raporlar ve portföyümüzden gelişmeler.
       cta:
         title: Planınızı konuşalım
-        text: Yatırım, iş ortaklığı ya da basın talebi, önce sizi dinleriz.
+        text: Konu ister yatırım, ister iş ortaklığı, ister basın talebi olsun, önce sizi dinleriz.
         button: Bize ulaşın

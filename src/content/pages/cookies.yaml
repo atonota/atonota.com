@@ -253,7 +253,7 @@ translations:
         title: Yandex Metrica
         md: |
           - **Provider:** Yandex LLC, 16 Lva Tolstogo St., Moscow 119021, Russia.
-          - **Purpose:** audience measurement. We would see which pages are opened how often, where visitors come from and how they move through the pages.
+          - **Purpose:** audience measurement. We would see how often each page is opened, where visitors come from and how they move through the pages.
           - **Data processed:** a pseudonymous browser identifier, IP address, pages visited, referring page, device, browser, screen size, time on page, clicks and scrolling.
           - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
           - **Transfers to third countries:** the data is processed in Russia. There is no adequacy decision of the European Commission for Russia. An equivalent level of protection is not ensured, and in particular public authorities may access the data without effective remedies being available to you. The transfer would therefore rest solely on your explicit consent under Art. 49(1)⁠(a) GDPR. Whether Art. 9 KVKK permits such a transfer is being settled in the current legal review.
@@ -416,7 +416,7 @@ translations:
       withdraw:
         title: Onayınızı değiştirme ya da geri alma
         md: |
-          Onayınızı ileriye dönük olarak her zaman değiştirebilir ya da geri alabilirsiniz. Bunun için her sayfanın alt bölümündeki "“Çerez tercihleri”" bağlantısını seçin. Onayı geri almak, onay vermek kadar kolaydır. Geri almadan önce yapılan işleme hukuka uygun kalır.
+          Onayınızı ileriye dönük olarak her zaman değiştirebilir ya da geri alabilirsiniz. Bunun için her sayfanın alt bölümündeki “Çerez tercihleri” bağlantısını seçin. Onayı geri almak, onay vermek kadar kolaydır. Geri almadan önce yapılan işleme hukuka uygun kalır.
 
           Onayınızı geri aldığınızda site ilgili hizmetleri artık yüklemez. Daha önce konmuş çerezleri tarayıcınızdan silebilirsiniz. Birçok sağlayıcı ayrıca kendi itiraz yolunu sunar. Bu yolları her hizmetin altında belirtiriz. Bütün sağlayıcıları kapsayan bir özeti [youronlinechoices.eu](https://www.youronlinechoices.eu) adresinde bulabilirsiniz.
       basis:
@@ -492,7 +492,7 @@ translations:
           - **İşlenen veriler:** Takma adlı kimlikler, açılan sayfalar, zaman, IP adresi, tarayıcı ve cihaz ile size gösterilen ya da tıkladığınız reklamlar.
           - **Hukuki dayanak:** TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınız. Türkiye'de KVKK 5. madde 1. fıkra uyarınca açık rızanız.
           - **Yurt dışına aktarım:** Criteo verileri ağırlıklı olarak AB içinde işler. Criteo'nun açıklamasına göre AB dışındaki grup şirketlerine aktarım standart sözleşme hükümlerine dayanır. Türkiye için KVKK 9. madde geçerlidir.
-          - "**Saklama süresi:** Criteo'nun açıklamasına göre veriler toplandıkları tarihten itibaren 13 ay saklanır. Sonra silinir ya da toplu hâle getirilir."
+          - **Saklama süresi:** Criteo'nun açıklamasına göre veriler toplandıkları tarihten itibaren 13 ay saklanır. Sonra silinir ya da toplu hâle getirilir.
           - **İtiraz ve gizlilik:** [Criteo gizlilik bilgileri ve itiraz yolu](https://www.criteo.com/privacy/).
       criteo-cookies:
         title: Criteo çerezleri

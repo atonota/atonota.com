@@ -392,7 +392,7 @@ translations:
       sector-vertical:
         title: Dikey SaaS
         md: |
-          **Mittelstand için dikey SaaS**, yani Almanya'nın omurgasını oluşturan orta ölçekli şirketlere yönelik yazılım, bir sektörün sorunlarını genel amaçlı bir yazılımın asla inemeyeceği derinlikte çözer. Örneğin zanaat, lojistik, gıda ve sağlık yönetimi.
+          **Mittelstand için dikey SaaS**, yani Almanya'nın omurgasını oluşturan orta ölçekli şirketlere yönelik yazılım, bir sektörün sorunlarını genel amaçlı bir ürünün asla inemeyeceği derinlikte çözer. Zanaat, lojistik, gıda ve sağlık yönetimi bu tür sektörlere örnektir.
 
           İlk örnek kendi çatımız altında şekilleniyor: Türkiye için bir insan kaynakları yazılımı olan HRMS TR, {{corecore}} üzerinde geliştirilen ilk uygulama. Hâlâ geliştirme aşamasında.
 

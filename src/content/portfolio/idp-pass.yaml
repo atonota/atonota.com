@@ -45,13 +45,13 @@ translations:
 
       {{idpass}} ist ein Anmeldeprodukt auf Basis von Keycloak und spricht OIDC, den gängigen Standard, mit dem Anwendungen eine Anmeldung prüfen. Es soll Zugang ohne Passwort ermöglichen, bei heiklen Schritten eine zusätzliche Bestätigung verlangen und B2B-SaaS-Anbietern erlauben, dass ein Kundenunternehmen die Anmeldung seiner Leute selbst vorgibt. Eine E-Mail-Adresse allein verknüpft dabei nie zwei Konten.
 
-      Das Produkt hat zwei Hälften. Keycloak verantwortet Anmeldung, Verfahren und Sitzungen. Ein Frappe-Teil entscheidet über Mitgliedschaften und darüber, wer was tun darf, denn Anmelden ist noch keine Erlaubnis zu handeln. Dieser Frappe-Teil wird mit dem SDK von {{corecore}} fertiggestellt. Die Anmeldemasken entstehen mit Keycloakify, sehen also nicht nach Keycloak aus, während Keycloak im Hintergrund weiter die Sicherheitsabläufe steuert. Der eigene Code steht unter der MIT-Lizenz.
+      Das Produkt hat zwei Hälften. Keycloak verantwortet Anmeldung, Verfahren und Sitzungen. Ein Frappe-Teil entscheidet über Mitgliedschaften und darüber, wer was tun darf, denn Anmelden ist noch keine Erlaubnis zu handeln. Dieser Frappe-Teil wird mit dem SDK von {{corecore}} fertiggestellt. Die Anmeldemasken entstehen mit Keycloakify und sehen deshalb nicht nach Keycloak aus. Im Hintergrund steuert Keycloak trotzdem weiter die Sicherheitsabläufe. Der eigene Code steht unter der MIT-Lizenz.
 
       ### Wofür das Kapital von {{holding}} arbeitet
 
       Im November 2026 hat sich {{holding}} mit 51 Prozent beteiligt und 7 Mio. Euro zugesagt. Die Hälfte fließt ins Produkt. 20 Prozent sind für Sicherheitszertifizierungen und unabhängige Prüfungen reserviert, weil man einer Anmeldung erst glaubt, wenn andere sie angegriffen haben. 20 Prozent gehen ins Team, 10 Prozent in den Markt.
 
-      {{idpass}} ist die voreingestellte Anmeldung von {{corecore}}: Was das eine baut, schützt das andere. Das Produkt ist noch im Aufbau und nicht live. Tarife und Preise stehen noch nicht fest, und wir sagen das lieber offen, als eine fertige Tür zu versprechen, deren Schloss noch geprüft wird.
+      {{idpass}} ist die voreingestellte Anmeldung von {{corecore}}: Was das eine baut, schützt das andere. Das Produkt ist im Aufbau und nicht live. Tarife und Preise stehen noch nicht fest, und wir sagen das lieber offen, als eine fertige Tür zu versprechen, deren Schloss noch geprüft wird.
     thesis:
       - title: Sicherheit beginnt an der Tür
         text: Jede Geschäftsanwendung steht und fällt mit der Anmeldung. Wer hier spart, bezahlt später mit Vertrauen, und das ist die teuerste Währung, die ein Softwarehaus kennt.
@@ -187,7 +187,7 @@ translations:
 
       {{idpass}}, Keycloak tabanlı bir giriş ürünüdür. Uygulamaların girişi doğrulamak için kullandığı yaygın standart olan OIDC'yi kullanır. Parolasız erişim sunmak ve hassas adımlardan önce ek bir doğrulama istemek için tasarlandı. B2B SaaS sağlayıcılarında her müşteri şirket, kendi çalışanlarının nasıl giriş yapacağını kendisi belirleyebilir. Bir e-posta adresi tek başına iki hesabı asla birbirine bağlamaz.
 
-      Ürünün iki yarısı vardır. Girişi, giriş yöntemlerini ve oturumları Keycloak yönetir. Frappe tarafı ise üyeliklere ve kimin neyi yapabileceğine karar verir, çünkü giriş yapmak işlem yapma yetkisi değildir. Bu Frappe tarafı {{corecore}} SDK'sı ile tamamlanacak. Giriş ekranları Keycloakify ile yazılıyor. Bu yüzden ekranlar Keycloak'a benzemiyor, güvenlik akışlarını ise arka planda yine Keycloak koruyor. Şirketin kendi kodu MIT lisanslıdır.
+      Ürünün iki yarısı vardır. Girişi, giriş yöntemlerini ve oturumları Keycloak yönetir. Frappe tarafı ise üyeliklere ve kimin neyi yapabileceğine karar verir, çünkü giriş yapmak işlem yapma yetkisi değildir. Bu yarı, {{corecore}} SDK'sı ile tamamlanacak. Giriş ekranları Keycloakify ile yazılıyor. Bu yüzden ekranlar Keycloak'a benzemiyor, güvenlik akışlarını ise arka planda yine Keycloak koruyor. Şirketin kendi kodu MIT lisanslıdır.
 
       ### {{holding}} sermayesi nereye gidiyor?
 

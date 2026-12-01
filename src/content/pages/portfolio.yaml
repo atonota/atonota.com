@@ -62,7 +62,7 @@ translations:
         note: Gründungsjahre und Beteiligungsquoten sind Beispielwerte.
       capital:
         title: Wohin das zugesagte Kapital fließt
-        text: Verteilung der Zusagen von 21,5 Mio. Euro auf das Portfolio, Stand 30. September 2026 zuzüglich der im November 2026 vereinbarten Beteiligung an {{idpass}}, ungeprüft.
+        text: Verteilung der Zusagen von 21,5 Mio. Euro auf das Portfolio, Stand 30. September 2026, zuzüglich der im November 2026 vereinbarten Beteiligung an {{idpass}}, ungeprüft.
       cap-corecore:
         title: "{{corecore}}"
         text: 14,5 Mio. Euro zugesagt, Beteiligung seit März 2025
@@ -159,7 +159,7 @@ translations:
         title: Portföyümüzü nasıl kuruyoruz?
         lead: Bizim için portföy, olabildiğince çok bölmesini doldurmaya çalıştığımız bir koleksiyon rafı değildir. Her taşın ötekini taşıdığı bir kemere daha çok benzer.
         md: |
-          Az sayıda şirkete yatırım yapıyoruz ve onları birbirini güçlendirip güçlendirmediklerine bakarak seçiyoruz. {{corecore}}, iş yazılımının üzerinde yükseldiği açık temeli inşa ediyor. {{idpass}} ise bu temelin kapısını, yani girişi koruyor. Birinin inşa ettiğini öteki korur.
+          Az sayıda şirkete yatırım yapıyoruz ve onları seçerken tek bir soruya bakıyoruz: Birbirlerini güçlendiriyorlar mı? {{corecore}}, iş yazılımının üzerinde yükseldiği açık temeli inşa ediyor. {{idpass}} ise bu yapının kapısını, yani girişi koruyor. Birinin inşa ettiğini öteki korur.
 
           Bu yakınlık ne bir tesadüf ne de bir kolaylıktır. {{idpass}} ürününde bulunan bir güvenlik açığının çözümü hemen {{corecore}} ürününe de yarar. {{corecore}} müşterilerinin her biri de ciddiye alınmış bir giriş deneyimiyle karşılaşır. Yine de iki şirket bağımsız kalır. Her birinin kendi yönetimi, kendi kodu ve kendi hesabı vardır.
 

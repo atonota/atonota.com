@@ -10,7 +10,7 @@ old_slugs: { de-DE: werkstudent-finanzen, en-GB: working-student-finance, tr-TR:
 translations:
   de-DE:
     status: published
-    title: Junior Finanzanalyst als Werkstudent (m/w/d)
+    title: Junior Finanzanalyst (Werkstudent) (m/w/d)
     slug: junior-finanzanalyst-werkstudent
     summary: Sie lernen die Finanzen einer Holding von innen kennen, vom Monatsabschluss bis zum Jahresbericht. Teilzeit in Frankfurt am Main, bis 20 Stunden pro Woche.
     team_label: Finanzen
@@ -45,7 +45,7 @@ translations:
       Senden Sie Ihren Lebenslauf, eine aktuelle Immatrikulationsbescheinigung und ein paar Sätze zu Ihrer Motivation an karriere@example.com, oder nutzen Sie das Formular unten. Wir melden uns innerhalb von zehn Arbeitstagen.
   en-GB:
     status: published
-    title: Junior Finance Analyst, Working Student
+    title: Junior Finance Analyst (Working Student)
     slug: junior-finance-analyst-working-student
     summary: Learn the finances of a holding company from the inside, from month-end close to the annual report. Part-time in Frankfurt am Main, up to 20 hours a week.
     team_label: Finance

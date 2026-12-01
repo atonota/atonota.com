@@ -59,7 +59,7 @@ translations:
     status: published
     title: "{{holding}}, {{idpass}} şirketine yatırım yaparak portföyünün kapısını güvenceye alıyor"
     slug: atonota-idp-passe-yatirim-yapiyor
-    summary: "{{holding}}, Keycloak tabanlı giriş ürünü {{idpass}} şirketinin yüzde 51'ini alıyor. Holding, ürün, denetim, ekip ve pazarlar için 7 milyon avro taahhüt ediyor."
+    summary: "{{holding}}, Keycloak tabanlı giriş ürününü geliştiren {{idpass}} şirketinin yüzde 51'ini alıyor. Holding, ürün, denetim, ekip ve pazarlar için 7 milyon avro taahhüt ediyor."
     location: Frankfurt am Main
     body: |
       **Frankfurt am Main, 4 Kasım 2026.** {{holding}}, {{idpass}} şirketinin yüzde 51 payını alıyor ve şirkete 7 milyon avro taahhüt ediyor. {{idpass}}, Keycloak üzerine kurumsal yazılımlar için bir giriş ürünü geliştiriyor. Bu giriş hem güvenli hem de zahmetsiz. İkinci yatırımla birlikte bir çember de tamamlanıyor. {{idpass}}, zaten holdingin ilk portföy şirketi {{corecore}} için öngörülen giriş yöntemi.
