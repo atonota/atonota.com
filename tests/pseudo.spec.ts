@@ -26,7 +26,18 @@ for (const path of SAMPLE_PAGES) {
             const s = getComputedStyle(el);
             // Visually hidden labels (clipped to one pixel on purpose) are read by screen readers only.
             if (s.clipPath !== 'none' || el.getBoundingClientRect().width <= 1) return false;
-            return (s.overflow === 'hidden' || s.overflowX === 'hidden' || s.textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 1;
+            if (!(s.overflow === 'hidden' || s.overflowX === 'hidden' || s.textOverflow === 'ellipsis') || el.scrollWidth <= el.clientWidth + 1) return false;
+            // Clipped text, not clipped pictures: image masks overflow on purpose (scaled for the
+            // scroll parallax). A text line that reaches past the box's edges is what counts.
+            const box = el.getBoundingClientRect();
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+              if (!n.textContent?.trim()) continue;
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              for (const r of Array.from(range.getClientRects())) if (r.width > 0 && (r.right > box.right + 1 || r.left < box.left - 1)) return true;
+            }
+            return false;
           })
           .map((el) => `${el.tagName} "${(el.textContent || '').trim().slice(0, 30)}"`),
       );
