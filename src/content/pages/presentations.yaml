@@ -54,7 +54,7 @@ translations:
   en-GB:
     status: published
     title: Slides, speeches and a day in the engine room
-    summary: "{{holding}}'s company presentation, general meeting and Capital Markets Day: to read again, listen to again and prompt the next good question."
+    summary: "{{holding}}'s company presentation, general meeting and Capital Markets Day: to reread, replay and prompt the next good question."
     texts:
       decks:
         title: All presentations
@@ -110,7 +110,7 @@ translations:
 
           ### Geleceğe yönelik ifadeler
 
-          Sunumlarımız ürünler, pazarlar, değerlemeler ve finansman ihtiyacı gibi konularda geleceğe yönelik ifadeler içerir. Bu ifadeler, İcra Kurulu'nun sunum günü makul gördüğü varsayımlara dayanır. Bunlar, çoğu bizim etkimizin dışında kalan risklere ve belirsizliklere tabidir. Gerçekleşen gelişmeler önemli ölçüde farklı olabilir. Yasa gerektirmedikçe eski sunumları güncellemiyoruz.
+          Sunumlarımız ürünler, pazarlar, değerlemeler ve finansman ihtiyacı gibi konularda geleceğe yönelik ifadeler içerir. Bu ifadeler, İcra Kurulunun sunum günü makul gördüğü varsayımlara dayanır. Bunlar, çoğu bizim etkimizin dışında kalan risklere ve belirsizliklere tabidir. Gerçekleşen gelişmeler önemli ölçüde farklı olabilir. Yasa gerektirmedikçe eski sunumları güncellemiyoruz.
 
           ### Teklif değildir
 

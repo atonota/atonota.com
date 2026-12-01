@@ -171,7 +171,7 @@ translations:
       tab-technology:
         title: Technology
         md: |
-          Our portfolio companies build on open projects such as Frappe and Keycloak. We see ourselves as part of these communities, not as their silent beneficiaries: those who live off them give something back: bug reports, translations and code.
+          Our portfolio companies build on open projects such as Frappe and Keycloak. We see ourselves as part of these communities, not as their silent beneficiaries. Those who live off them give something back, in bug reports, translations and code.
 
           We work with providers of infrastructure and security testing wherever European data centres, independent testing and dependable operations matter.
       tab-research:

@@ -315,7 +315,7 @@ translations:
   tr-TR:
     status: published
     title: İyi yazılımın sağlam bir temel olması için zaman tanıyoruz
-    summary: "{{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Uzun vadeli yatırım yapar, ürün, ekip ve pazar konularında şirketlerimizin yanında çalışırız. Başarıyı yatırım turlarıyla değil, on yıllarla ölçeriz."
+    summary: "{{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Uzun vadeli yatırım yaparız. Ürün, ekip ve pazar konularında şirketlerimizin yanında çalışırız. Başarıyı yatırım turlarıyla değil, on yıllarla ölçeriz."
     texts:
       hero:
         primary: Portföyü keşfedin
@@ -391,7 +391,7 @@ translations:
         text: Hep aynı muhatap, uzmanlardan oluşan bir ağ ve düzenli strateji günleri. Danışma kurulunda otururuz, direksiyonda değil.
       ceo-quote:
         label: İcra kurulu başkanından
-        quote: "{{holding}} şirketini kurduk, çünkü iyi yazılım nadiren fikir eksikliğinden batar, çoğu zaman sabırsızlıktan batar. Bizim katkımız zaman satın almak: yirmi yıl sonra da yük taşıyacak bir temel için zaman."
+        quote: "{{holding}} şirketini kurduk, çünkü iyi yazılım nadiren fikir eksikliğinden, çoğu zaman sabırsızlıktan batar. Bizim katkımız zaman satın almak: yirmi yıl sonra da yük taşıyacak bir temel için zaman."
         role: İcra Kurulu Başkanı, {{holding}}
       milestones:
         title: Kilometre taşları
@@ -425,7 +425,7 @@ translations:
       path-press:
         title: Basın için yazıyorum
         text: Güncel duyurular, görseller ve gazeteciler için doğrudan iletişim kişileri.
-        cta: Haberleri ve basın bilgilerini görün
+        cta: Haberleri ve basın bilgilerini gör
       path-careers:
         title: Yeni bir görev arıyorum
         text: Holdingde ve portföy şirketlerimizde, Frankfurt, İstanbul ve Londra'daki açık pozisyonlar.

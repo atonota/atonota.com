@@ -51,7 +51,7 @@ translations:
 
       Im November 2026 hat sich {{holding}} mit 51 Prozent beteiligt und 7 Mio. Euro zugesagt. Die Hälfte fließt ins Produkt. 20 Prozent sind für Sicherheitszertifizierungen und unabhängige Prüfungen reserviert, weil man einer Anmeldung erst glaubt, wenn andere sie angegriffen haben. 20 Prozent gehen ins Team, 10 Prozent in den Markt.
 
-      {{idpass}} ist die voreingestellte Anmeldung von {{corecore}}, und so schließt sich ein Kreis: Was das eine baut, schützt das andere. Das Produkt ist noch im Aufbau und nicht live. Tarife und Preise stehen noch nicht fest, und wir sagen das lieber offen, als eine fertige Tür zu versprechen, deren Schloss noch geprüft wird.
+      {{idpass}} ist die voreingestellte Anmeldung von {{corecore}}: Was das eine baut, schützt das andere. Das Produkt ist noch im Aufbau und nicht live. Tarife und Preise stehen noch nicht fest, und wir sagen das lieber offen, als eine fertige Tür zu versprechen, deren Schloss noch geprüft wird.
     thesis:
       - title: Sicherheit beginnt an der Tür
         text: Jede Geschäftsanwendung steht und fällt mit der Anmeldung. Wer hier spart, bezahlt später mit Vertrauen, und das ist die teuerste Währung, die ein Softwarehaus kennt.
@@ -189,7 +189,7 @@ translations:
 
       Ürünün iki yarısı vardır. Girişi, giriş yöntemlerini ve oturumları Keycloak yönetir. Frappe tarafı ise üyeliklere ve kimin neyi yapabileceğine karar verir, çünkü giriş yapmak işlem yapma yetkisi değildir. Bu Frappe tarafı {{corecore}} SDK'sı ile tamamlanacak. Giriş ekranları Keycloakify ile yazılıyor. Bu yüzden ekranlar Keycloak'a benzemiyor, güvenlik akışlarını ise arka planda yine Keycloak koruyor. Şirketin kendi kodu MIT lisanslıdır.
 
-      ### {{holding}} sermayesi neyi finanse ediyor
+      ### {{holding}} sermayesi nereye gidiyor?
 
       {{holding}}, Kasım 2026'da yüzde 51 pay aldı ve 7 milyon avro taahhüt etti. Tutarın yarısı ürüne gidiyor. Yüzde 20'si güvenlik sertifikaları ve bağımsız denetimler için ayrıldı, çünkü bir giriş sistemine ancak başkaları onu kırmayı denedikten sonra güvenilir. Yüzde 20'si ekibe, yüzde 10'u pazara harcanıyor.
 
@@ -208,7 +208,7 @@ translations:
       fig-founded: { title: kuruluş yılı }
       alloc-product:
         title: Ürün
-        text: Parolasız erişim, adım adım doğrulama ve şirkete özel giriş kuralları
+        text: Parolasız erişim, hassas adımlarda ek doğrulama ve şirkete özel giriş kuralları
       alloc-certification:
         title: Sertifika ve denetimler
         text: Bağımsız güvenlik incelemeleri, sızma testleri ve sertifikalar

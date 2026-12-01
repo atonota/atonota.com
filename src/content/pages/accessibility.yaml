@@ -84,7 +84,7 @@ translations:
         md: |
           Based on our own assessment, this website is **partially compliant with WCAG 2.2 AA**. No independent third-party audit has yet taken place.
 
-          The pages can be read without JavaScript and used entirely with the keyboard. Keyboard focus is visible, and a skip link leads straight to the content. The layout adapts from a width of 320 CSS pixels, and text remains readable at 200 % text size. If you have set reduced motion in your system, you see no animations.
+          The pages can be read without JavaScript and used entirely with the keyboard. Keyboard focus is visible, and a skip link leads straight to the content. The layout adapts from a width of 320 CSS pixels, and text remains readable at 200% text size. If you have set reduced motion in your system, you see no animations.
       testing:
         title: How we test
         text: The checks run automatically before every release of the website.

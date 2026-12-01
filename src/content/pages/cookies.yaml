@@ -68,7 +68,7 @@ translations:
         md: |
           Für alle Dienste der Kategorien Analyse und Marketing ist Ihre Einwilligung die Rechtsgrundlage. Das Speichern und Auslesen von Informationen auf Ihrem Gerät beruht auf § 25 Abs. 1 des Telekommunikation-Digitale-Dienste-Datenschutz-Gesetzes (TDDDG, bis Mai 2024 TTDSG). Die anschließende Verarbeitung personenbezogener Daten beruht auf Art. 6 Abs. 1 lit. a DSGVO.
 
-          Für Besucherinnen und Besucher aus der Türkei gilt das Gesetz Nr. 6698 über den Schutz personenbezogener Daten (KVKK). Die Verarbeitung beruht dort auf Ihrer ausdrücklichen Einwilligung nach Art. 5 Abs. 1 KVKK. Eine Übermittlung ins Ausland richtet sich nach Art. 9 KVKK.
+          Für Besucherinnen und Besucher aus der Türkei gilt das Gesetz Nr. 6698 über den Schutz personenbezogener Daten (KVKK). Rufen Sie die Website aus der Türkei auf, beruht die Verarbeitung auf Ihrer ausdrücklichen Einwilligung nach Art. 5 Abs. 1 KVKK. Eine Übermittlung ins Ausland richtet sich nach Art. 9 KVKK.
 
           Unbedingt erforderliche Speicherungen beruhen auf § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO.
       yandex:
@@ -422,7 +422,7 @@ translations:
       basis:
         title: Hukuki dayanak
         md: |
-          Analiz ve pazarlama kategorilerindeki tüm hizmetlerin hukuki dayanağı onayınızdır. Cihazınızda bilgi saklanması ve okunması, Alman Telekomünikasyon ve Dijital Hizmetlerde Veri Koruma Kanunu (TDDDG) 25. madde 1. fıkraya dayanır. Bu kanunun Mayıs 2024'e kadarki adı TTDSG idi. Kişisel verilerin bundan sonraki işlenmesi GDPR 6. madde 1. fıkra a bendine dayanır.
+          Analiz ve pazarlama kategorilerindeki tüm hizmetlerin hukuki dayanağı onayınızdır. Cihazınızda bilgi saklanması ve okunması, Alman Telekomünikasyon ve Dijital Hizmetlerde Veri Koruma Kanunu'nun (TDDDG) 25. maddesinin 1. fıkrasına dayanır. Bu kanunun Mayıs 2024'e kadarki adı TTDSG idi. Kişisel verilerin bundan sonraki işlenmesi GDPR 6. madde 1. fıkra a bendine dayanır.
 
           Türkiye'den gelen ziyaretçiler için 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uygulanır. İşleme, KVKK 5. madde 1. fıkra uyarınca açık rızanıza dayanır. Yurt dışına aktarım KVKK 9. maddeye tabidir.
 

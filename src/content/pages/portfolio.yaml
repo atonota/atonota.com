@@ -62,7 +62,7 @@ translations:
         note: Gründungsjahre und Beteiligungsquoten sind Beispielwerte.
       capital:
         title: Wohin das zugesagte Kapital fließt
-        text: Verteilung der Zusagen von 21,5 Mio. Euro auf das Portfolio, Stand 30. September 2026, ungeprüft.
+        text: Verteilung der Zusagen von 21,5 Mio. Euro auf das Portfolio, Stand 30. September 2026 zuzüglich der im November 2026 vereinbarten Beteiligung an {{idpass}}, ungeprüft.
       cap-corecore:
         title: "{{corecore}}"
         text: 14,5 Mio. Euro zugesagt, Beteiligung seit März 2025
@@ -184,7 +184,7 @@ translations:
         note: Kuruluş yılları ve pay oranları örnek değerlerdir.
       capital:
         title: Taahhüt edilen sermaye nereye gidiyor?
-        text: 21,5 milyon avro tutarındaki taahhüdün portföye dağılımı, 30 Eylül 2026 itibarıyla, denetlenmemiş veriler.
+        text: 21,5 milyon avro tutarındaki taahhüdün portföye dağılımı. Veriler 30 Eylül 2026 tarihlidir ve denetlenmemiştir. Kasım 2026'daki {{idpass}} yatırımı da tutara dahildir.
       cap-corecore:
         title: "{{corecore}}"
         text: 14,5 milyon avro taahhüt, Mart 2025'ten beri ortaklık

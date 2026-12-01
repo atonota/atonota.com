@@ -60,7 +60,7 @@ translations:
         text: Wer führt, kontrolliert nicht sich selbst. Vorstand und Aufsichtsrat sind personell vollständig getrennt.
       pr-four-eyes:
         title: Vier Augen bei jeder Zusage
-        text: Keine Beteiligung und keine Zahlung über 250.000 avro ohne zwei Unterschriften aus dem Vorstand.
+        text: Keine Beteiligung und keine Zahlung über 250.000 Euro ohne zwei Unterschriften aus dem Vorstand.
       pr-proximity:
         title: Nah an den Unternehmen
         text: Mitglieder des Vorstands sitzen in den Beiräten der Portfoliounternehmen und kennen ihre Teams beim Namen.
@@ -169,7 +169,7 @@ translations:
           board: Supervisory board
       p-vossberg:
         role: Chief Executive Officer
-        text: Helena Vossberg earned her doctorate in computer science at TU Darmstadt and then spent twelve years building a software company for the Mittelstand. At {{holding}} she is responsible for strategy, communications and the working relationship with the supervisory board. Her most important tool, she says, is her diary, because it shows what really matters.
+        text: Helena Vossberg earned her doctorate in computer science at TU Darmstadt and then spent twelve years building a software company for Germany's mid-sized businesses, the Mittelstand. At {{holding}} she is responsible for strategy, communications and the working relationship with the supervisory board. Her most important tool, she says, is her diary, because it shows what really matters.
       p-karaaslan:
         role: Chief Investment Officer
         text: Murat Karaaslan studied mechanical engineering in Istanbul and spent fifteen years in investment banking and at a growth fund in London. He is responsible for sourcing, reviewing and supporting every investment, and sits on the advisory boards of {{corecore}} and {{idpass}}. Before he reads a valuation, he reads the changelog.
@@ -184,7 +184,7 @@ translations:
         text: Felix Brandauer practised law in Vienna and Frankfurt, specialising in open source licences and data protection. He is responsible for the holding's legal and compliance work and looks after the whistleblowing channel. The contracts he drafts are usually shorter than expected.
       p-lindqvist:
         role: Chair of the Supervisory Board
-        text: Margarethe Lindqvist teaches business information systems and has served on the supervisory boards of several technology companies. She has chaired the board since our founding and also chairs the presiding and nomination committee. Her meetings start on time and end with a list of open questions.
+        text: Margarethe Lindqvist teaches business information systems and has served on the supervisory boards of several technology companies. She has chaired the board since our founding and also chairs the nomination and remuneration committee. Her meetings start on time and end with a list of open questions.
       p-sezgin:
         role: Deputy Chair of the Supervisory Board
         text: Ahmet Sezgin founded a logistics software house in Ankara and ran it for twenty years. Today he supports young companies as a business angel. On the supervisory board he chairs the investment committee.
@@ -201,8 +201,8 @@ translations:
         head: [Committee, Chair, Members, Meetings in 2026]
         rows:
           - ["Nomination and remuneration committee", "Professor Margarethe Lindqvist", "Ahmet Sezgin, Eleanor Whitcombe", "3"]
-          - ["Audit committee", "Eleanor Whitcombe", "Prof. Dr. Margarethe Lindqvist, Jan-Hendrik Olbers", "5"]
-          - ["Investment committee", "Ahmet Sezgin", "Prof. Dr. Margarethe Lindqvist, Jan-Hendrik Olbers", "4"]
+          - ["Audit committee", "Eleanor Whitcombe", "Professor Margarethe Lindqvist, Jan-Hendrik Olbers", "5"]
+          - ["Investment committee", "Ahmet Sezgin", "Professor Margarethe Lindqvist, Jan-Hendrik Olbers", "4"]
           - ["Sustainability committee", "Jan-Hendrik Olbers", "Ahmet Sezgin, Eleanor Whitcombe", "2"]
         note: As at 30 November 2026. The full supervisory board met six times in 2026.
       chair-quote:
@@ -239,7 +239,7 @@ translations:
 
           İki kurulun arasında genişletilmiş bir yönetim ekibi yer alır. Bu ekip holdingi portföy şirketlerinin gündelik hayatına bağlar. Hukuki soruların ve kuralların işin sonunda değil, başında ele alınmasını sağlar.
       principles:
-        title: Birlikte nasıl çalışıyoruz
+        title: Birlikte nasıl çalışırız?
         text: Esas sözleşmeyi gündelik işe dönüştüren dört alışkanlık.
       pr-separation:
         title: Ayrı roller
@@ -308,7 +308,7 @@ translations:
       card-governance:
         title: Kurumsal yönetim
         text: Hukuki yapı, kurullar, komiteler, uyum ve gönüllü uyum beyanımız.
-        cta: Kurumsal yönetimi inceleyin
+        cta: Kurumsal yönetimi incele
       card-responsibility:
         title: Sorumluluk
         text: İklim, insan ve yönetim alanındaki hedeflerimiz ve ilerlemeyi nasıl raporladığımız.

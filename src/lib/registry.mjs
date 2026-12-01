@@ -21,7 +21,7 @@ export const PAGE_REGISTRY = {
   approach: { 'de-DE': ['Investmentansatz', '/investmentansatz'], 'en-GB': ['Investment approach', '/investment-approach'], 'tr-TR': ['Yatırım yaklaşımı', '/yatirim-yaklasimi'] },
   portfolio: { 'de-DE': ['Portfolio', '/portfolio'], 'en-GB': ['Portfolio', '/portfolio'], 'tr-TR': ['Portföy', '/portfoy'] },
   value_creation: { 'de-DE': ['Wie wir begleiten', '/wertschoepfung'], 'en-GB': ['How we support companies', '/how-we-support'], 'tr-TR': ['Nasıl destekliyoruz', '/nasil-destekliyoruz'] },
-  leadership: { 'de-DE': ['Vorstand und Aufsichtsrat', '/ueber-uns/fuehrung'], 'en-GB': ['Leadership and board', '/about/leadership'], 'tr-TR': ['Yönetim ve denetim kurulu', '/hakkimizda/yonetim'] },
+  leadership: { 'de-DE': ['Vorstand und Aufsichtsrat', '/ueber-uns/fuehrung'], 'en-GB': ['Leadership and board', '/about/leadership'], 'tr-TR': ['İcra ve denetim kurulu', '/hakkimizda/yonetim'] },
   governance: { 'de-DE': ['Corporate Governance', '/ueber-uns/corporate-governance'], 'en-GB': ['Corporate governance', '/about/governance'], 'tr-TR': ['Kurumsal yönetim', '/hakkimizda/kurumsal-yonetim'] },
   responsibility: { 'de-DE': ['Verantwortung', '/verantwortung'], 'en-GB': ['Responsibility', '/responsibility'], 'tr-TR': ['Sorumluluk', '/sorumluluk'] },
   investors: { 'de-DE': ['Investor Relations', '/investor-relations'], 'en-GB': ['Investor relations', '/investor-relations'], 'tr-TR': ['Yatırımcı ilişkileri', '/yatirimci-iliskileri'] },

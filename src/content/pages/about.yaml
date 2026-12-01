@@ -234,7 +234,7 @@ translations:
         text: A dedicated team brings the portfolio companies closer to customers, partners and talent in Türkiye.
       tl-idpass:
         title: Investment in {{idpass}}
-        text: We acquire 51 per cent and commit €7 million. Since then, one sister has guarded the other's front door.
+        text: We acquire 51 per cent and commit €7 million. In future, one sister is to guard the other's front door.
       values:
         title: How you will recognise us
         text: Values are easy to paint on a wall. You will recognise these five by what we do when things get uncomfortable.
@@ -267,7 +267,7 @@ translations:
       office-istanbul:
         title: Istanbul
         md: |
-          Örnek Caddesi 1, 34330 Levent, İstanbul
+          Örnek Caddesi 1, 34330 Levent, Istanbul
 
           Telephone +90 212 123 45 67
 
@@ -359,7 +359,7 @@ translations:
         text: Kendi ekibimiz, portföy şirketlerini Türkiye'deki müşterilere, iş ortaklarına ve yeteneklere yaklaştırır.
       tl-idpass:
         title: "{{idpass}} şirketine yatırım"
-        text: Yüzde 51 pay alır, 7 milyon avro taahhüt ederiz. O günden beri kardeşlerden biri ötekinin kapısını bekliyor.
+        text: Yüzde 51 pay alır, 7 milyon avro taahhüt ederiz. İleride kardeşlerden biri ötekinin kapısını bekleyecek.
       values:
         title: Bizi tanıtan değerler
         text: Değerleri duvara yazmak kolaydır. Bu beşini, işler zorlaştığında ne yaptığımıza bakarak tanırsınız.
@@ -415,7 +415,7 @@ translations:
       card-governance:
         title: Kurumsal yönetim
         text: İki kurul, açık sorumluluklar ve Alman Kurumsal Yönetim Kodu'na gönüllü bağlılık.
-        cta: Kurumsal yönetimi inceleyin
+        cta: Kurumsal yönetimi incele
       card-responsibility:
         title: Sorumluluk
         text: İklim, insan ve iyi yönetim hakkında nasıl düşündüğümüz ve bizi neyle ölçebileceğiniz.

@@ -321,7 +321,7 @@ translations:
   tr-TR:
     status: published
     title: Kurumsal yönetim
-    summary: "{{company}} şirketinin hukuki yapısı, kurulları, komiteleri ve kuralları. Ve kendimize neden yasanın istediğinden daha sıkı ölçütler koyduğumuz."
+    summary: "{{company}} şirketinin hukuki yapısı, kurulları, komiteleri ve kuralları. Kendimize neden yasanın istediğinden daha sıkı ölçütler koyduğumuzu da anlatıyoruz."
     texts:
       intro:
         title: Kendi koyduğumuz kurallar
@@ -356,7 +356,7 @@ translations:
           - **Murat Karaaslan**, yatırımlar ve portföy
           - **Charlotte Ainsworth**, finans, risk ve yatırımcı ilişkileri
 
-          İç yönerge, hangi kararların denetim kurulunun onayını gerektirdiğini belirler. 10 milyon avro ve üzerindeki her yatırım bunlardan biridir. [İcra kurulu üyelerini tanıyın](/~page/leadership)
+          İç yönerge, hangi kararların denetim kurulunun onayını gerektirdiğini belirler. 10 milyon avro ve üzerindeki her yatırım bunlardan biridir. [İcra kurulu üyeleriyle tanış](/~page/leadership)
       tab-supervisory:
         title: Denetim kurulu
         md: |
@@ -448,7 +448,7 @@ translations:
       card-reports:
         title: Raporlar ve yayınlar
         text: Faaliyet raporları, ara dönem raporları ve sürdürülebilirlik raporları PDF olarak.
-        cta: Raporları inceleyin
+        cta: Raporları incele
       card-leadership:
         title: İcra ve denetim kurulu
         text: Özgeçmişler, sorumluluklar ve komitelerin üyeleri.

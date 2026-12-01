@@ -118,7 +118,7 @@ translations:
 
           Unser Beispiel ist {{corecore}}: ein quelloffenes SaaS-SDK mit Headless Panel auf Basis von Frappe. Jeder Mandant erhält eine eigene Frappe-Site und eine eigene Datenbank. Die Server stehen bei Hetzner in Deutschland.
 
-          Wir suchen weitere Teams, die Werkzeuge für Menschen, die Geschäftssoftware entwickeln und betreiben bauen, etwa für Mandantenverwaltung, Abrechnung oder Bereitstellung.
+          Wir suchen weitere Teams, die Werkzeuge für die Entwicklung und den Betrieb von Geschäftssoftware bauen, etwa für Mandantenverwaltung, Abrechnung oder Bereitstellung.
       sector-identity:
         title: Identität
         md: |
@@ -310,7 +310,7 @@ translations:
         md: |
           İş modelimiz bilerek gösterişsizdir. Başka şirketler için açık, denetlenebilir ve Avrupa'da işletilen yazılımlar geliştiren şirketleri ararız. Çoğunluk payı ya da güçlü bir azınlık payı alırız ve sonra kalırız. Vadesi dolan bir fon da, takvime yazılmış bir satış da yoktur.
 
-          Bu, konuşmaların doğasını değiştirir. Yatırımcısının beş yıl içinde satmak zorunda olmadığını bilen kurucu, şirketini başka türlü kurar. Ancak üç yıl sonra okunacak belgelere yatırım yapar. Hiçbir müşterinin faturada görmediği güvenliğe yatırım yapar. Üretmeden önce öğrenmesi gereken insanlara yatırım yapar.
+          Bu, konuşmaların doğasını değiştirir. Yatırımcısının beş yıl içinde satmak zorunda olmadığını bilen kurucu, şirketini başka türlü kurar. Üç yıl sonra okunacak belgelere bugünden yatırım yapar. Hiçbir müşterinin faturada görmediği güvenliğe yatırım yapar. Üretmeden önce öğrenmesi gereken insanlara yatırım yapar.
 
           İlk iki yatırımımız ne demek istediğimizi gösteriyor. [{{corecore}}](/~portfolio/corecore), iş uygulamalarının üzerinde çalıştığı temeli inşa ediyor. [{{idpass}}](/~portfolio/idp-pass) ise bu temelin kapısını bekliyor. İkisi birlikte, Avrupa kurumsal yazılımının nasıl olması gerektiği sorusuna küçük ama tutarlı bir cevap oluşturuyor.
       convictions:
@@ -370,7 +370,7 @@ translations:
         md: |
           **İş yazılımı platformları**, başka uygulamaların üzerine kurulduğu temellerdir. Burada açık bir teklif sunan, bütün bir pazarı değiştirebilir.
 
-          Örneğimiz {{corecore}}: Frappe üzerine kurulu, headless paneli olan, açık kaynaklı bir SaaS SDK. Her kiracı kendi Frappe sitesini ve kendi veritabanını alır. Sunucular Almanya'da, Hetzner'dedir.
+          Örneğimiz {{corecore}}: Frappe üzerine kurulu, headless paneli olan, açık kaynaklı bir SaaS SDK. Her kiracı kendi Frappe sitesini ve kendi veri tabanını alır. Sunucular Almanya'da, Hetzner'dedir.
 
           İş yazılımı geliştiren ve işleten ekipler için araç üreten yeni takımlar arıyoruz. Örneğin kiracı yönetimi, faturalama ya da kurulum alanlarında.
       sector-identity:
@@ -378,7 +378,7 @@ translations:
         md: |
           **Kimlik ve güvenlik**, bir iş uygulamasının güveni hak edip etmediğini belirler. En zayıf nokta neredeyse her zaman giriştir.
 
-          Örneğimiz {{idpass}}: Keycloak tabanlı bir giriş ürünü. Parolasız giriş, hassas işlemlerde ek doğrulama ve B2B SaaS için zorunlu şirket girişi sunar. {{idpass}} ürününde bir e-posta adresi tek başına iki hesabı asla birleştirmez.
+          Örneğimiz {{idpass}}: Keycloak tabanlı bir giriş ürünü. Parolasız giriş, hassas adımlarda ek doğrulama ve B2B SaaS için zorunlu şirket girişi sunar. {{idpass}} ürününde bir e-posta adresi tek başına iki hesabı asla birleştirmez.
 
           Yetkiler, denetim kayıtları, anahtar yönetimi ve kullanıcıyı yormadan saldırganın işini zorlaştıran her şey ilgimizi çekiyor.
       sector-data:
@@ -392,7 +392,7 @@ translations:
       sector-vertical:
         title: Dikey SaaS
         md: |
-          **Mittelstand için dikey SaaS**, yani Almanya'nın omurgasını oluşturan orta ölçekli şirketlere yönelik yazılım, bir sektörün sorunlarını genel bir çözümün asla yapamayacağı kadar derinden çözer. Örneğin zanaat, lojistik, gıda ve sağlık yönetimi.
+          **Mittelstand için dikey SaaS**, yani Almanya'nın omurgasını oluşturan orta ölçekli şirketlere yönelik yazılım, bir sektörün sorunlarını genel amaçlı bir yazılımın asla inemeyeceği derinlikte çözer. Örneğin zanaat, lojistik, gıda ve sağlık yönetimi.
 
           İlk örnek kendi çatımız altında şekilleniyor: Türkiye için bir insan kaynakları yazılımı olan HRMS TR, {{corecore}} üzerinde geliştirilen ilk uygulama. Hâlâ geliştirme aşamasında.
 
@@ -406,7 +406,7 @@ translations:
         text: Bize en sık sorulan sorular ve dürüst cevapları.
       faq-revenue:
         title: Gelirimizin olması gerekiyor mu?
-        text: Hayır. Çalışan bir ürüne ve onu ciddi biçimde kullanan ya da deneyen ilk insanlara ihtiyacımız var. Gelir memnuniyetle karşılanır, ama giriş bileti değildir. Yatırım yaptığımızda {{corecore}} da henüz yayında değildi ve bugün de yayında değil.
+        text: Hayır. Çalışan bir ürüne ve onu ciddi biçimde kullanan ya da deneyen ilk insanlara ihtiyacımız var. Gelir memnuniyetle karşılanır, ama giriş bileti değildir. {{corecore}} ürünü de yatırım yaptığımız gün henüz yayında değildi, bugün de değil.
       faq-duration:
         title: Karar ne kadar sürer?
         text: İlk görüşmeden imzaya kadar genellikle sekiz ila on iki hafta geçer. Uyuşmadığımızı erkenden fark edersek bunu ilk hafta içinde söyleriz.

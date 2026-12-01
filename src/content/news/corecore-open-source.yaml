@@ -58,9 +58,9 @@ translations:
     summary: "{{corecore}}, SaaS SDK'sının kodunu açtı. Her satır MIT lisansıyla yayımlanıyor. Herkes kodu okuyabilir, değiştirebilir ve paylaşabilir."
     location: Frankfurt am Main
     body: |
-      **Frankfurt am Main, 18 Kasım 2025.** {{holding}} holdinginin ilk portföy şirketi {{corecore}}, SaaS SDK'sının kodunu yayımladı. {{corecore}} ürününün kendi kodu MIT lisansıyla yayımlanıyor. Her geliştirici bu kodu okuyabilir, değiştirebilir, kendi ürünlerine ekleyebilir ve başkalarıyla paylaşabilir. Kaynak kod {{github}}/corecore adresinde herkese açık.
+      **Frankfurt am Main, 18 Kasım 2025.** {{holding}} holdinginin ilk portföy şirketi {{corecore}}, SaaS SDK'sının kodunu yayımladı. {{corecore}} ürününün kendi kodu MIT lisanslıdır. Her geliştirici bu kodu okuyabilir, değiştirebilir, kendi ürünlerine ekleyebilir ve başkalarıyla paylaşabilir. Kaynak kod {{github}}/corecore adresinde herkese açık.
 
-      SDK, geliştiricilerin kendi yazılımlarını kurmak için kullandığı bir araç takımıdır. {{corecore}} araç takımı, iş uygulamaları için kendini kanıtlamış bir çatı olan Frappe üzerine kurulu. Her müşteri kendi Frappe sitesini ve kendi veritabanını alıyor. Böylece farklı müşterilerin verileri birbirinden temiz biçimde ayrı kalıyor. Siteleri, planları ve faturaları Press yönetiyor. Sunucular Almanya'da, Hetzner'de duruyor.
+      SDK, geliştiricilerin kendi yazılımlarını kurmak için kullandığı bir araç takımıdır. {{corecore}} araç takımı, iş uygulamaları için kendini kanıtlamış bir çatı olan Frappe üzerine kurulu. Her müşteri kendi Frappe sitesini ve kendi veri tabanını alıyor. Böylece farklı müşterilerin verileri birbirine hiç karışmadan ayrı kalıyor. Siteleri, planları ve faturaları Press yönetiyor. Sunucular Almanya'da, Hetzner'de duruyor.
 
       Bunun üzerinde tamamen bağımsız bir panel yer alıyor. Panel ayrı bir React uygulaması ve arka uçla yalnızca programlama arayüzü üzerinden konuşuyor. Listeleri ve formları, veri modellerinin tanımlarından kendisi oluşturuyor. Giriş, OIDC üzerinden yapılıyor. OIDC, uygulamaların girişi doğrulamak için kullandığı açık standarttır. Arkasında hangi sağlayıcının duracağına her şirket kendisi karar verebiliyor.
 

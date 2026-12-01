@@ -240,7 +240,7 @@ translations:
       area-reports:
         title: Raporlar ve yayınlar
         text: Faaliyet, ara dönem ve sürdürülebilirlik raporları. Her biri ortaklarımıza yazılmış bir mektup gibi kaleme alınır.
-        cta: Raporları inceleyin
+        cta: Raporları incele
       area-calendar:
         title: Finansal takvim
         text: Genel kurul, rapor tarihleri ve sermaye piyasaları günleri, erkenden duyurulur ve sözünde durulur.
@@ -248,7 +248,7 @@ translations:
       area-shareholders:
         title: Pay sahibi bilgileri
         text: Sermaye, ortaklık yapısı, pay defteri ve payların el değiştirmesini düzenleyen kurallar.
-        cta: Pay sahibi bilgilerini görün
+        cta: Pay sahibi bilgilerini gör
       area-presentations:
         title: Sunumlar
         text: Genel kurul, sermaye piyasaları günü ve şirket tanıtımından sunumlar ile kayıtlar.
