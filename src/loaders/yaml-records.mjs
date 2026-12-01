@@ -13,6 +13,8 @@ export const TOKENS = {
   corecore_dev: site.corecore.devUrl,
   corecore_app: site.corecore.appUrl,
   idpass_url: site.idpass.url,
+  corecore_repo: site.corecore.repoUrl,
+  idpass_repo: site.idpass.repoUrl,
   github: site.githubOrgUrl,
   site_repo: site.siteRepoUrl,
   issues: site.siteIssuesUrl,

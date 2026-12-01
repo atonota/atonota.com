@@ -4,7 +4,7 @@ owner: portfolio-team
 order: 1
 demo: true
 image: portfolio-corecore
-website: https://corecore.dev
+website: "{{corecore_dev}}"
 founded: 2025
 invested: 2025-03-14
 stake: 62
@@ -12,7 +12,7 @@ ceo: { name: Selim Aydemir, photo: portrait-selim-aydemir }
 links:
   - { id: link-dev, url: "{{corecore_dev}}" }
   - { id: link-app, url: "{{corecore_app}}" }
-  - { id: link-repo, url: "https://github.com/atonota/corecore" }
+  - { id: link-repo, url: "{{corecore_repo}}" }
 figures:
   - { id: fig-commitment, value: 14.5, unit: eur_m }
   - { id: fig-stake, value: 62, unit: percent }

@@ -24,7 +24,7 @@ export const SEARCH_INDEXING = env.SEARCH_INDEXING ? env.SEARCH_INDEXING === 'tr
  * it only proves that pings come from this site. The deploy workflow pings only while
  * SEARCH_INDEXING is true (scripts/indexnow.mjs).
  */
-export const INDEXNOW_KEY = '3f9c2a7e5b1d4c8a9e6f0b2d7c4a1e58';
+export const INDEXNOW_KEY = 'a64051fc0f346235afde2c68dea725b5';
 
 /** Origin of the deployed site, without a trailing slash. Production: the domain root. */
 export const SITE_URL = String(env.SITE_URL || 'https://atonota.com').replace(/\/+$/, '');

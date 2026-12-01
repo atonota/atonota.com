@@ -81,7 +81,7 @@ translations:
         head: [Kriterium, Was wir suchen, Was wir anderen überlassen]
         rows:
           - ["Phase", "Vom funktionierenden Prototyp bis zur Series B", "Ideen ohne Code und späte Runden kurz vor dem Börsengang"]
-          - ["Erstinvestment", "2–15 Mio. Euro", "Kleine Tickets für Business Angels, große Übernahmen für Private Equity"]
+          - ["Erstinvestment", "2 bis 15 Mio. Euro", "Kleine Tickets für Business Angels, große Übernahmen für Private Equity"]
           - ["Folgefinanzierung", "Eine Reserve mindestens in Höhe des Erstinvestments", "Runden, bei denen wir nicht mitziehen könnten"]
           - ["Sektoren", "Business-Software-Plattformen, Identität und Sicherheit, Dateninfrastruktur, vertikales SaaS für den Mittelstand", "Konsumenten-Apps, Krypto, Werbetechnologie und Hardware"]
           - ["Regionen", "Deutschland, Österreich, Schweiz, Türkei, Vereinigtes Königreich und die übrige EU", "Modelle, die Kundendaten außerhalb Europas verarbeiten müssen"]
@@ -208,7 +208,7 @@ translations:
         head: [Criterion, What we look for, What we leave to others]
         rows:
           - ["Stage", "From a working prototype to Series B", "Ideas without code, and late rounds shortly before an IPO"]
-          - ["First ticket", "EUR 2–15 million", "Small cheques for business angels, large buyouts for private equity"]
+          - ["First ticket", "EUR 2 to 15 million", "Small cheques for business angels, large buyouts for private equity"]
           - ["Follow-on capacity", "A reserve at least as large as the first ticket", "Rounds in which we could not follow our money"]
           - ["Sectors", "Business software platforms, identity and security, data infrastructure, vertical SaaS for the German Mittelstand", "Consumer apps, crypto, advertising technology and hardware"]
           - ["Regions", "Germany, Austria, Switzerland, Türkiye, the United Kingdom and the rest of the EU", "Models that must process customer data outside Europe"]
@@ -335,7 +335,7 @@ translations:
         head: [Kriter, Aradığımız, Başkalarına bıraktığımız]
         rows:
           - ["Aşama", "Çalışan bir prototipten B serisine kadar", "Kodu olmayan fikirler ve halka arzın hemen öncesindeki geç turlar"]
-          - ["İlk yatırım", "2–15 milyon Euro", "Melek yatırımcılara küçük biletler, özel sermaye fonlarına büyük satın almalar"]
+          - ["İlk yatırım", "2 ile 15 milyon Euro arası", "Melek yatırımcılara küçük biletler, özel sermaye fonlarına büyük satın almalar"]
           - ["Ek yatırım kapasitesi", "En az ilk yatırım kadar bir rezerv", "Arkasından gelemeyeceğimiz turlar"]
           - ["Sektörler", "İş yazılımı platformları, kimlik ve güvenlik, veri altyapısı, Alman Mittelstand şirketleri için dikey SaaS", "Tüketici uygulamaları, kripto, reklam teknolojisi ve donanım"]
           - ["Bölgeler", "Almanya, Avusturya, İsviçre, Türkiye, Birleşik Krallık ve AB'nin geri kalanı", "Müşteri verisini Avrupa dışında işlemek zorunda olan modeller"]

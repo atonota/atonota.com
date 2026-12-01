@@ -225,7 +225,15 @@ const theme = {
           var check = function () {
             header.removeAttribute('data-compact');
             if (getComputedStyle(row).getPropertyValue('--wide').trim() !== '1') return;
-            if (row.scrollWidth > row.clientWidth + 1) header.setAttribute('data-compact', '');
+            if (row.scrollWidth > row.clientWidth + 1) return header.setAttribute('data-compact', '');
+            // The navigation sits in a shrinking grid track: it does not fit when it reaches its neighbours.
+            var parts = ['.brand', '.nav-main', '.lang-group', '.theme-toggle', '.header-cta']
+              .map(function (q) { return row.querySelector(q); })
+              .filter(function (el) { return el && el.getBoundingClientRect().width > 0; })
+              .map(function (el) { return el.getBoundingClientRect(); });
+            for (var i = 1; i < parts.length; i++) {
+              if (parts[i].left < parts[i - 1].right - 1) return header.setAttribute('data-compact', '');
+            }
           };
           var queued = false;
           new ResizeObserver(function () {

@@ -25,7 +25,7 @@ translations:
 
       Das Büro liegt in der Örnek Caddesi 1, 34330 Levent, Istanbul. Es ist auch ein Ort für Gespräche mit Gründerinnen und Gründern aus der Region. Wer dort einen Termin vereinbaren möchte, erreicht das Team über unser [Kontaktformular](/~page/contact).
 
-      ### Über AtonotA
+      ## Über AtonotA
 
       {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und Büros in Istanbul und London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehört {{corecore}}.
   en-GB:
@@ -47,7 +47,7 @@ translations:
 
       The office is at Örnek Caddesi 1, 34330 Levent, Istanbul. It is also a place to meet founders from the region. To arrange a meeting there, please reach the team through our [contact form](/~page/contact).
 
-      ### About AtonotA
+      ## About AtonotA
 
       {{holding}} is an independent holding company for open European business software, headquartered in Frankfurt am Main with offices in Istanbul and London. It invests patient capital, over a horizon of more than twelve years, in companies built on open source, European data sovereignty and secure identity. Its portfolio comprises {{corecore}}.
   tr-TR:
@@ -69,6 +69,6 @@ translations:
 
       Ofisin adresi Örnek Caddesi 1, 34330 Levent, İstanbul. Ofis, bölgedeki kurucularla görüşmek için de bir buluşma yeri. Orada görüşmek isterseniz ekibe [iletişim formumuzdan](/~page/contact) ulaşabilirsiniz.
 
-      ### AtonotA hakkında
+      ## AtonotA hakkında
 
       {{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Merkezi Frankfurt am Main kentindedir. İstanbul ve Londra'da da ofisleri vardır. Holding, on iki yılı aşan bir ufukla ve sabırlı sermayeyle yatırım yapar. Açık kaynak koda, Avrupa veri egemenliğine ve güvenli kimliğe dayanan şirketleri destekler. Portföyünde {{corecore}} bulunur.

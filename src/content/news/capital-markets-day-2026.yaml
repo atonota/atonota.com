@@ -27,7 +27,7 @@ translations:
 
       Die Präsentationen des Tages stehen auf der Seite [Präsentationen](/~page/presentations) zum Abruf bereit. Alle Angaben zu künftigen Zielen sind Absichten des Vorstands und keine Zusagen.
 
-      ### Über AtonotA
+      ## Über AtonotA
 
       {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und Büros in Istanbul und London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehört {{corecore}}.
   en-GB:
@@ -51,7 +51,7 @@ translations:
 
       The day's presentations are available on our [presentations page](/~page/presentations). All statements about future goals describe the board's intentions and are not commitments.
 
-      ### About AtonotA
+      ## About AtonotA
 
       {{holding}} is an independent holding company for open European business software, headquartered in Frankfurt am Main with offices in Istanbul and London. It invests patient capital, over a horizon of more than twelve years, in companies built on open source, European data sovereignty and secure identity. Its portfolio comprises {{corecore}}.
   tr-TR:
@@ -75,6 +75,6 @@ translations:
 
       Günün sunumlarını [Sunumlar](/~page/presentations) sayfasında bulabilirsiniz. Gelecekteki hedeflere ilişkin bütün ifadeler yönetimin niyetini anlatır. Bu ifadeler birer taahhüt değildir.
 
-      ### AtonotA hakkında
+      ## AtonotA hakkında
 
       {{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Merkezi Frankfurt am Main kentindedir. İstanbul ve Londra'da da ofisleri vardır. Holding, on iki yılı aşan bir ufukla ve sabırlı sermayeyle yatırım yapar. Açık kaynak koda, Avrupa veri egemenliğine ve güvenli kimliğe dayanan şirketleri destekler. Portföyünde {{corecore}} bulunur.

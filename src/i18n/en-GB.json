@@ -117,7 +117,8 @@
     "applyNow": "Apply now",
     "apply": "Your application",
     "applyText": "A CV is enough to begin with. We are happy to read a cover letter, but we do not require one.",
-    "facts": "At a glance"
+    "facts": "At a glance",
+    "tableCaption": "Open roles with team, location and hours"
   },
   "news": {
     "companies": "Companies in this story",

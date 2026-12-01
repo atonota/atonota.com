@@ -28,7 +28,7 @@ translations:
 
       {{idpass}} bleibt ein eigenständiges Unternehmen mit eigener Marke und eigenem Team. Auch andere Softwareanbieter sollen das Produkt künftig für ihre Anwendungen nutzen können. Über Tarife und Preise ist noch nicht entschieden. Mehr über das Unternehmen erfahren Sie im [Porträt von {{idpass}}](/~portfolio/idp-pass) und unter {{idpass_url}}.
 
-      ### Über AtonotA
+      ## Über AtonotA
 
       {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und Büros in Istanbul und London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehören {{corecore}} und {{idpass}}.
   en-GB:
@@ -52,7 +52,7 @@ translations:
 
       {{idpass}} remains an independent company with its own brand and its own team. Other software vendors are to be able to use the product for their own applications in future. Plans and prices have not yet been decided. You can learn more in our [profile of {{idpass}}](/~portfolio/idp-pass) and at {{idpass_url}}.
 
-      ### About AtonotA
+      ## About AtonotA
 
       {{holding}} is an independent holding company for open European business software, headquartered in Frankfurt am Main with offices in Istanbul and London. It invests patient capital, over a horizon of more than twelve years, in companies built on open source, European data sovereignty and secure identity. Its portfolio comprises {{corecore}} and {{idpass}}.
   tr-TR:
@@ -76,6 +76,6 @@ translations:
 
       {{idpass}}, kendi markası ve kendi ekibiyle bağımsız bir şirket olarak kalıyor. İleride başka yazılım şirketleri de ürünü kendi uygulamaları için kullanabilecek. Planlar ve fiyatlar henüz belirlenmedi. Şirketi [{{idpass}} tanıtım sayfasında](/~portfolio/idp-pass) ve {{idpass_url}} adresinde daha yakından tanıyabilirsiniz.
 
-      ### AtonotA hakkında
+      ## AtonotA hakkında
 
       {{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Merkezi Frankfurt am Main kentindedir. İstanbul ve Londra'da da ofisleri vardır. Holding, on iki yılı aşan bir ufukla ve sabırlı sermayeyle yatırım yapar. Açık kaynak koda, Avrupa veri egemenliğine ve güvenli kimliğe dayanan şirketleri destekler. Portföyünde {{corecore}} ve {{idpass}} bulunur.

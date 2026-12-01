@@ -372,13 +372,15 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
     }
 
     if (s.type === 'table') {
+      // The scroll box is its own landmark: it is named by the caption, so its name differs from the section's.
+      if (!head.caption) throw new Error(`${where}: table section "${s.id}" needs a caption`);
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
             {Head()}
-            <div class="table-wrap" role="region" aria-labelledby={hid} tabindex="0" data-scroll-box>
+            <div class="table-wrap" role="region" aria-labelledby={`${hid}-caption`} tabindex="0" data-scroll-box>
               <table>
-                {head.caption && <caption>{head.caption}</caption>}
+                <caption id={`${hid}-caption`}>{head.caption}</caption>
                 <thead>
                   <tr>{head.head.map((h: string) => <th scope="col">{h}</th>)}</tr>
                 </thead>

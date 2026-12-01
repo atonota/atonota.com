@@ -78,8 +78,9 @@ const meta = (r: any) => {
 
 {
   layout === 'table' ? (
-    <div class="table-wrap" role="region" aria-labelledby={headingId} tabindex="0" data-scroll-box>
+    <div class="table-wrap" role="region" aria-labelledby={`${headingId}-caption`} tabindex="0" data-scroll-box>
       <table class="roles">
+        <caption id={`${headingId}-caption`} class="sr-only">{ctx.t('job.tableCaption')}</caption>
         <thead>
           <tr>
             <th scope="col">{ctx.t('job.role')}</th>

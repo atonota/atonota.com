@@ -42,7 +42,7 @@ const total = groups.reduce((n, g) => n + g.count, 0);
     <div class="sitemap-grid">
       {
         groups.map((g) => (
-          <nav class="sitemap-group" aria-labelledby={`sitemap-${g.id}`}>
+          <section class="sitemap-group" aria-labelledby={`sitemap-${g.id}`}>
             <div class="sitemap-group-head">
               <h2 id={`sitemap-${g.id}`}>{g.title}</h2>
               <p class="sitemap-count">{ctx.tp('sitemap.count', g.count)}</p>
@@ -62,7 +62,7 @@ const total = groups.reduce((n, g) => n + g.count, 0);
                 </li>
               ))}
             </ul>
-          </nav>
+          </section>
         ))
       }
     </div>

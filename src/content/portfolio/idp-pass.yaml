@@ -4,14 +4,14 @@ owner: portfolio-team
 order: 2
 demo: true
 image: portfolio-idpass
-website: https://idpass.dev
+website: "{{idpass_url}}"
 founded: 2025
 invested: 2026-11-04
 stake: 51
 ceo: { name: Mira Kandemir, photo: portrait-mira-kandemir }
 links:
   - { id: link-site, url: "{{idpass_url}}" }
-  - { id: link-repo, url: "https://github.com/atonota/idpass" }
+  - { id: link-repo, url: "{{idpass_repo}}" }
 figures:
   - { id: fig-commitment, value: 7, unit: eur_m }
   - { id: fig-stake, value: 51, unit: percent }

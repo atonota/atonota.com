@@ -411,8 +411,8 @@ translations:
           Onay gerektiren bir hizmet yüklenmeden önce site bir bildirim gösterir. Bu bildirimde her kategori için ayrı karar verirsiniz. Reddetmek, kabul etmek kadar kolaydır. Onay vermediğiniz sürece her hizmet kapalı kalır.
 
           - **Zorunlu.** Sitenin istediğiniz gibi çalışması için gereken kayıtlardır. Tema tercihiniz ve onay kararınız bu gruptadır. Bu kayıtlar her zaman etkindir ve onay gerektirmez.
-          - **Analiz.** Ziyaretleri sayan ve hangi sayfaların okunduğunu gösteren hizmetlerdir. Yandex Metrica ve Google Analytics 4 öngörülmektedir.
-          - **Pazarlama.** Reklamların başarısını ölçen ve size başka sitelerde ilginize uygun reklamlar gösteren hizmetlerdir. Facebook ve Instagram için Meta Pikseli, Criteo, AdRoll ve Taboola öngörülmektedir.
+          - **Analiz.** Ziyaretleri sayan ve hangi sayfaların okunduğunu gösteren hizmetlerdir. Bu grupta Yandex Metrica ve Google Analytics 4 kullanmayı planlıyoruz.
+          - **Pazarlama.** Reklamların başarısını ölçen ve size başka sitelerde ilginize uygun reklamlar gösteren hizmetlerdir. Bu grupta Facebook ve Instagram için Meta Pikseli, Criteo, AdRoll ve Taboola kullanmayı planlıyoruz.
       withdraw:
         title: Onayınızı değiştirme ya da geri alma
         md: |

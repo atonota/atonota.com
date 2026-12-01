@@ -1,5 +1,6 @@
 // Crawler policy (owner's decision, 1 December 2026): search engines and AI search assistants may
 // read the site; model training and dataset crawlers may not. Used by robots.txt, ai.txt and tests.
+import { CONTACT_CONTEXT_FIELDS } from './registry.mjs';
 export const SEARCH_BOTS = ['Googlebot', 'Bingbot', 'YandexBot', 'DuckDuckBot', 'Applebot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'];
 export const TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider', 'cohere-training-data-crawler', 'Amazonbot', 'img2dataset'];
 
@@ -12,7 +13,7 @@ export function robotsTxt({ siteUrl, base }) {
     ...SEARCH_BOTS.map((b) => `User-agent: ${b}`),
     'Allow: /',
     "# Yandex: the contact page's query parameters do not make separate pages.",
-    `Clean-param: intent&product_id&service_id&solution_id ${base}/`,
+    `Clean-param: ${CONTACT_CONTEXT_FIELDS.join('&')} ${base}/`,
     '',
     '# Model training and dataset crawlers may not use this site. See also /ai.txt and /.well-known/tdmrep.json.',
     ...TRAINING_BOTS.map((b) => `User-agent: ${b}`),

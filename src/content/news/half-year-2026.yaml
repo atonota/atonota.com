@@ -25,7 +25,7 @@ translations:
 
       Den vollständigen [Halbjahresbericht 2026](/~reports/half-year-report-2026) finden Sie im Bereich für Investoren. Fragen beantwortet unser Team für Investor Relations unter {{ir_email}}.
 
-      ### Über AtonotA
+      ## Über AtonotA
 
       {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und einem Büro in London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehört {{corecore}}.
   en-GB:
@@ -47,7 +47,7 @@ translations:
 
       You will find the full [half-year report 2026](/~reports/half-year-report-2026) in the investor section. Our investor relations team answers questions at {{ir_email}}.
 
-      ### About AtonotA
+      ## About AtonotA
 
       {{holding}} is an independent holding company for open European business software, headquartered in Frankfurt am Main with an office in London. It invests patient capital, over a horizon of more than twelve years, in companies built on open source, European data sovereignty and secure identity. Its portfolio comprises {{corecore}}.
   tr-TR:
@@ -69,6 +69,6 @@ translations:
 
       [2026 ara dönem raporunun](/~reports/half-year-report-2026) tamamını yatırımcı bölümünde bulabilirsiniz. Yatırımcı ilişkileri ekibimiz sorularınızı {{ir_email}} adresinden yanıtlıyor.
 
-      ### AtonotA hakkında
+      ## AtonotA hakkında
 
       {{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Merkezi Frankfurt am Main kentindedir. Londra'da da bir ofisi vardır. Holding, on iki yılı aşan bir ufukla ve sabırlı sermayeyle yatırım yapar. Açık kaynak koda, Avrupa veri egemenliğine ve güvenli kimliğe dayanan şirketleri destekler. Portföyünde {{corecore}} bulunur.
