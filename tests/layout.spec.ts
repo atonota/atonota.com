@@ -39,6 +39,22 @@ for (const path of PAGES.filter((p) => localeOfPath(p) === 'de-DE')) {
         const style = getComputedStyle(el);
         if (style.display === 'none' || style.visibility === 'hidden' || style.display === 'contents') continue;
         if (['auto', 'scroll'].includes(style.overflowX)) continue;
+        // A clipping box (image masks, scaled for the scroll parallax) only counts when text in it
+        // reaches past its edges.
+        if (['hidden', 'clip'].includes(style.overflowX)) {
+          const box = el.getBoundingClientRect();
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            if (!n.textContent?.trim() || n.parentElement?.closest('.sr-only')) continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            if (Array.from(range.getClientRects()).some((r) => r.width > 0 && (r.right > box.right + 1 || r.left < box.left - 1))) {
+              out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} clips text "${(n.textContent || '').trim().slice(0, 30)}"`);
+              break;
+            }
+          }
+          continue;
+        }
         // Visually hidden headings (clipped to one pixel on purpose) are read by screen readers only.
         if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 1) {
           out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} ${el.scrollWidth}>${el.clientWidth} "${(el.textContent || '').trim().slice(0, 30)}"`);

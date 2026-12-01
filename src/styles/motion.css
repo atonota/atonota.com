@@ -176,6 +176,10 @@ html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true
       border-radius: var(--r-lg);
     }
 
+    .hero-media {
+      overflow: hidden;
+    }
+
     .news-thumb {
       display: block;
       overflow: hidden;

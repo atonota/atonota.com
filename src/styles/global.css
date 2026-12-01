@@ -467,6 +467,8 @@ main:focus {
 .more,
 .card-more {
   display: inline-flex;
+  /* With very large text the arrow moves to the next line instead of past the card edge. */
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-2);
   min-height: var(--hit);
@@ -3060,6 +3062,7 @@ html.no-hyphenation .footer-company .footer-link {
   display: inline-flex;
   align-items: center;
   min-height: var(--hit);
+  min-width: var(--hit);
   color: var(--c-ink);
   font-weight: var(--fw-medium);
   text-decoration: none;

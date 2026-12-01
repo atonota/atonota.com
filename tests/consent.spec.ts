@@ -185,6 +185,8 @@ test('reduced motion: the slide-in takes no longer than 1 ms; otherwise it uses 
 test('readable at 200 % text: no horizontal overflow, every button can be reached and used', async ({ page }) => {
   for (const [width, height] of [[320, 568], [390, 844]] as const) {
     await page.setViewportSize({ width, height });
+    // Each width starts as a first visit: the choice made at the previous width is forgotten.
+    await page.evaluate((key) => { try { localStorage.removeItem(key); } catch {} }, CONSENT_KEY).catch(() => undefined);
     await openFresh(page, 'de');
     await page.evaluate(() => {
       document.documentElement.style.fontSize = '200%';

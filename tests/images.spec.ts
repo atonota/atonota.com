@@ -108,7 +108,8 @@ for (const width of [320, 1366]) {
       const head = page.locator('.hero-media img, .page-head-media img').first();
       await expect(head, path).toBeVisible();
       const box = await head.evaluate((el: HTMLImageElement) => {
-        const r = el.getBoundingClientRect();
+        // The photo is scaled a little inside its mask for the scroll parallax: the mask is the box.
+        const r = (el.closest('.page-head-media, .hero') ?? el).getBoundingClientRect();
         return { left: r.left, right: r.right, w: r.width, h: r.height, alt: el.alt, complete: el.complete && el.naturalWidth > 0, vw: document.documentElement.clientWidth };
       });
       expect(box.complete, `${path}: head photo loaded`).toBe(true);

@@ -124,7 +124,9 @@ test('a click outside closes the list without a change', async ({ page }) => {
   await open(page, 'de/kontakt');
   await page.locator(COMBO).click();
   await expect(page.locator(COMBO)).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('h1').click();
+  // Outside the list lies the scrim (HAREKET.md section 8): a click there closes the list.
+  const h1 = await page.locator('h1').boundingBox();
+  await page.mouse.click(h1!.x + 5, h1!.y + 5);
   await expect(page.locator(COMBO)).toHaveAttribute('aria-expanded', 'false');
   expect(await checkedIntent(page)).toBe('general');
 });
