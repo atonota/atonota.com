@@ -11,11 +11,11 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 ## Almanca (de-DE)
 
 - Şirket bilgileri (legal_company_name, registered_address, contact_channels): site ayarı. Dosya: `src/site.config.mjs`
-- Investment Manager (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/investment-manager.yaml`
-- Investor Relations Manager (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/investor-relations-manager.yaml`
-- Portfolio Operations Lead (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/portfolio-operations-lead.yaml`
-- Senior Analyst Software (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/senior-analyst-software.yaml`
-- Werkstudent Finanzen (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
+- Mid-Level Investment Manager (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/investment-manager.yaml`
+- Senior Investor Relations Manager (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/investor-relations-manager.yaml`
+- Lead Portfolio Operations Manager (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/portfolio-operations-lead.yaml`
+- Senior Investmentanalyst Software (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/senior-analyst-software.yaml`
+- Junior Finanzanalyst als Werkstudent (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
 - {{holding}} stellt am Kapitalmarkttag 2026 die Strategie 2030 vor und setzt auf langen Atem: kaydın tamamı. Dosya: `src/content/news/capital-markets-day-2026.yaml`
 - {{corecore}} veröffentlicht sein SDK unter der MIT-Lizenz: kaydın tamamı. Dosya: `src/content/news/corecore-open-source.yaml`
 - Erster ESG-Bericht legt offen, was nachhaltige Software wirklich kostet: kaydın tamamı. Dosya: `src/content/news/esg-report-2025-published.yaml`
@@ -111,11 +111,11 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 ## İngilizce (en-GB)
 
 - Şirket bilgileri (legal_company_name, registered_address, contact_channels): site ayarı. Dosya: `src/site.config.mjs`
-- Investment Manager: kaydın tamamı. Dosya: `src/content/jobs/investment-manager.yaml`
-- Investor Relations Manager: kaydın tamamı. Dosya: `src/content/jobs/investor-relations-manager.yaml`
-- Portfolio Operations Lead: kaydın tamamı. Dosya: `src/content/jobs/portfolio-operations-lead.yaml`
-- Senior Analyst, Software: kaydın tamamı. Dosya: `src/content/jobs/senior-analyst-software.yaml`
-- Student Assistant, Finance: kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
+- Mid-level Investment Manager: kaydın tamamı. Dosya: `src/content/jobs/investment-manager.yaml`
+- Senior Investor Relations Manager: kaydın tamamı. Dosya: `src/content/jobs/investor-relations-manager.yaml`
+- Lead Portfolio Operations Manager: kaydın tamamı. Dosya: `src/content/jobs/portfolio-operations-lead.yaml`
+- Senior Investment Analyst, Software: kaydın tamamı. Dosya: `src/content/jobs/senior-analyst-software.yaml`
+- Junior Finance Analyst, Working Student: kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
 - Capital Markets Day 2026 sets out Strategy 2030 and a long horizon: kaydın tamamı. Dosya: `src/content/news/capital-markets-day-2026.yaml`
 - {{corecore}} publishes its SDK under the MIT licence: kaydın tamamı. Dosya: `src/content/news/corecore-open-source.yaml`
 - First ESG report sets out what sustainable software really costs: kaydın tamamı. Dosya: `src/content/news/esg-report-2025-published.yaml`
@@ -211,11 +211,11 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 ## Türkçe (tr-TR)
 
 - Şirket bilgileri (legal_company_name, registered_address, contact_channels): site ayarı. Dosya: `src/site.config.mjs`
-- Yatırım Yöneticisi: kaydın tamamı. Dosya: `src/content/jobs/investment-manager.yaml`
-- Yatırımcı İlişkileri Yöneticisi: kaydın tamamı. Dosya: `src/content/jobs/investor-relations-manager.yaml`
-- Portföy Operasyonları Lideri: kaydın tamamı. Dosya: `src/content/jobs/portfolio-operations-lead.yaml`
+- Mid-Level Yatırım Yöneticisi: kaydın tamamı. Dosya: `src/content/jobs/investment-manager.yaml`
+- Kıdemli Yatırımcı İlişkileri Yöneticisi: kaydın tamamı. Dosya: `src/content/jobs/investor-relations-manager.yaml`
+- Lead Portföy Operasyonları Yöneticisi: kaydın tamamı. Dosya: `src/content/jobs/portfolio-operations-lead.yaml`
 - Kıdemli Yatırım Analisti (Yazılım): kaydın tamamı. Dosya: `src/content/jobs/senior-analyst-software.yaml`
-- Finans Ekibinde Yarı Zamanlı Öğrenci Çalışan: kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
+- Junior Finans Analisti (Yarı Zamanlı Öğrenci): kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
 - 2026 sermaye piyasaları gününde uzun soluklu Strateji 2030 sunuldu: kaydın tamamı. Dosya: `src/content/news/capital-markets-day-2026.yaml`
 - {{corecore}}, SDK'sını MIT lisansıyla yayımladı: kaydın tamamı. Dosya: `src/content/news/corecore-open-source.yaml`
 - İlk ESG raporu, sürdürülebilir yazılımın gerçek bedelini ortaya koyuyor: kaydın tamamı. Dosya: `src/content/news/esg-report-2025-published.yaml`
