@@ -1639,9 +1639,11 @@ html.js .site-nav:not([data-open]) {
 }
 
 .feature-title a {
-  /* A standalone link: the full hit area even when the title is one short line. */
-  display: inline-flex;
-  align-items: center;
+  /* A standalone link: the full hit area even when the title is one short line. Inline-block, not
+     flex: a long word such as "Unternehmenspräsentation" must still be able to break inside the
+     column where no hyphenation dictionary exists (Linux WebKit). */
+  display: inline-block;
+  max-inline-size: 100%;
   min-block-size: var(--hit);
   color: var(--c-ink);
   text-decoration: none;

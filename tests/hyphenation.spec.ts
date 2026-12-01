@@ -52,6 +52,8 @@ test('no German word of ten letters or fewer is hyphenated at 320 px', async ({ 
 // that hyphenation does not work and switch to the last-resort word break (never break-all).
 // The longest German pages: shareholder information, cookie policy, leadership, sitemap, contact.
 const LONG_GERMAN = [
+  // The investor relations page has a featured title with one long word ("Unternehmenspräsentation").
+  'de/investor-relations',
   'de/investor-relations/aktionaersinformationen',
   'de/rechtliches/cookies',
   'de/ueber-uns/fuehrung',
