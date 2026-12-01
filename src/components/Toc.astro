@@ -14,7 +14,7 @@ const { ctx, items } = Astro.props;
       <h2 class="toc-title" id="toc-title">{ctx.t('toc.title')}</h2>
       <ol class="toc-list" role="list">
         {items.map((it) => (
-          <li><a class="toc-link" href={`#${it.id}`}>{it.label}</a></li>
+          <li><a class="toc-link" href={`#${it.id}`}><span>{it.label}</span></a></li>
         ))}
       </ol>
     </nav>

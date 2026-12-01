@@ -1844,8 +1844,11 @@ td {
   text-align: start;
   vertical-align: top;
   word-break: normal;
-  /* Cookie names and hosts stay whole: a too-wide table scrolls inside its own box instead. */
+  /* Cookie names and hosts stay whole: a too-wide table scrolls inside its own box instead.
+     Automatic hyphenation would also break them at "_" and ".". */
   overflow-wrap: normal;
+  hyphens: manual;
+  -webkit-hyphens: manual;
 }
 
 thead th {
