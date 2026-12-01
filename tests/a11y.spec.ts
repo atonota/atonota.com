@@ -9,7 +9,7 @@ async function violations(page: import('@playwright/test').Page) {
   // Colours change with a short transition after a theme switch (both directions, by design).
   // Contrast is measured on the settled colours, never in the middle of a transition. Scroll-driven
   // animations (parallax, reading bar) never finish, so only time-based ones are awaited.
-  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => !('ScrollTimeline' in window && a.timeline instanceof (window as any).ScrollTimeline)).map((a) => a.finished.catch(() => undefined))));
   const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   return result.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).slice(0, 4).join(' | ')}`);
 }

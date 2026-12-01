@@ -135,7 +135,7 @@ test('form fields have their own surface in light and dark, with a 3:1 border', 
     await page.emulateMedia({ colorScheme: scheme });
     await open(page, 'de/kontakt');
     // Surfaces change with a short transition; read them settled (scroll-driven ones never finish).
-    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => !('ScrollTimeline' in window && a.timeline instanceof (window as any).ScrollTimeline)).map((a) => a.finished.catch(() => undefined))));
     const c = await page.evaluate(() => {
       const probe = (css: string) => {
         const el = document.createElement('div');

@@ -16,7 +16,7 @@ const LABELS = {
 } as const;
 
 const banner = (page: Page) => page.locator('#consent');
-const settled = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => undefined))));
+const settled = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => !('ScrollTimeline' in window && a.timeline instanceof (window as any).ScrollTimeline)).map((a) => a.finished.catch(() => undefined))));
 const stored = (page: Page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), CONSENT_KEY);
 
 test('a first visit shows the banner as a labelled region in every language; a returning visitor does not see it', async ({ page }) => {
@@ -41,6 +41,8 @@ for (const [width, height] of [[390, 844], [1366, 900], [320, 568], [768, 1024]]
     await page.setViewportSize({ width, height });
     await openFresh(page, 'de');
     await expect(banner(page)).toBeVisible();
+    // The slide-in starts two frames after the banner is shown; measure it once it has arrived.
+    await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
     await settled(page);
     const box = (await banner(page).boundingBox())!;
     expect(box.height / height, `share of ${height}px`).toBeGreaterThanOrEqual(0.3 - 0.005);

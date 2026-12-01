@@ -274,3 +274,15 @@ test('no console errors on any page', async ({ page }) => {
   for (const path of PAGES) await open(page, path);
   expect(errors).toEqual([]);
 });
+
+test('links of a closed dropdown are not in the Tab order', async ({ page, browserName }) => {
+  const keys = tabKeys(browserName);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await open(page, 'en-gb/about');
+  await page.waitForTimeout(500);
+  for (let i = 0; i < 12; i += 1) {
+    await page.keyboard.press(keys.next);
+    const inClosed = await page.evaluate(() => !!document.activeElement?.closest('.nav-sub[hidden]'));
+    expect(inClosed, `Tab stop ${i}`).toBe(false);
+  }
+});
