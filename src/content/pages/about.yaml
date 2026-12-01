@@ -51,7 +51,7 @@ sections:
     demo: true
     person: Dr. Helena Vossberg
     photo: portrait-helena-vossberg
-  - { id: cta, type: cta, target: contact, intent: general }
+  - { id: cta, type: cta, target: contact, intent: general, photo: resp-community, align: start }
 translations:
   de-DE:
     status: published

@@ -53,7 +53,7 @@ sections:
     items:
       - { id: card-corecore, target: "/~portfolio/corecore", photo: portfolio-corecore }
       - { id: card-idpass, target: "/~portfolio/idp-pass", photo: portfolio-idpass }
-  - { id: cta, type: cta, target: contact, intent: founder }
+  - { id: cta, type: cta, target: contact, intent: founder, photo: office-frankfurt, align: start }
 translations:
   de-DE:
     status: published

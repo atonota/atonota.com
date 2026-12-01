@@ -38,7 +38,7 @@ sections:
     items:
       - { id: card-reports, target: "/~page/reports", photo: head-reports }
       - { id: card-leadership, target: "/~page/leadership", photo: head-leadership }
-  - { id: cta, type: cta, target: contact, intent: general }
+  - { id: cta, type: cta, target: contact, intent: general, photo: office-london, align: end }
 translations:
   de-DE:
     status: published

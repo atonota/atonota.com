@@ -35,7 +35,7 @@ sections:
       - { id: q-address }
       - { id: q-inheritance }
       - { id: q-tax }
-  - { id: cta, type: cta, target: contact, intent: investor }
+  - { id: cta, type: cta, target: contact, intent: investor, photo: head-investors, align: center }
 translations:
   de-DE:
     status: published

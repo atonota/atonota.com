@@ -1,5 +1,5 @@
 ---
-import Mark from './Mark.astro';
+import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import DateText from './DateText.astro';
 import { site, company } from '../site.config.mjs';
@@ -27,8 +27,7 @@ const portfolio = ctx.records.portfolio.filter((p: any) => p.translations[locale
     <div class="footer-grid">
       <div class="footer-brand">
         <p class="footer-mark">
-          <Mark />
-          <span class="wordmark">{site.holdingName}</span>
+          <Logo play="view" />
         </p>
         <p>{ctx.t('footer.summary')}</p>
         <address class="footer-company">

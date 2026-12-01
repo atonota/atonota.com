@@ -69,6 +69,7 @@ const trail =
   canonical={canonical}
   noindex={!route.indexable}
   home={route.kind === 'page' && route.id === 'home'}
+  reading={route.kind === 'detail' || !!route.record.legal}
   trail={trail.length ? trail : [{ label: tr.title, href: null }]}
 >
   {route.kind === 'page' ? <PageView ctx={ctx} record={route.record} trail={trail} /> : <DetailView ctx={ctx} route={route} trail={trail} />}

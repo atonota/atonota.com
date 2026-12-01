@@ -15,7 +15,7 @@ const TOKENS = (() => {
 async function motion(page: import('@playwright/test').Page) {
   return page.evaluate(() => {
     const ms = (v: string) => v.split(',').map((d) => (d.trim().endsWith('ms') ? parseFloat(d) : parseFloat(d) * 1000));
-    const rows: { name: string; durations: number[]; easing: string; property: string; animation: number[] }[] = [];
+    const rows: { name: string; durations: number[]; easing: string; property: string; animation: number[]; animEasing: string; timeline: string }[] = [];
     for (const el of Array.from(document.querySelectorAll('*'))) {
       for (const pseudo of [null, '::before', '::after']) {
         const s = getComputedStyle(el, pseudo);
@@ -25,6 +25,8 @@ async function motion(page: import('@playwright/test').Page) {
           easing: s.transitionTimingFunction,
           property: s.transitionProperty,
           animation: s.animationName === 'none' ? [0] : ms(s.animationDuration),
+          animEasing: s.animationName === 'none' ? '' : s.animationTimingFunction,
+          timeline: s.animationName === 'none' ? '' : String((s as any).animationTimeline ?? 'auto'),
         });
       }
     }
@@ -37,6 +39,15 @@ for (const path of SAMPLE_PAGES) {
     await open(page, path);
     const problems: string[] = [];
     for (const row of await motion(page)) {
+      // Time-based animations follow the contract like transitions. The one named exception:
+      // scroll-driven animations (a view() or scroll() timeline) map position linearly.
+      if (row.animEasing) {
+        const scrollDriven = /view|scroll/.test(row.timeline);
+        for (const easing of row.animEasing.split(/,(?![^(]*\))/)) {
+          if (scrollDriven ? !['linear', EASE].includes(easing.trim()) : easing.trim() !== EASE) problems.push(`${row.name}: animation easing ${easing.trim()}`);
+        }
+        if (!scrollDriven) for (const d of row.animation) if (d > 0 && !TOKENS.includes(d)) problems.push(`${row.name}: animation ${d}ms is not a token`);
+      }
       if (row.durations.every((d) => d === 0)) continue;
       if (row.property.split(',').some((p) => p.trim() === 'all')) problems.push(`${row.name}: transition-property all`);
       if (row.durations.some((d) => d <= 0)) problems.push(`${row.name}: zero duration in ${row.durations}`);

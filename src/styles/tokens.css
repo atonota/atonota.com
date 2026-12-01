@@ -88,6 +88,8 @@
   --sp-10: 7rem;
   --gutter: 1rem;
   --section: var(--sp-8);
+  /* Photo bands are taller than plain sections, so the still picture has room to show. */
+  --band-pad: calc(var(--section) * 1.5);
   --page-max: 76rem;
   --text-max: 40rem;
   --measure: 46rem;
@@ -111,6 +113,21 @@
   --dur-fast: 160ms;
   --dur: 260ms;
   --dur-slow: 480ms;
+  /* The logo plays once on load, about one second in all (WCAG 2.2.2 asks for 5 seconds or less). */
+  --dur-logo: 640ms;
+  --logo-step: 45ms;
+  /* Scroll parallax: the image is scaled so no edge shows and travels about 10 % of its mask. */
+  --parallax-scale: 1.12;
+  --parallax-scale-rest: 1;
+  --parallax-travel: 5%;
+  /* Reveal: a short rise with a stagger. */
+  --reveal-rise: 0.5rem;
+  --reveal-step: 70ms;
+  --progress-h: 3px;
+
+  /* Scrim behind every open overlay (HAREKET.md section 8). */
+  --scrim-blur: 2px;
+  --scrim-color: rgb(0 0 0 / 0.2);
 }
 
 @media (any-pointer: coarse) {
@@ -204,5 +221,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 1ms; --dur: 1ms; --dur-slow: 1ms; }
+  :root { --dur-fast: 1ms; --dur: 1ms; --dur-slow: 1ms; --dur-logo: 1ms; }
 }

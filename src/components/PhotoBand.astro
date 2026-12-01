@@ -1,0 +1,37 @@
+---
+// Call-to-action band, shared by every page (HAREKET.md section 6). With a photo it is a full-width
+// photo band: the photo stays still like a window while the band scrolls over it (styles in
+// motion.css), under the scrim token so the text keeps AA contrast. Without a photo it is the
+// plain ink band. One heading, one paragraph and one clear next step.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  ctx: any;
+  headingId: string;
+  title: string;
+  text?: string;
+  button: string;
+  href: string;
+  photo?: string;
+  align?: 'start' | 'end' | 'center';
+  where: string;
+}
+const { ctx, headingId, title, text, button, href, photo, align = 'start', where } = Astro.props;
+---
+<section class={`section section-cta${photo ? ' band-photo' : ''}`} data-align={photo ? align : undefined} aria-labelledby={headingId}>
+  {
+    photo && (
+      <div class="band-media" aria-hidden="true">
+        <Photo ctx={ctx} id={photo} preset="full" decorative where={where} />
+      </div>
+    )
+  }
+  <div class="wrap">
+    <div class="cta">
+      <h2 id={headingId}>{title}</h2>
+      {text && <p>{text}</p>}
+      <a class="btn btn-primary" href={href}>{button}<Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>

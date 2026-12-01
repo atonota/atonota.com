@@ -113,6 +113,49 @@ Her sayfa arama motorları, sosyal ağlar ve yapay zekâ araçları için ek bil
 
 Marka görselini ve uygulama simgelerini `public` klasörü tutar. Ürün adı ya da logo değişirse bu görselleri yeniden üretin: `npm run brand:images`.
 
+## Fotoğraflı bantlar nerede durur?
+
+Fotoğraflı bant, sayfanın sonundaki çağrı bölümüdür. Bantta bir başlık, bir paragraf ve bir düğme vardır.
+
+Bant fotoğrafı sayfa kayarken yerinde durur. Bant fotoğrafın üzerinden kayar.
+
+Hareketi azaltma ayarı açıksa fotoğraf yalnız bandı kaplar.
+
+Bir sayfadaki banda fotoğraf vermek için iki adım izleyin:
+
+1. Sayfa dosyasında `type: cta` satırını bulun.
+2. Bu satıra `photo` ve `align` alanlarını yazın.
+
+Örnek: `{ id: cta, type: cta, target: contact, photo: office-frankfurt, align: start }`.
+
+`align` alanı üç değer alır: `start`, `end` ve `center`.
+
+Aynı fotoğrafı aynı sayfada iki kez kullanmayın.
+
+Bugün bant taşıyan sayfalar şunlardır:
+
+- Ana sayfa, hakkımızda, yatırım yaklaşımı ve nasıl destekliyoruz.
+- Yönetim, kurumsal yönetim, sorumluluk ve portföy.
+- Yatırımcı ilişkileri, raporlar, finansal takvim, sunumlar ve pay sahipleri.
+- Haberler, kariyer ve ortaklar.
+- Her haber, rapor, iş ilanı ve portföy şirketi sayfası.
+
+Ayrıntı sayfalarındaki bantların metni `src/i18n` dosyalarındadır. Anahtar `detail.band` adını taşır.
+
+## Kaydırırken yerinde kalan parçalar
+
+Geniş ve yeterince yüksek ekranda bazı parçalar kaydırırken görünür kalır. Telefonda sütunlar alt alta gelir ve hiçbir parça yapışmaz.
+
+Bugün şu parçalar yerinde kalır:
+
+- İki sütunlu bölümlerde yandaki fotoğraf kalır. Örneğin kariyer sayfasındaki ekip fotoğrafı böyledir.
+- Formlu sayfalarda formun yanındaki açıklama kalır. Örneğin iletişim sayfası ve her iş ilanının başvuru bölümü böyledir.
+- Haber, rapor, iş ilanı ve portföy şirketi sayfalarında yan sütun kalır.
+
+Uzun okuma sayfalarında başlığın altında ince bir ilerleme çizgisi vardır. Bu sayfalar haber, rapor, iş ilanı, portföy şirketi ve yasal sayfalardır.
+
+Uzun yasal sayfalara içindekiler listesi henüz eklenmedi.
+
 ## Formlar nasıl çalışır?
 
 Form gönderim adresi boşken formlar örnek modda çalışır. Bu modda form hiçbir veri göndermez. Ziyaretçi formu gönderince yalnız teşekkür sayfası açılır.

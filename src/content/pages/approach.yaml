@@ -43,7 +43,7 @@ sections:
       - { id: faq-control }
       - { id: faq-coinvest }
       - { id: faq-materials }
-  - { id: cta, type: cta, target: contact, intent: founder }
+  - { id: cta, type: cta, target: contact, intent: founder, photo: resp-people, align: end }
 translations:
   de-DE:
     status: published

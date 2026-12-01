@@ -60,7 +60,7 @@ sections:
       - { id: path-press, target: "/~page/news", icon: doc }
       - { id: path-careers, target: "/~page/careers", icon: people }
   - { id: news, type: collection, source: news, limit: 3 }
-  - { id: cta, type: cta, target: contact, intent: general }
+  - { id: cta, type: cta, target: contact, intent: general, photo: news-capital-markets-day, align: center }
 translations:
   de-DE:
     status: published

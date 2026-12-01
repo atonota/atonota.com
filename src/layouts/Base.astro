@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SeoHead from '../components/SeoHead.astro';
@@ -24,9 +25,11 @@ interface Props {
   minimal?: boolean;
   /** Breadcrumb trail of the page (home first) for the structured data. */
   trail?: { label: string; href: string | null }[];
+  /** Long reading pages (articles, legal texts) show a thin reading-progress bar under the header. */
+  reading?: boolean;
 }
 
-const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail } = Astro.props;
+const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail, reading = false } = Astro.props;
 const { locale } = ctx;
 const fullTitle = home ? `${site.productName}: ${title}` : `${title} | ${site.productName}`;
 const theme = {
@@ -83,6 +86,7 @@ const theme = {
     </script>
   </head>
   <body>
+    {reading && <div class="reading-progress" aria-hidden="true"></div>}
     <a class="skip-link" href="#main">{ctx.t('meta.skip')}</a>
     <ConsentBanner ctx={ctx} />
     {minimal ? <slot name="header" /> : <Header ctx={ctx} versions={versions} />}
@@ -90,6 +94,75 @@ const theme = {
       <slot />
     </main>
     {minimal ? <slot name="footer" /> : <Footer ctx={ctx} />}
+    <!-- One shared scrim behind every open overlay (CSS shows it); a click on it closes the overlay. -->
+    <div class="scrim" aria-hidden="true"></div>
+    <script is:inline>
+      (function () {
+        var scrim = document.querySelector('.scrim');
+        if (scrim) {
+          scrim.addEventListener('click', function () {
+            var opener = document.querySelector('.site-header [aria-expanded="true"], .select-button[aria-expanded="true"], .consent [aria-expanded="true"]');
+            if (!opener) return;
+            opener.click();
+            opener.focus();
+          });
+        }
+        // Photo bands: the photo becomes a fixed window only near the viewport, so the lazy
+        // image still loads late (a fixed image always counts as visible).
+        var bands = document.querySelectorAll('.band-photo');
+        if (bands.length && 'IntersectionObserver' in window) {
+          var near = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              e.target.setAttribute('data-near', '');
+              near.unobserve(e.target);
+            });
+          }, { rootMargin: '50% 0px' });
+          bands.forEach(function (b) { near.observe(b); });
+        }
+        // Reveal: items below the fold rise and fade in the first time they enter the viewport.
+        // Nothing is hidden without JavaScript or IntersectionObserver, or with reduced motion (CSS).
+        if ('IntersectionObserver' in window) {
+          var items = document.querySelectorAll('main :is(.grid, .stats, .steps, .pillars, .paths, .people, .bento, .quotes, .events, .icon-list, .facts) > *');
+          var seen = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              e.target.setAttribute('data-revealed', '');
+              seen.unobserve(e.target);
+            });
+          }, { rootMargin: '0px 0px -5% 0px' });
+          Array.prototype.forEach.call(items, function (el) {
+            if (el.getBoundingClientRect().top < innerHeight) return;
+            var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+            el.style.setProperty('--reveal-i', String(i % 6));
+            el.setAttribute('data-reveal', '');
+            seen.observe(el);
+          });
+          document.documentElement.classList.add('reveal');
+        }
+        // Animated logo: plays once (on load, or when it first scrolls into view) and again on
+        // hover or keyboard focus of its link. CSS keeps it still with reduced motion.
+        var play = function (logo) {
+          logo.removeAttribute('data-logo-play');
+          void logo.offsetWidth;
+          logo.setAttribute('data-logo-play', '');
+        };
+        var logos = Array.prototype.slice.call(document.querySelectorAll('[data-logo]'));
+        logos.forEach(function (logo) {
+          var host = logo.closest('a') || logo.parentElement;
+          if (logo.getAttribute('data-logo') === 'view' && 'IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+              if (!entries[0].isIntersecting) return;
+              io.disconnect();
+              play(logo);
+            });
+            io.observe(logo);
+          } else play(logo);
+          host.addEventListener('pointerenter', function () { play(logo); });
+          host.addEventListener('focus', function () { play(logo); });
+        });
+      })();
+    </script>
     <script is:inline define:vars={{ themeNames: theme }}>
       // Progressive enhancement: theme button, menu disclosure, dropdowns and the wide-header check.
       (function () {
@@ -224,6 +297,7 @@ const theme = {
         if (header && row && 'ResizeObserver' in window) {
           var check = function () {
             header.removeAttribute('data-compact');
+            d.style.setProperty('--header-h', header.offsetHeight + 'px');
             if (getComputedStyle(row).getPropertyValue('--wide').trim() !== '1') return;
             if (row.scrollWidth > row.clientWidth + 1) return header.setAttribute('data-compact', '');
             // The navigation sits in a shrinking grid track: it does not fit when it reaches its neighbours.

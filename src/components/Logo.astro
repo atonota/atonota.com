@@ -1,0 +1,26 @@
+---
+// The AtonotA logo, animated (HAREKET.md section 7): the peak rises, the horizon line draws from
+// the left and the letters of the wordmark rise one after another. It plays once (about one
+// second, far below 5 seconds), then rests on the complete logo. It replays on hover and on
+// keyboard focus of the logo link. Only transform and opacity move, so nothing shifts.
+// Without JavaScript or with reduced motion the logo is complete and still.
+// The official animated logo can replace this one component later without touching pages.
+import { site } from '../site.config.mjs';
+
+interface Props {
+  // "load": plays when the page opens (header). "view": plays when it first scrolls into view (footer).
+  play?: 'load' | 'view';
+}
+const { play = 'load' } = Astro.props;
+const letters = [...site.holdingName];
+---
+<span class="logo" data-logo={play}>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path class="mark-peak" d="M16 3 28.5 29h-4.4L16 11.6 7.9 29H3.5z" />
+    <rect class="mark-line" x="0" y="19" width="32" height="3" rx="1.5" />
+  </svg>
+  <span class="wordmark">
+    <span class="sr-only">{site.holdingName}</span>
+    <span class="logo-letters" aria-hidden="true">{letters.map((ch, i) => <span class="logo-letter" style={`--i: ${i}`}>{ch}</span>)}</span>
+  </span>
+</span>

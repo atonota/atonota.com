@@ -30,7 +30,7 @@ sections:
       - { id: q-changes }
       - { id: q-attend-cmd }
       - { id: q-follow-agm }
-  - { id: cta, type: cta, target: contact, intent: investor }
+  - { id: cta, type: cta, target: contact, intent: investor, photo: office-istanbul, align: center }
 translations:
   de-DE:
     status: published

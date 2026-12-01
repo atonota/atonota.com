@@ -17,7 +17,7 @@ sections:
       - { id: q-print }
       - { id: q-archive }
       - { id: q-audience }
-  - { id: cta, type: cta, target: contact, intent: investor }
+  - { id: cta, type: cta, target: contact, intent: investor, photo: news-corecore-launch, align: start }
 translations:
   de-DE:
     status: published

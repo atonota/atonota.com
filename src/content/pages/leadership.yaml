@@ -36,7 +36,7 @@ sections:
     items:
       - { id: card-governance, target: "/~page/governance", photo: head-governance }
       - { id: card-responsibility, target: "/~page/responsibility", photo: head-responsibility }
-  - { id: cta, type: cta, target: contact, intent: general }
+  - { id: cta, type: cta, target: contact, intent: general, photo: head-partners, align: end }
 translations:
   de-DE:
     status: published

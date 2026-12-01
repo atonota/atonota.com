@@ -38,7 +38,7 @@ sections:
       - { id: step-talk }
       - { id: step-task }
       - { id: step-offer }
-  - { id: cta, type: cta, target: contact, intent: careers }
+  - { id: cta, type: cta, target: contact, intent: careers, photo: resp-community, align: start }
 translations:
   de-DE:
     status: published

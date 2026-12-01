@@ -146,6 +146,23 @@
       "news": "Weitere Meldungen",
       "reports": "Weitere Berichte",
       "jobs": "Weitere offene Stellen"
+    },
+    "band": {
+      "news": {
+        "title": "Fragen zu dieser Meldung?",
+        "text": "Unser Presseteam beantwortet Ihre Fragen und vermittelt Gespräche mit der Holding und den Unternehmen.",
+        "button": "Presseteam schreiben"
+      },
+      "jobs": {
+        "title": "Fragen zur Bewerbung?",
+        "text": "Unser Personalteam beantwortet Ihre Fragen zur Stelle, zum Ablauf und zum Start.",
+        "button": "Frage stellen"
+      },
+      "reports": {
+        "title": "Fragen zu diesem Bericht?",
+        "text": "Unser Team Investor Relations erklärt Ihnen die Zahlen und ihre Hintergründe.",
+        "button": "Investor Relations schreiben"
+      }
     }
   },
   "contact": {

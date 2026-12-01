@@ -146,6 +146,23 @@
       "news": "Diğer haberler",
       "reports": "Diğer raporlar",
       "jobs": "Diğer açık pozisyonlar"
+    },
+    "band": {
+      "news": {
+        "title": "Bu haberle ilgili sorunuz mu var?",
+        "text": "Basın ekibimiz sorularınızı yanıtlar. Holding ve şirketlerle görüşme de ayarlar.",
+        "button": "Basın ekibine yazın"
+      },
+      "jobs": {
+        "title": "Başvuruyla ilgili sorunuz mu var?",
+        "text": "İnsan kaynakları ekibimiz pozisyon, süreç ve başlangıç hakkındaki sorularınızı yanıtlar.",
+        "button": "Soru sorun"
+      },
+      "reports": {
+        "title": "Bu raporla ilgili sorunuz mu var?",
+        "text": "Yatırımcı ilişkileri ekibimiz rakamları ve arka planlarını açıklar.",
+        "button": "Yatırımcı ilişkilerine yazın"
+      }
     }
   },
   "contact": {

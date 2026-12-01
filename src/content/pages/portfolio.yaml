@@ -22,7 +22,7 @@ sections:
     type: logos
     demo: true
     items: [Rheinwerk Capital, Bosporus Ventures, Kestrel Family Office, Lindwurm Partners, Hanse Growth Fund, Marmara Teknoloji Yatırım, Northbridge Angels]
-  - { id: cta, type: cta, target: contact, intent: founder }
+  - { id: cta, type: cta, target: contact, intent: founder, photo: head-contact, align: end }
 translations:
   de-DE:
     status: published

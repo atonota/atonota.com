@@ -1,0 +1,315 @@
+/*
+ * Motion layer (HAREKET.md). Every movement uses the contract curve var(--ease) and duration
+ * tokens. Only transform and opacity move, so nothing shifts the layout. With
+ * prefers-reduced-motion: reduce nothing here moves; without JavaScript nothing starts hidden.
+ */
+
+/* ---------- 7. Animated logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.logo-letters {
+  display: inline-flex;
+}
+
+.logo-letter {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .logo[data-logo-play] .mark-peak {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: logo-peak var(--dur-logo) var(--ease) both;
+  }
+
+  html.js .logo[data-logo-play] .mark-line {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: logo-line var(--dur-logo) var(--ease) var(--dur-fast) both;
+  }
+
+  html.js .logo[data-logo-play] .logo-letter {
+    animation: logo-letter var(--dur-slow) var(--ease) calc(var(--dur-fast) + var(--i) * var(--logo-step)) both;
+  }
+}
+
+@keyframes logo-peak {
+  from {
+    opacity: 0;
+    transform: translateY(35%) scaleY(0.5);
+  }
+}
+
+@keyframes logo-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes logo-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+
+/* ---------- 8. One shared scrim behind every open overlay ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  background: var(--scrim-color);
+  -webkit-backdrop-filter: blur(var(--scrim-blur));
+  backdrop-filter: blur(var(--scrim-blur));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+
+/* Header menus, the mobile menu, the language list, form dropdowns and the consent settings. */
+html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true"], .consent [aria-expanded="true"]) .scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* An open form dropdown stays sharp above the scrim. */
+.select:has(> .select-button[aria-expanded="true"]) {
+  z-index: 19;
+}
+
+/* ---------- 6 and 6a. Full-width photo bands with a fixed "window" photo ---------- */
+/* The band clips its own photo layer. The photo is absolute (simply covers the band) until the
+   band comes near the viewport; then a small script sets data-near and the photo becomes fixed to
+   the viewport, so the band scrolls over a still picture. clip-path keeps it inside the band.
+   background-attachment: fixed is not used: iOS Safari ignores it. */
+.band-photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  clip-path: inset(0);
+  padding-block: var(--band-pad);
+  background: var(--c-inverse);
+  color: var(--c-on-scrim);
+}
+
+.band-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.band-media .photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The overlay token keeps white text at AA contrast over any part of the photo. */
+.band-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-scrim-strong);
+}
+
+.band-photo .cta p {
+  color: var(--c-on-scrim);
+}
+
+.band-photo[data-align="end"] .cta {
+  margin-inline-start: auto;
+}
+
+.band-photo[data-align="center"] .cta {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+@supports (clip-path: inset(0)) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .band-photo[data-near] .band-media {
+      position: fixed;
+      inset: 0;
+      height: 100vh;
+      height: 100lvh;
+    }
+  }
+}
+
+/* ---------- 1. Scroll-driven image parallax ---------- */
+/* The image moves upward inside its fixed mask while the mask passes through the viewport. The
+   mask does not move. Scroll-linked progress is a position mapping, not a time-based change, so
+   it maps linearly to the scroll position: the one documented exception to the contract curve
+   (motion gate in tests/motion.spec.ts allows "linear" only on scroll-driven animations). */
+.page-head-media {
+  overflow: hidden;
+  border-radius: var(--r-lg);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.card-media, .page-head-media, .hero-media, .news-thumb, .split-media) .photo {
+      --parallax-scale-rest: var(--parallax-scale);
+      scale: var(--parallax-scale);
+      animation: media-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .split-media {
+      overflow: hidden;
+      border-radius: var(--r-lg);
+    }
+  }
+}
+
+@keyframes media-drift {
+  from {
+    translate: 0 var(--parallax-travel);
+  }
+
+  to {
+    translate: 0 calc(var(--parallax-travel) * -1);
+  }
+}
+
+/* ---------- 2. Reveal on entering the viewport ---------- */
+/* Content is visible by default. The start state applies only when the script has set
+   html.reveal (JavaScript and IntersectionObserver present) and motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 var(--reveal-rise);
+  }
+
+  html.reveal [data-reveal] {
+    transition:
+      opacity var(--dur-slow) var(--ease),
+      translate var(--dur-slow) var(--ease);
+    transition-delay: calc(var(--reveal-i, 0) * var(--reveal-step));
+  }
+}
+
+/* ---------- 3. Micro-interactions ---------- */
+/* Cards lift and their image zooms gently inside the mask; both directions animate. */
+.card-media {
+  transition:
+    translate var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.card:hover .card-media {
+  translate: 0 calc(var(--sp-1) * -1);
+  box-shadow: var(--sh-2);
+}
+
+:is(html[data-kbd], html:not(.js)) .card:focus-visible .card-media {
+  translate: 0 calc(var(--sp-1) * -1);
+}
+
+.card-media .photo {
+  transition: scale var(--dur-slow) var(--ease);
+}
+
+.card:hover .card-media .photo {
+  transform: none;
+  scale: calc(var(--parallax-scale-rest) * 1.04);
+}
+
+/* Buttons give way a little when pressed and come back when released. */
+.btn {
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    scale var(--dur-fast) var(--ease);
+}
+
+.btn:active {
+  scale: 0.97;
+}
+
+/* Dropdown panels fade and slide in and out (display is kept until the fade ends). */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-sub,
+  .select-list {
+    transition:
+      opacity var(--dur-fast) var(--ease),
+      translate var(--dur-fast) var(--ease),
+      display var(--dur-fast) var(--ease) allow-discrete;
+  }
+
+  .nav-sub[hidden],
+  .select-list[hidden] {
+    opacity: 0;
+    translate: 0 calc(var(--sp-1) * -1);
+  }
+
+  @starting-style {
+    .nav-sub:not([hidden]),
+    .select-list:not([hidden]) {
+      opacity: 0;
+      translate: 0 calc(var(--sp-1) * -1);
+    }
+  }
+}
+
+/* ---------- 5. Sticky and scroll-linked layout ---------- */
+/* On wide and tall enough screens the side element of a two-column layout stays in view below
+   the sticky header while the text column scrolls, and stops at the end of its section. On
+   phones the columns stack and nothing sticks. Focused content never hides under the header. */
+@media (min-width: 64rem) and (min-height: 34rem) {
+  html.js {
+    --progress-top: var(--header-h, 0px);
+    scroll-padding-block-start: calc(var(--header-h, 0px) + var(--sp-5));
+  }
+
+  .split {
+    align-items: start;
+  }
+
+  .split-media,
+  .form-intro,
+  .article-aside {
+    position: sticky;
+    inset-block-start: calc(var(--header-h, 0px) + var(--sp-5));
+  }
+}
+
+/* Reading progress under the header on long reading pages: decorative, scroll-linked. */
+.reading-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-progress {
+      display: block;
+      position: fixed;
+      inset-inline: 0;
+      inset-block-start: var(--progress-top, 0px);
+      z-index: 21;
+      height: var(--progress-h);
+      background: var(--c-primary);
+      transform-origin: 0 50%;
+      animation: reading linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes reading {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}

@@ -4,7 +4,7 @@
 // the order Deutsch, English (UK), Türkçe. A small script reads the path prefix, moves the
 // matching block first and sets the page language and title. Without JavaScript the order stays.
 import Base from '../layouts/Base.astro';
-import Mark from '../components/Mark.astro';
+import Logo from '../components/Logo.astro';
 import { loadSite } from '../lib/content';
 import { makeContext } from '../lib/context.mjs';
 import { LOCALES } from '../lib/registry.mjs';
@@ -24,8 +24,7 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
     <div class="wrap header-wrap">
       <div class="header-min">
         <a class="brand" href={de.home}>
-          <Mark />
-          <span class="wordmark">{site.holdingName}</span>
+          <Logo />
         </a>
         <ul class="min-langs">
           {blocks.map((b) => <li><a class="nav-link" href={b.home} hreflang={b.code} lang={b.code}>{b.name}</a></li>)}
@@ -55,8 +54,7 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
   <footer class="site-footer site-footer-minimal" slot="footer">
     <div class="wrap">
       <p class="footer-mark">
-        <Mark />
-        <span class="wordmark">{site.holdingName}</span>
+        <Logo play="view" />
       </p>
       <ul class="footer-inline">
         {blocks.map((b) => <li><a class="footer-link" href={b.home} lang={b.code}>{b.ctx.t('meta.homeName')}</a></li>)}

@@ -4,6 +4,7 @@
 // Section types and their fields are described in ICERIK.md (section "Bölüm türleri").
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
+import PhotoBand from './PhotoBand.astro';
 import Form from './Form.astro';
 import RecordList from './RecordList.astro';
 import PortfolioShowcase from './PortfolioShowcase.astro';
@@ -555,17 +556,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
 
     if (s.type === 'cta') {
       const href = s.target ? ctx.page(s.target, s.intent ? { intent: s.intent } : undefined) : null;
-      return href ? (
-        <section class="section section-cta" aria-labelledby={hid}>
-          <div class="wrap">
-            <div class="cta">
-              <h2 id={hid}>{head.title}</h2>
-              {head.text && <p>{head.text}</p>}
-              <a class="btn btn-primary" href={href}>{head.button}<Icon name="arrow" /></a>
-            </div>
-          </div>
-        </section>
-      ) : null;
+      return href ? <PhotoBand ctx={ctx} headingId={hid} title={head.title} text={head.text} button={head.button} href={href} photo={s.photo} align={s.align} where={where} /> : null;
     }
 
     throw new Error(`${where}: unknown section type "${s.type}"`);

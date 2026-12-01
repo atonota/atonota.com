@@ -9,6 +9,7 @@ import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import Form from '../components/Form.astro';
 import RecordList from '../components/RecordList.astro';
+import PhotoBand from '../components/PhotoBand.astro';
 import { DETAIL_TEMPLATES } from '../lib/registry.mjs';
 import { publishedList } from '../lib/site-data.mjs';
 import { formatStat } from '../lib/stats.mjs';
@@ -63,6 +64,15 @@ const others = (coll: string) => publishedList(records, coll, locale, (r: any) =
 const moreSection = (coll: string, kinds?: string[]) => ({ id: `more-${coll}`, type: 'collection', source: coll, limit: 3, exclude: [record.id], kinds });
 const requestReport = collection === 'reports' ? ctx.page('contact', { intent: 'investor', report_id: record.id }) : null;
 const companyContact = collection === 'portfolio' ? ctx.page('contact', { intent: 'partnership', company_id: record.id }) : null;
+// Every detail page ends with a photo band and one next step. The photo never repeats the record's own.
+const BANDS: Record<string, { intent: string; photos: string[] }> = {
+  news: { intent: 'press', photos: ['office-frankfurt', 'office-london'] },
+  jobs: { intent: 'careers', photos: ['resp-people', 'office-istanbul'] },
+  reports: { intent: 'investor', photos: ['news-capital-markets-day', 'office-london'] },
+  portfolio: { intent: 'partnership', photos: ['office-istanbul', 'office-frankfurt'] },
+};
+const bandPhoto = BANDS[collection]?.photos.find((id) => id !== record.image);
+const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page('contact', { intent: BANDS[collection].intent }), key: `detail.band.${collection}` } : null;
 ---
 <PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={record.image} where={where} titleLang={collection === 'portfolio' ? 'en' : undefined}>
   {collection === 'portfolio' && (
@@ -248,14 +258,12 @@ const companyContact = collection === 'portfolio' ? ctx.page('contact', { intent
 
 {
   companyContact && (
-    <section class="section section-cta" aria-labelledby="company-cta">
-      <div class="wrap">
-        <div class="cta">
-          <h2 id="company-cta">{ctx.t('portfolio.ctaTitle', { name: tr.title })}</h2>
-          <p>{ctx.t('portfolio.ctaText')}</p>
-          <a class="btn btn-primary" href={companyContact}>{ctx.t('portfolio.ctaButton')}<Icon name="arrow" /></a>
-        </div>
-      </div>
-    </section>
+    <PhotoBand ctx={ctx} headingId="company-cta" title={ctx.t('portfolio.ctaTitle', { name: tr.title })} text={ctx.t('portfolio.ctaText')} button={ctx.t('portfolio.ctaButton')} href={companyContact} photo={bandPhoto} where={`${collection}/${record.id}`} />
+  )
+}
+
+{
+  band && (
+    <PhotoBand ctx={ctx} headingId="detail-cta" title={ctx.t(`${band.key}.title`)} text={ctx.t(`${band.key}.text`)} button={ctx.t(`${band.key}.button`)} href={band.href} photo={bandPhoto} where={`${collection}/${record.id}`} />
   )
 }

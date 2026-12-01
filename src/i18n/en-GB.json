@@ -146,6 +146,23 @@
       "news": "More news",
       "reports": "More reports",
       "jobs": "More open roles"
+    },
+    "band": {
+      "news": {
+        "title": "Questions about this story?",
+        "text": "Our press team answers your questions and arranges interviews with the holding and its companies.",
+        "button": "Write to the press team"
+      },
+      "jobs": {
+        "title": "Questions about applying?",
+        "text": "Our people team answers your questions about the role, the process and your start.",
+        "button": "Ask a question"
+      },
+      "reports": {
+        "title": "Questions about this report?",
+        "text": "Our investor relations team explains the figures and what lies behind them.",
+        "button": "Write to investor relations"
+      }
     }
   },
   "contact": {
