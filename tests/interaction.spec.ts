@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { site } from '../src/site.config.mjs';
+import { HEADER_NAV } from '../src/lib/registry.mjs';
 import { PAGES, SAMPLE_PAGES, focusIndicatorProblem, focusShown, label, open, tabKeys } from './helpers';
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
@@ -140,7 +141,9 @@ test.describe('dropdowns at 1366', () => {
     await open(page, 'en-gb');
     await expect(page.locator('.nav-toggle')).toBeHidden();
     const buttons = page.locator('.nav-main .nav-group-btn');
-    expect(await buttons.count()).toBeGreaterThanOrEqual(3);
+    // Every dropdown of the header registry is a button (about and investor relations).
+    expect(await buttons.count()).toBe(HEADER_NAV.filter((n) => n.type === 'dropdown').length);
+    expect(await buttons.count()).toBeGreaterThanOrEqual(2);
     const first = buttons.nth(0);
     const second = buttons.nth(1);
     await first.focus();

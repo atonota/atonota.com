@@ -1,7 +1,15 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { SAMPLE_PAGES, label, open } from './helpers';
 
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
+// The duration tokens of this site (the first, unreduced declaration of each --dur* in tokens.css).
+const TOKENS = (() => {
+  const css = readFileSync('src/styles/tokens.css', 'utf8');
+  const out = new Map<string, number>();
+  for (const m of css.matchAll(/(--dur[\w-]*):\s*(\d+(?:\.\d+)?)ms/g)) if (!out.has(m[1])) out.set(m[1], Number(m[2]));
+  return [...out.values()].filter((v) => v > 1);
+})();
 
 /** Transition and animation durations of every element and pseudo-element, in milliseconds. */
 async function motion(page: import('@playwright/test').Page) {
@@ -25,7 +33,7 @@ async function motion(page: import('@playwright/test').Page) {
 }
 
 for (const path of SAMPLE_PAGES) {
-  test(`motion ${label(path)}: only the shared curve, positive durations, never "all"`, async ({ page }) => {
+  test(`motion ${label(path)}: only the shared curve, token durations, never "all"`, async ({ page }) => {
     await open(page, path);
     const problems: string[] = [];
     for (const row of await motion(page)) {
@@ -33,7 +41,7 @@ for (const path of SAMPLE_PAGES) {
       if (row.property.split(',').some((p) => p.trim() === 'all')) problems.push(`${row.name}: transition-property all`);
       if (row.durations.some((d) => d <= 0)) problems.push(`${row.name}: zero duration in ${row.durations}`);
       for (const easing of row.easing.split(/,(?![^(]*\))/)) if (easing.trim() !== EASE) problems.push(`${row.name}: easing ${easing.trim()}`);
-      if (row.durations.some((d) => d > 240)) problems.push(`${row.name}: duration above the token range`);
+      for (const d of row.durations) if (d > 0 && !TOKENS.includes(d)) problems.push(`${row.name}: duration ${d}ms is not a token (${TOKENS.join(', ')})`);
     }
     expect(problems).toEqual([]);
   });

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { BASE_URL } from '../playwright.config';
-import { site, SITE_BASE } from '../src/site.config.mjs';
-import { PAGES, label, open } from './helpers';
+import { company, site, SITE_BASE } from '../src/site.config.mjs';
+import { PAGES, ROUTES, label, open, rel } from './helpers';
 
 const base = new URL(BASE_URL);
 const origin = base.origin;
@@ -9,6 +9,21 @@ const origin = base.origin;
 // External hosts the site may link to. Anything else is a mistake.
 // The portfolio companies' own sites and the source code host.
 const ALLOWED_HOSTS = new Set(['github.com', 'docs.github.com', ...[site.corecore.devUrl, site.corecore.appUrl, site.idpass.url].map((u) => new URL(u).host)]);
+// Legal pages may also cite supervisory authorities and the vendors' own privacy and opt-out pages.
+const LEGAL_HOSTS = new Set([
+  'datenschutz.hessen.de',
+  'www.kvkk.gov.tr',
+  'www.youronlinechoices.eu',
+  'yandex.com',
+  'policies.google.com',
+  'tools.google.com',
+  'www.facebook.com',
+  'www.criteo.com',
+  'www.nextroll.com',
+  'www.taboola.com',
+]);
+const LEGAL_PAGES = new Set(ROUTES.filter((r) => r.record.legal).map((r) => rel(r.path)));
+const PHONE = `tel:${company.contact_channels.phone.replace(/\s+/g, '')}`;
 
 test('internal links and in-page anchors resolve on every page; addresses have no trailing slash', async ({ page, request }) => {
   const status = new Map<string, number>();
@@ -25,8 +40,12 @@ test('internal links and in-page anchors resolve on every page; addresses have n
       if (!/@example\.(com|org|net)$/.test(target.pathname)) problems.push(`${label(from)} mails a real-looking address: ${href}`);
       continue;
     }
+    if (target.protocol === 'tel:') {
+      if (href !== PHONE) problems.push(`${label(from)} calls an unexpected number: ${href}`);
+      continue;
+    }
     if (target.origin !== origin) {
-      if (!ALLOWED_HOSTS.has(target.host)) problems.push(`${label(from)} links to an unexpected host: ${href}`);
+      if (!ALLOWED_HOSTS.has(target.host) && !(LEGAL_PAGES.has(from) && LEGAL_HOSTS.has(target.host))) problems.push(`${label(from)} links to an unexpected host: ${href}`);
       if (target.protocol !== 'https:') problems.push(`${label(from)} uses a non-https link: ${href}`);
       continue;
     }

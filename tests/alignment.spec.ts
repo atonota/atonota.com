@@ -1,5 +1,6 @@
 // Every block on a detail page starts at the site container's start edge, as on listing pages
 // and the home page. Readable line length comes from max-inline-size, not from centred columns.
+// The complementary side column (aside) on wide screens is not part of the main column.
 import { expect, test } from '@playwright/test';
 import { ROUTES, open, rel } from './helpers';
 
@@ -14,7 +15,8 @@ for (const path of DETAILS) {
         // Text inside a boxed component (card, notice, call to action ...) is measured by its box.
         const BOX = '.card, .quote, .notice, .link-row, .faq details, .cta, .stat, .table-wrap, .form, .timeline > li, .venture, .event, .person, .allocation > li, .feature-story, .split, .fact, .facts > div, .office, .pillars > li, .bento > li, .steps > li, .icon-list > li, .people-group, .tabs, .detail-aside, aside';
         const edge = (el: Element) => (el.closest(BOX) ?? el).getBoundingClientRect().left;
-        const visible = (el: Element) => !el.closest('.sr-only') && el.getBoundingClientRect().width > 0;
+        // The side column (aside) of a detail page is a column of its own and keeps its own start edge.
+        const visible = (el: Element) => !el.closest('.sr-only, aside') && el.getBoundingClientRect().width > 0;
         const main = document.querySelector('main')!;
         const out: { what: string; x: number }[] = [];
         const crumb = main.querySelector('.breadcrumbs');

@@ -39,7 +39,8 @@ for (const path of PAGES.filter((p) => localeOfPath(p) === 'de-DE')) {
         const style = getComputedStyle(el);
         if (style.display === 'none' || style.visibility === 'hidden' || style.display === 'contents') continue;
         if (['auto', 'scroll'].includes(style.overflowX)) continue;
-        if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
+        // Visually hidden headings (clipped to one pixel on purpose) are read by screen readers only.
+        if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 1) {
           out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} ${el.scrollWidth}>${el.clientWidth} "${(el.textContent || '').trim().slice(0, 30)}"`);
         }
       }
