@@ -158,6 +158,27 @@ const theme = {
             if (t) spy.observe(t);
           });
         }
+        // Words that do not fit even after hyphenation (for example "Geschäftsbericht" at 200 %
+        // text on a 320 px screen): WebKit ignores overflow-wrap while hyphens is auto, so such a
+        // box switches to manual hyphens and the word breaks inside its own line, never past it.
+        var TEXT = 'h1, h2, h3, h4, p, li, dt, dd, figcaption, legend, label, summary, blockquote';
+        var fitting = false;
+        var fit = function () {
+          fitting = false;
+          var marked = document.querySelectorAll('[data-fit]');
+          Array.prototype.forEach.call(marked, function (el) { el.removeAttribute('data-fit'); });
+          Array.prototype.forEach.call(document.querySelectorAll(TEXT), function (el) {
+            if (el.clientWidth > 1 && el.scrollWidth > el.clientWidth + 1) el.setAttribute('data-fit', '');
+          });
+        };
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(function () {
+            if (fitting) return;
+            fitting = true;
+            requestAnimationFrame(fit);
+          }).observe(document.body);
+        }
+        fit();
         // Animated logo: plays once (on load, or when it first scrolls into view) and again on
         // hover or keyboard focus of its link. CSS keeps it still with reduced motion.
         var play = function (logo) {

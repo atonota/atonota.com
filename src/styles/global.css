@@ -82,6 +82,13 @@ blockquote,
   -webkit-hyphenate-limit-after: 5;
 }
 
+/* A word longer than its line even after hyphenation (marked by the script in Base.astro): manual
+   hyphens let overflow-wrap break it inside the line (WebKit ignores overflow-wrap with auto). */
+[data-fit] {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
 /* No hyphenation dictionary for the page language (detected in the head script of Base.astro):
    WebKit ignores overflow-wrap while hyphens is auto, so hyphenation is switched off and the
    body's overflow-wrap: break-word breaks only words that are longer than a whole line. */
