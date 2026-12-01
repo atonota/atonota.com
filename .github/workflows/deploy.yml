@@ -17,11 +17,6 @@ env:
   SITE_URL: https://atonota.com
   SITE_BASE: /
 
-# A newer push replaces an older run, so its long test jobs never hold back the next deploy.
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   build:
     name: Build
@@ -108,6 +103,11 @@ jobs:
 
   deploy:
     name: Deploy to Pages
+    # Only the deploy is serialised: a newer push replaces a waiting or running deploy,
+    # while the test jobs of every push run to the end and report.
+    concurrency:
+      group: pages-deploy-${{ github.ref }}
+      cancel-in-progress: true
     # Owner's decision (1 Dec 2026): publish at once; tests still run and report, but do not block the deploy.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [build]
