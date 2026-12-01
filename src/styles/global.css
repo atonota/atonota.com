@@ -22,8 +22,9 @@
   --underline-offset: 0.2em;
   --photo-bg: var(--c-surface-3);
   --hero-min: min(92svh, 56rem);
-  --consent-min: 30dvh;
-  --consent-max: 45dvh;
+  /* Small-viewport units: the part of the screen a phone browser always shows, without its bars. */
+  --consent-min: 30vh;
+  --consent-max: 45vh;
   --timeline-dot: 0.75rem;
   --switch-w: 2.75rem;
   --switch-h: 1.5rem;
@@ -307,7 +308,8 @@ html[data-kbd] :is(.choice, .chip-option, .switch):has(input:focus) {
   width: 100%;
   max-width: var(--page-max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* viewport-fit=cover: on a phone held sideways the notch side keeps its safe area. */
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
 
 main:focus {
@@ -2721,11 +2723,11 @@ tbody th {
   inset-inline: 0;
   inset-block-end: 0;
   z-index: 30;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-height: var(--consent-min);
   max-height: var(--consent-max);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   background: var(--c-inverse);
   color: var(--c-on-inverse);
   box-shadow: var(--sh-2);
@@ -2742,10 +2744,23 @@ html[data-consent-shown] .consent {
 }
 
 .consent-inner {
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
   max-width: var(--page-max);
   margin-inline: auto;
-  padding: var(--sp-6) var(--gutter);
+  /* The bottom edge clears the home indicator on phones with a safe area. */
+  padding: var(--sp-5) max(var(--gutter), env(safe-area-inset-right)) max(var(--sp-4), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--sp-4);
+}
+
+/* Heading, text, policy link and the category switches scroll inside the banner. */
+.consent-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   align-content: center;
   gap: var(--sp-5);
@@ -2794,8 +2809,13 @@ html[data-consent-shown] .consent {
 
 .consent-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: var(--sp-3);
+  /* Accept and reject side by side with equal weight; settings below them on a narrow screen. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.consent-actions .btn-consent-quiet {
+  grid-column: 1 / -1;
 }
 
 /* Accept and reject carry exactly the same weight (GDPR, EDPB guidance). */
@@ -2891,15 +2911,26 @@ html[data-consent-shown] .consent {
     column-gap: var(--sp-8);
   }
 
-  .consent-settings {
+  .consent-inner {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .consent-body {
     grid-column: 1;
   }
 
   .consent-actions {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     align-content: center;
     grid-template-columns: 1fr;
+  }
+}
+
+@supports (height: 1svh) {
+  :root {
+    --consent-min: 30svh;
+    --consent-max: 45svh;
   }
 }
 

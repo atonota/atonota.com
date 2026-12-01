@@ -229,3 +229,52 @@ test('the page works when storage throws, and without JavaScript the banner stay
   await expect(nojs.locator('footer').getByRole('link', { name: 'Cookie-Richtlinie' })).toHaveAttribute('href', LABELS.de.policy);
   await context.close();
 });
+
+// Phones: Safari's bars take part of the screen (CEREZ-BANDI-MOBIL.md). At the visible heights the
+// banner stays between 30 and 45 % of the screen and every button is fully inside it and usable,
+// also with the settings open and with 200 % text (then the text part scrolls, the buttons stay).
+for (const [width, height] of [[390, 664], [320, 568]] as const) {
+  test(`phone ${width} x ${height}: every banner button is fully visible and the text part scrolls`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openFresh(page, 'tr');
+    await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
+    await settled(page);
+    const inView = async () =>
+      page.locator('#consent button:not([hidden])').evaluateAll((els) =>
+        els.map((b) => {
+          const r = b.getBoundingClientRect();
+          const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return { name: (b.textContent || '').trim(), inside: r.top >= 0 && r.bottom <= innerHeight + 0.5 && r.left >= 0 && r.right <= innerWidth + 0.5, hit: !!top && b.contains(top) };
+        }),
+      );
+    const box = (await banner(page).boundingBox())!;
+    expect(box.height / height).toBeGreaterThanOrEqual(0.3 - 0.005);
+    expect(box.height / height).toBeLessThanOrEqual(0.45 + 0.005);
+    for (const b of await inView()) expect(b, b.name).toMatchObject({ inside: true, hit: true });
+
+    await banner(page).locator('[data-consent-action="settings"]').click();
+    await settled(page);
+    for (const b of await inView()) expect(b, `settings open: ${b.name}`).toMatchObject({ inside: true, hit: true });
+
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await page.waitForTimeout(100);
+    for (const b of await inView()) expect(b, `200 %: ${b.name}`).toMatchObject({ inside: true, hit: true });
+    const scrolls = await page.locator('#consent .consent-body').evaluate((el) => el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY === 'auto');
+    expect(scrolls, 'the text part scrolls at 200 %').toBe(true);
+  });
+}
+
+test('iPhone profile: the banner buttons are fully visible and can be tapped @touch', async ({ page }) => {
+  await openFresh(page, 'tr');
+  await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
+  await settled(page);
+  for (const action of ['accept', 'reject', 'settings']) {
+    const b = banner(page).locator(`[data-consent-action="${action}"]`);
+    const r = (await b.boundingBox())!;
+    const vh = await page.evaluate(() => innerHeight);
+    expect(r.y, action).toBeGreaterThanOrEqual(0);
+    expect(r.y + r.height, action).toBeLessThanOrEqual(vh + 0.5);
+  }
+  await banner(page).locator('[data-consent-action="reject"]').tap();
+  await expect(banner(page)).toBeHidden();
+});

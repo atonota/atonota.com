@@ -14,6 +14,8 @@ const policy = ctx.page('cookies');
 ---
 <section class="consent" id="consent" aria-labelledby="consent-title" data-consent hidden>
   <div class="consent-inner">
+    <!-- The text part scrolls inside the banner; the action row below always stays in view. -->
+    <div class="consent-body">
     <div class="consent-text">
       <h2 id="consent-title">{ctx.t('consent.title')}</h2>
       <p>{ctx.t('consent.text')}</p>
@@ -47,6 +49,7 @@ const policy = ctx.page('cookies');
           </span>
         </label>
       </fieldset>
+    </div>
     </div>
     <div class="consent-actions">
       <button class="btn btn-consent" type="button" data-consent-action="accept">{ctx.t('consent.accept')}</button>
