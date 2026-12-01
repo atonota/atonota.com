@@ -3,6 +3,9 @@ import { expect, test } from '@playwright/test';
 import { PAGES, SAMPLE_PAGES, label, open } from './helpers';
 
 // Automated rules cover part of WCAG 2.2 AA; they do not prove full conformance.
+// Colours are judged in their final state: with reduced motion, items appear at once instead of
+// fading in while axe measures them (the motion itself is tested in motion, scroll and logo specs).
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function violations(page: import('@playwright/test').Page) {
