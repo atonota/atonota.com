@@ -55,9 +55,9 @@ translations:
         title: Niemand baut ein Fundament allein
         lead: Ein Gewölbe trägt nur, wenn die Widerlager halten. Unsere Partner sind diese Widerlager, unauffällig, belastbar und unverzichtbar.
         md: |
-          {{holding}} investiert mit eigenem Kapital, doch kaum eine gute Entscheidung fällt bei uns im eigenen Saft. Co-Investoren teilen Risiko und Urteilskraft. Technologiepartner sorgen dafür, dass offene Software auf offenen Gemeinschaften ruht. Hochschulen bringen Fragen, die uns im Tagesgeschäft nicht einfallen würden. Und eine Handvoll Beraterinnen und Berater sagt uns, was wir nicht hören wollen.
+          {{holding}} investiert mit eigenem Kapital, doch kaum eine gute Entscheidung treffen wir im stillen Kämmerlein. Co-Investoren teilen Risiko und Urteilskraft. Technologiepartner sorgen dafür, dass offene Software auf offenen Gemeinschaften ruht. Hochschulen bringen Fragen, die uns im Tagesgeschäft nicht einfallen würden. Und eine Handvoll Beraterinnen und Berater sagt uns, was wir nicht hören wollen.
 
-          Wir suchen Partner, die in Jahrzehnten denken, Offenheit nicht nur dulden, sondern schätzen und lieber gründlich als schnell sind. Wer das teilt, findet bei uns einen Tisch, an dem Zahlen, Code und Zweifel gleichermaßen auf den Tisch kommen.
+          Wir suchen Partner, die in Jahrzehnten denken, Offenheit nicht nur dulden, sondern schätzen und lieber gründlich als schnell sind. Wer das teilt, findet bei uns einen Tisch, an dem Zahlen, Code und Zweifel gleichermaßen zur Sprache kommen.
       circles:
         title: Vier Kreise, ein Anspruch
         text: Unsere Partnerschaften sind so verschieden wie die Fragen, bei denen sie helfen.
@@ -89,7 +89,7 @@ translations:
         title: Wer mit uns arbeitet
         text: Co-Investoren und Partner, die uns in den vergangenen beiden Jahren begleitet haben.
       cio-quote:
-        label: Stimme des Chief Investment Officer
+        label: Stimme des Chief Investment Officers
         quote: Ein guter Co-Investor ist wie ein zweites Paar Augen auf einer langen Nachtfahrt. Er greift nicht ins Lenkrad, aber er sagt rechtzeitig, wenn die Straße enger wird.
         role: Chief Investment Officer, {{holding}}
       beginning:
@@ -132,7 +132,7 @@ translations:
         title: Wie oft berichten Sie?
         text: Partner erhalten einen Halbjahres- und einen Jahresbericht sowie eine Einladung zum jährlichen Strategietag. Bei wesentlichen Ereignissen informieren wir sofort.
       faq-exclusive:
-        title: Müssen Partner exklusiv mit Ihnen arbeiten?
+        title: Müssen wir exklusiv mit Ihnen arbeiten?
         text: Nein. Wir erwarten nur, dass Sie mögliche Interessenkonflikte offenlegen, damit beide Seiten sauber entscheiden können.
       faq-technology:
         title: Kann mein Unternehmen Technologiepartner werden?
@@ -142,23 +142,23 @@ translations:
         text: Ja, gemeinsam mit den Hochschulen und meist mit einem Thema aus unserem Portfolio. Bewerben Sie sich mit einer kurzen Skizze Ihrer Frage.
       faq-conflict:
         title: Wie gehen Sie mit Interessenkonflikten um?
-        text: Jeder Konflikt wird dem Aufsichtsrat gemeldet und dokumentiert. Wer betroffen ist, nimmt an der Entscheidung nicht teil.
+        text: Wir melden jeden Konflikt dem Aufsichtsrat und dokumentieren ihn. Wer betroffen ist, nimmt an der Entscheidung nicht teil.
       cta:
         title: Lassen Sie uns über eine Partnerschaft sprechen
         text: Ob Co-Investment, Technologie oder Forschung, wir hören zuerst zu.
         button: Partnerschaft anfragen
   en-GB:
     status: published
-    title: Partners who go the long way with us
+    title: Partners in it for the long haul
     summary: Co-investors, technology partners, universities and advisors stand alongside {{holding}}. How a partnership begins and what it gives you.
     texts:
       intro:
         title: Nobody builds a foundation alone
         lead: A vault stands only as long as its abutments hold. Our partners are those abutments, unassuming, resilient and indispensable.
         md: |
-          {{holding}} invests its own capital, yet hardly a good decision here is made in isolation. Co-investors share risk and judgement. Technology partners make sure open software rests on open communities. Universities bring questions that would never occur to us in the daily round. And a handful of advisors tell us what we would rather not hear.
+          We invest our own capital, yet few of our good decisions are made in isolation. Co-investors share risk and judgement. Technology partners make sure open software rests on open communities. Universities bring questions that would never occur to us in the daily round. And a handful of advisors tell us what we would rather not hear.
 
-          We look for partners who think in decades, who do not merely tolerate openness but value it, and who prefer thorough to quick. If that sounds like you, there is a table here at which figures, code and doubts are laid out alike.
+          We look for partners who think in decades, who do not merely tolerate openness but value it, and who prefer thoroughness to speed. If that sounds like you, there is a table here at which figures, code and doubts are laid out alike.
       circles:
         title: Four circles, one standard
         text: Our partnerships are as varied as the questions they help us answer.
@@ -171,9 +171,9 @@ translations:
       tab-technology:
         title: Technology
         md: |
-          Our portfolio companies build on open projects such as Frappe and Keycloak. We see ourselves as part of these communities, not as their silent beneficiaries: whoever lives off them gives back bug reports, translations and code.
+          Our portfolio companies build on open projects such as Frappe and Keycloak. We see ourselves as part of these communities, not as their silent beneficiaries: those who live off them give something back: bug reports, translations and code.
 
-          We work with providers of infrastructure and security testing wherever European data centres, independent tests and dependable operations are at stake.
+          We work with providers of infrastructure and security testing wherever European data centres, independent testing and dependable operations matter.
       tab-research:
         title: Universities
         md: |
@@ -183,12 +183,12 @@ translations:
       tab-advisors:
         title: Advisors
         md: |
-          A small circle of advisors accompanies us from security research, data protection law and the sale of business software. They hold no seat on our boards and have no power to give instructions.
+          A small circle of advisors from security research, data protection law and business software sales supports us. They hold no seat on our boards and cannot issue instructions.
 
-          Their task is simple and precious: they ask the awkward question before a customer does.
+          Their task is simple and invaluable: they ask the awkward question before a customer does.
       wall:
         title: Who works with us
-        text: Co-investors and partners who have accompanied us over the past two years.
+        text: Co-investors and partners who have worked with us over the past two years.
       cio-quote:
         label: A word from our Chief Investment Officer
         quote: A good co-investor is like a second pair of eyes on a long night drive. They never grab the wheel, but they tell you in good time when the road narrows.
@@ -203,7 +203,7 @@ translations:
         title: Test the fit
         text: We set out how we invest, report and decide. You examine us as thoroughly as we examine our companies.
       step-terms:
-        title: Agree
+        title: Agree the terms
         text: We put the terms in writing, clearly and without small print, and name fixed contacts on both sides.
       step-together:
         title: Work together
@@ -216,7 +216,7 @@ translations:
         text: You see the same figures, risks and setbacks as our executive board, not a polished version of them.
       benefit-deals:
         title: Access to investments
-        text: Co-investors receive an offer in suitable rounds, on the same terms as {{holding}}.
+        text: Co-investors are offered a share in suitable rounds, on the same terms as {{holding}}.
       benefit-network:
         title: A network across three cities
         text: Teams in Frankfurt, Istanbul and London open doors to customers, talent and authorities in three markets.
@@ -231,13 +231,13 @@ translations:
         text: We have no fixed floor. What matters more is whether you share our long investment horizon. We discuss the amount for each round individually.
       faq-reporting:
         title: How often do you report?
-        text: Partners receive a half-year and an annual report as well as an invitation to the yearly strategy day. We inform you at once about material events.
+        text: Partners receive a half-year and an annual report as well as an invitation to the yearly strategy day. We inform you of material events at once.
       faq-exclusive:
         title: Do partners have to work with you exclusively?
-        text: No. We only ask that you disclose possible conflicts of interest so that both sides can decide cleanly.
+        text: No. We only ask that you disclose possible conflicts of interest so that both sides can decide on a clear basis.
       faq-technology:
         title: Can my company become a technology partner?
-        text: Gladly, if your offer suits open European business software. Write to us briefly about what you offer and whom it helps.
+        text: Yes, if what you offer fits open European business software. Tell us briefly what it is and whom it helps.
       faq-research:
         title: Do you supervise theses?
         text: Yes, together with the universities and usually on a topic from our portfolio. Apply with a short outline of your question.
@@ -245,21 +245,21 @@ translations:
         title: How do you handle conflicts of interest?
         text: Every conflict is reported to the supervisory board and recorded. Anyone affected takes no part in the decision.
       cta:
-        title: Let us talk about a partnership
-        text: Co-investment, technology or research, we listen first.
+        title: Let's talk about a partnership
+        text: Whether it is co-investment, technology or research, we listen first.
         button: Discuss a partnership
   tr-TR:
     status: published
     title: Uzun yolu bizimle yürüyen ortaklar
-    summary: Ortak yatırımcılar, teknoloji ortakları, üniversiteler ve danışmanlar {{holding}}'nın yanında. Bir ortaklık nasıl başlar ve size ne kazandırır?
+    summary: Ortak yatırımcılar, teknoloji ortakları, üniversiteler ve danışmanlar {{holding}} şirketinin yanında. Bir ortaklık nasıl başlar ve size ne kazandırır?
     texts:
       intro:
         title: Hiç kimse bir temeli tek başına kurmaz
         lead: Bir kemer, ancak ayakları sağlam durduğu sürece ayakta kalır. Ortaklarımız bu ayaklardır. Gösterişsiz, dayanıklı ve vazgeçilmezdirler.
         md: |
-          {{holding}} kendi sermayesiyle yatırım yapar, ama bizde iyi kararların neredeyse hiçbiri kapalı kapılar ardında alınmaz. Ortak yatırımcılar riski ve muhakemeyi paylaşır. Teknoloji ortakları, açık yazılımın açık topluluklar üzerinde durmasını sağlar. Üniversiteler, günlük işlerin telaşında aklımıza gelmeyecek sorular getirir. Bir avuç danışman da duymak istemediklerimizi bize söyler.
+          Kendi sermayemizle yatırım yaparız, ama bizde iyi kararların neredeyse hiçbiri kapalı kapılar ardında alınmaz. Ortak yatırımcılar riski ve muhakemeyi paylaşır. Teknoloji ortakları, açık yazılımın açık topluluklar üzerinde durmasını sağlar. Üniversiteler, günlük işlerin telaşında aklımıza gelmeyecek sorular getirir. Bir avuç danışman da duymak istemediklerimizi bize söyler.
 
-          On yıllarla düşünen, açıklığa yalnızca katlanmayan, ona değer veren ve hızı değil özeni seçen ortaklar arıyoruz. Bu size tanıdık geliyorsa, rakamların, kodun ve şüphelerin aynı açıklıkla masaya konduğu bir masamız var.
+          Onlarca yıl ileriyi düşünen, açıklığa katlanmakla kalmayıp ona değer veren ve hızı değil özeni seçen ortaklar arıyoruz. Bu size tanıdık geliyorsa, rakamların, kodun ve şüphelerin aynı açıklıkla konuşulduğu bir masamız var.
       circles:
         title: Dört çevre, tek bir ölçü
         text: Ortaklıklarımız, yardımcı oldukları sorular kadar çeşitlidir.
@@ -272,7 +272,7 @@ translations:
       tab-technology:
         title: Teknoloji
         md: |
-          Portföy şirketlerimiz Frappe ve Keycloak gibi açık projelerin üzerine inşa ediyor. Kendimizi bu toplulukların sessiz yararlanıcısı değil, bir parçası olarak görüyoruz. Onlardan beslenen, hata kayıtlarıyla, çevirilerle ve kodla karşılık verir.
+          Portföy şirketlerimiz Frappe ve Keycloak gibi açık projelerin üzerine kuruluyor. Kendimizi bu toplulukların sessiz yararlanıcısı değil, bir parçası olarak görüyoruz. Onlardan beslenen, hata kayıtlarıyla, çevirilerle ve kodla karşılık verir.
 
           Avrupa'daki veri merkezleri, bağımsız testler ve güvenilir işletim söz konusu olduğunda altyapı ve güvenlik denetimi sağlayıcılarıyla birlikte çalışıyoruz.
       tab-research:
@@ -280,7 +280,7 @@ translations:
         md: |
           Frankfurt, İstanbul ve Londra'daki üniversitelerle bitirme tezlerini, konuk derslerini ve öğrenci pozisyonlarını konuşuyoruz. Özellikle kimlik ve erişim, tasarımdan itibaren veri koruma ve yapay zekâ asistanlarının insanların yargısını elinden almadan onlara nasıl destek olabileceği sorusu ilgimizi çekiyor.
 
-          Bu sorular üzerinde çalışan öğrencilere kapımız açık, fikirleri henüz yarım olsa bile.
+          Fikirleri henüz yarım olsa bile, bu sorular üzerinde çalışan öğrencilere kapımız açık.
       tab-advisors:
         title: Danışmanlar
         md: |
@@ -291,11 +291,11 @@ translations:
         title: Bizimle çalışanlar
         text: Son iki yılda bize eşlik eden ortak yatırımcılar ve iş ortakları.
       cio-quote:
-        label: Yatırım Direktörümüzden
+        label: Yatırım direktörümüzden
         quote: İyi bir ortak yatırımcı, uzun bir gece yolculuğunda ikinci bir çift göz gibidir. Direksiyona asla uzanmaz, ama yol daralmaya başladığında bunu vaktinde söyler.
         role: Yatırım Direktörü (CIO), {{holding}}
       beginning:
-        title: Bir ortaklık nasıl başlar
+        title: Bir ortaklık nasıl başlar?
         text: Dört adım, form yığını yok. Her şey bir sohbetle başlar, iki tarafın da güvendiği bir el sıkışmayla biter.
       step-contact:
         title: Tanışmak
@@ -305,13 +305,13 @@ translations:
         text: Nasıl yatırım yaptığımızı, nasıl raporladığımızı ve nasıl karar verdiğimizi açıkça anlatırız. Siz de bizi, bizim şirketlerimizi incelediğimiz titizlikle incelersiniz.
       step-terms:
         title: Anlaşmak
-        text: Koşulları açık, küçük puntosuz bir dille yazıya dökeriz ve iki tarafta da sabit muhataplar belirleriz.
+        text: Koşulları açık bir dille, gizli madde bırakmadan yazıya dökeriz ve iki tarafta da sabit muhataplar belirleriz.
       step-together:
         title: Birlikte çalışmak
         text: Düzenli raporlar, yılda bir strateji günü ve önemli anlarda kısa bir iletişim hattı.
       benefits:
-        title: Ortaklarımız neler kazanır
-        text: Bir ortaklık, ancak iki taraf da ondan daha bilge çıkarsa değerlidir.
+        title: Ortaklarımız neler kazanır?
+        text: Bir ortaklık, ancak iki taraf da ondan bir şey öğrenerek çıkarsa değerlidir.
       benefit-insight:
         title: Parlatılmış değil, gerçek bilgi
         text: Yönetim kurulumuzun gördüğü rakamları, riskleri ve aksilikleri aynen görürsünüz, süslenmiş bir özetini değil.
@@ -328,17 +328,17 @@ translations:
         title: Sık sorulan sorular
         text: Bir ortaklığın başında bize en sık sorulanlar.
       faq-minimum:
-        title: Ortak yatırımcılar için bir alt tutar var mı?
+        title: Ortak yatırımcılar için asgari bir tutar var mı?
         text: Sabit bir alt sınırımız yok. Asıl önemli olan, uzun yatırım ufkumuzu paylaşıp paylaşmadığınızdır. Tutarı her tur için ayrıca konuşuruz.
       faq-reporting:
-        title: Ne sıklıkla raporlama yapıyorsunuz?
-        text: Ortaklarımız bir ara dönem raporu, bir yıllık rapor ve yıllık strateji gününe davet alır. Önemli gelişmeleri ise hemen bildiririz.
+        title: Ne sıklıkla rapor veriyorsunuz?
+        text: Ortaklarımız her yıl bir ara dönem raporu ve bir faaliyet raporu alır, yıllık strateji gününe de davet edilir. Önemli gelişmeleri ise hemen bildiririz.
       faq-exclusive:
-        title: Ortakların yalnızca sizinle çalışması gerekir mi?
+        title: Yalnızca sizinle mi çalışmamız gerekir?
         text: Hayır. İki tarafın da temiz karar verebilmesi için olası çıkar çatışmalarını açıklamanızı bekleriz, o kadar.
       faq-technology:
         title: Şirketim teknoloji ortağınız olabilir mi?
-        text: Memnuniyetle, sunduğunuz hizmet açık Avrupa kurumsal yazılımına uyuyorsa. Neyi kime sunduğunuzu kısaca yazmanız yeterli.
+        text: Sunduğunuz hizmet Avrupa'daki açık kurumsal yazılıma uyuyorsa memnuniyetle. Neyi kime sunduğunuzu kısaca yazmanız yeterli.
       faq-research:
         title: Bitirme tezlerine danışmanlık yapıyor musunuz?
         text: Evet, üniversitelerle birlikte ve çoğunlukla portföyümüzden bir konu üzerinde. Sorunuzu anlatan kısa bir taslakla başvurabilirsiniz.
@@ -347,5 +347,5 @@ translations:
         text: Her çatışma denetim kuruluna bildirilir ve kayda geçer. Çatışmadan etkilenen kişi karara katılmaz.
       cta:
         title: Bir ortaklığı konuşalım
-        text: Ortak yatırım, teknoloji ya da araştırma, önce sizi dinleriz.
-        button: Ortaklık için yazın
+        text: Konu ister ortak yatırım, ister teknoloji, ister araştırma olsun, önce sizi dinleriz.
+        button: Ortaklık için bize yazın

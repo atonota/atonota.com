@@ -13,12 +13,12 @@ translations:
   de-DE:
     status: published
     title: Danke für Ihre Nachricht
-    summary: Ihre Nachricht ist bei uns angekommen. Ein Mensch aus unserem Team liest sie und antwortet Ihnen innerhalb von fünf Arbeitstagen.
+    summary: Die Formulare laufen noch im Demonstrationsmodus. Ihre Nachricht hat Ihren Browser deshalb nicht verlassen. Sobald die Formulare aktiv sind, liest ein Mensch aus unserem Team jede Nachricht und antwortet innerhalb von fünf Arbeitstagen.
     texts:
       next-steps:
         title: Wie es jetzt weitergeht
         md: |
-          Ihre Nachricht liegt nicht in einem anonymen Postfach. Noch heute oder am nächsten Arbeitstag liest sie ein Mitglied unseres Teams und gibt sie an die Person weiter, die Ihnen am besten antworten kann.
+          Sobald die Formulare aktiv sind, landet Ihre Nachricht nicht in einem anonymen Postfach. Noch heute oder am nächsten Arbeitstag liest sie ein Mitglied unseres Teams und gibt sie an die Person weiter, die Ihnen am besten antworten kann.
 
           Innerhalb von fünf Arbeitstagen erhalten Sie eine persönliche Antwort, mit dem Namen der Person, die sich um Ihr Anliegen kümmert. Braucht eine gründliche Antwort länger, sagen wir Ihnen das und nennen einen Termin.
 
@@ -27,7 +27,7 @@ translations:
         title: Bis dahin
         text: Vielleicht möchten Sie sich in der Zwischenzeit umsehen.
       card-home:
-        title: Zur Startseite
+        title: Startseite
         text: Wer wir sind, woran wir glauben und wie aus einem Gespräch eine Beteiligung wird.
         cta: Startseite
       card-portfolio:
@@ -41,12 +41,12 @@ translations:
   en-GB:
     status: published
     title: Thank you for your message
-    summary: Your message has reached us. A member of our team will read it and reply to you personally within five working days.
+    summary: Thank you for writing. The forms are still in demonstration mode, so nothing has been sent yet. Once they are live, a member of our team will reply within five working days.
     texts:
       next-steps:
         title: What happens next
         md: |
-          Your message has not disappeared into an anonymous inbox. Today or on the next working day, a member of our team will read it and pass it to the person best placed to answer.
+          Once the forms are live, your message will not disappear into an anonymous inbox. Today or on the next working day, a member of our team will read it and pass it to the person best placed to answer.
 
           Within five working days you will receive a personal reply, with the name of the person looking after your request. If a thorough answer takes longer, we will tell you so and give you a date.
 
@@ -57,7 +57,7 @@ translations:
       card-home:
         title: Back to the home page
         text: Who we are, what we believe and how a conversation becomes an investment.
-        cta: Home page
+        cta: Go to the home page
       card-portfolio:
         title: Our portfolio
         text: Two companies, one idea. What the one builds, the other protects.
@@ -72,7 +72,7 @@ translations:
     summary: Mesajınız bize ulaştı. Ekibimizden bir kişi mesajınızı okuyacak ve beş iş günü içinde size bizzat yanıt verecek.
     texts:
       next-steps:
-        title: Bundan sonra ne olacak
+        title: Bundan sonra ne olacak?
         md: |
           Mesajınız isimsiz bir posta kutusunda beklemiyor. Bugün ya da bir sonraki iş günü ekibimizden biri mesajınızı okuyacak. Sonra mesajınızı size en iyi yanıtı verecek kişiye iletecek.
 
@@ -83,14 +83,14 @@ translations:
         title: Bu arada
         text: Beklerken sitemizde biraz gezinmek isteyebilirsiniz.
       card-home:
-        title: Ana sayfaya dönün
+        title: Ana sayfaya dön
         text: Kim olduğumuzu, neye inandığımızı ve bir görüşmenin nasıl yatırıma dönüştüğünü anlatıyoruz.
         cta: Ana sayfa
       card-portfolio:
         title: Portföyümüz
         text: İki şirket, tek bir düşünce. Birinin inşa ettiğini öteki koruyor.
-        cta: Portföyü görün
+        cta: Portföyü gör
       card-news:
         title: Haberler ve basın
         text: Holdingden ve şirketlerinden en yeni duyurular.
-        cta: Haberleri okuyun
+        cta: Haberleri oku

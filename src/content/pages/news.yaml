@@ -76,10 +76,10 @@ translations:
     summary: Press releases, investor news and updates from the portfolio, together with press contacts, media material and our rules on embargoes.
     texts:
       stories:
-        title: What happened lately
-        text: The latest story first, followed by all others in order of year. Use the filters to show only press releases, company news or investor news.
+        title: What has happened recently
+        text: The latest story first, followed by everything else, sorted by year. Use the filters to show only press releases, company news or investor news.
       press-contacts:
-        title: Your line to the press office
+        title: A direct line to the press office
         rows:
           - [Press office, "{{press_email}}"]
           - [Telephone Frankfurt am Main, "{{phone}}"]
@@ -88,7 +88,7 @@ translations:
           - [Availability, "Monday to Friday, 9 am to 6 pm local time, and beyond those hours for urgent enquiries"]
       media-kit:
         title: Media kit
-        text: We are glad to send you whatever your piece requires. Simply tell us briefly what you need it for.
+        text: We are happy to send you whatever your piece needs. Simply tell us briefly what you need it for.
       kit-logos:
         title: Logos and brand guidelines
         text: The {{holding}} logo in every format, with the rules on colours, spacing and spelling. On request.
@@ -97,7 +97,7 @@ translations:
         text: Print-quality photographs of the executive and supervisory boards, with captions and credits.
       kit-factsheet:
         title: Fact sheet
-        text: The key figures and facts on the holding and its investments on a single page, with a reference date.
+        text: The key figures and facts on the holding and its investments on a single page, with the date they refer to.
       kit-photos:
         title: Photo archive
         text: Pictures from our offices in Frankfurt am Main, Istanbul and London, and from the portfolio companies.
@@ -111,7 +111,7 @@ translations:
         title: How we communicate
         lead: We speak when there is something to say. Not because the calendar demands an announcement.
         md: |
-          In our industry, noise comes cheap. Every funding round becomes a breakthrough, every pilot a revolution. We do things differently. Facts come first, then context, and superlatives only when we can back them up.
+          In our industry, noise comes cheap. Every funding round becomes a breakthrough, every pilot a revolution. We take the opposite approach. Facts come first, then context, and superlatives only when we can back them up.
 
           That is why every announcement states a product's status as it truly is. If something is still in development, we say so. If figures are unaudited, we say that too. And when we get something wrong, we correct the release openly rather than changing it quietly.
 
@@ -132,22 +132,22 @@ translations:
         title: Basın ofisine doğrudan ulaşın
         rows:
           - [Basın ofisi, "{{press_email}}"]
-          - [Telefon Frankfurt am Main, "{{phone}}"]
-          - [Telefon İstanbul, +90 212 123 45 67]
-          - [Telefon Londra, +44 20 7946 0000]
+          - [Frankfurt am Main telefonu, "{{phone}}"]
+          - [İstanbul telefonu, +90 212 123 45 67]
+          - [Londra telefonu, +44 20 7946 0000]
           - [Ulaşılabilir saatler, "Pazartesiden cumaya, yerel saatle 9.00 ile 18.00 arası. Acil taleplerde bu saatlerin dışında da yanıt veriyoruz."]
       media-kit:
         title: Basın kiti
         text: Haberiniz için neye ihtiyacınız varsa memnuniyetle göndeririz. Malzemeyi ne için kullanacağınızı kısaca yazmanız yeterli.
       kit-logos:
         title: Logolar ve marka kılavuzu
-        text: "{{holding}} logosu tüm biçimleriyle elinizde olur. Renk, boşluk ve yazım kuralları da yanında gelir. İstek üzerine gönderilir."
+        text: "{{holding}} logosunu bütün biçimleriyle, renk, boşluk ve yazım kurallarıyla birlikte istek üzerine göndeririz."
       kit-portraits:
         title: Yönetici portreleri
         text: Yönetim kurulu ve denetim kurulu üyelerinin baskıya uygun fotoğrafları, alt yazı ve kaynak bilgisiyle.
       kit-factsheet:
         title: Bilgi notu
-        text: Holding ve yatırımları hakkındaki temel rakamlar ve bilgiler, tarihiyle birlikte tek bir sayfada.
+        text: Holding ve yatırımları hakkındaki temel rakamlar ve bilgiler, son güncelleme tarihiyle birlikte tek bir sayfada.
       kit-photos:
         title: Fotoğraf arşivi
         text: Frankfurt am Main, İstanbul ve Londra ofislerimizden ve portföy şirketlerinden fotoğraflar.
@@ -156,9 +156,9 @@ translations:
         text: "{{holding}} hakkında bir kısa, bir de uzun paragraf. Bu metinleri ayrıca onay almadan yayımlayabilirsiniz."
       kit-embargo:
         title: Ambargo kuralları
-        text: Ambargolu bültenler size tarih ve saatle birlikte ulaşır. Bu süreye istisnasız uymanızı rica ediyoruz.
+        text: Ambargolu bültenler size tarih ve saatle birlikte ulaşır. Bu tarih ve saate istisnasız uymanızı rica ediyoruz.
       principles:
-        title: Nasıl iletişim kuruyoruz
+        title: Nasıl iletişim kuruyoruz?
         lead: Söyleyecek bir şeyimiz olduğunda konuşuruz. Takvim bir duyuru istediği için değil.
         md: |
           Bizim sektörümüzde gürültü ucuzdur. Her yatırım turu bir atılım, her pilot proje bir devrim diye duyurulur. Biz başka türlü davranıyoruz. Önce gerçekler gelir, sonra yorum. Üstünlük bildiren sözleri yalnızca kanıtlayabildiğimizde kullanırız.
@@ -168,5 +168,5 @@ translations:
           Gazeteciler, soruları rahatsız edici olsa bile bizden yanıt alır. Sözcülerimiz kendi adlarıyla konuşur ve söyledikleri sözün arkasında durur.
       cta:
         title: "{{holding}} hakkında bir haber mi hazırlıyorsunuz?"
-        text: Konuyu ve yanıta ne zamana kadar ihtiyacınız olduğunu yazın. Size bizzat dönüş yaparız.
-        button: Basın talebi gönderin
+        text: Konuyu ve yanıta ne zamana kadar ihtiyacınız olduğunu yazın. Size bizzat yanıt veririz.
+        button: Basın talebi gönder

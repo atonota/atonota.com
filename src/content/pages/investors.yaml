@@ -41,35 +41,35 @@ translations:
   de-DE:
     status: published
     title: Geduldiges Kapital, offen erklärt
-    summary: Wie {{holding}} investiert, wofür das Kapital arbeitet und wie die Holding geführt wird. Berichte, Termine und Aktionärsinformationen an einem Ort.
+    summary: Wie wir investieren, wofür unser Kapital arbeitet und wie wir geführt werden. Berichte, Termine und Aktionärsinformationen an einem Ort.
     texts:
       story:
         title: Die Geschichte hinter unserem Kapital
-        lead: Wer Aktionär von {{holding}} wird, kauft keine Wette auf einen schnellen Verkauf. Er erwirbt einen Anteil an Werkzeugen, auf denen europäische Unternehmen auch in zwanzig Jahren noch arbeiten sollen.
+        lead: Wer Aktionär von {{holding}} wird, kauft keine Wette auf einen schnellen Verkauf. Er erwirbt einen Anteil an Unternehmen, deren Werkzeuge europäische Firmen auch in zwanzig Jahren noch nutzen sollen.
         md: |
-          {{holding}} ist eine nicht börsennotierte Aktiengesellschaft mit Sitz in Frankfurt am Main. Ihre Namensaktien liegen bei den Gründern, bei einer Handvoll Family Offices und bei Mitarbeitenden, die mit eigenem Geld an die Sache glauben. Es gibt keinen Kurs, der morgens nervös zuckt, und keinen Fonds, der nach sieben Jahren zurückgezahlt werden muss. Diese Freiheit ist unser wertvollstes Kapital.
+          {{holding}} ist eine nicht börsennotierte Aktiengesellschaft mit Sitz in Frankfurt am Main. Ihre Namensaktien liegen beim Gründungsteam, bei einer Handvoll Family Offices und bei Mitarbeitenden, die mit eigenem Geld an die Sache glauben. Es gibt keinen Kurs, der morgens nervös zuckt, und keinen Fonds, der nach sieben Jahren zurückgezahlt werden muss. Diese Freiheit ist unser wertvollstes Kapital.
 
           Mit ihr haben wir uns an zwei Unternehmen beteiligt, die zusammengehören wie Schloss und Schlüssel. {{corecore}} baut ein offenes SaaS-SDK mit Headless Panel auf Frappe, in dem jeder Mandant seine eigene Datenbank erhält. {{idpass}} sorgt dafür, dass nur die Richtigen hineinkommen, und auch sie nur so weit, wie sie dürfen. Unser Geld finanziert in beiden Fällen dasselbe Dreieck: das Produkt, das Team, das es baut, und die Märkte, in denen es sich bewähren muss.
 
-          Die Holding führt nicht das Tagesgeschäft ihrer Beteiligungen. Sie hält die Mehrheit, sitzt in den Beiräten, stellt Recht, Finanzen und Kontakte bereit und lässt die Geschäftsführungen ihre Arbeit tun. Vorstand und Aufsichtsrat folgen einer Geschäftsordnung, die jede Investition ab einer Million Euro an die Zustimmung des Aufsichtsrats bindet. Den Aktionären berichten wir zweimal im Jahr ausführlich und einmal im Quartal in einem Brief des Vorstands.
+          Die Holding führt nicht das Tagesgeschäft ihrer Beteiligungen. Sie hält die Mehrheit, sitzt in den Beiräten, stellt Recht, Finanzen und Kontakte bereit und lässt die Geschäftsführungen ihre Arbeit tun. Vorstand und Aufsichtsrat folgen einer Geschäftsordnung, die jede Beteiligung ab 10 Mio. Euro an die Zustimmung des Aufsichtsrats bindet. Den Aktionären berichten wir zweimal im Jahr ausführlich und einmal im Quartal in einem Brief des Vorstands.
 
           [Mehr zu Vorstand, Aufsichtsrat und Kontrolle](/~page/governance)
       key-figures:
         title: Kennzahlen auf einen Blick
-        text: Vier Zahlen, die zeigen, wie die Holding dasteht.
-        note: Stand 30. September 2026, ungeprüft. Das investierte Kapital enthält die im November 2026 vereinbarte Beteiligung an {{idpass}}.
+        text: Vier Zahlen, die zeigen, wie wir dastehen.
+        note: Stand 30. September 2026, ungeprüft. Abweichend davon enthält das investierte Kapital bereits die im November 2026 vereinbarte Beteiligung an {{idpass}}.
       kf-nav:
         title: Nettoinventarwert
         text: Beteiligungen und liquide Mittel, abzüglich aller Verbindlichkeiten
       kf-committed:
         title: zugesagtes Kapital
-        text: von Gründern, Family Offices und Mitarbeitenden
+        text: vom Gründungsteam, von Family Offices und Mitarbeitenden
       kf-invested:
         title: investiert
         text: in {{corecore}} und {{idpass}}
       kf-equity-ratio:
         title: Eigenkapitalquote
-        text: Die Holding finanziert sich fast ohne Kredite
+        text: Wir finanzieren uns fast ohne Kredite
       areas:
         title: Alles für Aktionärinnen und Aktionäre
         text: Vier Räume, jeder mit einer eigenen Aufgabe. Treten Sie dort ein, wo Ihre Frage wohnt.
@@ -94,7 +94,7 @@ translations:
         text: Der neueste Bericht steht vorn. Dahinter warten die Präsentationen und Berichte der vergangenen Monate.
       next-dates:
         title: Die nächsten Termine
-        text: Drei Daten, die Sie schon heute in Ihren Kalender schreiben können.
+        text: Drei Termine, die Sie schon heute in Ihren Kalender schreiben können.
       next-annual-report:
         title: Geschäftsbericht 2026
         text: Veröffentlichung um 7:30 Uhr auf dieser Website
@@ -119,7 +119,7 @@ translations:
       cta:
         title: Sprechen wir über Ihre Beteiligung
         text: Ob Sie bereits Aktionär sind oder als Co-Investor an unserer Seite stehen möchten, wir nehmen uns Zeit für Ihre Fragen.
-        button: Investor Relations schreiben
+        button: An Investor Relations schreiben
   en-GB:
     status: published
     title: Patient capital, plainly explained
@@ -133,7 +133,7 @@ translations:
 
           We have used it to invest in two companies that belong together like lock and key. {{corecore}} builds an open SaaS SDK and headless panel on Frappe, giving every tenant a database of its own. {{idpass}} makes sure that only the right people get in, and only as far as they are allowed to go. In both cases our money funds the same triangle: the product, the team that builds it and the markets in which it has to prove itself.
 
-          The holding does not run the day-to-day business of its companies. It holds the majority, sits on the advisory boards, provides legal, financial and commercial support, and lets management get on with the job. The executive board and the supervisory board work to rules of procedure that require supervisory board approval for every investment of one million euros or more. Shareholders receive a full report twice a year and a letter from the executive board every quarter.
+          The holding does not run the day-to-day business of its companies. It holds the majority, sits on the advisory boards, provides legal, financial and commercial support, and lets management get on with the job. The executive board and the supervisory board work to rules of procedure that require supervisory board approval for every investment of €10 million or more. Shareholders receive a full report twice a year and a letter from the executive board every quarter.
 
           [More on the boards and how they are held to account](/~page/governance)
       key-figures:
@@ -166,7 +166,7 @@ translations:
       area-shareholders:
         title: Shareholder information
         text: Share capital, the circle of shareholders, the share register and the rules by which shares change hands.
-        cta: Shareholder information
+        cta: View shareholder information
       area-presentations:
         title: Presentations
         text: Slides and recordings from the AGM, the capital markets day and our company presentation.
@@ -199,23 +199,23 @@ translations:
           - [Telephone, "{{phone}}"]
           - [Address, "{{address}}"]
       cta:
-        title: Let us talk about your stake
+        title: Let's talk about your stake
         text: Whether you are already a shareholder or would like to join us as a co-investor, we will make time for your questions.
         button: Write to investor relations
   tr-TR:
     status: published
-    title: Sabırlı sermaye, açıkça anlatılmış
-    summary: "{{holding}}'nın nasıl yatırım yaptığı, sermayenin neye hizmet ettiği ve holdingin nasıl yönetildiği. Raporlar, takvim ve pay sahibi bilgileri tek bir yerde."
+    title: Sabırlı sermaye, açık bir dille
+    summary: "{{holding}} şirketinin nasıl yatırım yaptığı, sermayenin neye hizmet ettiği ve holdingin nasıl yönetildiği. Raporlar, takvim ve pay sahibi bilgileri tek bir yerde."
     texts:
       story:
         title: Sermayemizin ardındaki hikâye
-        lead: "{{holding}}'ya pay sahibi olmak, hızlı bir satışa oynanan bir bahis değildir. Avrupalı şirketlerin yirmi yıl sonra da işlerini üzerinde yürüteceği araçlara ortak olmaktır."
+        lead: "{{holding}} şirketinde pay sahibi olmak, hızlı bir satışa oynanan bir bahis değildir. Avrupalı şirketlerin yirmi yıl sonra da işlerini üzerinde yürüteceği araçlara ortak olmaktır."
         md: |
-          {{holding}}, merkezi Frankfurt am Main'da bulunan, borsada işlem görmeyen bir Alman anonim şirketidir. Nama yazılı payları kurucuların, birkaç aile ofisinin ve bu fikre kendi parasıyla inanan çalışanların elindedir. Her sabah sinirli sinirli kıpırdayan bir hisse fiyatı da, yedi yıl sonra tasfiye edilmesi gereken bir fon da yoktur. Bu özgürlük, sahip olduğumuz en değerli sermayedir.
+          {{holding}}, merkezi Frankfurt am Main'de bulunan, borsada işlem görmeyen bir Alman anonim şirketidir. Nama yazılı payları kurucuların, birkaç aile ofisinin ve bu fikre kendi parasıyla inanan çalışanların elindedir. Her sabah sinirli sinirli kıpırdayan bir hisse fiyatı da, yedi yıl sonra tasfiye edilmesi gereken bir fon da yoktur. Bu özgürlük, sahip olduğumuz en değerli sermayedir.
 
-          Bu özgürlükle, kilit ile anahtar gibi birbirini tamamlayan iki şirkete ortak olduk. {{corecore}}, Frappe üzerinde açık bir SaaS SDK ve headless panel geliştiriyor, her müşteriye kendi veri tabanını veriyor. {{idpass}} ise içeriye yalnızca doğru kişilerin girmesini, onların da ancak izin verilen yere kadar ilerlemesini sağlıyor. Paramız iki şirkette de aynı üçgeni besliyor: ürünü, onu inşa eden ekibi ve ürünün kendini kanıtlaması gereken pazarları.
+          Bu özgürlükle, kilit ile anahtar gibi birbirini tamamlayan iki şirkete ortak olduk. {{corecore}}, Frappe üzerinde açık bir SaaS SDK ve headless panel geliştiriyor, her müşteriye kendi veri tabanını verecek biçimde kuruluyor. {{idpass}} ise içeriye yalnızca doğru kişilerin girmesini, onların da ancak izin verilen yere kadar ilerlemesini sağlıyor. Paramız iki şirkette de aynı üçgeni besliyor: ürünü, onu inşa eden ekibi ve ürünün kendini kanıtlaması gereken pazarları.
 
-          Holding, şirketlerinin günlük işlerini yürütmez. Çoğunluk payını elinde tutar, danışma kurullarında yer alır, hukuk, finans ve iş bağlantıları konusunda destek verir, yönetimin işini yapmasına alan bırakır. İcra Kurulu ile Denetim Kurulu, bir milyon Euro ve üzerindeki her yatırımı Denetim Kurulu onayına bağlayan bir iç yönergeye göre çalışır. Pay sahiplerine yılda iki kez kapsamlı rapor, her çeyrekte de İcra Kurulu'ndan bir mektup gönderiyoruz.
+          Holding, şirketlerinin günlük işlerini yürütmez. Çoğunluk payını elinde tutar, danışma kurullarında yer alır, hukuk, finans ve iş bağlantıları konusunda destek verir, yönetimin işini yapmasına alan bırakır. İcra Kurulu ile Denetim Kurulu, 10 milyon avro ve üzerindeki her yatırımı Denetim Kurulunun onayına bağlayan bir iç yönergeye göre çalışır. Pay sahiplerine yılda iki kez kapsamlı bir rapor, her çeyrekte de İcra Kurulundan bir mektup gönderiyoruz.
 
           [Kurullar ve denetim hakkında daha fazlası](/~page/governance)
       key-figures:
@@ -239,20 +239,20 @@ translations:
         text: Her biri kendi işini gören dört oda. Sorunuz hangisinde yaşıyorsa o kapıdan girin.
       area-reports:
         title: Raporlar ve yayınlar
-        text: Faaliyet, ara dönem ve sürdürülebilirlik raporları, ortaklara yazılmış mektuplar gibi.
-        cta: Raporlara gidin
+        text: Faaliyet, ara dönem ve sürdürülebilirlik raporları. Her biri ortaklarımıza yazılmış bir mektup gibi kaleme alınır.
+        cta: Raporları inceleyin
       area-calendar:
         title: Finansal takvim
-        text: Genel kurul, rapor tarihleri ve sermaye piyasaları günleri, erkenden duyurulur ve sözüne sadık kalınır.
-        cta: Takvimi görün
+        text: Genel kurul, rapor tarihleri ve sermaye piyasaları günleri, erkenden duyurulur ve sözünde durulur.
+        cta: Takvimi gör
       area-shareholders:
         title: Pay sahibi bilgileri
         text: Sermaye, ortaklık yapısı, pay defteri ve payların el değiştirmesini düzenleyen kurallar.
-        cta: Bilgilere gidin
+        cta: Pay sahibi bilgilerini görün
       area-presentations:
         title: Sunumlar
         text: Genel kurul, sermaye piyasaları günü ve şirket tanıtımından sunumlar ile kayıtlar.
-        cta: Sunumları görün
+        cta: Sunumları gör
       latest-reports:
         title: Son yayımlananlar
         text: En yeni rapor en önde duruyor. Arkasında son ayların sunumları ve raporları sırasını bekliyor.
@@ -276,11 +276,11 @@ translations:
         title: Yatırımcı ilişkilerine doğrudan ulaşın
         text: Raporlar, pay defteri ya da genel kurulla ilgili sorularınızı bizzat ve gizlilik içinde yanıtlıyoruz.
         rows:
-          - [İletişim, Investor Relations]
+          - [İletişim, Yatırımcı İlişkileri]
           - [E-posta, "{{ir_email}}"]
           - [Telefon, "{{phone}}"]
           - [Adres, "{{address}}"]
       cta:
         title: Ortaklığınızı konuşalım
         text: İster pay sahibimiz olun ister ortak yatırımcı olarak yanımızda yer almak isteyin, sorularınıza zaman ayırırız.
-        button: Yatırımcı ilişkilerine yazın
+        button: Yatırımcı ilişkilerine yaz

@@ -48,11 +48,11 @@ translations:
   de-DE:
     status: published
     title: Unser Investmentansatz
-    summary: Wir investieren in wenige offene Softwareunternehmen aus Europa, mit Kapital für viele Jahre und einem klaren Bild davon, was wir suchen und was nicht.
+    summary: Wir investieren in wenige Open-Source-Softwareunternehmen aus Europa, mit Kapital für viele Jahre und einem klaren Bild davon, was wir suchen und was nicht.
     texts:
       intro:
         title: Wenige Wetten, aber mit ganzem Herzen
-        lead: Ein Wagniskapitalfonds braucht zehn Versuche, damit einer gelingt. Wir brauchen zehn Jahre, damit eines gelingt, und geben ihm diese Zeit.
+        lead: Ein Wagniskapitalfonds braucht zehn Versuche, damit einer gelingt. Wir brauchen zehn Jahre, damit eine Beteiligung gelingt, und geben ihr diese Zeit.
         md: |
           Unser Geschäftsmodell ist bewusst unspektakulär. Wir suchen Unternehmen, die Software für andere Unternehmen bauen, offen, prüfbar und in Europa betrieben. Wir beteiligen uns mit einer Mehrheit oder einer starken Minderheit, und dann bleiben wir. Kein Fonds läuft aus, kein Verkaufsprozess ist eingeplant.
 
@@ -83,8 +83,8 @@ translations:
           - ["Phase", "Vom funktionierenden Prototyp bis zur Series B", "Ideen ohne Code und späte Runden kurz vor dem Börsengang"]
           - ["Erstinvestment", "2 bis 15 Mio. Euro", "Kleine Tickets für Business Angels, große Übernahmen für Private Equity"]
           - ["Folgefinanzierung", "Eine Reserve mindestens in Höhe des Erstinvestments", "Runden, bei denen wir nicht mitziehen könnten"]
-          - ["Sektoren", "Business-Software-Plattformen, Identität und Sicherheit, Dateninfrastruktur, vertikales SaaS für den Mittelstand", "Konsumenten-Apps, Krypto, Werbetechnologie und Hardware"]
-          - ["Regionen", "Deutschland, Österreich, Schweiz, Türkei, Vereinigtes Königreich und die übrige EU", "Modelle, die Kundendaten außerhalb Europas verarbeiten müssen"]
+          - ["Sektoren", "Plattformen für Unternehmenssoftware, Identität und Sicherheit, Dateninfrastruktur, vertikales SaaS für den Mittelstand", "Konsumenten-Apps, Krypto, Werbetechnologie und Hardware"]
+          - ["Regionen", "Deutschland, Österreich, Schweiz, Türkei, Vereinigtes Königreich und die übrige EU", "Geschäftsmodelle, die Kundendaten außerhalb Europas verarbeiten müssen"]
           - ["Beteiligungshöhe", "Mehrheit oder starke Minderheit ab 25 Prozent", "Splitterbeteiligungen ohne Stimme"]
           - ["Rolle im Gremium", "Ein Sitz im Beirat oder Aufsichtsrat, die Geschäftsführung bleibt beim Gründerteam", "Das operative Tagesgeschäft"]
           - ["Lizenz und Technik", "Offener Quellcode oder ein glaubwürdiger Weg dorthin, eine prüfbare Architektur", "Geschlossene Systeme, die Kundendaten festhalten"]
@@ -98,7 +98,7 @@ translations:
         text: Eine Stunde, kein Pitch Deck nötig. Wir wollen verstehen, welches Problem Sie lösen und warum gerade Sie es lösen sollten.
       step-deepen:
         title: Einander kennenlernen
-        text: Zwei bis drei Arbeitstreffen mit dem ganzen Gründerteam. Wir sprechen mit Kundinnen, sehen uns das Produkt an und Sie lernen unser Team kennen.
+        text: Zwei bis drei Arbeitstreffen mit dem ganzen Gründerteam. Wir sprechen mit Kundinnen und Kunden, sehen uns das Produkt an und Sie lernen unser Team kennen.
       step-review:
         title: Gründliche Prüfung
         text: Unsere Fachleute lesen Code, Architektur, Verträge und Zahlen. Den Prüfbericht erhalten Sie vollständig, auch wenn wir am Ende absagen.
@@ -114,11 +114,11 @@ translations:
       sector-platforms:
         title: Plattformen
         md: |
-          **Business-Software-Plattformen** sind die Fundamente, auf denen andere Anwendungen bauen. Wer hier ein offenes Angebot macht, verändert einen ganzen Markt.
+          **Plattformen für Unternehmenssoftware** sind die Fundamente, auf denen andere Anwendungen bauen. Wer hier Open-Source-Software anbietet, verändert einen ganzen Markt.
 
           Unser Beispiel ist {{corecore}}: ein quelloffenes SaaS-SDK mit Headless Panel auf Basis von Frappe. Jeder Mandant erhält eine eigene Frappe-Site und eine eigene Datenbank. Die Server stehen bei Hetzner in Deutschland.
 
-          Wir suchen weitere Teams, die Werkzeuge für Entwickler und Betreiber von Geschäftssoftware bauen, etwa für Mandantenverwaltung, Abrechnung oder Bereitstellung.
+          Wir suchen weitere Teams, die Werkzeuge für Menschen, die Geschäftssoftware entwickeln und betreiben bauen, etwa für Mandantenverwaltung, Abrechnung oder Bereitstellung.
       sector-identity:
         title: Identität
         md: |
@@ -130,7 +130,7 @@ translations:
       sector-data:
         title: Dateninfrastruktur
         md: |
-          **Dateninfrastruktur** ist das Leitungsnetz unter jeder Software. Sicherungen, Replikation, Beobachtbarkeit und offene Datenformate sind wenig glamourös und doch unverzichtbar.
+          **Dateninfrastruktur** ist das Leitungsnetz unter jeder Software. Sicherungen, Replikation, Observability und offene Datenformate sind wenig glamourös und doch unverzichtbar.
 
           Hier haben wir noch keine Beteiligung. Wir suchen Teams, die europäischen Unternehmen helfen, ihre Daten verlässlich und nachvollziehbar zu speichern, zu bewegen und wieder mitzunehmen.
 
@@ -138,7 +138,7 @@ translations:
       sector-vertical:
         title: Vertikales SaaS
         md: |
-          **Vertikales SaaS für den Mittelstand** löst die Probleme einer Branche gründlicher, als es eine allgemeine Lösung je könnte. Handwerk, Logistik, Lebensmittel, Verwaltung im Gesundheitswesen.
+          **Vertikales SaaS für den Mittelstand** löst die Probleme einer Branche gründlicher, als es eine allgemeine Lösung je könnte. Beispiele sind Handwerk, Logistik, Lebensmittel und die Verwaltung im Gesundheitswesen.
 
           Ein erstes Beispiel entsteht gerade im eigenen Haus: HRMS TR, eine Personalsoftware für die Türkei, die als erste Anwendung auf {{corecore}} entwickelt wird. Sie ist noch in Arbeit.
 
@@ -161,10 +161,10 @@ translations:
         text: Nicht sofort. Wir erwarten einen glaubwürdigen Weg zu offenem Quellcode für den Kern des Produkts. Wann und unter welcher Lizenz, entscheiden wir gemeinsam mit Ihnen.
       faq-control:
         title: Wer führt das Unternehmen nach der Beteiligung?
-        text: Sie. Wir übernehmen einen Sitz im Beirat oder Aufsichtsrat und stimmen über große Entscheidungen mit ab. Das Tagesgeschäft, die Produktstrategie und die Einstellungen bleiben beim Gründerteam.
+        text: Sie. Wir übernehmen einen Sitz im Beirat oder Aufsichtsrat und stimmen über große Entscheidungen mit ab. Das Tagesgeschäft, die Produktstrategie und die Personalentscheidungen bleiben beim Gründerteam.
       faq-coinvest:
         title: Investieren Sie allein oder mit anderen?
-        text: Wir führen jede Runde und laden oft Co-Investoren ein, die etwas Besonderes mitbringen, etwa Branchenkenntnis oder Zugang zu einem Markt. Sieben Co-Investoren begleiten uns bereits.
+        text: Wir führen jede Runde als Lead-Investor an und laden oft Co-Investoren ein, die etwas Besonderes mitbringen, etwa Branchenkenntnis oder Zugang zu einem Markt. Sieben Co-Investoren begleiten uns bereits.
       faq-materials:
         title: Was sollen wir zum ersten Gespräch mitbringen?
         text: Neugier und ein paar ehrliche Zahlen. Ein Pitch Deck ist nicht nötig. Schreiben Sie uns über das Kontaktformular oder an {{email}}, wir antworten persönlich.
@@ -183,7 +183,7 @@ translations:
         md: |
           Our business model is deliberately unspectacular. We look for companies that build software for other companies, open, auditable and run in Europe. We take a majority or a strong minority stake, and then we stay. No fund winds down, no sale is pencilled in.
 
-          That changes the conversation. Founders who know their investor need not sell in five years build differently. They invest in documentation that will only be read in three years' time. In security that no customer sees on the invoice. In people who need to learn before they can deliver.
+          That changes the conversation. Founders who know their investor will not need to sell in five years build differently. They invest in documentation that will only be read in three years' time. In security that no customer sees on the invoice. In people who need to learn before they can deliver.
 
           Our first two investments show what we mean. [{{corecore}}](/~portfolio/corecore) builds the foundation that business applications run on, and [{{idpass}}](/~portfolio/idp-pass) guards the door in front of it. Together they form a small but coherent answer to the question of what European business software should look like.
       convictions:
@@ -204,19 +204,19 @@ translations:
       criteria:
         title: What we look for
         text: Clear criteria save everyone time. If your company is not a fit, we will tell you within the first week.
-        caption: Investment criteria of {{company}}
+        caption: "{{company}}'s investment criteria"
         head: [Criterion, What we look for, What we leave to others]
         rows:
           - ["Stage", "From a working prototype to Series B", "Ideas without code, and late rounds shortly before an IPO"]
-          - ["First ticket", "EUR 2 to 15 million", "Small cheques for business angels, large buyouts for private equity"]
-          - ["Follow-on capacity", "A reserve at least as large as the first ticket", "Rounds in which we could not follow our money"]
+          - ["First ticket", "€2 to 15 million", "Small cheques for business angels, large buyouts for private equity"]
+          - ["Follow-on capacity", "A reserve at least as large as the first ticket", "Rounds in which we could not follow on"]
           - ["Sectors", "Business software platforms, identity and security, data infrastructure, vertical SaaS for the German Mittelstand", "Consumer apps, crypto, advertising technology and hardware"]
           - ["Regions", "Germany, Austria, Switzerland, Türkiye, the United Kingdom and the rest of the EU", "Models that must process customer data outside Europe"]
-          - ["Ownership", "A majority or a strong minority from 25 per cent", "Token stakes without a vote"]
+          - ["Ownership", "A majority or a strong minority of 25 per cent or more", "Token stakes without a vote"]
           - ["Board role", "A seat on the advisory or supervisory board, while management stays with the founders", "Day-to-day operations"]
           - ["Licence and technology", "Open source code or a credible path to it, and an auditable architecture", "Closed systems that hold customer data hostage"]
           - ["Horizon", "Twelve years and more, with no exit planned in advance", "Plans tailored to a quick sale"]
-        note: Guidelines, not a commitment. The executive board decides on every investment, with supervisory board approval from EUR 10 million.
+        note: Guidelines, not a commitment. The executive board decides on every investment, with supervisory board approval for investments of €10 million or more.
       process:
         title: From first conversation to investment
         text: Five steps in a fixed order. At every point you know where you stand and what comes next.
@@ -233,7 +233,7 @@ translations:
         title: Fair terms
         text: A short term sheet in plain language. The executive board decides, and the supervisory board confirms larger investments.
       step-closing:
-        title: Completion and departure
+        title: Completion and a fresh start
         text: After signing, the real work begins. Together we set the priorities for the first 100 days.
       sectors:
         title: Where we look more closely
@@ -241,7 +241,7 @@ translations:
       sector-platforms:
         title: Platforms
         md: |
-          **Business software platforms** are the foundations on which other applications are built. An open offer here can change an entire market.
+          **Business software platforms** are the foundations on which other applications are built. An open product here can change an entire market.
 
           Our example is {{corecore}}: an open-source SaaS SDK with a headless panel built on Frappe. Each tenant gets its own Frappe site and its own database. The servers are at Hetzner in Germany.
 
@@ -251,7 +251,7 @@ translations:
         md: |
           **Identity and security** decide whether a business application deserves trust. The weakest point is almost always the sign-in.
 
-          Our example is {{idpass}}: a Keycloak-based sign-in with passwordless access, step-up verification for sensitive actions and company-enforced sign-in for B2B SaaS. At {{idpass}}, an e-mail address alone never links two accounts.
+          Our example is {{idpass}}: a Keycloak-based sign-in with passwordless access, step-up verification for sensitive actions and company-enforced sign-in for B2B SaaS. At {{idpass}}, an email address alone never links two accounts.
 
           We are interested in permissions, audit trails, key management and anything that makes life hard for attackers without making it hard for users.
       sector-data:
@@ -259,7 +259,7 @@ translations:
         md: |
           **Data infrastructure** is the plumbing beneath every piece of software. Backups, replication, observability and open data formats are hardly glamorous, yet indispensable.
 
-          We have no investment here yet. We are looking for teams who help European companies store, move and take their data with them, reliably and traceably.
+          We have no investment here yet. We are looking for teams who help European companies store, move and take their data with them, reliably and transparently.
 
           We are particularly fond of solutions that rely on open standards and can be explained in an hour.
       sector-vertical:
@@ -285,7 +285,7 @@ translations:
         text: From the first conversation to signing usually takes eight to twelve weeks. If we realise early that it is not a fit, we tell you within the first week.
       faq-open-source:
         title: Do we have to open our code?
-        text: Not straight away. We expect a credible path to open source code for the core of the product. When, and under which licence, we decide together with you.
+        text: Not straight away. We expect a credible path to open source code for the core of the product. We decide together with you when to do so, and under which licence.
       faq-control:
         title: Who runs the company after the investment?
         text: You do. We take a seat on the advisory or supervisory board and vote on major decisions. Day-to-day business, product strategy and hiring stay with the founding team.
@@ -305,12 +305,12 @@ translations:
     summary: Avrupa'daki az sayıda açık yazılım şirketine, uzun yıllara yetecek sermayeyle ve neyi arayıp neyi aramadığımızı açıkça bilerek yatırım yapıyoruz.
     texts:
       intro:
-        title: Az sayıda bahis, ama bütün kalbimizle
-        lead: Bir girişim sermayesi fonu, birinin tutması için on deneme yapar. Bizim ise birinin tutması için on yıla ihtiyacımız var ve o zamanı tanıyoruz.
+        title: Az sayıda yatırım, ama bütün kalbimizle
+        lead: Bir girişim sermayesi fonu, birinin tutması için on deneme yapar. Bizim ise birinin tutması için on yıla ihtiyacımız var ve şirkete bu süreyi tanıyoruz.
         md: |
-          İş modelimiz bilerek gösterişsizdir. Başka şirketler için yazılım geliştiren, açık, denetlenebilir ve Avrupa'da işletilen şirketleri ararız. Çoğunluk payı ya da güçlü bir azınlık payı alırız ve sonra kalırız. Vadesi dolan bir fon da, takvime yazılmış bir satış da yoktur.
+          İş modelimiz bilerek gösterişsizdir. Başka şirketler için açık, denetlenebilir ve Avrupa'da işletilen yazılımlar geliştiren şirketleri ararız. Çoğunluk payı ya da güçlü bir azınlık payı alırız ve sonra kalırız. Vadesi dolan bir fon da, takvime yazılmış bir satış da yoktur.
 
-          Bu, konuşmaların doğasını değiştirir. Yatırımcısının beş yıl içinde satmak zorunda olmadığını bilen kurucu, farklı inşa eder. Ancak üç yıl sonra okunacak belgelere yatırım yapar. Hiçbir müşterinin faturada görmediği güvenliğe yatırım yapar. Üretmeden önce öğrenmesi gereken insanlara yatırım yapar.
+          Bu, konuşmaların doğasını değiştirir. Yatırımcısının beş yıl içinde satmak zorunda olmadığını bilen kurucu, şirketini başka türlü kurar. Ancak üç yıl sonra okunacak belgelere yatırım yapar. Hiçbir müşterinin faturada görmediği güvenliğe yatırım yapar. Üretmeden önce öğrenmesi gereken insanlara yatırım yapar.
 
           İlk iki yatırımımız ne demek istediğimizi gösteriyor. [{{corecore}}](/~portfolio/corecore), iş uygulamalarının üzerinde çalıştığı temeli inşa ediyor. [{{idpass}}](/~portfolio/idp-pass) ise bu temelin kapısını bekliyor. İkisi birlikte, Avrupa kurumsal yazılımının nasıl olması gerektiği sorusuna küçük ama tutarlı bir cevap oluşturuyor.
       convictions:
@@ -327,23 +327,23 @@ translations:
         text: İyi bir kurumsal yazılımın büyük müşterilerin güvenini kazanması yıllar alır. On iki yıl ve ötesi için plan yapar, sonraki turlar için sermaye ayırırız. Böylece kimse zayıf bir yılda kötü koşullarla satmak zorunda kalmaz.
       conv-trust:
         title: Güvenlik girişte başlar
-        text: Güvenlik olaylarının çoğu usta işi bir kodla değil, ödünç alınmış bir kimlikle başlar. Bu yüzden her yatırımda önce kimin nasıl giriş yaptığına ve kimin neyi yapabileceğine bakarız. Giriş yapmış olmak, işlem yapma izni anlamına gelmez.
+        text: Güvenlik olaylarının çoğu usta işi bir kodla değil, ödünç alınmış bir kimlikle başlar. Bu yüzden her yatırımda önce kimin nasıl giriş yaptığına ve kimin neyi yapabileceğine bakarız. Giriş yapmış olmak, işlem yapma yetkisi anlamına gelmez.
       criteria:
-        title: Neler arıyoruz
-        text: Açık kriterler herkesin zamanını korur. Şirketiniz bize uymuyorsa bunu ilk hafta içinde söyleriz.
+        title: Neler arıyoruz?
+        text: Açık kriterler herkese zaman kazandırır. Şirketiniz bize uymuyorsa bunu ilk hafta içinde söyleriz.
         caption: "{{company}} yatırım kriterleri"
         head: [Kriter, Aradığımız, Başkalarına bıraktığımız]
         rows:
           - ["Aşama", "Çalışan bir prototipten B serisine kadar", "Kodu olmayan fikirler ve halka arzın hemen öncesindeki geç turlar"]
-          - ["İlk yatırım", "2 ile 15 milyon Euro arası", "Melek yatırımcılara küçük biletler, özel sermaye fonlarına büyük satın almalar"]
-          - ["Ek yatırım kapasitesi", "En az ilk yatırım kadar bir rezerv", "Arkasından gelemeyeceğimiz turlar"]
-          - ["Sektörler", "İş yazılımı platformları, kimlik ve güvenlik, veri altyapısı, Alman Mittelstand şirketleri için dikey SaaS", "Tüketici uygulamaları, kripto, reklam teknolojisi ve donanım"]
+          - ["İlk yatırım", "2 ile 15 milyon avro arası", "Küçük yatırımları melek yatırımcılara, büyük satın almaları özel sermaye fonlarına"]
+          - ["Ek yatırım kapasitesi", "En az ilk yatırım kadar bir rezerv", "Katılamayacağımız takip turları"]
+          - ["Sektörler", "İş yazılımı platformları, kimlik ve güvenlik, veri altyapısı, Almanya'daki orta ölçekli şirketler (Mittelstand) için dikey SaaS", "Tüketici uygulamaları, kripto, reklam teknolojisi ve donanım"]
           - ["Bölgeler", "Almanya, Avusturya, İsviçre, Türkiye, Birleşik Krallık ve AB'nin geri kalanı", "Müşteri verisini Avrupa dışında işlemek zorunda olan modeller"]
           - ["Pay oranı", "Çoğunluk ya da yüzde 25'ten başlayan güçlü bir azınlık", "Oy hakkı olmayan küçük paylar"]
           - ["Kuruldaki rol", "Danışma ya da denetim kurulunda bir koltuk, yönetim kurucu ekipte kalır", "Günlük operasyon"]
           - ["Lisans ve teknoloji", "Açık kaynak kod ya da oraya giden inandırıcı bir yol, denetlenebilir bir mimari", "Müşteri verisini rehin tutan kapalı sistemler"]
           - ["Ufuk", "On iki yıl ve ötesi, önceden planlanmış bir çıkış olmadan", "Hızlı bir satışa göre biçilmiş planlar"]
-        note: Bunlar yol gösterici değerlerdir, taahhüt değildir. Her yatırıma icra kurulu karar verir. 10 milyon Euro'dan itibaren denetim kurulunun onayı gerekir.
+        note: Bunlar yol gösterici değerlerdir, taahhüt değildir. Her yatırıma icra kurulu karar verir. 10 milyon avrodan itibaren denetim kurulunun onayı gerekir.
       process:
         title: İlk görüşmeden ortaklığa
         text: Sabit sırayla ilerleyen beş adım. Her noktada nerede durduğunuzu ve sırada ne olduğunu bilirsiniz.
@@ -364,13 +364,13 @@ translations:
         text: İmzadan sonra asıl iş başlar. İlk 100 günün önceliklerini birlikte belirleriz.
       sectors:
         title: Daha yakından baktığımız alanlar
-        text: Açık yazılımın özellikle büyük fark yarattığı dört alan.
+        text: Açık yazılımın en çok işe yaradığı dört alan.
       sector-platforms:
         title: Platformlar
         md: |
           **İş yazılımı platformları**, başka uygulamaların üzerine kurulduğu temellerdir. Burada açık bir teklif sunan, bütün bir pazarı değiştirebilir.
 
-          Örneğimiz {{corecore}}: Frappe üzerine kurulu, headless panele sahip açık kaynak bir SaaS SDK. Her kiracı kendi Frappe sitesini ve kendi veritabanını alır. Sunucular Almanya'da, Hetzner'dedir.
+          Örneğimiz {{corecore}}: Frappe üzerine kurulu, headless paneli olan, açık kaynaklı bir SaaS SDK. Her kiracı kendi Frappe sitesini ve kendi veritabanını alır. Sunucular Almanya'da, Hetzner'dedir.
 
           İş yazılımı geliştiren ve işleten ekipler için araç üreten yeni takımlar arıyoruz. Örneğin kiracı yönetimi, faturalama ya da kurulum alanlarında.
       sector-identity:
@@ -378,7 +378,7 @@ translations:
         md: |
           **Kimlik ve güvenlik**, bir iş uygulamasının güveni hak edip etmediğini belirler. En zayıf nokta neredeyse her zaman giriştir.
 
-          Örneğimiz {{idpass}}: Keycloak tabanlı, parolasız erişim, hassas işlemlerde ek doğrulama ve B2B SaaS için şirket zorunlu giriş sunan bir giriş ürünü. {{idpass}}'te bir e-posta adresi tek başına iki hesabı asla birleştirmez.
+          Örneğimiz {{idpass}}: Keycloak tabanlı bir giriş ürünü. Parolasız giriş, hassas işlemlerde ek doğrulama ve B2B SaaS için zorunlu şirket girişi sunar. {{idpass}} ürününde bir e-posta adresi tek başına iki hesabı asla birleştirmez.
 
           Yetkiler, denetim kayıtları, anahtar yönetimi ve kullanıcıyı yormadan saldırganın işini zorlaştıran her şey ilgimizi çekiyor.
       sector-data:
@@ -392,7 +392,7 @@ translations:
       sector-vertical:
         title: Dikey SaaS
         md: |
-          **Mittelstand için dikey SaaS**, yani Almanya'nın omurgasını oluşturan orta ölçekli şirketlere yönelik yazılım, bir sektörün sorunlarını genel bir çözümün asla yapamayacağı kadar derinden çözer. Zanaat, lojistik, gıda, sağlık yönetimi gibi.
+          **Mittelstand için dikey SaaS**, yani Almanya'nın omurgasını oluşturan orta ölçekli şirketlere yönelik yazılım, bir sektörün sorunlarını genel bir çözümün asla yapamayacağı kadar derinden çözer. Örneğin zanaat, lojistik, gıda ve sağlık yönetimi.
 
           İlk örnek kendi çatımız altında şekilleniyor: Türkiye için bir insan kaynakları yazılımı olan HRMS TR, {{corecore}} üzerinde geliştirilen ilk uygulama. Hâlâ geliştirme aşamasında.
 
@@ -406,7 +406,7 @@ translations:
         text: Bize en sık sorulan sorular ve dürüst cevapları.
       faq-revenue:
         title: Gelirimizin olması gerekiyor mu?
-        text: Hayır. Çalışan bir ürüne ve onu ciddi biçimde kullanan ya da deneyen ilk insanlara ihtiyacımız var. Gelir memnuniyetle karşılanır, ama giriş bileti değildir. Yatırım yaptığımızda {{corecore}} da henüz yayında değildi.
+        text: Hayır. Çalışan bir ürüne ve onu ciddi biçimde kullanan ya da deneyen ilk insanlara ihtiyacımız var. Gelir memnuniyetle karşılanır, ama giriş bileti değildir. Yatırım yaptığımızda {{corecore}} da henüz yayında değildi ve bugün de yayında değil.
       faq-duration:
         title: Karar ne kadar sürer?
         text: İlk görüşmeden imzaya kadar genellikle sekiz ila on iki hafta geçer. Uyuşmadığımızı erkenden fark edersek bunu ilk hafta içinde söyleriz.
@@ -418,11 +418,11 @@ translations:
         text: Siz. Biz danışma ya da denetim kurulunda bir koltuk alır, büyük kararlarda oy kullanırız. Günlük iş, ürün stratejisi ve işe alımlar kurucu ekipte kalır.
       faq-coinvest:
         title: Tek başınıza mı, başkalarıyla mı yatırım yaparsınız?
-        text: Her tura biz liderlik ederiz ve sektör bilgisi ya da bir pazara erişim gibi özel bir katkı getiren ortak yatırımcıları sık sık davet ederiz. Şu anda yedi ortak yatırımcı yanımızda.
+        text: Her turda öncü yatırımcı biz oluruz ve sektör bilgisi ya da bir pazara erişim gibi özel bir katkı sağlayan ortak yatırımcıları sık sık davet ederiz. Şu anda yedi ortak yatırımcı yanımızda.
       faq-materials:
         title: İlk görüşmeye ne getirmeliyiz?
         text: Merak ve birkaç dürüst rakam. Sunum dosyası gerekmez. Bize iletişim formundan ya da {{email}} adresinden yazın, bizzat yanıt veririz.
       cta:
-        title: Ne inşa ettiğinizi bize anlatın
-        text: Tercihen ilk sunum sayfası hazır olmadan. Genellikle bir hafta içinde yanıt veririz.
-        button: Görüşme isteyin
+        title: Ne kurduğunuzu bize anlatın
+        text: Bunu ilk sunum sayfanız hazır olmadan yapmanızı tercih ederiz. Genellikle bir hafta içinde yanıt veririz.
+        button: Görüşme iste

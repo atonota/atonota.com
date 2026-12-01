@@ -16,12 +16,12 @@ translations:
     status: published
     title: Geschäftsbericht 2024
     slug: geschaeftsbericht-2024
-    summary: Der erste Bericht der {{holding}} über ein Rumpfgeschäftsjahr ohne Beteiligung, aber mit 41 geprüften Unternehmen und einer These, die standhielt.
+    summary: Der erste Bericht von {{holding}} über ein Rumpfgeschäftsjahr ohne Beteiligung, aber mit 41 geprüften Unternehmen und einer These, die standhielt.
     period: Rumpfgeschäftsjahr 2024
     body: |
       Liebe Aktionärinnen und Aktionäre,
 
-      ein erster Geschäftsbericht ohne eine einzige Beteiligung mag Sie überraschen. Uns hat er Mut gemacht. 2024 haben wir {{holding}} gegründet, 32 Mio. Euro an Kapitalzusagen eingesammelt und ein Team aus sechs Menschen aufgebaut. Dann haben wir uns 41 Unternehmen genau angesehen, und 41 Mal Nein gesagt.
+      ein erster Geschäftsbericht ohne eine einzige Beteiligung mag Sie überraschen. Uns hat er Mut gemacht. 2024 haben wir {{holding}} gegründet, 32 Mio. Euro an Kapitalzusagen eingesammelt und ein Team aus sechs Menschen aufgebaut. Dann haben wir uns 41 Unternehmen genau angesehen und 41-mal Nein gesagt.
 
       Das klingt strenger, als es gemeint war. Viele dieser Unternehmen waren gut, nur passten sie nicht zu einer Holding, die offene Software für Jahrzehnte begleiten will. Mit jedem Nein wurde unsere These schärfer: Wir suchen Software, deren Code man lesen darf, deren Daten in Europa bleiben und deren Gründer kein Interesse an einem schnellen Verkauf haben.
 
@@ -54,13 +54,13 @@ translations:
     body: |
       Dear shareholders,
 
-      a first annual report without a single investment may surprise you. It encouraged us. In 2024 we founded {{holding}}, raised EUR 32 million in capital commitments and built a team of six. Then we took a close look at 41 companies, and said no 41 times.
+      A first annual report without a single investment may surprise you. It encouraged us. In 2024 we founded {{holding}}, raised €32 million in capital commitments and built a team of six. Then we took a close look at 41 companies, and said no 41 times.
 
-      That sounds sterner than it was meant. Many of those companies were good. They simply did not suit a holding that wants to accompany open software for decades. With every no our thesis grew sharper: we are looking for software whose code may be read, whose data stays in Europe and whose founders have no interest in a quick sale.
+      That sounds sterner than it was meant. Many of those companies were good. They simply did not suit a holding that wants to back open software for decades. With every no our thesis grew sharper: we are looking for software whose code may be read, whose data stays in Europe and whose founders have no interest in a quick sale.
 
-      After the balance sheet date, patience paid off. In March 2025 we invested in {{corecore}}, an open SaaS SDK built on Frappe. We will report on it in detail next year. Net asset value stood at EUR 31.6 million at 31 December 2024, essentially paid-in capital less formation costs.
+      After the balance sheet date, patience paid off. In March 2025 we invested in {{corecore}}, an open SaaS SDK built on Frappe. We will report on it in detail next year. Net asset value stood at €31.6 million at 31 December 2024, essentially paid-in capital less formation costs.
 
-      The founders of {{holding}}, on behalf of the Executive Board
+      The founders of {{holding}}, on behalf of the executive board
     contents:
       - Letter from the founders
       - Why {{holding}} exists
@@ -82,24 +82,24 @@ translations:
     status: published
     title: 2024 faaliyet raporu
     slug: faaliyet-raporu-2024
-    summary: "{{holding}}'nın ilk raporu. Yatırımsız geçen kısa bir hesap dönemi, ama incelenen 41 şirket ve ayakta kalmayı başaran bir tez."
+    summary: "{{holding}} şirketinin ilk raporu. Yatırımsız geçen kısa bir hesap dönemi, ama incelenen 41 şirket ve ayakta kalmayı başaran bir tez."
     period: 2024 kısa hesap dönemi
     body: |
       Değerli pay sahiplerimiz,
 
-      tek bir yatırım içermeyen ilk faaliyet raporu sizi şaşırtabilir. Bize ise cesaret verdi. 2024'te {{holding}}'yı kurduk, 32 milyon Euro sermaye taahhüdü topladık ve altı kişilik bir ekip oluşturduk. Ardından 41 şirketi yakından inceledik ve 41 kez hayır dedik.
+      tek bir yatırım içermeyen ilk faaliyet raporu sizi şaşırtabilir. Bize ise cesaret verdi. 2024'te {{holding}} şirketini kurduk, 32 milyon avro sermaye taahhüdü topladık ve altı kişilik bir ekip oluşturduk. Ardından 41 şirketi yakından inceledik ve 41 kez hayır dedik.
 
       Bu, kastettiğimizden daha sert görünüyor. Bu şirketlerin çoğu iyiydi. Yalnızca açık yazılıma on yıllar boyunca eşlik etmek isteyen bir holdinge uymuyorlardı. Her hayırla tezimiz biraz daha keskinleşti. Kodu okunabilen, verisi Avrupa'da kalan ve kurucuları hızlı bir satışla ilgilenmeyen yazılımlar arıyoruz.
 
-      Bilanço gününden sonra sabrımız karşılığını buldu. Mart 2025'te Frappe tabanlı açık bir SaaS SDK olan {{corecore}}'a ortak olduk. Bu yatırımı gelecek yılın raporunda ayrıntılı olarak anlatacağız. Net aktif değer 31 Aralık 2024 itibarıyla 31,6 milyon Euro idi. Bu tutar büyük ölçüde ödenmiş sermayeden kuruluş giderlerinin düşülmesiyle oluşuyor.
+      Bilanço tarihinden sonra sabrımız karşılığını buldu. Mart 2025'te Frappe tabanlı açık bir SaaS SDK olan {{corecore}} şirketine ortak olduk. Bu yatırımı gelecek yılın raporunda ayrıntılı olarak anlatacağız. Net aktif değer 31 Aralık 2024 itibarıyla 31,6 milyon avro idi. Bu tutar büyük ölçüde ödenmiş sermayeden kuruluş giderlerinin düşülmesiyle oluşuyor.
 
-      {{holding}}'nın kurucuları, İcra Kurulu adına
+      {{holding}} kurucuları, İcra Kurulu adına
     contents:
       - Kurucuların mektubu
       - "{{holding}} neden var"
       - Yatırım tezimiz
       - Organizasyonun kuruluşu
-      - Bilanço gününden sonraki olaylar
+      - Bilanço tarihinden sonraki olaylar
       - Kısa hesap dönemi finansal tabloları
       - Bağımsız denetçi raporu
     texts:

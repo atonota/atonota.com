@@ -35,7 +35,7 @@ translations:
 
       - Ein kleines Team mit großem Einfluss auf jede Entscheidung.
       - Teilnahme am Mitarbeiterbeteiligungsprogramm von {{holding}}.
-      - Hybrides Arbeiten, Lernbudget von 3.000 Euro im Jahr und Aufenthalte in Frankfurt und Istanbul.
+      - Hybrides Arbeiten, Lernbudget von 3.000 avro im Jahr und Aufenthalte in Frankfurt und Istanbul.
       - Zwölf Wochen bezahlte Elternzeit und nach fünf Jahren ein Sabbatical von drei Monaten.
 
       ## So bewerben Sie sich
@@ -70,7 +70,7 @@ translations:
 
       - A small team with real influence on every decision.
       - Membership of the {{holding}} employee share programme.
-      - Hybrid working, a learning budget of EUR 3,000 a year and stays in Frankfurt and Istanbul.
+      - Hybrid working, a learning budget of €3,000 a year and stays in Frankfurt and Istanbul.
       - Twelve weeks of paid parental leave and a three-month sabbatical after five years.
 
       ## How to apply
@@ -78,7 +78,7 @@ translations:
       Send your CV and a short analysis of an open software company of your choice, one page at most, to karriere@example.com, or use the form below. We will reply within ten working days.
   tr-TR:
     status: published
-    title: Kıdemli Yazılım Analisti
+    title: Kıdemli Yatırım Analisti (Yazılım)
     slug: kidemli-yazilim-analisti
     summary: Açık kurumsal yazılım pazarlarını haritalayacak, kodu ve rakamları inceleyecek, yatırımlarımızı hazırlayacaksınız. Londra'da tam zamanlı, hibrit.
     team_label: Yatırımlar
@@ -90,14 +90,14 @@ translations:
       ## Görevleriniz
 
       - Açık kurumsal yazılım, kimlik ve altyapı pazarlarını haritalar, şirketleri bir yatırım turu duyurmadan önce bulursunuz.
-      - İkinci bir incelemeye dayanan finansal modeller, müşteri grubu analizleri ve değerlemeler hazırlarsınız.
+      - İkinci bir kişinin de denetlediği finansal modeller, kohort analizleri ve değerlemeler hazırlarsınız.
       - Kod depolarını, lisansları ve mimari belgeleri okur, teknik bulguları yatırım gerekçelerine dönüştürürsünüz.
       - Yatırım notlarımızın bazı bölümlerini yazar ve yatırım komitesine sunarsınız.
 
       ## Aradığımız profil
 
       - Girişim sermayesi, büyüme sermayesi, yatırım bankacılığı ya da bir yazılım şirketinin strateji ekibinde analist deneyimi.
-      - Daha önce kod yazdınız ya da en azından bir değişiklik isteğini (pull request) ve bir lisans dosyasını rahatça okuyabiliyorsunuz.
+      - Daha önce kod yazdınız ya da en azından bir PR'ı (pull request) ve bir lisans dosyasını rahatça okuyabiliyorsunuz.
       - Rakamları seversiniz, ama kaynağını bilmediğiniz hiçbir rakama güvenmezsiniz.
       - Çok iyi düzeyde İngilizce. Almanca ya da Türkçe bir artıdır.
 
@@ -105,9 +105,9 @@ translations:
 
       - Her kararda gerçek etkisi olan küçük bir ekip.
       - {{holding}} çalışan pay programına katılım.
-      - Hibrit çalışma, yılda 3.000 Euro eğitim bütçesi ve Frankfurt ile İstanbul'da çalışma dönemleri.
+      - Hibrit çalışma, yılda 3.000 avro eğitim bütçesi ve Frankfurt ile İstanbul'da çalışma dönemleri.
       - On iki hafta ücretli ebeveyn izni ve beş yılın sonunda üç aylık uzun izin.
 
-      ## Nasıl başvurabilirsiniz
+      ## Nasıl başvururum?
 
-      Özgeçmişinizi ve seçtiğiniz bir açık yazılım şirketi hakkında en fazla bir sayfalık kısa bir analizi karriere@example.com adresine gönderin ya da aşağıdaki formu kullanın. On iş günü içinde size dönüş yaparız.
+      Özgeçmişinizi ve seçtiğiniz bir açık yazılım şirketi hakkında en fazla bir sayfalık kısa bir analizi karriere@example.com adresine gönderin ya da aşağıdaki formu kullanın. On iş günü içinde size yanıt veririz.

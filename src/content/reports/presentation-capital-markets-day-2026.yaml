@@ -25,7 +25,7 @@ translations:
 
       Am Nachmittag sprach Mira Kandemir als Gast über Anmeldung als Fundament jeder Geschäftsanwendung. Ihr Satz, dass Anmelden noch keine Erlaubnis zum Handeln ist, blieb vielen im Gedächtnis. Charlotte Ainsworth schloss mit dem Nettoinventarwert von 61,2 Mio. Euro und der Frage, wofür die verbleibenden Zusagen eingesetzt werden.
 
-      Die Präsentation enthält zukunftsgerichtete Aussagen. Bitte beachten Sie die Hinweise auf der Seite Präsentationen.
+      Die Präsentation enthält zukunftsgerichtete Aussagen. Bitte beachten Sie die Hinweise auf der Seite „Präsentationen“.
     contents:
       - Begrüßung und Strategie 2030
       - "{{corecore}}: Produkt, Architektur und Fahrplan"
@@ -51,9 +51,9 @@ translations:
     body: |
       These 64 slides accompanied a day on which we told less and showed more. In the morning Dr Helena Vossberg presented the strategy to 2030: up to five investments, all in open business software, each chosen so that it makes the others stronger. No more than that, because attention is the scarcest resource a holding has.
 
-      Selim Aydemir showed where {{corecore}} stands and where it is heading. Every tenant with its own Frappe site and database, sign-in over OIDC, and an AI assistant that proposes and acts only once a human has approved. The roadmap slides name no dates we cannot keep and draw a clean line between what has been built and what is planned.
+      Selim Aydemir showed where {{corecore}} stands and where it is heading. Every tenant with its own Frappe site and database, sign-in over OIDC, and an AI assistant that proposes and acts only once a human has approved. The roadmap slides name no dates we cannot keep and draw a clear line between what has been built and what is planned.
 
-      In the afternoon Mira Kandemir spoke as a guest about sign-in as the foundation of every business application. Her remark that signing in is not permission to act stayed with many in the room. Charlotte Ainsworth closed with a net asset value of EUR 61.2 million and the question of how the remaining commitments will be deployed.
+      In the afternoon Mira Kandemir spoke as a guest about sign-in as the foundation of every business application. Her remark that signing in is not permission to act stayed with many in the room. Charlotte Ainsworth closed with a net asset value of €61.2 million and the question of how the remaining commitments will be deployed.
 
       The presentation contains forward-looking statements. Please note the disclaimers on the presentations page.
     contents:
@@ -81,15 +81,15 @@ translations:
     body: |
       Bu 64 sayfalık sunum, daha az anlattığımız ve daha çok gösterdiğimiz bir güne eşlik etti. Sabah Dr. Helena Vossberg 2030'a uzanan stratejiyi sundu. Hepsi açık kurumsal yazılım alanında olan, her biri ötekileri güçlendirecek biçimde seçilmiş en fazla beş iştirak. Daha fazlası değil, çünkü bir holdingin en kıt kaynağı dikkattir.
 
-      Selim Aydemir, {{corecore}}'un bugün nerede durduğunu ve nereye gittiğini gösterdi. Her müşteri için ayrı bir Frappe sitesi ve veri tabanı, OIDC ile giriş ve öneren ama ancak bir insan onayladıktan sonra harekete geçen bir yapay zekâ asistanı. Yol haritası sayfaları tutamayacağımız hiçbir tarih vermiyor, yapılmış olanla planlananı da birbirinden açıkça ayırıyor.
+      Selim Aydemir, {{corecore}} ürününün bugün nerede durduğunu ve nereye gittiğini gösterdi. Her müşteri için ayrı bir Frappe sitesi ve veri tabanı, OIDC ile giriş ve öneren ama ancak bir insan onayladıktan sonra harekete geçen bir yapay zekâ asistanı. Yol haritası sayfaları tutamayacağımız hiçbir tarih vermiyor, yapılmış olanla planlananı da birbirinden açıkça ayırıyor.
 
-      Öğleden sonra Mira Kandemir konuk olarak, her iş uygulamasının temeli olan giriş üzerine konuştu. Giriş yapmanın henüz işlem yapma izni olmadığı sözü salondaki pek çok kişinin aklında kaldı. Charlotte Ainsworth günü 61,2 milyon Euro'luk net aktif değerle ve kalan taahhütlerin nereye yatırılacağı sorusuyla kapattı.
+      Öğleden sonra Mira Kandemir konuk olarak, her iş uygulamasının temeli olan giriş üzerine konuştu. Giriş yapmanın tek başına işlem yapma yetkisi olmadığı sözü salondaki pek çok kişinin aklında kaldı. Charlotte Ainsworth günü 61,2 milyon avroluk net aktif değerle ve kalan taahhütlerin nereye yatırılacağı sorusuyla kapattı.
 
       Sunum geleceğe yönelik ifadeler içerir. Lütfen sunumlar sayfasındaki uyarılara göz atın.
     contents:
       - Açılış ve 2030 stratejisi
       - "{{corecore}}: ürün, mimari ve yol haritası"
-      - Temel olarak kimlik (konuk konuşması)
+      - Temelin parçası olarak kimlik (konuk konuşması)
       - Net aktif değer ve değerleme
       - Sermaye dağılımı ve kalan taahhütler
       - Soru ve cevap

@@ -22,7 +22,7 @@ translations:
         md: |
           Diese Website soll für alle Menschen gut nutzbar sein, unabhängig davon, ob sie mit Maus, Tastatur, Touchscreen, Vergrößerung oder Screenreader arbeiten. Wir richten uns nach den Web Content Accessibility Guidelines (WCAG) 2.2 auf Stufe AA. Das sind die international anerkannten Richtlinien für barrierefreie Webinhalte.
 
-          Das Barrierefreiheitsstärkungsgesetz (BFSG) gilt für bestimmte Dienstleistungen im elektronischen Geschäftsverkehr mit Verbrauchern. Diese Website bietet solche Dienstleistungen nicht an. Wir folgen den Anforderungen dennoch freiwillig.
+          Das Barrierefreiheitsstärkungsgesetz (BFSG) gilt für bestimmte Dienstleistungen im elektronischen Geschäftsverkehr mit Verbrauchern. Diese Website bietet solche Dienstleistungen nicht an. Wir richten uns dennoch freiwillig nach den Anforderungen.
       status:
         title: Stand der Vereinbarkeit
         md: |
@@ -54,7 +54,7 @@ translations:
         md: |
           Ist Ihnen eine Barriere aufgefallen, oder brauchen Sie einen Inhalt in einer anderen Form? Wir freuen uns über jeden Hinweis.
 
-          - Öffentlich: Beschreiben Sie das Problem in einem [Issue im Repository dieser Website]({{issues}}). Bitte teilen Sie dort keine persönlichen Angaben.
+          - "Öffentlich: Beschreiben Sie das Problem in einem [Issue im Repository dieser Website]({{issues}}). Bitte geben Sie dort keine personenbezogenen Daten an."
           - Vertraulich: Schreiben Sie an [{{email}}](mailto:{{email}}).
 
           Wir bestätigen den Eingang und melden uns innerhalb von zwei Wochen mit einer Antwort oder einem Zeitplan.
@@ -91,10 +91,10 @@ translations:
         caption: Test procedures for this website
         head: ["Check", "What it covers", "Environment"]
         rows:
-          - ["Automated checks with axe", "every page in the light and dark theme, at widths of 320 and 1366 CSS pixels", "Chromium and WebKit"]
+          - ["Automated checks with axe", "every page in the light and dark themes, at widths of 320 and 1366 CSS pixels", "Chromium and WebKit"]
           - ["Keyboard use", "focus order, visible focus, menus and forms with Tab, Shift+Tab, Enter and Escape", "Chromium and WebKit"]
           - ["Small screens", "layout without horizontal scrolling from 320 CSS pixels, plus landscape, tablet and desktop", "Chromium and WebKit"]
-          - ["Enlarged text", "readability and operation at 200 % text size", "Chromium and WebKit"]
+          - ["Enlarged text", "readability and operation at 200% text size", "Chromium and WebKit"]
           - ["Reduced motion", "no transitions or animations when the system setting is on", "Chromium and WebKit"]
         note: Automated checks detect only some of the possible barriers. They do not prove full conformance.
       limits:
@@ -117,7 +117,7 @@ translations:
       enforcement:
         title: Enforcement procedure
         md: |
-          The conciliation body under § 16 of the German Disability Equality Act (BGG) handles disputes with federal public bodies. It is not responsible for private companies such as {{company}}.
+          The conciliation body under section 16 of the German Disability Equality Act (BGG) handles disputes with federal public bodies. It is not responsible for private companies such as {{company}}.
 
           Please therefore contact us first. We review every complaint and work with you to find a solution. Your other statutory rights remain unaffected.
       date:
@@ -142,7 +142,7 @@ translations:
 
           Sayfalar JavaScript olmadan okunabilir ve tamamen klavyeyle kullanılabilir. Klavye odağı görünür. Bir atlama bağlantısı doğrudan içeriğe götürür. Görünüm 320 CSS pikselden itibaren ekrana uyum sağlar. Metinler yüzde 200 yazı boyutunda da okunur kalır. Sisteminizde hareketi azaltma ayarı açıksa animasyon görmezsiniz.
       testing:
-        title: Nasıl denetliyoruz
+        title: Nasıl denetliyoruz?
         text: Denetimler, site her yayımlanmadan önce kendiliğinden çalışır.
         caption: Bu sitenin denetim yöntemleri
         head: ["Denetim", "Kapsamı", "Ortam"]
@@ -158,7 +158,7 @@ translations:
         md: |
           - Site henüz günlük hayatta ekran okuyucu, sesli komut ya da anahtar erişimi gibi yardımcı teknolojiler kullanan kişilerle denenmedi.
           - Denetimler masaüstü bilgisayarlardaki tarayıcı motorlarında çalışır. Gerçek iOS ve Android cihazlarda henüz denetim yapmadık.
-          - Bağlantı verilen belgeler ve başka sağlayıcıların siteleri bu beyanın dışındadır. Portföy şirketlerimizin siteleri de buna dahildir.
+          - Bağlantı verilen belgeler ve başka sağlayıcıların siteleri bu beyanın dışındadır. Portföy şirketlerimizin siteleri de bu kapsamın dışında kalır.
 
           Bu eksikleri kapatmak için çalışıyoruz. Yeni sonuçlar çıktığında bu beyanı güncelleriz.
       feedback:
@@ -169,9 +169,9 @@ translations:
           - Herkese açık bildirim için sorunu [bu sitenin deposunda bir kayıt (issue) açarak]({{issues}}) anlatın. Lütfen orada kişisel bilgi paylaşmayın.
           - Gizli bildirim için [{{email}}](mailto:{{email}}) adresine yazın.
 
-          Bildiriminizin geldiğini onaylarız. İki hafta içinde bir yanıtla ya da bir zaman planıyla size döneriz.
+          Bildiriminizin geldiğini onaylarız. İki hafta içinde size bir yanıt ya da bir zaman planı göndeririz.
       enforcement:
-        title: Uygulama süreci
+        title: Hak arama yolu
         md: |
           Alman Engellilerin Eşitliği Kanunu (BGG) 16. maddesindeki uzlaştırma kurulu, federal kamu kurumlarıyla ilgili uyuşmazlıklara bakar. {{company}} gibi özel şirketler için yetkili değildir.
 

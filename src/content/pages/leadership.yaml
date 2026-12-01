@@ -51,7 +51,7 @@ translations:
 
           Diese Trennung ist alt, aber sie ist nicht altmodisch. Sie zwingt zu Begründungen, wo man sonst einfach entscheiden würde. Jede größere Beteiligung, jede Kapitalmaßnahme und jede Änderung unserer Strategie muss vor Menschen bestehen, die nicht selbst daran gearbeitet haben.
 
-          Zwischen den beiden Gremien steht eine erweiterte Geschäftsleitung. Sie verbindet die Holding mit dem Alltag der Portfoliounternehmen und sorgt dafür, dass Recht und Regeln nicht erst am Ende gefragt werden.
+          Neben den beiden Gremien arbeitet eine erweiterte Geschäftsleitung. Sie verbindet die Holding mit dem Alltag der Portfoliounternehmen und sorgt dafür, dass Recht und Regeln nicht erst am Ende gefragt werden.
       principles:
         title: Wie wir zusammenarbeiten
         text: Vier Gewohnheiten, die aus einer Satzung gelebte Praxis machen.
@@ -60,7 +60,7 @@ translations:
         text: Wer führt, kontrolliert nicht sich selbst. Vorstand und Aufsichtsrat sind personell vollständig getrennt.
       pr-four-eyes:
         title: Vier Augen bei jeder Zusage
-        text: Keine Beteiligung und keine Zahlung über 250.000 Euro ohne zwei Unterschriften aus dem Vorstand.
+        text: Keine Beteiligung und keine Zahlung über 250.000 avro ohne zwei Unterschriften aus dem Vorstand.
       pr-proximity:
         title: Nah an den Unternehmen
         text: Mitglieder des Vorstands sitzen in den Beiräten der Portfoliounternehmen und kennen ihre Teams beim Namen.
@@ -84,14 +84,14 @@ translations:
         role: Finanzvorständin (CFO)
         text: Charlotte Ainsworth ist Chartered Accountant und war Finanzchefin eines Londoner SaaS-Unternehmens, bevor sie nach Frankfurt kam. Sie verantwortet Finanzen, Risiko und Investor Relations. Ihre Monatsberichte haben den Ruf, kurz zu sein und keine Fragen offenzulassen.
       p-erturk:
-        role: Leiter Portfolioentwicklung, Istanbul
-        text: Deniz Ertürk hat in Istanbul Produktteams für Personalsoftware aufgebaut und kennt den türkischen Markt von der Lohnabrechnung bis zur Steuerberatung. Er leitet unser Büro in Levent und das Team, das die Portfoliounternehmen im Alltag begleitet.
+        role: Leiterin Portfolioentwicklung, Istanbul
+        text: Deniz Ertürk hat in Istanbul Produktteams für Personalsoftware aufgebaut und kennt den türkischen Markt von der Lohnabrechnung bis zur Steuerberatung. Sie leitet unser Büro in Levent und das Team, das die Portfoliounternehmen im Alltag begleitet.
       p-brandauer:
         role: General Counsel
         text: Felix Brandauer arbeitete als Rechtsanwalt in Wien und Frankfurt mit Schwerpunkt auf Open-Source-Lizenzen und Datenschutz. Er verantwortet Recht und Compliance der Holding und betreut die Hinweisgeberstelle. Verträge, die er entwirft, passen meist auf weniger Seiten als erwartet.
       p-lindqvist:
         role: Vorsitzende des Aufsichtsrats
-        text: Margarethe Lindqvist lehrt Wirtschaftsinformatik und hat mehrere Aufsichtsräte von Technologieunternehmen begleitet. Sie leitet den Aufsichtsrat seit der Gründung und den Präsidial- und Nominierungsausschuss. Ihre Sitzungen beginnen pünktlich und enden mit einer Liste offener Fragen.
+        text: Margarethe Lindqvist lehrt Wirtschaftsinformatik und saß in mehreren Aufsichtsräten von Technologieunternehmen. Sie leitet den Aufsichtsrat seit der Gründung und den Präsidial- und Nominierungsausschuss. Ihre Sitzungen beginnen pünktlich und enden mit einer Liste offener Fragen.
       p-sezgin:
         role: Stellvertretender Vorsitzender des Aufsichtsrats
         text: Ahmet Sezgin gründete in Ankara ein Softwarehaus für Logistik und führte es zwanzig Jahre lang. Heute unterstützt er junge Unternehmen als Business Angel. Im Aufsichtsrat leitet er den Investitionsausschuss.
@@ -122,7 +122,7 @@ translations:
       card-governance:
         title: Unternehmensführung
         text: Rechtsform, Organe, Ausschüsse, Compliance und unsere freiwillige Entsprechenserklärung.
-        cta: Zur Governance
+        cta: Zur Unternehmensführung
       card-responsibility:
         title: Verantwortung
         text: Unsere Ziele für Klima, Menschen und Führung und wie wir über Fortschritte berichten.
@@ -142,7 +142,7 @@ translations:
         md: |
           {{company}} is a German stock corporation and follows the two-tier system. The executive board (Vorstand) manages the business on its own responsibility. The supervisory board (Aufsichtsrat) appoints, oversees and advises the executive board. Nobody sits on both.
 
-          This separation is old, but it is not old-fashioned. It demands reasons where one might otherwise simply decide. Every larger investment, every capital measure and every change to our strategy must stand up before people who did not work on it themselves.
+          This separation is old, but it is not old-fashioned. It demands reasons where one might otherwise simply decide. Every major investment, every change to the share capital and every change to our strategy must stand up before people who did not work on it themselves.
 
           Between the two boards sits an extended management team. It connects the holding with the daily life of the portfolio companies and makes sure that law and rules are consulted at the start, not at the end.
       principles:
@@ -169,7 +169,7 @@ translations:
           board: Supervisory board
       p-vossberg:
         role: Chief Executive Officer
-        text: Helena Vossberg earned her doctorate in computer science at TU Darmstadt and then spent twelve years building a software company for the Mittelstand. At {{holding}} she is responsible for strategy, communications and the working relationship with the supervisory board. Her most important tool, she says, is her diary, because it shows what really matters to you.
+        text: Helena Vossberg earned her doctorate in computer science at TU Darmstadt and then spent twelve years building a software company for the Mittelstand. At {{holding}} she is responsible for strategy, communications and the working relationship with the supervisory board. Her most important tool, she says, is her diary, because it shows what really matters.
       p-karaaslan:
         role: Chief Investment Officer
         text: Murat Karaaslan studied mechanical engineering in Istanbul and spent fifteen years in investment banking and at a growth fund in London. He is responsible for sourcing, reviewing and supporting every investment, and sits on the advisory boards of {{corecore}} and {{idpass}}. Before he reads a valuation, he reads the changelog.
@@ -178,13 +178,13 @@ translations:
         text: Charlotte Ainsworth is a chartered accountant and was finance director of a London SaaS company before moving to Frankfurt. She is responsible for finance, risk and investor relations. Her monthly reports are known for being short and for leaving no questions open.
       p-erturk:
         role: Head of Portfolio Development, Istanbul
-        text: Deniz Ertürk built product teams for HR software in Istanbul and knows the Turkish market from payroll to tax advice. He runs our office in Levent and the team that supports the portfolio companies day to day.
+        text: Deniz Ertürk built product teams for HR software in Istanbul and knows the Turkish market from payroll to tax advice. She runs our office in Levent and the team that supports the portfolio companies day to day.
       p-brandauer:
         role: General Counsel
         text: Felix Brandauer practised law in Vienna and Frankfurt, specialising in open source licences and data protection. He is responsible for the holding's legal and compliance work and looks after the whistleblowing channel. The contracts he drafts are usually shorter than expected.
       p-lindqvist:
         role: Chair of the Supervisory Board
-        text: Margarethe Lindqvist teaches business informatics and has served on the supervisory boards of several technology companies. She has chaired the board since our founding and also chairs the presiding and nomination committee. Her meetings start on time and end with a list of open questions.
+        text: Margarethe Lindqvist teaches business information systems and has served on the supervisory boards of several technology companies. She has chaired the board since our founding and also chairs the presiding and nomination committee. Her meetings start on time and end with a list of open questions.
       p-sezgin:
         role: Deputy Chair of the Supervisory Board
         text: Ahmet Sezgin founded a logistics software house in Ankara and ran it for twenty years. Today he supports young companies as a business angel. On the supervisory board he chairs the investment committee.
@@ -200,7 +200,7 @@ translations:
         caption: Supervisory board committees of {{company}}
         head: [Committee, Chair, Members, Meetings in 2026]
         rows:
-          - ["Presiding and nomination committee", "Prof. Dr. Margarethe Lindqvist", "Ahmet Sezgin, Eleanor Whitcombe", "3"]
+          - ["Nomination and remuneration committee", "Professor Margarethe Lindqvist", "Ahmet Sezgin, Eleanor Whitcombe", "3"]
           - ["Audit committee", "Eleanor Whitcombe", "Prof. Dr. Margarethe Lindqvist, Jan-Hendrik Olbers", "5"]
           - ["Investment committee", "Ahmet Sezgin", "Prof. Dr. Margarethe Lindqvist, Jan-Hendrik Olbers", "4"]
           - ["Sustainability committee", "Jan-Hendrik Olbers", "Ahmet Sezgin, Eleanor Whitcombe", "2"]
@@ -221,13 +221,13 @@ translations:
         text: Our goals for climate, people and governance, and how we report on progress.
         cta: Read about responsibility
       cta:
-        title: Would you like to speak to a member of the leadership?
+        title: Would you like to speak to a member of our leadership team?
         text: Write to us. We will pass your message to the right person.
         button: Get in touch
   tr-TR:
     status: published
-    title: Yönetim ve denetim kurulu
-    summary: Yöneten bir icra kurulu ve dikkatle izleyen bir denetim kurulu. {{holding}}'yı yöneten ve denetleyen insanlarla tanışın.
+    title: İcra ve denetim kurulu
+    summary: Yöneten bir icra kurulu ve dikkatle izleyen bir denetim kurulu. {{holding}} şirketini yöneten ve denetleyen insanlarla tanışın.
     texts:
       intro:
         title: İki kurul, tek sorumluluk
@@ -237,16 +237,16 @@ translations:
 
           Bu ayrım eskidir, ama eskimiş değildir. Normalde kolayca verilecek kararlar için gerekçe ister. Her büyük yatırım, her sermaye işlemi ve stratejimizdeki her değişiklik, o işin içinde olmamış insanların karşısında ayakta kalmak zorundadır.
 
-          İki kurulun arasında genişletilmiş bir yönetim ekibi yer alır. Bu ekip holdingi portföy şirketlerinin gündelik hayatına bağlar. Hukukun ve kuralların işin sonunda değil, başında sorulmasını sağlar.
+          İki kurulun arasında genişletilmiş bir yönetim ekibi yer alır. Bu ekip holdingi portföy şirketlerinin gündelik hayatına bağlar. Hukuki soruların ve kuralların işin sonunda değil, başında ele alınmasını sağlar.
       principles:
-        title: Nasıl birlikte çalışıyoruz
-        text: Bir esas sözleşmeyi yaşayan bir pratiğe dönüştüren dört alışkanlık.
+        title: Birlikte nasıl çalışıyoruz
+        text: Esas sözleşmeyi gündelik işe dönüştüren dört alışkanlık.
       pr-separation:
         title: Ayrı roller
         text: Yöneten kendini denetlemez. İcra kurulu ile denetim kurulunun hiçbir ortak üyesi yoktur.
       pr-four-eyes:
         title: Her taahhütte dört göz
-        text: İcra kurulundan iki imza olmadan hiçbir yatırım ve 250.000 Euro'nun üzerinde hiçbir ödeme yapılmaz.
+        text: İcra kurulundan iki imza olmadan hiçbir yatırım ve 250.000 avronun üzerinde hiçbir ödeme yapılmaz.
       pr-proximity:
         title: Şirketlere yakın
         text: İcra kurulu üyeleri portföy şirketlerinin danışma kurullarında oturur ve ekiplerini isimleriyle tanır.
@@ -254,7 +254,7 @@ translations:
         title: Her şey kayda geçer
         text: Kararlar, sapmalar ve çıkar çatışmaları tutanağa geçirilir ve denetim kuruluna sunulur.
       people:
-        title: "{{holding}}'nın arkasındaki insanlar"
+        title: "{{holding}} şirketinin arkasındaki insanlar"
         text: Almanya, Türkiye ve Birleşik Krallık'tan deneyim getiren girişimciler, mühendisler, hukukçular ve finans uzmanları.
         groups:
           executive: İcra Kurulu
@@ -262,10 +262,10 @@ translations:
           board: Denetim Kurulu
       p-vossberg:
         role: İcra Kurulu Başkanı (CEO)
-        text: Helena Vossberg, doktorasını Darmstadt Teknik Üniversitesi'nde bilgisayar bilimleri alanında yaptı. Ardından on iki yıl boyunca Mittelstand şirketlerine yazılım üreten bir şirket kurup büyüttü. {{holding}}'da stratejiden, iletişimden ve denetim kuruluyla iş birliğinden sorumludur. En önemli aracının takvimi olduğunu söyler, çünkü insana gerçekten neyi önemsediğini gösterir.
+        text: Helena Vossberg, doktorasını Darmstadt Teknik Üniversitesi'nde bilgisayar bilimleri alanında yaptı. Ardından on iki yıl boyunca Almanya'daki orta ölçekli şirketlere yazılım üreten bir şirket kurup büyüttü. {{holding}} bünyesinde stratejiden, iletişimden ve denetim kuruluyla iş birliğinden sorumludur. En önemli aracının takvimi olduğunu söyler, çünkü insana gerçekten neyi önemsediğini gösterir.
       p-karaaslan:
         role: Yatırım Direktörü (CIO)
-        text: Murat Karaaslan, İstanbul'da makine mühendisliği okudu ve on beş yıl boyunca Londra'da yatırım bankacılığında ve bir büyüme fonunda çalıştı. Bütün yatırımların bulunmasından, incelenmesinden ve izlenmesinden sorumludur. {{corecore}} ve {{idpass}}'in danışma kurullarında yer alır. Bir değerlemeyi okumadan önce sürüm notlarını okur.
+        text: Murat Karaaslan, İstanbul'da makine mühendisliği okudu ve on beş yıl boyunca Londra'da yatırım bankacılığında ve bir büyüme fonunda çalıştı. Bütün yatırımların bulunmasından, incelenmesinden ve izlenmesinden sorumludur. {{corecore}} ve {{idpass}} şirketlerinin danışma kurullarında yer alır. Bir değerlemeyi okumadan önce sürüm notlarını okur.
       p-ainsworth:
         role: Finans Direktörü (CFO)
         text: Charlotte Ainsworth, yeminli mali müşavirdir. Frankfurt'a gelmeden önce Londralı bir SaaS şirketinin finans direktörüydü. Finanstan, riskten ve yatırımcı ilişkilerinden sorumludur. Aylık raporları kısa olmaları ve hiçbir soruyu açıkta bırakmamalarıyla bilinir.
@@ -277,13 +277,13 @@ translations:
         text: Felix Brandauer, Viyana ve Frankfurt'ta açık kaynak lisansları ve veri koruma alanında avukatlık yaptı. Holdingin hukuk ve uyum işlerinden sorumludur ve ihbar kanalını yönetir. Hazırladığı sözleşmeler genellikle beklenenden daha az sayfaya sığar.
       p-lindqvist:
         role: Denetim Kurulu Başkanı
-        text: Margarethe Lindqvist, iş enformatiği alanında ders veriyor ve birçok teknoloji şirketinin denetim kurulunda görev yaptı. Kuruluştan bu yana denetim kuruluna ve başkanlık ile aday gösterme komitesine başkanlık ediyor. Toplantıları tam vaktinde başlar ve açık sorulardan oluşan bir listeyle biter.
+        text: Margarethe Lindqvist, yönetim bilişim sistemleri alanında ders veriyor ve birçok teknoloji şirketinin denetim kurulunda görev yaptı. Kuruluştan bu yana denetim kuruluna ve başkanlık ile aday gösterme komitesine başkanlık ediyor. Toplantıları tam vaktinde başlar ve açık sorulardan oluşan bir listeyle biter.
       p-sezgin:
         role: Denetim Kurulu Başkan Yardımcısı
         text: Ahmet Sezgin, Ankara'da lojistik alanında bir yazılım şirketi kurdu ve yirmi yıl boyunca yönetti. Bugün genç şirketleri melek yatırımcı olarak destekliyor. Denetim kurulunda yatırım komitesine başkanlık ediyor.
       p-whitcombe:
         role: Denetimden Sorumlu Komite Başkanı
-        text: Eleanor Whitcombe, uzun yıllar Londra'da bir bağımsız denetim şirketinde ortak olarak çalıştı ve denetim kurulunun finans uzmanıdır. Denetimden sorumlu komiteye başkanlık eder ve bağımsız denetçiyle yakın temas halindedir.
+        text: Eleanor Whitcombe, uzun yıllar Londra'da bir bağımsız denetim şirketinde ortak olarak çalıştı ve denetim kurulunun finans uzmanıdır. Denetimden sorumlu komiteye başkanlık eder ve bağımsız denetçiyle yakın temas hâlindedir.
       p-olbers:
         role: Denetim Kurulu Üyesi
         text: Jan-Hendrik Olbers, Hamburglu bir bulut sağlayıcısının teknoloji direktörüydü. Veri merkezlerini soğutma sisteminden felaket kurtarma planına kadar tanır. Sürdürülebilirlik komitesine başkanlık eder ve her tartışmaya işletmecinin bakışını getirir.
@@ -303,16 +303,16 @@ translations:
         quote: İyi bir denetim kurulu bir fren değil, bir antrenman ortağıdır. Gündelik koşuşturmada kimsenin sormadığı soruları sorarız ve cevapların hâlâ bir şeyleri değiştirebileceği kadar erken sorarız.
         role: Denetim Kurulu Başkanı, {{holding}}
       more:
-        title: Okumaya devam edin
+        title: Kurallarımız ve sorumluluğumuz
         text: Bizi yöneten kurallar ve üstlendiğimiz sorumluluk.
       card-governance:
         title: Kurumsal yönetim
         text: Hukuki yapı, kurullar, komiteler, uyum ve gönüllü uyum beyanımız.
-        cta: Kurumsal yönetime gidin
+        cta: Kurumsal yönetimi inceleyin
       card-responsibility:
         title: Sorumluluk
         text: İklim, insan ve yönetim alanındaki hedeflerimiz ve ilerlemeyi nasıl raporladığımız.
-        cta: Sorumluluğa gidin
+        cta: Sorumluluk ilkelerimizi okuyun
       cta:
         title: Yönetimden biriyle mi görüşmek istiyorsunuz?
         text: Bize yazın. Mesajınızı doğru kişiye iletiriz.

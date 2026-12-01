@@ -40,7 +40,7 @@ translations:
   de-DE:
     status: published
     title: Ein Kreis von Eigentümern, keine Kurstafel
-    summary: Grundkapital, Aktionärskreis, Hauptversammlung und Aktienregister der {{holding}}. Was Eigentümer über ihre Namensaktien wissen sollten.
+    summary: Grundkapital, Aktionärskreis, Hauptversammlung und Aktienregister von {{holding}}. Was Eigentümer über ihre Namensaktien wissen sollten.
     texts:
       share-facts:
         title: Die Aktie in Kürze
@@ -126,7 +126,7 @@ translations:
         text: Die Antworten, die wir am häufigsten am Telefon geben.
       q-buy:
         title: Kann ich Aktien von {{holding}} kaufen?
-        text: Nicht über eine Börse. Neue Aktien bieten wir bei Kapitalerhöhungen den bestehenden Aktionären und eingeladenen Co-Investoren an. Wenn Sie Interesse haben, sprechen Sie mit Investor Relations. Diese Seite ist kein Angebot zum Kauf von Aktien.
+        text: Nicht über eine Börse. Neue Aktien bieten wir bei Kapitalerhöhungen den bestehenden Aktionären und eingeladenen Co-Investoren an. Wenn Sie Interesse haben, sprechen Sie mit Investor Relations. Diese Seite ist weder ein Angebot zum Verkauf noch eine Aufforderung zum Kauf von Aktien.
       q-sell:
         title: Wie kann ich meine Aktien verkaufen?
         text: Sie können Ihre Aktien an eine Person Ihrer Wahl übertragen, wenn die Gesellschaft zustimmt. Zuvor haben die bisherigen Aktionäre ein Vorkaufsrecht. Auf Wunsch vermitteln wir zwischen Verkäufern und interessierten Aktionären.
@@ -135,7 +135,7 @@ translations:
         text: Einen Börsenkurs gibt es nicht. Wir veröffentlichen in jedem Bericht den Nettoinventarwert je Aktie. Zum 30. September 2026 lag er bei 12,75 Euro, ungeprüft.
       q-address:
         title: Meine Anschrift hat sich geändert. Was muss ich tun?
-        text: Schreiben Sie Investor Relations die neue Anschrift mit Ihrer Unterschrift. Das ist wichtig, denn Einladungen und Berichte gehen an die Adresse im Aktienregister.
+        text: Teilen Sie Investor Relations Ihre neue Anschrift schriftlich und unterschrieben mit. Das ist wichtig, denn Einladungen und Berichte gehen an die Anschrift im Aktienregister.
       q-inheritance:
         title: Was geschieht mit Aktien im Erbfall?
         text: Die Erben werden nach Vorlage eines Erbscheins oder eines notariellen Testaments in das Aktienregister eingetragen. Wir begleiten diesen Schritt mit Geduld und erklären jedes Formular.
@@ -145,20 +145,20 @@ translations:
       cta:
         title: Fragen zu Ihren Aktien?
         text: Investor Relations hilft bei Register, Übertragung und Hauptversammlung, persönlich und ohne Warteschleife.
-        button: Investor Relations schreiben
+        button: An Investor Relations schreiben
   en-GB:
     status: published
     title: A circle of owners, not a ticker board
-    summary: Share capital, shareholders, general meeting and share register of {{holding}}. What owners should know about their registered shares.
+    summary: "{{holding}}'s share capital, shareholders, general meeting and share register. What owners should know about their registered shares."
     texts:
       share-facts:
-        title: The share in brief
+        title: Our shares in brief
         text: No stock exchange and no ticker symbol. Instead, clear rules on who is a shareholder and how to become one.
         rows:
           - [Company, "{{company}}"]
           - [Legal form, "German stock corporation (Aktiengesellschaft), not listed"]
           - [Registered office, Frankfurt am Main]
-          - [Share capital, "EUR 4,800,000"]
+          - [Share capital, "€4,800,000"]
           - [Shares, "4,800,000 registered no-par-value shares"]
           - [Voting rights, One vote per share]
           - [Share register, Kept by the company itself]
@@ -174,7 +174,7 @@ translations:
         text: Three founders and their families, bound by a lock-up agreement until 2034
       holder-family-offices:
         title: Family offices
-        text: Five family fortunes from Germany, Türkiye and the United Kingdom
+        text: Five family offices from Germany, Türkiye and the United Kingdom
       holder-employees:
         title: Employees
         text: Through the share programme, currently 38 people from the holding and the portfolio
@@ -191,11 +191,11 @@ translations:
 
           You will receive the invitation at least 30 days in advance, by post and by email. You can vote in person, by postal vote or through a proxy. Since the amendment to the articles in 2026, the meeting may also be held in hybrid form.
 
-          Speeches and slides from the last meeting are available under [presentations](/~page/presentations).
+          Speeches and slides from the last meeting are available on our [presentations](/~page/presentations) page.
       tab-dividend:
         title: Dividend policy
         md: |
-          Our rule is simple: reinvest first, distribute later. As long as our companies can put each additional euro to better use than our shareholders could on a savings account, profit stays in the portfolio. For the 2024 and 2025 financial years the boards therefore proposed to carry the profit forward. The general meeting followed both proposals.
+          Our rule is simple: reinvest first, distribute later. As long as our companies can put each additional euro to better use than our shareholders could in a savings account, profit stays in the portfolio. For the 2024 and 2025 financial years the boards therefore proposed to carry the profit forward. The general meeting followed both proposals.
 
           We will propose a distribution only once the portfolio companies are financed by their own revenue. From then on we intend to pay out part of the profit reliably, without putting the next investment at risk.
       tab-register:
@@ -238,15 +238,15 @@ translations:
         text: Not on a stock exchange. When we raise capital, we offer new shares to existing shareholders and invited co-investors. If you are interested, talk to investor relations. This page is not an offer to buy shares.
       q-sell:
         title: How can I sell my shares?
-        text: You may transfer your shares to a person of your choice, provided the company consents. Existing shareholders have a right of first refusal beforehand. On request we will put sellers in touch with interested shareholders.
+        text: You may transfer your shares to a person of your choice, provided the company consents. Existing shareholders have a right of first refusal. On request we will put sellers in touch with interested shareholders.
       q-value:
         title: What is my share worth?
-        text: There is no market price. Every report states the net asset value per share. At 30 September 2026 it stood at EUR 12.75, unaudited.
+        text: There is no market price. Every report states the net asset value per share. At 30 September 2026 it stood at €12.75, unaudited.
       q-address:
         title: I have moved house. What do I need to do?
         text: Send investor relations your new address with your signature. This matters, because invitations and reports go to the address in the share register.
       q-inheritance:
-        title: What happens to shares on inheritance?
+        title: What happens to shares when they are inherited?
         text: Heirs are entered in the share register once they present a certificate of inheritance or a notarised will. We guide families through this step patiently and explain every form.
       q-tax:
         title: Do you also give tax advice?
@@ -257,33 +257,33 @@ translations:
         button: Write to investor relations
   tr-TR:
     status: published
-    title: Bir ortaklar çevresi, bir kotasyon panosu değil
-    summary: "{{holding}}'nın sermayesi, ortaklık yapısı, genel kurulu ve pay defteri. Nama yazılı pay sahiplerinin bilmesi gereken her şey."
+    title: Bir borsa tahtası değil, bir ortaklar çevresi
+    summary: "{{holding}} şirketinin sermayesi, ortaklık yapısı, genel kurulu ve pay defteri. Nama yazılı pay sahiplerinin bilmesi gereken her şey."
     texts:
       share-facts:
-        title: Bir bakışta pay
+        title: Bir bakışta payımız
         text: Borsa yok, işlem kodu yok. Bunun yerine kimin pay sahibi olduğunu ve nasıl pay sahibi olunduğunu belirleyen açık kurallar var.
         rows:
           - [Unvan, "{{company}}"]
           - [Hukuki yapı, "Alman hukukuna tabi anonim şirket (Aktiengesellschaft), borsada işlem görmez"]
           - [Merkez, Frankfurt am Main]
-          - [Sermaye, "4.800.000 Euro"]
+          - [Sermaye, "4.800.000 avro"]
           - [Paylar, "4.800.000 adet itibari değeri olmayan nama yazılı pay"]
           - [Oy hakkı, Her pay için bir oy]
-          - [Pay defteri, Şirketin kendisi tarafından tutulur]
+          - [Pay defteri, Kendimiz tutuyoruz]
           - [Devir, "Devri kısıtlı nama yazılı paylar (vinkulierte Namensaktien), devir şirketin onayına bağlıdır"]
           - [Borsada işlem, Yok. Paylar hiçbir borsada işlem görmez]
           - [Hesap dönemi, Takvim yılı]
           - [Bağımsız denetçi, Muster Wirtschaftsprüfung AG]
       structure:
-        title: "{{holding}} kimlere ait"
+        title: "{{holding}} kimlere ait?"
         text: Sermayedeki paya göre ortaklık yapısı, 30 Eylül 2026 itibarıyla.
       holder-founders:
         title: Kurucular
         text: Üç kurucu ve aileleri, 2034'e kadar geçerli bir elde tutma sözleşmesiyle bağlı
       holder-family-offices:
         title: Aile ofisleri
-        text: Almanya, Türkiye ve Birleşik Krallık'tan beş aile servetinin ofisi
+        text: Almanya, Türkiye ve Birleşik Krallık'tan beş aile ofisi
       holder-employees:
         title: Çalışanlar
         text: Pay programı aracılığıyla, holding ve portföyden şu an 38 kişi
@@ -296,7 +296,7 @@ translations:
       tab-agm:
         title: Genel kurul
         md: |
-          {{holding}}'nın sahipleri yılda bir kez, çoğunlukla mayıs ayında Frankfurt am Main'da bir araya gelir. Genel kurul kârın kullanımına karar verir, İcra Kurulu ile Denetim Kurulu'nu ibra eder, bağımsız denetçiyi ve Denetim Kurulu üyelerini seçer, esas sözleşme değişikliklerini oylar.
+          {{holding}} pay sahipleri yılda bir kez, çoğunlukla mayıs ayında Frankfurt am Main'de bir araya gelir. Genel kurul kârın kullanımına karar verir, İcra Kurulu ile Denetim Kurulu'nu ibra eder, bağımsız denetçiyi ve Denetim Kurulu üyelerini seçer, esas sözleşme değişikliklerini oylar.
 
           Davet size en geç 30 gün önce posta ve e-postayla ulaşır. Oyunuzu toplantıda, posta yoluyla ya da bir vekil aracılığıyla kullanabilirsiniz. 2026'daki esas sözleşme değişikliğinden bu yana toplantı hibrit olarak da yapılabiliyor.
 
@@ -304,7 +304,7 @@ translations:
       tab-dividend:
         title: Kâr payı politikası
         md: |
-          Kuralımız basit: önce yeniden yatırım, sonra dağıtım. Şirketlerimiz her ek Euro'yu pay sahiplerimizin bir mevduat hesabında değerlendirebileceğinden daha iyi kullanabildiği sürece kâr portföyde kalır. Bu yüzden kurullar 2024 ve 2025 hesap dönemleri için kârın gelecek yıla devredilmesini önerdi. Genel kurul iki öneriye de katıldı.
+          Kuralımız basit: önce yeniden yatırım, sonra dağıtım. Şirketlerimiz her ek avroyu pay sahiplerimizin bir mevduat hesabında değerlendirebileceğinden daha iyi kullanabildiği sürece kâr portföyde kalır. Bu yüzden kurullar 2024 ve 2025 hesap dönemleri için kârın gelecek yıla devredilmesini önerdi. Genel kurul iki öneriye de katıldı.
 
           Kâr dağıtımını ancak portföy şirketleri kendi gelirleriyle ayakta durduğunda önereceğiz. O andan itibaren bir sonraki yatırımı riske atmadan kârın bir bölümünü düzenli olarak dağıtmayı amaçlıyoruz.
       tab-register:
@@ -324,10 +324,10 @@ translations:
         md: |
           2025'ten bu yana holdingin ve portföy şirketlerinin çalışanları, faaliyet raporu yayımlandıktan sonra yılda bir kez {{holding}} payı satın alabiliyor. Fiyat, pay başına net aktif değerden yüzde 15 indirimle belirleniyor.
 
-          Paylar dört yıl boyunca elde tutulur. Şirketten daha önce ayrılan kişi paylarını o tarihteki net aktif değer üzerinden şirkete geri satabilir. Bir şirketin bir parçası insana ait olduğunda, o şirketten başka türlü söz ettiğine inanıyoruz.
+          Paylar dört yıl boyunca elde tutulur. Şirketten daha önce ayrılan kişi paylarını o tarihteki net aktif değer üzerinden şirkete geri satabilir. İnsanın, bir parçasına sahip olduğu şirketten başka türlü söz ettiğine inanıyoruz.
       agm-results:
         title: 2026 genel kurulu oylama sonuçları
-        text: 21 Mayıs 2026'da Frankfurt am Main'da yapılan olağan genel kurul. Oy hakkı taşıyan sermayenin yüzde 91,4'ü temsil edildi.
+        text: 21 Mayıs 2026'da Frankfurt am Main'de yapılan olağan genel kurul. Oy hakkı taşıyan sermayenin yüzde 91,4'ü temsil edildi.
         caption: Kullanılan oylar içinde onay oranı
         head: [Gündem maddesi, Karar, Onay]
         rows:
@@ -347,10 +347,10 @@ translations:
         text: Borsa üzerinden alamazsınız. Sermaye artırımlarında yeni payları mevcut pay sahiplerine ve davet ettiğimiz ortak yatırımcılara sunuyoruz. İlgileniyorsanız yatırımcı ilişkileriyle konuşun. Bu sayfa bir pay satış teklifi değildir.
       q-sell:
         title: Paylarımı nasıl satabilirim?
-        text: Şirket onay verirse paylarınızı dilediğiniz kişiye devredebilirsiniz. Bundan önce mevcut pay sahiplerinin önalım hakkı vardır. İsterseniz satıcılarla ilgilenen pay sahiplerini bir araya getiririz.
+        text: Şirket onay verirse paylarınızı dilediğiniz kişiye devredebilirsiniz. Bundan önce mevcut pay sahiplerinin önalım hakkı vardır. İsterseniz sizi, paylarınızla ilgilenen pay sahipleriyle bir araya getiririz.
       q-value:
         title: Payımın değeri ne kadar?
-        text: Bir borsa fiyatı yok. Her raporda pay başına net aktif değeri yayımlıyoruz. Bu değer 30 Eylül 2026 itibarıyla 12,75 Euro idi, denetlenmemiş.
+        text: Bir borsa fiyatı yok. Her raporda pay başına net aktif değeri yayımlıyoruz. Bu değer 30 Eylül 2026 itibarıyla 12,75 avro idi, denetlenmemiş.
       q-address:
         title: Adresim değişti. Ne yapmalıyım?
         text: Yeni adresinizi imzanızla birlikte yatırımcı ilişkilerine gönderin. Bu önemli, çünkü davetler ve raporlar pay defterindeki adrese gider.
@@ -363,4 +363,4 @@ translations:
       cta:
         title: Paylarınızla ilgili sorularınız mı var?
         text: Yatırımcı ilişkileri pay defteri, devir ve genel kurul konularında bizzat ve bekletmeden yardımcı olur.
-        button: Yatırımcı ilişkilerine yazın
+        button: Yatırımcı ilişkilerine yaz

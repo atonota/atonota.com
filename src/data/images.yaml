@@ -118,7 +118,7 @@ images:
     downloaded: 2026-12-01
     alt:
       de-DE: "Die Skyline eines Finanzviertels spiegelt sich in der Dämmerung im Wasser."
-      en-GB: "A financial district skyline reflects in the water at dusk."
+      en-GB: "A financial district skyline is reflected in the water at dusk."
       tr-TR: "Bir finans bölgesinin silueti akşam vakti suya yansıyor."
   - id: head-reports
     file: scenes/head-reports.jpg
@@ -496,7 +496,7 @@ images:
     alt:
       de-DE: "Die Hochhäuser des Frankfurter Bankenviertels hinter dem Main und einer Brücke."
       en-GB: "The towers of Frankfurt's financial district behind the River Main and a bridge."
-      tr-TR: "Frankfurt'un yüksek binaları, Main nehri ve bir köprünün arkasında yükseliyor."
+      tr-TR: "Frankfurt'un yüksek binaları Main nehrinin ve bir köprünün arkasında yükseliyor."
   - id: office-istanbul
     file: offices/office-istanbul.jpg
     demo: true

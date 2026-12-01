@@ -33,14 +33,14 @@ translations:
         title: Wie wir ein Portfolio bauen
         lead: Ein Portfolio ist für uns kein Setzkasten, in dem möglichst viele Fächer gefüllt sein sollen. Es ist eher ein Gewölbe, in dem jeder Stein den anderen hält.
         md: |
-          Wir beteiligen uns an wenigen Unternehmen, und wir suchen sie danach aus, ob sie einander stärken. {{corecore}} baut das offene Fundament, auf dem Geschäftssoftware entsteht. {{idpass}} bewacht die Tür zu diesem Fundament, die Anmeldung. Was das eine baut, schützt das andere.
+          Wir beteiligen uns an wenigen Unternehmen, und wir suchen sie danach aus, ob sie einander stärken. {{corecore}} baut das offene Fundament, auf dem Geschäftssoftware entsteht. {{idpass}} bewacht die Tür zu diesem Fundament: die Anmeldung. Was das eine baut, schützt das andere.
 
-          Diese Nähe ist kein Zufall und keine Bequemlichkeit. Sie bedeutet, dass ein Sicherheitsbefund bei {{idpass}} sofort {{corecore}} zugutekommt und dass jede Kundin von {{corecore}} eine Anmeldung erlebt, die ernst genommen wird. Beide Unternehmen bleiben dennoch eigenständig, mit eigener Führung, eigenem Code und eigener Rechnung.
+          Diese Nähe ist kein Zufall und keine Bequemlichkeit. Sie bedeutet, dass ein Sicherheitsbefund bei {{idpass}} sofort {{corecore}} zugutekommt und dass alle, die {{corecore}} künftig nutzen, eine Anmeldung erleben, die ernst genommen wird. Beide Unternehmen bleiben dennoch eigenständig, mit eigener Führung, eigenem Code und eigener Rechnung.
 
           Ein drittes Unternehmen kommt erst hinzu, wenn es in dieses Gewölbe passt. Bis dahin lassen wir die Stelle lieber offen, als sie mit dem erstbesten Stein zu füllen.
       showcase:
         title: Die Unternehmen
-        text: Beide Produkte sind im Aufbau und noch nicht live. Ihr Code ist offen und unter der MIT-Lizenz lesbar.
+        text: Beide Produkte sind im Aufbau und noch nicht live. Ihr Code ist offen und steht unter der MIT-Lizenz.
         next_label: Das nächste Kapitel
         next_title: Hier ist Platz für ein drittes Unternehmen
         next_text: Sie bauen offene Software, die Unternehmen tragen soll, und suchen einen Partner, der nicht nach fünf Jahren auf die Uhr schaut? Dann sollten wir uns kennenlernen.
@@ -56,8 +56,8 @@ translations:
           - ["Anteil von {{holding}}", 62 %, 51 %]
           - [Stand, "Im Aufbau, noch nicht live", "Im Aufbau, noch nicht live"]
           - [Lizenz, MIT für den eigenen Code, "MIT für den eigenen Code, Keycloak unter Apache-2.0"]
-          - [Technologie, "Frappe, Headless Panel, Press, Server bei Hetzner in Deutschland", "Keycloak, OIDC, Anmeldemasken mit Keycloakify, Frappe-Teil"]
-          - [Kunden, "Noch keine, Registrierung und Zahlung folgen erst später", "Noch keine, Tarife und Preise sind offen"]
+          - [Technologie, "Frappe, Headless Panel, Press, Server bei Hetzner in Deutschland", "Keycloak, OIDC, Anmeldemasken mit Keycloakify, Berechtigungen auf Frappe"]
+          - [Kunden, "Noch keine, Registrierung und Zahlung folgen erst später", "Noch keine, Tarife und Preise stehen noch nicht fest"]
           - [Website, corecore.dev, idpass.dev]
         note: Gründungsjahre und Beteiligungsquoten sind Beispielwerte.
       capital:
@@ -92,9 +92,9 @@ translations:
     texts:
       intro:
         title: How we build a portfolio
-        lead: To us a portfolio is not a type case with as many compartments filled as possible. It is closer to a vault, in which every stone holds up the others.
+        lead: To us a portfolio is not a set of pigeonholes to be filled as fully as possible. It is closer to a vault, in which every stone holds up the others.
         md: |
-          We invest in few companies, and we choose them for how they strengthen one another. {{corecore}} builds the open foundation on which business software is made. {{idpass}} guards the door to that foundation, the sign-in. What the one builds, the other protects.
+          We invest in only a few companies, and we choose them for how they strengthen one another. {{corecore}} builds the open foundation on which business software is made. {{idpass}} guards the door to that foundation, the sign-in. What the one builds, the other protects.
 
           This closeness is neither accident nor convenience. It means that a security finding at {{idpass}} benefits {{corecore}} at once, and that every {{corecore}} customer meets a sign-in that has been taken seriously. Both companies nonetheless stay independent, with their own leadership, their own code and their own accounts.
 
@@ -104,7 +104,7 @@ translations:
         text: Both products are in development and not yet live. Their code is open and readable under the MIT licence.
         next_label: The next chapter
         next_title: There is room here for a third company
-        next_text: You build open software that businesses can rely on, and you want a partner who will not glance at the clock after five years? Then we should meet.
+        next_text: Do you build open software that businesses can rely on, and want a partner who will not glance at the clock after five years? Then we should meet.
         next_cta: Arrange a conversation
       compare:
         title: Two companies side by side
@@ -117,19 +117,19 @@ translations:
           - ["{{holding}}'s stake", 62%, 51%]
           - [Status, "In development, not yet live", "In development, not yet live"]
           - [Licence, MIT for its own code, "MIT for its own code, Keycloak under Apache-2.0"]
-          - [Technology, "Frappe, headless panel, Press, servers at Hetzner in Germany", "Keycloak, OIDC, sign-in screens built with Keycloakify, Frappe part"]
-          - [Customers, "None yet, sign-up and payment come later", "None yet, plans and prices are open"]
+          - [Technology, "Frappe, headless panel, Press, servers at Hetzner in Germany", "Keycloak, OIDC, sign-in screens built with Keycloakify, Frappe component"]
+          - [Customers, "None yet, sign-up and payment come later", "None yet, plans and prices not yet set"]
           - [Website, corecore.dev, idpass.dev]
         note: Founding years and stakes are sample values.
       capital:
         title: Where the committed capital goes
-        text: How EUR 21.5 million in commitments is spread across the portfolio, as at 30 September 2026, unaudited.
+        text: How €21.5 million in commitments is spread across the portfolio, as at 30 September 2026 plus the November 2026 investment in {{idpass}}, unaudited.
       cap-corecore:
         title: "{{corecore}}"
-        text: EUR 14.5 million committed, invested since March 2025
+        text: €14.5 million committed, invested since March 2025
       cap-idpass:
         title: "{{idpass}}"
-        text: EUR 7 million committed, invested since November 2026
+        text: €7 million committed, invested since November 2026
       voices:
         title: From the companies
         text: Two people who decide every morning what the capital turns into.
@@ -148,25 +148,25 @@ translations:
         button: Request a conversation
   tr-TR:
     status: published
-    title: Az sayıda şirket, özenle seçilmiş
+    title: Özenle seçilmiş az sayıda şirket
     summary: "{{holding}} portföyü: {{corecore}} iş yazılımı için açık bir temel kurar, {{idpass}} girişi korur. İki şirket, tek bir düşünce ve uzun soluklu bir ortaklık."
     texts:
       intro:
-        title: Portföyümüzü nasıl kuruyoruz
-        lead: Bizim için portföy, olabildiğince çok gözünü doldurmaya çalıştığımız bir dizgi kasası değildir. Her taşın ötekini taşıdığı bir kemere daha çok benzer.
+        title: Portföyümüzü nasıl kuruyoruz?
+        lead: Bizim için portföy, olabildiğince çok bölmesini doldurmaya çalıştığımız bir koleksiyon rafı değildir. Her taşın ötekini taşıdığı bir kemere daha çok benzer.
         md: |
           Az sayıda şirkete yatırım yapıyoruz ve onları birbirini güçlendirip güçlendirmediklerine bakarak seçiyoruz. {{corecore}}, iş yazılımının üzerinde yükseldiği açık temeli inşa ediyor. {{idpass}} ise bu temelin kapısını, yani girişi koruyor. Birinin inşa ettiğini öteki korur.
 
-          Bu yakınlık ne bir tesadüf ne de bir kolaylıktır. {{idpass}}'te bulunan bir güvenlik açığının çözümü hemen {{corecore}}'a da yarar. {{corecore}}'un her müşterisi de ciddiye alınmış bir giriş deneyimiyle karşılaşır. Yine de iki şirket bağımsız kalır. Her birinin kendi yönetimi, kendi kodu ve kendi hesabı vardır.
+          Bu yakınlık ne bir tesadüf ne de bir kolaylıktır. {{idpass}} ürününde bulunan bir güvenlik açığının çözümü hemen {{corecore}} ürününe de yarar. {{corecore}} müşterilerinin her biri de ciddiye alınmış bir giriş deneyimiyle karşılaşır. Yine de iki şirket bağımsız kalır. Her birinin kendi yönetimi, kendi kodu ve kendi hesabı vardır.
 
           Üçüncü bir şirket ancak bu kemere uyduğunda aramıza katılır. O güne kadar o boşluğu elimize geçen ilk taşla doldurmaktansa açık bırakmayı tercih ederiz.
       showcase:
         title: Şirketler
-        text: İki ürün de geliştiriliyor ve henüz yayında değil. Kodları açık ve MIT lisansıyla okunabilir.
+        text: İki ürün de geliştiriliyor ve henüz yayında değil. Kodları MIT lisansıyla herkese açık.
         next_label: Sıradaki bölüm
         next_title: Burada üçüncü bir şirkete yer var
         next_text: Şirketlerin güvenebileceği açık yazılım geliştiriyor ve beş yıl sonra saatine bakmayacak bir ortak mı arıyorsunuz? O zaman tanışmalıyız.
-        next_cta: Görüşme ayarlayın
+        next_cta: Görüşme ayarla
       compare:
         title: İki şirket yan yana
         text: İki şirketi neyin birleştirdiği ve nerede ayrıldıkları tek bakışta.
@@ -175,7 +175,7 @@ translations:
         rows:
           - [Sektör, Kurumsal yazılım, Kimlik ve erişim]
           - [Kuruluş, "2025", "2025"]
-          - ["{{holding}}'nın payı", "%62", "%51"]
+          - ["{{holding}} payı", "%62", "%51"]
           - [Durum, "Geliştiriliyor, henüz yayında değil", "Geliştiriliyor, henüz yayında değil"]
           - [Lisans, Kendi kodu için MIT, "Kendi kodu için MIT, Keycloak için Apache-2.0"]
           - [Teknoloji, "Frappe, headless panel, Press, Almanya'da Hetzner sunucuları", "Keycloak, OIDC, Keycloakify ile giriş ekranları, Frappe tarafı"]
@@ -183,14 +183,14 @@ translations:
           - [Web sitesi, corecore.dev, idpass.dev]
         note: Kuruluş yılları ve pay oranları örnek değerlerdir.
       capital:
-        title: Taahhüt edilen sermaye nereye gidiyor
-        text: 21,5 milyon Euro tutarındaki taahhüdün portföye dağılımı, 30 Eylül 2026 itibarıyla, denetlenmemiş veriler.
+        title: Taahhüt edilen sermaye nereye gidiyor?
+        text: 21,5 milyon avro tutarındaki taahhüdün portföye dağılımı, 30 Eylül 2026 itibarıyla, denetlenmemiş veriler.
       cap-corecore:
         title: "{{corecore}}"
-        text: 14,5 milyon Euro taahhüt, Mart 2025'ten beri ortaklık
+        text: 14,5 milyon avro taahhüt, Mart 2025'ten beri ortaklık
       cap-idpass:
         title: "{{idpass}}"
-        text: 7 milyon Euro taahhüt, Kasım 2026'dan beri ortaklık
+        text: 7 milyon avro taahhüt, Kasım 2026'dan beri ortaklık
       voices:
         title: Şirketlerden sesler
         text: Sermayenin neye dönüşeceğine her sabah karar veren iki kişi.
@@ -206,4 +206,4 @@ translations:
       cta:
         title: Bir sonraki temeli siz mi kuruyorsunuz?
         text: Üzerinde çalıştığınız işi bize anlatın. Genellikle bir hafta içinde bizzat yanıt veririz.
-        button: Görüşme isteyin
+        button: Görüşme iste

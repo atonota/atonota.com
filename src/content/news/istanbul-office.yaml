@@ -25,7 +25,7 @@ translations:
 
       Das Büro liegt in der Örnek Caddesi 1, 34330 Levent, Istanbul. Es ist auch ein Ort für Gespräche mit Gründerinnen und Gründern aus der Region. Wer dort einen Termin vereinbaren möchte, erreicht das Team über unser [Kontaktformular](/~page/contact).
 
-      ## Über AtonotA
+      ## Über {{holding}}
 
       {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und Büros in Istanbul und London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehört {{corecore}}.
   en-GB:
@@ -39,13 +39,13 @@ translations:
 
       For {{holding}}, Türkiye is not a sales territory on the edge of the map but one of three home markets. It is here that HRMS TR is taking shape: the HR software for Türkiye that {{corecore}} is building as the first application on its foundation. The product is still in development. Anyone who wants to handle leave requests, approvals and personnel files under Turkish law, and in line with the KVKK data protection act, needs people on the ground who know those processes first-hand.
 
-      The office is led by Deniz Ertürk, Head of Portfolio Development. She knows both worlds, having sold software in Istanbul and supported investments in Frankfurt. Her team helps the portfolio companies with partnerships, with recruiting specialists and with their first conversations with customers.
+      The office is led by Deniz Ertürk, Head of Portfolio Development. She knows both worlds, having sold software in Istanbul and supported investments in Frankfurt. Her team helps the portfolio companies with partnerships, with recruiting skilled staff and with their first conversations with customers.
 
       > "Many software vendors treat Türkiye as a translation job. We treat it as a home. If you want to earn trust here, you listen, you drink tea and then you deliver, in exactly that order." Deniz Ertürk, Head of Portfolio Development, {{holding}}
 
       For the holding itself, the move is also a return to its roots. Several of the founders of {{holding}} have worked in Istanbul. "We have often said that we think in decades," says Dr Helena Vossberg, Chief Executive Officer. "An office with its own key is the most honest way of showing it."
 
-      The office is at Örnek Caddesi 1, 34330 Levent, Istanbul. It is also a place to meet founders from the region. To arrange a meeting there, please reach the team through our [contact form](/~page/contact).
+      The office is at Örnek Caddesi 1, 34330 Levent, Istanbul. It is also a place to meet founders from the region. To arrange a meeting there, please contact the team through our [contact form](/~page/contact).
 
       ## About AtonotA
 
@@ -57,15 +57,15 @@ translations:
     summary: Holdingin kendi ekibi bugünden itibaren Levent'te çalışıyor. Ekip, portföy şirketlerini Türkiye'deki müşterilere ve iş ortaklarına yaklaştırıyor.
     location: İstanbul
     body: |
-      **İstanbul, 15 Eylül 2026.** {{holding}}, Frankfurt am Main ve Londra'dan sonra üçüncü ofisini İstanbul'un iş merkezi Levent'te açtı. Sabahları vapurların Boğaz'ı geçtiği, akşamları Levent kulelerinin ışıldadığı bu semtte artık dokuz kişilik bir ekip çalışıyor. Ekip, holding ve portföy şirketleri için çalışıyor.
+      **İstanbul, 15 Eylül 2026.** {{holding}}, Frankfurt am Main ve Londra'dan sonra üçüncü ofisini İstanbul'un iş merkezi Levent'te açtı. Sabahları vapurların Boğaz'ı geçtiği, akşamları Levent kulelerinin ışıldadığı bu semtte artık holding ve portföy şirketleri için dokuz kişilik bir ekip çalışıyor.
 
-      {{holding}} için Türkiye, haritanın kenarındaki bir satış bölgesi değil. Türkiye, holdingin üç ana pazarından biri. HRMS TR de burada şekilleniyor. HRMS TR, {{corecore}}'un kendi temeli üzerinde geliştirdiği ilk uygulama ve Türkiye için bir insan kaynakları yazılımı. Ürün henüz geliştirme aşamasında. İzin taleplerini, onayları ve personel dosyalarını Türk hukukuna ve KVKK'ya uygun yönetmek isteyen bir ürünün, bu süreçleri yakından tanıyan insanlara ihtiyacı var.
+      {{holding}} için Türkiye, haritanın kenarındaki bir satış bölgesi değil. Türkiye, holdingin üç ana pazarından biri. HRMS TR de burada şekilleniyor. HRMS TR, {{corecore}} ekibinin kendi temeli üzerinde geliştirdiği ilk uygulama ve Türkiye için bir insan kaynakları yazılımı. Ürün henüz geliştirme aşamasında. İzin taleplerini, onayları ve personel dosyalarını Türk hukukuna ve KVKK'ya uygun yönetmek isteyen bir ürünün, bu süreçleri yakından tanıyan insanlara ihtiyacı var.
 
       Ofisi, Portföy Geliştirme Direktörü Deniz Ertürk yönetiyor. Deniz Ertürk iki dünyayı da tanıyor. İstanbul'da yazılım sattı, Frankfurt'ta yatırımlara eşlik etti. Ekibi, portföy şirketlerine iş ortaklıklarında, uzman bulmada ve müşterilerle ilk görüşmelerde destek oluyor.
 
       > “Pek çok yazılım şirketi Türkiye'yi bir çeviri işi olarak görür. Biz ise burayı bir yuva olarak görüyoruz. Burada güven kazanmak isteyen önce dinler, sonra çay içer, en sonunda da sözünü yerine getirir. Sıra tam olarak böyledir.” Deniz Ertürk, {{holding}} Portföy Geliştirme Direktörü
 
-      Bu adım, holding için köklere bir dönüş de sayılır. {{holding}}'nın kurucularından birkaçı İstanbul'da çalıştı. CEO Dr. Helena Vossberg şöyle diyor: “On yıllarla düşündüğümüzü sık sık söyledik. Kendi anahtarı olan bir ofis, bunu göstermenin en dürüst yolu.”
+      Bu adım, holding için köklere bir dönüş de sayılır. {{holding}} kurucularından birkaçı İstanbul'da çalıştı. CEO Dr. Helena Vossberg şöyle diyor: “Onlarca yıl ileriyi düşündüğümüzü sık sık söyledik. Kendi anahtarı olan bir ofis, bunu göstermenin en dürüst yolu.”
 
       Ofisin adresi Örnek Caddesi 1, 34330 Levent, İstanbul. Ofis, bölgedeki kurucularla görüşmek için de bir buluşma yeri. Orada görüşmek isterseniz ekibe [iletişim formumuzdan](/~page/contact) ulaşabilirsiniz.
 

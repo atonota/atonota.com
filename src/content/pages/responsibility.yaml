@@ -33,7 +33,7 @@ translations:
   de-DE:
     status: published
     title: Verantwortung, die man nachprüfen kann
-    summary: Wie {{holding}} über Klima, Menschen und gute Führung denkt, welche Ziele wir uns für 2027 gesetzt haben und wo wir heute ehrlicherweise stehen.
+    summary: Wie wir über Klima, Menschen und gute Führung denken, welche Ziele wir uns für 2027 gesetzt haben und wo wir heute ehrlicherweise stehen.
     texts:
       intro:
         title: Langfristig investieren heißt, an die Folgen zu denken
@@ -80,17 +80,17 @@ translations:
         md: |
           Die Server von {{corecore}} stehen bei Hetzner in Deutschland. Der Anbieter gibt an, seine deutschen Rechenzentren mit Strom aus erneuerbaren Quellen zu betreiben. Wir nehmen diese Angabe ernst, aber wir verwechseln sie nicht mit einem Nachweis.
 
-          Unser Ziel ist deshalb, bis Ende 2027 für das gesamte Hosting unserer Portfoliounternehmen einen überprüfbaren Nachweis über erneuerbaren Strom vorzulegen. Bis dahin berichten wir die Angaben der Anbieter und kennzeichnen sie als solche.
+          Unser Ziel ist deshalb, bis Ende 2027 für das gesamte Hosting unserer Portfoliounternehmen einen überprüfbaren Nachweis über erneuerbaren Strom vorzulegen. Bis dahin geben wir die Angaben der Anbieter wieder und kennzeichnen sie als solche.
 
           Mindestens ebenso wichtig ist, was gar nicht erst verbraucht wird. Wir achten darauf, dass ruhende Mandanten möglichst wenig Rechenleistung binden. Und eine Videokonferenz zwischen Frankfurt und Istanbul ersetzt viele Flüge, die keiner vermisst.
       community:
         title: Wissen weitergeben, Türen öffnen
         md: |
-          Unsere Teams in Frankfurt, Istanbul und London betreuen jedes Jahr Studierende, die zum ersten Mal an echter Unternehmenssoftware arbeiten. Sie erhalten bezahlte Praktika, einen festen Mentor und am Ende eine ehrliche Rückmeldung.
+          Unsere Teams in Frankfurt, Istanbul und London betreuen jedes Jahr Studierende, die zum ersten Mal an echter Unternehmenssoftware arbeiten. Sie erhalten bezahlte Praktika, eine feste Mentorin oder einen festen Mentor und am Ende eine ehrliche Rückmeldung.
 
           Zweimal im Jahr öffnen wir unser Istanbuler Büro für einen Abend mit Gründerinnen und Gründern, die noch nicht wissen, ob sie Kapital brauchen. Es gibt Tee, Fragen und keine Verkaufsgespräche.
 
-          Wer zu den Open-Source-Projekten unseres Portfolios beitragen will, findet dort offene Aufgaben für Einsteiger. Jede angenommene Änderung trägt den Namen ihres Autors.
+          Wer zu den Open-Source-Projekten unseres Portfolios beitragen will, findet dort offene Aufgaben für Einsteigerinnen und Einsteiger. Jede angenommene Änderung trägt den Namen der Person, die sie geschrieben hat.
       targets:
         title: Unsere ESG-Ziele bis 2027
         text: Messbare Ziele, damit Sie uns beim Wort nehmen können.
@@ -115,7 +115,7 @@ translations:
       card-governance:
         title: Unternehmensführung
         text: Organe, Ausschüsse, Hinweisgeberstelle und unsere freiwillige Entsprechenserklärung.
-        cta: Zur Governance
+        cta: Zur Unternehmensführung
       cta:
         title: Ideen, Kritik oder Fragen zu unserer Verantwortung?
         text: Wir lesen jede Nachricht und antworten, auch wenn die Antwort unbequem ist.
@@ -129,7 +129,7 @@ translations:
         title: Investing for the long term means thinking about the consequences
         lead: Anyone who means to stay for twelve years cannot pass the bill on to the next generation. They will still be at the table when it arrives.
         md: |
-          For us, sustainability is not a chapter in the annual report but a question of patience. A company that wears out its people, treats customer data carelessly or wastes energy will become expensive sooner or later. We would rather that bill never ran up at all.
+          For us, sustainability is not a chapter in the annual report but a question of patience. A company that wears out its people, treats customer data carelessly or wastes energy will become expensive sooner or later. We would rather never run up that bill at all.
 
           Our portfolio companies are small, and we do not exaggerate what they can achieve. But software is a lever. Whatever is built into {{corecore}} as a default is later used by every customer. Whatever {{idpass}} protects at sign-in protects everyone who signs in.
 
@@ -151,7 +151,7 @@ translations:
         title: portfolio companies with an ESG policy
         text: both companies, from their first year
       pillars:
-        title: Four fields of responsibility
+        title: Four areas of responsibility
         text: The three familiar letters, and a fourth that matters particularly for software companies.
       esg-environment:
         title: Environment
@@ -168,11 +168,11 @@ translations:
       climate:
         title: Data centres in Europe, power from wind and sun
         md: |
-          The servers of {{corecore}} are at Hetzner in Germany. The provider states that its German data centres run on electricity from renewable sources. We take that statement seriously, but we do not mistake it for proof.
+          {{corecore}}'s servers are hosted by Hetzner in Germany. The provider states that its German data centres run on electricity from renewable sources. We take that statement seriously, but we do not mistake it for proof.
 
           Our aim, therefore, is to present verifiable evidence of renewable electricity for all hosting across our portfolio companies by the end of 2027. Until then we report the providers' own statements and label them as such.
 
-          What is never consumed matters at least as much. We take care that dormant tenants tie up as little computing power as possible. And a video call between Frankfurt and Istanbul replaces many flights that nobody misses.
+          What is never consumed matters at least as much. We make sure that dormant tenants tie up as little computing power as possible. And a video call between Frankfurt and Istanbul replaces many flights that nobody misses.
       community:
         title: Passing on knowledge, opening doors
         md: |
@@ -188,15 +188,15 @@ translations:
         head: [Target, Measure, Status]
         rows:
           - ["Verifiably renewable electricity for all hosting", "Share of hosting electricity with verifiable proof of origin", "Provider statements available, evidence in preparation"]
-          - ["Balanced leadership", "Share of women in leadership roles, target at least 45 per cent", "42 per cent reached"]
-          - ["Ownership for everyone", "Share of employees with access to a share scheme, target 100 per cent", "Done at {{corecore}}, planned at {{idpass}}"]
+          - ["Balanced leadership", "Share of women in leadership roles, target at least 45%", "42% reached"]
+          - ["Ownership for everyone", "Share of employees with access to a share scheme, target 100%", "Done at {{corecore}}, planned at {{idpass}}"]
           - ["Accessible sign-in", "{{idpass}} sign-in screens audited against WCAG 2.2 AA", "External audit commissioned"]
           - ["Independent security testing", "Annual penetration test at every portfolio company", "Planned for both companies"]
           - ["Open core", "Core products of all portfolio companies under an open licence", "Both core products are under the MIT licence"]
           - ["Training", "At least 40 hours per person per year", "38 hours by the end of September"]
         note: As at 30 November 2026. We report on progress every year in our ESG report.
       more:
-        title: Find out more
+        title: Reports and governance rules
         text: The full report, and the rules by which we are governed.
       card-esg-report:
         title: ESG report 2025
@@ -213,19 +213,19 @@ translations:
   tr-TR:
     status: published
     title: Doğrulanabilir bir sorumluluk
-    summary: "{{holding}}'nın iklim, insan ve iyi yönetim hakkında nasıl düşündüğü, 2027 için koyduğu hedefler ve bugün dürüstçe nerede durduğumuz."
+    summary: "İklim, insan ve iyi yönetim hakkında nasıl düşündüğümüz, 2027 için koyduğumuz hedefler ve bugün dürüstçe nerede durduğumuz."
     texts:
       intro:
         title: Uzun vadeli yatırım, sonuçları düşünmek demektir
         lead: On iki yıl kalmak isteyen, faturayı bir sonraki kuşağa devredemez. Fatura geldiğinde kendisi de hâlâ masadadır.
         md: |
-          Sürdürülebilirlik bizim için faaliyet raporunun bir bölümü değil, bir sabır meselesidir. Çalışanlarını yıpratan, müşteri verisine özensiz davranan ya da enerjiyi israf eden bir şirket er geç pahalıya patlar. Biz bu faturanın hiç oluşmamasını istiyoruz.
+          Sürdürülebilirlik bizim için faaliyet raporunun bir bölümü değil, bir sabır meselesidir. Çalışanlarını yıpratan, müşteri verisine özensiz davranan ya da enerjiyi israf eden bir şirket er geç bunun bedelini öder. Biz bu faturanın hiç oluşmamasını istiyoruz.
 
-          Portföy şirketlerimiz küçüktür ve yapabileceklerini abartmayız. Ama yazılım bir kaldıraçtır. {{corecore}}'a varsayılan olarak eklenen her şeyi daha sonra bütün müşteriler kullanır. {{idpass}}'in girişte koruduğu her şey, giriş yapan herkesi korur.
+          Portföy şirketlerimiz küçüktür ve yapabileceklerini abartmayız. Ama yazılım bir kaldıraçtır. {{corecore}} ürününe varsayılan olarak eklenen her şeyi daha sonra bütün müşteriler kullanır. {{idpass}} ürününün girişte koruduğu her şey, giriş yapan herkesi korur.
 
           Bu yüzden kendimize ölçülebilir hedefler koyar, her yıl raporlar ve nerede geride kaldığımızı da söyleriz. Ayrıntıları [2025 Sürdürülebilirlik Raporumuzda](/~reports/esg-report-2025) bulabilirsiniz.
       kpis:
-        title: Bugün nerede duruyoruz
+        title: Bugün nerede duruyoruz?
         text: Sürdürülebilirlik raporumuzdan dört gösterge, süslemeden.
         note: 30 Eylül 2026 itibarıyla, denetlenmemiş veriler. Elektrik payı, barındırma sağlayıcılarının beyanına dayanır ve bağımsız olarak belgelenmemiştir.
       kpi-renewable:
@@ -258,7 +258,7 @@ translations:
       climate:
         title: Avrupa'da veri merkezleri, rüzgârdan ve güneşten elektrik
         md: |
-          {{corecore}}'un sunucuları Almanya'da, Hetzner'dedir. Sağlayıcı, Almanya'daki veri merkezlerini yenilenebilir kaynaklardan elde edilen elektrikle işlettiğini belirtiyor. Bu beyanı ciddiye alıyoruz, ama onu bir kanıtla karıştırmıyoruz.
+          {{corecore}} ürününün sunucuları Almanya'da, Hetzner'dedir. Sağlayıcı, Almanya'daki veri merkezlerini yenilenebilir kaynaklardan elde edilen elektrikle işlettiğini belirtiyor. Bu beyanı ciddiye alıyoruz, ama onu bir kanıtla karıştırmıyoruz.
 
           Bu yüzden hedefimiz, 2027 sonuna kadar portföy şirketlerimizin bütün barındırma hizmetleri için yenilenebilir elektriğe dair doğrulanabilir bir belge sunmak. O zamana kadar sağlayıcıların beyanlarını raporluyor ve bunları beyan olarak işaretliyoruz.
 
@@ -270,33 +270,33 @@ translations:
 
           Yılda iki kez İstanbul ofisimizi, sermayeye ihtiyaçları olup olmadığını henüz bilmeyen kurucularla geçireceğimiz bir akşam için açıyoruz. Çay var, sorular var, satış konuşması yok.
 
-          Portföyümüzdeki açık kaynak projelere katkı vermek isteyenler, orada yeni başlayanlara uygun görevler bulur. Kabul edilen her değişiklik, yazarının adını taşır.
+          Portföyümüzdeki açık kaynak projelere katkıda bulunmak isteyenler, orada yeni başlayanlara uygun görevler bulur. Kabul edilen her değişiklik, yazarının adını taşır.
       targets:
         title: 2027'ye kadar ESG hedeflerimiz
-        text: Bizi sözümüzle tutabilmeniz için ölçülebilir hedefler.
+        text: Verdiğimiz sözün hesabını sorabilmeniz için ölçülebilir hedefler.
         caption: "{{company}} ve portföy şirketlerinin ESG hedefleri"
         head: [Hedef, Ölçüt, Durum]
         rows:
           - ["Bütün barındırmada belgelenebilir yenilenebilir elektrik", "Doğrulanabilir kaynak belgesi olan barındırma elektriğinin payı", "Sağlayıcı beyanları mevcut, belge hazırlanıyor"]
           - ["Dengeli yönetim", "Kadın yönetici oranı, hedef en az yüzde 45", "Yüzde 42'ye ulaşıldı"]
-          - ["Herkes için ortaklık", "Pay programına erişimi olan çalışanların oranı, hedef yüzde 100", "{{corecore}}'da hayata geçti, {{idpass}}'te planlanıyor"]
-          - ["Erişilebilir giriş", "{{idpass}} giriş ekranlarının WCAG 2.2 AA'ya göre denetlenmesi", "Bağımsız denetim için görevlendirme yapıldı"]
+          - ["Herkes için ortaklık", "Pay programına erişimi olan çalışanların oranı, hedef yüzde 100", "{{corecore}} şirketinde hayata geçti, {{idpass}} şirketinde planlanıyor"]
+          - ["Erişilebilir giriş", "{{idpass}} giriş ekranlarının WCAG 2.2 AA'ya göre denetlenmesi", "Bağımsız denetim için bir denetçi görevlendirildi"]
           - ["Bağımsız güvenlik testi", "Her portföy şirketinde yıllık sızma testi", "İki şirket için de planlandı"]
           - ["Açık çekirdek", "Bütün portföy şirketlerinin çekirdek ürünlerinin açık bir lisansla sunulması", "İki çekirdek ürün de MIT lisanslıdır"]
           - ["Eğitim", "Kişi başı yılda en az 40 saat", "Eylül sonuna kadar 38 saat"]
         note: 30 Kasım 2026 itibarıyla. İlerlemeyi her yıl sürdürülebilirlik raporumuzda paylaşırız.
       more:
-        title: Daha fazlasını öğrenin
+        title: Rapor ve kurallarımız
         text: Ayrıntılı rapor ve bizi yöneten kurallar.
       card-esg-report:
-        title: 2025 Sürdürülebilirlik Raporu
+        title: 2025 sürdürülebilirlik raporu
         text: 2025 yılının bütün göstergeleri, hedefleri ve sapmaları, ayrıntılı açıklamalarıyla.
-        cta: Raporu okuyun
+        cta: Raporu oku
       card-governance:
         title: Kurumsal yönetim
         text: Kurullar, komiteler, ihbar kanalı ve gönüllü uyum beyanımız.
-        cta: Kurumsal yönetime gidin
+        cta: Kurumsal yönetimi inceleyin
       cta:
         title: Sorumluluğumuzla ilgili fikir, eleştiri ya da sorunuz mu var?
-        text: Her mesajı okur ve cevap rahatsız edici olsa bile yanıt veririz.
+        text: Her mesajı okur, söyleyeceğimiz rahatsız edici olsa bile yanıt veririz.
         button: Bize ulaşın

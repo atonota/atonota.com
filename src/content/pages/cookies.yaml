@@ -31,7 +31,7 @@ translations:
   de-DE:
     status: published
     title: Cookie-Richtlinie
-    summary: Heute setzt diese Website keine Cookies und lädt keinen fremden Dienst. Diese Richtlinie regelt, was erst nach Ihrer Einwilligung gelten würde.
+    summary: Derzeit setzt diese Website keine Cookies und lädt keinen fremden Dienst. Diese Richtlinie regelt, was erst nach Ihrer Einwilligung gelten würde.
     texts:
       status:
         title: Der Stand heute
@@ -54,7 +54,7 @@ translations:
         md: |
           Bevor ein Dienst geladen wird, der eine Einwilligung erfordert, zeigt die Website einen Hinweis. Dort entscheiden Sie für jede Kategorie einzeln. Ablehnen ist genauso einfach wie Zustimmen. Solange Sie nicht zustimmen, bleibt jeder Dienst ausgeschaltet.
 
-          - **Unbedingt erforderlich.** Speicherungen, ohne die die Website nicht wie gewünscht funktioniert, etwa Ihre Design-Wahl und Ihre Einwilligungsentscheidung. Sie sind immer aktiv und brauchen keine Einwilligung.
+          - "**Unbedingt erforderlich.** Speicherungen, ohne die die Website nicht wie gewünscht funktioniert, etwa Ihre Designauswahl und Ihre Einwilligungsentscheidung. Sie sind immer aktiv und brauchen keine Einwilligung."
           - **Analyse.** Dienste, die Besuche zählen und zeigen, welche Seiten gelesen werden. Vorgesehen sind Yandex Metrica und Google Analytics 4.
           - **Marketing.** Dienste, die den Erfolg von Werbung messen und Ihnen auf anderen Websites passende Anzeigen zeigen. Vorgesehen sind das Meta-Pixel für Facebook und Instagram, Criteo, AdRoll und Taboola.
       withdraw:
@@ -416,9 +416,9 @@ translations:
       withdraw:
         title: Onayınızı değiştirme ya da geri alma
         md: |
-          Onayınızı ileriye dönük olarak her zaman değiştirebilir ya da geri alabilirsiniz. Bunun için her sayfanın alt bölümündeki "Çerez tercihleri" bağlantısını seçin. Onayı geri almak, onay vermek kadar kolaydır. Geri almadan önce yapılan işleme hukuka uygun kalır.
+          Onayınızı ileriye dönük olarak her zaman değiştirebilir ya da geri alabilirsiniz. Bunun için her sayfanın alt bölümündeki "“Çerez tercihleri”" bağlantısını seçin. Onayı geri almak, onay vermek kadar kolaydır. Geri almadan önce yapılan işleme hukuka uygun kalır.
 
-          Onayınızı geri aldığınızda site ilgili hizmetleri artık yüklemez. Daha önce konmuş çerezleri tarayıcınızdan silebilirsiniz. Birçok sağlayıcı ayrıca kendi itiraz yolunu sunar. Bu yolları her hizmetin altında belirtiriz. Sağlayıcılar arası bir genel bakışı [youronlinechoices.eu](https://www.youronlinechoices.eu) adresinde bulabilirsiniz.
+          Onayınızı geri aldığınızda site ilgili hizmetleri artık yüklemez. Daha önce konmuş çerezleri tarayıcınızdan silebilirsiniz. Birçok sağlayıcı ayrıca kendi itiraz yolunu sunar. Bu yolları her hizmetin altında belirtiriz. Bütün sağlayıcıları kapsayan bir özeti [youronlinechoices.eu](https://www.youronlinechoices.eu) adresinde bulabilirsiniz.
       basis:
         title: Hukuki dayanak
         md: |
@@ -492,7 +492,7 @@ translations:
           - **İşlenen veriler:** Takma adlı kimlikler, açılan sayfalar, zaman, IP adresi, tarayıcı ve cihaz ile size gösterilen ya da tıkladığınız reklamlar.
           - **Hukuki dayanak:** TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınız. Türkiye'de KVKK 5. madde 1. fıkra uyarınca açık rızanız.
           - **Yurt dışına aktarım:** Criteo verileri ağırlıklı olarak AB içinde işler. Criteo'nun açıklamasına göre AB dışındaki grup şirketlerine aktarım standart sözleşme hükümlerine dayanır. Türkiye için KVKK 9. madde geçerlidir.
-          - **Saklama süresi:** Criteo'nun açıklamasına göre veriler toplandıkları tarihten itibaren 13 ay saklanır. Sonra silinir ya da toplu hale getirilir.
+          - "**Saklama süresi:** Criteo'nun açıklamasına göre veriler toplandıkları tarihten itibaren 13 ay saklanır. Sonra silinir ya da toplu hâle getirilir."
           - **İtiraz ve gizlilik:** [Criteo gizlilik bilgileri ve itiraz yolu](https://www.criteo.com/privacy/).
       criteo-cookies:
         title: Criteo çerezleri
@@ -549,7 +549,7 @@ translations:
       rights:
         title: Haklarınız
         md: |
-          Bilgi alma, düzeltme, silme, işlemenin kısıtlanması, veri taşınabilirliği ve itiraz haklarına sahipsiniz (GDPR 15 ile 21. maddeler arası). KVKK 11. maddedeki haklar da size aittir. Bir denetim makamına şikâyette bulunabilirsiniz.
+          Bilgi alma, düzeltme, silme, işlemenin kısıtlanması, veri taşınabilirliği ve itiraz haklarınız vardır (GDPR 15 ile 21. maddeler arası). KVKK 11. maddedeki haklar da size aittir. Bir denetim makamına şikâyette bulunabilirsiniz.
 
           Bu hakları nasıl kullanacağınızı ve hangi makamların yetkili olduğunu [gizlilik bildirimimiz](/~page/privacy) açıklar.
       contact:

@@ -38,14 +38,14 @@ translations:
     texts:
       routes:
         title: Was führt Sie zu uns?
-        text: Wählen Sie Ihr Anliegen. Das Formular weiter unten ist dann schon passend ausgefüllt.
+        text: Wählen Sie Ihr Anliegen. Das Formular weiter unten ist dann schon passend vorausgefüllt.
       route-investor:
         title: Ich bin Investorin oder Investor
         text: Fragen zu Berichten, Beteiligungen oder zur Hauptversammlung beantwortet Investor Relations.
         cta: Frage an Investor Relations
       route-founder:
         title: Ich baue ein Softwareunternehmen
-        text: Erzählen Sie uns von Ihrem Vorhaben, gern bevor die erste Folie fertig ist.
+        text: Erzählen Sie uns von Ihrem Vorhaben, gern, bevor die erste Folie fertig ist.
         cta: Gespräch anfragen
       route-press:
         title: Ich schreibe für die Presse
@@ -53,7 +53,7 @@ translations:
         cta: Presseanfrage stellen
       route-careers:
         title: Ich suche eine neue Aufgabe
-        text: Fragen zu offenen Stellen und zur Bewerbung beantwortet unser People-Team.
+        text: Fragen zu offenen Stellen und zur Bewerbung beantwortet unser Personalteam.
         cta: Frage zur Karriere
       enquiry:
         title: Schreiben Sie uns
@@ -75,7 +75,7 @@ translations:
       office-istanbul:
         title: Istanbul
         md: |
-          Örnek Caddesi 1, 34330 Levent, İstanbul
+          Örnek Caddesi 1, 34330 Levent, Istanbul
 
           Telefon +90 212 123 45 67
 
@@ -108,14 +108,14 @@ translations:
         title: Behandeln Sie meine Angaben vertraulich?
         text: Ja. Was Sie uns über Ihr Unternehmen erzählen, bleibt bei den Menschen, die es für die Antwort brauchen. Nach einem ersten Gespräch unterzeichnen wir auf Wunsch eine Vertraulichkeitsvereinbarung.
       faq-focus:
-        title: In welche Unternehmen investiert {{holding}}?
+        title: In welche Unternehmen investieren Sie?
         text: In Unternehmen, die offene Software für europäische Unternehmen bauen, mit einem Horizont von mehr als zwölf Jahren. Wenn Ihr Vorhaben nicht zu uns passt, sagen wir es Ihnen offen und nennen Ihnen den Grund.
       faq-press-deadline:
         title: Ich habe als Journalistin oder Journalist eine knappe Frist. Was tun?
         text: Nennen Sie Ihre Frist in der Nachricht oder rufen Sie die Pressestelle direkt an. Kurzfristige Anfragen beantworten wir, so schnell es seriös möglich ist.
       faq-application:
         title: Kann ich mich über dieses Formular bewerben?
-        text: Am besten bewerben Sie sich direkt auf eine Stelle auf unserer Karriereseite. Für Initiativbewerbungen und Fragen zum Ablauf ist dieses Formular der richtige Ort.
+        text: Am besten bewerben Sie sich direkt über unsere Karriereseite auf eine Stelle. Für Initiativbewerbungen und Fragen zum Ablauf ist dieses Formular der richtige Ort.
   en-GB:
     status: published
     title: Talk to us
@@ -164,7 +164,7 @@ translations:
 
           Telephone +90 212 123 45 67
 
-          From here our team supports the portfolio companies on their way to customers across Türkiye.
+          From here our team helps the portfolio companies reach customers across Türkiye.
       office-london:
         title: London
         md: |
@@ -193,7 +193,7 @@ translations:
         title: Will you treat my information confidentially?
         text: Yes. What you tell us about your company stays with the people who need it to reply. After a first conversation we are happy to sign a non-disclosure agreement.
       faq-focus:
-        title: What kind of companies does {{holding}} invest in?
+        title: What kind of companies do you invest in?
         text: Companies building open software for European businesses, over a horizon of more than twelve years. If your plans are not a fit, we will tell you so plainly and explain why.
       faq-press-deadline:
         title: I am a journalist on a tight deadline. What should I do?
@@ -212,19 +212,19 @@ translations:
       route-investor:
         title: Yatırımcıyım
         text: Raporlar, yatırımlar ya da genel kurul hakkındaki sorularınızı yatırımcı ilişkileri ekibi yanıtlar.
-        cta: Yatırımcı ilişkilerine sorun
+        cta: Yatırımcı ilişkilerine sor
       route-founder:
         title: Bir yazılım şirketi kuruyorum
         text: Planınızı bize anlatın. İlk sunum sayfası hazır olmadan da yazabilirsiniz.
-        cta: Görüşme isteyin
+        cta: Görüşme iste
       route-press:
         title: Basın için yazıyorum
         text: Röportaj, arka plan bilgisi ve görsel taleplerinizi basın ofisimiz karşılar.
-        cta: Basın talebi gönderin
+        cta: Basın talebi gönder
       route-careers:
         title: Yeni bir görev arıyorum
         text: Açık pozisyonlar ve başvuru süreci hakkındaki sorularınızı insan kaynakları ekibimiz yanıtlar.
-        cta: Kariyer sorusu sorun
+        cta: Kariyer sorusu sor
       enquiry:
         title: Bize yazın
         md: |
@@ -249,7 +249,7 @@ translations:
 
           Telefon +90 212 123 45 67
 
-          Ekibimiz buradan portföy şirketlerine Türkiye'deki müşterilere ulaşma yolunda eşlik ediyor.
+          Ekibimiz buradan, portföy şirketlerinin Türkiye'deki müşterilere ulaşmasına yardım ediyor.
       office-london:
         title: Londra
         md: |
@@ -278,8 +278,8 @@ translations:
         title: Bilgilerimi gizli tutuyor musunuz?
         text: Evet. Şirketiniz hakkında anlattıklarınızı yalnızca yanıt için bu bilgilere ihtiyaç duyan kişiler görür. İlk görüşmeden sonra isterseniz bir gizlilik sözleşmesi imzalarız.
       faq-focus:
-        title: "{{holding}} hangi şirketlere yatırım yapar?"
-        text: "{{holding}}, Avrupa'daki şirketler için açık yazılım geliştiren şirketlere yatırım yapar. Yatırım ufku on iki yılı aşar. Planınız bize uymuyorsa bunu açıkça söyler ve nedenini de açıklarız."
+        title: "Hangi şirketlere yatırım yapıyorsunuz?"
+        text: "{{holding}} olarak Avrupa'daki şirketler için açık yazılım geliştiren şirketlere yatırım yaparız. Yatırım ufkumuz on iki yılı aşar. Planınız bize uymuyorsa bunu açıkça söyler ve nedenini de açıklarız."
       faq-press-deadline:
         title: Gazeteciyim ve teslim sürem kısa. Ne yapmalıyım?
         text: Teslim tarihinizi mesajınıza yazın ya da basın ofisini doğrudan arayın. Acil talepleri, özenden ödün vermeden olabildiğince hızlı yanıtlarız.

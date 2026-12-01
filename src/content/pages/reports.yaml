@@ -22,7 +22,7 @@ translations:
   de-DE:
     status: published
     title: Berichte, die man zu Ende liest
-    summary: Geschäfts-, Halbjahres- und Nachhaltigkeitsberichte der {{holding}}, geschrieben für Menschen, die wissen wollen, wie es um ihr Kapital wirklich steht.
+    summary: Geschäfts-, Halbjahres- und Nachhaltigkeitsberichte von {{holding}}, geschrieben für Menschen, die wissen wollen, wie es um ihr Kapital wirklich steht.
     texts:
       library:
         title: Das Berichtsarchiv
@@ -38,7 +38,7 @@ translations:
           Der Nachhaltigkeitsbericht erscheint jedes Jahr im Juni. Er folgt den European Sustainability Reporting Standards, obwohl uns noch kein Gesetz dazu verpflichtet. Wer offene Software finanziert, sollte die eigenen Bücher nicht verschlossen halten.
       questions:
         title: Häufige Fragen zu unseren Berichten
-        text: Was Aktionäre uns am häufigsten fragen, bevor sie die erste Seite aufschlagen.
+        text: Was Aktionärinnen und Aktionäre uns am häufigsten fragen, bevor sie die erste Seite aufschlagen.
       q-timing:
         title: Wann erscheinen die Berichte?
         text: Der Geschäftsbericht erscheint Ende März, der Nachhaltigkeitsbericht Mitte Juni und der Halbjahresbericht Ende August. Die genauen Tage stehen mindestens drei Monate vorher im Finanzkalender.
@@ -46,20 +46,20 @@ translations:
         title: Werden die Berichte geprüft?
         text: Jahres- und Konzernabschluss prüft die Muster Wirtschaftsprüfung AG und versieht sie mit einem Bestätigungsvermerk. Halbjahresbericht und Quartalsbriefe sind ungeprüft, und das steht auf jeder Seite. Den Nachhaltigkeitsbericht lassen wir freiwillig mit begrenzter Sicherheit prüfen.
       q-languages:
-        title: In welchen Sprachen erscheinen sie?
-        text: Jeder Bericht erscheint auf Deutsch, Englisch und Türkisch. Rechtlich maßgeblich ist die deutsche Fassung. Die Übersetzungen entstehen im eigenen Haus und werden von Muttersprachlern gegengelesen.
+        title: In welchen Sprachen erscheinen die Berichte?
+        text: Jeder Bericht erscheint auf Deutsch, Englisch und Türkisch. Rechtlich maßgeblich ist die deutsche Fassung. Die Übersetzungen entstehen im eigenen Haus und werden von Muttersprachlerinnen und Muttersprachlern gegengelesen.
       q-print:
         title: Kann ich ein gedrucktes Exemplar bestellen?
-        text: Gern. Schreiben Sie an Investor Relations, dann schicken wir Ihnen den Geschäftsbericht gedruckt zu, auf Recyclingpapier und ohne Hochglanz. Für Aktionäre ist ein Exemplar im Jahr kostenlos.
+        text: Gern. Schreiben Sie an Investor Relations, dann schicken wir Ihnen den Geschäftsbericht gedruckt zu, auf Recyclingpapier und ohne Hochglanz. Für Aktionärinnen und Aktionäre ist ein Exemplar im Jahr kostenlos.
       q-archive:
         title: Werden ältere Berichte nachträglich geändert?
-        text: Nein. Seit dem ersten Rumpfgeschäftsjahr 2024 bleibt jeder Bericht so stehen, wie er erschienen ist. Entdecken wir einen Fehler, veröffentlichen wir einen eigenen, datierten Nachtrag.
+        text: Nein. Seit dem Rumpfgeschäftsjahr 2024 bleibt jeder Bericht so stehen, wie er erschienen ist. Entdecken wir einen Fehler, veröffentlichen wir einen eigenen, datierten Nachtrag.
       q-audience:
         title: Wer darf die Berichte lesen?
         text: Jeder. Wir sind nicht börsennotiert und müssten nicht öffentlich berichten. Wir tun es trotzdem, weil Offenheit für uns auch beim Kapital gilt. Vertrauliche Angaben zu einzelnen Co-Investoren lassen wir weg.
       cta:
         title: Fehlt Ihnen eine Zahl?
-        text: Schreiben Sie uns. Wir erklären lieber einmal mehr, als eine Frage offen zu lassen.
+        text: Schreiben Sie uns. Wir erklären lieber einmal mehr, als eine Frage offenzulassen.
         button: Frage stellen
   en-GB:
     status: published
@@ -75,7 +75,7 @@ translations:
         md: |
           Twice a year we give a full account of ourselves: in spring with the audited annual report, in late summer with the half-year report. In between, shareholders receive a quarterly letter from the executive board, short, candid and limited to the figures that have actually moved.
 
-          Three principles guide us. We value our investments conservatively, following the International Private Equity and Venture Capital Valuation Guidelines, and explain every change in value in sentences, not just in numbers. We write about setbacks with the same care as about successes. And we keep a clean line between what we know and what we expect.
+          Three principles guide us. We value our investments conservatively, following the International Private Equity and Venture Capital Valuation Guidelines, and explain every change in value in sentences, not just in numbers. We write about setbacks with the same care as about successes. And we draw a clear line between what we know and what we expect.
 
           The sustainability report appears every June. It follows the European Sustainability Reporting Standards, although no law yet obliges us to do so. Anyone who funds open software should not keep their own books closed.
       questions:
@@ -86,9 +86,9 @@ translations:
         text: The annual report appears at the end of March, the sustainability report in mid-June and the half-year report at the end of August. The exact dates are in the financial calendar at least three months in advance.
       q-audit:
         title: Are the reports audited?
-        text: The annual and consolidated financial statements are audited by Muster Wirtschaftsprüfung AG and carry an audit opinion. The half-year report and quarterly letters are unaudited, and every page says so. We have the sustainability report reviewed voluntarily with limited assurance.
+        text: The annual and consolidated financial statements are audited by Muster Wirtschaftsprüfung AG and carry an audit opinion. The half-year report and quarterly letters are unaudited, and every page says so. We voluntarily have the sustainability report reviewed, with limited assurance.
       q-languages:
-        title: In which languages do they appear?
+        title: What languages are they published in?
         text: Every report is published in German, English and Turkish. The German version is legally binding. The translations are produced in-house and checked by native speakers.
       q-print:
         title: Can I order a printed copy?
@@ -106,20 +106,20 @@ translations:
   tr-TR:
     status: published
     title: Sonuna kadar okunan raporlar
-    summary: "{{holding}}'nın faaliyet, ara dönem ve sürdürülebilirlik raporları. Sermayesinin gerçekte nasıl olduğunu bilmek isteyenler için yazıldı."
+    summary: "{{holding}} şirketinin faaliyet, ara dönem ve sürdürülebilirlik raporları. Sermayesinin gerçekte ne durumda olduğunu bilmek isteyenler için yazıldı."
     texts:
       library:
         title: Rapor arşivi
-        text: Rapor türünü seçin. İlki dahil her sayı, kalıcı olarak erişilebilir kalır.
+        text: Rapor türünü seçin. İlki dâhil her sayı, kalıcı olarak erişilebilir kalır.
       principles:
-        title: Nasıl raporluyoruz
+        title: Nasıl raporluyoruz?
         lead: Bir rapor, parasını bize emanet etmiş insanlara yazılmış bir mektuptur. Mutfak masasında yapılan bir sohbet gibi okunmalı, ilaç kutusundaki prospektüs gibi değil.
         md: |
           Yılda iki kez ayrıntılı hesap veriyoruz: baharda bağımsız denetimden geçmiş faaliyet raporuyla, yaz sonunda ise ara dönem raporuyla. Bu ikisinin arasında pay sahiplerimiz her çeyrek İcra Kurulu'ndan kısa, dürüst ve yalnızca gerçekten değişen rakamları içeren bir mektup alır.
 
           Bizi üç ilke yönlendiriyor. İştiraklerimizi International Private Equity and Venture Capital Valuation Guidelines çerçevesinde temkinli biçimde değerliyor, her değer değişikliğini yalnızca rakamlarla değil, cümlelerle de açıklıyoruz. Aksilikleri de başarıları anlattığımız özenle yazıyoruz. Bildiğimiz ile beklediğimiz arasındaki çizgiyi de hiç bulanıklaştırmıyoruz.
 
-          Sürdürülebilirlik raporu her yıl haziranda yayımlanıyor. Henüz hiçbir yasa bizi buna zorunlu tutmasa da European Sustainability Reporting Standards'ı izliyor. Açık yazılımı finanse eden biri, kendi defterlerini kapalı tutmamalı.
+          Sürdürülebilirlik raporu her yıl haziranda yayımlanıyor. Henüz hiçbir yasa bizi buna zorlamasa da rapor European Sustainability Reporting Standards'ı izliyor. Açık yazılımı finanse eden biri, kendi defterlerini kapalı tutmamalı.
       questions:
         title: Raporlarımız hakkında sık sorulan sorular
         text: Pay sahiplerinin ilk sayfayı açmadan önce bize en sık sorduğu şeyler.
@@ -128,7 +128,7 @@ translations:
         text: Faaliyet raporu mart sonunda, sürdürülebilirlik raporu haziran ortasında, ara dönem raporu ise ağustos sonunda yayımlanır. Kesin tarihler en az üç ay önceden finansal takvimde yer alır.
       q-audit:
         title: Raporlar denetleniyor mu?
-        text: Yıllık ve konsolide finansal tabloları Muster Wirtschaftsprüfung AG denetler ve görüş yazısı verir. Ara dönem raporu ile çeyrek mektupları denetlenmemiştir ve bu, her sayfada belirtilir. Sürdürülebilirlik raporunu ise gönüllü olarak sınırlı güvence kapsamında incelettiriyoruz.
+        text: Yıllık ve konsolide finansal tabloları Muster Wirtschaftsprüfung AG denetler ve denetim görüşü verir. Ara dönem raporu ile çeyrek mektupları denetlenmemiştir ve bu, her sayfada belirtilir. Sürdürülebilirlik raporunu ise gönüllü olarak sınırlı güvence kapsamında incelettiriyoruz.
       q-languages:
         title: Raporlar hangi dillerde yayımlanıyor?
         text: Her rapor Almanca, İngilizce ve Türkçe yayımlanır. Hukuken bağlayıcı olan Almanca metindir. Çevirileri kendi ekibimiz hazırlar, anadili o dil olan okurlar da son kez gözden geçirir.
@@ -137,11 +137,11 @@ translations:
         text: Elbette. Yatırımcı ilişkilerine yazmanız yeterli, faaliyet raporunu geri dönüştürülmüş kâğıda, parlak kaplama olmadan basıp size postalarız. Pay sahiplerine yılda bir nüsha ücretsizdir.
       q-archive:
         title: Eski raporlar sonradan değiştiriliyor mu?
-        text: Hayır. 2024'teki ilk kısa hesap dönemimizden bu yana her rapor yayımlandığı haliyle kalır. Bir hata fark edersek ayrı ve tarihli bir ek yayımlarız.
+        text: Hayır. 2024'teki ilk kısa hesap dönemimizden bu yana her rapor yayımlandığı hâliyle kalır. Bir hata fark edersek ayrı ve tarihli bir ek yayımlarız.
       q-audience:
         title: Raporları kimler okuyabilir?
         text: Herkes. Borsada işlem görmediğimiz için kamuya rapor sunmak zorunda değiliz. Yine de sunuyoruz, çünkü bizim için açıklık sermaye için de geçerli. Tek tek ortak yatırımcılara ilişkin gizli bilgilere ise yer vermiyoruz.
       cta:
         title: Aradığınız bir rakam mı eksik?
         text: Bize yazın. Bir soruyu yanıtsız bırakmaktansa bir kez daha anlatmayı tercih ederiz.
-        button: Soru sorun
+        button: Soru sor

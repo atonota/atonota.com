@@ -43,14 +43,14 @@
       "one": "{count} kayıt",
       "other": "{count} kayıt"
     },
-    "readMore": "Devamını okuyun",
-    "filter": "Türe göre süzün",
+    "readMore": "Devamını oku",
+    "filter": "Türe göre süz",
     "all": "Tümü",
     "open": {
-      "news": "Haberi okuyun",
-      "reports": "Raporu görün",
-      "jobs": "İlanı görün",
-      "portfolio": "Profili görün"
+      "news": "Haberi oku",
+      "reports": "Raporu gör",
+      "jobs": "İlanı gör",
+      "portfolio": "Profili gör"
     }
   },
   "kind": {
@@ -93,9 +93,9 @@
     "thesis": "Neden yatırım yaptık",
     "links": "Siteler ve kaynak kodu",
     "news": "{name} ile ilgili haberler",
-    "ctaTitle": "{name} ile çalışın",
+    "ctaTitle": "{name} ile çalış",
     "ctaText": "İş ortaklığı, pilot proje ya da yatırımla ilgili sorularınız için sizi doğru kişiyle buluşturalım.",
-    "ctaButton": "Talep gönderin"
+    "ctaButton": "Talep gönder"
   },
   "report": {
     "pages": {
@@ -103,7 +103,7 @@
       "other": "{count} sayfa"
     },
     "published": "yayın tarihi {date}",
-    "request": "Basılı sürümü isteyin",
+    "request": "Basılı sürümü iste",
     "requestText": "Pay sahipleri ve ortak yatırımcılar tam sürümü talep üzerine alır.",
     "highlights": "Öne çıkan rakamlar",
     "contents": "İçindekiler"
@@ -114,7 +114,7 @@
     "location": "Yer",
     "type": "Çalışma şekli",
     "posted": "ilan tarihi {date}",
-    "applyNow": "Hemen başvurun",
+    "applyNow": "Hemen başvur",
     "apply": "Başvurunuz",
     "applyText": "Başlangıç için bir özgeçmiş yeterli. Ön yazıyı okumaktan memnun oluruz ama zorunlu değil.",
     "facts": "Kısaca",
@@ -124,12 +124,12 @@
     "companies": "Bu haberdeki şirketler",
     "pressContact": "Basın iletişimi",
     "pressContactText": "Sorularınız, röportaj talepleriniz ve görseller için basın ekibimize iş günlerinde ulaşabilirsiniz.",
-    "pressContactLink": "Basın talebi gönderin"
+    "pressContactLink": "Basın talebi gönder"
   },
   "detail": {
     "aside": "Ek bilgiler",
     "back": {
-      "portfolio": "Portföye dönün",
+      "portfolio": "Portföye dön",
       "news": "Tüm haberler",
       "reports": "Tüm raporlar",
       "jobs": "Tüm açık pozisyonlar"
@@ -156,10 +156,10 @@
   },
   "form": {
     "required": "(zorunlu)",
-    "privacyLink": "Gizlilik bildirimini okuyun",
+    "privacyLink": "Gizlilik bildirimini oku",
     "errorSummary": {
-      "one": "Lütfen {count} bilgiyi kontrol edin:",
-      "other": "Lütfen {count} bilgiyi kontrol edin:"
+      "one": "Lütfen {count} alanı kontrol edin:",
+      "other": "Lütfen {count} alanı kontrol edin:"
     },
     "error": {
       "required": "Lütfen bu alanı doldurun.",
@@ -173,7 +173,7 @@
       "name": "Ad soyad",
       "email": "E-posta adresi",
       "organisation": "Kurum",
-      "investor_type": "Siz",
+      "investor_type": "Yatırımcı türünüz",
       "venture": "Şirketinizin ya da projenizin adı",
       "website": "Web sitesi",
       "stage": "Şirketinizin aşaması",
@@ -217,8 +217,8 @@
       }
     },
     "submit": {
-      "contact": "Mesajı gönderin",
-      "application": "Başvuruyu gönderin"
+      "contact": "Mesajı gönder",
+      "application": "Başvuruyu gönder"
     }
   },
   "consent": {

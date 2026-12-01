@@ -16,12 +16,12 @@ translations:
     status: published
     title: Nachhaltigkeitsbericht 2025
     slug: nachhaltigkeitsbericht-2025
-    summary: Wie {{holding}} mit Energie, Menschen und Daten umgeht. Unser erster Nachhaltigkeitsbericht nach ESRS, freiwillig geprüft mit begrenzter Sicherheit.
+    summary: Wie wir mit Energie, Menschen und Daten umgehen. Unser erster Nachhaltigkeitsbericht nach ESRS, freiwillig geprüft mit begrenzter Sicherheit.
     period: Geschäftsjahr 2025
     body: |
       Liebe Leserinnen und Leser,
 
-      Nachhaltigkeit lässt sich leicht behaupten und schwer belegen. Deshalb enthält dieser Bericht weniger Adjektive und mehr Messwerte. Die Server unseres Portfolios stehen in deutschen Rechenzentren, die zu 100 Prozent mit Strom aus erneuerbaren Quellen betrieben werden. Die Holding selbst verursachte 2025 Treibhausgasemissionen von 38 Tonnen CO₂-Äquivalent, den größten Teil davon durch Flüge zwischen Frankfurt, Istanbul und London. Wir schreiben das so hin, weil es stimmt, und wir haben uns vorgenommen, diese Zahl zu senken, ohne die Zusammenarbeit zu opfern.
+      Nachhaltigkeit lässt sich leicht behaupten und schwer belegen. Deshalb enthält dieser Bericht weniger Adjektive und mehr Messwerte. Die Server unseres Portfolios stehen in deutschen Rechenzentren, die nach Angaben des Betreibers zu 100 Prozent mit Strom aus erneuerbaren Quellen betrieben werden. Die Holding selbst verursachte 2025 Treibhausgasemissionen von 38 Tonnen CO₂-Äquivalent, den größten Teil davon durch Flüge zwischen Frankfurt, Istanbul und London. Wir schreiben das so hin, weil es stimmt, und wir haben uns vorgenommen, diese Zahl zu senken, ohne die Zusammenarbeit zu opfern.
 
       Der zweite Teil handelt von Menschen. 43 Prozent der Führungsrollen in Holding und Portfolio sind mit Frauen besetzt. Jede Mitarbeiterin und jeder Mitarbeiter hat im Durchschnitt 31 Stunden in Weiterbildung investiert, und seit 2025 können alle über unser Beteiligungsprogramm Miteigentümer werden.
 
@@ -84,7 +84,7 @@ translations:
     status: published
     title: 2025 sürdürülebilirlik raporu
     slug: surdurulebilirlik-raporu-2025
-    summary: "{{holding}}'nın enerjiye, insanlara ve veriye nasıl yaklaştığı. ESRS'ye göre hazırlanan, gönüllü olarak sınırlı güvenceyle incelenen ilk raporumuz."
+    summary: "{{holding}} şirketinin enerjiye, insanlara ve veriye nasıl yaklaştığı. ESRS'ye göre hazırlanan, gönüllü olarak sınırlı güvenceyle incelenen ilk raporumuz."
     period: 2025 hesap dönemi
     body: |
       Değerli okurlarımız,
@@ -98,7 +98,7 @@ translations:
       Murat Karaaslan, Yatırım Direktörü (CIO)
     contents:
       - Önsöz
-      - Önceliklendirme analizi
+      - Önemlilik analizi
       - İklim ve enerji
       - İnsanlar ve katılım
       - Veri koruma ve veri egemenliği

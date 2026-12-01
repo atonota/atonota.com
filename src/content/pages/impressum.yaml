@@ -31,7 +31,7 @@ translations:
         md: |
           Diese Website ist ein Angebot der {{company}} mit Sitz in Frankfurt am Main. Die Angaben auf dieser Seite folgen § 5 des Digitale-Dienste-Gesetzes (DDG).
 
-          Am schnellsten erreichen Sie uns per E-Mail an [{{email}}](mailto:{{email}}) oder telefonisch unter {{phone}}. Anfragen von Investoren, Presse und Bewerbern leiten wir an die zuständige Stelle weiter. Für allgemeine Anliegen steht Ihnen außerdem die [Kontaktseite](/~page/contact) offen.
+          Am schnellsten erreichen Sie uns per E-Mail an [{{email}}](mailto:{{email}}) oder telefonisch unter {{phone}}. Anfragen von Investorinnen und Investoren, von der Presse und von Bewerberinnen und Bewerbern leiten wir an die zuständige Stelle weiter. Für allgemeine Anliegen steht Ihnen außerdem die [Kontaktseite](/~page/contact) offen.
       disputes:
         title: Streitbeilegung
         md: |
@@ -80,13 +80,13 @@ translations:
           - ["Legal form", "Stock corporation (Aktiengesellschaft) under German law"]
           - ["Address", "{{address}}, Germany"]
           - ["Telephone", "{{phone}}"]
-          - ["E-mail", "{{email}}"]
+          - ["Email", "{{email}}"]
       contact:
         title: Contact
         md: |
           This website is provided by {{company}}, whose registered office is in Frankfurt am Main. The information on this page follows § 5 of the German Digital Services Act (Digitale-Dienste-Gesetz, DDG).
 
-          The quickest way to reach us is by e-mail to [{{email}}](mailto:{{email}}) or by telephone on {{phone}}. We pass enquiries from investors, journalists and applicants on to the right team. For general matters you are also welcome to use the [contact page](/~page/contact).
+          The quickest way to reach us is by email to [{{email}}](mailto:{{email}}) or by telephone on {{phone}}. We pass enquiries from investors, journalists and applicants on to the right team. For general matters you are also welcome to use the [contact page](/~page/contact).
       disputes:
         title: Dispute resolution
         md: |
@@ -104,7 +104,7 @@ translations:
         md: |
           This website contains links to third-party websites, among them the sites of our portfolio companies and the code repository on GitHub. We have no influence over the content of those sites. Their providers alone are responsible for it.
 
-          When we set a link, we checked the linked site for recognisable infringements and found none. Constant monitoring of linked sites cannot reasonably be expected without a concrete indication of an infringement. If we become aware of one, we remove the link concerned at once.
+          When we added each link, we checked the linked site for recognisable infringements and found none. Constant monitoring of linked sites cannot reasonably be expected without a concrete indication of an infringement. If we become aware of one, we remove the link concerned at once.
       copyright:
         title: Copyright and licences
         md: |

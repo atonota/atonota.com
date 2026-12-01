@@ -20,7 +20,7 @@ translations:
   de-DE:
     status: published
     title: Folien, Reden und ein Tag im Maschinenraum
-    summary: Unternehmenspräsentation, Hauptversammlung und Kapitalmarkttag der {{holding}}. Zum Nachlesen, Nachhören und für die nächste gute Frage.
+    summary: Unternehmenspräsentation, Hauptversammlung und Kapitalmarkttag von {{holding}}. Zum Nachlesen, Nachhören und für die nächste gute Frage.
     texts:
       decks:
         title: Alle Präsentationen
@@ -54,7 +54,7 @@ translations:
   en-GB:
     status: published
     title: Slides, speeches and a day in the engine room
-    summary: Company presentation, general meeting and capital markets day of {{holding}}. To read again, to listen again and to prompt the next good question.
+    summary: "{{holding}}'s company presentation, general meeting and Capital Markets Day: to read again, listen to again and prompt the next good question."
     texts:
       decks:
         title: All presentations
@@ -64,7 +64,7 @@ translations:
         md: |
           On 8 October 2026, 62 shareholders and prospective co-investors came to Frankfurt, and what they saw was not a parade of polished slides. Selim Aydemir opened a test environment of {{corecore}} and, in front of everyone, created a new tenant with its own database and sign-in through {{idpass}}. Then the AI assistant proposed a change and waited until a human approved it. The room fell silent, and then the questions came.
 
-          In the afternoon Mira Kandemir, still in talks with us at the time, explained why an email address alone never links two accounts in {{idpass}}. Charlotte Ainsworth walked through net asset value line by line. The question session had no time limit and ended only when the last hand stayed down.
+          In the afternoon Mira Kandemir, still in talks with us at the time, explained why an email address alone never links two accounts in {{idpass}}. Charlotte Ainsworth walked through net asset value line by line. The question-and-answer session had no time limit and ended only when the last hand stayed down.
 
           [Read the capital markets day presentation](/~reports/presentation-capital-markets-day-2026)
       notes:
@@ -80,7 +80,7 @@ translations:
 
           ### No offer
 
-          No presentation on this page is an offer to sell or a solicitation to buy shares. The shares of {{holding}} are not listed, and any transfer requires the company's consent. More under [shareholder information](/~page/shareholders).
+          No presentation on this page is an offer to sell or a solicitation to buy shares. The shares of {{holding}} are not listed, and any transfer requires the company's consent. You will find more in our [shareholder information](/~page/shareholders).
       cta:
         title: Join us at the next capital markets day
         text: On 7 October 2027 we open our doors in Frankfurt again. Places go to shareholders and invited co-investors.
@@ -88,7 +88,7 @@ translations:
   tr-TR:
     status: published
     title: Sunumlar, konuşmalar ve makine dairesinde bir gün
-    summary: "{{holding}}'nın şirket sunumu, genel kurulu ve sermaye piyasaları günü. Yeniden okumak, yeniden dinlemek ve bir sonraki iyi soru için."
+    summary: "{{holding}} şirketinin kurumsal sunumu, genel kurulu ve sermaye piyasaları günü. Yeniden okumak, yeniden dinlemek ve bir sonraki iyi soru için."
     texts:
       decks:
         title: Bütün sunumlar
@@ -96,9 +96,9 @@ translations:
       capital-markets-day:
         title: 2026 sermaye piyasaları günü
         md: |
-          8 Ekim 2026'da 62 pay sahibi ve olası ortak yatırımcı Frankfurt'a geldi ve karşılarında parlak sunum sayfalarından oluşan bir geçit töreni bulmadı. Selim Aydemir, {{corecore}}'un bir test ortamını açtı ve herkesin gözü önünde kendi veri tabanı olan, {{idpass}} ile giriş yapılan yeni bir müşteri alanı oluşturdu. Ardından yapay zekâ asistanı bir değişiklik önerdi ve bir insan onay verene kadar bekledi. Salona önce sessizlik çöktü, sonra sorular yağdı.
+          8 Ekim 2026'da 62 pay sahibi ve olası ortak yatırımcı Frankfurt'a geldi ve karşılarında parlak sunum sayfalarından oluşan bir geçit töreni bulmadı. Selim Aydemir, {{corecore}} ürününün bir test ortamını açtı ve herkesin gözü önünde kendi veri tabanı olan, {{idpass}} ile giriş yapılan yeni bir müşteri alanı oluşturdu. Ardından yapay zekâ asistanı bir değişiklik önerdi ve bir insan onay verene kadar bekledi. Salona önce sessizlik çöktü, sonra sorular yağdı.
 
-          Öğleden sonra, o sırada henüz bizimle görüşmeleri süren Mira Kandemir, {{idpass}}'te bir e-posta adresinin tek başına neden hiçbir zaman iki hesabı birbirine bağlamadığını anlattı. Charlotte Ainsworth net aktif değeri satır satır açıkladı. Soru oturumunun süre sınırı yoktu ve ancak son el de inik kaldığında sona erdi.
+          Öğleden sonra, o sırada henüz bizimle görüşmeleri süren Mira Kandemir, {{idpass}} ürününde bir e-posta adresinin tek başına neden hiçbir zaman iki hesabı birbirine bağlamadığını anlattı. Charlotte Ainsworth net aktif değeri satır satır açıkladı. Soru oturumunun süre sınırı yoktu ve ancak havada tek el kalmadığında sona erdi.
 
           [Sermaye piyasaları günü sunumunu okuyun](/~reports/presentation-capital-markets-day-2026)
       notes:
@@ -106,7 +106,7 @@ translations:
         md: |
           ### Kayıtlar
 
-          Genel kurulu ve sermaye piyasaları gününü baştan sona kaydediyoruz. Kayıtlı pay sahipleri kaydı [yatırımcı ilişkilerinden](mailto:{{ir_email}}) isteyebilir ve on iki ay boyunca izleyebilir. Konuşmaların yazılı dökümü Almanca, İngilizce ve Türkçe olarak hazırlanır. Herkese açık yayın yapmıyoruz, çünkü bütün dünya dinlemediğinde sorular daha açık sorulur.
+          Genel kurulu ve sermaye piyasaları gününü baştan sona kaydediyoruz. Pay defterinde adı bulunan pay sahipleri kaydı [yatırımcı ilişkilerinden](mailto:{{ir_email}}) isteyebilir ve on iki ay boyunca izleyebilir. Konuşmaların yazılı dökümü Almanca, İngilizce ve Türkçe olarak hazırlanır. Herkese açık yayın yapmıyoruz, çünkü bütün dünya dinlemediğinde sorular daha açık sorulur.
 
           ### Geleceğe yönelik ifadeler
 
@@ -118,4 +118,4 @@ translations:
       cta:
         title: Bir sonraki sermaye piyasaları gününde yerinizi alın
         text: 7 Ekim 2027'de Frankfurt'ta kapılarımızı yeniden açıyoruz. Yerler pay sahiplerine ve davetli ortak yatırımcılara ayrılıyor.
-        button: Yer isteyin
+        button: Yer talep et

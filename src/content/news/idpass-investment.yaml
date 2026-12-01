@@ -28,19 +28,19 @@ translations:
 
       {{idpass}} bleibt ein eigenständiges Unternehmen mit eigener Marke und eigenem Team. Auch andere Softwareanbieter sollen das Produkt künftig für ihre Anwendungen nutzen können. Über Tarife und Preise ist noch nicht entschieden. Mehr über das Unternehmen erfahren Sie im [Porträt von {{idpass}}](/~portfolio/idp-pass) und unter {{idpass_url}}.
 
-      ## Über AtonotA
+      ## Über {{holding}}
 
       {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und Büros in Istanbul und London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehören {{corecore}} und {{idpass}}.
   en-GB:
     status: published
     title: "{{holding}} invests in {{idpass}} to guard the front door of its portfolio"
     slug: atonota-invests-in-idp-pass
-    summary: "{{holding}} acquires a 51 per cent stake in {{idpass}}, the Keycloak-based sign-in product, committing EUR 7 million to product, audits, team and markets."
+    summary: "{{holding}} acquires a 51 per cent stake in {{idpass}}, the Keycloak-based sign-in product, committing €7 million to product, audits, team and markets."
     location: Frankfurt am Main
     body: |
-      **Frankfurt am Main, 4 November 2026.** {{holding}} has acquired a 51 per cent stake in {{idpass}} and committed EUR 7 million to the company. Built on Keycloak, {{idpass}} gives business software a way of signing in that is secure without being a chore. The second investment closes a circle: {{idpass}} is already the intended sign-in for {{corecore}}, the first company in the holding's portfolio.
+      **Frankfurt am Main, 4 November 2026.** {{holding}} has acquired a 51 per cent stake in {{idpass}} and committed €7 million to the company. Built on Keycloak, {{idpass}} gives business software a way of signing in that is secure without being a chore. The second investment closes a circle: {{idpass}} is already the intended sign-in for {{corecore}}, the first company in the holding's portfolio.
 
-      Few people opening a business application in the morning spare a thought for the door they walk through. {{idpass}} thinks of little else. The product lets people sign in without a password, asks for an extra confirmation only when an action calls for more certainty, and allows companies to decide how their staff must sign in to a B2B application. An e-mail address alone never links two accounts. Above it all stands a sentence the team likes to quote: signing in is not permission to act.
+      Few people opening a business application in the morning spare a thought for the door they walk through. {{idpass}} thinks of little else. The product lets people sign in without a password, asks for an extra confirmation only when an action calls for more certainty, and allows companies to decide how their staff must sign in to a B2B application. An email address alone never links two accounts. Above it all stands a sentence the team likes to quote: signing in is not permission to act.
 
       The sign-in screens are built with Keycloakify, so they do not look like Keycloak, while Keycloak itself continues to run the security flows underneath. The code {{idpass}} writes is published under the MIT licence. The product is in development and not yet live.
 
@@ -48,27 +48,27 @@ translations:
 
       Half of the committed capital goes into the product. Twenty per cent is set aside for security certification and independent audits, a further 20 per cent for building the team and 10 per cent for entering new markets. "With sign-in, what counts is not what we promise but what auditors confirm," says Mira Kandemir, CEO of {{idpass}}. "That a fifth of the sum is earmarked for exactly that tells you more about this partnership than any press release could."
 
-      For the holding, the decision follows a conviction it has held since its founding: security begins at sign-in. "What the one builds, the other protects," says Murat Karaaslan, Chief Investment Officer of {{holding}}. "{{corecore}} gives companies an open foundation for their software, and {{idpass}} decides who may step onto it. Together they are worth more than the sum of their parts."
+      For the holding, the decision follows a conviction it has held since its founding: security begins at sign-in. "What one builds, the other protects," says Murat Karaaslan, Chief Investment Officer of {{holding}}. "{{corecore}} gives companies an open foundation for their software, and {{idpass}} decides who may step onto it. Together they are worth more than the sum of their parts."
 
-      {{idpass}} remains an independent company with its own brand and its own team. Other software vendors are to be able to use the product for their own applications in future. Plans and prices have not yet been decided. You can learn more in our [profile of {{idpass}}](/~portfolio/idp-pass) and at {{idpass_url}}.
+      {{idpass}} remains an independent company with its own brand and its own team. In future, other software vendors should also be able to use the product for their own applications. Plans and prices have not yet been decided. You can learn more in our [profile of {{idpass}}](/~portfolio/idp-pass) and at {{idpass_url}}.
 
       ## About AtonotA
 
       {{holding}} is an independent holding company for open European business software, headquartered in Frankfurt am Main with offices in Istanbul and London. It invests patient capital, over a horizon of more than twelve years, in companies built on open source, European data sovereignty and secure identity. Its portfolio comprises {{corecore}} and {{idpass}}.
   tr-TR:
     status: published
-    title: "{{holding}}, {{idpass}}'e yatırım yaparak portföyünün kapısını güvenceye alıyor"
+    title: "{{holding}}, {{idpass}} şirketine yatırım yaparak portföyünün kapısını güvenceye alıyor"
     slug: atonota-idp-passe-yatirim-yapiyor
-    summary: "{{holding}}, Keycloak tabanlı giriş ürünü {{idpass}}'in yüzde 51'ini alıyor. Ürün, denetim, ekip ve pazarlar için 7 milyon Euro taahhüt ediyor."
+    summary: "{{holding}}, Keycloak tabanlı giriş ürünü {{idpass}} şirketinin yüzde 51'ini alıyor. Ürün, denetim, ekip ve pazarlar için 7 milyon avro taahhüt ediyor."
     location: Frankfurt am Main
     body: |
-      **Frankfurt am Main, 4 Kasım 2026.** {{holding}}, {{idpass}}'in yüzde 51 payını alıyor ve şirkete 7 milyon Euro taahhüt ediyor. {{idpass}}, Keycloak üzerine kurumsal yazılımlar için bir giriş ürünü geliştiriyor. Bu giriş hem güvenli hem de zahmetsiz. İkinci yatırımla birlikte bir çember de tamamlanıyor. {{idpass}}, holdingin ilk portföy şirketi {{corecore}}'un öngörülen giriş yöntemi zaten.
+      **Frankfurt am Main, 4 Kasım 2026.** {{holding}}, {{idpass}} şirketinin yüzde 51 payını alıyor ve şirkete 7 milyon avro taahhüt ediyor. {{idpass}}, Keycloak üzerine kurumsal yazılımlar için bir giriş ürünü geliştiriyor. Bu giriş hem güvenli hem de zahmetsiz. İkinci yatırımla birlikte bir çember de tamamlanıyor. {{idpass}}, zaten holdingin ilk portföy şirketi {{corecore}} için öngörülen giriş yöntemi.
 
       Sabah bir iş uygulamasını açan pek az kişi, içeri girdiği kapıyı düşünür. {{idpass}} ise neredeyse yalnızca o kapıyı düşünüyor. Ürün, parolasız giriş sunuyor. Ek doğrulamayı yalnızca bir işlem daha fazla güvence gerektirdiğinde istiyor. Şirketler de çalışanlarının bir B2B uygulamasına nasıl gireceğini kendileri belirleyebiliyor. Tek başına bir e-posta adresi hiçbir zaman iki hesabı birbirine bağlamıyor. Bütün bunların üzerinde, ekibin sık sık andığı bir cümle duruyor: Giriş yapmak, işlem yapma yetkisi değildir.
 
-      Giriş ekranları Keycloakify ile hazırlanıyor. Bu yüzden ekranlar Keycloak'a benzemiyor. Güvenlik akışlarını ise arka planda yine Keycloak yürütüyor. {{idpass}}'in kendi kodu MIT lisansıyla yayımlanıyor. Ürün geliştirme aşamasında ve henüz canlıda değil.
+      Giriş ekranları Keycloakify ile hazırlanıyor. Bu yüzden ekranlar Keycloak'a benzemiyor. Güvenlik akışlarını ise arka planda yine Keycloak yürütüyor. {{idpass}} ürününün kendi kodu MIT lisansıyla yayımlanıyor. Ürün geliştirme aşamasında ve henüz canlıda değil.
 
-      > “Her iş uygulaması, ancak giriş kapısı kadar güvenilirdir. Bu kapıyı, başkalarının bir kasa kilidine gösterdiği özenle yapan bir ekibi uzun süre aradık. {{idpass}}'te o ekibi bulduk.” Dr. Helena Vossberg, {{holding}} CEO'su
+      > “Her iş uygulaması, ancak giriş kapısı kadar güvenilirdir. Bu kapıyı, başkalarının bir kasa kilidine gösterdiği özenle yapan bir ekibi uzun süre aradık. O ekibi {{idpass}} şirketinde bulduk.” Dr. Helena Vossberg, {{holding}} CEO'su
 
       Taahhüt edilen tutarın yarısı ürüne ayrılıyor. Yüzde 20'si güvenlik sertifikaları ve bağımsız denetimler için, yüzde 20'si ekibin büyümesi için kullanılacak. Kalan yüzde 10 yeni pazarlara açılmayı finanse edecek. {{idpass}} CEO'su Mira Kandemir şöyle diyor: “Girişte önemli olan bizim verdiğimiz söz değil, denetçilerin doğruladığı şeydir. Tutarın beşte birinin tam da buna ayrılması, bu ortaklığı her basın bülteninden daha iyi anlatıyor.”
 

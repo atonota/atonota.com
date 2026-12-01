@@ -43,15 +43,15 @@ translations:
   de-DE:
     status: published
     title: Arbeit, die in zehn Jahren noch zählt
-    summary: Karriere bei {{holding}} und in unserem Portfolio, in Frankfurt, Istanbul und London. Offene Stellen, gelebte Werte und ein Bewerbungsweg ohne Umwege.
+    summary: Karriere bei {{holding}} und in unserem Portfolio, in Frankfurt, Istanbul und London. Offene Stellen, Werte, an denen wir uns im Alltag messen lassen und ein Bewerbungsweg ohne Umwege.
     texts:
       intro:
         title: Warum Menschen zu uns kommen
-        lead: Manche suchen den schnellsten Aufstieg. Die Menschen, die bei uns bleiben, suchen etwas anderes, eine Arbeit, deren Spuren man noch in zehn Jahren findet.
+        lead: "Manche suchen den schnellsten Aufstieg. Die Menschen, die bei uns bleiben, suchen etwas anderes: eine Arbeit, deren Spuren man noch in zehn Jahren findet."
         md: |
-          {{holding}} ist klein, und das mit Absicht. In der Holding arbeitet ein überschaubares Team zwischen Frankfurt, Istanbul und London, in den Portfoliounternehmen sind es 64 Menschen. Jede und jeder hier sieht, wofür die eigene Arbeit gut ist: für ein Investment, das sauber geprüft ist, für einen Bericht, dem Anlegerinnen glauben, für ein Produkt, das Unternehmen tragen soll.
+          Wir sind klein, und das mit Absicht. In der Holding arbeitet ein überschaubares Team zwischen Frankfurt, Istanbul und London, in den Portfoliounternehmen sind es 64 Menschen. Jede und jeder hier sieht, wofür die eigene Arbeit gut ist: für ein Investment, das sauber geprüft ist, für einen Bericht, dem Anlegerinnen und Anleger glauben, für ein Produkt, das Unternehmen tragen soll.
 
-          Wir erwarten Sorgfalt, Neugier und den Mut, eine unbequeme Frage zu stellen. Dafür bekommen Sie Zeit zum Lernen, Kolleginnen, die ihr Wissen gern teilen, und einen Arbeitgeber, der genauso geduldig mit Menschen ist wie mit Kapital.
+          Wir erwarten Sorgfalt, Neugier und den Mut, eine unbequeme Frage zu stellen. Dafür bekommen Sie Zeit zum Lernen, Kolleginnen und Kollegen, die ihr Wissen gern teilen, und einen Arbeitgeber, der genauso geduldig mit Menschen ist wie mit Kapital.
       benefits:
         title: Was wir bieten
         text: Acht Zusagen, die für die Holding gelten und an denen sich unsere Portfoliounternehmen orientieren.
@@ -60,7 +60,7 @@ translations:
         text: Zwei Tage im Büro, der Rest dort, wo Sie am besten denken.
       benefit-learning:
         title: Lernbudget
-        text: 3.000 Euro im Jahr für Kurse, Konferenzen und Bücher, dazu fünf freie Lerntage.
+        text: 3.000 avro im Jahr für Kurse, Konferenzen und Bücher, dazu fünf freie Lerntage.
       benefit-shares:
         title: Mitarbeiterbeteiligung
         text: Ein Beteiligungsprogramm macht Sie zur Mitinhaberin oder zum Mitinhaber von {{holding}}.
@@ -81,7 +81,7 @@ translations:
         text: Zuschuss zu Sport und Vorsorge sowie vertrauliche psychologische Beratung.
       values:
         title: Was uns im Alltag leitet
-        text: Werte stehen schnell auf einer Wand. Diese vier messen wir daran, wie wir an einem gewöhnlichen Dienstag miteinander umgehen.
+        text: Werte stehen schnell an einer Wand. Diese vier messen wir daran, wie wir an einem gewöhnlichen Dienstag miteinander umgehen.
       value-candour:
         title: Offenheit
         text: Wir sagen, was wir denken, und begründen es. Schlechte Nachrichten reisen bei uns schneller als gute.
@@ -119,13 +119,13 @@ translations:
         text: Vier Schritte, ehrlich und zügig. Sie erfahren nach jedem Schritt, woran Sie sind.
       step-apply:
         title: Bewerbung senden
-        text: Ein Lebenslauf und ein paar Sätze, warum Sie diese Aufgabe reizt, genügen. Ein formelles Anschreiben brauchen wir nicht.
+        text: Ein Lebenslauf und ein paar Sätze dazu, warum Sie diese Aufgabe reizt, genügen. Ein formelles Anschreiben brauchen wir nicht.
       step-talk:
         title: Erstes Gespräch
         text: Ein offenes Gespräch mit der künftigen Führungskraft, per Video oder vor Ort, über Ihre Erfahrung und unsere Arbeit.
       step-task:
         title: Fachgespräch
-        text: Eine kleine Aufgabe aus dem echten Alltag, die wir gemeinsam besprechen. Sie bereiten dafür höchstens zwei Stunden vor.
+        text: Eine kleine Aufgabe aus dem echten Alltag, die wir gemeinsam besprechen. Die Vorbereitung dauert höchstens zwei Stunden.
       step-offer:
         title: Kennenlernen und Angebot
         text: Sie treffen das Team. Passt es für beide Seiten, erhalten Sie ein schriftliches Angebot mit allen Bedingungen.
@@ -136,11 +136,11 @@ translations:
   en-GB:
     status: published
     title: Work that will still matter in ten years
-    summary: Careers at {{holding}} and across our portfolio, in Frankfurt, Istanbul and London. Open roles, values we live by and an application process without detours.
+    summary: Careers at {{holding}} and across our portfolio, in Frankfurt, Istanbul and London. Open roles, values we live by and a straightforward application process.
     texts:
       intro:
         title: Why people join us
-        lead: Some look for the fastest climb. The people who stay with us are after something else, work whose traces will still be found in ten years.
+        lead: "Some look for the fastest climb. The people who stay with us are after something else: work whose traces will still be found in ten years."
         md: |
           {{holding}} is small, and deliberately so. A compact team at the holding works between Frankfurt, Istanbul and London, while 64 people work across the portfolio companies. Everyone here can see what their work is for: an investment that has been examined properly, a report investors believe, a product businesses are meant to rely on.
 
@@ -153,7 +153,7 @@ translations:
         text: Two days in the office, the rest wherever you think best.
       benefit-learning:
         title: Learning budget
-        text: EUR 3,000 a year for courses, conferences and books, plus five days set aside for learning.
+        text: €3,000 a year for courses, conferences and books, plus five days set aside for learning.
       benefit-shares:
         title: Employee share programme
         text: A share programme makes you a co-owner of {{holding}}.
@@ -183,10 +183,10 @@ translations:
         text: We give ideas, people and companies time to grow, and never mistake speed for progress.
       value-craft:
         title: Craft
-        text: A valuation model, a contract or a line of code, we deliver work that survives a second look.
+        text: Whether it is a valuation model, a contract or a line of code, we deliver work that survives a second look.
       value-care:
         title: Care
-        text: We look out for one another. Nobody has to prove they still answer e-mails at two in the morning.
+        text: We look out for one another. Nobody has to prove they still answer emails at two in the morning.
       roles:
         title: Open roles
         text: Current vacancies at the holding. Roles in our portfolio companies are listed on their own websites.
@@ -217,7 +217,7 @@ translations:
         title: First conversation
         text: An open conversation with your future manager, on video or in person, about your experience and our work.
       step-task:
-        title: Professional conversation
+        title: Case discussion
         text: A small task drawn from real work, which we discuss together. You will need at most two hours to prepare.
       step-offer:
         title: Meet the team and receive an offer
@@ -229,27 +229,27 @@ translations:
   tr-TR:
     status: published
     title: On yıl sonra da anlamını koruyan işler
-    summary: Frankfurt, İstanbul ve Londra'da {{holding}}'da ve portföy şirketlerimizde kariyer. Açık pozisyonlar, yaşadığımız değerler ve dolambaçsız bir başvuru süreci.
+    summary: Frankfurt, İstanbul ve Londra'da, {{holding}} bünyesinde ve portföy şirketlerimizde kariyer. Açık pozisyonlar, benimsediğimiz değerler ve dolambaçsız bir başvuru süreci.
     texts:
       intro:
-        title: İnsanlar neden bize katılıyor
+        title: İnsanlar neden bize katılıyor?
         lead: Bazıları en hızlı yükselişin peşindedir. Bizimle kalanlar ise başka bir şey arar. On yıl sonra bile izleri görülen bir işi.
         md: |
           {{holding}} küçük bir holdingdir ve bu bilinçli bir tercihtir. Holdingde Frankfurt, İstanbul ve Londra arasında çalışan derli toplu bir ekip var, portföy şirketlerinde ise 64 kişi çalışıyor. Burada herkes emeğinin neye yaradığını görür: titizlikle incelenmiş bir yatırıma, yatırımcıların güvendiği bir rapora, şirketlerin dayanacağı bir ürüne.
 
           Sizden özen, merak ve rahatsız edici bir soruyu sorma cesareti bekliyoruz. Karşılığında öğrenmek için zaman, bildiklerini seve seve paylaşan meslektaşlar ve sermayeye gösterdiği sabrı insanlara da gösteren bir işveren buluyorsunuz.
       benefits:
-        title: Neler sunuyoruz
+        title: Neler sunuyoruz?
         text: Holdingde geçerli olan ve portföy şirketlerimize de yol gösteren sekiz söz.
       benefit-hybrid:
         title: Hibrit çalışma
         text: Haftada iki gün ofiste, kalan günler en iyi düşündüğünüz yerde.
       benefit-learning:
         title: Eğitim bütçesi
-        text: Kurslar, konferanslar ve kitaplar için yılda 3.000 Euro, ayrıca beş öğrenme günü.
+        text: Kurslar, konferanslar ve kitaplar için yılda 3.000 avro, ayrıca beş öğrenme günü.
       benefit-shares:
         title: Çalışan pay programı
-        text: Bir pay programıyla {{holding}}'nın ortaklarından biri olursunuz.
+        text: Bir pay programıyla {{holding}} şirketinin ortaklarından biri olursunuz.
       benefit-mobility:
         title: Üç şehir, tek ekip
         text: Frankfurt, İstanbul ve Londra arasında bir dönemliğine ya da kalıcı olarak yer değiştirebilirsiniz.
@@ -276,7 +276,7 @@ translations:
         text: Fikirlere, insanlara ve şirketlere büyümeleri için zaman tanırız. Hızı ilerlemeyle karıştırmayız.
       value-craft:
         title: Ustalık
-        text: Değerleme modeli, sözleşme ya da kod fark etmez, ikinci bir incelemeye dayanan işler teslim ederiz.
+        text: Değerleme modeli, sözleşme ya da kod fark etmez, ikinci bir gözün de denetlediği işler teslim ederiz.
       value-care:
         title: Özen
         text: Birbirimizi gözetiriz. Kimse gece ikide hâlâ e-posta yanıtladığını kanıtlamak zorunda değildir.
@@ -284,13 +284,13 @@ translations:
         title: Açık pozisyonlar
         text: Holdingdeki güncel pozisyonlar. Portföy şirketlerinin ilanlarını kendi web sitelerinde bulabilirsiniz.
       life:
-        title: "{{holding}}'da hayat"
+        title: "{{holding}} ekibinde hayat"
         md: |
           Pazartesi sabahları hafta Frankfurt'ta bir kahvaltıyla başlar. İstanbul ve Londra görüntülü bağlantıyla masaya katılır. Orada kimse konuşma yapmaz. Herkes neyle uğraştığını ve nerede takıldığını anlatır. Masada çoğu zaman birinin aklına iyi bir fikir gelir.
 
           Üç ayda bir herkes üç şehirden birinde bir araya gelir. Tartışılır, gülünür, birlikte yemek pişirilir. Eve dönerken herkes yaptığımız işi neden yaptığımızı biraz daha iyi anlamış olur.
 
-          Yeni başlayan herkese başka bir ekipten bir yol arkadaşı verilir. İlk altı haftada yönetim kurulunun bütün üyeleriyle görüşme yapılır. Böylece holdingin yalnızca nasıl çalıştığını değil, nasıl düşündüğünü de çabucak kavrarsınız.
+          Yeni başlayan herkese başka bir ekipten bir yol arkadaşı verilir. İlk altı hafta içinde icra kurulunun bütün üyeleriyle görüşürsünüz. Böylece holdingin yalnızca nasıl çalıştığını değil, nasıl düşündüğünü de çabucak kavrarsınız.
       voices:
         title: Ekipten sesler
         text: İki meslektaşımız burada kalmalarının nedenini anlatıyor.
@@ -298,13 +298,13 @@ translations:
         quote: Daha önce büyük bir fonda çalışıyordum. Anlaşma kapandıktan sonra şirketi neredeyse hiç görmezdim. Burada asıl iş imzadan sonra başlıyor ve bunu çok seviyorum.
         role: Portföy Geliştirme Direktörü, İstanbul
       voice-felix:
-        quote: "{{holding}}'da hukuk ekibi zincirin sonunda değil, başında durur. Yalnızca yangın söndürmüyor, sözleşmeleri baştan birlikte şekillendiriyoruz."
+        quote: "{{holding}} bünyesinde hukuk ekibi zincirin sonunda değil, başında durur. Yalnızca yangın söndürmüyoruz, sözleşmeleri baştan birlikte şekillendiriyoruz."
         role: Hukuk Direktörü (General Counsel), Frankfurt am Main
       process:
-        title: Nasıl başvurabilirsiniz
+        title: Nasıl başvururum?
         text: Dürüst ve hızlı dört adım. Her adımdan sonra nerede durduğunuzu bilirsiniz.
       step-apply:
-        title: Başvurunuzu gönderin
+        title: Başvuru
         text: Bir özgeçmiş ve bu görevi neden çekici bulduğunuzu anlatan birkaç cümle yeterli. Resmî bir ön yazıya gerek yok.
       step-talk:
         title: İlk görüşme
@@ -318,4 +318,4 @@ translations:
       cta:
         title: Size uygun bir pozisyon yok mu?
         text: Yine de bize yazın. İyi insanlar bizde çoğu zaman pozisyon açılmadan önce bir görev bulur.
-        button: Açık başvuru yapın
+        button: Açık başvuru yap

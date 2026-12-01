@@ -53,7 +53,7 @@ translations:
 
           Wo wir abweichen, sagen wir es und erklären, warum. Das Prinzip heißt im Kodex „comply or explain“, und wir finden, dass es auch jenseits der Börse eine gute Haltung ist. Eine Abweichung mit guter Begründung ist ehrlicher als eine Zustimmung, die nur auf dem Papier steht.
 
-          Auf dieser Seite finden Sie die wichtigsten Fakten zu unserer Verfassung, die Aufgaben unserer Organe, unsere freiwillige Entsprechenserklärung und den Weg, auf dem Sie uns vertraulich auf Fehlverhalten hinweisen können.
+          Auf dieser Seite finden Sie die wichtigsten Fakten zu unserer Unternehmensverfassung, die Aufgaben unserer Organe, unsere freiwillige Entsprechenserklärung und den Weg, auf dem Sie uns vertraulich auf Fehlverhalten hinweisen können.
       key-facts:
         title: Auf einen Blick
         rows:
@@ -64,7 +64,7 @@ translations:
           - [Geschäftsjahr, Kalenderjahr]
           - [Abschlussprüfer, Muster Wirtschaftsprüfung AG]
           - [Aktien, "Nicht börsennotierte Namensaktien, das Aktienregister führt die Gesellschaft"]
-          - [Aktionärskreis, "Gründer, Family Offices und Mitarbeitende"]
+          - [Aktionärskreis, "Gründungsteam, Family Offices und Mitarbeitende"]
           - [Kodex, Freiwillige Orientierung am Deutschen Corporate Governance Kodex]
       bodies:
         title: Organe und Zuständigkeiten
@@ -72,7 +72,7 @@ translations:
       tab-executive:
         title: Vorstand
         md: |
-          Der Vorstand besteht aus drei Mitgliedern und leitet die Gesellschaft in eigener Verantwortung. Er entscheidet über Beteiligungen, führt die Portfoliobetreuung und berichtet dem Aufsichtsrat regelmäßig, zeitnah und umfassend.
+          Der Vorstand besteht aus drei Mitgliedern und leitet die Gesellschaft in eigener Verantwortung. Er entscheidet über Beteiligungen, verantwortet die Portfoliobetreuung und berichtet dem Aufsichtsrat regelmäßig, zeitnah und umfassend.
 
           - **Dr. Helena Vossberg**, Vorsitzende, Strategie und Kommunikation
           - **Murat Karaaslan**, Investitionen und Portfolio
@@ -139,13 +139,13 @@ translations:
         text: Jede Entscheidung hat einen Namen. Zuständigkeiten sind schriftlich geregelt und für alle im Haus einsehbar.
       gp-fairness:
         title: Fairness für alle Aktionäre
-        text: Kleine Aktionärinnen, etwa Mitarbeitende, erhalten dieselben Informationen zur selben Zeit wie große.
+        text: Kleine Aktionärinnen und Aktionäre, etwa Mitarbeitende, erhalten dieselben Informationen zur selben Zeit wie große.
       gp-openness:
         title: Offenheit nach außen
         text: Was wir von unseren Unternehmen beim Code verlangen, verlangen wir von uns bei den Regeln. Unsere Grundsätze sind öffentlich.
       faq:
-        title: Häufige Fragen zur Governance
-        text: Kurze Antworten auf Fragen, die uns Aktionäre, Partner und Journalisten stellen.
+        title: Häufige Fragen zur Unternehmensführung
+        text: Kurze Antworten auf Fragen, die uns Aktionärinnen und Aktionäre, Partner und die Presse stellen.
       faq-why-ag:
         title: Warum eine Aktiengesellschaft, obwohl Sie nicht an der Börse sind?
         text: Die AG trennt Führung und Kontrolle klar und erlaubt es, viele Aktionäre fair zu beteiligen, auch Mitarbeitende. Außerdem kennt sie keine Laufzeit. Das passt zu einem Horizont von zwölf Jahren und mehr.
@@ -163,7 +163,7 @@ translations:
         text: Jedes Unternehmen hat eine eigene Geschäftsführung und einen Beirat, in dem {{holding}} vertreten ist. Unser Verhaltenskodex und unsere Vorlagen stehen ihnen zur Verfügung, die Verantwortung bleibt bei ihnen.
       faq-shares:
         title: Kann ich Aktien von {{holding}} kaufen?
-        text: Unsere Aktien sind nicht börsennotiert. Neue Aktionäre kommen im Rahmen von Kapitalerhöhungen hinzu, die sich an ausgewählte Investoren richten. Wenn Sie Interesse haben, schreiben Sie an {{ir_email}}.
+        text: Unsere Aktien sind nicht börsennotiert. Neue Aktionärinnen und Aktionäre kommen bei Kapitalerhöhungen hinzu, die sich an ausgewählte Investoren richten. Wenn Sie Interesse haben, schreiben Sie an {{ir_email}}.
       more:
         title: Weiterlesen
         text: Berichte zum Herunterladen und die Menschen, die für die Einhaltung dieser Regeln einstehen.
@@ -176,7 +176,7 @@ translations:
         text: Lebensläufe, Zuständigkeiten und die Zusammensetzung der Ausschüsse.
         cta: Zur Führung
       cta:
-        title: Fragen zu unserer Governance?
+        title: Fragen zu unserer Unternehmensführung?
         text: Unser General Counsel und unser Investor-Relations-Team antworten gern.
         button: Kontakt aufnehmen
   en-GB:
@@ -188,7 +188,7 @@ translations:
         title: Rules we have set ourselves
         lead: An unlisted company could settle a great deal quietly. We have deliberately chosen the opposite.
         md: |
-          Our shareholders entrust us with capital for a decade and more. That trust deserves more than the statutory minimum. So we voluntarily follow the German Corporate Governance Code, which was really written for listed companies.
+          Our shareholders entrust us with capital for a decade and more. That trust deserves more than the statutory minimum. So we voluntarily follow the German Corporate Governance Code, which was originally written for listed companies.
 
           Where we depart from it, we say so and explain why. The Code calls this principle "comply or explain", and we believe it is a sound attitude well beyond the stock exchange. A deviation with good reasons is more honest than agreement that exists only on paper.
 
@@ -213,23 +213,23 @@ translations:
         md: |
           The executive board (Vorstand) has three members and manages the company on its own responsibility. It decides on investments, leads the work with the portfolio and reports to the supervisory board regularly, promptly and in full.
 
-          - **Dr. Helena Vossberg**, Chief Executive Officer, strategy and communications
+          - "**Dr Helena Vossberg**, Chief Executive Officer, strategy and communications"
           - **Murat Karaaslan**, investments and portfolio
           - **Charlotte Ainsworth**, finance, risk and investor relations
 
-          The rules of procedure set out which decisions require supervisory board approval, including every investment from EUR 10 million. [More about the people](/~page/leadership)
+          The rules of procedure set out which decisions require supervisory board approval, including every investment of €10 million or more. [Meet our leadership](/~page/leadership)
       tab-supervisory:
         title: Supervisory board
         md: |
           The supervisory board (Aufsichtsrat) has four members elected by the general meeting. It appoints, oversees and advises the executive board and examines the annual financial statements.
 
-          Three of the four members are independent under the criteria of the Code. The chair is Prof. Dr. Margarethe Lindqvist. The board reviews its own work every year, and every three years with external support.
+          Three of the four members are independent under the criteria of the Code. The chair is Professor Margarethe Lindqvist. The board reviews its own work every year, and every three years with external support.
       tab-committees:
         title: Committees
         md: |
           Four committees prepare the supervisory board's resolutions:
 
-          - **Presiding and nomination committee**: executive board appointments, succession and remuneration
+          - "**Nomination and remuneration committee**: executive board appointments, succession and remuneration"
           - **Audit committee**: financial reporting, internal control and the statutory audit
           - **Investment committee**: preliminary review of investments that need approval
           - **Sustainability committee**: environmental, social and governance goals and reporting
@@ -258,7 +258,7 @@ translations:
           - ["Majority of independent members on the supervisory board", "Complied", "Three of the four members are independent."]
           - ["Audit committee with a financial expert", "Complied", "Eleanor Whitcombe chairs the committee and is its financial expert."]
           - ["Regular self-assessment of the supervisory board", "Complied", "Every year, most recently in 2025 with external support."]
-          - ["First appointment of executive board members for no more than three years", "Departure", "The founding members were appointed for five years in 2024, to keep the build-up phase stable."]
+          - ["First appointment of executive board members for no more than three years", "Departure", "The founding members were appointed for five years in 2024, to keep the early years stable."]
           - ["Age limit for executive and supervisory board members", "Departure", "We judge suitability by competence and independence, not by year of birth."]
           - ["Publication of individual remuneration", "Partly", "The remuneration system is public. Shareholders receive the individual amounts in the annual report."]
           - ["Whistleblowing channel open to third parties", "Complied", "Our whistleblowing office is open to everyone."]
@@ -280,7 +280,7 @@ translations:
         title: Fairness to all shareholders
         text: Small shareholders, employees among them, receive the same information at the same time as large ones.
       gp-openness:
-        title: Openness to the outside
+        title: Openness to outsiders
         text: What we ask of our companies' code, we ask of our own rules. Our principles are public.
       faq:
         title: Frequently asked questions on governance
@@ -308,7 +308,7 @@ translations:
         text: Reports to download, and the people who answer for these rules.
       card-reports:
         title: Reports and publications
-        text: Annual reports, half-year reports and sustainability reports as PDF.
+        text: Annual reports, half-year reports and sustainability reports as PDFs.
         cta: Go to reports
       card-leadership:
         title: Leadership and board
@@ -321,7 +321,7 @@ translations:
   tr-TR:
     status: published
     title: Kurumsal yönetim
-    summary: "{{company}}'nin hukuki yapısı, kurulları, komiteleri ve kuralları. Ve kendimize neden yasanın istediğinden daha sıkı ölçütler koyduğumuz."
+    summary: "{{company}} şirketinin hukuki yapısı, kurulları, komiteleri ve kuralları. Ve kendimize neden yasanın istediğinden daha sıkı ölçütler koyduğumuz."
     texts:
       intro:
         title: Kendi koyduğumuz kurallar
@@ -329,7 +329,7 @@ translations:
         md: |
           Pay sahiplerimiz bize on yıl ve daha uzun bir süre için sermaye emanet ediyor. Bu güven, yasal asgari standartlardan fazlasını hak ediyor. Bu yüzden aslında borsada işlem gören şirketler için yazılmış olan Alman Kurumsal Yönetim Kodu'nu gönüllü olarak izliyoruz.
 
-          Koddan ayrıldığımız yerde bunu söylüyor ve nedenini açıklıyoruz. Kod bu ilkeye "uy ya da açıkla" diyor ve biz bunun borsanın ötesinde de sağlıklı bir tutum olduğuna inanıyoruz. İyi gerekçelendirilmiş bir sapma, yalnızca kâğıt üzerinde kalan bir uyumdan daha dürüsttür.
+          Koddan ayrıldığımız yerde bunu söylüyor ve nedenini açıklıyoruz. Kod bu ilkeye "“uy ya da açıkla”" diyor ve biz bunun borsanın ötesinde de sağlıklı bir tutum olduğuna inanıyoruz. İyi gerekçelendirilmiş bir sapma, yalnızca kâğıt üzerinde kalan bir uyumdan daha dürüsttür.
 
           Bu sayfada yapımıza ilişkin temel bilgileri, kurullarımızın görevlerini, gönüllü uyum beyanımızı ve usulsüzlükleri bize gizlilik içinde bildirebileceğiniz yolu bulacaksınız.
       key-facts:
@@ -356,7 +356,7 @@ translations:
           - **Murat Karaaslan**, yatırımlar ve portföy
           - **Charlotte Ainsworth**, finans, risk ve yatırımcı ilişkileri
 
-          İç yönerge, hangi kararların denetim kurulunun onayını gerektirdiğini belirler. 10 milyon Euro ve üzerindeki her yatırım bunlardan biridir. [Kişiler hakkında daha fazlası](/~page/leadership)
+          İç yönerge, hangi kararların denetim kurulunun onayını gerektirdiğini belirler. 10 milyon avro ve üzerindeki her yatırım bunlardan biridir. [İcra kurulu üyelerini tanıyın](/~page/leadership)
       tab-supervisory:
         title: Denetim kurulu
         md: |
@@ -373,7 +373,7 @@ translations:
           - **Yatırım komitesi**: onay gerektiren yatırımların ön incelemesi
           - **Sürdürülebilirlik komitesi**: çevre, toplum ve yönetişim hedefleri ile raporlaması
 
-          Komitelerin üyelerini ve toplantı sayılarını [yönetim ve denetim kurulu](/~page/leadership) sayfasında bulabilirsiniz.
+          Komitelerin üyelerini ve toplantı sayılarını [icra ve denetim kurulu](/~page/leadership) sayfasında bulabilirsiniz.
       tab-compliance:
         title: Uyum ve etik
         md: |
@@ -385,9 +385,9 @@ translations:
         md: |
           Yasaların ya da davranış kurallarımızın ihlal edildiğini gören herkes bunu gizlilik içinde, isterse adını vermeden bildirebilir. Kanal çalışanlara, iş ortaklarına ve herkese açıktır.
 
-          {{company}}, İhbar Birimi, kişiye özel ve gizli, {{address}} adresine yazabilirsiniz. Anonim geri dönüşlere de imkân veren dijital bir bildirim kanalı hazırlanıyor.
+          Bildiriminizi “{{company}}, İhbar Birimi, kişiye özel ve gizli” notuyla {{address}} adresine gönderebilirsiniz. Adınızı vermeden yanıt almanıza da olanak tanıyan dijital bir bildirim kanalı hazırlanıyor.
 
-          Her bildirimin alındığı yedi gün içinde teyit edilir ve bildirim bağımsız olarak incelenir. İyi niyetle bildirimde bulunan hiç kimse bir zarardan çekinmek zorunda değildir.
+          Her bildirimin alındığını yedi gün içinde teyit eder ve bildirimi bağımsız olarak inceleriz. İyi niyetle bildirimde bulunan hiç kimse bir zarardan çekinmek zorunda değildir.
       conformity:
         title: Gönüllü uyum beyanı
         text: Alman Kurumsal Yönetim Kodu'nun seçilmiş tavsiyelerine nasıl uyduğumuz ve bilerek nerede ayrıldığımız.
@@ -414,12 +414,12 @@ translations:
         text: Denetim kurulunun çoğunluğu bağımsızdır ve her belgeye, her kişiye her an erişebilir.
       gp-accountability:
         title: Açık sorumluluk
-        text: Her kararın bir sahibi vardır. Sorumluluklar yazılıdır ve şirketteki herkes tarafından görülebilir.
+        text: Her kararın bir sahibi vardır. Sorumluluklar yazılıdır ve şirketteki herkes görebilir.
       gp-fairness:
-        title: Bütün pay sahiplerine adalet
+        title: Bütün pay sahiplerine adil davranış
         text: Çalışanlar gibi küçük pay sahipleri de büyüklerle aynı bilgiyi aynı anda alır.
       gp-openness:
-        title: Dışarıya açıklık
+        title: Kamuya açıklık
         text: Şirketlerimizden kod konusunda istediğimizi, kendimizden kurallar konusunda isteriz. İlkelerimiz herkese açıktır.
       faq:
         title: Kurumsal yönetim hakkında sık sorulan sorular
@@ -428,7 +428,7 @@ translations:
         title: Borsada değilken neden anonim şirket?
         text: Anonim şirket, yönetimi ve denetimi açıkça birbirinden ayırır ve çalışanlar dahil pek çok pay sahibinin adil biçimde ortak olmasını sağlar. Ayrıca belirli bir süresi yoktur. Bu da on iki yıl ve ötesine uzanan ufkumuza uyar.
       faq-code:
-        title: Kod'a uymak zorunda mısınız?
+        title: Alman Kurumsal Yönetim Kodu'na uymak zorunda mısınız?
         text: Hayır. Kod, borsada işlem gören şirketlere yöneliktir. Biz ona gönüllü olarak uyar ve sapmaları tıpkı borsada işlem gören bir şirketin yapması gerektiği gibi açıklarız.
       faq-audit:
         title: Finansal tablolarınızı kim denetliyor?
@@ -438,21 +438,21 @@ translations:
         text: Genel merkez adresimizdeki ihbar birimine, dilerseniz adınızı vermeden yazın. Bildiriminizin alındığını yedi gün içinde teyit eder ve her bildirimi bağımsız olarak inceleriz.
       faq-portfolio:
         title: Portföy şirketleri nasıl yönetiliyor?
-        text: Her şirketin kendi yönetimi ve {{holding}}'nın temsil edildiği bir danışma kurulu vardır. Davranış kurallarımız ve şablonlarımız onların kullanımına açıktır, ama sorumluluk onlarda kalır.
+        text: Her şirketin kendi yönetimi ve {{holding}} şirketinin temsil edildiği bir danışma kurulu vardır. Davranış kurallarımız ve şablonlarımız onların kullanımına açıktır, ama sorumluluk onlarda kalır.
       faq-shares:
         title: "{{holding}} payı satın alabilir miyim?"
         text: Paylarımız borsada işlem görmez. Yeni pay sahipleri, seçilmiş yatırımcılara yönelik sermaye artırımlarıyla aramıza katılır. İlgileniyorsanız {{ir_email}} adresine yazın.
       more:
-        title: Okumaya devam edin
+        title: Raporlarımız ve yöneticilerimiz
         text: İndirilebilir raporlar ve bu kurallara sahip çıkan insanlar.
       card-reports:
         title: Raporlar ve yayınlar
         text: Faaliyet raporları, ara dönem raporları ve sürdürülebilirlik raporları PDF olarak.
-        cta: Raporlara gidin
+        cta: Raporları inceleyin
       card-leadership:
-        title: Yönetim ve denetim kurulu
+        title: İcra ve denetim kurulu
         text: Özgeçmişler, sorumluluklar ve komitelerin üyeleri.
-        cta: Yönetimi tanıyın
+        cta: Yönetimle tanış
       cta:
         title: Kurumsal yönetimimizle ilgili sorularınız mı var?
         text: Hukuk Direktörümüz ve yatırımcı ilişkileri ekibimiz memnuniyetle yanıtlar.

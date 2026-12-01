@@ -23,7 +23,7 @@ translations:
       scope:
         title: Geltungsbereich
         md: |
-          Diese Bedingungen gelten für die Nutzung der Website atonota.com, die die {{company}} betreibt („wir“). Mit dem Aufruf der Website erkennen Sie sie an.
+          Diese Bedingungen gelten für die Nutzung der Website atonota.com, die die {{company}} betreibt („wir“). Mit dem Aufruf der Website erkennen Sie diese Bedingungen an.
 
           Die Website informiert über {{holding}}, unseren Investmentansatz, unsere Portfoliounternehmen und unsere Veröffentlichungen. Sie können sie kostenlos und ohne Anmeldung nutzen. Ein Vertrag über Leistungen kommt durch die Nutzung nicht zustande.
       no-offer:
@@ -33,11 +33,11 @@ translations:
 
           Die Aktien der {{company}} sind nicht börsennotiert und werden nicht öffentlich angeboten. Das gilt in Deutschland, in der Türkei, im Vereinigten Königreich, in den USA und in jedem anderen Land.
       forward-looking:
-        title: Zukunftsbezogene Aussagen
+        title: Zukunftsgerichtete Aussagen
         md: |
           Diese Website enthält Aussagen über künftige Entwicklungen, etwa über Pläne, Ziele, Produkte und Märkte. Sie beruhen auf unseren heutigen Einschätzungen und Annahmen.
 
-          Solche Aussagen sind mit Risiken und Unsicherheiten verbunden. Die tatsächliche Entwicklung kann wesentlich davon abweichen, zum Beispiel durch Marktveränderungen, technische Verzögerungen, regulatorische Entscheidungen oder den Wettbewerb. Wir übernehmen keine Pflicht, zukunftsbezogene Aussagen zu aktualisieren, soweit das Gesetz es nicht verlangt.
+          Solche Aussagen sind mit Risiken und Unsicherheiten verbunden. Die tatsächliche Entwicklung kann wesentlich davon abweichen, zum Beispiel durch Marktveränderungen, technische Verzögerungen, regulatorische Entscheidungen oder den Wettbewerb. Wir übernehmen keine Pflicht, zukunftsgerichtete Aussagen zu aktualisieren, soweit das Gesetz es nicht verlangt.
       no-advice:
         title: Keine Anlageberatung
         md: |
@@ -169,7 +169,7 @@ translations:
       scope:
         title: Kapsam
         md: |
-          Bu koşullar, {{company}} tarafından işletilen atonota.com sitesinin kullanımı için geçerlidir. Bu metinde şirket "biz" olarak anılır. Siteyi açtığınızda bu koşulları kabul etmiş olursunuz.
+          Bu koşullar, {{company}} tarafından işletilen atonota.com sitesinin kullanımı için geçerlidir. Bu metinde şirket “biz” olarak anılır. Siteyi açtığınızda bu koşulları kabul etmiş olursunuz.
 
           Site, {{holding}} hakkında bilgi verir. Yatırım yaklaşımımızı, portföy şirketlerimizi ve yayınlarımızı da tanıtır. Siteyi ücretsiz ve kayıt olmadan kullanabilirsiniz. Sitenin kullanımıyla herhangi bir hizmet sözleşmesi kurulmaz.
       no-offer:
@@ -213,9 +213,9 @@ translations:
       ai:
         title: Yapay zekâ eğitimi yasağı
         md: |
-          Bu sitedeki metinler, görseller ve diğer dosyalar yapay zekâ modellerinin eğitimi için lisanslanmamıştır. Metin ve veri madenciliği için kullanım hakkını Alman Telif Hakkı Kanunu (UrhG) 44b maddesinin 3. fıkrası uyarınca açıkça saklı tutarız. Bu beyanın makinece okunabilir hali [/ai.txt](/ai.txt) dosyasındadır.
+          Bu sitedeki metinler, görseller ve diğer dosyalar yapay zekâ modellerinin eğitimi için lisanslanmamıştır. Metin ve veri madenciliği için kullanım hakkını Alman Telif Hakkı Kanunu (UrhG) 44b maddesinin 3. fıkrası uyarınca açıkça saklı tutarız. Bu beyanın makinelerin okuyabileceği hâli [/ai.txt](/ai.txt) dosyasındadır.
 
-          Arama motorları ve yapay zekâ destekli arama yardımcıları sayfaları okuyabilir ve bulabilir. Sayfalardan kaynak göstererek kısa alıntı da yapabilirler. İçeriklerimizle model eğitimi bu izne dahil değildir.
+          Arama motorları ve yapay zekâ destekli arama yardımcıları sayfaları bulabilir ve okuyabilir. Sayfalardan kaynak göstererek kısa alıntı da yapabilirler. İçeriklerimizle model eğitimi bu izne dâhil değildir.
       liability:
         title: Sorumluluk
         md: |
@@ -225,12 +225,12 @@ translations:
       law:
         title: Uygulanacak hukuk ve yetkili mahkeme
         md: |
-          Almanya Federal Cumhuriyeti hukuku uygulanır. BM Milletlerarası Mal Satımına İlişkin Sözleşmeler Hakkında Antlaşma uygulanmaz. Tüketiciyseniz, mutad meskeninizin bulunduğu ülkenin emredici hükümlerinin sağladığı koruma sizde kalır.
+          Almanya Federal Cumhuriyeti hukuku uygulanır. Milletlerarası Mal Satımına İlişkin Sözleşmeler Hakkında Birleşmiş Milletler Antlaşması (CISG) uygulanmaz. Tüketiciyseniz, mutad meskeninizin bulunduğu ülkenin emredici hükümlerinin sağladığı koruma sizde kalır.
 
-          Tacir, kamu tüzel kişisi ya da kamu hukukuna tabi özel bir fon iseniz yetkili mahkeme Frankfurt am Main mahkemesidir. Yasanın öngördüğü zorunlu yetki kuralları saklıdır.
+          Tacir, kamu tüzel kişisi ya da kamu hukukuna tabi özel mal varlığı iseniz yetkili mahkeme Frankfurt am Main mahkemesidir. Yasanın öngördüğü zorunlu yetki kuralları saklıdır.
       changes:
         title: Değişiklikler
         md: |
           Site ya da hukuki durum değiştiğinde bu koşulları değiştirebiliriz. Siteyi açtığınız anda yayımlanmış olan sürüm geçerlidir.
 
-          Sürüm tarihi 1 Aralık 2026'dır. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir. Sorularınızı [{{email}}](mailto:{{email}}) adresinden yanıtlarız.
+          Sürüm tarihi 1 Aralık 2026'dır. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir. Sorularınızı [{{email}}](mailto:{{email}}) adresine yazabilirsiniz.

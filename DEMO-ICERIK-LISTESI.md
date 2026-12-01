@@ -15,8 +15,8 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Investor Relations Manager (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/investor-relations-manager.yaml`
 - Portfolio Operations Lead (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/portfolio-operations-lead.yaml`
 - Senior Analyst Software (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/senior-analyst-software.yaml`
-- Werkstudent/in Finanzen (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
-- Kapitalmarkttag 2026 mit der Strategie 2030 und einem langen Atem: kaydın tamamı. Dosya: `src/content/news/capital-markets-day-2026.yaml`
+- Werkstudent Finanzen (m/w/d): kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
+- {{holding}} stellt am Kapitalmarkttag 2026 die Strategie 2030 vor und setzt auf langen Atem: kaydın tamamı. Dosya: `src/content/news/capital-markets-day-2026.yaml`
 - {{corecore}} veröffentlicht sein SDK unter der MIT-Lizenz: kaydın tamamı. Dosya: `src/content/news/corecore-open-source.yaml`
 - Erster ESG-Bericht legt offen, was nachhaltige Software wirklich kostet: kaydın tamamı. Dosya: `src/content/news/esg-report-2025-published.yaml`
 - Halbjahresbericht 2026 zeigt ein Portfolio, das in Ruhe wächst: kaydın tamamı. Dosya: `src/content/news/half-year-2026.yaml`
@@ -55,7 +55,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Auf einen Blick: bölüm `key-facts`. Dosya: `src/content/pages/governance.yaml`
 - Organe und Zuständigkeiten: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
 - Entsprechenserklärung, freiwillig abgegeben: bölüm `conformity`. Dosya: `src/content/pages/governance.yaml`
-- Häufige Fragen zur Governance: bölüm `faq`. Dosya: `src/content/pages/governance.yaml`
+- Häufige Fragen zur Unternehmensführung: bölüm `faq`. Dosya: `src/content/pages/governance.yaml`
 - hero: bölüm `hero`. Dosya: `src/content/pages/home.yaml`
 - {{holding}} in Zahlen: bölüm `numbers`. Dosya: `src/content/pages/home.yaml`
 - ceo-quote: bölüm `ceo-quote`. Dosya: `src/content/pages/home.yaml`
@@ -115,7 +115,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Investor Relations Manager: kaydın tamamı. Dosya: `src/content/jobs/investor-relations-manager.yaml`
 - Portfolio Operations Lead: kaydın tamamı. Dosya: `src/content/jobs/portfolio-operations-lead.yaml`
 - Senior Analyst, Software: kaydın tamamı. Dosya: `src/content/jobs/senior-analyst-software.yaml`
-- Working Student, Finance: kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
+- Student Assistant, Finance: kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
 - Capital Markets Day 2026 sets out Strategy 2030 and a long horizon: kaydın tamamı. Dosya: `src/content/news/capital-markets-day-2026.yaml`
 - {{corecore}} publishes its SDK under the MIT licence: kaydın tamamı. Dosya: `src/content/news/corecore-open-source.yaml`
 - First ESG report sets out what sustainable software really costs: kaydın tamamı. Dosya: `src/content/news/esg-report-2025-published.yaml`
@@ -123,7 +123,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - {{holding}} invests in {{idpass}} to guard the front door of its portfolio: kaydın tamamı. Dosya: `src/content/news/idpass-investment.yaml`
 - {{holding}} opens an office in Istanbul's Levent district: kaydın tamamı. Dosya: `src/content/news/istanbul-office.yaml`
 - How it all began: bölüm `intro`. Dosya: `src/content/pages/about.yaml`
-- What two years have grown: bölüm `numbers`. Dosya: `src/content/pages/about.yaml`
+- What two years have built: bölüm `numbers`. Dosya: `src/content/pages/about.yaml`
 - Our path since 2024: bölüm `history`. Dosya: `src/content/pages/about.yaml`
 - Three cities, one team: bölüm `offices`. Dosya: `src/content/pages/about.yaml`
 - ceo-quote: bölüm `ceo-quote`. Dosya: `src/content/pages/about.yaml`
@@ -170,7 +170,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - The people behind {{holding}}: bölüm `people`. Dosya: `src/content/pages/leadership.yaml`
 - Supervisory board committees: bölüm `committees`. Dosya: `src/content/pages/leadership.yaml`
 - chair-quote: bölüm `chair-quote`. Dosya: `src/content/pages/leadership.yaml`
-- Your line to the press office: bölüm `press-contacts`. Dosya: `src/content/pages/news.yaml`
+- A direct line to the press office: bölüm `press-contacts`. Dosya: `src/content/pages/news.yaml`
 - Media kit: bölüm `media-kit`. Dosya: `src/content/pages/news.yaml`
 - Four circles, one standard: bölüm `circles`. Dosya: `src/content/pages/partners.yaml`
 - Who works with us: bölüm `wall`. Dosya: `src/content/pages/partners.yaml`
@@ -188,7 +188,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Where we stand today: bölüm `kpis`. Dosya: `src/content/pages/responsibility.yaml`
 - Passing on knowledge, opening doors: bölüm `community`. Dosya: `src/content/pages/responsibility.yaml`
 - Our ESG targets for 2027: bölüm `targets`. Dosya: `src/content/pages/responsibility.yaml`
-- The share in brief: bölüm `share-facts`. Dosya: `src/content/pages/shareholders.yaml`
+- Our shares in brief: bölüm `share-facts`. Dosya: `src/content/pages/shareholders.yaml`
 - Who owns {{holding}}: bölüm `structure`. Dosya: `src/content/pages/shareholders.yaml`
 - Rights and rules for owners: bölüm `rights`. Dosya: `src/content/pages/shareholders.yaml`
 - Voting results of the 2026 general meeting: bölüm `agm-results`. Dosya: `src/content/pages/shareholders.yaml`
@@ -214,27 +214,27 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Yatırım Yöneticisi: kaydın tamamı. Dosya: `src/content/jobs/investment-manager.yaml`
 - Yatırımcı İlişkileri Yöneticisi: kaydın tamamı. Dosya: `src/content/jobs/investor-relations-manager.yaml`
 - Portföy Operasyonları Lideri: kaydın tamamı. Dosya: `src/content/jobs/portfolio-operations-lead.yaml`
-- Kıdemli Yazılım Analisti: kaydın tamamı. Dosya: `src/content/jobs/senior-analyst-software.yaml`
-- Finans Ekibinde Çalışan Öğrenci: kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
-- Sermaye Piyasaları Günü 2026'da uzun soluklu Strateji 2030 sunuldu: kaydın tamamı. Dosya: `src/content/news/capital-markets-day-2026.yaml`
+- Kıdemli Yatırım Analisti (Yazılım): kaydın tamamı. Dosya: `src/content/jobs/senior-analyst-software.yaml`
+- Finans Ekibinde Yarı Zamanlı Öğrenci Çalışan: kaydın tamamı. Dosya: `src/content/jobs/working-student-finance.yaml`
+- 2026 sermaye piyasaları gününde uzun soluklu Strateji 2030 sunuldu: kaydın tamamı. Dosya: `src/content/news/capital-markets-day-2026.yaml`
 - {{corecore}}, SDK'sını MIT lisansıyla yayımladı: kaydın tamamı. Dosya: `src/content/news/corecore-open-source.yaml`
 - İlk ESG raporu, sürdürülebilir yazılımın gerçek bedelini ortaya koyuyor: kaydın tamamı. Dosya: `src/content/news/esg-report-2025-published.yaml`
 - 2026 ara dönem raporu, kendi temposunda büyüyen bir portföy gösteriyor: kaydın tamamı. Dosya: `src/content/news/half-year-2026.yaml`
-- {{holding}}, {{idpass}}'e yatırım yaparak portföyünün kapısını güvenceye alıyor: kaydın tamamı. Dosya: `src/content/news/idpass-investment.yaml`
+- {{holding}}, {{idpass}} şirketine yatırım yaparak portföyünün kapısını güvenceye alıyor: kaydın tamamı. Dosya: `src/content/news/idpass-investment.yaml`
 - {{holding}}, İstanbul Levent'te ofis açtı: kaydın tamamı. Dosya: `src/content/news/istanbul-office.yaml`
-- Her şey nasıl başladı: bölüm `intro`. Dosya: `src/content/pages/about.yaml`
-- İki yılda büyüyenler: bölüm `numbers`. Dosya: `src/content/pages/about.yaml`
+- Her şey nasıl başladı?: bölüm `intro`. Dosya: `src/content/pages/about.yaml`
+- İki yılda neler büyüdü?: bölüm `numbers`. Dosya: `src/content/pages/about.yaml`
 - 2024'ten bugüne yolumuz: bölüm `history`. Dosya: `src/content/pages/about.yaml`
 - Üç şehir, tek ekip: bölüm `offices`. Dosya: `src/content/pages/about.yaml`
 - ceo-quote: bölüm `ceo-quote`. Dosya: `src/content/pages/about.yaml`
-- Neler arıyoruz: bölüm `criteria`. Dosya: `src/content/pages/approach.yaml`
+- Neler arıyoruz?: bölüm `criteria`. Dosya: `src/content/pages/approach.yaml`
 - İlk görüşmeden ortaklığa: bölüm `process`. Dosya: `src/content/pages/approach.yaml`
 - cio-quote: bölüm `cio-quote`. Dosya: `src/content/pages/approach.yaml`
 - Kuruculardan gelen sorular: bölüm `founder-faq`. Dosya: `src/content/pages/approach.yaml`
 - 2026 ve 2027 finansal takvimi: bölüm `events`. Dosya: `src/content/pages/calendar.yaml`
 - Sessiz dönemler ve takvim kayıtları: bölüm `notes`. Dosya: `src/content/pages/calendar.yaml`
 - Finansal takvim hakkında sorular: bölüm `questions`. Dosya: `src/content/pages/calendar.yaml`
-- Neler sunuyoruz: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
+- Neler sunuyoruz?: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
 - Ekipten sesler: bölüm `voices`. Dosya: `src/content/pages/careers.yaml`
 - Ofislerimiz: bölüm `offices`. Dosya: `src/content/pages/contact.yaml`
 - Doğrudan iletişim: bölüm `direct`. Dosya: `src/content/pages/contact.yaml`
@@ -267,7 +267,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Bir bakışta temel rakamlar: bölüm `key-figures`. Dosya: `src/content/pages/investors.yaml`
 - Yaklaşan tarihler: bölüm `next-dates`. Dosya: `src/content/pages/investors.yaml`
 - cfo-quote: bölüm `cfo-quote`. Dosya: `src/content/pages/investors.yaml`
-- {{holding}}'nın arkasındaki insanlar: bölüm `people`. Dosya: `src/content/pages/leadership.yaml`
+- {{holding}} şirketinin arkasındaki insanlar: bölüm `people`. Dosya: `src/content/pages/leadership.yaml`
 - Denetim kurulunun komiteleri: bölüm `committees`. Dosya: `src/content/pages/leadership.yaml`
 - chair-quote: bölüm `chair-quote`. Dosya: `src/content/pages/leadership.yaml`
 - Basın ofisine doğrudan ulaşın: bölüm `press-contacts`. Dosya: `src/content/pages/news.yaml`
@@ -276,27 +276,27 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Bizimle çalışanlar: bölüm `wall`. Dosya: `src/content/pages/partners.yaml`
 - cio-quote: bölüm `cio-quote`. Dosya: `src/content/pages/partners.yaml`
 - İki şirket yan yana: bölüm `compare`. Dosya: `src/content/pages/portfolio.yaml`
-- Taahhüt edilen sermaye nereye gidiyor: bölüm `capital`. Dosya: `src/content/pages/portfolio.yaml`
+- Taahhüt edilen sermaye nereye gidiyor?: bölüm `capital`. Dosya: `src/content/pages/portfolio.yaml`
 - Şirketlerden sesler: bölüm `voices`. Dosya: `src/content/pages/portfolio.yaml`
 - Bizimle birlikte yatırım yapanlar: bölüm `coinvestors`. Dosya: `src/content/pages/portfolio.yaml`
 - 2026 sermaye piyasaları günü: bölüm `capital-markets-day`. Dosya: `src/content/pages/presentations.yaml`
 - Kayıtlar ve yasal uyarılar: bölüm `notes`. Dosya: `src/content/pages/presentations.yaml`
 - Bir sonraki sermaye piyasaları gününde yerinizi alın: bölüm `cta`. Dosya: `src/content/pages/presentations.yaml`
 - Veri sorumlusu: bölüm `controller`. Dosya: `src/content/pages/privacy.yaml`
-- Nasıl raporluyoruz: bölüm `principles`. Dosya: `src/content/pages/reports.yaml`
+- Nasıl raporluyoruz?: bölüm `principles`. Dosya: `src/content/pages/reports.yaml`
 - Raporlarımız hakkında sık sorulan sorular: bölüm `questions`. Dosya: `src/content/pages/reports.yaml`
-- Bugün nerede duruyoruz: bölüm `kpis`. Dosya: `src/content/pages/responsibility.yaml`
+- Bugün nerede duruyoruz?: bölüm `kpis`. Dosya: `src/content/pages/responsibility.yaml`
 - Bilgiyi aktarmak, kapıları açmak: bölüm `community`. Dosya: `src/content/pages/responsibility.yaml`
 - 2027'ye kadar ESG hedeflerimiz: bölüm `targets`. Dosya: `src/content/pages/responsibility.yaml`
-- Bir bakışta pay: bölüm `share-facts`. Dosya: `src/content/pages/shareholders.yaml`
-- {{holding}} kimlere ait: bölüm `structure`. Dosya: `src/content/pages/shareholders.yaml`
+- Bir bakışta payımız: bölüm `share-facts`. Dosya: `src/content/pages/shareholders.yaml`
+- {{holding}} kimlere ait?: bölüm `structure`. Dosya: `src/content/pages/shareholders.yaml`
 - Pay sahiplerinin hakları ve kuralları: bölüm `rights`. Dosya: `src/content/pages/shareholders.yaml`
 - 2026 genel kurulu oylama sonuçları: bölüm `agm-results`. Dosya: `src/content/pages/shareholders.yaml`
 - Pay sahiplerinden sık gelen sorular: bölüm `questions`. Dosya: `src/content/pages/shareholders.yaml`
 - Menkul kıymet teklifi değildir: bölüm `no-offer`. Dosya: `src/content/pages/terms.yaml`
-- Bu somut olarak ne demek: bölüm `functions`. Dosya: `src/content/pages/value_creation.yaml`
+- Bu somut olarak ne demek?: bölüm `functions`. Dosya: `src/content/pages/value_creation.yaml`
 - Rakamlarla destek: bölüm `numbers`. Dosya: `src/content/pages/value_creation.yaml`
-- Şirketler ne diyor: bölüm `voices`. Dosya: `src/content/pages/value_creation.yaml`
+- Şirketler ne diyor?: bölüm `voices`. Dosya: `src/content/pages/value_creation.yaml`
 - Yatırımdan sonraki ilk 100 gün: bölüm `first-100`. Dosya: `src/content/pages/value_creation.yaml`
 - corecore: kaydın tamamı. Dosya: `src/content/portfolio/corecore.yaml`
 - idp pass: kaydın tamamı. Dosya: `src/content/portfolio/idp-pass.yaml`

@@ -56,7 +56,7 @@ translations:
   de-DE:
     status: published
     title: Eine Holding, die in Jahrzehnten denkt
-    summary: "{{holding}} ist eine unabhängige Aktiengesellschaft aus Frankfurt am Main. Wir beteiligen uns an offener europäischer Software und bleiben, solange sie wächst."
+    summary: "{{holding}} ist eine unabhängige Aktiengesellschaft aus Frankfurt am Main. Wir beteiligen uns an Unternehmen, die europäische Open-Source-Software bauen, und bleiben, solange sie wachsen."
     texts:
       intro:
         title: Wie alles begann
@@ -64,16 +64,16 @@ translations:
         md: |
           Im Frühjahr 2024 saßen Helena Vossberg, Murat Karaaslan und Charlotte Ainsworth an einem Frankfurter Küchentisch und zählten nach. Zusammen hatten sie Software gebaut, betrieben, verkauft und mehr als einmal zusehen müssen, wie ein gutes Produkt zerrieben wurde, weil ein Fonds auslief. Die Frage des Abends war einfach und unbequem: Wie sähe ein Eigentümer aus, der bleibt?
 
-          Die Antwort ist {{company}}. Eine nicht börsennotierte Aktiengesellschaft mit Namensaktien, gehalten von den Gründern, von Family Offices und von Mitarbeitenden. Es gibt keine Fondslaufzeit, die uns zum Verkauf drängt, und keinen Quartalsdruck, der Entscheidungen verkürzt. Unser Horizont beginnt bei zwölf Jahren und endet dort, wo ein Unternehmen nicht mehr besser wird.
+          Die Antwort ist {{company}}. Eine nicht börsennotierte Aktiengesellschaft mit Namensaktien, gehalten vom Gründungsteam, von Family Offices und von Mitarbeitenden. Es gibt keine Fondslaufzeit, die uns zum Verkauf drängt, und keinen Quartalsdruck, der Entscheidungen verkürzt. Unser Horizont beginnt bei zwölf Jahren und endet dort, wo ein Unternehmen nicht mehr besser wird.
 
-          Heute gehören zwei Unternehmen zur Holding. [{{corecore}}](/~portfolio/corecore) baut ein offenes SaaS-Fundament auf Frappe, [{{idpass}}](/~portfolio/idp-pass) sorgt dafür, dass nur hereinkommt, wer hereinkommen darf. Was als Gespräch zu dritt begann, beschäftigt inzwischen 64 Menschen in Frankfurt, Istanbul und London.
+          Heute gehören zwei Unternehmen zur Holding. [{{corecore}}](/~portfolio/corecore) baut ein offenes SaaS-Fundament auf Frappe, [{{idpass}}](/~portfolio/idp-pass) sorgt dafür, dass nur hereinkommt, wer hereinkommen darf. Was als Gespräch zu dritt begann, ist heute eine Holding mit Büros in Frankfurt, Istanbul und London. In ihren Portfoliounternehmen arbeiten 64 Menschen.
       numbers:
         title: Was in zwei Jahren gewachsen ist
         text: Wenige Zahlen, aber jede steht für eine Entscheidung, die wir gern wieder treffen würden.
         note: Stand 30. September 2026, ungeprüft.
       num-capital:
         title: zugesagtes Kapital
-        text: von Gründern, Family Offices und Mitarbeitenden
+        text: vom Gründungsteam, von Family Offices und Mitarbeitenden
       num-deployed:
         title: investiert
         text: in zwei Unternehmen mit gemeinsamer Idee
@@ -85,13 +85,13 @@ translations:
         text: Frankfurt am Main, Istanbul und London
       history:
         title: Unser Weg seit 2024
-        text: Keine Erfolgsgeschichte im Zeitraffer, sondern eine Reihe bedachter Schritte, jeder auf dem vorigen gebaut.
+        text: Keine Erfolgsgeschichte im Zeitraffer, sondern eine Reihe bedachter Schritte, jeder auf dem vorigen aufgebaut.
       tl-founding:
         title: Gründung in Frankfurt am Main
         text: "{{company}} wird ins Handelsregister eingetragen. Das erste Büro ist ein Konferenzraum zur Untermiete, das erste Möbelstück ein Whiteboard."
       tl-first-close:
         title: Die ersten 30 Mio. Euro
-        text: Gründer und zwei Family Offices sagen Kapital zu, ohne Laufzeit und ohne Ausstiegsklausel. Damit ist der Grundstein gelegt.
+        text: Das Gründungsteam und zwei Family Offices sagen Kapital zu, ohne Laufzeit und ohne Ausstiegsklausel. Damit ist der Grundstein gelegt.
       tl-corecore:
         title: Beteiligung an {{corecore}}
         text: Wir übernehmen 62 Prozent und sagen 14,5 Mio. Euro zu. Das Geld fließt in Produkt, Team und den ersten Markt.
@@ -106,10 +106,10 @@ translations:
         text: Fünf weitere Co-Investoren steigen ein. Erstmals können auch Mitarbeitende der Portfoliounternehmen Aktien zeichnen.
       tl-istanbul:
         title: Büro in Istanbul-Levent
-        text: Ein eigenes Team bringt die Portfoliounternehmen näher an Kundinnen, Partner und Talente in der Türkei.
+        text: Ein eigenes Team bringt die Portfoliounternehmen näher an Kundinnen und Kunden, Partner und Talente in der Türkei.
       tl-idpass:
         title: Beteiligung an {{idpass}}
-        text: Wir übernehmen 51 Prozent und sagen 7 Mio. Euro zu. Seitdem schützt eine Schwester die Tür der anderen.
+        text: Wir übernehmen 51 Prozent und sagen 7 Mio. Euro zu. Künftig soll eine Schwester die Tür der anderen schützen.
       values:
         title: Woran Sie uns erkennen
         text: Werte stehen schnell an einer Wand. Diese fünf erkennen Sie an dem, was wir tun, wenn es unbequem wird.
@@ -127,10 +127,10 @@ translations:
         text: Guter Code, saubere Verträge, ehrliche Buchhaltung. Wir schätzen Arbeit, die man prüfen kann und die der Prüfung standhält.
       value-care:
         title: Sorgfalt mit fremden Daten
-        text: Wer Software für Unternehmen baut, verwaltet das Vertrauen anderer. Wir behandeln es wie eine Leihgabe, nicht wie ein Rohstoff.
+        text: Wer Software für Unternehmen baut, verwaltet das Vertrauen anderer. Wir behandeln es wie eine Leihgabe, nicht wie einen Rohstoff.
       offices:
         title: Drei Städte, ein Team
-        text: Kurze Wege zu unseren Unternehmen, zu ihren Kundinnen und zu den Menschen, die sie finanzieren.
+        text: Kurze Wege zu unseren Unternehmen, zu ihren Kundinnen und Kunden und zu den Menschen, die sie finanzieren.
       office-frankfurt:
         title: Frankfurt am Main
         md: |
@@ -142,11 +142,11 @@ translations:
       office-istanbul:
         title: Istanbul
         md: |
-          Örnek Caddesi 1, 34330 Levent, İstanbul
+          Örnek Caddesi 1, 34330 Levent, Istanbul
 
           Telefon +90 212 123 45 67
 
-          Hier arbeitet das Team für Portfolioentwicklung, nur wenige Minuten von den Kundinnen und Partnern entfernt, für die {{corecore}} HRMS TR baut.
+          Hier arbeitet das Team für Portfolioentwicklung, nur wenige Minuten von Kundinnen und Kunden sowie Partnern entfernt, für die {{corecore}} HRMS TR baut.
       office-london:
         title: London
         md: |
@@ -154,7 +154,7 @@ translations:
 
           Telefon +44 20 7946 0000
 
-          Unser Fenster zu den internationalen Kapitalmärkten und zu Kundinnen, die ihre Verträge lieber auf Englisch lesen.
+          Unser Fenster zu den internationalen Kapitalmärkten und zu Kundinnen und Kunden, die ihre Verträge lieber auf Englisch lesen.
       more:
         title: Mehr über die Holding
         text: Wer uns führt, nach welchen Regeln wir arbeiten und wofür wir Verantwortung übernehmen.
@@ -165,14 +165,14 @@ translations:
       card-governance:
         title: Unternehmensführung
         text: Zwei Organe, klare Zuständigkeiten und eine freiwillige Orientierung am Deutschen Corporate Governance Kodex.
-        cta: Zur Governance
+        cta: Zur Unternehmensführung
       card-responsibility:
         title: Verantwortung
         text: Wie wir über Klima, Menschen und gute Führung denken und woran Sie uns messen können.
         cta: Zur Verantwortung
       ceo-quote:
         label: Stimme der Vorstandsvorsitzenden
-        quote: Ich werde oft gefragt, wann wir verkaufen. Meine ehrliche Antwort lautet, dass wir die Frage falsch herum stellen. Wir fragen jedes Jahr, ob wir noch der beste Eigentümer sind, und solange die Antwort Ja heißt, bleiben wir.
+        quote: Ich werde oft gefragt, wann wir verkaufen. Meine ehrliche Antwort lautet, dass die Frage falsch herum gestellt ist. Wir fragen jedes Jahr, ob wir noch der beste Eigentümer sind, und solange die Antwort Ja heißt, bleiben wir.
         role: Vorstandsvorsitzende, {{holding}}
       cta:
         title: Lernen Sie uns persönlich kennen
@@ -187,13 +187,13 @@ translations:
         title: How it all began
         lead: It did not begin with a business plan. It began with a grievance. Too much good software had failed because its backers lost patience after three years.
         md: |
-          In the spring of 2024, Helena Vossberg, Murat Karaaslan and Charlotte Ainsworth sat around a kitchen table in Frankfurt and took stock. Between them they had built software, run it, sold it, and more than once watched a fine product ground down because a fund was nearing the end of its life. The question that evening was simple and uncomfortable: what would an owner look like who stays?
+          In the spring of 2024, Helena Vossberg, Murat Karaaslan and Charlotte Ainsworth sat around a kitchen table in Frankfurt and took stock. Between them they had built software, run it, sold it, and more than once watched a fine product ground down because a fund was nearing the end of its life. The question that evening was simple and uncomfortable: what would an owner who stays look like?
 
           The answer is {{company}}. An unlisted German stock corporation with registered shares, held by its founders, by family offices and by employees. No fund term pushes us to sell, and no quarterly pressure cuts our decisions short. Our horizon starts at twelve years and ends only where a company stops getting better.
 
-          Today the holding owns two companies. [{{corecore}}](/~portfolio/corecore) builds an open SaaS foundation on Frappe, and [{{idpass}}](/~portfolio/idp-pass) makes sure that only those who should come in, do. What started as a conversation between three people now employs 64 across Frankfurt, Istanbul and London.
+          Today the holding owns two companies. [{{corecore}}](/~portfolio/corecore) builds an open SaaS foundation on Frappe, and [{{idpass}}](/~portfolio/idp-pass) makes sure that only those who should come in, do. What started as a conversation between three people is now a holding company with offices in Frankfurt, Istanbul and London, and 64 people work across its portfolio companies.
       numbers:
-        title: What two years have grown
+        title: What two years have built
         text: Only a few figures, but each stands for a decision we would gladly make again.
         note: As at 30 September 2026, unaudited.
       num-capital:
@@ -219,7 +219,7 @@ translations:
         text: The founders and two family offices commit capital with no fund term and no exit clause. The cornerstone is laid.
       tl-corecore:
         title: Investment in {{corecore}}
-        text: We acquire 62 per cent and commit EUR 14.5 million. The money goes into product, people and a first market.
+        text: We acquire 62 per cent and commit €14.5 million. The money goes into product, people and a first market.
       tl-open:
         title: "{{corecore}} goes open source"
         text: The SDK is released under the MIT licence. Since then every line has been public, auditable and open to change.
@@ -234,7 +234,7 @@ translations:
         text: A dedicated team brings the portfolio companies closer to customers, partners and talent in Türkiye.
       tl-idpass:
         title: Investment in {{idpass}}
-        text: We acquire 51 per cent and commit EUR 7 million. Since then, one sister has guarded the other's front door.
+        text: We acquire 51 per cent and commit €7 million. Since then, one sister has guarded the other's front door.
       values:
         title: How you will recognise us
         text: Values are easy to paint on a wall. You will recognise these five by what we do when things get uncomfortable.
@@ -255,7 +255,7 @@ translations:
         text: Whoever builds software for businesses holds other people's trust. We treat it as something on loan, never as raw material.
       offices:
         title: Three cities, one team
-        text: Short distances to our companies, to their customers and to the people who finance them.
+        text: Close to our companies, to their customers and to the people who finance them.
       office-frankfurt:
         title: Frankfurt am Main
         md: |
@@ -301,25 +301,25 @@ translations:
         role: Chief Executive Officer, {{holding}}
       cta:
         title: Get to know us in person
-        text: A coffee in Frankfurt, a glass of çay in Levent or a call to London. We look forward to hearing from you.
+        text: A coffee in Frankfurt, a glass of Turkish tea in Levent or a call to London. We look forward to hearing from you.
         button: Get in touch
   tr-TR:
     status: published
-    title: On yıllarla düşünen bir holding
-    summary: "{{holding}}, Frankfurt am Main merkezli bağımsız bir anonim şirkettir. Açık Avrupa yazılımına yatırım yapar, şirket büyüdükçe yanında kalırız."
+    title: Onlarca yıl ileriyi düşünen bir holding
+    summary: "{{holding}} olarak Frankfurt am Main merkezli bağımsız bir anonim şirketiz. Avrupa'daki açık yazılım şirketlerine yatırım yapar, onlar büyüdükçe yanlarında kalırız."
     texts:
       intro:
-        title: Her şey nasıl başladı
+        title: Her şey nasıl başladı?
         lead: Başlangıçta bir iş planı yoktu, bir dert vardı. Pek çok iyi yazılım, üç yıl sonra sabrı tükenen yatırımcılar yüzünden yarı yolda kalmıştı.
         md: |
-          2024 baharında Helena Vossberg, Murat Karaaslan ve Charlotte Ainsworth, Frankfurt'ta bir mutfak masasının başında hesap yaptılar. Üçü de yazılım geliştirmiş, işletmiş, satmıştı. Bir fonun vadesi doldu diye iyi bir ürünün öğütülüp gidişini de birden fazla kez izlemişlerdi. O akşamın sorusu basit ama rahatsız ediciydi: Kalıcı olan bir sahip nasıl görünürdü?
+          2024 baharında Helena Vossberg, Murat Karaaslan ve Charlotte Ainsworth, Frankfurt'ta bir mutfak masasının başında hesap yaptılar. Üçü de yazılım geliştirmiş, işletmiş, satmıştı. Bir fonun vadesi doldu diye iyi bir ürünün öğütülüp gidişini de birden fazla kez izlemişlerdi. O akşamın sorusu basit ama rahatsız ediciydi: Kalıcı bir sahip nasıl olurdu?
 
           Cevabın adı {{company}}. Borsada işlem görmeyen, nama yazılı paylara sahip bir Alman anonim şirketi. Paylar kurucularda, aile ofislerinde ve çalışanlarda. Bizi satışa zorlayan bir fon vadesi de, kararlarımızı kısaltan bir çeyrek baskısı da yok. Ufkumuz on iki yılda başlar ve ancak bir şirket gelişmeyi bıraktığında biter.
 
-          Bugün holdingin çatısı altında iki şirket var. [{{corecore}}](/~portfolio/corecore), Frappe üzerinde açık bir SaaS temeli inşa ediyor. [{{idpass}}](/~portfolio/idp-pass) ise yalnızca girmesi gerekenlerin içeri girmesini sağlıyor. Üç kişilik bir sohbetle başlayan yolculuk, bugün Frankfurt, İstanbul ve Londra'da 64 kişiye iş veriyor.
+          Bugün holdingin çatısı altında iki şirket var. [{{corecore}}](/~portfolio/corecore), Frappe üzerinde açık bir SaaS temeli inşa ediyor. [{{idpass}}](/~portfolio/idp-pass) ise yalnızca girmesi gerekenlerin içeri girmesini sağlıyor. Üç kişilik bir sohbetle başlayan yolculuk, bugün Frankfurt, İstanbul ve Londra'da ofisleri olan bir holdinge dönüştü. Portföy şirketlerimizde 64 kişi çalışıyor.
       numbers:
-        title: İki yılda büyüyenler
-        text: Az sayıda rakam, ama her biri yeniden vermekten memnuniyet duyacağımız bir kararı temsil ediyor.
+        title: İki yılda neler büyüdü?
+        text: Az sayıda rakam. Ama her birinin arkasında, yeniden vermekten çekinmeyeceğimiz bir karar var.
         note: 30 Eylül 2026 itibarıyla, denetlenmemiş veriler.
       num-capital:
         title: taahhüt edilen sermaye
@@ -335,16 +335,16 @@ translations:
         text: Frankfurt am Main, İstanbul ve Londra
       history:
         title: 2024'ten bugüne yolumuz
-        text: Hızlandırılmış bir başarı öyküsü değil, her biri bir öncekinin üzerine kurulan düşünülmüş adımlar.
+        text: Hızlandırılmış bir başarı öyküsü değil, her biri bir öncekinin üzerine düşünülerek atılmış adımlar.
       tl-founding:
-        title: Frankfurt am Main'da kuruluş
+        title: Frankfurt am Main'de kuruluş
         text: "{{company}} ticaret siciline kaydedilir. İlk ofis kiralık bir toplantı odası, ilk mobilya ise bir beyaz tahtadır."
       tl-first-close:
-        title: İlk 30 milyon Euro
+        title: İlk 30 milyon avro
         text: Kurucular ve iki aile ofisi, vadesiz ve çıkış maddesiz sermaye taahhüt eder. Temel taşı böylece konur.
       tl-corecore:
-        title: "{{corecore}}'a yatırım"
-        text: Yüzde 62 pay alır, 14,5 milyon Euro taahhüt ederiz. Para ürüne, ekibe ve ilk pazara akar.
+        title: "{{corecore}} şirketine yatırım"
+        text: Yüzde 62 pay alır, 14,5 milyon avro taahhüt ederiz. Para ürüne, ekibe ve ilk pazara akar.
       tl-open:
         title: "{{corecore}} açık kaynak oluyor"
         text: SDK, MIT lisansıyla yayımlanır. O günden beri her satır herkesin okuyabileceği, denetleyebileceği ve değiştirebileceği durumdadır.
@@ -352,16 +352,16 @@ translations:
         title: Londra'da bir masa
         text: City'deki küçük bir ekip, yatırımcılarla ve İngilizce konuşan müşterilerle ilişkilerimizi yürütür.
       tl-capital:
-        title: Taahhütler 48 milyon Euro'ya ulaşıyor
-        text: Beş yeni ortak yatırımcı katılır. Portföy şirketlerinin çalışanları da ilk kez pay alabilir hale gelir.
+        title: Taahhütler 48 milyon avroya ulaşıyor
+        text: Beş yeni ortak yatırımcı katılır. Portföy şirketlerinin çalışanları da ilk kez pay alabilir hâle gelir.
       tl-istanbul:
         title: Levent'te İstanbul ofisi
         text: Kendi ekibimiz, portföy şirketlerini Türkiye'deki müşterilere, iş ortaklarına ve yeteneklere yaklaştırır.
       tl-idpass:
-        title: "{{idpass}}'e yatırım"
-        text: Yüzde 51 pay alır, 7 milyon Euro taahhüt ederiz. O günden beri kardeşlerden biri ötekinin kapısını bekliyor.
+        title: "{{idpass}} şirketine yatırım"
+        text: Yüzde 51 pay alır, 7 milyon avro taahhüt ederiz. O günden beri kardeşlerden biri ötekinin kapısını bekliyor.
       values:
-        title: Bizi nereden tanırsınız
+        title: Bizi tanıtan değerler
         text: Değerleri duvara yazmak kolaydır. Bu beşini, işler zorlaştığında ne yaptığımıza bakarak tanırsınız.
       value-people:
         title: Önce insanlar, sonra rakamlar
@@ -380,7 +380,7 @@ translations:
         text: Şirketler için yazılım geliştiren, başkalarının güvenini emanet alır. Biz bu güvene ham madde gibi değil, emanet gibi davranırız.
       offices:
         title: Üç şehir, tek ekip
-        text: Şirketlerimize, onların müşterilerine ve onları finanse eden insanlara kısa mesafeler.
+        text: Şirketlerimize, onların müşterilerine ve onları finanse eden insanlara hep yakınız.
       office-frankfurt:
         title: Frankfurt am Main
         md: |
@@ -396,7 +396,7 @@ translations:
 
           Telefon +90 212 123 45 67
 
-          Portföy geliştirme ekibimizin evi. {{corecore}}'un HRMS TR'yi geliştirdiği müşterilere ve iş ortaklarına yalnızca birkaç dakika uzaklıkta.
+          Portföy geliştirme ekibimizin evi. {{corecore}} ekibinin HRMS TR'yi birlikte geliştirdiği müşterilere ve iş ortaklarına yalnızca birkaç dakika uzaklıkta.
       office-london:
         title: Londra
         md: |
@@ -406,20 +406,20 @@ translations:
 
           Uluslararası sermaye piyasalarına ve sözleşmelerini İngilizce okumayı tercih eden müşterilere açılan penceremiz.
       more:
-        title: Holding hakkında daha fazlası
+        title: Yönetim, kurallar ve sorumluluk
         text: Bizi kimlerin yönettiği, hangi kurallarla çalıştığımız ve neyin sorumluluğunu üstlendiğimiz.
       card-leadership:
-        title: Yönetim ve denetim kurulu
-        text: "{{holding}}'yı yöneten ve denetleyen insanlar, geçmişleri ve görevleriyle."
-        cta: Yönetimi tanıyın
+        title: İcra ve denetim kurulu
+        text: "{{holding}} şirketini yöneten ve denetleyen insanlar, geçmişleri ve görevleriyle."
+        cta: Yönetimle tanış
       card-governance:
         title: Kurumsal yönetim
         text: İki kurul, açık sorumluluklar ve Alman Kurumsal Yönetim Kodu'na gönüllü bağlılık.
-        cta: Kurumsal yönetime gidin
+        cta: Kurumsal yönetimi inceleyin
       card-responsibility:
         title: Sorumluluk
         text: İklim, insan ve iyi yönetim hakkında nasıl düşündüğümüz ve bizi neyle ölçebileceğiniz.
-        cta: Sorumluluğa gidin
+        cta: Sorumluluk ilkelerimizi okuyun
       ceo-quote:
         label: İcra kurulu başkanından
         quote: Bana sık sık ne zaman satacağımız soruluyor. Dürüst cevabım, sorunun ters sorulduğu. Biz her yıl hâlâ en iyi sahip olup olmadığımızı sorarız. Cevap evet olduğu sürece kalırız.

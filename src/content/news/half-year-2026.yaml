@@ -10,7 +10,7 @@ translations:
     status: published
     title: Halbjahresbericht 2026 zeigt ein Portfolio, das in Ruhe wächst
     slug: halbjahresbericht-2026-veroeffentlicht
-    summary: "{{holding}} legt den Halbjahresbericht 2026 vor. Er zeigt, wie {{corecore}} sein Fundament ausbaut, und erklärt, warum der Bericht noch keine Umsätze zeigt."
+    summary: "{{holding}} legt den Halbjahresbericht 2026 vor. Er zeigt, wie {{corecore}} sein Fundament ausbaut, und erklärt, warum er noch keine Umsätze ausweist."
     location: Frankfurt am Main
     body: |
       **Frankfurt am Main, 28. August 2026.** {{holding}} hat heute ihren Halbjahresbericht 2026 veröffentlicht. Er umfasst die ersten sechs Monate des Jahres bis zum 30. Juni 2026 und ist ungeprüft. Wer Rekordzahlen erwartet, wird enttäuscht. Wer wissen will, wie ein Softwareunternehmen Stein auf Stein gesetzt wird, findet darin eine ehrliche Baustellenbesichtigung.
@@ -25,7 +25,7 @@ translations:
 
       Den vollständigen [Halbjahresbericht 2026](/~reports/half-year-report-2026) finden Sie im Bereich für Investoren. Fragen beantwortet unser Team für Investor Relations unter {{ir_email}}.
 
-      ## Über AtonotA
+      ## Über {{holding}}
 
       {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und einem Büro in London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehört {{corecore}}.
   en-GB:
@@ -39,7 +39,7 @@ translations:
 
       At its centre is {{corecore}}. During the first half the company continued work on its open SDK built on Frappe. Each tenant receives its own Frappe site with its own database, running on Hetzner servers in Germany. At the same time the team is working on HRMS TR, the first application on that foundation. Its first building block is the leave request with an approval flow. {{corecore}} is not yet live and accepts neither sign-ups nor payments. The report therefore deliberately shows no revenue yet.
 
-      In June, capital committed to the holding rose from EUR 30 million to EUR 48 million. Five more co-investors joined, and for the first time employees of the portfolio companies were able to subscribe for shares. Of the EUR 14.5 million committed to {{corecore}}, the largest share went, as agreed, into the product, followed by team and market entry. The holding continues to carry its stake in {{corecore}} at cost. It will revalue the stake only when reliable market data are available.
+      In June, capital committed to the holding rose from €30 million to €48 million. Five more co-investors joined, and for the first time employees of the portfolio companies were able to subscribe for shares. Of the €14.5 million committed to {{corecore}}, the largest share went, as agreed, into the product, followed by team and market entry. The holding continues to carry its stake in {{corecore}} at cost. It will revalue the stake only when reliable market data are available.
 
       > "To us, a half-year report is not a school report but a builder's diary. We write down what is finished, what is still missing and where we were wrong. That last part is often the most valuable to investors." Charlotte Ainsworth, Chief Financial Officer of {{holding}}
 
@@ -54,14 +54,14 @@ translations:
     status: published
     title: 2026 ara dönem raporu, kendi temposunda büyüyen bir portföy gösteriyor
     slug: 2026-ara-donem-raporu-yayimlandi
-    summary: "{{holding}}, 2026 ara dönem raporunu yayımladı. Rapor, {{corecore}}'un temelini nasıl güçlendirdiğini ve neden henüz gelir göstermediğini anlatıyor."
+    summary: "{{holding}}, 2026 ara dönem raporunu yayımladı. Rapor, {{corecore}} şirketinin temelini nasıl güçlendirdiğini ve neden henüz gelir göstermediğini anlatıyor."
     location: Frankfurt am Main
     body: |
       **Frankfurt am Main, 28 Ağustos 2026.** {{holding}}, 2026 ara dönem raporunu bugün yayımladı. Rapor, yılın 30 Haziran 2026'ya kadar olan ilk altı ayını kapsıyor ve bağımsız denetimden geçmedi. Rekor rakamlar bekleyen okur hayal kırıklığına uğrayabilir. Bir yazılım şirketinin taş üstüne taş konarak nasıl kurulduğunu merak eden okur ise raporda dürüst bir şantiye gezisi bulacak.
 
-      Raporun merkezinde {{corecore}} var. Şirket ilk yarıda Frappe tabanlı açık SDK'sı üzerinde çalışmayı sürdürdü. SDK, geliştiricilerin kendi yazılımlarını kurmak için kullandığı bir araç takımıdır. Her müşteri kendi Frappe sitesini ve kendi veritabanını alıyor. Bu siteler Almanya'daki Hetzner sunucularında çalışıyor. Ekip aynı zamanda bu temel üzerindeki ilk uygulama HRMS TR'yi geliştiriyor. HRMS TR'nin ilk parçası, onay akışıyla birlikte izin talebi. {{corecore}} henüz canlıda değil. Bu yüzden ne kayıt ne de ödeme alıyor. Rapor da bilinçli olarak henüz gelir göstermiyor.
+      Raporun merkezinde {{corecore}} var. Şirket yılın ilk yarısında Frappe tabanlı açık SDK'sı üzerinde çalışmayı sürdürdü. SDK, geliştiricilerin kendi yazılımlarını kurmak için kullandığı bir araç takımıdır. Her müşteri kendi Frappe sitesini ve kendi veritabanını alıyor. Bu siteler Almanya'daki Hetzner sunucularında çalışıyor. Ekip aynı zamanda bu temel üzerindeki ilk uygulama HRMS TR'yi geliştiriyor. HRMS TR'nin ilk parçası, onay akışıyla birlikte izin talebi. {{corecore}} henüz canlıda değil. Bu yüzden ne kayıt ne de ödeme alıyor. Rapor da bilinçli olarak henüz gelir göstermiyor.
 
-      Haziranda holdinge taahhüt edilen sermaye 30 milyon Euro'dan 48 milyon Euro'ya yükseldi. Beş yeni ortak yatırımcı katıldı. Portföy şirketlerinin çalışanları da ilk kez pay alabildi. {{corecore}}'a taahhüt edilen 14,5 milyon Euro'nun en büyük bölümü, kararlaştırıldığı gibi ürüne gitti. Onu ekip ve pazara giriş izledi. Holding, {{corecore}}'daki payını hâlâ maliyet bedeliyle izliyor. Güvenilir piyasa verileri oluşunca payı yeniden değerleyecek.
+      Haziranda holdinge taahhüt edilen sermaye 30 milyon avrodan 48 milyon avroya yükseldi. Beş yeni ortak yatırımcı katıldı. Portföy şirketlerinin çalışanları da ilk kez pay alabildi. {{corecore}} şirketine taahhüt edilen 14,5 milyon avronun en büyük bölümü, kararlaştırıldığı gibi ürüne gitti. Onu ekip ve pazara giriş izledi. Holding, {{corecore}} şirketindeki payını hâlâ maliyet bedeliyle izliyor. Güvenilir piyasa verileri oluşunca payı yeniden değerleyecek.
 
       > “Ara dönem raporu bizim için bir karne değil, bir şantiye defteri. İçine neyin bittiğini, neyin eksik kaldığını ve nerede yanıldığımızı yazıyoruz. Yatırımcılar için en değerli bölüm çoğu zaman sonuncusu oluyor.” Charlotte Ainsworth, {{holding}} Finans Direktörü (CFO)
 

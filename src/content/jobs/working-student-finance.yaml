@@ -8,14 +8,14 @@ date: 2026-11-24
 translations:
   de-DE:
     status: published
-    title: Werkstudent/in Finanzen (m/w/d)
+    title: Werkstudent Finanzen (m/w/d)
     slug: werkstudent-finanzen
-    summary: Sie lernen Finanzen einer Holding von innen kennen, vom Monatsabschluss bis zum Jahresbericht. Teilzeit in Frankfurt am Main, bis 20 Stunden pro Woche.
+    summary: Sie lernen die Finanzen einer Holding von innen kennen, vom Monatsabschluss bis zum Jahresbericht. Teilzeit in Frankfurt am Main, bis 20 Stunden pro Woche.
     team_label: Finanzen
     location_label: Frankfurt am Main, hybrid
-    employment_label: Teilzeit, Werkstudent/in
+    employment_label: Teilzeit, Werkstudierendenstelle
     body: |
-      Wer verstehen will, wie Kapital arbeitet, lernt das am besten dort, wo es gezählt, geplant und berichtet wird. Als Werkstudentin oder Werkstudent in unserem Finanzteam schauen Sie der Holding über die Schulter und packen vom ersten Tag an mit an. Sie arbeiten im Team von Charlotte Ainsworth, unserer Finanzvorständin.
+      Wer verstehen will, wie Kapital arbeitet, lernt das am besten dort, wo es gezählt, geplant und ausgewiesen wird. Als Werkstudentin oder Werkstudent in unserem Finanzteam schauen Sie der Holding über die Schulter und packen vom ersten Tag an mit an. Sie arbeiten im Team von Charlotte Ainsworth, unserer Finanzvorständin.
 
       ## Ihre Aufgaben
 
@@ -43,7 +43,7 @@ translations:
       Senden Sie Ihren Lebenslauf, eine aktuelle Immatrikulationsbescheinigung und ein paar Sätze zu Ihrer Motivation an karriere@example.com, oder nutzen Sie das Formular unten. Wir melden uns innerhalb von zehn Arbeitstagen.
   en-GB:
     status: published
-    title: Working Student, Finance
+    title: Student Assistant, Finance
     slug: working-student-finance
     summary: Learn the finances of a holding company from the inside, from month-end close to the annual report. Part-time in Frankfurt am Main, up to 20 hours a week.
     team_label: Finance
@@ -61,16 +61,16 @@ translations:
 
       ## What you bring
 
-      - You are enrolled in business administration, finance, business informatics or a related subject.
+      - You are studying business administration, finance, business information systems or a related subject.
       - Spreadsheets hold no fear for you, and you ask when a number does not add up.
-      - You can work between 15 and 20 hours a week, and more during the semester break if you like.
+      - You can work between 15 and 20 hours a week, and more during the university holidays if you like.
       - Good German and English.
 
       ## What we offer
 
-      - Real tasks rather than filing, and a fixed contact person in the team.
+      - Real tasks rather than filing, and a named contact in the team.
       - Flexible hours that fit around your exams.
-      - Supervision of your thesis if the topic suits us.
+      - Support with your dissertation if the topic fits our work.
       - An invitation to our team gatherings in Frankfurt, Istanbul and London.
 
       ## How to apply
@@ -78,9 +78,9 @@ translations:
       Send your CV, a current certificate of enrolment and a few lines on your motivation to karriere@example.com, or use the form below. We will reply within ten working days.
   tr-TR:
     status: published
-    title: Finans Ekibinde Çalışan Öğrenci
+    title: Finans Ekibinde Yarı Zamanlı Öğrenci Çalışan
     slug: finans-ekibinde-calisan-ogrenci
-    summary: Bir holdingin finansını aylık kapanıştan yıllık rapora kadar içeriden öğreneceksiniz. Frankfurt am Main'da yarı zamanlı, haftada en fazla 20 saat.
+    summary: Bir holdingin finans işlerini aylık kapanıştan yıllık rapora kadar içeriden öğreneceksiniz. Frankfurt am Main'de yarı zamanlı, haftada en fazla 20 saat.
     team_label: Finans
     location_label: Frankfurt am Main, hibrit
     employment_label: Yarı zamanlı, çalışan öğrenci
@@ -90,7 +90,7 @@ translations:
       ## Görevleriniz
 
       - Aylık ve yıllık kapanışa ve portföy şirketleriyle yapılan mutabakata destek olursunuz.
-      - Yönetim kurulu ve denetim kurulu için ölçümleri ve analizleri güncel tutarsınız.
+      - İcra kurulu ve denetim kurulu için ölçümleri ve analizleri güncel tutarsınız.
       - Ara dönem ve yıllık raporların hazırlanmasına yardım edersiniz.
       - Hâlâ çok fazla elle yapılan bir analizi iyileştirmek gibi küçük projeleri kendiniz üstlenirsiniz.
 
@@ -103,11 +103,11 @@ translations:
 
       ## Sunduklarımız
 
-      - Dosyalama yerine gerçek görevler ve ekipte sabit bir muhatap.
+      - Dosyalama yerine gerçek görevler ve ekipte hep aynı muhatap.
       - Sınavlarınıza göre ayarlanan esnek çalışma saatleri.
       - Konusu bize uyuyorsa bitirme tezinize danışmanlık.
       - Frankfurt, İstanbul ve Londra'daki ekip buluşmalarımıza davet.
 
-      ## Nasıl başvurabilirsiniz
+      ## Nasıl başvururum?
 
-      Özgeçmişinizi, güncel öğrenci belgenizi ve motivasyonunuzu anlatan birkaç cümleyi karriere@example.com adresine gönderin ya da aşağıdaki formu kullanın. On iş günü içinde size dönüş yaparız.
+      Özgeçmişinizi, güncel öğrenci belgenizi ve motivasyonunuzu anlatan birkaç cümleyi karriere@example.com adresine gönderin ya da aşağıdaki formu kullanın. On iş günü içinde size yanıt veririz.

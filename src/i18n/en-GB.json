@@ -13,7 +13,7 @@
     "currentLanguage": "current language",
     "themeToLight": "Light theme",
     "themeToDark": "Dark theme",
-    "themeToAuto": "Theme as in system",
+    "themeToAuto": "Match system theme",
     "ogDefaultAlt": "The AtonotA mark: a peak crossed by a horizon line.",
     "externalLink": "(external website)"
   },
@@ -43,7 +43,7 @@
       "one": "{count} item",
       "other": "{count} items"
     },
-    "readMore": "Read more",
+    "readMore": "Read in full",
     "filter": "Filter by type",
     "all": "All",
     "open": {
@@ -143,7 +143,7 @@
   "contact": {
     "intent": {
       "investor": "Investor relations",
-      "founder": "Founding and investment",
+      "founder": "Founders seeking investment",
       "press": "Press",
       "partnership": "Partnership",
       "careers": "Careers",
@@ -173,7 +173,7 @@
       "name": "Name",
       "email": "E-mail address",
       "organisation": "Organisation",
-      "investor_type": "You are",
+      "investor_type": "Investor type",
       "venture": "Name of your company or project",
       "website": "Website",
       "stage": "Stage of your company",

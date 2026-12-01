@@ -82,7 +82,7 @@ translations:
         title: Wer wir sind
         lead: "Manche Unternehmen wachsen wie Pilze nach dem Regen: über Nacht, laut, vergänglich. Wir interessieren uns für die anderen, für jene, die wachsen wie Eichen."
         md: |
-          {{holding}} wurde 2024 in Frankfurt am Main gegründet, von Unternehmerinnen und Ingenieuren, die selbst Software gebaut, betrieben und verkauft haben. Uns verbindet eine Überzeugung: Die Werkzeuge, auf denen europäische Unternehmen ihre Arbeit organisieren, sollten offen, prüfbar und in ihrer Hand sein.
+          {{holding}} wurde 2024 in Frankfurt am Main gegründet, von Unternehmerinnen und Ingenieuren, die selbst Software gebaut, betrieben und verkauft haben. Uns verbindet eine Überzeugung: Die Werkzeuge, mit denen europäische Unternehmen ihre Arbeit organisieren, sollten offen, prüfbar und in ihrer Hand sein.
 
           Deshalb investieren wir in wenige Unternehmen, diese aber mit voller Aufmerksamkeit. Wir bringen Kapital, ja. Wichtiger ist, was danach kommt: Rechtsrat am Dienstagmorgen, eine zweite Meinung zur Preisgestaltung, ein Kontakt zum richtigen Einkäufer in Istanbul oder Manchester.
 
@@ -92,14 +92,14 @@ translations:
         text: Zwei Unternehmen, ein gemeinsamer Gedanke. Was das eine baut, schützt das andere.
         next_label: Das nächste Kapitel
         next_title: Hier ist Platz für Ihr Unternehmen
-        next_text: Wir suchen Gründerinnen und Gründer, die offene Software für Unternehmen bauen und dafür einen Partner mit langem Atem wollen. Erzählen Sie uns, woran Sie arbeiten, gern schon bevor die erste Folie fertig ist.
+        next_text: Wir suchen Gründerinnen und Gründer, die offene Software für Unternehmen bauen und dafür einen Partner mit langem Atem wollen. Erzählen Sie uns, woran Sie arbeiten, gern schon, bevor die erste Folie fertig ist.
         next_cta: Gespräch vereinbaren
       numbers:
         title: "{{holding}} in Zahlen"
         text: Stand 30. September 2026, ungeprüft.
       num-capital:
         title: zugesagtes Kapital
-        text: von Gründern, Family Offices und Mitarbeitenden
+        text: vom Gründungsteam, von Family Offices und Mitarbeitenden
       num-deployed:
         title: investiert
         text: in Produkt, Team und Markteintritt
@@ -111,7 +111,7 @@ translations:
         text: begleiten uns in mindestens einer Runde
       thesis:
         title: Vier Überzeugungen, auf denen alles ruht
-        text: Eine Investmentthese ist nur so viel wert wie die Entscheidungen, die man ihretwegen ablehnt. Diese vier haben uns schon manches verlockende Angebot ausschlagen lassen.
+        text: Eine Investmentthese ist nur so viel wert wie die Angebote, die man ihretwegen ablehnt. Diese vier haben uns schon manches verlockende Angebot ausschlagen lassen.
       thesis-open:
         title: Offenheit ist ein Wettbewerbsvorteil
         text: Offener Quellcode schafft Vertrauen, das kein Vertriebsgespräch ersetzen kann. Wer jede Zeile prüfen darf, kauft mit ruhigem Gewissen.
@@ -131,24 +131,24 @@ translations:
         title: Zuhören
         text: Wir lernen das Team kennen, bevor wir eine Zahl sehen wollen. Worüber ärgert es sich, worauf ist es stolz, was will es in zehn Jahren erreicht haben?
       step-conviction:
-        title: Überzeugung bilden
+        title: Urteil bilden
         text: Unsere Fachleute prüfen Code, Architektur, Verträge und Markt. Was wir finden, teilen wir offen, auch wenn wir am Ende Nein sagen.
       step-partnership:
         title: Partnerschaft schließen
         text: Wir verhandeln faire Bedingungen ohne Kleingedrucktes und legen gemeinsam fest, wofür das Kapital in den ersten 24 Monaten eingesetzt wird.
       step-scale:
         title: Gemeinsam wachsen
-        text: Ein fester Ansprechpartner, ein Netzwerk aus Spezialisten und regelmäßige Strategietage. Wir sitzen im Beirat, nicht am Steuer.
+        text: Eine feste Ansprechperson, ein Netzwerk aus Fachleuten und regelmäßige Strategietage. Wir sitzen im Beirat, nicht am Steuer.
       ceo-quote:
         label: Stimme der Vorstandsvorsitzenden
-        quote: "Wir haben {{holding}} gegründet, weil gute Software selten an Ideen scheitert, sondern an Ungeduld. Unser Beitrag ist, Zeit zu kaufen: Zeit für ein Fundament, das in zwanzig Jahren noch trägt."
+        quote: "Wir haben {{holding}} gegründet, weil gute Software selten an Ideen scheitert, meist aber an Ungeduld. Unser Beitrag ist, Zeit zu kaufen: Zeit für ein Fundament, das in zwanzig Jahren noch trägt."
         role: Vorstandsvorsitzende, {{holding}}
       milestones:
         title: Wegmarken
         text: Wie aus einer Idee am Küchentisch eine Holding mit zwei Unternehmen wurde.
       ms-founding:
         title: Gründung in Frankfurt am Main
-        text: Drei Gründer, ein Grundkapital und ein Satz auf einem Whiteboard, der bis heute dort steht. Offene Software verdient geduldiges Kapital.
+        text: "Zwei Gründerinnen, ein Gründer, ein Grundkapital und ein Satz auf einem Whiteboard, der bis heute dort steht: „Offene Software verdient geduldiges Kapital.“"
       ms-corecore:
         title: Erste Beteiligung an {{corecore}}
         text: "{{holding}} beteiligt sich an {{corecore}}, einem offenen SaaS-SDK auf Basis von Frappe, und finanziert das Headless Panel."
@@ -160,7 +160,7 @@ translations:
         text: Ein eigenes Team in Levent bringt die Portfoliounternehmen näher an Kundinnen und Partner in der Türkei.
       ms-idpass:
         title: Beteiligung an {{idpass}}
-        text: "{{holding}} investiert in {{idpass}}, die Anmeldung auf Basis von Keycloak, die auch {{corecore}} schützt."
+        text: "{{holding}} investiert in {{idpass}}, die Anmeldung auf Basis von Keycloak, die künftig auch {{corecore}} schützen soll."
       paths:
         title: Wobei dürfen wir Ihnen helfen?
         text: Vier Wege durch diese Website, je nachdem, was Sie zu uns führt.
@@ -184,7 +184,7 @@ translations:
         title: Aus der Holding
         text: Mitteilungen, Berichte und Neuigkeiten aus unserem Portfolio.
       cta:
-        title: Lassen Sie uns über Ihr Vorhaben sprechen
+        title: Sprechen wir über Ihr Vorhaben
         text: Ob Beteiligung, Partnerschaft oder Presseanfrage, wir hören zuerst zu.
         button: Kontakt aufnehmen
   en-GB:
@@ -194,7 +194,7 @@ translations:
     texts:
       hero:
         primary: Explore the portfolio
-        secondary: Our investment approach
+        secondary: Read our investment approach
       fact-companies:
         title: portfolio companies
       fact-capital:
@@ -214,7 +214,7 @@ translations:
           [More about {{holding}}](/~page/about)
       portfolio:
         title: Our portfolio
-        text: Two companies, one idea. What the one builds, the other protects.
+        text: Two companies, one idea. What one builds, the other protects.
         next_label: The next chapter
         next_title: There is room here for your company
         next_text: We are looking for founders who build open software for businesses and want a partner with stamina. Tell us what you are working on, ideally before the first slide is finished.
@@ -235,7 +235,7 @@ translations:
         title: co-investors
         text: have joined us in at least one round
       thesis:
-        title: Four convictions that carry everything
+        title: Four convictions behind everything we do
         text: An investment thesis is worth only as much as the decisions it makes you turn down. These four have already cost us a few tempting offers.
       thesis-open:
         title: Openness is a competitive advantage
@@ -285,7 +285,7 @@ translations:
         text: A dedicated team in Levent brings the portfolio companies closer to customers and partners in Türkiye.
       ms-idpass:
         title: Investment in {{idpass}}
-        text: "{{holding}} invests in {{idpass}}, the Keycloak-based sign-in that also protects {{corecore}}."
+        text: "{{holding}} invests in {{idpass}}, the Keycloak-based sign-in intended to protect {{corecore}} as well."
       paths:
         title: How may we help?
         text: Four routes through this site, depending on what brings you here.
@@ -299,7 +299,7 @@ translations:
         cta: Request a conversation
       path-press:
         title: I write for the press
-        text: Current announcements, images and direct contacts for journalists.
+        text: Latest announcements, images and direct contacts for journalists.
         cta: Go to news and press
       path-careers:
         title: I am looking for a new role
@@ -309,13 +309,13 @@ translations:
         title: From the holding
         text: Announcements, reports and news from our portfolio.
       cta:
-        title: Let us talk about your plans
-        text: Investment, partnership or press enquiry, we listen first.
+        title: Let's talk about your plans
+        text: Whether it is an investment, a partnership or a press enquiry, we listen first.
         button: Get in touch
   tr-TR:
     status: published
-    title: İyi yazılıma temel olacak zamanı tanıyoruz
-    summary: "{{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Uzun vadeli yatırım yapar, ürün, ekip ve pazar konularında şirketlerimizin yanında çalışır, başarıyı yatırım turlarıyla değil, on yıllarla ölçeriz."
+    title: İyi yazılımın sağlam bir temel olması için zaman tanıyoruz
+    summary: "{{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Uzun vadeli yatırım yapar, ürün, ekip ve pazar konularında şirketlerimizin yanında çalışırız. Başarıyı yatırım turlarıyla değil, on yıllarla ölçeriz."
     texts:
       hero:
         primary: Portföyü keşfedin
@@ -329,12 +329,12 @@ translations:
       fact-countries:
         title: kendi ekibimizin bulunduğu ülke
       intro:
-        title: Biz kimiz
+        title: Biz kimiz?
         lead: "Bazı şirketler yağmurdan sonra biten mantarlar gibi büyür: bir gecede, gürültüyle ve çabucak kaybolarak. Bizi ise meşe ağacı gibi büyüyenler ilgilendiriyor."
         md: |
-          {{holding}}, 2024 yılında Frankfurt am Main'da, yazılımı bizzat geliştirmiş, işletmiş ve satmış girişimciler ile mühendisler tarafından kuruldu. Bizi tek bir inanç bir araya getiriyor: Avrupalı şirketlerin işlerini üzerinde yürüttüğü araçlar açık, denetlenebilir ve kendi ellerinde olmalıdır.
+          {{holding}}, 2024 yılında Frankfurt am Main'de, yazılımı bizzat geliştirmiş, işletmiş ve satmış girişimciler ile mühendisler tarafından kuruldu. Bizi tek bir inanç bir araya getiriyor: Avrupalı şirketlerin işlerini üzerinde yürüttüğü araçlar açık, denetlenebilir ve kendi ellerinde olmalıdır.
 
-          Bu yüzden az sayıda şirkete yatırım yapıyor, her birine bütün dikkatimizi veriyoruz. Elbette sermaye getiriyoruz. Ama asıl önemli olan sonrasında gelenler: bir salı sabahı alınan hukuki görüş, fiyatlandırma üzerine ikinci bir fikir, İstanbul'da ya da Manchester'da doğru satın almacıyla kurulan bağlantı.
+          Bu yüzden az sayıda şirkete yatırım yapıyor, her birine bütün dikkatimizi veriyoruz. Elbette sermaye getiriyoruz. Ama asıl önemli olan sonrasında gelenler: bir salı sabahı alınan hukuki görüş, fiyatlandırma üzerine ikinci bir fikir, İstanbul'da ya da Manchester'da doğru satın alma sorumlusuyla kurulan bağlantı.
 
           [{{holding}} hakkında daha fazlası](/~page/about)
       portfolio:
@@ -343,7 +343,7 @@ translations:
         next_label: Sıradaki bölüm
         next_title: Burada sizin şirketinize de yer var
         next_text: Şirketler için açık yazılım geliştiren ve soluğu uzun bir ortak arayan kurucularla tanışmak istiyoruz. Üzerinde çalıştığınız fikri bize anlatın, hatta ilk sunum sayfası hazır olmadan.
-        next_cta: Görüşme ayarlayın
+        next_cta: Görüşme ayarla
       numbers:
         title: Rakamlarla {{holding}}
         text: 30 Eylül 2026 itibarıyla, denetlenmemiş veriler.
@@ -361,7 +361,7 @@ translations:
         text: en az bir turda yanımızda yer aldı
       thesis:
         title: Her şeyi taşıyan dört inanç
-        text: Bir yatırım tezi, uğruna geri çevirdiğiniz kararlar kadar değerlidir. Bu dördü, bize şimdiden birkaç cazip teklifi reddettirdi.
+        text: Bir yatırım tezi, uğruna geri çevirdiğiniz fırsatlar kadar değerlidir. Bu dördü, bize şimdiden birkaç cazip teklifi reddettirdi.
       thesis-open:
         title: Açıklık bir rekabet üstünlüğüdür
         text: Açık kaynak kod, hiçbir satış görüşmesinin yerini tutamayacağı bir güven yaratır. Her satırı inceleyebilen alıcı, gönül rahatlığıyla imza atar.
@@ -375,7 +375,7 @@ translations:
         title: Güvenlik girişte başlar
         text: Her iş uygulaması, kimin neyi yapabileceği sorusuyla ayakta kalır ya da çöker. Bu yüzden kimlik konusunu işlevler kadar ciddiye alıyoruz.
       process:
-        title: Bir sohbet nasıl ortaklığa dönüşür
+        title: Bir sohbet nasıl ortaklığa dönüşür?
         text: Dört aşama, hiç başvuru formu yok. Her şey baş başa bir sohbetle başlar.
       step-listen:
         title: Dinlemek
@@ -388,20 +388,20 @@ translations:
         text: Küçük puntolara yer vermeyen adil koşullar konuşur, sermayenin ilk 24 ayda nereye harcanacağını birlikte belirleriz.
       step-scale:
         title: Birlikte büyümek
-        text: Sabit bir muhatap, uzmanlardan oluşan bir ağ ve düzenli strateji günleri. Danışma kurulunda otururuz, direksiyonda değil.
+        text: Hep aynı muhatap, uzmanlardan oluşan bir ağ ve düzenli strateji günleri. Danışma kurulunda otururuz, direksiyonda değil.
       ceo-quote:
-        label: İcra Kurulu Başkanından
-        quote: "{{holding}}'yı kurduk, çünkü iyi yazılım nadiren fikir eksikliğinden batar, çoğu zaman sabırsızlıktan batar. Bizim katkımız zaman satın almak: yirmi yıl sonra da yük taşıyacak bir temel için zaman."
+        label: İcra kurulu başkanından
+        quote: "{{holding}} şirketini kurduk, çünkü iyi yazılım nadiren fikir eksikliğinden batar, çoğu zaman sabırsızlıktan batar. Bizim katkımız zaman satın almak: yirmi yıl sonra da yük taşıyacak bir temel için zaman."
         role: İcra Kurulu Başkanı, {{holding}}
       milestones:
         title: Kilometre taşları
         text: Mutfak masasındaki bir fikrin iki şirketli bir holdinge dönüşme hikâyesi.
       ms-founding:
-        title: Frankfurt am Main'da kuruluş
-        text: Üç kurucu, bir esas sermaye ve bugün hâlâ beyaz tahtada duran bir cümle. Açık yazılım sabırlı sermayeyi hak eder.
+        title: Frankfurt am Main'de kuruluş
+        text: "Üç kurucu, bir esas sermaye ve bugün hâlâ beyaz tahtada duran bir cümle: “Açık yazılım sabırlı sermayeyi hak eder.”"
       ms-corecore:
-        title: "{{corecore}}'a ilk yatırım"
-        text: "{{holding}}, Frappe üzerine kurulu açık bir SaaS SDK olan {{corecore}}'a ortak olur ve headless paneli finanse eder."
+        title: "{{corecore}} şirketine ilk yatırım"
+        text: "{{holding}}, Frappe üzerine kurulu açık bir SaaS SDK geliştiren {{corecore}} şirketine ortak olur ve headless paneli finanse eder."
       ms-open:
         title: "{{corecore}} kodunu açıyor"
         text: SDK, MIT lisansıyla yayımlanır. Dileyen herkes her satırı okuyabilir, değiştirebilir ve paylaşabilir.
@@ -409,27 +409,27 @@ translations:
         title: İstanbul ofisi açıldı
         text: Levent'teki ekip, portföy şirketlerini Türkiye'deki müşterilere ve iş ortaklarına yaklaştırıyor.
       ms-idpass:
-        title: "{{idpass}}'e yatırım"
-        text: "{{holding}}, {{corecore}}'u da koruyan, Keycloak tabanlı giriş ürünü {{idpass}}'e yatırım yapar."
+        title: "{{idpass}} şirketine yatırım"
+        text: "{{holding}}, Keycloak tabanlı giriş ürünü {{idpass}} şirketine yatırım yapar. Bu ürün {{corecore}} ürününü de korur."
       paths:
         title: Size nasıl yardımcı olabiliriz?
         text: Sizi buraya getiren nedene göre bu sitede dört yol var.
       path-investor:
         title: Yatırımcıyım
         text: Raporlar, finansal takvim ve pay sahibi bilgileri tek bir yerde.
-        cta: Yatırımcı ilişkilerine gidin
+        cta: Yatırımcı ilişkilerini incele
       path-founder:
         title: Bir yazılım şirketi kuruyorum
         text: Planınızı bize anlatın. Genellikle bir hafta içinde, bizzat yanıt veririz.
-        cta: Görüşme isteyin
+        cta: Görüşme iste
       path-press:
         title: Basın için yazıyorum
         text: Güncel duyurular, görseller ve gazeteciler için doğrudan iletişim kişileri.
-        cta: Haberler ve basına gidin
+        cta: Haberleri ve basın bilgilerini görün
       path-careers:
         title: Yeni bir görev arıyorum
         text: Holdingde ve portföy şirketlerimizde, Frankfurt, İstanbul ve Londra'daki açık pozisyonlar.
-        cta: Açık pozisyonları görün
+        cta: Açık pozisyonları gör
       news:
         title: Holdingden haberler
         text: Duyurular, raporlar ve portföyümüzden gelişmeler.

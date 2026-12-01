@@ -16,7 +16,7 @@ translations:
     status: published
     title: Geschäftsbericht 2025
     slug: geschaeftsbericht-2025
-    summary: Das erste volle Geschäftsjahr der {{holding}}. Die Beteiligung an {{corecore}}, ein wachsender Nettoinventarwert und die Lehren aus zwölf Monaten Aufbau.
+    summary: Das erste volle Geschäftsjahr von {{holding}}. Die Beteiligung an {{corecore}}, ein wachsender Nettoinventarwert und die Lehren aus zwölf Monaten Aufbau.
     period: Geschäftsjahr 2025
     body: |
       Liebe Aktionärinnen und Aktionäre,
@@ -27,7 +27,7 @@ translations:
 
       Unsere Bilanz bleibt bewusst schlicht. Mit einer Eigenkapitalquote von 96 Prozent und ohne Bankkredite können wir Entscheidungen treffen, ohne auf einen Fälligkeitstermin zu schielen. Vorstand und Aufsichtsrat schlagen vor, den Bilanzgewinn vollständig auf neue Rechnung vorzutragen.
 
-      Wir danken Ihnen für Ihr Vertrauen, und den 41 Menschen in unserem Portfolio für ein Jahr, das man nicht in Zahlen allein erzählen kann.
+      Wir danken Ihnen für Ihr Vertrauen und den 41 Menschen in unserem Portfolio für ein Jahr, das man nicht in Zahlen allein erzählen kann.
 
       Dr. Helena Vossberg, Murat Karaaslan und Charlotte Ainsworth, Vorstand
     contents:
@@ -53,19 +53,19 @@ translations:
     body: |
       Dear shareholders,
 
-      2025 was the year in which a thesis became an investment. In March we acquired a 62 per cent stake in {{corecore}} and committed EUR 14.5 million. Since then we have learnt how much patience an open SaaS SDK demands: every shortcut we did not take will pay for itself in ten years. Net asset value rose to EUR 52.4 million by the year end, carried by a cautious revaluation under the IPEV guidelines rather than by hope.
+      2025 was the year in which a thesis became an investment. In March we acquired a 62 per cent stake in {{corecore}} and committed €14.5 million. Since then we have learnt how much patience an open SaaS SDK demands: every shortcut we did not take will pay for itself in ten years. Net asset value rose to €52.4 million by the year end, driven by a cautious revaluation under the IPEV guidelines rather than by hope.
 
-      Not everything worked first time. Building the team took longer than planned, because we preferred to leave a role open rather than fill it with the second best. In the report we name the delays plainly and explain what we have learnt from them.
+      Not everything worked first time. Building the team took longer than planned, because we preferred to leave a role open rather than fill it with the second-best candidate. In the report we name the delays plainly and explain what we have learnt from them.
 
       Our balance sheet remains deliberately simple. With an equity ratio of 96 per cent and no bank loans, we can make decisions without one eye on a repayment date. The executive and supervisory boards propose to carry the entire profit forward.
 
       We thank you for your trust, and the 41 people across our portfolio for a year that cannot be told in figures alone.
 
-      Dr Helena Vossberg, Murat Karaaslan and Charlotte Ainsworth, Executive Board
+      Dr Helena Vossberg, Murat Karaaslan and Charlotte Ainsworth, executive board
     contents:
       - Letter from the executive board
       - The holding at a glance
-      - Portfolio report {{corecore}}
+      - "{{corecore}} portfolio report"
       - Valuation and net asset value
       - Opportunities and risks
       - Report of the supervisory board
@@ -80,12 +80,12 @@ translations:
     status: published
     title: 2025 faaliyet raporu
     slug: faaliyet-raporu-2025
-    summary: "{{holding}}'nın ilk tam hesap dönemi. {{corecore}} yatırımı, büyüyen net aktif değer ve on iki aylık kuruluş sürecinden çıkan dersler."
+    summary: "{{holding}} şirketinin ilk tam hesap dönemi. {{corecore}} yatırımı, büyüyen net aktif değer ve on iki aylık kuruluş sürecinden çıkan dersler."
     period: 2025 hesap dönemi
     body: |
       Değerli pay sahiplerimiz,
 
-      2025, bir tezin bir yatırıma dönüştüğü yıl oldu. Mart ayında {{corecore}}'un yüzde 62'sine ortak olduk ve 14,5 milyon Euro taahhüt ettik. O günden bu yana açık bir SaaS SDK'nın ne kadar sabır istediğini öğrendik. Kullanmadığımız her kestirme yol, on yıl sonra karşılığını verecek. Net aktif değer yıl sonunda 52,4 milyon Euro'ya yükseldi. Bu artışı umut değil, IPEV ilkelerine göre yapılmış temkinli bir yeniden değerleme taşıdı.
+      2025, bir tezin bir yatırıma dönüştüğü yıl oldu. Mart ayında {{corecore}} şirketinin yüzde 62'sine ortak olduk ve 14,5 milyon avro taahhüt ettik. O günden bu yana açık bir SaaS SDK'nın ne kadar sabır istediğini öğrendik. Kullanmadığımız her kestirme yol, on yıl sonra karşılığını verecek. Net aktif değer yıl sonunda 52,4 milyon avroya yükseldi. Bu artışı umut değil, IPEV ilkelerine göre yapılmış temkinli bir yeniden değerleme taşıdı.
 
       Her şey ilk denemede yolunda gitmedi. Ekibi kurmak planladığımızdan uzun sürdü, çünkü bir pozisyonu ikinci en iyi adayla doldurmaktansa boş bırakmayı tercih ettik. Raporda gecikmeleri açıkça adlandırıyor ve onlardan ne öğrendiğimizi anlatıyoruz.
 

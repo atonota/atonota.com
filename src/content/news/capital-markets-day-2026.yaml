@@ -8,7 +8,7 @@ image: news-capital-markets-day
 translations:
   de-DE:
     status: published
-    title: Kapitalmarkttag 2026 mit der Strategie 2030 und einem langen Atem
+    title: "{{holding}} stellt am Kapitalmarkttag 2026 die Strategie 2030 vor und setzt auf langen Atem"
     slug: kapitalmarkttag-2026-strategie-2030
     summary: "{{holding}} stellt beim ersten Kapitalmarkttag die Strategie 2030 vor: bis zu fünf Beteiligungen, eine breitere Kapitalbasis und keine Eile beim Ausstieg."
     location: Frankfurt am Main
@@ -17,7 +17,7 @@ translations:
 
       Die Strategie ruht auf vier Vorhaben. Bis 2030 soll das Portfolio auf bis zu fünf Unternehmen wachsen, die alle offene Unternehmenssoftware für Europa bauen und einander mit gemeinsamen Bausteinen stärken. {{corecore}} liefert dafür das Fundament. Als nächstes Feld hat der Vorstand die digitale Identität benannt, denn jede Geschäftsanwendung beginnt mit der Frage, wer sie betreten darf.
 
-      Das zweite Vorhaben betrifft das Kapital. Die zugesagten Mittel von heute 48 Mio. Euro sollen bis 2030 auf bis zu 120 Mio. Euro wachsen, vor allem durch bestehende Aktionäre, Family Offices und Mitarbeitende. Eine Börsennotierung ist nicht geplant. „Wir wollen Eigentümer sein, keine Durchreisenden“, sagte Charlotte Ainsworth, Finanzvorständin der {{holding}}. „Unser Kapital hat keinen Rückflugschein, und genau das macht es für Gründerinnen und Gründer wertvoll.“
+      Das zweite Vorhaben betrifft das Kapital. Die bis heute zugesagten Mittel von 48 Mio. Euro sollen bis 2030 auf bis zu 120 Mio. Euro wachsen, vor allem durch bestehende Aktionäre, Family Offices und Mitarbeitende. Eine Börsennotierung ist nicht geplant. „Wir wollen Eigentümer sein, keine Durchreisenden“, sagte Charlotte Ainsworth, Finanzvorständin der {{holding}}. „Unser Kapital hat keinen Rückflugschein, und genau das macht es für Gründerinnen und Gründer wertvoll.“
 
       > „Die Software, auf der Europas Unternehmen arbeiten, wird in den nächsten Jahren neu verteilt. Wir wollen nicht die Schnellsten sein, die dabei mitbieten. Wir wollen diejenigen sein, die in zwanzig Jahren noch da sind.“ Dr. Helena Vossberg, Vorsitzende des Vorstands der {{holding}}
 
@@ -27,7 +27,7 @@ translations:
 
       Die Präsentationen des Tages stehen auf der Seite [Präsentationen](/~page/presentations) zum Abruf bereit. Alle Angaben zu künftigen Zielen sind Absichten des Vorstands und keine Zusagen.
 
-      ## Über AtonotA
+      ## Über {{holding}}
 
       {{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware mit Sitz in Frankfurt am Main und Büros in Istanbul und London. Die Gesellschaft beteiligt sich mit geduldigem Kapital und einem Horizont von mehr als zwölf Jahren an Unternehmen, die auf offenen Quellcode, europäische Datenhoheit und sichere Identität setzen. Zum Portfolio gehört {{corecore}}.
   en-GB:
@@ -41,7 +41,7 @@ translations:
 
       The strategy rests on four commitments. By 2030 the portfolio is to grow to as many as five companies, each building open business software for Europe and each strengthening the others through shared building blocks. {{corecore}} provides the foundation. The executive board named digital identity as the next field, because every business application begins with the question of who may enter.
 
-      The second commitment concerns capital. Commitments of EUR 48 million today are to grow to as much as EUR 120 million by 2030, chiefly from existing shareholders, family offices and employees. A stock market listing is not planned. "We want to be owners, not passers-by," said Charlotte Ainsworth, Chief Financial Officer of {{holding}}. "Our capital has no return ticket, and that is precisely what makes it valuable to founders."
+      The second commitment concerns capital. Commitments of €48 million today are to grow to as much as €120 million by 2030, chiefly from existing shareholders, family offices and employees. A stock market listing is not planned. "We want to be owners, not passers-by," said Charlotte Ainsworth, Chief Financial Officer of {{holding}}. "Our capital has no return ticket, and that is precisely what makes it valuable to founders."
 
       > "The software on which Europe's companies run will be redistributed over the coming years. We have no wish to be the fastest bidder. We want to be the ones who are still here in twenty years." Dr Helena Vossberg, Chief Executive Officer of {{holding}}
 
@@ -56,20 +56,20 @@ translations:
       {{holding}} is an independent holding company for open European business software, headquartered in Frankfurt am Main with offices in Istanbul and London. It invests patient capital, over a horizon of more than twelve years, in companies built on open source, European data sovereignty and secure identity. Its portfolio comprises {{corecore}}.
   tr-TR:
     status: published
-    title: Sermaye Piyasaları Günü 2026'da uzun soluklu Strateji 2030 sunuldu
+    title: 2026 sermaye piyasaları gününde uzun soluklu Strateji 2030 sunuldu
     slug: sermaye-piyasalari-gunu-2026-strateji-2030
     summary: "{{holding}}, ilk Sermaye Piyasaları Günü'nde Strateji 2030'u sundu. Hedefte beş şirkete kadar bir portföy ve daha geniş bir sermaye tabanı var."
     location: Frankfurt am Main
     body: |
       **Frankfurt am Main, 8 Ekim 2026.** {{holding}}, tarihindeki ilk Sermaye Piyasaları Günü'nde Strateji 2030'u pay sahiplerine, ortak yatırımcılara ve konuklara sundu. Stratejinin özü tek bir cümleye sığıyor: az sayıda şirket, açık yazılım ve bolca zaman. Frankfurt am Main'deki sunumları yaklaşık 80 konuk izledi. Başka katılımcılar da İstanbul ve Londra'dan bağlandı.
 
-      Strateji dört hedefe dayanıyor. Portföy 2030'a kadar en fazla beş şirkete ulaşacak. Bu şirketlerin hepsi Avrupa için açık kurumsal yazılım geliştirecek ve ortak yapı taşlarıyla birbirini güçlendirecek. Temeli {{corecore}} oluşturuyor. Yönetim kurulu bir sonraki alan olarak dijital kimliği gösterdi. Çünkü her iş uygulaması, içeri kimin girebileceği sorusuyla başlar.
+      Strateji dört hedefe dayanıyor. Portföy 2030'a kadar en fazla beş şirkete ulaşacak. Bu şirketlerin hepsi Avrupa için açık kurumsal yazılım geliştirecek ve ortak yapı taşlarıyla birbirini güçlendirecek. Temeli {{corecore}} oluşturuyor. İcra kurulu bir sonraki alan olarak dijital kimliği gösterdi. Çünkü her iş uygulaması, içeri kimin girebileceği sorusuyla başlar.
 
-      İkinci hedef sermayeyle ilgili. Bugün 48 milyon Euro olan taahhüt edilmiş sermaye, 2030'a kadar 120 milyon Euro'ya çıkabilecek. Bu artış daha çok mevcut pay sahiplerinden, aile ofislerinden ve çalışanlardan gelecek. Borsaya açılma planı yok. {{holding}} Finans Direktörü (CFO) Charlotte Ainsworth şöyle konuştu: “Biz yolcu değil, sahip olmak istiyoruz. Sermayemizin dönüş bileti yok. Onu kurucular için değerli kılan da tam olarak bu.”
+      İkinci hedef sermayeyle ilgili. Bugün 48 milyon avro olan taahhüt edilmiş sermaye, 2030'a kadar 120 milyon avroya çıkabilecek. Bu artış daha çok mevcut pay sahiplerinden, aile ofislerinden ve çalışanlardan gelecek. Borsaya açılma planı yok. {{holding}} Finans Direktörü (CFO) Charlotte Ainsworth şöyle konuştu: “Biz yolcu olmak değil, sahip olmak istiyoruz. Sermayemizin dönüş bileti yok. Onu kurucular için değerli kılan da tam olarak bu.”
 
       > “Avrupa şirketlerinin üzerinde çalıştığı yazılım, önümüzdeki yıllarda yeniden paylaşılacak. Biz bu yarışta en hızlı teklif veren olmak istemiyoruz. Yirmi yıl sonra hâlâ burada olanlardan biri olmak istiyoruz.” Dr. Helena Vossberg, {{holding}} CEO'su
 
-      Üçüncü hedef üç ana pazar: Almanya, Türkiye ve Birleşik Krallık. Eylülde açılan İstanbul Levent ofisi, bu yolda atılan ilk görünür adım. Dördüncü hedefle yönetim kurulu daha fazla açıklık sözü veriyor. Her yıl bir ESG raporu yayımlanacak. Portföy şirketleri bağımsız denetimlerden geçecek. Göstergeler her raporda aynı yöntemle hesaplanacak.
+      Üçüncü hedef üç ana pazar: Almanya, Türkiye ve Birleşik Krallık. Eylülde açılan İstanbul Levent ofisi, bu yolda atılan ilk görünür adım. Dördüncü hedefle icra kurulu daha fazla açıklık sözü veriyor. Her yıl bir ESG raporu yayımlanacak. Portföy şirketleri bağımsız denetimlerden geçecek. Göstergeler her raporda aynı yöntemle hesaplanacak.
 
       Yatırım Direktörü (CIO) Murat Karaaslan, holdingin yeni yatırımları nasıl seçtiğini anlattı. “Evet demekten çok hayır deriz. Her hayırın gerekçesini de açıklarız” dedi. “Bizimle görüşmeye başlayan herkes, sonunda bir sözleşme olmasa bile görüşmeden daha bilgili ayrılmalı.”
 

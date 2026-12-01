@@ -26,7 +26,7 @@ translations:
       overview:
         title: Das Wichtigste vorab
         md: |
-          Diese Website ist eine statische Website. Sie wird bei GitHub Pages bereitgestellt und besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
+          Diese Website ist statisch. Sie wird bei GitHub Pages bereitgestellt und besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
 
           Wir setzen keine Cookies. Wir laden keine Analyse- oder Werbewerkzeuge und keine Skripte, Schriften oder Bilder anderer Anbieter. Im Speicher Ihres Browsers legen wir nur zwei Einstellungen ab, die Ihr Gerät nicht verlassen. Die Formulare senden derzeit keine Daten.
 
@@ -66,7 +66,7 @@ translations:
       forms:
         title: Kontaktformulare
         md: |
-          ### Heute: Demonstrationsmodus
+          ### Derzeit im Demonstrationsmodus
 
           Die Formulare auf dieser Website sind noch mit keinem Empfänger verbunden. Wenn Sie ein Formular absenden, verlassen Ihre Eingaben Ihren Browser nicht. Wir erhalten und speichern nichts.
 
@@ -119,7 +119,7 @@ translations:
       transfers:
         title: Übermittlung in Drittländer
         md: |
-          GitHub, Inc. hat ihren Sitz in den USA. Für die USA besteht ein Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, dem GitHub nach eigenen Angaben beigetreten ist. Ergänzend gelten Standardvertragsklauseln.
+          Die GitHub, Inc. hat ihren Sitz in den USA. Für die USA besteht ein Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, dem GitHub nach eigenen Angaben beigetreten ist. Ergänzend gelten Standardvertragsklauseln.
 
           Für Besucherinnen und Besucher aus der Türkei richtet sich die Übermittlung ins Ausland nach Art. 9 KVKK in der seit dem 1. Juni 2024 geltenden Fassung. Darüber hinaus übermitteln wir keine personenbezogenen Daten in Drittländer.
       changes:
@@ -131,7 +131,7 @@ translations:
   en-GB:
     status: published
     title: Privacy notice
-    summary: What data arises when you visit this website, who processes it and what rights you have under the GDPR and the KVKK. In short, very little.
+    summary: What data is processed when you visit this website, who processes it and what rights you have under the GDPR and the KVKK. In short, very little.
     texts:
       overview:
         title: The essentials first
@@ -146,7 +146,7 @@ translations:
         rows:
           - ["Name", "{{company}}"]
           - ["Address", "{{address}}, Germany"]
-          - ["E-mail", "{{email}}"]
+          - ["Email", "{{email}}"]
           - ["Role", "Controller under Art. 4(7) GDPR and data controller (veri sorumlusu) under Art. 3 KVKK"]
       hosting:
         title: Hosting and server logs
@@ -176,17 +176,17 @@ translations:
       forms:
         title: Contact forms
         md: |
-          ### Today: demonstration mode
+          ### For now, the forms are in demonstration mode
 
           The forms on this website are not yet connected to any recipient. When you submit a form, what you entered does not leave your browser. We receive and store nothing.
 
           ### Once the forms are active
 
-          We will then process the details you enter. These are your name, your e-mail address, your message and, if you wish, your organisation. We use them only to answer your enquiry.
+          We will then process the details you enter. These are your name, your email address, your message and, if you wish, your organisation. We use them only to answer your enquiry.
 
           The legal basis is Art. 6(1)(b) GDPR where your enquiry concerns a contract, and otherwise our legitimate interest in replying under Art. 6(1)(f) GDPR. Under the KVKK we rely on Art. 5(2)(c) and (f).
 
-          We delete the details once your matter is settled, at the latest six months after our last message. Statutory retention duties take precedence. Before a form goes live, we will add to this notice the technical service provider that delivers the messages.
+          We delete the details once your matter is settled, no later than six months after our last message. Statutory retention duties take precedence. Before a form goes live, we will add to this notice the technical service provider that delivers the messages.
       email:
         title: Contact by e-mail and telephone
         md: |
@@ -196,7 +196,7 @@ translations:
       applications:
         title: Applications
         md: |
-          We use applications sent by e-mail or through the application form only for the selection process. The legal basis is Art. 6(1)(b) GDPR, because the processing serves steps prior to an employment relationship. Under the KVKK we rely on Art. 5(2)(c).
+          We use applications sent by email or through the application form only for the selection process. The legal basis is Art. 6(1)(b) GDPR, because the processing serves steps prior to an employment relationship. Under the KVKK we rely on Art. 5(2)(c).
 
           Only the people involved in the selection have access. If we decline your application, we delete your documents six months after our decision. This period allows us to respond to possible claims under the German General Equal Treatment Act (AGG). If you would like to join our talent pool, we will ask for your consent separately.
       rights:
@@ -225,11 +225,11 @@ translations:
         md: |
           You may lodge a complaint with any data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is the Hessian Commissioner for Data Protection and Freedom of Information, Gustav-Stresemann-Ring 1, 65189 Wiesbaden, Germany, [datenschutz.hessen.de](https://datenschutz.hessen.de).
 
-          In Türkiye the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu) is responsible, [kvkk.gov.tr](https://www.kvkk.gov.tr). Under Art. 14 KVKK you first contact us. If we reject your request or do not reply in time, you may complain within 30 days of our reply, and at the latest 60 days after your request.
+          In Türkiye the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu) is responsible, [kvkk.gov.tr](https://www.kvkk.gov.tr). Under Art. 14 KVKK you must first contact us. If we reject your request or do not reply in time, you may complain within 30 days of our reply, and no later than 60 days after your request.
       transfers:
         title: Transfers to third countries
         md: |
-          GitHub, Inc. is based in the USA. For the USA there is an adequacy decision of the European Commission on the EU-US Data Privacy Framework, which GitHub states it has joined. Standard contractual clauses apply in addition.
+          GitHub, Inc. is based in the USA. The European Commission has adopted an adequacy decision for the USA under the EU-US Data Privacy Framework, which GitHub states it has joined. Standard contractual clauses apply in addition.
 
           For visitors from Türkiye, transfers abroad are governed by Art. 9 KVKK as in force since 1 June 2024. We transfer no other personal data to third countries.
       changes:
@@ -250,7 +250,7 @@ translations:
 
           Çerez kullanmayız. Analiz ya da reklam aracı yüklemeyiz. Başka sağlayıcılara ait betik, yazı tipi ya da görsel de yüklemeyiz. Tarayıcınızın belleğinde yalnızca iki ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Formlar şu anda hiçbir veri göndermez.
 
-          Bu bildirim, işlemeyi Genel Veri Koruma Tüzüğü (GDPR) ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) çerçevesinde açıklar.
+          Bu bildirim, kişisel verilerin işlenmesini Genel Veri Koruma Tüzüğü (GDPR) ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) çerçevesinde açıklar.
       controller:
         title: Veri sorumlusu
         rows:
@@ -286,7 +286,7 @@ translations:
       forms:
         title: İletişim formları
         md: |
-          ### Bugün: tanıtım modu
+          ### Şimdilik tanıtım modundayız
 
           Bu sitedeki formlar henüz hiçbir alıcıya bağlı değildir. Bir formu gönderdiğinizde girdiğiniz bilgiler tarayıcınızdan çıkmaz. Hiçbir veri almayız ve saklamayız.
 
@@ -296,7 +296,7 @@ translations:
 
           Talebiniz bir sözleşmeyle ilgiliyse hukuki dayanak GDPR 6. madde 1. fıkra b bendidir. Diğer durumlarda dayanak, yanıt vermedeki meşru menfaatimizdir (GDPR 6. madde 1. fıkra f bendi). KVKK kapsamında 5. madde 2. fıkra c ve f bentlerine dayanırız.
 
-          Talebiniz sonuçlanınca bilgileri sileriz. Silme en geç son mesajımızdan altı ay sonra gerçekleşir. Yasal saklama yükümlülükleri bunun önündedir. Bir form etkinleşmeden önce mesajları ileten teknik hizmet sağlayıcıyı bu bildirime ekleriz.
+          Talebiniz sonuçlanınca bilgileri sileriz. Bilgileri en geç son mesajımızdan altı ay sonra sileriz. Yasal saklama yükümlülükleri saklıdır. Bir form etkinleşmeden önce mesajları ileten teknik hizmet sağlayıcıyı bu bildirime ekleriz.
       email:
         title: E-posta ve telefonla iletişim
         md: |
@@ -325,7 +325,7 @@ translations:
           - ["Tazminat", "82. madde", "11. madde 1. fıkra ğ bendi"]
         note: Verdiğiniz bir onayı ileriye dönük olarak her zaman geri alabilirsiniz (GDPR 7. madde 3. fıkra).
       exercise:
-        title: Haklarınızı nasıl kullanırsınız
+        title: Haklarımı nasıl kullanırım?
         md: |
           [{{email}}](mailto:{{email}}) adresine kısa bir mesaj yeterlidir. Verilerinizi yanlış kişiye vermemek için gerekirse kimliğinizi doğrulamanızı isteriz.
 
@@ -341,7 +341,7 @@ translations:
         md: |
           GitHub, Inc. ABD'de yerleşiktir. ABD için Avrupa Komisyonu'nun AB-ABD Veri Gizliliği Çerçevesi (Data Privacy Framework) hakkında bir yeterlilik kararı vardır. GitHub kendi açıklamasına göre bu çerçeveye katılmıştır. Buna ek olarak standart sözleşme hükümleri uygulanır.
 
-          Türkiye'den gelen ziyaretçiler için yurt dışına aktarım, 1 Haziran 2024'ten beri yürürlükte olan haliyle KVKK 9. maddeye tabidir. Bunun dışında kişisel verileri yurt dışına aktarmayız.
+          Türkiye'den gelen ziyaretçiler için yurt dışına aktarım, 1 Haziran 2024'ten beri yürürlükte olan hâliyle KVKK 9. maddeye tabidir. Bunun dışında kişisel verileri yurt dışına aktarmayız.
       changes:
         title: Değişiklikler
         md: |
