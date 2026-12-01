@@ -43,6 +43,8 @@ for (const path of PAGES.filter((p) => localeOfPath(p) === 'de-DE')) {
         // reaches past its edges.
         if (['hidden', 'clip'].includes(style.overflowX)) {
           const box = el.getBoundingClientRect();
+          // Visually hidden headings (clipped to one pixel on purpose) are read by screen readers only.
+          if (el.clientWidth <= 1) continue;
           const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
           for (let n = walker.nextNode(); n; n = walker.nextNode()) {
             if (!n.textContent?.trim() || n.parentElement?.closest('.sr-only')) continue;
