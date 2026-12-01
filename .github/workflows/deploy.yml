@@ -17,9 +17,10 @@ env:
   SITE_URL: https://atonota.com
   SITE_BASE: /
 
+# A newer push replaces an older run, so its long test jobs never hold back the next deploy.
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: true
 
 jobs:
   build:
