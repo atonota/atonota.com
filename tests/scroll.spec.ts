@@ -1,12 +1,12 @@
 // HAREKET.md sections 1, 2, 3 and 5: scroll parallax inside a fixed mask, reveal on entry,
 // card micro-interactions, sticky side columns and the reading-progress bar.
 import { expect, test } from '@playwright/test';
-import { open } from './helpers';
+import { open, pathOf } from './helpers';
 
 test('card images drift inside their mask with a scroll timeline; reduced motion keeps them still', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1366, height: 900 });
-  await open(page, 'en-gb/portfolio');
+  await open(page, 'en-gb');
   const photo = page.locator('.card-media .photo').first();
   const supported = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
   const s = await photo.evaluate((el) => ({ name: getComputedStyle(el).animationName, scale: getComputedStyle(el).scale, mask: getComputedStyle(el.parentElement!.closest('.card-media')!).overflow }));
@@ -16,7 +16,7 @@ test('card images drift inside their mask with a scroll timeline; reduced motion
     expect(s.scale).toBe('1.12');
   } else expect(s.name).toBe('none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await open(page, 'en-gb/portfolio');
+  await open(page, 'en-gb');
   expect(await photo.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
 });
 
@@ -45,7 +45,7 @@ test('items below the fold reveal once on entry; nothing is hidden without JavaS
 test('cards lift on hover and settle back', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1366, height: 900 });
-  await open(page, 'en-gb/portfolio');
+  await open(page, 'en-gb');
   const card = page.locator('a.card:has(.card-media)').first();
   await card.scrollIntoViewIfNeeded();
   const media = card.locator('.card-media');
@@ -93,4 +93,54 @@ test('long reading pages carry a decorative reading-progress bar', async ({ page
   expect(await bar.evaluate((el) => getComputedStyle(el).display)).toBe(supported ? 'block' : 'none');
   await open(page, 'en-gb');
   await expect(page.locator('.reading-progress')).toHaveCount(0);
+});
+
+test('legal and detail pages list their sections and mark the one being read', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await open(page, 'en-gb/legal/privacy');
+  const toc = page.locator('nav.toc');
+  await expect(toc).toHaveAccessibleName('On this page');
+  const links = toc.locator('a');
+  expect(await links.count()).toBeGreaterThan(5);
+  // Every entry leads to a heading on the page.
+  for (const href of await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')!))) {
+    expect(await page.locator(href.replace(/^#/, '#')).count(), href).toBe(1);
+  }
+  const last = links.last();
+  await page.locator((await last.getAttribute('href'))!).scrollIntoViewIfNeeded();
+  await expect(toc.locator('a[aria-current="location"]')).toHaveCount(1);
+  // At 1366 px it sits beside the text and stays in view.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, 'en-gb/legal/privacy');
+  expect(await toc.evaluate((el) => getComputedStyle(el).position)).toBe('sticky');
+  await page.mouse.wheel(0, 2500);
+  await page.waitForTimeout(200);
+  const box = await toc.boundingBox();
+  expect(box!.y).toBeGreaterThanOrEqual(0);
+  expect(box!.y).toBeLessThan(300);
+
+  // A job advert has several sections, so its side column lists them.
+  await open(page, pathOf('jobs', 'investment-manager', 'en-GB'));
+  await expect(page.locator('aside nav.toc')).toHaveCount(1);
+});
+
+test('the photo band can carry a short figure or a quote beside the text', async ({ page }) => {
+  await open(page, 'en-gb/portfolio');
+  await expect(page.locator('.band-photo .band-stat-value')).toHaveText('€21.5 million');
+  await open(page, 'en-gb/about');
+  await expect(page.locator('.band-photo .band-quote figcaption')).toContainText('Deniz Ertürk');
+});
+
+test('the sticky header compacts with transform only once the page scrolls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await open(page, 'en-gb/about');
+  const supported = await page.evaluate(() => CSS.supports('animation-timeline: scroll()'));
+  test.skip(!supported, 'scroll timelines are not supported in this engine');
+  const height = await page.locator('.site-header').evaluate((el) => el.getBoundingClientRect().height);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(200);
+  const after = await page.locator('.site-header').evaluate((el) => ({ h: el.getBoundingClientRect().height, translate: getComputedStyle(el).translate }));
+  expect(after.h).toBe(height);
+  expect(after.translate).not.toBe('none');
 });

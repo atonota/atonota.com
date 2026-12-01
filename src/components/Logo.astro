@@ -10,8 +10,10 @@ import { site } from '../site.config.mjs';
 interface Props {
   // "load": plays when the page opens (header). "view": plays when it first scrolls into view (footer).
   play?: 'load' | 'view';
+  // Words the link adds after the name, for example ", Home" (one screen-reader text, no gap).
+  suffix?: string;
 }
-const { play = 'load' } = Astro.props;
+const { play = 'load', suffix = '' } = Astro.props;
 const letters = [...site.holdingName];
 ---
 <span class="logo" data-logo={play}>
@@ -20,7 +22,7 @@ const letters = [...site.holdingName];
     <rect class="mark-line" x="0" y="19" width="32" height="3" rx="1.5" />
   </svg>
   <span class="wordmark">
-    <span class="sr-only">{site.holdingName}</span>
+    <span class="sr-only">{site.holdingName}{suffix}</span>
     <span class="logo-letters" aria-hidden="true">{letters.map((ch, i) => <span class="logo-letter" style={`--i: ${i}`}>{ch}</span>)}</span>
   </span>
 </span>

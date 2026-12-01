@@ -9,6 +9,8 @@ const animations = (page: import('@playwright/test').Page) =>
     document
       .querySelector('.site-header .logo')!
       .getAnimations({ subtree: true })
+      // The scroll-linked header compaction is not part of the logo's own playback.
+      .filter((a) => a.timeline === document.timeline)
       .map((a) => {
         const t = a.effect!.getComputedTiming();
         return { end: Number(t.endTime), iterations: Number(t.iterations) };
@@ -56,7 +58,7 @@ test('without JavaScript the logo is complete and still', async ({ browser }) =>
   const page = await context.newPage();
   await page.goto('de');
   const state = await page.evaluate(() => ({
-    running: document.querySelector('.logo')!.getAnimations({ subtree: true }).length,
+    running: document.querySelector('.logo')!.getAnimations({ subtree: true }).filter((a) => a.timeline === document.timeline).length,
     letters: Array.from(document.querySelectorAll('.site-header .logo-letter')).map((l) => getComputedStyle(l).opacity),
   }));
   expect(state.running).toBe(0);

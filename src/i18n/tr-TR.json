@@ -285,5 +285,8 @@
     "link": "Almanca ana sayfaya gidin",
     "movedText": "Bu iş ilanının adresi değişti.",
     "movedLink": "İş ilanına gidin"
+  },
+  "toc": {
+    "title": "Bu sayfada"
   }
 }

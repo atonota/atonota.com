@@ -5,6 +5,7 @@ import PageHead from '../components/PageHead.astro';
 import DraftNotice from '../components/DraftNotice.astro';
 import Sections from '../components/Sections.astro';
 import SiteMapList from '../components/SiteMapList.astro';
+import Toc from '../components/Toc.astro';
 
 interface Props {
   ctx: any;
@@ -15,6 +16,8 @@ const { ctx, record, trail } = Astro.props;
 const tr = ctx.tr(record);
 const where = `pages/${record.id}`;
 const hero = record.sections?.[0]?.type === 'hero';
+// Legal texts are long: their titled sections form the "On this page" list.
+const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.[s.id]?.title).map((s: any) => ({ id: `sec-${s.id}`, label: tr.texts[s.id].title })) : [];
 ---
 {!hero && <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} />}
 {
@@ -31,5 +34,14 @@ const hero = record.sections?.[0]?.type === 'hero';
     </div>
   )
 }
-<Sections ctx={ctx} record={record} where={where} />
+{
+  toc.length > 1 ? (
+    <div class="toc-layout">
+      <Toc ctx={ctx} items={toc} />
+      <div class="toc-body"><Sections ctx={ctx} record={record} where={where} /></div>
+    </div>
+  ) : (
+    <Sections ctx={ctx} record={record} where={where} />
+  )
+}
 {record.id === 'site_map' && <SiteMapList ctx={ctx} record={record} />}

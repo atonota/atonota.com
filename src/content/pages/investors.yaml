@@ -36,7 +36,7 @@ sections:
     person: Charlotte Ainsworth
     photo: portrait-charlotte-ainsworth
   - { id: ir-contact, type: facts }
-  - { id: cta, type: cta, target: contact, intent: investor, photo: resp-climate, align: start }
+  - { id: cta, type: cta, target: contact, intent: investor, photo: head-partners, align: start }
 translations:
   de-DE:
     status: published

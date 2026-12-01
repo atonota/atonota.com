@@ -79,14 +79,18 @@ const policy = ctx.page('cookies');
     var settings = box.querySelector('#consent-settings');
     var btn = function (name) { return box.querySelector('[data-consent-action="' + name + '"]'); };
     var toggles = { analytics: box.querySelector('[data-category="analytics"]'), marketing: box.querySelector('[data-category="marketing"]') };
+    var showToken = 0;
     var show = function () {
       toggles.analytics.checked = !!(state && state.analytics);
       toggles.marketing.checked = !!(state && state.marketing);
       box.hidden = false;
-      // The next frame starts the slide-in transition from the closed position.
-      requestAnimationFrame(function () { requestAnimationFrame(function () { d.setAttribute('data-consent-shown', ''); }); });
+      // The next frame starts the slide-in transition from the closed position. A decision taken
+      // before that frame (a fast keyboard user) cancels it, so the banner does not come back.
+      var token = ++showToken;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (token === showToken) d.setAttribute('data-consent-shown', ''); }); });
     };
     var hide = function () {
+      showToken++;
       d.removeAttribute('data-consent-shown');
       var done = function () { if (!d.hasAttribute('data-consent-shown')) box.hidden = true; };
       var ms = parseFloat(getComputedStyle(box).transitionDuration) * 1000 || 0;

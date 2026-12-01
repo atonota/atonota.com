@@ -39,8 +39,7 @@ const current = LOCALES.find((l) => l.code === locale)!;
   <div class="wrap header-wrap">
     <div class="header-main">
       <a class="brand" href={ctx.page('home')}>
-        <Logo />
-        <span class="sr-only">, {ctx.t('meta.homeName')}</span>
+        <Logo suffix={`, ${ctx.t('meta.homeName')}`} />
       </a>
 
       <!-- Without JavaScript the toggle stays hidden and the navigation is always shown. -->

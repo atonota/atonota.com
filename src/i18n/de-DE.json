@@ -285,5 +285,8 @@
     "link": "Zur deutschen Startseite",
     "movedText": "Diese Stellenanzeige hat eine neue Adresse.",
     "movedLink": "Zur Stellenanzeige"
+  },
+  "toc": {
+    "title": "Auf dieser Seite"
   }
 }

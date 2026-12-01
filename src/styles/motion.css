@@ -15,6 +15,12 @@
   display: inline-flex;
 }
 
+/* A logotype (WCAG 1.4.4 exempts it): at 200 % text on a 320 px screen it stops growing at a
+   share of the screen width, so the header never pushes the page sideways. */
+.logo .wordmark {
+  font-size: min(1.5rem, 9vw);
+}
+
 .logo-letter {
   display: inline-block;
 }
@@ -23,17 +29,17 @@
   html.js .logo[data-logo-play] .mark-peak {
     transform-box: fill-box;
     transform-origin: 50% 100%;
-    animation: logo-peak var(--dur-logo) var(--ease) both;
+    animation: logo-peak var(--dur-logo) var(--ease) backwards;
   }
 
   html.js .logo[data-logo-play] .mark-line {
     transform-box: fill-box;
     transform-origin: 0 50%;
-    animation: logo-line var(--dur-logo) var(--ease) var(--dur-fast) both;
+    animation: logo-line var(--dur-logo) var(--ease) var(--dur-fast) backwards;
   }
 
   html.js .logo[data-logo-play] .logo-letter {
-    animation: logo-letter var(--dur-slow) var(--ease) calc(var(--dur-fast) + var(--i) * var(--logo-step)) both;
+    animation: logo-letter var(--dur-slow) var(--ease) calc(var(--dur-fast) + var(--i) * var(--logo-step)) backwards;
   }
 }
 
@@ -157,7 +163,10 @@ html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true
     :is(.card-media, .page-head-media, .hero-media, .news-thumb, .split-media) .photo {
       --parallax-scale-rest: var(--parallax-scale);
       scale: var(--parallax-scale);
-      animation: media-drift linear both;
+      /* Longhands on purpose: the build must not fold the timeline into the shorthand. */
+      animation-name: media-drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
     }
@@ -165,6 +174,12 @@ html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true
     .split-media {
       overflow: hidden;
       border-radius: var(--r-lg);
+    }
+
+    .news-thumb {
+      display: block;
+      overflow: hidden;
+      border-radius: var(--r-md);
     }
   }
 }
@@ -188,7 +203,8 @@ html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true
     translate: 0 var(--reveal-rise);
   }
 
-  html.reveal [data-reveal] {
+  /* Only the reveal animates; the start state applies at once, so nothing flickers while loading. */
+  html.reveal [data-reveal][data-revealed] {
     transition:
       opacity var(--dur-slow) var(--ease),
       translate var(--dur-slow) var(--ease);
@@ -298,7 +314,10 @@ html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true
       height: var(--progress-h);
       background: var(--c-primary);
       transform-origin: 0 50%;
-      animation: reading linear both;
+      /* Longhands on purpose: the build must not fold the timeline into the shorthand. */
+      animation-name: reading;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
     }
   }
@@ -311,5 +330,186 @@ html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true
 
   to {
     scale: 1 1;
+  }
+}
+
+/* "On this page" (legal texts and detail pages). On phones it is a plain list near the top. */
+.toc {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.toc-title {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--c-ink-2);
+}
+
+.toc-list {
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+
+.toc-link {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--hit);
+  padding-inline-start: var(--sp-3);
+  border-inline-start: var(--line-w) solid var(--c-line);
+  color: var(--c-ink-2);
+  text-decoration: none;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.toc-link:hover {
+  color: var(--c-ink);
+}
+
+/* The section being read: a stronger rule and ink colour (position, not selection or focus). */
+.toc-link[aria-current="location"] {
+  border-inline-start-color: var(--c-primary-ink);
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+}
+
+.toc-layout > .toc {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--sp-5) var(--gutter) 0;
+}
+
+.article-aside .toc {
+  margin-block-end: var(--sp-6);
+}
+
+@media (min-width: 80rem) {
+  .toc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    grid-template-areas: "body toc";
+    column-gap: var(--sp-8);
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .toc-layout > .toc {
+    grid-area: toc;
+    align-self: start;
+    margin: 0;
+    padding: var(--section) 0 0;
+  }
+
+  .toc-body {
+    grid-area: body;
+    min-inline-size: 0;
+  }
+
+  .toc-body .wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+}
+
+@media (min-width: 80rem) and (min-height: 40rem) {
+  .toc-layout > .toc {
+    position: sticky;
+    inset-block-start: calc(var(--header-h, 0px) + var(--sp-5));
+  }
+}
+
+/* Split photo band: the call to action beside a short figure or a quote from the page texts. */
+.band-split {
+  display: grid;
+  gap: var(--sp-7);
+}
+
+@media (min-width: 56rem) {
+  .band-split {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: end;
+    gap: var(--sp-8);
+  }
+}
+
+.band-stat {
+  display: grid;
+  gap: var(--sp-2);
+  padding-block-start: var(--sp-5);
+  border-block-start: var(--line-w) solid var(--c-on-scrim);
+}
+
+.band-stat-value {
+  font-size: var(--fs-stat);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-head);
+}
+
+.band-stat-label {
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-light);
+}
+
+.band-quote {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+  padding-block-start: var(--sp-5);
+  border-block-start: var(--line-w) solid var(--c-on-scrim);
+}
+
+.band-quote blockquote {
+  margin: 0;
+  font-size: var(--fs-quote);
+  font-weight: var(--fw-light);
+  line-height: 1.3;
+}
+
+.band-quote figcaption {
+  font-size: var(--fs-body);
+}
+
+/* Sticky header compacts smoothly once the page scrolls: it moves up a little and the logo
+   becomes a little smaller. Scroll-linked (linear, the named exception), transform only, and only
+   where the header is sticky. With reduced motion or without support it stays as it is. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 64rem) and (min-height: 34rem) and (prefers-reduced-motion: no-preference) {
+    html.js {
+      --progress-top: calc(var(--header-h, 0px) - var(--header-compact));
+    }
+
+    html.js .site-header {
+      /* Longhands on purpose: the build must not fold the timeline into the shorthand. */
+      animation-name: header-compact;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--header-compact-range);
+    }
+
+    html.js .site-header .brand .logo {
+      transform-origin: 0 50%;
+      /* Longhands on purpose: the build must not fold the timeline into the shorthand. */
+      animation-name: logo-compact;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--header-compact-range);
+    }
+  }
+}
+
+@keyframes header-compact {
+  to {
+    translate: 0 calc(var(--header-compact) * -1);
+  }
+}
+
+@keyframes logo-compact {
+  to {
+    scale: 0.9;
   }
 }

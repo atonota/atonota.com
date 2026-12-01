@@ -128,7 +128,9 @@ Bir sayfadaki banda fotoğraf vermek için iki adım izleyin:
 
 Örnek: `{ id: cta, type: cta, target: contact, photo: office-frankfurt, align: start }`.
 
-`align` alanı üç değer alır: `start`, `end` ve `center`.
+`align` alanı dört değer alır: `start`, `end`, `center` ve `split`.
+
+`split` değeri metnin yanına kısa bir rakam ya da alıntı koyar. Rakam için sayfa metnine `stat_value` ve `stat_label` yazın. Alıntı için `quote` ve `quote_by` yazın. Örneğin portföy sayfası bir rakam, hakkımızda sayfası bir alıntı gösterir.
 
 Aynı fotoğrafı aynı sayfada iki kez kullanmayın.
 
@@ -154,7 +156,9 @@ Bugün şu parçalar yerinde kalır:
 
 Uzun okuma sayfalarında başlığın altında ince bir ilerleme çizgisi vardır. Bu sayfalar haber, rapor, iş ilanı, portföy şirketi ve yasal sayfalardır.
 
-Uzun yasal sayfalara içindekiler listesi henüz eklenmedi.
+Yasal sayfalarda ve ayrıntı sayfalarında "Bu sayfada" listesi vardır. Liste sayfanın başlıklarından kendiliğinden oluşur. Okunan bölüm listede koyu görünür. Geniş ekranda liste metnin yanında yerinde kalır.
+
+Geniş ekranda üst bilgi, sayfa kayınca biraz yukarı kayar ve logo biraz küçülür.
 
 ## Formlar nasıl çalışır?
 

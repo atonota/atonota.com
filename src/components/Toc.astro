@@ -1,0 +1,22 @@
+---
+// "On this page": the sections of a long reading page (legal texts, news, reports, job ads,
+// portfolio companies). Wide screens keep it in view (sticky, motion.css); the link of the section
+// being read carries aria-current="location" (set by a small script; plain links without it).
+interface Props {
+  ctx: any;
+  items: { id: string; label: string }[];
+}
+const { ctx, items } = Astro.props;
+---
+{
+  items.length > 1 && (
+    <nav class="toc" aria-labelledby="toc-title" data-toc>
+      <h2 class="toc-title" id="toc-title">{ctx.t('toc.title')}</h2>
+      <ol class="toc-list" role="list">
+        {items.map((it) => (
+          <li><a class="toc-link" href={`#${it.id}`}>{it.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

@@ -140,6 +140,24 @@ const theme = {
           });
           document.documentElement.classList.add('reveal');
         }
+        // "On this page": mark the section being read (a band in the upper part of the viewport).
+        var toc = document.querySelector('[data-toc]');
+        if (toc && 'IntersectionObserver' in window) {
+          var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+          var mark = function (id) {
+            links.forEach(function (l) {
+              if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'location');
+              else l.removeAttribute('aria-current');
+            });
+          };
+          var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+          }, { rootMargin: '-15% 0px -70% 0px' });
+          links.forEach(function (l) {
+            var t = document.getElementById(decodeURIComponent(l.getAttribute('href').slice(1)));
+            if (t) spy.observe(t);
+          });
+        }
         // Animated logo: plays once (on load, or when it first scrolls into view) and again on
         // hover or keyboard focus of its link. CSS keeps it still with reduced motion.
         var play = function (logo) {

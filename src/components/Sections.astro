@@ -556,7 +556,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
 
     if (s.type === 'cta') {
       const href = s.target ? ctx.page(s.target, s.intent ? { intent: s.intent } : undefined) : null;
-      return href ? <PhotoBand ctx={ctx} headingId={hid} title={head.title} text={head.text} button={head.button} href={href} photo={s.photo} align={s.align} where={where} /> : null;
+      return href ? <PhotoBand ctx={ctx} headingId={hid} title={head.title} text={head.text} button={head.button} href={href} photo={s.photo} align={s.align} stat={head.stat_value ? { value: head.stat_value, label: head.stat_label } : undefined} quote={head.quote ? { text: head.quote, by: head.quote_by } : undefined} where={where} /> : null;
     }
 
     throw new Error(`${where}: unknown section type "${s.type}"`);

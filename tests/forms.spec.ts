@@ -191,6 +191,8 @@ test('the branded check box shows the brand fill when ticked and keeps working b
   await box.focus();
   await page.keyboard.press('Space');
   await expect(box).toBeChecked();
+  // The fill changes with a short transition both ways.
+  await page.waitForTimeout(400);
   const after = await box.evaluate((el) => getComputedStyle(el).backgroundColor);
   const primary = await page.evaluate(() => {
     const el = document.createElement('div');
@@ -203,6 +205,6 @@ test('the branded check box shows the brand fill when ticked and keeps working b
   expect(after).not.toBe(before);
   expect(after).toBe(primary);
   expect(await box.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('svg');
-  await page.locator('#form-contact label.choice').filter({ has: box }).click();
+  await page.locator('#form-contact label.choice').filter({ has: page.locator('input[type="checkbox"]') }).click();
   await expect(box).not.toBeChecked();
 });

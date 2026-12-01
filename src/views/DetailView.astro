@@ -10,6 +10,7 @@ import Sections from '../components/Sections.astro';
 import Form from '../components/Form.astro';
 import RecordList from '../components/RecordList.astro';
 import PhotoBand from '../components/PhotoBand.astro';
+import Toc from '../components/Toc.astro';
 import { DETAIL_TEMPLATES } from '../lib/registry.mjs';
 import { publishedList } from '../lib/site-data.mjs';
 import { formatStat } from '../lib/stats.mjs';
@@ -68,9 +69,11 @@ const companyContact = collection === 'portfolio' ? ctx.page('contact', { intent
 const BANDS: Record<string, { intent: string; photos: string[] }> = {
   news: { intent: 'press', photos: ['office-frankfurt', 'office-london'] },
   jobs: { intent: 'careers', photos: ['resp-people', 'office-istanbul'] },
-  reports: { intent: 'investor', photos: ['news-capital-markets-day', 'office-london'] },
+  reports: { intent: 'investor', photos: ['office-london', 'office-frankfurt'] },
   portfolio: { intent: 'partnership', photos: ['office-istanbul', 'office-frankfurt'] },
 };
+// The headings of the article body form the "On this page" list in the side column.
+const tocItems = [...String(tr.body_html ?? '').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], label: m[2].replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') }));
 const bandPhoto = BANDS[collection]?.photos.find((id) => id !== record.image);
 const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page('contact', { intent: BANDS[collection].intent }), key: `detail.band.${collection}` } : null;
 ---
@@ -144,6 +147,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
       <div class="prose prose-article" set:html={html(tr.body_html)} />
     </article>
     <aside class="article-aside" aria-label={ctx.t('detail.aside')}>
+      <Toc ctx={ctx} items={tocItems} />
       {collection === 'portfolio' && tr.thesis?.length > 0 && (
         <div class="aside-block">
           <h2 class="aside-title">{ctx.t('portfolio.thesis')}</h2>

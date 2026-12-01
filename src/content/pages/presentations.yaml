@@ -13,7 +13,7 @@ sections:
     demo: true
   - id: cta
     type: cta
-    photo: report-presentation
+    photo: head-value-creation
     align: center
     target: contact
     intent: investor

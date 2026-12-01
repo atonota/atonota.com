@@ -124,6 +124,9 @@
   --reveal-rise: 0.5rem;
   --reveal-step: 70ms;
   --progress-h: 3px;
+  /* The sticky header moves up this far over the first part of the scroll. */
+  --header-compact: 0.5rem;
+  --header-compact-range: 6rem;
 
   /* Scrim behind every open overlay (HAREKET.md section 8). */
   --scrim-blur: 2px;

@@ -44,7 +44,7 @@ sections:
       - { id: faq-technology }
       - { id: faq-research }
       - { id: faq-conflict }
-  - { id: cta, type: cta, target: contact, intent: partnership, photo: head-careers, align: start }
+  - { id: cta, type: cta, target: contact, intent: partnership, photo: head-approach, align: start }
 translations:
   de-DE:
     status: published

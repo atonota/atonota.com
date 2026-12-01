@@ -18,7 +18,7 @@ sections:
       - { id: kit-boilerplate, icon: book }
       - { id: kit-embargo, icon: lock }
   - { id: principles, type: statement }
-  - { id: cta, type: cta, target: contact, intent: press, photo: news-istanbul-office, align: center }
+  - { id: cta, type: cta, target: contact, intent: press, photo: head-contact, align: center }
 translations:
   de-DE:
     status: published

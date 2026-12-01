@@ -51,7 +51,7 @@ sections:
     demo: true
     person: Dr. Helena Vossberg
     photo: portrait-helena-vossberg
-  - { id: cta, type: cta, target: contact, intent: general, photo: resp-community, align: start }
+  - { id: cta, type: cta, target: contact, intent: general, photo: resp-community, align: split }
 translations:
   de-DE:
     status: published
@@ -178,6 +178,8 @@ translations:
         title: Lernen Sie uns persönlich kennen
         text: Ein Kaffee in Frankfurt, ein Çay in Levent oder ein Anruf nach London. Wir freuen uns auf Ihre Nachricht.
         button: Kontakt aufnehmen
+        quote: „Wer hier Vertrauen gewinnen will, muss zuhören, Tee trinken und dann liefern, und zwar in genau dieser Reihenfolge.“
+        quote_by: Deniz Ertürk, Leiterin Portfolioentwicklung
   en-GB:
     status: published
     title: A holding company that thinks in decades
@@ -303,6 +305,8 @@ translations:
         title: Get to know us in person
         text: A coffee in Frankfurt, a glass of Turkish tea in Levent or a call to London. We look forward to hearing from you.
         button: Get in touch
+        quote: “If you want to earn trust here, you listen, you drink tea and then you deliver, in exactly that order.”
+        quote_by: Deniz Ertürk, Head of Portfolio Development
   tr-TR:
     status: published
     title: Onlarca yıl ileriyi düşünen bir holding
@@ -428,3 +432,5 @@ translations:
         title: Bizi yakından tanıyın
         text: Frankfurt'ta bir kahve, Levent'te bir çay ya da Londra'ya bir telefon. Mesajınızı bekliyoruz.
         button: Bize ulaşın
+        quote: “Burada güven kazanmak isteyen önce dinler, sonra çay içer, en sonunda da sözünü yerine getirir.”
+        quote_by: Deniz Ertürk, Portföy Geliştirme Direktörü

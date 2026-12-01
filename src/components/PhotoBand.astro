@@ -14,10 +14,13 @@ interface Props {
   button: string;
   href: string;
   photo?: string;
-  align?: 'start' | 'end' | 'center';
+  align?: 'start' | 'end' | 'center' | 'split';
+  // Split layout: a short figure or a quote beside the text (from the page texts, never invented).
+  stat?: { value: string; label: string };
+  quote?: { text: string; by: string };
   where: string;
 }
-const { ctx, headingId, title, text, button, href, photo, align = 'start', where } = Astro.props;
+const { ctx, headingId, title, text, button, href, photo, align = 'start', stat, quote, where } = Astro.props;
 ---
 <section class={`section section-cta${photo ? ' band-photo' : ''}`} data-align={photo ? align : undefined} aria-labelledby={headingId}>
   {
@@ -27,11 +30,27 @@ const { ctx, headingId, title, text, button, href, photo, align = 'start', where
       </div>
     )
   }
-  <div class="wrap">
+  <div class={`wrap${align === 'split' && (stat || quote) ? ' band-split' : ''}`}>
     <div class="cta">
       <h2 id={headingId}>{title}</h2>
       {text && <p>{text}</p>}
       <a class="btn btn-primary" href={href}>{button}<Icon name="arrow" /></a>
     </div>
+    {
+      align === 'split' && stat && (
+        <p class="band-stat">
+          <span class="band-stat-value">{stat.value}</span>
+          <span class="band-stat-label">{stat.label}</span>
+        </p>
+      )
+    }
+    {
+      align === 'split' && !stat && quote && (
+        <figure class="band-quote">
+          <blockquote><p>{quote.text}</p></blockquote>
+          <figcaption>{quote.by}</figcaption>
+        </figure>
+      )
+    }
   </div>
 </section>

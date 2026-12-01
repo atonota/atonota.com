@@ -22,7 +22,7 @@ sections:
     type: logos
     demo: true
     items: [Rheinwerk Capital, Bosporus Ventures, Kestrel Family Office, Lindwurm Partners, Hanse Growth Fund, Marmara Teknoloji Yatırım, Northbridge Angels]
-  - { id: cta, type: cta, target: contact, intent: founder, photo: head-contact, align: end }
+  - { id: cta, type: cta, target: contact, intent: founder, photo: head-investors, align: split }
 translations:
   de-DE:
     status: published
@@ -85,6 +85,8 @@ translations:
         title: Bauen Sie das nächste Fundament?
         text: Erzählen Sie uns, woran Sie arbeiten. Wir antworten persönlich, meist innerhalb einer Woche.
         button: Gespräch anfragen
+        stat_value: 21,5 Mio. Euro
+        stat_label: an Kapital für das Portfolio zugesagt (ungeprüft)
   en-GB:
     status: published
     title: Few companies, chosen with care
@@ -146,6 +148,8 @@ translations:
         title: Are you building the next foundation?
         text: Tell us what you are working on. We reply in person, usually within a week.
         button: Request a conversation
+        stat_value: €21.5 million
+        stat_label: committed to the portfolio (unaudited)
   tr-TR:
     status: published
     title: Özenle seçilmiş az sayıda şirket
@@ -207,3 +211,5 @@ translations:
         title: Bir sonraki temeli siz mi kuruyorsunuz?
         text: Üzerinde çalıştığınız işi bize anlatın. Genellikle bir hafta içinde bizzat yanıt veririz.
         button: Görüşme iste
+        stat_value: 21,5 milyon avro
+        stat_label: portföye taahhüt edilen sermaye (denetlenmemiş)

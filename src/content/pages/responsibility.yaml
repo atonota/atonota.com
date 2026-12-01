@@ -28,7 +28,7 @@ sections:
     items:
       - { id: card-esg-report, target: "/~reports/esg-report-2025", photo: report-esg }
       - { id: card-governance, target: "/~page/governance", photo: head-governance }
-  - { id: cta, type: cta, target: contact, intent: general, photo: head-approach, align: end }
+  - { id: cta, type: cta, target: contact, intent: general, photo: office-frankfurt, align: end }
 translations:
   de-DE:
     status: published

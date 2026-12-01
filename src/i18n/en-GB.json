@@ -285,5 +285,8 @@
     "link": "Go to the German home page",
     "movedText": "This job advert has a new address.",
     "movedLink": "Go to the job advert"
+  },
+  "toc": {
+    "title": "On this page"
   }
 }
