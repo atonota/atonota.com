@@ -278,3 +278,17 @@ test('iPhone profile: the banner buttons are fully visible and can be tapped @to
   await banner(page).locator('[data-consent-action="reject"]').tap();
   await expect(banner(page)).toBeHidden();
 });
+
+test('on a small phone the banner heading is visible first; the text part scrolls from the top', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await openFresh(page, 'tr');
+  await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
+  await settled(page);
+  const pos = await page.locator('#consent .consent-body').evaluate((body) => {
+    const h = body.querySelector('h2')!.getBoundingClientRect();
+    const b = body.getBoundingClientRect();
+    return { headingTop: h.top, bodyTop: b.top, scrollTop: body.scrollTop };
+  });
+  expect(pos.scrollTop).toBe(0);
+  expect(pos.headingTop).toBeGreaterThanOrEqual(pos.bodyTop - 1);
+});

@@ -5,7 +5,7 @@
  */
 
 /* ---------- 7. Animated logo ---------- */
-.logo {
+.brand-logo {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-3);
@@ -17,7 +17,7 @@
 
 /* A logotype (WCAG 1.4.4 exempts it): at 200 % text on a 320 px screen it stops growing at a
    share of the screen width, so the header never pushes the page sideways. */
-.logo .wordmark {
+.brand-logo .wordmark {
   font-size: min(1.5rem, 9vw);
 }
 
@@ -26,19 +26,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .logo[data-logo-play] .mark-peak {
+  html.js .brand-logo[data-logo-play] .mark-peak {
     transform-box: fill-box;
     transform-origin: 50% 100%;
     animation: logo-peak var(--dur-logo) var(--ease) backwards;
   }
 
-  html.js .logo[data-logo-play] .mark-line {
+  html.js .brand-logo[data-logo-play] .mark-line {
     transform-box: fill-box;
     transform-origin: 0 50%;
     animation: logo-line var(--dur-logo) var(--ease) var(--dur-fast) backwards;
   }
 
-  html.js .logo[data-logo-play] .logo-letter {
+  html.js .brand-logo[data-logo-play] .logo-letter {
     animation: logo-letter var(--dur-slow) var(--ease) calc(var(--dur-fast) + var(--i) * var(--logo-step)) backwards;
   }
 }
@@ -488,7 +488,7 @@ html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true
       animation-range: 0 var(--header-compact-range);
     }
 
-    html.js .site-header .brand .logo {
+    html.js .site-header .brand .brand-logo {
       transform-origin: 0 50%;
       /* Longhands on purpose: the build must not fold the timeline into the shorthand. */
       animation-name: logo-compact;

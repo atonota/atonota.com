@@ -2763,7 +2763,8 @@ html[data-consent-shown] .consent {
   overflow-y: auto;
   overscroll-behavior: contain;
   display: grid;
-  align-content: center;
+  /* "safe": when the text is taller than its box it starts at the top (the heading stays reachable). */
+  align-content: safe center;
   gap: var(--sp-5);
 }
 

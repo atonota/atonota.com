@@ -7,7 +7,7 @@ import { open } from './helpers';
 const animations = (page: import('@playwright/test').Page) =>
   page.evaluate(() =>
     document
-      .querySelector('.site-header .logo')!
+      .querySelector('.site-header .brand-logo')!
       .getAnimations({ subtree: true })
       // The scroll-linked header compaction is not part of the logo's own playback.
       .filter((a) => !('ScrollTimeline' in window && a.timeline instanceof (window as any).ScrollTimeline))
@@ -22,7 +22,7 @@ test('the header logo plays once, ends within 5 seconds and keeps the link name'
   await open(page, 'en-gb');
   const brand = page.locator('.site-header a.brand');
   await expect(brand).toHaveAccessibleName('AtonotA, Home');
-  await expect(page.locator('.site-header .logo svg')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('.site-header .brand-logo svg')).toHaveAttribute('aria-hidden', 'true');
   const runs = await animations(page);
   expect(runs.length).toBeGreaterThan(2);
   for (const r of runs) {
@@ -58,7 +58,7 @@ test('without JavaScript the logo is complete and still', async ({ browser }) =>
   const page = await context.newPage();
   await page.goto('de');
   const state = await page.evaluate(() => ({
-    running: document.querySelector('.logo')!.getAnimations({ subtree: true }).filter((a) => !('ScrollTimeline' in window && a.timeline instanceof (window as any).ScrollTimeline)).length,
+    running: document.querySelector('.brand-logo')!.getAnimations({ subtree: true }).filter((a) => !('ScrollTimeline' in window && a.timeline instanceof (window as any).ScrollTimeline)).length,
     letters: Array.from(document.querySelectorAll('.site-header .logo-letter')).map((l) => getComputedStyle(l).opacity),
   }));
   expect(state.running).toBe(0);
