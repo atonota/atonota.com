@@ -127,3 +127,79 @@ test('the application form on a job ad follows the same demo rule', async ({ pag
     await expect(form.locator('[role="combobox"]')).toHaveCount(1);
   }
 });
+
+// TUR4 section 9: a field never has the page or card colour (it would look like a hole), its border
+// reaches 3:1 against field, page and card, and each state has its own surface.
+test('form fields have their own surface in light and dark, with a 3:1 border', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await open(page, 'de/kontakt');
+    const c = await page.evaluate(() => {
+      const probe = (css: string) => {
+        const el = document.createElement('div');
+        el.style.background = css;
+        document.body.appendChild(el);
+        const v = getComputedStyle(el).backgroundColor;
+        el.remove();
+        return v;
+      };
+      const bg = (q: string) => getComputedStyle(document.querySelector(q)!).backgroundColor;
+      const border = (q: string) => getComputedStyle(document.querySelector(q)!).borderTopColor;
+      return {
+        page: getComputedStyle(document.body).backgroundColor,
+        card: probe('var(--c-surface)'),
+        field: probe('var(--c-field)'),
+        states: ['--c-field-hover', '--c-field-focus', '--c-field-filled', '--c-field-disabled', '--c-field-invalid'].map((t) => probe(`var(${t})`)),
+        input: bg('#form-contact-name'),
+        textarea: bg('#form-contact form textarea, #form-contact textarea'),
+        check: bg('#form-contact input[type="checkbox"]'),
+        combo: bg('#form-contact [role="combobox"]'),
+        filled: probe('var(--c-field-filled)'),
+        border: border('#form-contact-name'),
+        checkBorder: border('#form-contact input[type="checkbox"]'),
+      };
+    });
+    for (const key of ['input', 'textarea', 'check'] as const) {
+      expect(c[key], `${scheme} ${key}`).toBe(c.field);
+      expect(c[key], `${scheme} ${key}`).not.toBe(c.page);
+      expect(c[key], `${scheme} ${key}`).not.toBe(c.card);
+    }
+    // The topic already has a value, so it shows the filled surface.
+    expect(c.combo, `${scheme} combobox`).toBe(c.filled);
+    expect(new Set([c.field, ...c.states]).size, `${scheme}: every state has its own surface`).toBe(6);
+    for (const s of c.states) expect([c.page, c.card]).not.toContain(s);
+    const lum = (rgb: string) => {
+      const [r, g, b] = rgb.match(/\d+/g)!.slice(0, 3).map((n) => Number(n) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a: string, b: string) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+    for (const ground of [c.field, c.page, c.card]) {
+      expect(ratio(c.border, ground), `${scheme} border against ${ground}`).toBeGreaterThanOrEqual(3);
+      expect(ratio(c.checkBorder, ground), `${scheme} check box border against ${ground}`).toBeGreaterThanOrEqual(3);
+    }
+  }
+});
+
+test('the branded check box shows the brand fill when ticked and keeps working by keyboard', async ({ page }) => {
+  await open(page, 'de/kontakt');
+  const box = page.locator('#form-contact input[type="checkbox"]');
+  expect(await box.evaluate((el) => getComputedStyle(el).appearance)).toBe('none');
+  const before = await box.evaluate((el) => getComputedStyle(el).backgroundColor);
+  await box.focus();
+  await page.keyboard.press('Space');
+  await expect(box).toBeChecked();
+  const after = await box.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const primary = await page.evaluate(() => {
+    const el = document.createElement('div');
+    el.style.background = 'var(--c-primary)';
+    document.body.appendChild(el);
+    const v = getComputedStyle(el).backgroundColor;
+    el.remove();
+    return v;
+  });
+  expect(after).not.toBe(before);
+  expect(after).toBe(primary);
+  expect(await box.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('svg');
+  await page.locator('#form-contact label.choice').filter({ has: box }).click();
+  await expect(box).not.toBeChecked();
+});

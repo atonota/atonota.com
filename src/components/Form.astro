@@ -132,13 +132,14 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
           <label for={id}>{ctx.t(`form.field.${field.name}`)} {req}</label>
           {hintText && <p class="hint" id={hintId}>{hintText}</p>}
           {field.type === 'textarea' ? (
-            <textarea id={id} name={nameOf(field)} rows="6" data-field={field.name} required={nativeRequired} aria-describedby={describedBy} />
+            <textarea id={id} name={nameOf(field)} rows="6" placeholder=" " data-field={field.name} required={nativeRequired} aria-describedby={describedBy} />
           ) : (
             <input
               id={id}
               type={field.type}
               name={nameOf(field)}
               autocomplete={field.autocomplete}
+              placeholder=" "
               data-field={field.name}
               required={nativeRequired}
               aria-describedby={describedBy}
@@ -233,6 +234,8 @@ const errorForms = { one: ctx.tp('form.errorSummary', 1).replace('1', '{count}')
       var render = function () {
         var cur = current();
         value.textContent = options[cur].textContent;
+        // Filled surface once a choice is made (the same state token as a typed field).
+        wrap.toggleAttribute('data-filled', radios.some(function (r) { return r.checked; }));
         options.forEach(function (o, i) {
           o.setAttribute('aria-selected', i === cur ? 'true' : 'false');
           o.classList.toggle('is-active', i === active && !list.hidden);

@@ -39,6 +39,18 @@
   --c-on-scrim: #ffffff;
   --c-error: #b3261e;
   --c-error-soft: #fbe9e7;
+  /* Form fields have their own surface: one step darker than page and card, never a "hole".
+     The border keeps at least 3:1 against the field, the page and the card (WCAG 1.4.11). */
+  --c-field: #e4ebe7;
+  --c-field-hover: #dae3de;
+  --c-field-focus: #edf2ef;
+  --c-field-filled: #e0e8e4;
+  --c-field-disabled: #d5ddd9;
+  --c-field-invalid: #fbe9e7;
+  --c-field-border: #66796f;
+  --c-field-border-hover: #0f2620;
+  /* Check mark drawn in the ink used on primary fills (the same in both themes). */
+  --check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23052e23' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
   /* Type: Outfit for everything, JetBrains Mono for code. */
   --font-sans: "Outfit Variable", "Outfit", system-ui, sans-serif;
@@ -140,6 +152,14 @@
     --c-inverse-focus: #0b6d55;
     --c-error: #ffb4a9;
     --c-error-soft: #3d1512;
+    --c-field: #172b25;
+    --c-field-hover: #1d332c;
+    --c-field-focus: #1a2f29;
+    --c-field-filled: #19302a;
+    --c-field-disabled: #132520;
+    --c-field-invalid: #3d1512;
+    --c-field-border: #7a958c;
+    --c-field-border-hover: #e6efeb;
     --sh-1: 0 1px 2px rgb(0 0 0 / 0.4);
     --sh-2: 0 14px 40px rgb(0 0 0 / 0.5);
   }
@@ -171,6 +191,14 @@
   --c-inverse-focus: #0b6d55;
   --c-error: #ffb4a9;
   --c-error-soft: #3d1512;
+  --c-field: #172b25;
+  --c-field-hover: #1d332c;
+  --c-field-focus: #1a2f29;
+  --c-field-filled: #19302a;
+  --c-field-disabled: #132520;
+  --c-field-invalid: #3d1512;
+  --c-field-border: #7a958c;
+  --c-field-border-hover: #e6efeb;
   --sh-1: 0 1px 2px rgb(0 0 0 / 0.4);
   --sh-2: 0 14px 40px rgb(0 0 0 / 0.5);
 }

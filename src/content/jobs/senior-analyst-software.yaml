@@ -5,11 +5,13 @@ demo: true
 team: investments
 location: london
 date: 2026-11-06
+level: senior
+old_slugs: { de-DE: senior-analyst-software, en-GB: senior-analyst-software, tr-TR: kidemli-yazilim-analisti }
 translations:
   de-DE:
     status: published
-    title: Senior Analyst Software (m/w/d)
-    slug: senior-analyst-software
+    title: Senior Investmentanalyst Software (m/w/d)
+    slug: senior-investmentanalyst-software
     summary: Sie durchleuchten Märkte für offene Unternehmenssoftware, prüfen Code und Zahlen und bereiten Beteiligungen vor. Vollzeit in London, hybrid, mit Reisen.
     team_label: Investments
     location_label: London, hybrid
@@ -43,8 +45,8 @@ translations:
       Senden Sie Ihren Lebenslauf und eine kurze Analyse eines offenen Softwareunternehmens Ihrer Wahl, höchstens eine Seite, an karriere@example.com, oder nutzen Sie das Formular unten. Wir melden uns innerhalb von zehn Arbeitstagen.
   en-GB:
     status: published
-    title: Senior Analyst, Software
-    slug: senior-analyst-software
+    title: Senior Investment Analyst, Software
+    slug: senior-investment-analyst-software
     summary: You map markets for open business software, examine code and numbers, and prepare our investments. Full-time in London, hybrid working, with some travel.
     team_label: Investments
     location_label: London, hybrid
@@ -79,7 +81,7 @@ translations:
   tr-TR:
     status: published
     title: Kıdemli Yatırım Analisti (Yazılım)
-    slug: kidemli-yazilim-analisti
+    slug: kidemli-yatirim-analisti-yazilim
     summary: Açık kurumsal yazılım pazarlarını haritalayacak, kodu ve rakamları inceleyecek, yatırımlarımızı hazırlayacaksınız. Londra'da tam zamanlı, hibrit.
     team_label: Yatırımlar
     location_label: Londra, hibrit

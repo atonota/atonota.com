@@ -5,11 +5,13 @@ demo: true
 team: investments
 location: frankfurt
 date: 2026-11-20
+level: mid
+old_slugs: { de-DE: investment-manager, en-GB: investment-manager, tr-TR: yatirim-yoneticisi }
 translations:
   de-DE:
     status: published
-    title: Investment Manager (m/w/d)
-    slug: investment-manager
+    title: Mid-Level Investment Manager (m/w/d)
+    slug: mid-level-investment-manager
     summary: Sie prüfen europäische Open-Source-Softwareunternehmen, bilden sich ein fundiertes Urteil und begleiten Beteiligungen über Jahre. Vollzeit in Frankfurt am Main, hybrid.
     team_label: Investments
     location_label: Frankfurt am Main, hybrid
@@ -44,8 +46,8 @@ translations:
       Senden Sie Ihren Lebenslauf und ein paar Sätze dazu, welches Softwareunternehmen Sie zuletzt beeindruckt hat und warum, an karriere@example.com, oder nutzen Sie das Formular unten. Ein formelles Anschreiben brauchen wir nicht. Wir melden uns innerhalb von zehn Arbeitstagen.
   en-GB:
     status: published
-    title: Investment Manager
-    slug: investment-manager
+    title: Mid-level Investment Manager
+    slug: mid-level-investment-manager
     summary: You assess open European software companies, build conviction and stand by investments for years. Full-time in Frankfurt am Main, hybrid working.
     team_label: Investments
     location_label: Frankfurt am Main, hybrid
@@ -80,8 +82,8 @@ translations:
       Send your CV and a few lines on which software company impressed you most recently, and why, to karriere@example.com, or use the form below. We do not need a formal cover letter. We will reply within ten working days.
   tr-TR:
     status: published
-    title: Yatırım Yöneticisi
-    slug: yatirim-yoneticisi
+    title: Mid-Level Yatırım Yöneticisi
+    slug: mid-level-yatirim-yoneticisi
     summary: Avrupa'daki açık yazılım şirketlerini inceleyecek, kanaat oluşturacak ve yatırımlara yıllarca eşlik edeceksiniz. Frankfurt am Main'de tam zamanlı, hibrit çalışma.
     team_label: Yatırımlar
     location_label: Frankfurt am Main, hibrit

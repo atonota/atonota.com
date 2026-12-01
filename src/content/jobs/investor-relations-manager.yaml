@@ -5,11 +5,13 @@ demo: true
 team: investor-relations
 location: frankfurt
 date: 2026-11-12
+level: senior
+old_slugs: { de-DE: investor-relations-manager, en-GB: investor-relations-manager, tr-TR: yatirimci-iliskileri-yoneticisi }
 translations:
   de-DE:
     status: published
-    title: Investor Relations Manager (m/w/d)
-    slug: investor-relations-manager
+    title: Senior Investor Relations Manager (m/w/d)
+    slug: senior-investor-relations-manager
     summary: Sie erzählen die Geschichte von {{holding}} in Zahlen und Worten, denen Aktionärinnen, Aktionäre und Co-Investoren vertrauen. Vollzeit in Frankfurt am Main, hybrid.
     team_label: Investor Relations
     location_label: Frankfurt am Main, hybrid
@@ -44,8 +46,8 @@ translations:
       Senden Sie Ihren Lebenslauf und eine Textprobe, gern einen Absatz aus einem Bericht, auf den Sie stolz sind, an karriere@example.com, oder nutzen Sie das Formular unten. Wir melden uns innerhalb von zehn Arbeitstagen.
   en-GB:
     status: published
-    title: Investor Relations Manager
-    slug: investor-relations-manager
+    title: Senior Investor Relations Manager
+    slug: senior-investor-relations-manager
     summary: You tell the story of {{holding}} in figures and words that shareholders and co-investors trust. Full-time in Frankfurt am Main, with hybrid working.
     team_label: Investor relations
     location_label: Frankfurt am Main, hybrid
@@ -80,8 +82,8 @@ translations:
       Send your CV and a writing sample, perhaps a paragraph from a report you are proud of, to karriere@example.com, or use the form below. We will reply within ten working days.
   tr-TR:
     status: published
-    title: Yatırımcı İlişkileri Yöneticisi
-    slug: yatirimci-iliskileri-yoneticisi
+    title: Kıdemli Yatırımcı İlişkileri Yöneticisi
+    slug: kidemli-yatirimci-iliskileri-yoneticisi
     summary: "{{holding}} şirketinin hikâyesini pay sahiplerinin ve ortak yatırımcıların güvendiği rakamlar ve sözlerle anlatacaksınız. Frankfurt am Main'de tam zamanlı, hibrit."
     team_label: Yatırımcı ilişkileri
     location_label: Frankfurt am Main, hibrit

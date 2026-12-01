@@ -32,5 +32,11 @@ export const collections = {
   portfolio: make('portfolio', { website: z.string().url(), founded: z.number(), invested: isoDate }),
   news: make('news', { kind: z.enum(['press', 'news', 'ir']), date: isoDate, company_ids: z.array(z.string()).optional() }),
   reports: make('reports', { kind: z.enum(['annual', 'interim', 'esg', 'presentation']), date: isoDate }),
-  jobs: make('jobs', { team: z.string(), location: z.string() }),
+  // Job titles name level + discipline + role (IS-ILANI-ADLARI.md); a renamed job keeps its old address.
+  jobs: make('jobs', {
+    team: z.string(),
+    location: z.string(),
+    level: z.enum(['junior', 'mid', 'senior', 'lead']),
+    old_slugs: z.object({ 'de-DE': z.string(), 'en-GB': z.string(), 'tr-TR': z.string() }).partial().optional(),
+  }),
 };

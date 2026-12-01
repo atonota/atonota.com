@@ -118,7 +118,15 @@
     "apply": "Ihre Bewerbung",
     "applyText": "Ein Lebenslauf genügt für den Anfang. Ein Anschreiben lesen wir gern, verlangen es aber nicht.",
     "facts": "Auf einen Blick",
-    "tableCaption": "Offene Stellen mit Bereich, Standort und Umfang"
+    "tableCaption": "Offene Stellen mit Bereich, Standort und Umfang",
+    "level": "Stufe",
+    "filterLevel": "Nach Stufe filtern",
+    "levels": {
+      "junior": "Junior",
+      "mid": "Mid-Level",
+      "senior": "Senior",
+      "lead": "Lead"
+    }
   },
   "news": {
     "companies": "Unternehmen in dieser Meldung",
@@ -257,6 +265,8 @@
   "redirect": {
     "title": "Weiter zu AtonotA",
     "text": "Sie werden zur deutschen Startseite weitergeleitet.",
-    "link": "Zur deutschen Startseite"
+    "link": "Zur deutschen Startseite",
+    "movedText": "Diese Stellenanzeige hat eine neue Adresse.",
+    "movedLink": "Zur Stellenanzeige"
   }
 }

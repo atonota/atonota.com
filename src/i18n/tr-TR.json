@@ -118,7 +118,15 @@
     "apply": "Başvurunuz",
     "applyText": "Başlangıç için bir özgeçmiş yeterli. Ön yazıyı okumaktan memnun oluruz ama zorunlu değil.",
     "facts": "Kısaca",
-    "tableCaption": "Açık pozisyonların ekibi, yeri ve çalışma şekli"
+    "tableCaption": "Açık pozisyonların ekibi, yeri ve çalışma şekli",
+    "level": "Seviye",
+    "filterLevel": "Seviyeye göre süzün",
+    "levels": {
+      "junior": "Junior",
+      "mid": "Mid-Level",
+      "senior": "Kıdemli",
+      "lead": "Lead"
+    }
   },
   "news": {
     "companies": "Bu haberdeki şirketler",
@@ -257,6 +265,8 @@
   "redirect": {
     "title": "AtonotA'ya devam",
     "text": "Almanca ana sayfaya yönlendiriliyorsunuz.",
-    "link": "Almanca ana sayfaya gidin"
+    "link": "Almanca ana sayfaya gidin",
+    "movedText": "Bu iş ilanının adresi değişti.",
+    "movedLink": "İş ilanına gidin"
   }
 }

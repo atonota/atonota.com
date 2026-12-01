@@ -118,7 +118,15 @@
     "apply": "Your application",
     "applyText": "A CV is enough to begin with. We are happy to read a cover letter, but we do not require one.",
     "facts": "At a glance",
-    "tableCaption": "Open roles with team, location and hours"
+    "tableCaption": "Open roles with team, location and hours",
+    "level": "Level",
+    "filterLevel": "Filter by level",
+    "levels": {
+      "junior": "Junior",
+      "mid": "Mid-level",
+      "senior": "Senior",
+      "lead": "Lead"
+    }
   },
   "news": {
     "companies": "Companies in this story",
@@ -257,6 +265,8 @@
   "redirect": {
     "title": "On to AtonotA",
     "text": "You are being taken to the German home page.",
-    "link": "Go to the German home page"
+    "link": "Go to the German home page",
+    "movedText": "This job advert has a new address.",
+    "movedLink": "Go to the job advert"
   }
 }

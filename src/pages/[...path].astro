@@ -5,15 +5,30 @@ import DetailView from '../views/DetailView.astro';
 import { loadSite } from '../lib/content';
 import { makeContext } from '../lib/context.mjs';
 import { alternatesOf } from '../lib/site-data.mjs';
-import { DETAIL_TEMPLATES, PAGE_PARENT, absolute, registryLabel } from '../lib/registry.mjs';
+import { DETAIL_TEMPLATES, LOCALE_CODES, PAGE_PARENT, absolute, detailPath, localPath, registryLabel } from '../lib/registry.mjs';
 import { SITE_BASE } from '../site.config.mjs';
 
 export async function getStaticPaths() {
-  const { routes } = await loadSite();
-  return routes.map((route) => ({ params: { path: route.path.slice(SITE_BASE.length + 1) }, props: { route } }));
+  const { records, routes } = await loadSite();
+  const pages = routes.map((route) => ({ params: { path: route.path.slice(SITE_BASE.length + 1) }, props: { route, legacy: null } }));
+  // A renamed job keeps its old address as a small redirect page (old_slugs on the record).
+  const taken = new Set(routes.map((r) => r.path));
+  const legacy = [];
+  for (const record of records.jobs) {
+    for (const locale of LOCALE_CODES) {
+      const old = record.old_slugs?.[locale];
+      const route = routes.find((r) => r.collection === 'jobs' && r.id === record.id && r.locale === locale);
+      if (!old || !route) continue;
+      const path = localPath(locale, detailPath('jobs', old, locale));
+      if (taken.has(path)) continue;
+      taken.add(path);
+      legacy.push({ params: { path: path.slice(SITE_BASE.length + 1) }, props: { route, legacy: { target: route.path } } });
+    }
+  }
+  return [...pages, ...legacy];
 }
 
-const { route } = Astro.props;
+const { route, legacy } = Astro.props;
 const { records, routes } = await loadSite();
 const ctx = makeContext({ locale: route.locale, records, routes, route });
 const tr = ctx.tr(route.record);
@@ -31,6 +46,20 @@ const trail =
       : [crumb('home'), ...chain(route.id).slice(0, -1).map(crumb), { label: tr.title, href: null }]
     : [crumb('home'), ...chain(DETAIL_TEMPLATES[route.template].parent).map(crumb), { label: tr.title, href: null }];
 ---
+{legacy ? (
+  <Base ctx={ctx} title={`${ctx.t('redirect.movedLink')}: ${tr.title}`} description={ctx.t('redirect.movedText')} alternates={[]} versions={versions} canonical={absolute(legacy.target)} noindex>
+    <meta slot="head" http-equiv="refresh" content={`0; url=${legacy.target}`} />
+    <section class="section" aria-labelledby="page-title">
+      <div class="wrap">
+        <div class="not-found">
+          <h1 id="page-title">{tr.title}</h1>
+          <p class="lead">{ctx.t('redirect.movedText')}</p>
+          <p><a class="btn btn-primary" href={legacy.target}>{ctx.t('redirect.movedLink')}</a></p>
+        </div>
+      </div>
+    </section>
+  </Base>
+) : (
 <Base
   ctx={ctx}
   title={tr.title}
@@ -44,3 +73,4 @@ const trail =
 >
   {route.kind === 'page' ? <PageView ctx={ctx} record={route.record} trail={trail} /> : <DetailView ctx={ctx} route={route} trail={trail} />}
 </Base>
+)}

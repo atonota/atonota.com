@@ -1721,6 +1721,14 @@ html.js .site-nav:not([data-open]) {
   display: none;
 }
 
+/* Open roles by level (chips are radio buttons, so the filter works without JavaScript). */
+:is(.section, .wrap):has(.chips input[value="level-junior"]:checked) [data-filterable] tr[data-level]:not([data-level="junior"]),
+:is(.section, .wrap):has(.chips input[value="level-mid"]:checked) [data-filterable] tr[data-level]:not([data-level="mid"]),
+:is(.section, .wrap):has(.chips input[value="level-senior"]:checked) [data-filterable] tr[data-level]:not([data-level="senior"]),
+:is(.section, .wrap):has(.chips input[value="level-lead"]:checked) [data-filterable] tr[data-level]:not([data-level="lead"]) {
+  display: none;
+}
+
 /* News timeline: years down a line, each story with its date in the margin. */
 .news-year + .news-year {
   margin-block-start: var(--sp-8);
@@ -2448,20 +2456,46 @@ tbody th {
   width: 100%;
   min-height: var(--control-h);
   padding: var(--sp-3) var(--sp-4);
-  border: var(--line-w) solid var(--c-line-strong);
+  border: var(--line-w) solid var(--c-field-border);
   border-radius: var(--r-sm);
-  background: var(--c-surface);
+  background: var(--c-field);
   color: var(--c-ink);
-  transition: border-color var(--dur-fast) var(--ease);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+/* Field states each have their own surface token. A placeholder of one space lets
+   :placeholder-shown tell an empty field from a filled one. */
+.field input:not([type="radio"], [type="checkbox"]):not(:placeholder-shown),
+.field textarea:not(:placeholder-shown),
+.select[data-filled] .select-button {
+  background: var(--c-field-filled);
 }
 
 .field input:not([type="radio"], [type="checkbox"]):hover,
-.field textarea:hover {
-  border-color: var(--c-ink-2);
+.field textarea:hover,
+.select-button:hover {
+  border-color: var(--c-field-border-hover);
+  background: var(--c-field-hover);
+}
+
+.field input:not([type="radio"], [type="checkbox"]):focus,
+.field textarea:focus,
+.select-button:focus {
+  background: var(--c-field-focus);
+}
+
+.field input:not([type="radio"], [type="checkbox"]):disabled,
+.field textarea:disabled {
+  border-color: var(--c-line);
+  background: var(--c-field-disabled);
+  color: var(--c-ink-2);
 }
 
 .field [aria-invalid="true"] {
   border-color: var(--c-error);
+  background: var(--c-field-invalid);
 }
 
 .field-error {
@@ -2492,6 +2526,53 @@ tbody th {
   accent-color: var(--c-primary-ink);
 }
 
+/* Branded check box and radio button: field surface, 3:1 border, primary fill when chosen. */
+.choice input:is([type="checkbox"], [type="radio"]) {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  border: 2px solid var(--c-field-border);
+  border-radius: var(--r-sm);
+  background: var(--c-field) center / 100% no-repeat;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.choice input[type="radio"] {
+  border-radius: 50%;
+}
+
+.choice:hover input:is([type="checkbox"], [type="radio"]):not(:checked, :disabled) {
+  border-color: var(--c-field-border-hover);
+  background-color: var(--c-field-hover);
+}
+
+.choice input[type="checkbox"]:checked {
+  border-color: var(--c-primary);
+  background-color: var(--c-primary);
+  background-image: var(--check-mark);
+}
+
+.choice input[type="radio"]:checked {
+  border-color: var(--c-primary);
+  background-color: var(--c-field);
+  background-image: radial-gradient(circle, var(--c-primary) 0 42%, transparent 46%);
+}
+
+.choice input:is([type="checkbox"], [type="radio"]):disabled {
+  border-color: var(--c-line);
+  background-color: var(--c-field-disabled);
+  cursor: not-allowed;
+}
+
+.choice input:is([type="checkbox"], [type="radio"])[aria-invalid="true"]:not(:checked) {
+  border-color: var(--c-error);
+  background-color: var(--c-field-invalid);
+}
+
 .field-consent .choice {
   align-items: flex-start;
   padding-block: var(--sp-2);
@@ -2513,17 +2594,15 @@ tbody th {
   gap: var(--sp-3);
   min-height: var(--control-h);
   padding: var(--sp-2) var(--sp-4);
-  border: var(--line-w) solid var(--c-line-strong);
+  border: var(--line-w) solid var(--c-field-border);
   border-radius: var(--r-sm);
-  background: var(--c-surface);
+  background: var(--c-field);
   color: var(--c-ink);
   cursor: pointer;
   user-select: none;
-  transition: border-color var(--dur-fast) var(--ease);
-}
-
-.select-button:hover {
-  border-color: var(--c-ink-2);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
 }
 
 .select-button[aria-expanded="true"] {

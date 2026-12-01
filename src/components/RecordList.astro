@@ -24,6 +24,9 @@ const filterName = `filter-${s.id}`;
 const featured = layout === 'featured' || s.featured ? list[0] : null;
 const rest = featured ? list.slice(1) : list;
 const years = layout === 'timeline' ? [...new Set(rest.map((r: any) => String(r.date).slice(0, 4)))] : [];
+// Open roles: the level is its own column and chip filter (radio buttons, so it works without JavaScript).
+const LEVELS = ['junior', 'mid', 'senior', 'lead'];
+const levels = layout === 'table' && source === 'jobs' ? LEVELS.filter((l) => list.some((r: any) => r.level === l)) : [];
 const companyName = (id: string) => ctx.records.portfolio.find((p: any) => p.id === id)?.translations[ctx.locale].title;
 
 const meta = (r: any) => {
@@ -77,13 +80,32 @@ const meta = (r: any) => {
 }
 
 {
+  levels.length > 1 && (
+    <fieldset class="chips" data-filter-for={`${s.id}-list`}>
+      <legend class="chips-legend">{ctx.t('job.filterLevel')}</legend>
+      <label class="chip-option">
+        <input type="radio" name={`${filterName}-level`} value="level-all" checked />
+        <span>{ctx.t('listing.all')}</span>
+      </label>
+      {levels.map((l) => (
+        <label class="chip-option">
+          <input type="radio" name={`${filterName}-level`} value={`level-${l}`} />
+          <span>{ctx.t(`job.levels.${l}`)}</span>
+        </label>
+      ))}
+    </fieldset>
+  )
+}
+
+{
   layout === 'table' ? (
     <div class="table-wrap" role="region" aria-labelledby={`${headingId}-caption`} tabindex="0" data-scroll-box>
-      <table class="roles">
+      <table class="roles" id={`${s.id}-list`} data-filterable={levels.length > 1 ? '' : undefined}>
         <caption id={`${headingId}-caption`} class="sr-only">{ctx.t('job.tableCaption')}</caption>
         <thead>
           <tr>
             <th scope="col">{ctx.t('job.role')}</th>
+            <th scope="col">{ctx.t('job.level')}</th>
             <th scope="col">{ctx.t('job.team')}</th>
             <th scope="col">{ctx.t('job.location')}</th>
             <th scope="col">{ctx.t('job.type')}</th>
@@ -91,8 +113,9 @@ const meta = (r: any) => {
         </thead>
         <tbody>
           {rest.map((r: any) => (
-            <tr>
+            <tr data-level={r.level}>
               <th scope="row"><a href={ctx.record(source, r.id)}>{ctx.tr(r).title}</a></th>
+              <td><span class="chip chip-level">{ctx.t(`job.levels.${r.level}`)}</span></td>
               <td>{ctx.tr(r).team_label}</td>
               <td>{ctx.tr(r).location_label}</td>
               <td>{ctx.tr(r).employment_label}</td>

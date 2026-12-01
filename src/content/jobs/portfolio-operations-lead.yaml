@@ -5,11 +5,13 @@ demo: true
 team: portfolio
 location: istanbul
 date: 2026-11-16
+level: lead
+old_slugs: { de-DE: portfolio-operations-lead, en-GB: portfolio-operations-lead, tr-TR: portfoy-operasyonlari-lideri }
 translations:
   de-DE:
     status: published
-    title: Portfolio Operations Lead (m/w/d)
-    slug: portfolio-operations-lead
+    title: Lead Portfolio Operations Manager (m/w/d)
+    slug: lead-portfolio-operations-manager
     summary: Sie machen aus Kapital Fortschritt, mit Planung, Kennzahlen und Rat für unsere Portfoliounternehmen. Vollzeit in Istanbul-Levent, hybrid.
     team_label: Portfolioentwicklung
     location_label: Istanbul, hybrid
@@ -44,8 +46,8 @@ translations:
       Schicken Sie Ihren Lebenslauf und ein kurzes Beispiel dafür, wie Sie ein Team spürbar besser gemacht haben, an karriere@example.com, oder nutzen Sie das Formular unten. Wir melden uns innerhalb von zehn Arbeitstagen.
   en-GB:
     status: published
-    title: Portfolio Operations Lead
-    slug: portfolio-operations-lead
+    title: Lead Portfolio Operations Manager
+    slug: lead-portfolio-operations-manager
     summary: You turn capital into progress through planning, metrics and counsel for our portfolio companies. Full-time in Istanbul Levent, with hybrid working.
     team_label: Portfolio development
     location_label: Istanbul, hybrid
@@ -80,8 +82,8 @@ translations:
       Send your CV and a short example of a time you made a team noticeably better to karriere@example.com, or use the form below. We will reply within ten working days.
   tr-TR:
     status: published
-    title: Portföy Operasyonları Lideri
-    slug: portfoy-operasyonlari-lideri
+    title: Lead Portföy Operasyonları Yöneticisi
+    slug: lead-portfoy-operasyonlari-yoneticisi
     summary: Planlama, ölçümler ve danışmanlıkla portföy şirketlerimizde sermayeyi ilerlemeye dönüştüreceksiniz. İstanbul Levent'te tam zamanlı, hibrit çalışma.
     team_label: Portföy geliştirme
     location_label: İstanbul, hibrit

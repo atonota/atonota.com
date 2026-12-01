@@ -5,11 +5,13 @@ demo: true
 team: finance
 location: frankfurt
 date: 2026-11-24
+level: junior
+old_slugs: { de-DE: werkstudent-finanzen, en-GB: working-student-finance, tr-TR: finans-ekibinde-calisan-ogrenci }
 translations:
   de-DE:
     status: published
-    title: Werkstudent Finanzen (m/w/d)
-    slug: werkstudent-finanzen
+    title: Junior Finanzanalyst als Werkstudent (m/w/d)
+    slug: junior-finanzanalyst-werkstudent
     summary: Sie lernen die Finanzen einer Holding von innen kennen, vom Monatsabschluss bis zum Jahresbericht. Teilzeit in Frankfurt am Main, bis 20 Stunden pro Woche.
     team_label: Finanzen
     location_label: Frankfurt am Main, hybrid
@@ -43,8 +45,8 @@ translations:
       Senden Sie Ihren Lebenslauf, eine aktuelle Immatrikulationsbescheinigung und ein paar Sätze zu Ihrer Motivation an karriere@example.com, oder nutzen Sie das Formular unten. Wir melden uns innerhalb von zehn Arbeitstagen.
   en-GB:
     status: published
-    title: Student Assistant, Finance
-    slug: working-student-finance
+    title: Junior Finance Analyst, Working Student
+    slug: junior-finance-analyst-working-student
     summary: Learn the finances of a holding company from the inside, from month-end close to the annual report. Part-time in Frankfurt am Main, up to 20 hours a week.
     team_label: Finance
     location_label: Frankfurt am Main, hybrid
@@ -78,8 +80,8 @@ translations:
       Send your CV, a current certificate of enrolment and a few lines on your motivation to karriere@example.com, or use the form below. We will reply within ten working days.
   tr-TR:
     status: published
-    title: Finans Ekibinde Yarı Zamanlı Öğrenci Çalışan
-    slug: finans-ekibinde-calisan-ogrenci
+    title: Junior Finans Analisti (Yarı Zamanlı Öğrenci)
+    slug: junior-finans-analisti-ogrenci
     summary: Bir holdingin finans işlerini aylık kapanıştan yıllık rapora kadar içeriden öğreneceksiniz. Frankfurt am Main'de yarı zamanlı, haftada en fazla 20 saat.
     team_label: Finans
     location_label: Frankfurt am Main, hibrit
