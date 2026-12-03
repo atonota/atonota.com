@@ -56,6 +56,17 @@ Astro her fotoğrafı derlemede AVIF, WebP ve JPEG biçimlerine çevirir. Her bi
 
 Fotoğraf bütçesi şudur: 390 piksel genişlikte ilk görünüm en çok 200 KB olur. 1366 piksel genişlikte ilk görünüm en çok 400 KB olur. Tek bir fotoğraf dosyası en çok 250 KB olur.
 
+Bu ölçümler 3 Aralık 2026 Perşembe günü Chromium ile alındı. Genişlik 320 pikseldir.
+
+| Sayfa | HTML | JS | CSS | Yazı tipi |
+|---|---|---|---|---|
+| `/de` | 17,6 KB | 5,5 KB | 12,0 KB | 31,5 KB |
+| `/de/portfolio/corecore` | 14,9 KB | 5,5 KB | 12,0 KB | 31,5 KB |
+| `/en-gb/contact` | 18,8 KB | 8,3 KB | 12,0 KB | 31,5 KB |
+| `/tr/haberler` | 15,7 KB | 5,5 KB | 12,0 KB | 46,0 KB |
+
+İlk görünümdeki fotoğraflar 390 piksel genişlikte en çok 94,2 KB oldu. Bu ölçüm üç kat yoğun ekranla alındı. 1366 piksel genişlikte en çok 108,0 KB oldu. En büyük fotoğraf dosyası 52,3 KB oldu.
+
 Bütçe aşılırsa test düşer. Yayın akışı testleri beklemez. Site sahibinin kuralı "önce yayın, sonra test" şeklindedir. Bu yüzden düşen test GitHub'daki koşuda kırmızı görünür.
 
 ## Lisans
