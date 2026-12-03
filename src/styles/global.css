@@ -2783,16 +2783,30 @@ html[data-consent-shown] .consent {
   color: var(--c-on-inverse-2);
 }
 
-.consent-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--hit);
+.consent-text p a {
   color: var(--c-inverse-link);
   font-weight: var(--fw-medium);
 }
 
-.consent-link:hover {
+.consent-text p a:hover {
   color: var(--c-on-inverse);
+}
+
+/* Short screens (a phone with the browser bars showing): tighter heading and spacing, so the heading,
+   the text with its policy link and the buttons fit in the visible area without scrolling. */
+@media (max-height: 760px) {
+  .consent h2 {
+    font-size: var(--fs-h3);
+  }
+
+  .consent-inner {
+    padding-block-start: var(--sp-4);
+    gap: var(--sp-3);
+  }
+
+  .consent-text {
+    gap: var(--sp-2);
+  }
 }
 
 .consent fieldset {

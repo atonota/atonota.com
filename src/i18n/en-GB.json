@@ -248,7 +248,7 @@
   },
   "consent": {
     "title": "Your privacy, your decision",
-    "text": "This website loads no analytics or advertising services today. Should we use them in future, it will only be with your consent. You can change your choice at any time through “Cookie settings” at the foot of each page.",
+    "text": "This website loads no analytics or advertising services today. Should we add them later, we will ask for your consent first, and you can withdraw it at any time.",
     "policy": "Read the cookie policy",
     "categories": "Categories",
     "necessary": "Necessary",

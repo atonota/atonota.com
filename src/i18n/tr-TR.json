@@ -248,7 +248,7 @@
   },
   "consent": {
     "title": "Gizliliğiniz, sizin kararınız",
-    "text": "Bu site bugün hiçbir analiz ya da reklam hizmeti yüklemiyor. İleride kullanırsak bunu yalnız sizin onayınızla yaparız. Seçiminizi her sayfanın altındaki “Çerez ayarları” bağlantısıyla dilediğiniz zaman değiştirebilirsiniz.",
+    "text": "Bu site bugün hiçbir analiz ya da reklam hizmeti yüklemiyor. İleride kullanırsak önce onayınızı alırız ve onayınızı dilediğiniz zaman geri alabilirsiniz.",
     "policy": "Çerez politikasını okuyun",
     "categories": "Kategoriler",
     "necessary": "Gerekli",

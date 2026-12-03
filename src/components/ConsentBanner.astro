@@ -18,8 +18,8 @@ const policy = ctx.page('cookies');
     <div class="consent-body">
     <div class="consent-text">
       <h2 id="consent-title">{ctx.t('consent.title')}</h2>
-      <p>{ctx.t('consent.text')}</p>
-      {policy && <p><a class="consent-link" href={policy}>{ctx.t('consent.policy')}</a></p>}
+      <!-- The policy link runs inline at the end of the text, so the whole message fits on a phone. -->
+      <p>{ctx.t('consent.text')}{policy && <> <a href={policy}>{ctx.t('consent.policy')}</a></>}</p>
     </div>
     <div class="consent-settings" id="consent-settings" hidden>
       <fieldset>

@@ -292,3 +292,24 @@ test('on a small phone the banner heading is visible first; the text part scroll
   expect(pos.scrollTop).toBe(0);
   expect(pos.headingTop).toBeGreaterThanOrEqual(pos.bodyTop - 1);
 });
+
+// CEREZ-BANDI-MOBIL.md item 4: at 390 px wide, with or without Safari's bars, the heading, the text,
+// the policy link and the buttons all fit; the text part needs no scrolling in any language.
+for (const [width, height] of [[390, 664], [390, 844]] as const) {
+  test(`phone ${width} x ${height}: heading, text and policy link fit without scrolling in every language`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const [key, l] of Object.entries(LABELS)) {
+      await openFresh(page, key);
+      await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
+      await settled(page);
+      const fit = await page.locator('#consent .consent-body').evaluate((body) => {
+        const link = body.querySelector('.consent-text a')!.getBoundingClientRect();
+        const b = body.getBoundingClientRect();
+        return { overflow: body.scrollHeight - body.clientHeight, linkInside: link.top >= b.top - 0.5 && link.bottom <= b.bottom + 0.5 };
+      });
+      expect(fit.overflow, `${key}: the text part needs no scrolling`).toBeLessThanOrEqual(1);
+      expect(fit.linkInside, `${key}: the policy link is fully visible`).toBe(true);
+      await expect(banner(page).getByRole('link')).toHaveAttribute('href', l.policy);
+    }
+  });
+}
