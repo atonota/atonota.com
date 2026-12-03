@@ -6,15 +6,13 @@ Bu belge site sahibi için yazıldı. Belge, sitedeki metinleri nasıl değişti
 
 Her sayfa ve her kayıt tek bir dosyadır. Dosyalar `src/content` klasöründedir.
 
-- `pages` klasöründe sabit sayfalar durur. Ana sayfa, şirket, iletişim ve yasal sayfalar buradadır.
-- `products` klasöründe ürünler durur.
-- `services` klasöründe hizmetler durur.
-- `solutions` klasöründe çözümler durur.
-- `customer_stories` klasöründe müşteri hikâyeleri durur.
-- `resources` klasöründe rehberler, makaleler, etkinlikler ve haberler durur.
+- `pages` klasöründe sabit sayfalar durur. Ana sayfa, hakkımızda, yatırımcı ilişkileri, iletişim ve yasal sayfalar buradadır.
+- `portfolio` klasöründe portföy şirketleri durur. Bugün iki şirket var: corecore ve idp pass.
+- `news` klasöründe haberler ve basın bültenleri durur.
+- `reports` klasöründe raporlar ve sunumlar durur.
 - `jobs` klasöründe iş ilanları durur.
 
-Menü adları ve sayfa adresleri `src/lib/registry.mjs` dosyasındadır. Arayüz metinleri `src/i18n` klasöründeki üç dosyadadır. Ürün adı, adresler ve şirket bilgileri `src/site.config.mjs` dosyasındadır.
+Menü adları ve sayfa adresleri `src/lib/registry.mjs` dosyasındadır. Arayüz metinleri `src/i18n` klasöründeki üç dosyadadır. Holding adı, adresler ve şirket bilgileri `src/site.config.mjs` dosyasındadır.
 
 ## Bir dosyanın yapısı
 
@@ -26,7 +24,14 @@ Her dosyada üç dil bölümü vardır. Bölümlerin adları `de-DE`, `en-GB` ve
 - `slug` alanı ayrıntı sayfasının adresini tutar. Bu alanda küçük harf ve tire kullanın. Türkçe harf kullanmayın.
 - `texts` alanı sayfa bölümlerinin metinlerini tutar.
 
-Ürün adını dosyaya yazmayın. Onun yerine `{{product}}` yazın. Kimlik ürününün adı için `{{idp}}` yazın. Site bu işaretleri derlerken doldurur.
+Şirket adlarını dosyaya elle yazmayın. Onların yerine işaret yazın. Site bu işaretleri derlerken doldurur.
+
+- Holdingin adı için `{{holding}}` yazın.
+- Portföy şirketlerinin adları için `{{corecore}}` ve `{{idpass}}` yazın.
+- E-posta ve telefon için `{{email}}`, `{{ir_email}}`, `{{press_email}}` ve `{{phone}}` yazın.
+- Şirketin resmî adı için `{{company}}`, adresi için `{{address}}` yazın.
+
+Bu işaretlerin değerleri `src/site.config.mjs` dosyasındadır. Bilinmeyen bir işaret yazarsanız derleme durur.
 
 ## Örnek içerik nasıl değiştirilir?
 
@@ -42,7 +47,7 @@ Sitedeki birçok metin örnektir. Örnek metin uydurma şirketler, kişiler ve r
 
 Sitedeki fotoğraflar ücretsiz fotoğraf sitelerinden indirildi. Hepsi örnek içeriktir. Örnek içerik listesi her fotoğrafı gösterir.
 
-Fotoğraf dosyaları `src/assets/images` klasöründedir. Her fotoğrafın bilgisi `src/data/images.yaml` dosyasındadır. Bu dosyada her fotoğrafın bir kimliği vardır. Örneğin ana sayfanın fotoğrafının kimliği `hero-team-laptop` olur.
+Fotoğraf dosyaları `src/assets/images` klasöründedir. Her fotoğrafın bilgisi `src/data/images.yaml` dosyasındadır. Bu dosyada her fotoğrafın bir kimliği vardır. Örneğin ana sayfanın fotoğrafının kimliği `hero-home` olur.
 
 Sayfalar fotoğrafı kimliğiyle çağırır. Bir kaydın kendi fotoğrafı `image:` satırındadır. Ekip, müşteri sözü ve ofis kartlarındaki fotoğraf `photo:` satırındadır.
 
@@ -74,7 +79,7 @@ Yayından önce şunu yapın:
 
 ## Yayın ve arama motorları
 
-Site `https://corecore.dev` adresinde yayımlanır. Adres alan adının köküdür. `main` dalına yapılan her gönderim siteyi günceller. GitHub üzerindeki yayın akışı önce testleri çalıştırır. Testler geçerse site yayımlanır.
+Site `https://atonota.com` adresinde yayımlanır. Adres alan adının köküdür. `main` dalına yapılan her gönderim siteyi günceller. GitHub üzerindeki yayın akışı önce siteyi derler ve yayımlar. Testler aynı akışta ayrıca çalışır. Bu, sizin "önce yayın, sonra test" kuralınızdır.
 
 Site bugün arama motorlarına kapalıdır. Bunu `src/site.config.mjs` dosyasındaki tek bir ayar belirler. Ayarın adı `SEARCH_INDEXING` olur.
 
@@ -104,7 +109,7 @@ Her sayfa arama motorları, sosyal ağlar ve yapay zekâ araçları için ek bil
 
 - Sayfa başlığı ve kısa açıklama her dilde ayrıdır.
 - Paylaşım görseli, sayfanın kendi fotoğrafından üretilir. Fotoğrafı olmayan sayfa marka görselini kullanır.
-- schema.org bilgisi sayfanın türünü anlatır. Örneğin ürün sayfası bir yazılım ürününü anlatır. Müşteri sözlerinden puan ya da yorum bilgisi üretilmez.
+- schema.org bilgisi sayfanın türünü anlatır. Örneğin portföy şirketi sayfası bir kuruluşu anlatır. Müşteri sözlerinden puan ya da yorum bilgisi üretilmez.
 - Dublin Core bilgisi sayfanın başlığını, dilini, tarihini ve lisansını anlatır.
 - `llms.txt` dosyası yapay zekâ araçları için bütün sayfaları listeler. `llms-full.txt` dosyası bütün sayfaların metnini taşır.
 - Site haritası derlemeden sonra üretilir. Harita yalnız gerçekten var olan sayfaları listeler. Kayıtlı bir sayfa eksikse derleme durur.
@@ -178,12 +183,11 @@ Bulunamayan sayfa için tek bir 404 sayfası vardır. Sayfa üç dilde yazılır
 2. Başlığı, açıklamayı ve metinleri yazın.
 3. `status` alanını `published` yapın.
 
-Bir çeviri taslaksa o dil menüde görünmez. Dil seçicide o dil "Henüz mevcut değil" notuyla görünür. Bugün `src/content/resources/glossary.yaml` kaydının Türkçe bölümü taslaktır.
+Bir çeviri taslaksa o dil menüde görünmez. Dil seçicide o dil "Henüz mevcut değil" notuyla görünür.
 
 ## Bugün taslak olan içerikler
 
-- `src/content/resources/glossary.yaml` dosyasında Türkçe bölüm taslaktır.
-- `src/content/resources/news-draft-release.yaml` dosyasında üç dil de taslaktır. Bu kayıt bir haber örneğidir.
+Bugün taslak içerik yoktur. Bütün kayıtlar üç dilde de yayındadır.
 
 ## Impressum
 

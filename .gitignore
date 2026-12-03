@@ -1,7 +1,7 @@
 .DS_Store
 .astro/
 .audit-text/
-.claude-launch.tmp
+.*-launch.tmp
 .env
 .env.*
 blob-report/
