@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { demoAddresses, leaksIn } from '../src/lib/demo.mjs';
 import { readRawRecords } from '../src/lib/raw-records.mjs';
 
-const SCANNED = new Set(['.html', '.xml', '.txt']);
+const SCANNED = new Set(['.html', '.xml', '.txt', '.md', '.json']);
 
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));

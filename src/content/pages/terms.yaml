@@ -46,7 +46,7 @@ translations:
       links:
         title: Links zu anderen Websites
         md: |
-          Wir verlinken auf die Websites unserer Produkte: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) und [{{idpass_url}}]({{idpass_url}}). Auch diese Websites gehören zur {{company}}.
+          Wir verlinken auf die Websites unserer Produkte: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) und [{{idpass_url}}]({{idpass_url}}). Auch diese Websites gehören zur {{company}}
 
           Wir verlinken außerdem auf Websites Dritter, zum Beispiel auf GitHub. Für deren Inhalte und Datenschutz sind die jeweiligen Betreiber verantwortlich.
       rights:
@@ -86,7 +86,7 @@ translations:
         md: |
           Wir können diese Bedingungen ändern, wenn sich die Website oder die Rechtslage ändert. Es gilt die beim Aufruf veröffentlichte Fassung.
 
-          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf und wird derzeit rechtlich geprüft. Fragen senden Sie bitte per Post an die Anschrift im [Impressum](/~page/impressum).
+          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus. Fragen senden Sie bitte per Post an die Anschrift im [Impressum](/~page/impressum).
   en-GB:
     status: published
     title: Terms of use
@@ -117,7 +117,7 @@ translations:
       links:
         title: Links to other websites
         md: |
-          We link to the websites of our products: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) and [{{idpass_url}}]({{idpass_url}}). These websites also belong to {{company}}.
+          We link to the websites of our products: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) and [{{idpass_url}}]({{idpass_url}}). These websites also belong to {{company}}
 
           We also link to third-party websites, such as GitHub. Their operators are responsible for their content and their data protection.
       rights:
@@ -157,7 +157,7 @@ translations:
         md: |
           We may change these terms when the website or the law changes. The version published at the time of your visit applies.
 
-          As at 26 December 2026. This version is a draft and is currently under legal review. Please send questions by post to the address in the [legal notice](/~page/impressum).
+          As at 26 December 2026. This version is a draft. The legal review is still to come. Please send questions by post to the address in the [legal notice](/~page/impressum).
   tr-TR:
     status: published
     title: Kullanım koşulları
@@ -228,4 +228,4 @@ translations:
         md: |
           Site ya da hukuki durum değiştiğinde bu koşulları değiştirebiliriz. Siteyi açtığınız anda yayımlanmış olan sürüm geçerlidir.
 
-          Sürüm tarihi 26 Aralık 2026'dır. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir. Sorularınızı [künyedeki](/~page/impressum) adrese posta ile gönderin.
+          Sürüm tarihi 26 Aralık 2026'dır. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı. Sorularınızı [künyedeki](/~page/impressum) adrese posta ile gönderin.

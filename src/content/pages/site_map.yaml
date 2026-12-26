@@ -5,7 +5,7 @@ translations:
   de-DE:
     status: published
     title: Sitemap
-    summary: Alle Seiten von {{holding}} auf einen Blick. Für alle, die lieber direkt ans Ziel wollen.
+    summary: Alle Seiten von {{holding}} auf einen Blick. Für alle, die lieber direkt ans Ziel wollen. Jede Seite gibt es auf Deutsch, Englisch und Türkisch.
     texts:
       group-holding:
         title: Das Unternehmen
@@ -25,7 +25,7 @@ translations:
   en-GB:
     status: published
     title: Sitemap
-    summary: Every page of the {{holding}} website at a glance. For those who prefer to go straight there.
+    summary: Every page of the {{holding}} website at a glance. For those who prefer to go straight there. Every page is available in German, English and Turkish.
     texts:
       group-holding:
         title: The company
@@ -45,7 +45,7 @@ translations:
   tr-TR:
     status: published
     title: Site haritası
-    summary: "{{holding}} sitesindeki bütün sayfalar tek bakışta görünür. Doğrudan gitmek isteyenler için hazırlandı."
+    summary: "{{holding}} sitesindeki bütün sayfalar tek bakışta görünür. Doğrudan gitmek isteyenler için hazırlandı. Her sayfanın Almanca, İngilizce ve Türkçe sürümü vardır."
     texts:
       group-holding:
         title: Şirket

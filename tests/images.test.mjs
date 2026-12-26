@@ -146,3 +146,11 @@ test('a stock photo stays on the demo list until the owner writes approved: true
   assert.equal(photoIsDemo({ licence: 'Own photo' }), false);
   assert.equal(photoIsDemo({ licence: 'Own photo', demo: true }), true);
 });
+
+// The picture carries a sentence nobody can search for: it must be the current company summary.
+test('the default social image shows the current site summary', async () => {
+  const { default: sharp } = await import('sharp');
+  const { exif } = await sharp('public/og/default.png').metadata();
+  const summary = JSON.parse(readFileSync('src/i18n/en-GB.json', 'utf8')).footer.summary;
+  assert.ok(exif?.toString('utf8').includes(summary), 'run: npm run brand:images');
+});

@@ -2,7 +2,7 @@
 
 Bu liste `npm run demo:report` komutuyla üretilir. Listeyi elle düzenlemeyin.
 
-Listede 137 örnek içerik var. Her içerik `demo: true` işaretini taşır.
+Listede 124 örnek içerik var. Her içerik `demo: true` işaretini taşır.
 
 Her içeriği gerçek bilgiyle değiştirin. Sonra `demo: true` satırını silin.
 
@@ -33,19 +33,6 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Arbeit, die in zehn Jahren noch zählt: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
 - Was wir bieten: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
 - Aus dem Team: bölüm `voices`. Dosya: `src/content/pages/careers.yaml`
-- Yandex Metrica: bölüm `yandex`. Dosya: `src/content/pages/cookies.yaml`
-- Cookies von Yandex Metrica: bölüm `yandex-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Google Analytics 4: bölüm `google`. Dosya: `src/content/pages/cookies.yaml`
-- Cookies von Google Analytics 4: bölüm `google-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Meta-Pixel für Facebook und Instagram: bölüm `meta`. Dosya: `src/content/pages/cookies.yaml`
-- Cookies des Meta-Pixels: bölüm `meta-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Criteo: bölüm `criteo`. Dosya: `src/content/pages/cookies.yaml`
-- Cookies von Criteo: bölüm `criteo-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- AdRoll: bölüm `adroll`. Dosya: `src/content/pages/cookies.yaml`
-- Cookies von AdRoll: bölüm `adroll-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Taboola: bölüm `taboola`. Dosya: `src/content/pages/cookies.yaml`
-- Cookies von Taboola: bölüm `taboola-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Kontakt: bölüm `contact`. Dosya: `src/content/pages/cookies.yaml`
 - Unternehmensführung und Kontrolle: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
 - Auf einen Blick: bölüm `key-facts`. Dosya: `src/content/pages/governance.yaml`
 - Organe und Zuständigkeiten: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
@@ -126,19 +113,6 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Work that will still matter in ten years: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
 - What we offer: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
 - From the team: bölüm `voices`. Dosya: `src/content/pages/careers.yaml`
-- Yandex Metrica: bölüm `yandex`. Dosya: `src/content/pages/cookies.yaml`
-- Yandex Metrica cookies: bölüm `yandex-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Google Analytics 4: bölüm `google`. Dosya: `src/content/pages/cookies.yaml`
-- Google Analytics 4 cookies: bölüm `google-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Meta Pixel for Facebook and Instagram: bölüm `meta`. Dosya: `src/content/pages/cookies.yaml`
-- Meta Pixel cookies: bölüm `meta-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Criteo: bölüm `criteo`. Dosya: `src/content/pages/cookies.yaml`
-- Criteo cookies: bölüm `criteo-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- AdRoll: bölüm `adroll`. Dosya: `src/content/pages/cookies.yaml`
-- AdRoll cookies: bölüm `adroll-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Taboola: bölüm `taboola`. Dosya: `src/content/pages/cookies.yaml`
-- Taboola cookies: bölüm `taboola-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Contact: bölüm `contact`. Dosya: `src/content/pages/cookies.yaml`
 - Corporate governance: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
 - At a glance: bölüm `key-facts`. Dosya: `src/content/pages/governance.yaml`
 - Boards and responsibilities: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`
@@ -219,19 +193,6 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - On yıl sonra da anlamını koruyan işler: kaydın tamamı. Dosya: `src/content/pages/careers.yaml`
 - Neler sunuyoruz?: bölüm `benefits`. Dosya: `src/content/pages/careers.yaml`
 - Ekipten sesler: bölüm `voices`. Dosya: `src/content/pages/careers.yaml`
-- Yandex Metrica: bölüm `yandex`. Dosya: `src/content/pages/cookies.yaml`
-- Yandex Metrica çerezleri: bölüm `yandex-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Google Analytics 4: bölüm `google`. Dosya: `src/content/pages/cookies.yaml`
-- Google Analytics 4 çerezleri: bölüm `google-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Facebook ve Instagram için Meta Pikseli: bölüm `meta`. Dosya: `src/content/pages/cookies.yaml`
-- Meta Pikseli çerezleri: bölüm `meta-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Criteo: bölüm `criteo`. Dosya: `src/content/pages/cookies.yaml`
-- Criteo çerezleri: bölüm `criteo-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- AdRoll: bölüm `adroll`. Dosya: `src/content/pages/cookies.yaml`
-- AdRoll çerezleri: bölüm `adroll-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- Taboola: bölüm `taboola`. Dosya: `src/content/pages/cookies.yaml`
-- Taboola çerezleri: bölüm `taboola-cookies`. Dosya: `src/content/pages/cookies.yaml`
-- İletişim: bölüm `contact`. Dosya: `src/content/pages/cookies.yaml`
 - Kurumsal yönetim: kaydın tamamı. Dosya: `src/content/pages/governance.yaml`
 - Bir bakışta: bölüm `key-facts`. Dosya: `src/content/pages/governance.yaml`
 - Kurullar ve sorumluluklar: bölüm `bodies`. Dosya: `src/content/pages/governance.yaml`

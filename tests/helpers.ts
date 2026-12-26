@@ -1,10 +1,25 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type BrowserContext, type Page } from '@playwright/test';
 
 export { ALL_PAGES as PAGES, SAMPLE_PAGES, ROUTES, RECORDS, rel, localeOfPath, pathOf, HIDDEN, published, pagesWithSection, FORM_SHOWN, live } from './site';
 
 /** The stored consent choice that ordinary tests start with, so the banner does not cover pages. */
 export const CONSENT_KEY = 'atonota-consent';
 export const CONSENT_PRESET = { v: 1, analytics: false, marketing: false, date: '2026-12-01' };
+
+/** Measurement hosts. Tests never reach them: gtm.js gets an empty stub, everything else is aborted. */
+export const TRACKER_HOSTS = [/(^|\.)googletagmanager\.com$/, /(^|\.)google-analytics\.com$/, /^mc\.yandex\.(ru|com)$/, /(^|\.)clarity\.ms$/, /^c\.bing\.com$/];
+const isTracker = (url: URL) => TRACKER_HOSTS.some((re) => re.test(url.hostname));
+
+/** Keeps a context hermetic: answers gtm.js with an empty script and aborts other measurement calls. */
+export async function blockTrackers(context: BrowserContext) {
+  await context.route(isTracker, (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtm.js') {
+      return route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* stub */' });
+    }
+    return route.abort();
+  });
+}
 
 /** Acceptance widths in the order the owner's rules require. */
 export const VIEWPORTS = [

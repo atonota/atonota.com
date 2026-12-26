@@ -1,68 +1,52 @@
-// Node tests for the build-verified sitemap (src/integrations/sitemap.ts) and the crawler policy.
+// Node tests for the findability settings (bulunabilirlik.config.mjs) and the AI training rule.
+// The shared bulunabilirlik package writes the sitemap, robots.txt, ai.txt, llms.txt and the
+// Markdown twins; its own tests cover those files. These tests cover what this site feeds into it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { readPage, sitemapXml, expectedPaths, writeSitemaps } from '../src/integrations/sitemap.ts';
-import { robotsTxt, SEARCH_BOTS, AI_MODEL_BOTS } from '../src/lib/crawlers.mjs';
-import { CONTACT_CONTEXT_FIELDS } from '../src/lib/registry.mjs';
+import { parse } from 'yaml';
+import { ALL_CRAWLERS, findReservations, normalizeConfig, parseRobots, isAllowed, robotsTxt } from 'bulunabilirlik';
+import findability from '../bulunabilirlik.config.mjs';
+import { CONTACT_CONTEXT_FIELDS, LOCALES } from '../src/lib/registry.mjs';
 import { allRoutes, COLLECTIONS } from '../src/lib/site-data.mjs';
 import { readRawRecords } from '../src/lib/raw-records.mjs';
 import { withoutDemo } from '../src/lib/demo.mjs';
-import { parse } from 'yaml';
+import { INDEXNOW_KEY, SEARCH_INDEXING } from '../src/site.config.mjs';
 
 const records = Object.fromEntries(Object.entries(readRawRecords()).map(([c, list]) => [c, list.map(withoutDemo)]));
 const INDEXABLE = allRoutes(records).filter((r) => r.indexable).map((r) => r.path);
 
-const doc = (head) => `<!doctype html><html lang="de-DE"><head>${head}</head><body><main>x</main></body></html>`;
-const U = 'https://example.org/de/x';
-
-test('only full documents with a self-referencing canonical are listed', () => {
-  const ok = readPage(doc(`<link rel="canonical" href="${U}"><meta name="DCTERMS.modified" content="2026-12-01"><link rel="alternate" hreflang="en-GB" href="https://example.org/en-gb/x"><meta property="og:image" content="https://example.org/_astro/a.jpg">`), U);
-  assert.deepEqual(ok, { url: U, lastmod: '2026-12-01', alternates: [{ hreflang: 'en-GB', href: 'https://example.org/en-gb/x' }], image: 'https://example.org/_astro/a.jpg' });
-  assert.equal(readPage(doc('<link rel="canonical" href="https://example.org/de/other">'), U), null, 'canonical elsewhere');
-  assert.equal(readPage(doc(''), U), null, 'no canonical (thank-you, 404)');
-  assert.equal(readPage(doc(`<link rel="canonical" href="${U}"><meta http-equiv="refresh" content="0; url=/de">`), U), null, 'redirect');
-  assert.equal(readPage('<html><body>fragment', U), null, 'not a full document');
-  assert.equal(readPage(doc(`<link rel="canonical" href="${U}"><meta property="og:image" content="https://example.org/og/default.png">`), U).image, undefined, 'the branded default is not a page photo');
+test('the settings are valid and follow the site config', () => {
+  const c = normalizeConfig(findability);
+  assert.equal(c.siteRoot, 'https://atonota.com/');
+  assert.deepEqual(c.locales.map((l) => l.code), LOCALES.map((l) => l.code));
+  assert.equal(c.indexnow.key, INDEXNOW_KEY);
+  assert.equal(c.indexing, SEARCH_INDEXING);
+  assert.equal(c.consent.selector, '[data-consent]');
 });
 
-test('the XML has lastmod, alternates and images', () => {
-  const xml = sitemapXml([{ url: U, lastmod: '2026-12-01', alternates: [{ hreflang: 'x-default', href: U }], image: 'https://example.org/a.jpg' }]);
-  assert.match(xml, /<lastmod>2026-12-01<\/lastmod>/);
-  assert.match(xml, /hreflang="x-default"/);
-  assert.match(xml, /<image:image><image:loc>https:\/\/example\.org\/a\.jpg<\/image:loc><\/image:image>/);
-});
-
-test('a registry page missing from the build stops the build with a clear message', () => {
-  const dist = mkdtempSync(join(tmpdir(), 'sitemap-'));
-  mkdirSync(join(dist, 'de'));
-  writeFileSync(join(dist, 'de.html'), doc('<link rel="canonical" href="https://atonota.com/de"><meta name="DCTERMS.modified" content="2026-12-01">'));
-  // The integration expects exactly the published, indexable routes of AtonotA's own collections.
-  assert.deepEqual([...expectedPaths('.')].sort(), [...INDEXABLE].sort());
+test('the build expects exactly the published, indexable routes of AtonotA\'s own collections', () => {
+  assert.deepEqual([...findability.expectedPages()].sort(), [...INDEXABLE].sort());
   assert.ok(INDEXABLE.some((p) => p.startsWith('/de/portfolio/')) && INDEXABLE.some((p) => p.startsWith('/en-gb/portfolio/')));
   // Demo records never ship, so the sitemap never expects them (src/lib/demo.mjs).
   assert.ok(!INDEXABLE.some((p) => p.startsWith('/en-gb/investor-relations')));
-  assert.throws(() => writeSitemaps(dist, '.', 'https://atonota.com', ''), /missing from the build/);
 });
 
-test('robots.txt: search bots and AI model bots read every page, everything parses as groups', () => {
-  const txt = robotsTxt({ siteUrl: 'https://atonota.com', base: '' });
-  assert.equal(SEARCH_BOTS.length, 11);
-  assert.equal(AI_MODEL_BOTS.length, 11);
-  // Yandex Clean-param names the contact page's own query parameters.
+test('robots.txt: every crawler, AI training bots included, reads every page; Clean-param names the contact fields', () => {
+  const txt = robotsTxt({ siteRoot: 'https://atonota.com/', cleanParams: findability.robots.cleanParams });
+  assert.deepEqual(findability.robots.cleanParams, CONTACT_CONTEXT_FIELDS);
   assert.match(txt, new RegExp(`^Clean-param: ${CONTACT_CONTEXT_FIELDS.join('&')} /$`, 'm'));
-  for (const line of txt.split('\n')) assert.match(line, /^(|#.*|User-agent: \S+|Allow: \/|Disallow: \/|Clean-param: \S+ \/|Sitemap: https:\/\/\S+)$/, line);
-  const groups = txt.split('\n\n').map((g) => g.split('\n').filter((l) => !l.startsWith('#')));
-  const groupOf = (bot) => groups.find((g) => g.includes(`User-agent: ${bot}`));
-  for (const b of SEARCH_BOTS) assert.ok(groupOf(b).includes('Allow: /'), b);
-  // Owner's decision (26 December 2026): AI training and dataset crawlers may read the site too.
-  for (const b of AI_MODEL_BOTS) assert.ok(groupOf(b).includes('Allow: /'), b);
+  const groups = parseRobots(txt);
+  for (const bot of [...ALL_CRAWLERS, 'GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot']) assert.ok(isAllowed(groups, bot, '/de'), bot);
   assert.ok(!/^Disallow:/m.test(txt), 'no crawler is refused');
-  assert.ok(groupOf('*').includes('Allow: /'));
   assert.match(txt, /^Sitemap: https:\/\/atonota\.com\/sitemap\.xml$/m);
   assert.ok(!/msvalidate|google-site-verification|yandex-verification/.test(readFileSync('src/components/SeoHead.astro', 'utf8')), 'no verification tags');
+});
+
+test('llms.txt and ai.txt make no training reservation; third-party photographs keep their licence', () => {
+  assert.deepEqual([...findability.llms.details, ...findability.ai.notes].flatMap((d) => findReservations(d)), []);
+  assert.ok(findability.ai.notes.some((n) => /Third-party photographs .* keep their own licence/.test(n)));
 });
 
 // Owner's decision (26 December 2026): AI systems may read, quote and learn from the site. No page

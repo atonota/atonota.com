@@ -127,6 +127,11 @@ Her sayfa arama motorları, sosyal ağlar ve yapay zekâ araçları için ek bil
 - schema.org bilgisi sayfanın türünü anlatır. Örneğin ürün sayfası bir yazılımı anlatır. Müşteri sözlerinden puan ya da yorum bilgisi üretilmez.
 - Dublin Core bilgisi sayfanın başlığını, dilini, tarihini ve lisansını anlatır.
 - `llms.txt` dosyası yapay zekâ araçları için bütün sayfaları listeler. `llms-full.txt` dosyası bütün sayfaların metnini taşır.
+- Bu makine dosyalarını ortak `bulunabilirlik` paketi yazar. Paket [atonota/bulunabilirlik](https://github.com/atonota/bulunabilirlik) deposundadır. Ayarlar `bulunabilirlik.config.mjs` dosyasındadır.
+- Her sayfanın düz Markdown kopyası vardır. Kopya, sayfanın adresine `.md` eklenerek açılır.
+- Her sayfa iki Microsoft etiketi taşır: `ai-training:allow` ve `ai-grounding:allow`. `robots.txt` dosyası da eğitime açıkça izin verir.
+- Yayın akışı derlemeden sonra paketin denetimini çalıştırır. Denetim düşerse site yayımlanmaz.
+- Çerez bandı sayfanın sonundadır. Bant görünürken sayfanın başında ikinci bir atlama bağlantısı çıkar.
 - Site haritası derlemeden sonra üretilir. Harita yalnız gerçekten var olan sayfaları listeler. Kayıtlı bir sayfa eksikse derleme durur.
 - Bütün botlar siteyi okuyabilir. Arama motorları ve yapay zekâ arama botları da okuyabilir. Model eğitimi yapan botlar da siteyi okuyabilir. Yapay zekâ sistemleri metinleri alıntılayabilir ve onlardan öğrenebilir. Bunu `robots.txt`, `ai.txt` ve `.well-known/tdmrep.json` dosyaları söyler. Bu, sizin 26 Aralık 2026 Cumartesi günkü kararınızdır. Bu karar 1 Aralık 2026 Salı günkü eski kararın yerine geçer.
 - İzin yalnız şirkete ait içeriği kapsar. Bu içerik metinler, kendi görsellerimiz, logolar ve koddur. Başkalarına ait fotoğraflar kendi lisanslarıyla kullanılır. Örneğin Unsplash fotoğrafları böyledir. İzin metni bu fotoğraflar için hak vermez. Botlar yine de bütün sayfaları okuyabilir.

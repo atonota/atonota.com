@@ -22,11 +22,17 @@ const INDEXING_SWITCH = true;
 export const SEARCH_INDEXING = env.SEARCH_INDEXING ? env.SEARCH_INDEXING === 'true' : INDEXING_SWITCH;
 
 /**
- * IndexNow key (Bing, Yandex and others): public/<key>.txt holds the same value. It is not a secret;
+ * IndexNow key (Bing, Yandex and others): the build writes <key>.txt with the same value. It is not a secret;
  * it only proves that pings come from this site. The deploy workflow pings only while
- * SEARCH_INDEXING is true (scripts/indexnow.mjs).
+ * SEARCH_INDEXING is true (bulunabilirlik.config.mjs).
  */
 export const INDEXNOW_KEY = 'a64051fc0f346235afde2c68dea725b5';
+
+/**
+ * Google Tag Manager container (public, not a secret). The consent banner loads it only after the
+ * visitor agrees to analytics or marketing; GA4, Yandex Metrica and Microsoft Clarity run inside it.
+ */
+export const GTM_ID = 'GTM-KL4KT339';
 
 /** Origin of the deployed site, without a trailing slash. Production: the domain root. */
 export const SITE_URL = String(env.SITE_URL || 'https://atonota.com').replace(/\/+$/, '');
@@ -60,21 +66,29 @@ export const site = {
   asOf: '2026-12-26',
 };
 
+/** The registered address as the owner gave it (26 December 2026). `country` is the ISO 3166-1 code. */
+const POSTAL_ADDRESS = {
+  street:
+    'Woop Point Hazır Ofis Hizmetleri A.Ş. Deposite Şubesi, İkitelli OSB Mah., Giyim Sanatkarları 1A Blok Sk., Giyim Sanatkarları Tic. Merkezi 1A Blok No:1 A-Blok 1B023',
+  postal_code: '34490',
+  locality: 'Başakşehir',
+  region: 'İstanbul',
+  country: 'TR',
+};
+
 /**
  * Company settings. The footer and the pages show a field only when it has a value.
  * Real data from the owner (26 December 2026): legal name, address, tax office and tax number.
- * The postal code of the address comes from a secondary source. "Başakşehir/İstanbul" is written with a comma,
- * as on corecore.dev. E-mail, telephone, trade register,
+ * "Başakşehir/İstanbul" is written with a comma, as on corecore.dev. E-mail, telephone, trade register,
  * MERSİS number and representatives are not given yet: they stay empty and are not shown.
  */
 export const company = {
   legal_company_name: 'AtonotA Arge Teknolojileri A.Ş.',
-  registered_address:
-    'Woop Point Hazır Ofis Hizmetleri A.Ş. Deposite Şubesi, İkitelli OSB Mah., Giyim Sanatkarları 1A Blok Sk., Giyim Sanatkarları Tic. Merkezi 1A Blok No:1 A-Blok 1B023, 34490 Başakşehir, İstanbul, Türkiye',
+  registered_address: `${POSTAL_ADDRESS.street}, ${POSTAL_ADDRESS.postal_code} ${POSTAL_ADDRESS.locality}, ${POSTAL_ADDRESS.region}, Türkiye`,
+  // The same address in parts, for the structured data.
+  postal_address: POSTAL_ADDRESS,
   tax_office: 'Halkalı Vergi Dairesi',
   tax_number: '5050332467',
-  // ISO 3166-1 country code of the registered address (structured data).
-  country: 'TR',
   social_links: [{ platform: 'GitHub', url: githubOrgUrl }],
   contact_channels: {
     // The contact form is shown only once this endpoint is set; until then no page carries a form.

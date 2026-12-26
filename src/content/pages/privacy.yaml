@@ -3,6 +3,7 @@ type: page
 owner: legal
 legal: true
 # Draft privacy notice awaiting legal review. The controller's name, address and e-mail are placeholders (demo).
+# Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
 sections:
   - { id: overview, type: prose }
   - { id: controller, type: facts }
@@ -21,14 +22,16 @@ translations:
   de-DE:
     status: published
     title: Datenschutzhinweis
-    summary: Welche Daten beim Besuch dieser Website anfallen, wer sie verarbeitet und welche Rechte Sie nach DSGVO und KVKK haben. Kurz gesagt, sehr wenige.
+    summary: Welche Daten beim Besuch dieser Website anfallen, wer sie verarbeitet und welche Rechte Sie nach DSGVO und KVKK haben. Besuche messen wir nur mit Ihrer Einwilligung.
     texts:
       overview:
         title: Das Wichtigste vorab
         md: |
           Diese Website ist statisch. Sie wird bei GitHub Pages bereitgestellt und besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
 
-          Wir setzen keine Cookies. Wir laden keine Analyse- oder Werbewerkzeuge und keine Skripte, Schriften oder Bilder anderer Anbieter. Im Speicher Ihres Browsers legen wir nur zwei Einstellungen ab, die Ihr Gerät nicht verlassen. Die Formulare senden derzeit keine Daten.
+          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur zwei Einstellungen ab, die Ihr Gerät nicht verlassen. Formulare gibt es auf dieser Website derzeit nicht.
+
+          Mit Ihrer Einwilligung messen wir Besuche mit Google Analytics 4, Yandex Metrica und Microsoft Clarity. Wir laden diese Dienste über den Google Tag Manager. Einzelheiten stehen im Abschnitt zur Reichweitenmessung und in der [Cookie-Richtlinie](/~page/cookies).
 
           Dieser Hinweis erklärt die Verarbeitung nach der Datenschutz-Grundverordnung (DSGVO) und nach dem türkischen Gesetz Nr. 6698 über den Schutz personenbezogener Daten (KVKK).
       controller:
@@ -48,7 +51,7 @@ translations:
           Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Auslieferung der Website (Art. 6 Abs. 1 lit. f DSGVO, Art. 5 Abs. 2 lit. f KVKK). Wie lange GitHub die Daten speichert und wie es sie schützt, beschreibt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
       storage:
         title: Einstellungen im lokalen Speicher
-        text: Zwei Einträge im lokalen Speicher (localStorage) Ihres Browsers, keine Cookies.
+        text: Zwei Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ohne Ihre Einwilligung setzt die Website keine Cookies.
         caption: Einträge, die diese Website im Browser ablegt
         head: ["Eintrag", "Zweck", "Speicherdauer", "Art"]
         rows:
@@ -56,21 +59,27 @@ translations:
           - ["Einwilligungsentscheidung", "merkt sich Ihre Entscheidung im Cookie-Hinweis", "bis Sie die Entscheidung ändern oder den Browserspeicher leeren", "lokaler Speicher, unbedingt erforderlich"]
         note: Beide Einträge bleiben auf Ihrem Gerät und werden an keinen Server übertragen.
       tracking:
-        title: Keine Analyse, keine Werbung
+        title: Reichweitenmessung nur mit Einwilligung
         md: |
-          Wir messen keine Besuche und erstellen keine Nutzungsprofile. Es gibt keine Zählpixel, keine eingebetteten Videos, Karten oder Social-Media-Schaltflächen und keine Schriften von fremden Servern.
+          Stimmen Sie im Cookie-Hinweis der Analyse zu, messen wir Besuche mit drei Diensten. Wir sehen dann, welche Seiten gelesen werden und wie Besucher die Seiten nutzen. Ohne Ihre Einwilligung lädt die Website keinen dieser Dienste.
+
+          - **Google Tag Manager und Google Analytics 4** der Google Ireland Limited, Irland. Der Tag Manager lädt die Messdienste. Google Analytics 4 zählt Besuche und wertet die Nutzung zusammengefasst aus. Ereignisdaten bewahrt Google Analytics 4 14 Monate auf.
+          - **Yandex Metrica** der Yandex LLC, Russland. Der Dienst zählt Besuche und zeigt, wie sich Besucher auf den Seiten bewegen.
+          - **Microsoft Clarity** der Microsoft Ireland Operations Limited, Irland. Der Dienst erstellt Heatmaps und Aufzeichnungen von Sitzungen.
+
+          Die Dienste verarbeiten Ihre IP-Adresse, pseudonyme Kennungen, aufgerufene Seiten, Angaben zu Gerät und Browser sowie Ihre Interaktionen. Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO, in der Türkei Ihre ausdrückliche Einwilligung nach Art. 5 Abs. 1 KVKK. Sie können die Einwilligung jederzeit mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich widerrufen.
 
           Die beiden Einstellungen im lokalen Speicher sind unbedingt erforderlich, um eine von Ihnen ausdrücklich gewünschte Funktion bereitzustellen. Sie beruhen auf § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO.
 
-          Sollten wir später Analyse- oder Marketingdienste einsetzen, geschieht das nur mit Ihrer Einwilligung. Wie Sie Ihre Wahl jederzeit ändern, erklärt unsere [Cookie-Richtlinie](/~page/cookies).
+          Welche Cookies die Dienste setzen und wie lange sie gelten, erklärt unsere [Cookie-Richtlinie](/~page/cookies).
       forms:
         title: Kontaktformulare
         md: |
-          ### Derzeit im Demonstrationsmodus
+          ### Derzeit gibt es keine Formulare
 
-          Die Formulare auf dieser Website sind noch mit keinem Empfänger verbunden. Wenn Sie ein Formular absenden, verlassen Ihre Eingaben Ihren Browser nicht. Wir erhalten und speichern nichts.
+          Diese Website enthält derzeit kein Formular. Wir erhalten und speichern auf diesem Weg nichts.
 
-          ### Sobald die Formulare aktiv sind
+          ### Sobald es ein Kontaktformular gibt
 
           Wir verarbeiten dann die Angaben, die Sie eintragen. Das sind Ihr Name, Ihre E-Mail-Adresse, Ihre Nachricht und freiwillig Ihre Organisation. Wir nutzen sie ausschließlich, um Ihre Anfrage zu beantworten.
 
@@ -121,24 +130,28 @@ translations:
         md: |
           Die GitHub, Inc. hat ihren Sitz in den USA. Für die USA besteht ein Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, dem GitHub nach eigenen Angaben beigetreten ist. Ergänzend gelten Standardvertragsklauseln.
 
-          Für Besucherinnen und Besucher aus der Türkei richtet sich die Übermittlung ins Ausland nach Art. 9 KVKK in der seit dem 1. Juni 2024 geltenden Fassung. Darüber hinaus übermitteln wir keine personenbezogenen Daten in Drittländer.
+          Haben Sie der Analyse zugestimmt, können Daten auch außerhalb der EU und der Türkei verarbeitet werden. Google kann Daten an die Google LLC in den USA übermitteln. Microsoft kann Daten an die Microsoft Corporation in den USA übermitteln. Yandex verarbeitet die Daten in Russland. Für Russland gibt es keinen Angemessenheitsbeschluss, die Übermittlung beruht dort allein auf Ihrer ausdrücklichen Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO. Einzelheiten nennt die [Cookie-Richtlinie](/~page/cookies).
+
+          Für Besucherinnen und Besucher aus der Türkei richtet sich die Übermittlung ins Ausland nach Art. 9 KVKK in der seit dem 1. Juni 2024 geltenden Fassung.
       changes:
         title: Änderungen
         md: |
           Wir passen diesen Hinweis an, wenn sich die Website, ihre Dienste oder die Rechtslage ändern. Es gilt die hier veröffentlichte Fassung.
 
-          Stand: 1. Dezember 2026. Diese Fassung ist ein Entwurf und wird derzeit rechtlich geprüft.
+          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Privacy notice
-    summary: What data is processed when you visit this website, who processes it and what rights you have under the GDPR and the KVKK. In short, very little.
+    summary: What data is processed when you visit this website, who processes it and what rights you have under the GDPR and the KVKK. We measure visits only with your consent.
     texts:
       overview:
         title: The essentials first
         md: |
           This is a static website. It is served by GitHub Pages and consists of finished pages that are simply delivered when you visit.
 
-          We set no cookies. We load no analytics or advertising tools and no scripts, fonts or images from other providers. In your browser's storage we keep only two settings, and they never leave your device. The forms currently send no data.
+          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only two settings, and they never leave your device. This website has no forms at present.
+
+          With your consent we measure visits with Google Analytics 4, Yandex Metrica and Microsoft Clarity. We load these services through Google Tag Manager. The section on audience measurement and our [cookie policy](/~page/cookies) give the details.
 
           This notice explains the processing under the General Data Protection Regulation (GDPR) and under the Turkish Law No. 6698 on the Protection of Personal Data (KVKK).
       controller:
@@ -158,7 +171,7 @@ translations:
           The legal basis is our legitimate interest in delivering the website securely and reliably (Art. 6(1)⁠(f) GDPR, Art. 5(2)⁠(f) KVKK). How long GitHub keeps the data and how it protects it is described in [GitHub's privacy statement]({{github_privacy}}).
       storage:
         title: Settings in local storage
-        text: Two entries in your browser's local storage (localStorage), no cookies.
+        text: Two entries in your browser's local storage (localStorage). Without your consent the website sets no cookies.
         caption: Entries this website keeps in the browser
         head: ["Entry", "Purpose", "Storage period", "Type"]
         rows:
@@ -166,21 +179,27 @@ translations:
           - ["Consent decision", "remembers your choice in the cookie notice", "until you change your choice or clear your browser storage", "local storage, strictly necessary"]
         note: Both entries stay on your device and are never sent to a server.
       tracking:
-        title: No analytics, no advertising
+        title: Audience measurement only with consent
         md: |
-          We do not count visits and we build no usage profiles. There are no tracking pixels, no embedded videos, maps or social media buttons, and no fonts from third-party servers.
+          If you agree to analytics in the cookie notice, we measure visits with three services. We then see which pages are read and how visitors use the pages. Without your consent the website loads none of these services.
+
+          - **Google Tag Manager and Google Analytics 4** from Google Ireland Limited, Ireland. Tag Manager loads the measurement services. Google Analytics 4 counts visits and analyses use in aggregated form. It keeps event data for 14 months.
+          - **Yandex Metrica** from Yandex LLC, Russia. The service counts visits and shows how visitors move through the pages.
+          - **Microsoft Clarity** from Microsoft Ireland Operations Limited, Ireland. The service creates heatmaps and recordings of sessions.
+
+          The services process your IP address, pseudonymous identifiers, pages visited, device and browser details and your interactions. The legal basis is your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye your explicit consent under Art. 5(1) KVKK. You can withdraw your consent at any time with the "Cookie settings" button in the footer.
 
           The two settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)⁠(f) GDPR.
 
-          Should we use analytics or marketing services in future, we will do so only with your consent. Our [cookie policy](/~page/cookies) explains how you can change your choice at any time.
+          Our [cookie policy](/~page/cookies) explains which cookies the services set and how long they last.
       forms:
         title: Contact forms
         md: |
-          ### For now, the forms are in demonstration mode
+          ### There are no forms at present
 
-          The forms on this website are not yet connected to any recipient. When you submit a form, what you entered does not leave your browser. We receive and store nothing.
+          This website has no form at present. We receive and store nothing in this way.
 
-          ### Once the forms are active
+          ### Once there is a contact form
 
           We will then process the details you enter. These are your name, your email address, your message and, if you wish, your organisation. We use them only to answer your enquiry.
 
@@ -231,24 +250,28 @@ translations:
         md: |
           GitHub, Inc. is based in the USA. The European Commission has adopted an adequacy decision for the USA under the EU-US Data Privacy Framework, which GitHub states it has joined. Standard contractual clauses apply in addition.
 
-          For visitors from Türkiye, transfers abroad are governed by Art. 9 KVKK as in force since 1 June 2024. We transfer no other personal data to third countries.
+          If you have agreed to analytics, data may also be processed outside the EU and Türkiye. Google may transfer data to Google LLC in the USA. Microsoft may transfer data to Microsoft Corporation in the USA. Yandex processes the data in Russia. There is no adequacy decision for Russia, so that transfer rests solely on your explicit consent under Art. 49(1)⁠(a) GDPR. Our [cookie policy](/~page/cookies) gives the details.
+
+          For visitors from Türkiye, transfers abroad are governed by Art. 9 KVKK as in force since 1 June 2024.
       changes:
         title: Changes
         md: |
           We update this notice when the website, its services or the law change. The version published here applies.
 
-          As at 1 December 2026. This version is a draft and is currently under legal review.
+          As at 26 December 2026. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Gizlilik bildirimi
-    summary: Bu siteyi ziyaret ettiğinizde hangi verilerin oluştuğu, bunları kimin işlediği ve GDPR ile KVKK kapsamındaki haklarınız. Kısacası çok az veri.
+    summary: Bu siteyi ziyaret ettiğinizde hangi verilerin oluştuğu, bunları kimin işlediği ve GDPR ile KVKK kapsamındaki haklarınız. Ziyaretleri yalnızca onayınızla ölçeriz.
     texts:
       overview:
         title: Önce en önemlisi
         md: |
           Bu site statik bir sitedir. GitHub Pages üzerinden sunulur. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
-          Çerez kullanmayız. Analiz ya da reklam aracı yüklemeyiz. Başka sağlayıcılara ait betik, yazı tipi ya da görsel de yüklemeyiz. Tarayıcınızın belleğinde yalnızca iki ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Formlar şu anda hiçbir veri göndermez.
+          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca iki ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Bu sitede şu anda form yoktur.
+
+          Onay verirseniz ziyaretleri Google Analytics 4, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetleri Google Tag Manager ile yükleriz. Ayrıntılar ziyaret ölçümü bölümünde ve [çerez politikamızda](/~page/cookies) yer alır.
 
           Bu bildirim, kişisel verilerin işlenmesini Genel Veri Koruma Tüzüğü (GDPR) ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) çerçevesinde açıklar.
       controller:
@@ -268,7 +291,7 @@ translations:
           Hukuki dayanak, sitenin güvenli ve kesintisiz sunulmasındaki meşru menfaatimizdir (GDPR 6. madde 1. fıkra f bendi, KVKK 5. madde 2. fıkra f bendi). GitHub'ın verileri ne kadar sakladığını ve nasıl koruduğunu [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
       storage:
         title: Yerel bellekteki ayarlar
-        text: Tarayıcınızın yerel belleğinde (localStorage) iki kayıt bulunur. Çerez kullanılmaz.
+        text: Tarayıcınızın yerel belleğinde (localStorage) iki kayıt bulunur. Onayınız olmadan site çerez kullanmaz.
         caption: Bu sitenin tarayıcıda sakladığı kayıtlar
         head: ["Kayıt", "Amaç", "Saklama süresi", "Tür"]
         rows:
@@ -276,21 +299,27 @@ translations:
           - ["Onay kararı", "çerez bildirimindeki kararınızı hatırlar", "kararınızı değiştirene ya da tarayıcı belleğini temizleyene kadar", "yerel bellek, zorunlu"]
         note: İki kayıt da cihazınızda kalır ve hiçbir sunucuya gönderilmez.
       tracking:
-        title: Analiz yok, reklam yok
+        title: Ziyaret ölçümü yalnızca onayla
         md: |
-          Ziyaretleri saymayız ve kullanım profili oluşturmayız. Sitede izleme pikseli, gömülü video, harita ya da sosyal medya düğmesi yoktur. Yazı tipleri de başka sunuculardan yüklenmez.
+          Çerez bildiriminde analize onay verirseniz ziyaretleri üç hizmetle ölçeriz. Böylece hangi sayfaların okunduğunu görürüz. Ziyaretçilerin sayfaları nasıl kullandığını da görürüz. Onayınız yoksa site bu hizmetlerin hiçbirini yüklemez.
+
+          - **Google Tag Manager ve Google Analytics 4.** Sağlayıcı İrlanda'daki Google Ireland Limited şirketidir. Google Tag Manager ölçüm hizmetlerini yükler. Google Analytics 4 ziyaretleri sayar ve kullanımı toplu olarak inceler. Etkinlik verilerini 14 ay saklar.
+          - **Yandex Metrica.** Sağlayıcı Rusya'daki Yandex LLC şirketidir. Bu hizmet ziyaretleri sayar. Ziyaretçilerin sayfalarda nasıl ilerlediğini de gösterir.
+          - **Microsoft Clarity.** Sağlayıcı İrlanda'daki Microsoft Ireland Operations Limited şirketidir. Bu hizmet ısı haritaları ve oturum kayıtları oluşturur.
+
+          Bu hizmetler IP adresinizi, takma adlı kimlikleri, açılan sayfaları, cihaz ve tarayıcı bilgilerini işler. Sayfadaki etkileşimlerinizi de işler. Hukuki dayanak TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınızdır. Türkiye'de dayanak KVKK 5. madde 1. fıkra uyarınca açık rızanızdır. Onayınızı istediğiniz zaman geri alabilirsiniz. Bunun için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
 
           Yerel bellekteki iki ayar, açıkça istediğiniz bir işlevi sunmak için zorunludur. Bu ayarlar Alman TDDDG 25. madde 2. fıkra 2. bent ile GDPR 6. madde 1. fıkra f bendine dayanır.
 
-          İleride analiz ya da pazarlama hizmetleri kullanırsak bunu yalnızca onayınızla yaparız. Tercihinizi nasıl değiştireceğinizi [çerez politikamız](/~page/cookies) açıklar.
+          Hizmetlerin hangi çerezleri koyduğunu ve bu çerezlerin ne kadar kaldığını [çerez politikamız](/~page/cookies) açıklar.
       forms:
         title: İletişim formları
         md: |
-          ### Şimdilik tanıtım modundayız
+          ### Şu anda form yoktur
 
-          Bu sitedeki formlar henüz hiçbir alıcıya bağlı değildir. Bir formu gönderdiğinizde girdiğiniz bilgiler tarayıcınızdan çıkmaz. Hiçbir veri almayız ve saklamayız.
+          Bu sitede şu anda form yoktur. Bu yolla hiçbir veri almayız ve saklamayız.
 
-          ### Formlar etkinleştiğinde
+          ### İletişim formu açıldığında
 
           O zaman girdiğiniz bilgileri işleriz. Bunlar adınız, e-posta adresiniz, mesajınız ve isterseniz kurumunuzdur. Bu bilgileri yalnızca talebinizi yanıtlamak için kullanırız.
 
@@ -341,10 +370,12 @@ translations:
         md: |
           GitHub, Inc. ABD'de yerleşiktir. ABD için Avrupa Komisyonu'nun AB-ABD Veri Gizliliği Çerçevesi (Data Privacy Framework) hakkında bir yeterlilik kararı vardır. GitHub kendi açıklamasına göre bu çerçeveye katılmıştır. Buna ek olarak standart sözleşme hükümleri uygulanır.
 
-          Türkiye'den gelen ziyaretçiler için yurt dışına aktarım, 1 Haziran 2024'ten beri yürürlükte olan hâliyle KVKK 9. maddeye tabidir. Bunun dışında kişisel verileri yurt dışına aktarmayız.
+          Analize onay verdiyseniz veriler AB ve Türkiye dışında da işlenebilir. Google verileri ABD'deki Google LLC şirketine aktarabilir. Microsoft verileri ABD'deki Microsoft Corporation şirketine aktarabilir. Yandex verileri Rusya'da işler. Rusya için bir yeterlilik kararı yoktur. Bu yüzden bu aktarım yalnızca GDPR 49. madde 1. fıkra a bendi uyarınca açık onayınıza dayanır. Ayrıntıları [çerez politikamız](/~page/cookies) verir.
+
+          Türkiye'den gelen ziyaretçiler için yurt dışına aktarım, 1 Haziran 2024'ten beri yürürlükte olan hâliyle KVKK 9. maddeye tabidir.
       changes:
         title: Değişiklikler
         md: |
           Site, hizmetleri ya da hukuki durum değiştiğinde bu bildirimi güncelleriz. Burada yayımlanan sürüm geçerlidir.
 
-          Sürüm tarihi 1 Aralık 2026'dır. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir.
+          Sürüm tarihi 26 Aralık 2026 Cumartesi günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.

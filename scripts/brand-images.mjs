@@ -1,7 +1,7 @@
 // Writes the brand images that live in public/: app icons (from favicon.svg) and the default social
 // image (1200 x 630) with the mark, the wordmark and the site summary in Outfit.
 // Run after a brand change: npm run brand:images (Chromium draws the social image with the real font).
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { chromium } from '@playwright/test';
@@ -43,6 +43,10 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(html);
 await page.evaluate(() => document.fonts.ready);
-writeFileSync(`${root}public/og/default.png`, await page.screenshot({ type: 'png' }));
+// The drawn sentence is also stored in the file, so a test can tell when the image is out of date.
+await sharp(await page.screenshot({ type: 'png' }))
+  .withExif({ IFD0: { ImageDescription: tagline } })
+  .png()
+  .toFile(`${root}public/og/default.png`);
 await browser.close();
 console.log('public/icons and public/og/default.png written');

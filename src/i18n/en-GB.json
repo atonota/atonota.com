@@ -36,7 +36,7 @@
   },
   "notice": {
     "draftLegalTitle": "Draft: awaiting legal review",
-    "draftLegalText": "This text is a draft dated {date} and will be reviewed by lawyers before publication."
+    "draftLegalText": "This text is a draft dated {date}. Lawyers have not reviewed it yet."
   },
   "listing": {
     "count": {
@@ -248,16 +248,17 @@
     }
   },
   "consent": {
+    "skip": "Skip to cookie settings",
     "title": "Your privacy, your decision",
-    "text": "This website loads no analytics or advertising services today. Should we add them later, we will ask for your consent first, and you can withdraw it at any time.",
+    "text": "With your consent we measure visits with Google Analytics, Yandex Metrica and Microsoft Clarity. These services load only after that. You can withdraw at any time.",
     "policy": "Read the cookie policy",
     "categories": "Categories",
     "necessary": "Necessary",
     "necessaryText": "Keeps your choice and your theme on this device. Always on.",
     "analytics": "Analytics",
-    "analyticsText": "Helps us understand which pages are read.",
+    "analyticsText": "Google Analytics, Yandex Metrica and Microsoft Clarity show us which pages are read.",
     "marketing": "Marketing",
-    "marketingText": "Allows advertising on other websites that matches your interests.",
+    "marketingText": "Allows advertising to be measured. We use no advertising service today.",
     "accept": "Accept all",
     "reject": "Reject all",
     "settings": "Settings",

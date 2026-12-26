@@ -24,8 +24,14 @@ async function get(request: APIRequestContext, path: string) {
 }
 
 const attr = (tag: string, name: string) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? null;
+const alternateTags = (doc: string) => Array.from(doc.matchAll(/<link[^>]*rel="alternate"[^>]*>/g)).map((m) => m[0]);
+// The Markdown twin of the page is an alternate format, not a language version: it carries no hreflang
+// and has its own test below. Any other alternate stays in the language checks.
+const isMarkdownTwin = (tag: string) => attr(tag, 'type') === 'text/markdown' && attr(tag, 'hreflang') === null;
 const alternates = (doc: string) =>
-  Array.from(doc.matchAll(/<link[^>]*rel="alternate"[^>]*>/g)).map((m) => ({ hreflang: attr(m[0], 'hreflang')!, href: attr(m[0], 'href')! }));
+  alternateTags(doc)
+    .filter((tag) => !isMarkdownTwin(tag))
+    .map((tag) => ({ hreflang: attr(tag, 'hreflang')!, href: attr(tag, 'href')! }));
 const hrefsIn = (doc: string, from: string, to: string) => {
   const start = doc.indexOf(from);
   const end = doc.indexOf(to, start);
@@ -70,6 +76,20 @@ test('canonical is self-referencing and hreflang is absolute, reciprocal, with x
       const other = await get(request, a.href.slice(SITE_URL.length));
       if (!alternates(other).some((b) => b.href === abs(r.path))) problems.push(`${a.href} does not link back to ${r.path}`);
     }
+  }
+  expect(problems).toEqual([]);
+});
+
+test('every indexable page links its own Markdown twin, and the twin names the page', async ({ request }) => {
+  const problems: string[] = [];
+  for (const r of INDEXABLE) {
+    const twins = alternateTags(await get(request, r.path)).filter(isMarkdownTwin).map((tag) => attr(tag, 'href'));
+    if (JSON.stringify(twins) !== JSON.stringify([`${abs(r.path)}.md`])) {
+      problems.push(`${r.path}: Markdown twins ${JSON.stringify(twins)}`);
+      continue;
+    }
+    const twin = await get(request, `${r.path}.md`);
+    if (!twin.includes(abs(r.path))) problems.push(`${r.path}.md does not name its page`);
   }
   expect(problems).toEqual([]);
 });

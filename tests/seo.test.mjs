@@ -11,7 +11,7 @@ const base = {
   locale: 'de-DE',
   name: 'X',
   description: 'Y',
-  org: { name: 'Org', logo: 'https://example.org/icons/icon-512.png', sameAs: [] },
+  org: { name: 'Org', logo: 'https://example.org/icons/icon-512.png', github: 'https://github.com/example', sameAs: [] },
   siteName: 'Org',
   pageType: 'WebPage',
   breadcrumbs: [{ name: 'Start', url: 'https://example.org/de' }, { name: 'X', url: 'https://example.org/de/x' }],
@@ -23,14 +23,14 @@ test('the graph links organisation, website, page and breadcrumbs by id', () => 
   assert.equal(page.isPartOf['@id'], 'https://example.org/#website');
   assert.equal(page.breadcrumb['@id'], 'https://example.org/de/x#breadcrumb');
   assert.equal(g.find((n) => n['@type'] === 'BreadcrumbList').itemListElement[1].position, 2);
-  assert.equal(g.find((n) => n['@type'] === 'Organization').sameAs, undefined, 'no sameAs without social links');
+  assert.deepEqual(g.find((n) => n['@type'] === 'Organization').sameAs, ['https://github.com/example'], 'sameAs always names the GitHub organisation');
 });
 
 test('the organisation carries its legal name, postal address and tax number when they are known', () => {
   const org = (o) => jsonLdGraph({ ...base, org: { ...base.org, ...o } })['@graph'].find((n) => n['@type'] === 'Organization');
-  const real = org({ legalName: 'AtonotA Arge Teknolojileri A.Ş.', address: 'Street 1, 34490 Başakşehir/İstanbul, Türkiye', country: 'TR', taxID: '5050332467' });
+  const real = org({ legalName: 'AtonotA Arge Teknolojileri A.Ş.', address: { street: 'Street 1', postal_code: '34490', locality: 'Başakşehir', region: 'İstanbul', country: 'TR' }, taxID: '5050332467' });
   assert.equal(real.legalName, 'AtonotA Arge Teknolojileri A.Ş.');
-  assert.deepEqual(real.address, { '@type': 'PostalAddress', streetAddress: 'Street 1, 34490 Başakşehir/İstanbul, Türkiye', addressCountry: 'TR' });
+  assert.deepEqual(real.address, { '@type': 'PostalAddress', streetAddress: 'Street 1', postalCode: '34490', addressLocality: 'Başakşehir', addressRegion: 'İstanbul', addressCountry: 'TR' });
   assert.equal(real.taxID, '5050332467');
   const bare = org({});
   assert.equal(bare.address, undefined);

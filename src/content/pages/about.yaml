@@ -11,7 +11,6 @@ sections:
     items:
       - { id: card-corecore, target: "/~portfolio/corecore", photo: portfolio-corecore }
       - { id: card-idpass, target: "/~portfolio/idp-pass", photo: portfolio-idpass }
-  - { id: payments, type: prose }
   - { id: cta, type: cta, target: contact, intent: general, photo: resp-community, align: split }
 translations:
   de-DE:
@@ -47,10 +46,6 @@ translations:
         title: "{{idpass}}"
         text: Eine gemeinsame Anmeldung für Anwendungen, gebaut auf einer Open-Source-Identitätsschicht.
         cta: "{{idpass}} ansehen"
-      payments:
-        title: Zahlungen aus dem Ausland
-        md: |
-          Kundinnen und Kunden außerhalb der Türkei bezahlen über Paddle. Paddle ist dabei Merchant of Record. Das heißt: Paddle verkauft die Leistung im eigenen Namen und wickelt die Zahlung ab.
       cta:
         title: Fragen an {{holding}}?
         text: Auf der Kontaktseite finden Sie unsere Anschrift und die öffentlichen Kanäle auf GitHub.
@@ -88,10 +83,6 @@ translations:
         title: "{{idpass}}"
         text: One shared sign-in for applications, built on an open-source identity layer.
         cta: See {{idpass}}
-      payments:
-        title: Payments from abroad
-        md: |
-          Customers outside Türkiye pay through Paddle. Paddle acts as the Merchant of Record. This means that Paddle sells the service in its own name and handles the payment.
       cta:
         title: Questions for {{holding}}?
         text: The contact page gives our address and the public channels on GitHub.
@@ -129,10 +120,6 @@ translations:
         title: "{{idpass}}"
         text: Uygulamalar için ortak bir giriş ürünüdür. Açık kaynaklı bir kimlik katmanı üzerine kuruludur.
         cta: "{{idpass}} sayfasını açın"
-      payments:
-        title: Yurt dışından ödemeler
-        md: |
-          Türkiye dışındaki müşteriler Paddle üzerinden öder. Bu ödemelerde Paddle, "Merchant of Record" olur. Bu terim şu anlama gelir: Paddle hizmeti kendi adına satar ve ödemeyi kendisi alır.
       cta:
         title: "{{holding}} için sorunuz mu var?"
         text: İletişim sayfasında adresimiz ve GitHub'daki açık kanallar yazılıdır.

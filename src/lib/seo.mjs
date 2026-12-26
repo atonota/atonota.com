@@ -1,6 +1,7 @@
 // Search engine and metadata helpers shared by the layout (src/components/SeoHead.astro), the
 // machine-readable endpoints and the tests. Pure functions: every value comes from the same records
 // and messages as the visible page. No ratings or reviews are ever produced.
+import { breadcrumbList, faqPage, graph as jsonLdGraphOf, jsonLdJson, organization, softwareApplication, webPage, website } from 'bulunabilirlik/jsonld';
 
 /**
  * Robots meta value for a page. While the site-wide switch (SEARCH_INDEXING in site.config.mjs) is
@@ -92,60 +93,52 @@ export function dublinCore(page) {
 /** Licence names used in the content and their canonical addresses. */
 const LICENCE_URLS = { MIT: 'https://opensource.org/license/mit' };
 
+/** schema.org PostalAddress from the company settings (company.postal_address in src/site.config.mjs). */
+const postalAddress = (a) =>
+  a ? { '@type': 'PostalAddress', streetAddress: a.street, postalCode: a.postal_code, addressLocality: a.locality, addressRegion: a.region, addressCountry: a.country } : undefined;
+
 export function jsonLdGraph(p) {
   const orgId = `${p.siteUrl}/#organization`;
   const siteId = `${p.siteUrl}/#website`;
   const pageId = `${p.url}#webpage`;
+  const crumbs = p.breadcrumbs.length > 1;
+  // Shared JSON-LD helpers of the bulunabilirlik package: organisation with sameAs to GitHub,
+  // website, page and breadcrumbs. Portfolio companies, articles, events and jobs are written here.
   const graph = [
-    {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: p.org.name,
-      ...(p.org.legalName ? { legalName: p.org.legalName } : {}),
-      ...(p.org.address ? { address: { '@type': 'PostalAddress', streetAddress: p.org.address, ...(p.org.country ? { addressCountry: p.org.country } : {}) } } : {}),
-      ...(p.org.taxID ? { taxID: p.org.taxID } : {}),
-      url: `${p.siteUrl}/`,
-      logo: { '@type': 'ImageObject', url: p.org.logo, width: 512, height: 512 },
-      ...(p.org.sameAs.length ? { sameAs: p.org.sameAs } : {}),
-    },
-    { '@type': 'WebSite', '@id': siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: { '@id': orgId }, inLanguage: ['de-DE', 'en-GB', 'tr-TR'] },
-    {
-      '@type': p.pageType,
-      '@id': pageId,
+    organization({ id: orgId, name: p.org.name, legalName: p.org.legalName, address: postalAddress(p.org.address), taxID: p.org.taxID, url: `${p.siteUrl}/`, logo: { url: p.org.logo, width: 512, height: 512 }, github: p.org.github, sameAs: p.org.sameAs }),
+    website({ id: siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: orgId, inLanguage: p.languages ?? ['de-DE', 'en-GB', 'tr-TR'] }),
+    webPage({
+      type: p.pageType,
+      id: pageId,
       url: p.url,
       name: p.name,
       description: p.description,
       inLanguage: p.locale,
-      isPartOf: { '@id': siteId },
+      isPartOf: siteId,
       publisher: { '@id': orgId },
-      ...(p.image ? { primaryImageOfPage: { '@type': 'ImageObject', url: p.image } } : {}),
-      ...(p.modified ? { dateModified: p.modified } : {}),
-      ...(p.breadcrumbs.length > 1 ? { breadcrumb: { '@id': `${p.url}#breadcrumb` } } : {}),
-    },
+      primaryImageOfPage: p.image ? { '@type': 'ImageObject', url: p.image } : undefined,
+      dateModified: p.modified,
+      breadcrumb: crumbs ? `${p.url}#breadcrumb` : undefined,
+    }),
   ];
-  if (p.breadcrumbs.length > 1) {
-    graph.push({
-      '@type': 'BreadcrumbList',
-      '@id': `${p.url}#breadcrumb`,
-      itemListElement: p.breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: b.url })),
-    });
-  }
+  if (crumbs) graph.push(breadcrumbList(p.breadcrumbs, { id: `${p.url}#breadcrumb` }));
   const m = p.main;
   if (m) {
     const common = { name: p.name, description: p.description, url: p.url, inLanguage: p.locale, mainEntityOfPage: { '@id': pageId }, ...(p.image ? { image: p.image } : {}) };
     if (m.type === 'Organization') {
       graph.push({ '@type': 'Organization', name: p.name, description: p.description, url: m.url, foundingDate: m.foundingDate, ...(p.image ? { image: p.image } : {}), parentOrganization: { '@id': orgId }, subjectOf: { '@id': pageId } });
     } else if (m.type === 'SoftwareApplication') {
-      graph.push({
-        '@type': 'SoftwareApplication',
-        ...common,
-        ...(m.url ? { url: m.url } : {}),
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'Web',
-        ...(m.license ? { license: LICENCE_URLS[m.license] ?? m.license } : {}),
-        ...(m.codeRepository ? { sameAs: [m.codeRepository] } : {}),
-        publisher: { '@id': orgId },
-      });
+      graph.push(
+        softwareApplication({
+          ...common,
+          ...(m.url ? { url: m.url } : {}),
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Web',
+          license: m.license ? LICENCE_URLS[m.license] ?? m.license : undefined,
+          sameAs: m.codeRepository ? [m.codeRepository] : undefined,
+          publisher: orgId,
+        }),
+      );
     } else if (m.type === 'Service') {
       graph.push({ '@type': 'Service', ...common, provider: { '@id': orgId }, ...(m.serviceType ? { serviceType: m.serviceType } : {}) });
     } else if (m.type === 'Article' || m.type === 'NewsArticle' || m.type === 'Report') {
@@ -184,18 +177,10 @@ export function jsonLdGraph(p) {
     }
   }
   if (p.faq && p.faq.length) {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${p.url}#faq`,
-      url: p.url,
-      inLanguage: p.locale,
-      mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    });
+    graph.push({ ...faqPage(p.faq.map((f) => ({ question: f.q, answer: f.a })), { id: `${p.url}#faq`, url: p.url }), inLanguage: p.locale });
   }
-  return { '@context': 'https://schema.org', '@graph': graph };
+  return jsonLdGraphOf(graph);
 }
 
 /** JSON for a <script type="application/ld+json"> block: "<" is escaped so no tag can close early. */
-export function jsonLdScript(data) {
-  return JSON.stringify(data).replace(/</g, '\\u003c');
-}
+export const jsonLdScript = jsonLdJson;

@@ -58,11 +58,11 @@ translations:
 
           ### Texte
 
-          Die Texte dieser Website sind urheberrechtlich geschützt. Rechteinhaberin ist die {{company}}. Kurze Zitate mit Quellenangabe sind im gesetzlichen Rahmen erlaubt. Jede darüber hinausgehende Vervielfältigung oder Bearbeitung bedarf unserer schriftlichen Zustimmung. Für KI-Systeme gilt die Erlaubnis im Abschnitt „Nutzung durch KI-Systeme“.
+          Die Texte dieser Website sind urheberrechtlich geschützt. Die Rechte liegen bei der {{company}} Kurze Zitate mit Quellenangabe sind im gesetzlichen Rahmen erlaubt. Jede darüber hinausgehende Vervielfältigung oder Bearbeitung bedarf unserer schriftlichen Zustimmung. Für KI-Systeme gilt die Erlaubnis im Abschnitt „Nutzung durch KI-Systeme“.
 
           ### Fotografien
 
-          Die Fotografien stammen von Unsplash und werden nach der Unsplash-Lizenz genutzt. Die Namen der Fotografinnen und Fotografen nennen wir in der Datei [/humans.txt](/humans.txt).
+          Die Fotografien stammen von Unsplash und werden nach der Unsplash-Lizenz genutzt. Die Datei [/humans.txt](/humans.txt) verweist auf die Liste mit den Namen der Fotografinnen und Fotografen.
 
           ### Nutzung durch KI-Systeme
 
@@ -113,11 +113,11 @@ translations:
 
           ### Texts
 
-          The texts of this website are protected by copyright. The rights belong to {{company}}. Short quotations with attribution are permitted within the limits of the law. Any further reproduction or adaptation requires our written consent. For AI systems, the permission in the section “Use by AI systems” applies.
+          The texts of this website are protected by copyright. The rights belong to {{company}} Short quotations with attribution are permitted within the limits of the law. Any further reproduction or adaptation requires our written consent. For AI systems, the permission in the section “Use by AI systems” applies.
 
           ### Photographs
 
-          The photographs come from Unsplash and are used under the Unsplash licence. The photographers are credited in the file [/humans.txt](/humans.txt).
+          The photographs come from Unsplash and are used under the Unsplash licence. The file [/humans.txt](/humans.txt) points to the list that credits the photographers.
 
           ### Use by AI systems
 
@@ -172,7 +172,7 @@ translations:
 
           ### Fotoğraflar
 
-          Fotoğraflar Unsplash'ten alınmıştır ve Unsplash lisansıyla kullanılır. Fotoğrafçıların adları [/humans.txt](/humans.txt) dosyasında yer alır.
+          Fotoğraflar Unsplash'ten alınmıştır ve Unsplash lisansıyla kullanılır. Fotoğrafçıların adları ayrı bir listededir. [/humans.txt](/humans.txt) dosyası bu listenin yerini yazar.
 
           ### Yapay zekâ kullanımı
 

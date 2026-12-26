@@ -66,7 +66,11 @@ test('touch profile: tapping opens the menu and a submenu, tapping a link naviga
   const group = page.locator('#site-nav .nav-group-btn').first();
   await group.tap();
   await expect(group).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('#site-nav').getByRole('link', { name: 'Investmentansatz' }).tap();
-  await expect(page).toHaveURL(/\/de\/investmentansatz$/);
+  // The submenu holds only published pages, so the test follows its first link, whatever it is.
+  const link = page.locator('#site-nav .nav-sub').first().getByRole('link').first();
+  const target = (await link.getAttribute('href'))!;
+  expect(target).toMatch(/^\/de\/.+/);
+  await link.tap();
+  await expect(page).toHaveURL((url) => url.pathname === target);
   await expect(page.locator('html')).not.toHaveAttribute('data-kbd', /.*/);
 });
