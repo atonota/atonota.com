@@ -30,7 +30,7 @@
     "cookieSettings": "Cookie-Einstellungen",
     "summary": "Unabhängige Holding für offene europäische Unternehmenssoftware. Geduldiges Kapital und Partner, die mit anpacken.",
     "licence": "Quellcode unter MIT-Lizenz.",
-    "noTraining": "Die Texte dieser Website dürfen nicht zum Training von KI-Modellen verwendet werden.",
+    "aiUse": "KI-Systeme dürfen die Texte dieser Website lesen, zitieren und daraus lernen.",
     "checked": "Stand der Angaben: {date}.",
     "copyright": "© {year} {company}"
   },

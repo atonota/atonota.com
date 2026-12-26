@@ -86,7 +86,7 @@ const portfolio = ctx.records.portfolio.filter((p: any) => p.translations[locale
         </nav>
       )}
       <div class="footer-notes">
-        <p>{ctx.t('footer.licence')} {ctx.t('footer.noTraining')}</p>
+        <p>{ctx.t('footer.licence')} {ctx.t('footer.aiUse')}</p>
         <p><DateText ctx={ctx} key="footer.checked" iso={site.asOf} /></p>
         {company.legal_company_name && <p>{ctx.t('footer.copyright', { year, company: company.legal_company_name })}</p>}
       </div>
