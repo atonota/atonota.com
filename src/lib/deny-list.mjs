@@ -45,7 +45,7 @@ export const AI = new Set([
 ]);
 
 /** Files that name AI crawlers to allow them. Paths relative to the scanned root. */
-export const CRAWLER_FILES = new Set(['robots.txt', 'ai.txt', 'src/lib/crawlers.mjs']);
+export const CRAWLER_FILES = new Set(['robots.txt', 'ai.txt']);
 
 const hash = (word) => createHash('sha256').update(word).digest('hex');
 

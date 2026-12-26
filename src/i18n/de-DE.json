@@ -247,6 +247,7 @@
     }
   },
   "consent": {
+    "skip": "Zu den Cookie-Einstellungen",
     "title": "Ihre Privatsphäre, Ihre Entscheidung",
     "text": "Diese Website lädt heute keine Analyse- oder Werbedienste. Kommen sie später hinzu, setzen wir sie nur mit Ihrer Einwilligung ein, die Sie jederzeit widerrufen können.",
     "policy": "Cookie-Richtlinie lesen",
