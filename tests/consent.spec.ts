@@ -1,11 +1,12 @@
 // Cookie consent banner (TUR4.md section 5): shown to a first-time visitor at the bottom, 30 to 45 %
 // of the viewport, inverse theme, equal "accept all" and "reject all", settings with categories,
-// the choice kept on the device, reopened from the footer, no tracker and no cookie at any time.
-// It is a labelled region, not a modal: focus is never trapped.
+// the choice kept on the device, reopened from the footer. Measurement (Google Tag Manager) loads
+// only after consent; tests/measurement.spec.ts covers it. It is a labelled region, not a modal:
+// focus is never trapped. Measurement hosts are stubbed or aborted, so no test reaches them.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { BASE_URL } from '../playwright.config';
-import { CONSENT_KEY, focusIndicatorProblem, open, openFresh, pageOverflow, tabKeys } from './helpers';
+import { CONSENT_KEY, blockTrackers, focusIndicatorProblem, open, openFresh, pageOverflow, tabKeys } from './helpers';
 
 const origin = new URL(BASE_URL).origin;
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
@@ -18,6 +19,8 @@ const LABELS = {
 const banner = (page: Page) => page.locator('#consent');
 const settled = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => !('ScrollTimeline' in window && a.timeline instanceof (window as any).ScrollTimeline)).map((a) => a.finished.catch(() => undefined))));
 const stored = (page: Page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), CONSENT_KEY);
+
+test.beforeEach(async ({ context }) => blockTrackers(context));
 
 test('a first visit shows the banner as a labelled region in every language; a returning visitor does not see it', async ({ page }) => {
   for (const l of Object.values(LABELS)) {
@@ -151,9 +154,10 @@ test('reject all is stored; the footer button reopens the banner by keyboard and
   await expect(reopen).toBeFocused();
   expect(await stored(page)).toMatchObject({ analytics: true, marketing: true });
 
-  // Nothing ever leaves the site: no cookie and no request to another host, before or after.
+  // Rejecting sent nothing anywhere. Accepting loads Google Tag Manager once (stubbed here) and
+  // nothing else leaves the site; the stub sets no cookie.
+  await expect.poll(() => requests.filter((u) => !u.startsWith(origin) && !u.startsWith('data:'))).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-KL4KT339']);
   expect(await context.cookies()).toEqual([]);
-  expect(requests.filter((u) => !u.startsWith(origin) && !u.startsWith('data:'))).toEqual([]);
 });
 
 test('focus is never trapped: Tab leaves the banner and reaches the page', async ({ page, browserName }) => {

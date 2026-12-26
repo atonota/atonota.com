@@ -13,14 +13,11 @@ const ALLOWED_HOSTS = new Set(['github.com', 'docs.github.com', ...[site.corecor
 const LEGAL_HOSTS = new Set([
   'datenschutz.hessen.de',
   'www.kvkk.gov.tr',
-  'www.youronlinechoices.eu',
   'yandex.com',
   'policies.google.com',
   'tools.google.com',
-  'www.facebook.com',
-  'www.criteo.com',
-  'www.nextroll.com',
-  'www.taboola.com',
+  'www.microsoft.com',
+  'learn.microsoft.com',
 ]);
 const LEGAL_PAGES = new Set(ROUTES.filter((r) => r.record.legal).map((r) => rel(r.path)));
 const PHONE = `tel:${company.contact_channels.phone.replace(/\s+/g, '')}`;
