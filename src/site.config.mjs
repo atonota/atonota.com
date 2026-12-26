@@ -26,6 +26,12 @@ export const SEARCH_INDEXING = env.SEARCH_INDEXING ? env.SEARCH_INDEXING === 'tr
  */
 export const INDEXNOW_KEY = 'a64051fc0f346235afde2c68dea725b5';
 
+/**
+ * Google Tag Manager container (public, not a secret). The consent banner loads it only after the
+ * visitor agrees to analytics or marketing; GA4, Yandex Metrica and Microsoft Clarity run inside it.
+ */
+export const GTM_ID = 'GTM-KL4KT339';
+
 /** Origin of the deployed site, without a trailing slash. Production: the domain root. */
 export const SITE_URL = String(env.SITE_URL || 'https://atonota.com').replace(/\/+$/, '');
 
