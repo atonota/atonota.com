@@ -1,6 +1,8 @@
 id: partners
 type: page
 owner: holding-team
+# Invented holding content (sample text). It is not published until the owner gives real facts.
+demo: true
 image: head-partners
 sections:
   - { id: intro, type: statement }

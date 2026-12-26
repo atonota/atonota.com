@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { PAGES, SAMPLE_PAGES, label, open, overlappingControls, standaloneControls } from './helpers';
+import { PAGES, SAMPLE_PAGES, label, open, overlappingControls, standaloneControls, FORM_SHOWN } from './helpers';
 
 // Every standalone control meets the hit size: 44 CSS px for fine pointers, 48 on coarse pointers.
 // Inline text links inside running text are exempt.
@@ -42,6 +42,7 @@ test('touch profile: every standalone control is at least 48px @touch', async ({
 });
 
 test('touch profile: the intent combobox opens and picks by tap @touch', async ({ page }) => {
+  test.skip(!FORM_SHOWN, 'no page shows a form: the form endpoint is not set yet');
   await open(page, 'de/kontakt');
   const combo = page.locator('#form-contact [role="combobox"]').first();
   const box = (await combo.boundingBox())!;
@@ -65,7 +66,11 @@ test('touch profile: tapping opens the menu and a submenu, tapping a link naviga
   const group = page.locator('#site-nav .nav-group-btn').first();
   await group.tap();
   await expect(group).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('#site-nav').getByRole('link', { name: 'Investmentansatz' }).tap();
-  await expect(page).toHaveURL(/\/de\/investmentansatz$/);
+  // The submenu holds only published pages, so the test follows its first link, whatever it is.
+  const link = page.locator('#site-nav .nav-sub').first().getByRole('link').first();
+  const target = (await link.getAttribute('href'))!;
+  expect(target).toMatch(/^\/de\/.+/);
+  await link.tap();
+  await expect(page).toHaveURL((url) => url.pathname === target);
   await expect(page.locator('html')).not.toHaveAttribute('data-kbd', /.*/);
 });

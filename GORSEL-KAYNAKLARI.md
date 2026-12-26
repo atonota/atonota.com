@@ -67,7 +67,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Centre for Ageing Better (https://unsplash.com/@ageing_better)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/about.yaml` (bölüm görseli, more/card-leadership), `src/content/pages/governance.yaml` (bölüm görseli, more/card-leadership), `src/content/pages/leadership.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/governance.yaml` (bölüm görseli, more/card-leadership), `src/content/pages/leadership.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 7. head-governance
@@ -77,7 +77,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Benjamin Child (https://unsplash.com/@bchild311)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/about.yaml` (bölüm görseli, more/card-governance), `src/content/pages/governance.yaml` (sayfa görseli ve kart görseli), `src/content/pages/leadership.yaml` (bölüm görseli, more/card-governance), `src/content/pages/responsibility.yaml` (bölüm görseli, more/card-governance)
+- Kullanıldığı yerler: `src/content/pages/governance.yaml` (sayfa görseli ve kart görseli), `src/content/pages/leadership.yaml` (bölüm görseli, more/card-governance), `src/content/pages/responsibility.yaml` (bölüm görseli, more/card-governance)
 - Durum: örnek içerik (`demo: true`)
 
 ## 8. head-responsibility
@@ -87,7 +87,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Juliane Liebermann (https://unsplash.com/@jule_42)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/about.yaml` (bölüm görseli, more/card-responsibility), `src/content/pages/leadership.yaml` (bölüm görseli, more/card-responsibility), `src/content/pages/responsibility.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/leadership.yaml` (bölüm görseli, more/card-responsibility), `src/content/pages/responsibility.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 9. head-investors
@@ -187,7 +187,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Compagnons (https://unsplash.com/@sigmund)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/value_creation.yaml` (bölüm görseli, companies/card-corecore), `src/content/portfolio/corecore.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/about.yaml` (bölüm görseli, products/card-corecore), `src/content/pages/value_creation.yaml` (bölüm görseli, companies/card-corecore), `src/content/portfolio/corecore.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 19. portfolio-idpass
@@ -197,7 +197,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Jonas Leupe (https://unsplash.com/@jonasleupe)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/value_creation.yaml` (bölüm görseli, companies/card-idpass), `src/content/portfolio/idp-pass.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/about.yaml` (bölüm görseli, products/card-idpass), `src/content/pages/value_creation.yaml` (bölüm görseli, companies/card-idpass), `src/content/portfolio/idp-pass.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 20. portfolio-next
@@ -307,7 +307,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/portfolio.yaml` (bölüm görseli, voices/voice-selim), `src/content/pages/value_creation.yaml` (bölüm görseli, voices/quote-selim)
+- Kullanıldığı yerler: `src/content/pages/value_creation.yaml` (bölüm görseli, voices/quote-selim)
 - Durum: örnek içerik (`demo: true`)
 
 ## 31. portrait-mira-kandemir
@@ -317,7 +317,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Christina @ wocintechchat.com M (https://unsplash.com/@wocintechchat)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/portfolio.yaml` (bölüm görseli, voices/voice-mira), `src/content/pages/value_creation.yaml` (bölüm görseli, voices/quote-mira)
+- Kullanıldığı yerler: `src/content/pages/value_creation.yaml` (bölüm görseli, voices/quote-mira)
 - Durum: örnek içerik (`demo: true`)
 
 ## 32. news-annual-report
@@ -387,7 +387,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Haonan Wei (https://unsplash.com/@haonanwei)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/about.yaml` (ofis fotoğrafı, offices/office-frankfurt), `src/content/pages/contact.yaml` (ofis fotoğrafı, offices/office-frankfurt)
+- Kullanıldığı yerler: kullanılmıyor
 - Durum: örnek içerik (`demo: true`)
 
 ## 39. office-istanbul
@@ -397,7 +397,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: engin akyurt (https://unsplash.com/@enginakyurt)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/about.yaml` (ofis fotoğrafı, offices/office-istanbul), `src/content/pages/contact.yaml` (ofis fotoğrafı, offices/office-istanbul)
+- Kullanıldığı yerler: kullanılmıyor
 - Durum: örnek içerik (`demo: true`)
 
 ## 40. office-london
@@ -407,7 +407,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Daniel Höhe (https://unsplash.com/@beyondxphotography)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/about.yaml` (ofis fotoğrafı, offices/office-london), `src/content/pages/contact.yaml` (ofis fotoğrafı, offices/office-london)
+- Kullanıldığı yerler: kullanılmıyor
 - Durum: örnek içerik (`demo: true`)
 
 ## 41. report-annual
@@ -467,7 +467,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/about.yaml` (bölüm görseli, values/value-people)
+- Kullanıldığı yerler: kullanılmıyor
 - Durum: örnek içerik (`demo: true`)
 
 ## 47. resp-community

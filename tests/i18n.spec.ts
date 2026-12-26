@@ -7,7 +7,7 @@ import { SITE_URL, SITE_BASE, SEARCH_INDEXING, company } from '../src/site.confi
 import { robotsContent } from '../src/lib/seo.mjs';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localPath, registryPath, DETAIL_TEMPLATES } from '../src/lib/registry.mjs';
 import { DATE_OPTIONS } from '../src/i18n/format.mjs';
-import { RECORDS, ROUTES, open, rel } from './helpers';
+import { RECORDS, ROUTES, open, rel, published, HIDDEN } from './helpers';
 
 const origin = new URL(BASE_URL).origin;
 const abs = (sitePath: string) => `${SITE_URL}${sitePath}`;
@@ -150,6 +150,7 @@ test('every detail page links back to its listing page', async ({ request }) => 
 });
 
 test('news and portfolio companies link each other in every language', async ({ request }) => {
+  test.skip(!published('pages', 'news'), HIDDEN);
   const problems: string[] = [];
   const route = (collection: string, id: string, locale: string) => ROUTES.find((x) => x.collection === collection && x.id === id && x.locale === locale);
   const mainOf = async (path: string) => {
@@ -203,6 +204,8 @@ test('main content stays in the page language', async ({ page }) => {
 test('dates and numbers use the page locale', async ({ page }) => {
   const problems: string[] = [];
   let checked = 0;
+  // Dated items (news, reports, jobs, calendar) are demo content today.
+  test.skip(!['news', 'reports', 'careers', 'calendar'].some((id) => published('pages', id)), HIDDEN);
   for (const r of ROUTES.filter((x) => ['home', 'about', 'investors', 'news', 'reports', 'careers'].includes(x.id) || x.kind === 'detail')) {
     await open(page, rel(r.path));
     const items = await page.evaluate(() => ({
@@ -284,7 +287,8 @@ test('every page whose path is also a folder has an identical folder index copy'
     expect(readFileSync(copy).equals(readFileSync(file)), `${relative(dist, copy)} equals ${relative(dist, file)}`).toBe(true);
     copies += 1;
   }
-  expect(copies, 'locale homes and listing pages have copies').toBeGreaterThanOrEqual(3 + 3 * 4);
+  // Three locale homes and the portfolio listing in three languages (demo listings never ship).
+  expect(copies, 'locale homes and listing pages have copies').toBeGreaterThanOrEqual(3 + 3);
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   expect(sitemap).not.toContain('index.html');
   expect(sitemap).not.toMatch(/<loc>[^<]+\/<\/loc>/);

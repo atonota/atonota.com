@@ -18,7 +18,7 @@ sections:
   - { id: clarity-cookies, type: table }
   - { id: retention, type: prose }
   - { id: rights, type: prose }
-  - { id: contact, type: prose, demo: true }
+  - { id: contact, type: prose }
   - { id: changes, type: prose }
 translations:
   de-DE:
@@ -31,7 +31,7 @@ translations:
         md: |
           **Diese Website setzt Cookies nur, wenn Sie der Analyse zustimmen.** Ohne Ihre Einwilligung lädt sie keinen fremden Dienst und setzt kein Cookie.
 
-          Stimmen Sie der Analyse oder dem Marketing zu, lädt die Website den Google Tag Manager. Er lädt die Messdienste Google Analytics 4, Yandex Metrica und Microsoft Clarity. Diese Dienste setzen die Cookies, die die Tabellen unten nennen.
+          Stimmen Sie der Analyse oder dem Marketing zu, lädt die Website den Google Tag Manager. Nur wenn Sie der Analyse zustimmen, startet er die Messdienste Google Analytics 4, Yandex Metrica und Microsoft Clarity. Diese Dienste setzen die Cookies, die die Tabellen unten nennen.
 
           Im lokalen Speicher Ihres Browsers legt die Website außerdem zwei Einstellungen ab: Ihre Wahl zwischen hellem und dunklem Design und Ihre Entscheidung im Cookie-Hinweis. Beide bleiben auf Ihrem Gerät. Einzelheiten nennt unser [Datenschutzhinweis](/~page/privacy).
 
@@ -49,7 +49,7 @@ translations:
         md: |
           Bevor ein Dienst geladen wird, der eine Einwilligung erfordert, zeigt die Website einen Hinweis. Dort entscheiden Sie für jede Kategorie einzeln. Ablehnen ist genauso einfach wie Zustimmen. Solange Sie nicht zustimmen, bleibt jeder Dienst ausgeschaltet.
 
-          - "**Unbedingt erforderlich.** Speicherungen, ohne die die Website nicht wie gewünscht funktioniert, etwa Ihre Designauswahl und Ihre Einwilligungsentscheidung. Sie sind immer aktiv und brauchen keine Einwilligung."
+          - **Unbedingt erforderlich.** Speicherungen, ohne die die Website nicht wie gewünscht funktioniert, etwa Ihre Designauswahl und Ihre Einwilligungsentscheidung. Sie sind immer aktiv und brauchen keine Einwilligung.
           - **Analyse.** Dienste, die Besuche zählen und zeigen, welche Seiten gelesen werden. Wir nutzen Google Analytics 4, Yandex Metrica und Microsoft Clarity.
           - **Marketing.** Dienste, die den Erfolg von Werbung messen. Heute nutzen wir keinen solchen Dienst. Stimmen Sie nur dem Marketing zu, lädt die Website den Google Tag Manager. Die Messdienste bleiben dann ausgeschaltet.
       withdraw:
@@ -73,7 +73,7 @@ translations:
           - **Zweck:** Reichweitenmessung. Wir sehen, welche Seiten wie oft aufgerufen werden, woher Besucher kommen und wie sie sich auf den Seiten bewegen.
           - **Verarbeitete Daten:** eine pseudonyme Browser-Kennung, IP-Adresse, aufgerufene Seiten, verweisende Seite, Gerät, Browser, Bildschirmgröße, Verweildauer, Klicks und Scrollbewegungen.
           - **Rechtsgrundlage:** Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO, in der Türkei nach Art. 5 Abs. 1 KVKK.
-          - **Drittlandübermittlung:** Die Daten werden in Russland verarbeitet. Für Russland gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Ein vergleichbares Schutzniveau ist nicht gewährleistet, insbesondere können staatliche Stellen auf die Daten zugreifen, ohne dass Ihnen wirksame Rechtsbehelfe zur Verfügung stehen. Die Übermittlung beruht deshalb allein auf Ihrer ausdrücklichen Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO. Ob Art. 9 KVKK eine solche Übermittlung zulässt, klärt die laufende rechtliche Prüfung.
+          - **Drittlandübermittlung:** Die Daten werden in Russland verarbeitet. Für Russland gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Ein vergleichbares Schutzniveau ist nicht gewährleistet, insbesondere können staatliche Stellen auf die Daten zugreifen, ohne dass Ihnen wirksame Rechtsbehelfe zur Verfügung stehen. Die Übermittlung beruht deshalb allein auf Ihrer ausdrücklichen Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO. Ob Art. 9 KVKK eine solche Übermittlung zulässt, ist noch nicht rechtlich geprüft.
           - **Speicherdauer:** Die Cookies laufen nach den Fristen der Tabelle ab. Yandex speichert die Messdaten nach seinen eigenen Regeln.
           - **Widerspruch und Datenschutz:** [Datenschutzerklärung von Yandex](https://yandex.com/legal/confidential/), [Cookie-Liste von Yandex Metrica](https://yandex.com/support/metrica/general/cookie-usage.html), [Browser-Erweiterung zum Widerspruch gegen Yandex Metrica](https://yandex.com/support/metrica/general/opt-out.html).
       yandex-cookies:
@@ -113,7 +113,7 @@ translations:
         md: |
           - **Anbieter:** Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irland. Muttergesellschaft ist die Microsoft Corporation, One Microsoft Way, Redmond, Washington 98052, USA.
           - **Zweck:** Wir sehen, wie Besucher die Seiten nutzen. Clarity erstellt dazu Heatmaps und Aufzeichnungen von Sitzungen. Sie zeigen Klicks, Mausbewegungen und Scrollen.
-          - **Verarbeitete Daten:** eine pseudonyme Nutzerkennung, aufgerufene Seiten, verweisende Seite, Gerät, Browser, ungefährer Standort, Klicks, Mausbewegungen und Scrollbewegungen.
+          - **Verarbeitete Daten:** IP-Adresse, eine pseudonyme Nutzerkennung, aufgerufene Seiten, verweisende Seite, Gerät, Browser, ungefährer Standort, Klicks, Mausbewegungen und Scrollbewegungen.
           - **Rechtsgrundlage:** Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO, in der Türkei nach Art. 5 Abs. 1 KVKK.
           - **Rolle von Microsoft:** Nach Angaben von Microsoft arbeitet Clarity als Verantwortlicher im Sinne der DSGVO.
           - **Drittlandübermittlung:** Microsoft speichert die Daten in seinem Cloud-Dienst Azure. Nach Angaben von Microsoft schließen Kunden in der EU den Vertrag mit der Microsoft Ireland Operations Limited. Für Übermittlungen an die Microsoft Corporation in den USA gelten Standardvertragsklauseln. Für die Türkei gilt Art. 9 KVKK.
@@ -145,13 +145,13 @@ translations:
       contact:
         title: Kontakt
         md: |
-          Verantwortlich ist die {{company}}, {{address}}, Deutschland. Fragen zu Cookies und Einwilligungen richten Sie bitte an [{{email}}](mailto:{{email}}).
+          Verantwortlich ist {{company}}, {{address}}. Fragen zu Cookies und Einwilligungen richten Sie bitte per Post an diese Anschrift.
       changes:
         title: Änderungen dieser Richtlinie
         md: |
           Bevor wir einen Dienst einschalten, ändern oder entfernen, passen wir diese Richtlinie an. Ändert sich der Zweck oder kommt ein Dienst hinzu, bitten wir Sie erneut um Ihre Einwilligung.
 
-          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf und wird derzeit rechtlich geprüft.
+          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Cookie policy
@@ -162,7 +162,7 @@ translations:
         md: |
           **This website sets cookies only if you agree to analytics.** Without your consent it loads no third-party service and sets no cookie.
 
-          If you agree to analytics or marketing, the website loads Google Tag Manager. It loads the measurement services Google Analytics 4, Yandex Metrica and Microsoft Clarity. These services set the cookies listed in the tables below.
+          If you agree to analytics or marketing, the website loads Google Tag Manager. Only if you agree to analytics does it start the measurement services Google Analytics 4, Yandex Metrica and Microsoft Clarity. These services set the cookies listed in the tables below.
 
           In your browser's local storage the website also keeps two settings: your choice between the light and the dark theme, and your decision in the cookie notice. Both stay on your device. Our [privacy notice](/~page/privacy) gives the details.
 
@@ -204,7 +204,7 @@ translations:
           - **Purpose:** audience measurement. We see how often each page is opened, where visitors come from and how they move through the pages.
           - **Data processed:** a pseudonymous browser identifier, IP address, pages visited, referring page, device, browser, screen size, time on page, clicks and scrolling.
           - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
-          - **Transfers to third countries:** the data is processed in Russia. There is no adequacy decision of the European Commission for Russia. An equivalent level of protection is not ensured, and in particular public authorities may access the data without effective remedies being available to you. The transfer therefore rests solely on your explicit consent under Art. 49(1)⁠(a) GDPR. Whether Art. 9 KVKK permits such a transfer is being settled in the current legal review.
+          - **Transfers to third countries:** the data is processed in Russia. There is no adequacy decision of the European Commission for Russia. An equivalent level of protection is not ensured, and in particular public authorities may access the data without effective remedies being available to you. The transfer therefore rests solely on your explicit consent under Art. 49(1)⁠(a) GDPR. Whether Art. 9 KVKK permits such a transfer has not yet been legally reviewed.
           - **Retention:** the cookies expire after the periods in the table. Yandex keeps the measurement data under its own rules.
           - **Opt-out and privacy:** [Yandex privacy policy](https://yandex.com/legal/confidential/), [Yandex Metrica cookie list](https://yandex.com/support/metrica/general/cookie-usage.html), [browser add-on to opt out of Yandex Metrica](https://yandex.com/support/metrica/general/opt-out.html).
       yandex-cookies:
@@ -244,7 +244,7 @@ translations:
         md: |
           - **Provider:** Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland. The parent company is Microsoft Corporation, One Microsoft Way, Redmond, Washington 98052, USA.
           - **Purpose:** we see how visitors use the pages. For this, Clarity creates heatmaps and recordings of sessions. They show clicks, mouse movements and scrolling.
-          - **Data processed:** a pseudonymous user identifier, pages visited, referring page, device, browser, approximate location, clicks, mouse movements and scrolling.
+          - **Data processed:** IP address, a pseudonymous user identifier, pages visited, referring page, device, browser, approximate location, clicks, mouse movements and scrolling.
           - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
           - **Role of Microsoft:** according to Microsoft, Clarity operates as a data controller under the GDPR.
           - **Transfers to third countries:** Microsoft stores the data in its Azure cloud service. According to Microsoft, customers in the EU contract with Microsoft Ireland Operations Limited. Transfers to Microsoft Corporation in the USA rest on standard contractual clauses. For Türkiye, Art. 9 KVKK applies.
@@ -276,13 +276,13 @@ translations:
       contact:
         title: Contact
         md: |
-          The controller is {{company}}, {{address}}, Germany. Please send questions about cookies and consent to [{{email}}](mailto:{{email}}).
+          The controller is {{company}}, {{address}}. Please send questions about cookies and consent by post to this address.
       changes:
         title: Changes to this policy
         md: |
           Before we switch on, change or remove a service, we update this policy. If the purpose changes or a service is added, we ask for your consent again.
 
-          As at 26 December 2026. This version is a draft and is currently under legal review.
+          As at 26 December 2026. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Çerez politikası
@@ -293,7 +293,7 @@ translations:
         md: |
           **Bu site çerezleri yalnızca analize onay verirseniz kullanır.** Onayınız yoksa site başka bir sağlayıcının hizmetini yüklemez. Çerez de koymaz.
 
-          Analize ya da pazarlamaya onay verirseniz site Google Tag Manager'ı yükler. Google Tag Manager ölçüm hizmetlerini yükler. Bu hizmetler Google Analytics 4, Yandex Metrica ve Microsoft Clarity'dir. Bu hizmetler aşağıdaki tablolarda yazan çerezleri koyar.
+          Analize ya da pazarlamaya onay verirseniz site Google Tag Manager'ı yükler. Google Tag Manager ölçüm hizmetlerini yalnızca analize onay verirseniz başlatır. Bu hizmetler Google Analytics 4, Yandex Metrica ve Microsoft Clarity'dir. Bu hizmetler aşağıdaki tablolarda yazan çerezleri koyar.
 
           Site, tarayıcınızın yerel belleğinde ayrıca iki ayar saklar. Birincisi açık ya da koyu tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. İki ayar da cihazınızda kalır. Ayrıntılar [gizlilik bildirimimizde](/~page/privacy) yer alır.
 
@@ -335,7 +335,7 @@ translations:
           - **Amaç:** Ziyaret ölçümü. Hangi sayfaların ne sıklıkla açıldığını görürüz. Ziyaretçilerin nereden geldiğini ve sayfalarda nasıl ilerlediğini de görürüz.
           - **İşlenen veriler:** Takma adlı bir tarayıcı kimliği, IP adresi, açılan sayfalar, yönlendiren sayfa, cihaz, tarayıcı, ekran boyutu, sayfada geçen süre, tıklamalar ve kaydırma hareketleri.
           - **Hukuki dayanak:** TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınız. Türkiye'de KVKK 5. madde 1. fıkra uyarınca açık rızanız.
-          - **Yurt dışına aktarım:** Veriler Rusya'da işlenir. Avrupa Komisyonu'nun Rusya için bir yeterlilik kararı yoktur. Eşdeğer bir koruma düzeyi güvence altında değildir. Özellikle kamu makamları verilere erişebilir ve size etkili hukuki yollar açık olmayabilir. Bu nedenle aktarım yalnızca GDPR 49. madde 1. fıkra a bendi uyarınca açık onayınıza dayanır. KVKK 9. maddenin böyle bir aktarıma izin verip vermediği, süren hukuki incelemede netleşecektir.
+          - **Yurt dışına aktarım:** Veriler Rusya'da işlenir. Avrupa Komisyonu'nun Rusya için bir yeterlilik kararı yoktur. Eşdeğer bir koruma düzeyi güvence altında değildir. Özellikle kamu makamları verilere erişebilir ve size etkili hukuki yollar açık olmayabilir. Bu nedenle aktarım yalnızca GDPR 49. madde 1. fıkra a bendi uyarınca açık onayınıza dayanır. KVKK 9. maddenin böyle bir aktarıma izin verip vermediği henüz hukuken incelenmedi.
           - **Saklama süresi:** Çerezler tablodaki sürelerin sonunda sona erer. Yandex ölçüm verilerini kendi kurallarına göre saklar.
           - **İtiraz ve gizlilik:** [Yandex gizlilik politikası](https://yandex.com/legal/confidential/), [Yandex Metrica çerez listesi](https://yandex.com/support/metrica/general/cookie-usage.html), [Yandex Metrica'yı devre dışı bırakan tarayıcı eklentisi](https://yandex.com/support/metrica/general/opt-out.html).
       yandex-cookies:
@@ -375,7 +375,7 @@ translations:
         md: |
           - **Sağlayıcı:** Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, İrlanda. Ana şirket Microsoft Corporation, One Microsoft Way, Redmond, Washington 98052, ABD adresindedir.
           - **Amaç:** Ziyaretçilerin sayfaları nasıl kullandığını görürüz. Clarity bunun için ısı haritaları ve oturum kayıtları oluşturur. Bu kayıtlar tıklamaları, fare hareketlerini ve kaydırmayı gösterir.
-          - **İşlenen veriler:** Takma adlı bir kullanıcı kimliği, açılan sayfalar, yönlendiren sayfa, cihaz, tarayıcı, yaklaşık konum, tıklamalar, fare hareketleri ve kaydırma hareketleri.
+          - **İşlenen veriler:** IP adresi, takma adlı bir kullanıcı kimliği, açılan sayfalar, yönlendiren sayfa, cihaz, tarayıcı, yaklaşık konum, tıklamalar, fare hareketleri ve kaydırma hareketleri.
           - **Hukuki dayanak:** TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınız. Türkiye'de KVKK 5. madde 1. fıkra uyarınca açık rızanız.
           - **Microsoft'un rolü:** Microsoft'un açıklamasına göre Clarity, GDPR anlamında veri sorumlusu olarak çalışır.
           - **Yurt dışına aktarım:** Microsoft verileri kendi bulut hizmeti Azure'da saklar. Microsoft'un açıklamasına göre AB'deki müşteriler sözleşmeyi Microsoft Ireland Operations Limited ile yapar. ABD'deki Microsoft Corporation şirketine aktarım standart sözleşme hükümlerine dayanır. Türkiye için KVKK 9. madde geçerlidir.
@@ -407,10 +407,10 @@ translations:
       contact:
         title: İletişim
         md: |
-          Veri sorumlusu {{company}} şirketidir. Adres {{address}}, Almanya'dır. Çerezler ve onaylarla ilgili sorularınızı [{{email}}](mailto:{{email}}) adresine gönderebilirsiniz.
+          Veri sorumlusu {{company}} şirketidir. Adresimiz şudur: {{address}}. Çerezler ve onaylarla ilgili sorularınızı bu adrese posta ile gönderebilirsiniz.
       changes:
         title: Bu politikadaki değişiklikler
         md: |
           Bir hizmeti açmadan, değiştirmeden ya da kaldırmadan önce bu politikayı güncelleriz. Amaç değişirse ya da yeni bir hizmet eklenirse onayınızı yeniden isteriz.
 
-          Sürüm tarihi 26 Aralık 2026 Cumartesi günüdür. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir.
+          Sürüm tarihi 26 Aralık 2026 Cumartesi günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.

@@ -1,6 +1,8 @@
 id: news
 type: page
 owner: communications
+# Invented holding content (sample text). It is not published until the owner gives real facts.
+demo: true
 image: head-news
 sections:
   - { id: stories, type: collection, source: news, layout: timeline, featured: true, filters: true }

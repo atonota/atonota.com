@@ -1,439 +1,124 @@
 id: home
 type: page
-owner: holding-team
+owner: company
 image: hero-home
+# Real content (26 December 2026): company and product facts only, no invented figures.
 sections:
   - id: hero
     type: hero
     primary: "/~page/portfolio"
-    secondary: "/~page/approach"
-    demo: true
-    facts:
-      - { id: fact-companies, value: 2 }
-      - { id: fact-capital, value: 48, unit: eur_m }
-      - { id: fact-horizon, value: 12, suffix: "+" }
-      - { id: fact-countries, value: 3 }
+    secondary: "/~page/about"
   - { id: intro, type: statement }
-  - { id: portfolio, type: portfolio, next: true }
-  - id: numbers
-    type: stats
-    band: ink
-    demo: true
+  - { id: portfolio, type: portfolio }
+  - id: open
+    type: cards
     items:
-      - { id: num-capital, value: 48, unit: eur_m }
-      - { id: num-deployed, value: 21.5, unit: eur_m }
-      - { id: num-people, value: 64 }
-      - { id: num-coinvestors, value: 7 }
-  - id: thesis
-    type: pillars
-    items:
-      - { id: thesis-open, icon: code }
-      - { id: thesis-sovereign, icon: shield }
-      - { id: thesis-patient, icon: growth }
-      - { id: thesis-trust, icon: key }
-  - id: process
-    type: steps
-    items:
-      - { id: step-listen }
-      - { id: step-conviction }
-      - { id: step-partnership }
-      - { id: step-scale }
-  - id: ceo-quote
-    type: quote
-    demo: true
-    person: Dr. Helena Vossberg
-    photo: portrait-helena-vossberg
-  - id: milestones
-    type: timeline
-    demo: true
-    items:
-      - { id: ms-founding, date: "2024" }
-      - { id: ms-corecore, date: "2025-03" }
-      - { id: ms-open, date: "2025-11" }
-      - { id: ms-istanbul, date: "2026-09" }
-      - { id: ms-idpass, date: "2026-11" }
-  - id: paths
-    type: paths
-    items:
-      - { id: path-investor, target: "/~page/investors", icon: chart }
-      - { id: path-founder, intent: founder, icon: compass }
-      - { id: path-press, target: "/~page/news", icon: doc }
-      - { id: path-careers, target: "/~page/careers", icon: people }
-  - { id: news, type: collection, source: news, limit: 3 }
+      - { id: card-github, target: "{{github}}", icon: code }
+      - { id: card-contact, target: "/~page/contact", icon: mail }
   - { id: cta, type: cta, target: contact, intent: general, photo: resp-climate, align: center }
 translations:
   de-DE:
     status: published
-    title: Wir geben guter Software Zeit, ein Fundament zu werden
-    summary: "{{holding}} ist eine unabhängige Holding für offene europäische Unternehmenssoftware. Wir beteiligen uns langfristig, arbeiten mit an Produkt, Team und Markt und messen Erfolg in Jahrzehnten statt in Finanzierungsrunden."
+    title: Offene Software für Anmeldung und SaaS-Anwendungen
+    summary: "{{company}} ist ein Technologieunternehmen aus Istanbul. Es entwickelt {{corecore}}, eine Grundlage für SaaS-Anwendungen, und {{idpass}}, eine gemeinsame Anmeldung. Der Code beider Produkte ist öffentlich."
     texts:
       hero:
-        primary: Portfolio entdecken
-        secondary: Unser Investmentansatz
-      fact-companies:
-        title: Portfoliounternehmen
-      fact-capital:
-        title: zugesagtes Kapital
-      fact-horizon:
-        title: Jahre Anlagehorizont
-      fact-countries:
-        title: Länder mit eigenem Team
+        primary: Die Produkte ansehen
+        secondary: Über {{holding}}
       intro:
         title: Wer wir sind
-        lead: "Manche Unternehmen wachsen wie Pilze nach dem Regen: über Nacht, laut, vergänglich. Wir interessieren uns für die anderen, für jene, die wachsen wie Eichen."
+        lead: "{{holding}} entwickelt zwei Produkte und veröffentlicht ihren Code."
         md: |
-          {{holding}} wurde 2024 in Frankfurt am Main gegründet, von Unternehmerinnen und Ingenieuren, die selbst Software gebaut, betrieben und verkauft haben. Uns verbindet eine Überzeugung: Die Werkzeuge, mit denen europäische Unternehmen ihre Arbeit organisieren, sollten offen, prüfbar und in ihrer Hand sein.
+          {{company}} ist eine Aktiengesellschaft nach türkischem Recht mit Sitz in Istanbul.
 
-          Deshalb investieren wir in wenige Unternehmen, diese aber mit voller Aufmerksamkeit. Wir bringen Kapital, ja. Wichtiger ist, was danach kommt: Rechtsrat am Dienstagmorgen, eine zweite Meinung zur Preisgestaltung, ein Kontakt zum richtigen Einkäufer in Istanbul oder Manchester.
+          [{{corecore}}](/~portfolio/corecore) ist eine Grundlage für SaaS-Anwendungen. Jedes Unternehmen erhält dort eine eigene Site und eine eigene Datenbank. [{{idpass}}](/~portfolio/idp-pass) ist eine gemeinsame Anmeldung für Anwendungen.
 
-          [Mehr über {{holding}}](/~page/about)
+          Beide Produkte sind in Entwicklung. Ihr Code liegt öffentlich auf GitHub und steht unter der MIT-Lizenz.
       portfolio:
-        title: Unser Portfolio
-        text: Zwei Unternehmen, ein gemeinsamer Gedanke. Was das eine baut, schützt das andere.
-        next_label: Das nächste Kapitel
-        next_title: Hier ist Platz für Ihr Unternehmen
-        next_text: Wir suchen Gründerinnen und Gründer, die offene Software für Unternehmen bauen und dafür einen Partner mit langem Atem wollen. Erzählen Sie uns, woran Sie arbeiten, gern schon, bevor die erste Folie fertig ist.
-        next_cta: Gespräch vereinbaren
-      numbers:
-        title: "{{holding}} in Zahlen"
-        text: Stand 30. September 2026, ungeprüft.
-      num-capital:
-        title: zugesagtes Kapital
-        text: vom Gründungsteam, von Family Offices und Mitarbeitenden
-      num-deployed:
-        title: investiert
-        text: in Produkt, Team und Markteintritt
-      num-people:
-        title: Menschen
-        text: arbeiten in den Portfoliounternehmen
-      num-coinvestors:
-        title: Co-Investoren
-        text: begleiten uns in mindestens einer Runde
-      thesis:
-        title: Vier Überzeugungen, auf denen alles ruht
-        text: Eine Investmentthese ist nur so viel wert wie die Angebote, die man ihretwegen ablehnt. Diese vier haben uns schon manches verlockende Angebot ausschlagen lassen.
-      thesis-open:
-        title: Offenheit ist ein Wettbewerbsvorteil
-        text: Offener Quellcode schafft Vertrauen, das kein Vertriebsgespräch ersetzen kann. Wer jede Zeile prüfen darf, kauft mit ruhigem Gewissen.
-      thesis-sovereign:
-        title: Europäische Daten gehören nach Europa
-        text: Wir fördern Software, die in europäischen Rechenzentren läuft und DSGVO und KVKK nicht als Last, sondern als Bauplan versteht.
-      thesis-patient:
-        title: Geduld ist eine Strategie
-        text: Wir kennen keinen Exit-Druck nach fünf Jahren. Unser Kapital bleibt, solange das Unternehmen besser wird, und das darf dauern.
-      thesis-trust:
-        title: Sicherheit beginnt bei der Anmeldung
-        text: Jede Geschäftsanwendung steht und fällt mit der Frage, wer was tun darf. Deshalb investieren wir in Identität so ernsthaft wie in Funktionen.
-      process:
-        title: Wie aus einem Gespräch eine Beteiligung wird
-        text: Vier Etappen, kein Formular. Am Anfang steht immer ein Gespräch unter vier Augen.
-      step-listen:
-        title: Zuhören
-        text: Wir lernen das Team kennen, bevor wir eine Zahl sehen wollen. Worüber ärgert es sich, worauf ist es stolz, was will es in zehn Jahren erreicht haben?
-      step-conviction:
-        title: Urteil bilden
-        text: Unsere Fachleute prüfen Code, Architektur, Verträge und Markt. Was wir finden, teilen wir offen, auch wenn wir am Ende Nein sagen.
-      step-partnership:
-        title: Partnerschaft schließen
-        text: Wir verhandeln faire Bedingungen ohne Kleingedrucktes und legen gemeinsam fest, wofür das Kapital in den ersten 24 Monaten eingesetzt wird.
-      step-scale:
-        title: Gemeinsam wachsen
-        text: Eine feste Ansprechperson, ein Netzwerk aus Fachleuten und regelmäßige Strategietage. Wir sitzen im Beirat, nicht am Steuer.
-      ceo-quote:
-        label: Stimme der Vorstandsvorsitzenden
-        quote: "Wir haben {{holding}} gegründet, weil gute Software selten an Ideen scheitert, meist aber an Ungeduld. Unser Beitrag ist, Zeit zu kaufen: Zeit für ein Fundament, das in zwanzig Jahren noch trägt."
-        role: Vorstandsvorsitzende, {{holding}}
-      milestones:
-        title: Wegmarken
-        text: Wie aus einer Idee am Küchentisch eine Holding mit zwei Unternehmen wurde.
-      ms-founding:
-        title: Gründung in Frankfurt am Main
-        text: "Zwei Gründerinnen, ein Gründer, ein Grundkapital und ein Satz auf einem Whiteboard, der bis heute dort steht: „Offene Software verdient geduldiges Kapital.“"
-      ms-corecore:
-        title: Erste Beteiligung an {{corecore}}
-        text: "{{holding}} beteiligt sich an {{corecore}}, einem offenen SaaS-SDK auf Basis eines bewährten Anwendungs-Frameworks, und finanziert das Headless Panel."
-      ms-open:
-        title: "{{corecore}} legt seinen Code offen"
-        text: Das SDK erscheint unter der MIT-Lizenz. Wer will, kann jede Zeile lesen, verändern und weitergeben.
-      ms-istanbul:
-        title: Büro in Istanbul eröffnet
-        text: Ein eigenes Team in Levent bringt die Portfoliounternehmen näher an Kundinnen und Partner in der Türkei.
-      ms-idpass:
-        title: Beteiligung an {{idpass}}
-        text: "{{holding}} investiert in {{idpass}}, die Anmeldung mit eigener Identitäts- und Zugriffsverwaltung, die künftig auch {{corecore}} schützen soll."
-      paths:
-        title: Wobei dürfen wir Ihnen helfen?
-        text: Vier Wege durch diese Website, je nachdem, was Sie zu uns führt.
-      path-investor:
-        title: Ich bin Investorin oder Investor
-        text: Berichte, Finanzkalender und Aktionärsinformationen an einem Ort.
-        cta: Zu Investor Relations
-      path-founder:
-        title: Ich gründe ein Softwareunternehmen
-        text: Erzählen Sie uns von Ihrem Vorhaben. Wir antworten persönlich, meist innerhalb einer Woche.
-        cta: Gespräch anfragen
-      path-press:
-        title: Ich schreibe für die Presse
-        text: Aktuelle Mitteilungen, Bildmaterial und direkte Ansprechpartner für Journalistinnen und Journalisten.
-        cta: Zu Presse und Neuigkeiten
-      path-careers:
-        title: Ich suche eine neue Aufgabe
-        text: Offene Stellen in der Holding und in unseren Portfoliounternehmen, in Frankfurt, Istanbul und London.
-        cta: Zu den Stellen
-      news:
-        title: Aus der Holding
-        text: Mitteilungen, Berichte und Neuigkeiten aus unserem Portfolio.
+        title: Unsere Produkte
+        text: Beide Produkte sind in Entwicklung. Jede Seite nennt den aktuellen Stand.
+      open:
+        title: Offen nachlesen
+        text: Den Code und den Stand der Produkte können Sie selbst prüfen.
+      card-github:
+        title: Der Code auf GitHub
+        text: Die Repositorys von {{corecore}} und {{idpass}} sind öffentlich. Der Code steht unter der MIT-Lizenz.
+        cta: GitHub öffnen
+      card-contact:
+        title: Kontakt
+        text: Unsere Postanschrift und die Wege, auf denen Sie uns heute erreichen.
+        cta: Zum Kontakt
       cta:
-        title: Sprechen wir über Ihr Vorhaben
-        text: Ob Beteiligung, Partnerschaft oder Presseanfrage, wir hören zuerst zu.
+        title: Fragen zu {{corecore}} oder {{idpass}}?
+        text: Auf der Kontaktseite finden Sie unsere Anschrift und die öffentlichen Kanäle auf GitHub.
         button: Kontakt aufnehmen
   en-GB:
     status: published
-    title: We give good software the time to become a foundation
-    summary: "{{holding}} is an independent holding company for open European business software. We invest for the long term, work alongside our companies on product, people and markets, and measure success in decades rather than funding rounds."
+    title: Open software for sign-in and SaaS applications
+    summary: "{{company}} is a technology company based in Istanbul. It builds {{corecore}}, a foundation for SaaS applications, and {{idpass}}, one shared sign-in. The code of both products is public."
     texts:
       hero:
-        primary: Explore the portfolio
-        secondary: Read our investment approach
-      fact-companies:
-        title: portfolio companies
-      fact-capital:
-        title: committed capital
-      fact-horizon:
-        title: years of investment horizon
-      fact-countries:
-        title: countries with our own team
+        primary: See the products
+        secondary: About {{holding}}
       intro:
         title: Who we are
-        lead: "Some companies spring up like mushrooms after rain: overnight, loud and gone by the weekend. We are interested in the others, the ones that grow like oaks."
+        lead: "{{holding}} builds two products and publishes their code."
         md: |
-          {{holding}} was founded in Frankfurt am Main in 2024 by entrepreneurs and engineers who have built, run and sold software themselves. We share one conviction: the tools on which European companies organise their work should be open, auditable and in their own hands.
+          {{company}} is a joint-stock company under Turkish law, based in Istanbul.
 
-          So we invest in few companies, and give each of them our full attention. We bring capital, of course. What matters more is what follows: legal advice on a Tuesday morning, a second opinion on pricing, an introduction to the right buyer in Istanbul or Manchester.
+          [{{corecore}}](/~portfolio/corecore) is a foundation for SaaS applications. Every company gets its own site and its own database there. [{{idpass}}](/~portfolio/idp-pass) is one shared sign-in for applications.
 
-          [More about {{holding}}](/~page/about)
+          Both products are in development. Their code is public on GitHub and licensed under the MIT licence.
       portfolio:
-        title: Our portfolio
-        text: Two companies, one idea. What one builds, the other protects.
-        next_label: The next chapter
-        next_title: There is room here for your company
-        next_text: We are looking for founders who build open software for businesses and want a partner with stamina. Tell us what you are working on, ideally before the first slide is finished.
-        next_cta: Arrange a conversation
-      numbers:
-        title: "{{holding}} in figures"
-        text: As at 30 September 2026, unaudited.
-      num-capital:
-        title: committed capital
-        text: from founders, family offices and employees
-      num-deployed:
-        title: invested
-        text: in product, people and market entry
-      num-people:
-        title: people
-        text: work across our portfolio companies
-      num-coinvestors:
-        title: co-investors
-        text: have joined us in at least one round
-      thesis:
-        title: Four convictions behind everything we do
-        text: An investment thesis is worth only as much as the decisions it makes you turn down. These four have already cost us a few tempting offers.
-      thesis-open:
-        title: Openness is a competitive advantage
-        text: Open source code earns a trust that no sales call can replace. Buyers who may read every line sign with a clear conscience.
-      thesis-sovereign:
-        title: European data belongs in Europe
-        text: We back software that runs in European data centres and treats GDPR and KVKK as a blueprint rather than a burden.
-      thesis-patient:
-        title: Patience is a strategy
-        text: We feel no pressure to exit after five years. Our capital stays as long as the company keeps getting better, and that may take a while.
-      thesis-trust:
-        title: Security begins at sign-in
-        text: Every business application stands or falls on the question of who may do what. That is why we take identity as seriously as features.
-      process:
-        title: How a conversation becomes a partnership
-        text: Four stages and no application form. It always begins with a conversation in confidence.
-      step-listen:
-        title: Listen
-        text: We get to know the team before we ask for a single number. What frustrates them, what are they proud of, what do they want to have achieved in ten years?
-      step-conviction:
-        title: Build conviction
-        text: Our specialists review code, architecture, contracts and market. We share what we find openly, even when the answer is no.
-      step-partnership:
-        title: Agree a partnership
-        text: We negotiate fair terms without small print and agree together how the capital will be used in the first 24 months.
-      step-scale:
-        title: Grow together
-        text: One dedicated contact, a network of specialists and regular strategy days. We sit on the advisory board, not in the driving seat.
-      ceo-quote:
-        label: A word from our chief executive
-        quote: "We founded {{holding}} because good software rarely fails for lack of ideas. It fails for lack of patience. Our contribution is to buy time: time for a foundation that will still bear weight in twenty years."
-        role: Chief Executive Officer, {{holding}}
-      milestones:
-        title: Milestones
-        text: How an idea at a kitchen table became a holding company with two businesses.
-      ms-founding:
-        title: Founded in Frankfurt am Main
-        text: Three founders, share capital and one sentence on a whiteboard that is still there today. Open software deserves patient capital.
-      ms-corecore:
-        title: First investment in {{corecore}}
-        text: "{{holding}} invests in {{corecore}}, an open SaaS SDK built on a proven application framework, and funds its headless panel."
-      ms-open:
-        title: "{{corecore}} opens its code"
-        text: The SDK is released under the MIT licence. Anyone may read, change and pass on every line.
-      ms-istanbul:
-        title: Istanbul office opens
-        text: A dedicated team in Levent brings the portfolio companies closer to customers and partners in Türkiye.
-      ms-idpass:
-        title: Investment in {{idpass}}
-        text: "{{holding}} invests in {{idpass}}, the sign-in with its own identity and access management, intended to protect {{corecore}} as well."
-      paths:
-        title: How may we help?
-        text: Four routes through this site, depending on what brings you here.
-      path-investor:
-        title: I am an investor
-        text: Reports, the financial calendar and shareholder information in one place.
-        cta: Go to investor relations
-      path-founder:
-        title: I am founding a software company
-        text: Tell us about your plans. We reply in person, usually within a week.
-        cta: Request a conversation
-      path-press:
-        title: I write for the press
-        text: Latest announcements, images and direct contacts for journalists.
-        cta: Go to news and press
-      path-careers:
-        title: I am looking for a new role
-        text: Open positions at the holding and in our portfolio companies, in Frankfurt, Istanbul and London.
-        cta: See open roles
-      news:
-        title: From the holding
-        text: Announcements, reports and news from our portfolio.
+        title: Our products
+        text: Both products are in development. Each page states the current status.
+      open:
+        title: Check for yourself
+        text: You can read the code and the status of the products yourself.
+      card-github:
+        title: The code on GitHub
+        text: The repositories of {{corecore}} and {{idpass}} are public. The code is licensed under the MIT licence.
+        cta: Open GitHub
+      card-contact:
+        title: Contact
+        text: Our postal address and the ways you can reach us today.
+        cta: Go to contact
       cta:
-        title: Let's talk about your plans
-        text: Whether it is an investment, a partnership or a press enquiry, we listen first.
+        title: Questions about {{corecore}} or {{idpass}}?
+        text: The contact page gives our address and the public channels on GitHub.
         button: Get in touch
   tr-TR:
     status: published
-    title: İyi yazılımın sağlam bir temel olması için zaman tanıyoruz
-    summary: "{{holding}}, açık Avrupa kurumsal yazılımına odaklanan bağımsız bir holdingdir. Uzun vadeli yatırım yaparız. Ürün, ekip ve pazar konularında şirketlerimizin yanında çalışırız. Başarıyı yatırım turlarıyla değil, on yıllarla ölçeriz."
+    title: Giriş ve SaaS uygulamaları için açık yazılım
+    summary: "{{company}}, İstanbul'da kurulu bir teknoloji şirketidir. Şirket iki ürün geliştirir. {{corecore}}, SaaS uygulamaları için bir temeldir. {{idpass}}, ortak bir giriş ürünüdür. İki ürünün kodu da herkese açıktır."
     texts:
       hero:
-        primary: Portföyü keşfedin
-        secondary: Yatırım yaklaşımımız
-      fact-companies:
-        title: portföy şirketi
-      fact-capital:
-        title: taahhüt edilen sermaye
-      fact-horizon:
-        title: yıllık yatırım ufku
-      fact-countries:
-        title: kendi ekibimizin bulunduğu ülke
+        primary: Ürünleri inceleyin
+        secondary: "{{holding}} hakkında"
       intro:
         title: Biz kimiz?
-        lead: "Bazı şirketler yağmurdan sonra biten mantarlar gibi büyür: bir gecede, gürültüyle ve çabucak kaybolarak. Bizi ise meşe ağacı gibi büyüyenler ilgilendiriyor."
+        lead: "{{holding}} iki ürün geliştirir ve ürünlerin kodunu yayımlar."
         md: |
-          {{holding}}, 2024 yılında Frankfurt am Main'de, yazılımı bizzat geliştirmiş, işletmiş ve satmış girişimciler ile mühendisler tarafından kuruldu. Bizi tek bir inanç bir araya getiriyor: Avrupalı şirketlerin işlerini üzerinde yürüttüğü araçlar açık, denetlenebilir ve kendi ellerinde olmalıdır.
+          {{company}}, Türk hukukuna göre kurulmuş bir anonim şirkettir. Şirketin merkezi İstanbul'dadır.
 
-          Bu yüzden az sayıda şirkete yatırım yapıyor, her birine bütün dikkatimizi veriyoruz. Elbette sermaye getiriyoruz. Ama asıl önemli olan sonrasında gelenler: bir salı sabahı alınan hukuki görüş, fiyatlandırma üzerine ikinci bir fikir, İstanbul'da ya da Manchester'da doğru satın alma sorumlusuyla kurulan bağlantı.
+          [{{corecore}}](/~portfolio/corecore), SaaS uygulamaları için bir temeldir. Burada her şirketin kendi sitesi ve kendi veritabanı olur. [{{idpass}}](/~portfolio/idp-pass), uygulamalar için ortak bir giriş ürünüdür.
 
-          [{{holding}} hakkında daha fazlası](/~page/about)
+          İki ürün de geliştiriliyor. Ürünlerin kodu GitHub'da herkese açıktır. Kod MIT lisanslıdır.
       portfolio:
-        title: Portföyümüz
-        text: İki şirket, tek bir düşünce. Birinin inşa ettiğini öteki korur.
-        next_label: Sıradaki bölüm
-        next_title: Burada sizin şirketinize de yer var
-        next_text: Şirketler için açık yazılım geliştiren ve soluğu uzun bir ortak arayan kurucularla tanışmak istiyoruz. Üzerinde çalıştığınız fikri bize anlatın, hatta ilk sunum sayfası hazır olmadan.
-        next_cta: Görüşme ayarla
-      numbers:
-        title: Rakamlarla {{holding}}
-        text: 30 Eylül 2026 itibarıyla, denetlenmemiş veriler.
-      num-capital:
-        title: taahhüt edilen sermaye
-        text: kuruculardan, aile ofislerinden ve çalışanlardan
-      num-deployed:
-        title: yatırıma dönüştü
-        text: ürün, ekip ve pazara girişte
-      num-people:
-        title: kişi
-        text: portföy şirketlerimizde çalışıyor
-      num-coinvestors:
-        title: ortak yatırımcı
-        text: en az bir turda yanımızda yer aldı
-      thesis:
-        title: Her şeyi taşıyan dört inanç
-        text: Bir yatırım tezi, uğruna geri çevirdiğiniz fırsatlar kadar değerlidir. Bu dördü, bize şimdiden birkaç cazip teklifi reddettirdi.
-      thesis-open:
-        title: Açıklık bir rekabet üstünlüğüdür
-        text: Açık kaynak kod, hiçbir satış görüşmesinin yerini tutamayacağı bir güven yaratır. Her satırı inceleyebilen alıcı, gönül rahatlığıyla imza atar.
-      thesis-sovereign:
-        title: Avrupa'nın verisi Avrupa'da kalmalı
-        text: Avrupa'daki veri merkezlerinde çalışan, GDPR ve KVKK'yı bir yük değil, bir yapı planı olarak gören yazılımları destekliyoruz.
-      thesis-patient:
-        title: Sabır da bir stratejidir
-        text: Beş yıl sonra çıkış yapma baskısı hissetmiyoruz. Şirket gelişmeye devam ettikçe sermayemiz yerinde durur, bu da zaman alabilir.
-      thesis-trust:
-        title: Güvenlik girişte başlar
-        text: Her iş uygulaması, kimin neyi yapabileceği sorusuyla ayakta kalır ya da çöker. Bu yüzden kimlik konusunu işlevler kadar ciddiye alıyoruz.
-      process:
-        title: Bir sohbet nasıl ortaklığa dönüşür?
-        text: Dört aşama, hiç başvuru formu yok. Her şey baş başa bir sohbetle başlar.
-      step-listen:
-        title: Dinlemek
-        text: Tek bir rakam istemeden önce ekibi tanırız. Onları ne kızdırıyor, neyle gurur duyuyorlar, on yıl sonra neyi başarmış olmak istiyorlar?
-      step-conviction:
-        title: Kanaat oluşturmak
-        text: Uzmanlarımız kodu, mimariyi, sözleşmeleri ve pazarı inceler. Bulduklarımızı, cevabımız hayır olsa bile açıkça paylaşırız.
-      step-partnership:
-        title: Ortaklığı kurmak
-        text: Küçük puntolara yer vermeyen adil koşullar konuşur, sermayenin ilk 24 ayda nereye harcanacağını birlikte belirleriz.
-      step-scale:
-        title: Birlikte büyümek
-        text: Hep aynı muhatap, uzmanlardan oluşan bir ağ ve düzenli strateji günleri. Danışma kurulunda otururuz, direksiyonda değil.
-      ceo-quote:
-        label: İcra kurulu başkanından
-        quote: "{{holding}} şirketini kurduk, çünkü iyi yazılım nadiren fikir eksikliğinden, çoğunlukla sabırsızlıktan batar. Bizim katkımız zaman satın almak: yirmi yıl sonra da yük taşıyacak bir temel için zaman."
-        role: İcra Kurulu Başkanı, {{holding}}
-      milestones:
-        title: Kilometre taşları
-        text: Mutfak masasındaki bir fikrin iki şirketli bir holdinge dönüşme hikâyesi.
-      ms-founding:
-        title: Frankfurt am Main'de kuruluş
-        text: "Üç kurucu, bir esas sermaye ve bugün hâlâ beyaz tahtada duran bir cümle: “Açık yazılım sabırlı sermayeyi hak eder.”"
-      ms-corecore:
-        title: "{{corecore}} şirketine ilk yatırım"
-        text: "{{holding}}, bir uygulama çatısı üzerine kurulu açık bir SaaS SDK geliştiren {{corecore}} şirketine ortak olur ve headless paneli finanse eder."
-      ms-open:
-        title: "{{corecore}} kodunu açıyor"
-        text: SDK, MIT lisansıyla yayımlanır. Dileyen herkes her satırı okuyabilir, değiştirebilir ve paylaşabilir.
-      ms-istanbul:
-        title: İstanbul ofisi açıldı
-        text: Levent'teki ekip, portföy şirketlerini Türkiye'deki müşterilere ve iş ortaklarına yaklaştırıyor.
-      ms-idpass:
-        title: "{{idpass}} şirketine yatırım"
-        text: "{{holding}}, kendi kimlik ve erişim yönetimi olan giriş ürünü {{idpass}} şirketine yatırım yapar. Bu ürün {{corecore}} ürününü de korur."
-      paths:
-        title: Size nasıl yardımcı olabiliriz?
-        text: Sizi buraya getiren nedene göre bu sitede dört yol var.
-      path-investor:
-        title: Yatırımcıyım
-        text: Raporlar, finansal takvim ve pay sahibi bilgileri tek bir yerde.
-        cta: Yatırımcı ilişkilerini incele
-      path-founder:
-        title: Bir yazılım şirketi kuruyorum
-        text: Planınızı bize anlatın. Genellikle bir hafta içinde, bizzat yanıt veririz.
-        cta: Görüşme iste
-      path-press:
-        title: Basın için yazıyorum
-        text: Güncel duyurular, görseller ve gazeteciler için doğrudan iletişim kişileri.
-        cta: Haberleri ve basın bilgilerini gör
-      path-careers:
-        title: Yeni bir görev arıyorum
-        text: Holdingde ve portföy şirketlerimizde, Frankfurt, İstanbul ve Londra'daki açık pozisyonlar.
-        cta: Açık pozisyonları gör
-      news:
-        title: Holdingden haberler
-        text: Duyurular, raporlar ve portföyümüzden gelişmeler.
+        title: Ürünlerimiz
+        text: İki ürün de geliştiriliyor. Her ürünün sayfası güncel durumu gösterir.
+      open:
+        title: Kendiniz inceleyin
+        text: Ürünlerin kodunu ve durumunu kendiniz okuyabilirsiniz.
+      card-github:
+        title: GitHub'daki kod
+        text: "{{corecore}} ve {{idpass}} depoları herkese açıktır. Kod MIT lisanslıdır."
+        cta: GitHub'ı açın
+      card-contact:
+        title: İletişim
+        text: Posta adresimiz ve bize bugün ulaşabileceğiniz yollar.
+        cta: İletişim sayfasına gidin
       cta:
-        title: Planınızı konuşalım
-        text: Konu ister yatırım, ister iş ortaklığı, ister basın talebi olsun, önce sizi dinleriz.
+        title: "{{corecore}} ya da {{idpass}} hakkında sorunuz mu var?"
+        text: İletişim sayfasında adresimiz ve GitHub'daki açık kanallar yazılıdır.
         button: Bize ulaşın

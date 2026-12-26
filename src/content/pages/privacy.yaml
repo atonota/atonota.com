@@ -6,13 +6,13 @@ legal: true
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
 sections:
   - { id: overview, type: prose }
-  - { id: controller, type: facts, demo: true }
+  - { id: controller, type: facts }
   - { id: hosting, type: prose }
   - { id: storage, type: table }
   - { id: tracking, type: prose }
   - { id: forms, type: prose }
   - { id: email, type: prose }
-  - { id: applications, type: prose }
+  - { id: applications, type: prose, demo: true }
   - { id: rights, type: table }
   - { id: exercise, type: prose }
   - { id: authorities, type: prose }
@@ -29,7 +29,7 @@ translations:
         md: |
           Diese Website ist statisch. Sie wird bei GitHub Pages bereitgestellt und besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
 
-          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur zwei Einstellungen ab, die Ihr Gerät nicht verlassen. Die Formulare senden derzeit keine Daten.
+          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur zwei Einstellungen ab, die Ihr Gerät nicht verlassen. Formulare gibt es auf dieser Website derzeit nicht.
 
           Mit Ihrer Einwilligung messen wir Besuche mit Google Analytics 4, Yandex Metrica und Microsoft Clarity. Wir laden diese Dienste über den Google Tag Manager. Einzelheiten stehen im Abschnitt zur Reichweitenmessung und in der [Cookie-Richtlinie](/~page/cookies).
 
@@ -38,8 +38,8 @@ translations:
         title: Verantwortlicher
         rows:
           - ["Name", "{{company}}"]
-          - ["Anschrift", "{{address}}, Deutschland"]
-          - ["E-Mail", "{{email}}"]
+          - ["Anschrift", "{{address}}"]
+          - ["Kontakt", "per Post an die Anschrift oben"]
           - ["Rolle", "Verantwortlicher nach Art. 4 Nr. 7 DSGVO und Verantwortlicher (veri sorumlusu) nach Art. 3 KVKK"]
       hosting:
         title: Bereitstellung und Server-Protokolle
@@ -61,7 +61,7 @@ translations:
       tracking:
         title: Reichweitenmessung nur mit Einwilligung
         md: |
-          Stimmen Sie im Cookie-Hinweis der Analyse zu, messen wir Besuche mit drei Diensten. Wir sehen dann, welche Seiten gelesen werden und wie Besucher die Seiten nutzen. Ohne Ihre Einwilligung lädt die Website keinen dieser Dienste.
+          Stimmen Sie im Cookie-Hinweis der Analyse zu, messen wir Besuche mit drei Diensten. Wir sehen dann, welche Seiten gelesen werden und wie Besucher die Seiten nutzen. Ohne Ihre Einwilligung lädt die Website keinen dieser Dienste. Stimmen Sie nur dem Marketing zu, lädt die Website allein den Google Tag Manager. Google erhält dabei Ihre IP-Adresse. Die Messdienste bleiben ausgeschaltet.
 
           - **Google Tag Manager und Google Analytics 4** der Google Ireland Limited, Irland. Der Tag Manager lädt die Messdienste. Google Analytics 4 zählt Besuche und wertet die Nutzung zusammengefasst aus. Ereignisdaten bewahrt Google Analytics 4 14 Monate auf.
           - **Yandex Metrica** der Yandex LLC, Russland. Der Dienst zählt Besuche und zeigt, wie sich Besucher auf den Seiten bewegen.
@@ -75,11 +75,11 @@ translations:
       forms:
         title: Kontaktformulare
         md: |
-          ### Derzeit im Demonstrationsmodus
+          ### Derzeit gibt es keine Formulare
 
-          Die Formulare auf dieser Website sind noch mit keinem Empfänger verbunden. Wenn Sie ein Formular absenden, verlassen Ihre Eingaben Ihren Browser nicht. Wir erhalten und speichern nichts.
+          Diese Website enthält derzeit kein Formular. Wir erhalten und speichern auf diesem Weg nichts.
 
-          ### Sobald die Formulare aktiv sind
+          ### Sobald es ein Kontaktformular gibt
 
           Wir verarbeiten dann die Angaben, die Sie eintragen. Das sind Ihr Name, Ihre E-Mail-Adresse, Ihre Nachricht und freiwillig Ihre Organisation. Wir nutzen sie ausschließlich, um Ihre Anfrage zu beantworten.
 
@@ -87,11 +87,11 @@ translations:
 
           Wir löschen die Angaben, wenn Ihr Anliegen erledigt ist, spätestens sechs Monate nach unserer letzten Nachricht. Gesetzliche Aufbewahrungspflichten gehen vor. Bevor ein Formular aktiv wird, ergänzen wir diesen Hinweis um den technischen Dienstleister, der die Nachrichten zustellt.
       email:
-        title: Kontakt per E-Mail und Telefon
+        title: Kontakt per Post und über GitHub
         md: |
-          Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihrer Nachricht, um Ihr Anliegen zu bearbeiten. Rechtsgrundlagen und Löschfristen entsprechen denen für die Kontaktformulare.
+          Wenn Sie uns per Post schreiben, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihres Schreibens, um Ihr Anliegen zu bearbeiten. Schreiben Sie uns über GitHub, verarbeiten wir Ihren Benutzernamen und Ihren Beitrag. Öffentliche Beiträge kann dort jeder lesen. Eine E-Mail-Adresse und eine Telefonnummer haben wir noch nicht veröffentlicht. Rechtsgrundlagen und Löschfristen entsprechen denen für die Kontaktformulare.
 
-          Geschäftliche Korrespondenz bewahren wir auf, soweit Handels- und Steuerrecht es verlangen. Das sind nach § 257 HGB und § 147 AO bis zu zehn Jahre.
+          Geschäftliche Korrespondenz bewahren wir auf, soweit Handels- und Steuerrecht es verlangen. Nach Art. 82 des türkischen Handelsgesetzbuchs (Türk Ticaret Kanunu) sind das bis zu zehn Jahre.
       applications:
         title: Bewerbungen
         md: |
@@ -116,13 +116,13 @@ translations:
       exercise:
         title: So machen Sie Ihre Rechte geltend
         md: |
-          Eine formlose Nachricht an [{{email}}](mailto:{{email}}) genügt. Damit wir Ihre Daten keiner falschen Person herausgeben, fragen wir bei Bedarf nach einem Nachweis Ihrer Identität.
+          Eine formlose Nachricht per Post an die Anschrift oben genügt. Damit wir Ihre Daten keiner falschen Person herausgeben, fragen wir bei Bedarf nach einem Nachweis Ihrer Identität.
 
           Wir antworten innerhalb eines Monats (Art. 12 Abs. 3 DSGVO). Anträge nach dem KVKK beantworten wir innerhalb von 30 Tagen und grundsätzlich kostenlos (Art. 13 KVKK).
       authorities:
         title: Aufsichtsbehörden
         md: |
-          Sie können sich bei jeder Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Gustav-Stresemann-Ring 1, 65189 Wiesbaden, [datenschutz.hessen.de](https://datenschutz.hessen.de).
+          Gilt für Sie die DSGVO, können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat, in dem Sie wohnen oder arbeiten (Art. 77 DSGVO).
 
           In der Türkei ist der Datenschutzrat (Kişisel Verileri Koruma Kurulu) zuständig, [kvkk.gov.tr](https://www.kvkk.gov.tr). Nach Art. 14 KVKK wenden Sie sich zuerst an uns. Lehnen wir Ihren Antrag ab oder antworten wir nicht fristgerecht, können Sie innerhalb von 30 Tagen nach unserer Antwort, spätestens 60 Tage nach Ihrem Antrag, Beschwerde einlegen.
       transfers:
@@ -138,7 +138,7 @@ translations:
         md: |
           Wir passen diesen Hinweis an, wenn sich die Website, ihre Dienste oder die Rechtslage ändern. Es gilt die hier veröffentlichte Fassung.
 
-          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf und wird derzeit rechtlich geprüft.
+          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Privacy notice
@@ -149,7 +149,7 @@ translations:
         md: |
           This is a static website. It is served by GitHub Pages and consists of finished pages that are simply delivered when you visit.
 
-          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only two settings, and they never leave your device. The forms currently send no data.
+          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only two settings, and they never leave your device. This website has no forms at present.
 
           With your consent we measure visits with Google Analytics 4, Yandex Metrica and Microsoft Clarity. We load these services through Google Tag Manager. The section on audience measurement and our [cookie policy](/~page/cookies) give the details.
 
@@ -158,8 +158,8 @@ translations:
         title: Controller
         rows:
           - ["Name", "{{company}}"]
-          - ["Address", "{{address}}, Germany"]
-          - ["Email", "{{email}}"]
+          - ["Address", "{{address}}"]
+          - ["Contact", "by post to the address above"]
           - ["Role", "Controller under Art. 4(7) GDPR and data controller (veri sorumlusu) under Art. 3 KVKK"]
       hosting:
         title: Hosting and server logs
@@ -181,7 +181,7 @@ translations:
       tracking:
         title: Audience measurement only with consent
         md: |
-          If you agree to analytics in the cookie notice, we measure visits with three services. We then see which pages are read and how visitors use the pages. Without your consent the website loads none of these services.
+          If you agree to analytics in the cookie notice, we measure visits with three services. We then see which pages are read and how visitors use the pages. Without your consent the website loads none of these services. If you agree only to marketing, the website loads Google Tag Manager alone. Google receives your IP address when this happens. The measurement services stay off.
 
           - **Google Tag Manager and Google Analytics 4** from Google Ireland Limited, Ireland. Tag Manager loads the measurement services. Google Analytics 4 counts visits and analyses use in aggregated form. It keeps event data for 14 months.
           - **Yandex Metrica** from Yandex LLC, Russia. The service counts visits and shows how visitors move through the pages.
@@ -195,11 +195,11 @@ translations:
       forms:
         title: Contact forms
         md: |
-          ### For now, the forms are in demonstration mode
+          ### There are no forms at present
 
-          The forms on this website are not yet connected to any recipient. When you submit a form, what you entered does not leave your browser. We receive and store nothing.
+          This website has no form at present. We receive and store nothing in this way.
 
-          ### Once the forms are active
+          ### Once there is a contact form
 
           We will then process the details you enter. These are your name, your email address, your message and, if you wish, your organisation. We use them only to answer your enquiry.
 
@@ -207,11 +207,11 @@ translations:
 
           We delete the details once your matter is settled, no later than six months after our last message. Statutory retention duties take precedence. Before a form goes live, we will add to this notice the technical service provider that delivers the messages.
       email:
-        title: Contact by e-mail and telephone
+        title: Contact by post and through GitHub
         md: |
-          When you write to us or call, we process your contact details and the content of your message in order to deal with your matter. The legal bases and deletion periods are the same as for the contact forms.
+          When you write to us by post, we process your contact details and the content of your letter in order to deal with your matter. If you write to us through GitHub, we process your user name and your post. Anyone can read public posts there. We have not published an email address or a telephone number yet. The legal bases and deletion periods are the same as for the contact forms.
 
-          We keep business correspondence for as long as commercial and tax law require. Under § 257 of the German Commercial Code (HGB) and § 147 of the Fiscal Code (AO) this is up to ten years.
+          We keep business correspondence for as long as commercial and tax law require. Under Art. 82 of the Turkish Commercial Code (Türk Ticaret Kanunu) this is up to ten years.
       applications:
         title: Applications
         md: |
@@ -236,13 +236,13 @@ translations:
       exercise:
         title: How to exercise your rights
         md: |
-          An informal message to [{{email}}](mailto:{{email}}) is enough. So that we never hand your data to the wrong person, we may ask for proof of your identity.
+          An informal letter to the address above is enough. So that we never hand your data to the wrong person, we may ask for proof of your identity.
 
           We reply within one month (Art. 12(3) GDPR). We answer requests under the KVKK within 30 days and, as a rule, free of charge (Art. 13 KVKK).
       authorities:
         title: Supervisory authorities
         md: |
-          You may lodge a complaint with any data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is the Hessian Commissioner for Data Protection and Freedom of Information, Gustav-Stresemann-Ring 1, 65189 Wiesbaden, Germany, [datenschutz.hessen.de](https://datenschutz.hessen.de).
+          If the GDPR applies to you, you may lodge a complaint with a data protection supervisory authority, in particular in the member state where you live or work (Art. 77 GDPR).
 
           In Türkiye the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu) is responsible, [kvkk.gov.tr](https://www.kvkk.gov.tr). Under Art. 14 KVKK you must first contact us. If we reject your request or do not reply in time, you may complain within 30 days of our reply, and no later than 60 days after your request.
       transfers:
@@ -258,7 +258,7 @@ translations:
         md: |
           We update this notice when the website, its services or the law change. The version published here applies.
 
-          As at 26 December 2026. This version is a draft and is currently under legal review.
+          As at 26 December 2026. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Gizlilik bildirimi
@@ -269,7 +269,7 @@ translations:
         md: |
           Bu site statik bir sitedir. GitHub Pages üzerinden sunulur. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
-          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca iki ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Formlar şu anda hiçbir veri göndermez.
+          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca iki ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Bu sitede şu anda form yoktur.
 
           Onay verirseniz ziyaretleri Google Analytics 4, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetleri Google Tag Manager ile yükleriz. Ayrıntılar ziyaret ölçümü bölümünde ve [çerez politikamızda](/~page/cookies) yer alır.
 
@@ -278,8 +278,8 @@ translations:
         title: Veri sorumlusu
         rows:
           - ["Ad", "{{company}}"]
-          - ["Adres", "{{address}}, Almanya"]
-          - ["E-posta", "{{email}}"]
+          - ["Adres", "{{address}}"]
+          - ["İletişim", "yukarıdaki adrese posta ile"]
           - ["Rol", "GDPR 4. madde 7. bent ve KVKK 3. madde anlamında veri sorumlusu"]
       hosting:
         title: Barındırma ve sunucu kayıtları
@@ -301,7 +301,7 @@ translations:
       tracking:
         title: Ziyaret ölçümü yalnızca onayla
         md: |
-          Çerez bildiriminde analize onay verirseniz ziyaretleri üç hizmetle ölçeriz. Böylece hangi sayfaların okunduğunu görürüz. Ziyaretçilerin sayfaları nasıl kullandığını da görürüz. Onayınız yoksa site bu hizmetlerin hiçbirini yüklemez.
+          Çerez bildiriminde analize onay verirseniz ziyaretleri üç hizmetle ölçeriz. Böylece hangi sayfaların okunduğunu görürüz. Ziyaretçilerin sayfaları nasıl kullandığını da görürüz. Onayınız yoksa site bu hizmetlerin hiçbirini yüklemez. Yalnızca pazarlamaya onay verirseniz site tek başına Google Tag Manager'ı yükler. Bu sırada Google IP adresinizi alır. Ölçüm hizmetleri kapalı kalır.
 
           - **Google Tag Manager ve Google Analytics 4.** Sağlayıcı İrlanda'daki Google Ireland Limited şirketidir. Google Tag Manager ölçüm hizmetlerini yükler. Google Analytics 4 ziyaretleri sayar ve kullanımı toplu olarak inceler. Etkinlik verilerini 14 ay saklar.
           - **Yandex Metrica.** Sağlayıcı Rusya'daki Yandex LLC şirketidir. Bu hizmet ziyaretleri sayar. Ziyaretçilerin sayfalarda nasıl ilerlediğini de gösterir.
@@ -315,11 +315,11 @@ translations:
       forms:
         title: İletişim formları
         md: |
-          ### Şimdilik tanıtım modundayız
+          ### Şu anda form yoktur
 
-          Bu sitedeki formlar henüz hiçbir alıcıya bağlı değildir. Bir formu gönderdiğinizde girdiğiniz bilgiler tarayıcınızdan çıkmaz. Hiçbir veri almayız ve saklamayız.
+          Bu sitede şu anda form yoktur. Bu yolla hiçbir veri almayız ve saklamayız.
 
-          ### Formlar etkinleştiğinde
+          ### İletişim formu açıldığında
 
           O zaman girdiğiniz bilgileri işleriz. Bunlar adınız, e-posta adresiniz, mesajınız ve isterseniz kurumunuzdur. Bu bilgileri yalnızca talebinizi yanıtlamak için kullanırız.
 
@@ -327,11 +327,11 @@ translations:
 
           Bilgileri talebiniz sonuçlanınca, en geç de son mesajımızdan altı ay sonra sileriz. Yasal saklama yükümlülükleri saklıdır. Bir form etkinleşmeden önce mesajları ileten teknik hizmet sağlayıcıyı bu bildirime ekleriz.
       email:
-        title: E-posta ve telefonla iletişim
+        title: Posta ve GitHub ile iletişim
         md: |
-          Bize yazdığınızda ya da bizi aradığınızda, talebinizi yürütmek için iletişim bilgilerinizi ve mesajınızın içeriğini işleriz. Hukuki dayanaklar ve silme süreleri iletişim formlarıyla aynıdır.
+          Bize posta ile yazarsanız iletişim bilgilerinizi ve mektubunuzun içeriğini işleriz. Bunu talebinizi yürütmek için yaparız. GitHub üzerinden yazarsanız kullanıcı adınızı ve yazdıklarınızı işleriz. Oradaki açık kayıtları herkes okuyabilir. E-posta adresimizi ve telefon numaramızı henüz yayımlamadık. Hukuki dayanaklar ve silme süreleri iletişim formlarıyla aynıdır.
 
-          Ticari yazışmaları ticaret ve vergi hukukunun gerektirdiği süre boyunca saklarız. Alman Ticaret Kanunu (HGB) 257. madde ve Vergi Usul Kanunu (AO) 147. madde uyarınca bu süre on yıla kadar çıkabilir.
+          Ticari yazışmaları ticaret ve vergi hukukunun gerektirdiği süre boyunca saklarız. Türk Ticaret Kanunu 82. madde uyarınca bu süre on yıla kadar çıkabilir.
       applications:
         title: İş başvuruları
         md: |
@@ -356,13 +356,13 @@ translations:
       exercise:
         title: Haklarımı nasıl kullanırım?
         md: |
-          [{{email}}](mailto:{{email}}) adresine kısa bir mesaj yeterlidir. Verilerinizi yanlış kişiye vermemek için gerekirse kimliğinizi doğrulamanızı isteriz.
+          Yukarıdaki adrese posta ile kısa bir mektup göndermeniz yeterlidir. Verilerinizi yanlış kişiye vermemek için gerekirse kimliğinizi doğrulamanızı isteriz.
 
           Bir ay içinde yanıt veririz (GDPR 12. madde 3. fıkra). KVKK kapsamındaki başvuruları 30 gün içinde ve kural olarak ücretsiz yanıtlarız (KVKK 13. madde).
       authorities:
         title: Denetim makamları
         md: |
-          Her veri koruma denetim makamına şikâyette bulunabilirsiniz (GDPR 77. madde). Bizden sorumlu makam, Hessen Eyaleti Veri Koruma ve Bilgi Edinme Özgürlüğü Görevlisidir. Adresi Gustav-Stresemann-Ring 1, 65189 Wiesbaden, Almanya'dır. Sitesi [datenschutz.hessen.de](https://datenschutz.hessen.de) adresindedir.
+          GDPR sizin için geçerliyse bir veri koruma denetim makamına şikâyette bulunabilirsiniz. Bu makam özellikle yaşadığınız ya da çalıştığınız AB ülkesindeki makam olabilir (GDPR 77. madde).
 
           Türkiye'de Kişisel Verileri Koruma Kurulu yetkilidir, [kvkk.gov.tr](https://www.kvkk.gov.tr). KVKK 14. madde uyarınca önce bize başvurursunuz. Başvurunuzu reddedersek ya da süresinde yanıt vermezsek, yanıtımızdan itibaren 30 gün içinde, her durumda başvurunuzdan itibaren en geç 60 gün içinde Kurul'a şikâyette bulunabilirsiniz.
       transfers:
@@ -378,4 +378,4 @@ translations:
         md: |
           Site, hizmetleri ya da hukuki durum değiştiğinde bu bildirimi güncelleriz. Burada yayımlanan sürüm geçerlidir.
 
-          Sürüm tarihi 26 Aralık 2026 Cumartesi günüdür. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir.
+          Sürüm tarihi 26 Aralık 2026 Cumartesi günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.

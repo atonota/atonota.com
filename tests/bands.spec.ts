@@ -53,7 +53,8 @@ test('band photos below the fold load late', async ({ page }) => {
 // Landing and listing pages (every page with a call to action) and every detail page.
 const WITH_BAND = ROUTES.filter((r) => r.locale === 'en-GB' && (r.kind === 'detail' || (r.record.sections ?? []).some((s: any) => s.type === 'cta'))).map((r) => rel(r.path));
 test('every landing, listing and detail page has a photo band with its own photo', async ({ page }) => {
-  expect(WITH_BAND.length).toBeGreaterThan(20);
+  // Demo pages never ship: home, about, portfolio and the two product pages remain.
+  expect(WITH_BAND.length).toBeGreaterThanOrEqual(5);
   for (const path of WITH_BAND) {
     await open(page, path);
     const base = (src: string) => src.split('/').pop()!.split('.')[0];

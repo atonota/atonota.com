@@ -1,436 +1,126 @@
 id: about
 type: page
-owner: holding-team
+owner: company
 image: head-about
+# Real content (26 December 2026). Team, history, figures and offices are not given yet: they stay out.
 sections:
-  - { id: intro, type: statement, demo: true }
-  - id: numbers
-    type: stats
-    band: ink
-    demo: true
-    items:
-      - { id: num-capital, value: 48, unit: eur_m }
-      - { id: num-deployed, value: 21.5, unit: eur_m }
-      - { id: num-people, value: 64 }
-      - { id: num-offices, value: 3 }
-  - id: history
-    type: timeline
-    demo: true
-    items:
-      - { id: tl-founding, date: "2024-04" }
-      - { id: tl-first-close, date: "2024-10" }
-      - { id: tl-corecore, date: "2025-03" }
-      - { id: tl-open, date: "2025-11" }
-      - { id: tl-london, date: "2026-02" }
-      - { id: tl-capital, date: "2026-06" }
-      - { id: tl-istanbul, date: "2026-09" }
-      - { id: tl-idpass, date: "2026-11" }
-  - id: values
-    type: bento
-    items:
-      - { id: value-people, photo: resp-people }
-      - { id: value-candour, icon: eye }
-      - { id: value-patience, icon: growth }
-      - { id: value-craft, icon: code }
-      - { id: value-care, icon: shield }
-  - id: offices
-    type: offices
-    demo: true
-    items:
-      - { id: office-frankfurt, photo: office-frankfurt }
-      - { id: office-istanbul, photo: office-istanbul }
-      - { id: office-london, photo: office-london }
-  - id: more
+  - { id: intro, type: statement }
+  - { id: company-facts, type: facts }
+  - id: products
     type: cards
     items:
-      - { id: card-leadership, target: "/~page/leadership", photo: head-leadership }
-      - { id: card-governance, target: "/~page/governance", photo: head-governance }
-      - { id: card-responsibility, target: "/~page/responsibility", photo: head-responsibility }
-  - id: ceo-quote
-    type: quote
-    demo: true
-    person: Dr. Helena Vossberg
-    photo: portrait-helena-vossberg
+      - { id: card-corecore, target: "/~portfolio/corecore", photo: portfolio-corecore }
+      - { id: card-idpass, target: "/~portfolio/idp-pass", photo: portfolio-idpass }
   - { id: cta, type: cta, target: contact, intent: general, photo: resp-community, align: split }
 translations:
   de-DE:
     status: published
-    title: Eine Holding, die in Jahrzehnten denkt
-    summary: "{{holding}} ist eine unabhängige Aktiengesellschaft aus Frankfurt am Main. Wir beteiligen uns an Unternehmen, die europäische Open-Source-Software bauen, und bleiben, solange sie wachsen."
+    title: Über {{holding}}
+    summary: "{{company}} ist ein Technologieunternehmen mit Sitz in Istanbul. Es entwickelt die Produkte {{corecore}} und {{idpass}}."
     texts:
       intro:
-        title: Wie alles begann
-        lead: Am Anfang stand kein Businessplan, sondern ein Ärgernis. Zu viel gute Software war an Geldgebern gescheitert, die nach drei Jahren die Geduld verloren.
+        title: Wer wir sind
+        lead: Wir entwickeln offene Software für SaaS-Anwendungen und für die Anmeldung.
         md: |
-          Im Frühjahr 2024 saßen Helena Vossberg, Murat Karaaslan und Charlotte Ainsworth an einem Frankfurter Küchentisch und zählten nach. Zusammen hatten sie Software gebaut, betrieben, verkauft und mehr als einmal zusehen müssen, wie ein gutes Produkt zerrieben wurde, weil ein Fonds auslief. Die Frage des Abends war einfach und unbequem: Wie sähe ein Eigentümer aus, der bleibt?
+          {{company}} ist eine Aktiengesellschaft nach türkischem Recht. Der Sitz ist in Istanbul.
 
-          Die Antwort ist {{company}}. Eine nicht börsennotierte Aktiengesellschaft mit Namensaktien, gehalten vom Gründungsteam, von Family Offices und von Mitarbeitenden. Es gibt keine Fondslaufzeit, die uns zum Verkauf drängt, und keinen Quartalsdruck, der Entscheidungen verkürzt. Unser Horizont beginnt bei zwölf Jahren und endet dort, wo ein Unternehmen nicht mehr besser wird.
+          Wir entwickeln zwei Produkte. [{{corecore}}](/~portfolio/corecore) ist eine Grundlage für SaaS-Anwendungen mit vielen Mandanten. [{{idpass}}](/~portfolio/idp-pass) ist eine gemeinsame Anmeldung für Anwendungen. Beide Produkte sind in Entwicklung.
 
-          Heute gehören zwei Unternehmen zur Holding. [{{corecore}}](/~portfolio/corecore) baut ein offenes SaaS-Fundament auf einem bewährten Anwendungs-Framework, [{{idpass}}](/~portfolio/idp-pass) sorgt dafür, dass nur hereinkommt, wer hereinkommen darf. Was als Gespräch zu dritt begann, ist heute eine Holding mit Büros in Frankfurt, Istanbul und London. In ihren Portfoliounternehmen arbeiten 64 Menschen.
-      numbers:
-        title: Was in zwei Jahren gewachsen ist
-        text: Wenige Zahlen, aber jede steht für eine Entscheidung, die wir gern wieder treffen würden.
-        note: Stand 30. September 2026, ungeprüft.
-      num-capital:
-        title: zugesagtes Kapital
-        text: vom Gründungsteam, von Family Offices und Mitarbeitenden
-      num-deployed:
-        title: investiert
-        text: in zwei Unternehmen mit gemeinsamer Idee
-      num-people:
-        title: Menschen
-        text: arbeiten in unseren Portfoliounternehmen
-      num-offices:
-        title: Standorte
-        text: Frankfurt am Main, Istanbul und London
-      history:
-        title: Unser Weg seit 2024
-        text: Keine Erfolgsgeschichte im Zeitraffer, sondern eine Reihe bedachter Schritte, jeder auf dem vorigen aufgebaut.
-      tl-founding:
-        title: Gründung in Frankfurt am Main
-        text: "{{company}} wird ins Handelsregister eingetragen. Das erste Büro ist ein Konferenzraum zur Untermiete, das erste Möbelstück ein Whiteboard."
-      tl-first-close:
-        title: Die ersten 30 Mio. Euro
-        text: Das Gründungsteam und zwei Family Offices sagen Kapital zu, ohne Laufzeit und ohne Ausstiegsklausel. Damit ist der Grundstein gelegt.
-      tl-corecore:
-        title: Beteiligung an {{corecore}}
-        text: Wir übernehmen 62 Prozent und sagen 14,5 Mio. Euro zu. Das Geld fließt in Produkt, Team und den ersten Markt.
-      tl-open:
-        title: "{{corecore}} wird quelloffen"
-        text: Das SDK erscheint unter der MIT-Lizenz. Jede Zeile ist seither öffentlich lesbar, prüfbar und veränderbar.
-      tl-london:
-        title: Ein Schreibtisch in London
-        text: Ein kleines Team in der City pflegt die Beziehungen zu Kapitalgebern und englischsprachigen Kunden.
-      tl-capital:
-        title: Zusagen steigen auf 48 Mio. Euro
-        text: Fünf weitere Co-Investoren steigen ein. Erstmals können auch Mitarbeitende der Portfoliounternehmen Aktien zeichnen.
-      tl-istanbul:
-        title: Büro in Istanbul-Levent
-        text: Ein eigenes Team bringt die Portfoliounternehmen näher an Kundinnen und Kunden, Partner und Talente in der Türkei.
-      tl-idpass:
-        title: Beteiligung an {{idpass}}
-        text: Wir übernehmen 51 Prozent und sagen 7 Mio. Euro zu. Künftig soll eine Schwester die Tür der anderen schützen.
-      values:
-        title: Woran Sie uns erkennen
-        text: Werte stehen schnell an einer Wand. Diese fünf erkennen Sie an dem, was wir tun, wenn es unbequem wird.
-      value-people:
-        title: Menschen zuerst, Zahlen danach
-        text: Wir investieren in Teams, nicht in Tabellen. Bevor wir über Bewertungen sprechen, wollen wir wissen, wie ein Team streitet, lernt und sich wieder versöhnt. Ein Unternehmen ist nur so belastbar wie die Menschen, die es tragen.
-      value-candour:
-        title: Klartext, auch wenn er wehtut
-        text: Wir sagen früh, was wir sehen. Eine unbequeme Wahrheit im März ist billiger als eine höfliche Lüge im Dezember.
-      value-patience:
-        title: Langer Atem
-        text: Wir messen Fortschritt in Jahren. Ein Quartal ohne Wachstum ist kein Grund zur Panik, ein Jahr ohne Lernen schon.
-      value-craft:
-        title: Respekt vor dem Handwerk
-        text: Guter Code, saubere Verträge, ehrliche Buchhaltung. Wir schätzen Arbeit, die man prüfen kann und die der Prüfung standhält.
-      value-care:
-        title: Sorgfalt mit fremden Daten
-        text: Wer Software für Unternehmen baut, verwaltet das Vertrauen anderer. Wir behandeln es wie eine Leihgabe, nicht wie einen Rohstoff.
-      offices:
-        title: Drei Städte, ein Team
-        text: Kurze Wege zu unseren Unternehmen, zu ihren Kundinnen und Kunden und zu den Menschen, die sie finanzieren.
-      office-frankfurt:
-        title: Frankfurt am Main
-        md: |
-          {{address}}
-
-          Telefon +49 69 1234567
-
-          Unser Hauptsitz und der Ort, an dem Vorstand und Aufsichtsrat tagen. Vom Fenster aus sieht man den Main, an guten Tagen auch das Ende einer langen Sitzung.
-      office-istanbul:
-        title: Istanbul
-        md: |
-          Örnek Caddesi 1, 34330 Levent, Istanbul
-
-          Telefon +90 212 123 45 67
-
-          Hier arbeitet das Team für Portfolioentwicklung, nur wenige Minuten von Kundinnen und Kunden sowie Partnern entfernt, für die {{corecore}} HRMS TR baut.
-      office-london:
-        title: London
-        md: |
-          1 Example Street, London EC2A 1AA
-
-          Telefon +44 20 7946 0000
-
-          Unser Fenster zu den internationalen Kapitalmärkten und zu Kundinnen und Kunden, die ihre Verträge lieber auf Englisch lesen.
-      more:
-        title: Mehr über die Holding
-        text: Wer uns führt, nach welchen Regeln wir arbeiten und wofür wir Verantwortung übernehmen.
-      card-leadership:
-        title: Führung und Aufsichtsrat
-        text: Die Menschen, die {{holding}} leiten und kontrollieren, mit ihren Wegen und Aufgaben.
-        cta: Zur Führung
-      card-governance:
-        title: Unternehmensführung
-        text: Zwei Organe, klare Zuständigkeiten und eine freiwillige Orientierung am Deutschen Corporate Governance Kodex.
-        cta: Zur Unternehmensführung
-      card-responsibility:
-        title: Verantwortung
-        text: Wie wir über Klima, Menschen und gute Führung denken und woran Sie uns messen können.
-        cta: Zur Verantwortung
-      ceo-quote:
-        label: Stimme der Vorstandsvorsitzenden
-        quote: Ich werde oft gefragt, wann wir verkaufen. Meine ehrliche Antwort lautet, dass die Frage falsch herum gestellt ist. Wir fragen jedes Jahr, ob wir noch der beste Eigentümer sind, und solange die Antwort Ja heißt, bleiben wir.
-        role: Vorstandsvorsitzende, {{holding}}
+          Der Code beider Produkte liegt öffentlich auf GitHub: [{{github}}]({{github}}). Er steht unter der MIT-Lizenz.
+      company-facts:
+        title: Angaben zum Unternehmen
+        rows:
+          - ["Firma", "{{company}}"]
+          - ["Rechtsform", "Anonim Şirket (Aktiengesellschaft nach türkischem Recht)"]
+          - ["Anschrift", "{{address}}"]
+          - ["Steueramt", "{{tax_office}}"]
+          - ["Steuernummer", "{{tax_number}}"]
+      products:
+        title: Unsere Produkte
+        text: Jede Produktseite nennt den aktuellen Stand und verlinkt den offenen Code.
+      card-corecore:
+        title: "{{corecore}}"
+        text: Die gemeinsame Grundlage für SaaS-Anwendungen. Jedes Unternehmen erhält eine eigene Site und eine eigene Datenbank.
+        cta: "{{corecore}} ansehen"
+      card-idpass:
+        title: "{{idpass}}"
+        text: Eine gemeinsame Anmeldung für Anwendungen, gebaut auf einer Open-Source-Identitätsschicht.
+        cta: "{{idpass}} ansehen"
       cta:
-        title: Lernen Sie uns persönlich kennen
-        text: Ein Kaffee in Frankfurt, ein Çay in Levent oder ein Anruf nach London. Wir freuen uns auf Ihre Nachricht.
+        title: Fragen an {{holding}}?
+        text: Auf der Kontaktseite finden Sie unsere Anschrift und die öffentlichen Kanäle auf GitHub.
         button: Kontakt aufnehmen
-        quote: „Wer hier Vertrauen gewinnen will, muss zuhören, Tee trinken und dann liefern, und zwar in genau dieser Reihenfolge.“
-        quote_by: Deniz Ertürk, Leiterin Portfolioentwicklung
   en-GB:
     status: published
-    title: A holding company that thinks in decades
-    summary: "{{holding}} is an independent German stock corporation based in Frankfurt am Main. We invest in open European software and stay for as long as it keeps growing."
+    title: About {{holding}}
+    summary: "{{company}} is a technology company based in Istanbul. It builds the products {{corecore}} and {{idpass}}."
     texts:
       intro:
-        title: How it all began
-        lead: It did not begin with a business plan. It began with a grievance. Too much good software had failed because its backers lost patience after three years.
+        title: Who we are
+        lead: We build open software for SaaS applications and for sign-in.
         md: |
-          In the spring of 2024, Helena Vossberg, Murat Karaaslan and Charlotte Ainsworth sat around a kitchen table in Frankfurt and took stock. Between them they had built software, run it, sold it, and more than once watched a fine product ground down because a fund was nearing the end of its life. The question that evening was simple and uncomfortable: what would an owner who stays look like?
+          {{company}} is a joint-stock company under Turkish law. It is based in Istanbul.
 
-          The answer is {{company}}. An unlisted German stock corporation with registered shares, held by its founders, by family offices and by employees. No fund term pushes us to sell, and no quarterly pressure cuts our decisions short. Our horizon starts at twelve years and ends only where a company stops getting better.
+          We build two products. [{{corecore}}](/~portfolio/corecore) is a foundation for multi-tenant SaaS applications. [{{idpass}}](/~portfolio/idp-pass) is one shared sign-in for applications. Both products are in development.
 
-          Today the holding owns two companies. [{{corecore}}](/~portfolio/corecore) builds an open SaaS foundation on a proven application framework, and [{{idpass}}](/~portfolio/idp-pass) makes sure that only those who should come in, do. What started as a conversation between three people is now a holding company with offices in Frankfurt, Istanbul and London, and 64 people work across its portfolio companies.
-      numbers:
-        title: What two years have built
-        text: Only a few figures, but each stands for a decision we would gladly make again.
-        note: As at 30 September 2026, unaudited.
-      num-capital:
-        title: committed capital
-        text: from founders, family offices and employees
-      num-deployed:
-        title: invested
-        text: in two companies that share one idea
-      num-people:
-        title: people
-        text: work across our portfolio companies
-      num-offices:
-        title: offices
-        text: Frankfurt am Main, Istanbul and London
-      history:
-        title: Our path since 2024
-        text: Not a success story in fast forward, but a series of considered steps, each built on the one before.
-      tl-founding:
-        title: Founded in Frankfurt am Main
-        text: "{{company}} is entered in the commercial register. The first office is a sublet meeting room, the first piece of furniture a whiteboard."
-      tl-first-close:
-        title: The first €30 million
-        text: The founders and two family offices commit capital with no fund term and no exit clause. The cornerstone is laid.
-      tl-corecore:
-        title: Investment in {{corecore}}
-        text: We acquire 62 per cent and commit €14.5 million. The money goes into product, people and a first market.
-      tl-open:
-        title: "{{corecore}} goes open source"
-        text: The SDK is released under the MIT licence. Since then every line has been public, auditable and open to change.
-      tl-london:
-        title: A desk in London
-        text: A small team in the City looks after our relationships with investors and English-speaking customers.
-      tl-capital:
-        title: Commitments rise to €48 million
-        text: Five more co-investors join. For the first time, employees of the portfolio companies can subscribe for shares too.
-      tl-istanbul:
-        title: An office in Levent, Istanbul
-        text: A dedicated team brings the portfolio companies closer to customers, partners and talent in Türkiye.
-      tl-idpass:
-        title: Investment in {{idpass}}
-        text: We acquire 51 per cent and commit €7 million. In future, one sister is to guard the other's front door.
-      values:
-        title: How you will recognise us
-        text: Values are easy to paint on a wall. You will recognise these five by what we do when things get uncomfortable.
-      value-people:
-        title: People first, numbers second
-        text: We invest in teams, not spreadsheets. Before we discuss valuations, we want to know how a team argues, learns and makes up again. A company is only as resilient as the people who carry it.
-      value-candour:
-        title: Candour, even when it stings
-        text: We say early what we see. An awkward truth in March costs far less than a polite fiction in December.
-      value-patience:
-        title: Stamina
-        text: We measure progress in years. A quarter without growth is no reason to panic. A year without learning is.
-      value-craft:
-        title: Respect for the craft
-        text: Good code, clean contracts, honest accounts. We value work that can be inspected and that stands up to inspection.
-      value-care:
-        title: Care with other people's data
-        text: Whoever builds software for businesses holds other people's trust. We treat it as something on loan, never as raw material.
-      offices:
-        title: Three cities, one team
-        text: Close to our companies, to their customers and to the people who finance them.
-      office-frankfurt:
-        title: Frankfurt am Main
-        md: |
-          {{address}}
-
-          Telephone +49 69 1234567
-
-          Our head office, and where the executive and supervisory boards meet. From the window you can see the river Main, and on good days the end of a long meeting.
-      office-istanbul:
-        title: Istanbul
-        md: |
-          Örnek Caddesi 1, 34330 Levent, Istanbul
-
-          Telephone +90 212 123 45 67
-
-          Home to our portfolio development team, a few minutes from the customers and partners for whom {{corecore}} is building HRMS TR.
-      office-london:
-        title: London
-        md: |
-          1 Example Street, London EC2A 1AA
-
-          Telephone +44 20 7946 0000
-
-          Our window onto the international capital markets, and onto customers who prefer to read their contracts in English.
-      more:
-        title: More about the holding
-        text: Who leads us, the rules we work by and what we take responsibility for.
-      card-leadership:
-        title: Leadership and board
-        text: The people who run and oversee {{holding}}, with their backgrounds and responsibilities.
-        cta: Meet the leadership
-      card-governance:
-        title: Corporate governance
-        text: Two boards, clear responsibilities and a voluntary commitment to the German Corporate Governance Code.
-        cta: Read about governance
-      card-responsibility:
-        title: Responsibility
-        text: How we think about climate, people and good governance, and how you can hold us to account.
-        cta: Read about responsibility
-      ceo-quote:
-        label: A word from our chief executive
-        quote: I am often asked when we plan to sell. My honest answer is that the question is the wrong way round. Every year we ask whether we are still the best owner, and as long as the answer is yes, we stay.
-        role: Chief Executive Officer, {{holding}}
+          The code of both products is public on GitHub: [{{github}}]({{github}}). It is licensed under the MIT licence.
+      company-facts:
+        title: Company details
+        rows:
+          - ["Company name", "{{company}}"]
+          - ["Legal form", "Anonim Şirket (joint-stock company under Turkish law)"]
+          - ["Address", "{{address}}"]
+          - ["Tax office", "{{tax_office}}"]
+          - ["Tax number", "{{tax_number}}"]
+      products:
+        title: Our products
+        text: Each product page states the current status and links to the open code.
+      card-corecore:
+        title: "{{corecore}}"
+        text: The shared foundation for SaaS applications. Every company gets its own site and its own database.
+        cta: See {{corecore}}
+      card-idpass:
+        title: "{{idpass}}"
+        text: One shared sign-in for applications, built on an open-source identity layer.
+        cta: See {{idpass}}
       cta:
-        title: Get to know us in person
-        text: A coffee in Frankfurt, a glass of Turkish tea in Levent or a call to London. We look forward to hearing from you.
+        title: Questions for {{holding}}?
+        text: The contact page gives our address and the public channels on GitHub.
         button: Get in touch
-        quote: “If you want to earn trust here, you listen, you drink tea and then you deliver, in exactly that order.”
-        quote_by: Deniz Ertürk, Head of Portfolio Development
   tr-TR:
     status: published
-    title: Onlarca yıl ileriyi düşünen bir holding
-    summary: "{{holding}} olarak Frankfurt am Main merkezli bağımsız bir anonim şirketiz. Avrupa'daki açık yazılım şirketlerine yatırım yapar, onlar büyüdükçe yanlarında kalırız."
+    title: "{{holding}} hakkında"
+    summary: "{{company}}, merkezi İstanbul'da olan bir teknoloji şirketidir. Şirket {{corecore}} ve {{idpass}} ürünlerini geliştirir."
     texts:
       intro:
-        title: Her şey nasıl başladı?
-        lead: Başlangıçta bir iş planı yoktu, bir dert vardı. Pek çok iyi yazılım, üç yıl sonra sabrı tükenen yatırımcılar yüzünden yarı yolda kalmıştı.
+        title: Biz kimiz?
+        lead: SaaS uygulamaları ve giriş için açık yazılım geliştiririz.
         md: |
-          2024 baharında Helena Vossberg, Murat Karaaslan ve Charlotte Ainsworth, Frankfurt'ta bir mutfak masasının başında hesap yaptılar. Üçü de yazılım geliştirmiş, işletmiş, satmıştı. Bir fonun vadesi doldu diye iyi bir ürünün öğütülüp gidişini de birden fazla kez izlemişlerdi. O akşamın sorusu basit ama rahatsız ediciydi: Kalıcı bir sahip nasıl olurdu?
+          {{company}}, Türk hukukuna göre kurulmuş bir anonim şirkettir. Şirketin merkezi İstanbul'dadır.
 
-          Cevabın adı {{company}}. Borsada işlem görmeyen, nama yazılı paylara sahip bir Alman anonim şirketi. Paylar kurucularda, aile ofislerinde ve çalışanlarda. Bizi satışa zorlayan bir fon vadesi de, kararlarımızı kısaltan bir çeyrek baskısı da yok. Ufkumuz on iki yılda başlar ve ancak bir şirket gelişmeyi bıraktığında biter.
+          İki ürün geliştiririz. [{{corecore}}](/~portfolio/corecore), çok kiracılı SaaS uygulamaları için bir temeldir. [{{idpass}}](/~portfolio/idp-pass), uygulamalar için ortak bir giriş ürünüdür. İki ürün de geliştiriliyor.
 
-          Bugün holdingin çatısı altında iki şirket var. [{{corecore}}](/~portfolio/corecore), kendini kanıtlamış bir uygulama çatısı üzerinde açık bir SaaS temeli inşa ediyor. [{{idpass}}](/~portfolio/idp-pass) ise yalnızca girmesi gerekenlerin içeri girmesini sağlıyor. Üç kişilik bir sohbetle başlayan yolculuk, bugün Frankfurt, İstanbul ve Londra'da ofisleri olan bir holdinge dönüştü. Portföy şirketlerimizde 64 kişi çalışıyor.
-      numbers:
-        title: İki yılda neler büyüdü?
-        text: Az sayıda rakam. Ama her birinin arkasında, yeniden vermekten çekinmeyeceğimiz bir karar var.
-        note: 30 Eylül 2026 itibarıyla, denetlenmemiş veriler.
-      num-capital:
-        title: taahhüt edilen sermaye
-        text: kuruculardan, aile ofislerinden ve çalışanlardan
-      num-deployed:
-        title: yatırıma dönüştü
-        text: aynı fikri paylaşan iki şirkette
-      num-people:
-        title: kişi
-        text: portföy şirketlerimizde çalışıyor
-      num-offices:
-        title: ofis
-        text: Frankfurt am Main, İstanbul ve Londra
-      history:
-        title: 2024'ten bugüne yolumuz
-        text: Hızlandırılmış bir başarı öyküsü değil, her biri bir öncekinin üzerine düşünülerek atılmış adımlar.
-      tl-founding:
-        title: Frankfurt am Main'de kuruluş
-        text: "{{company}} ticaret siciline kaydedilir. İlk ofis kiralık bir toplantı odası, ilk mobilya ise bir beyaz tahtadır."
-      tl-first-close:
-        title: İlk 30 milyon avro
-        text: Kurucular ve iki aile ofisi, vadesiz ve çıkış maddesiz sermaye taahhüt eder. Temel taşı böylece konur.
-      tl-corecore:
-        title: "{{corecore}} şirketine yatırım"
-        text: Yüzde 62 pay alır, 14,5 milyon avro taahhüt ederiz. Para ürüne, ekibe ve ilk pazara akar.
-      tl-open:
-        title: "{{corecore}} açık kaynak oluyor"
-        text: SDK, MIT lisansıyla yayımlanır. O günden beri her satır herkesin okuyabileceği, denetleyebileceği ve değiştirebileceği durumdadır.
-      tl-london:
-        title: Londra'da bir masa
-        text: City'deki küçük bir ekip, yatırımcılarla ve İngilizce konuşan müşterilerle ilişkilerimizi yürütür.
-      tl-capital:
-        title: Taahhütler 48 milyon avroya ulaşıyor
-        text: Beş yeni ortak yatırımcı katılır. Portföy şirketlerinin çalışanları da ilk kez pay alabilir hâle gelir.
-      tl-istanbul:
-        title: Levent'te İstanbul ofisi
-        text: Kendi ekibimiz, portföy şirketlerini Türkiye'deki müşterilere, iş ortaklarına ve yeteneklere yaklaştırır.
-      tl-idpass:
-        title: "{{idpass}} şirketine yatırım"
-        text: Yüzde 51 pay alır, 7 milyon avro taahhüt ederiz. İleride kardeşlerden biri ötekinin kapısını bekleyecek.
-      values:
-        title: Bizi tanıtan değerler
-        text: Değerleri duvara yazmak kolaydır. Bu beşini, işler zorlaştığında ne yaptığımıza bakarak tanırsınız.
-      value-people:
-        title: Önce insanlar, sonra rakamlar
-        text: Tablolara değil, ekiplere yatırım yaparız. Değerlemeyi konuşmadan önce bir ekibin nasıl tartıştığını, nasıl öğrendiğini ve nasıl barıştığını bilmek isteriz. Bir şirket, onu taşıyan insanlar kadar dayanıklıdır.
-      value-candour:
-        title: Acı da olsa açık sözlülük
-        text: Gördüğümüzü erkenden söyleriz. Martta duyulan rahatsız edici bir gerçek, aralıkta anlatılan kibar bir yalandan çok daha ucuza gelir.
-      value-patience:
-        title: Uzun soluk
-        text: İlerlemeyi yıllarla ölçeriz. Büyümesiz bir çeyrek paniğe sebep değildir. Hiçbir şey öğrenmeden geçen bir yıl ise öyledir.
-      value-craft:
-        title: Zanaate saygı
-        text: İyi kod, temiz sözleşmeler, dürüst muhasebe. Denetlenebilen ve denetimden alnının akıyla çıkan işe değer veririz.
-      value-care:
-        title: Başkasının verisine özen
-        text: Şirketler için yazılım geliştiren, başkalarının güvenini emanet alır. Biz bu güvene ham madde gibi değil, emanet gibi davranırız.
-      offices:
-        title: Üç şehir, tek ekip
-        text: Şirketlerimize, onların müşterilerine ve onları finanse eden insanlara hep yakınız.
-      office-frankfurt:
-        title: Frankfurt am Main
-        md: |
-          {{address}}
-
-          Telefon +49 69 1234567
-
-          Genel merkezimiz. İcra kurulu ve denetim kurulu burada toplanır. Pencereden Main nehri görünür, iyi günlerde uzun bir toplantının sonu da.
-      office-istanbul:
-        title: İstanbul
-        md: |
-          Örnek Caddesi 1, 34330 Levent, İstanbul
-
-          Telefon +90 212 123 45 67
-
-          Portföy geliştirme ekibimizin evi. {{corecore}} ekibinin HRMS TR'yi birlikte geliştirdiği müşterilere ve iş ortaklarına yalnızca birkaç dakika uzaklıkta.
-      office-london:
-        title: Londra
-        md: |
-          1 Example Street, London EC2A 1AA
-
-          Telefon +44 20 7946 0000
-
-          Uluslararası sermaye piyasalarına ve sözleşmelerini İngilizce okumayı tercih eden müşterilere açılan penceremiz.
-      more:
-        title: Yönetim, kurallar ve sorumluluk
-        text: Bizi kimlerin yönettiği, hangi kurallarla çalıştığımız ve neyin sorumluluğunu üstlendiğimiz.
-      card-leadership:
-        title: İcra ve denetim kurulu
-        text: "{{holding}} şirketini yöneten ve denetleyen insanlar, geçmişleri ve görevleriyle."
-        cta: Yönetimle tanış
-      card-governance:
-        title: Kurumsal yönetim
-        text: İki kurul, açık sorumluluklar ve Alman Kurumsal Yönetim Kodu'na gönüllü bağlılık.
-        cta: Kurumsal yönetimi incele
-      card-responsibility:
-        title: Sorumluluk
-        text: İklim, insan ve iyi yönetim hakkında nasıl düşündüğümüz ve bizi neyle ölçebileceğiniz.
-        cta: Sorumluluk ilkelerimizi okuyun
-      ceo-quote:
-        label: İcra kurulu başkanından
-        quote: Bana sık sık ne zaman satacağımız soruluyor. Dürüst cevabım, sorunun ters sorulduğu. Biz her yıl hâlâ en iyi sahip olup olmadığımızı sorarız. Cevap evet olduğu sürece kalırız.
-        role: İcra Kurulu Başkanı, {{holding}}
+          İki ürünün kodu da GitHub'da herkese açıktır: [{{github}}]({{github}}). Kod MIT lisanslıdır.
+      company-facts:
+        title: Şirket bilgileri
+        rows:
+          - ["Unvan", "{{company}}"]
+          - ["Şirket türü", "Anonim şirket"]
+          - ["Adres", "{{address}}"]
+          - ["Vergi dairesi", "{{tax_office}}"]
+          - ["Vergi numarası", "{{tax_number}}"]
+      products:
+        title: Ürünlerimiz
+        text: Her ürün sayfası güncel durumu yazar. Sayfa açık koda da bağlantı verir.
+      card-corecore:
+        title: "{{corecore}}"
+        text: SaaS uygulamaları için ortak temeldir. Her şirketin kendi sitesi ve kendi veritabanı olur.
+        cta: "{{corecore}} sayfasını açın"
+      card-idpass:
+        title: "{{idpass}}"
+        text: Uygulamalar için ortak bir giriş ürünüdür. Açık kaynaklı bir kimlik katmanı üzerine kuruludur.
+        cta: "{{idpass}} sayfasını açın"
       cta:
-        title: Bizi yakından tanıyın
-        text: Frankfurt'ta bir kahve, Levent'te bir çay ya da Londra'ya bir telefon. Mesajınızı bekliyoruz.
+        title: "{{holding}} için sorunuz mu var?"
+        text: İletişim sayfasında adresimiz ve GitHub'daki açık kanallar yazılıdır.
         button: Bize ulaşın
-        quote: “Burada güven kazanmak isteyen önce dinler, sonra çay içer, en sonunda da sözünü yerine getirir.”
-        quote_by: Deniz Ertürk, Portföy Geliştirme Direktörü

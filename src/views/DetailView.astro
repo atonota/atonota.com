@@ -64,13 +64,13 @@ if (collection === 'jobs') eyebrow = tr.team_label;
 const others = (coll: string) => publishedList(records, coll, locale, (r: any) => r.id !== record.id);
 const moreSection = (coll: string, kinds?: string[]) => ({ id: `more-${coll}`, type: 'collection', source: coll, limit: 3, exclude: [record.id], kinds });
 const requestReport = collection === 'reports' ? ctx.page('contact', { intent: 'investor', report_id: record.id }) : null;
-const companyContact = collection === 'portfolio' ? ctx.page('contact', { intent: 'partnership', company_id: record.id }) : null;
+const companyContact = collection === 'portfolio' ? ctx.page('contact') : null;
 // Every detail page ends with a photo band and one next step. The photo never repeats the record's own.
 const BANDS: Record<string, { intent: string; photos: string[] }> = {
   news: { intent: 'press', photos: ['office-frankfurt', 'office-london'] },
   jobs: { intent: 'careers', photos: ['resp-people', 'office-istanbul'] },
   reports: { intent: 'investor', photos: ['office-london', 'office-frankfurt'] },
-  portfolio: { intent: 'partnership', photos: ['office-istanbul', 'office-frankfurt'] },
+  portfolio: { intent: 'general', photos: ['head-approach', 'resp-community'] },
 };
 // The headings of the article body form the "On this page" list in the side column.
 const tocItems = [...String(tr.body_html ?? '').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], label: m[2].replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') }));
@@ -80,10 +80,11 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
 <PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={record.image} where={where} titleLang={collection === 'portfolio' ? 'en' : undefined}>
   {collection === 'portfolio' && (
     <dl class="head-facts">
-      <div><dt>{ctx.t('portfolio.founded')}</dt><dd>{record.founded}</dd></div>
-      <div><dt>{ctx.t('portfolio.invested')}</dt><dd>{monthYear(record.invested)}</dd></div>
-      <div><dt>{ctx.t('portfolio.stake')}</dt><dd>{ctx.number(record.stake / 100, { style: 'percent' })}</dd></div>
+      {record.founded && <div><dt>{ctx.t('portfolio.founded')}</dt><dd>{record.founded}</dd></div>}
+      {record.invested && <div><dt>{ctx.t('portfolio.invested')}</dt><dd>{monthYear(record.invested)}</dd></div>}
+      {record.stake != null && <div><dt>{ctx.t('portfolio.stake')}</dt><dd>{ctx.number(record.stake / 100, { style: 'percent' })}</dd></div>}
       <div><dt>{ctx.t('portfolio.stage')}</dt><dd>{tr.stage_label}</dd></div>
+      {record.licence && <div><dt>{ctx.t('portfolio.licence')}</dt><dd>{record.licence}</dd></div>}
       {tr.hq && <div><dt>{ctx.t('portfolio.hq')}</dt><dd>{tr.hq}</dd></div>}
     </dl>
   )}

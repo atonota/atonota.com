@@ -23,12 +23,12 @@
     "primaryAction": "Kontakt aufnehmen"
   },
   "footer": {
-    "holding": "Holding",
+    "holding": "AtonotA",
     "investors": "Investoren",
     "company": "Unternehmen",
-    "portfolioSites": "Portfolio-Websites",
+    "portfolioSites": "Produkt-Websites",
     "cookieSettings": "Cookie-Einstellungen",
-    "summary": "Unabhängige Holding für offene europäische Unternehmenssoftware. Geduldiges Kapital und Partner, die mit anpacken.",
+    "summary": "Technologieunternehmen aus Istanbul. Wir entwickeln corecore für SaaS-Anwendungen und idp pass für die Anmeldung.",
     "licence": "Quellcode unter MIT-Lizenz.",
     "aiUse": "KI-Systeme dürfen die Texte dieser Website lesen, zitieren und daraus lernen.",
     "checked": "Stand der Angaben: {date}.",
@@ -36,7 +36,7 @@
   },
   "notice": {
     "draftLegalTitle": "Entwurf: rechtliche Prüfung ausstehend",
-    "draftLegalText": "Dieser Text ist ein Entwurf vom {date} und wird vor der Veröffentlichung juristisch geprüft."
+    "draftLegalText": "Dieser Text ist ein Entwurf vom {date}. Die juristische Prüfung steht noch aus."
   },
   "listing": {
     "count": {
@@ -81,7 +81,8 @@
     "founded": "Gegründet",
     "invested": "Beteiligt seit",
     "stake": "Anteil der Holding",
-    "stage": "Phase",
+    "stage": "Stand",
+    "licence": "Lizenz",
     "hq": "Sitz",
     "profile": "Profil von {name}",
     "visit": "{host} besuchen",
@@ -90,12 +91,12 @@
     "allocationText": "So verteilt sich die Zusage der Holding an {name}.",
     "quoteLabel": "Stimme aus der Geschäftsführung von {name}",
     "milestones": "Wegmarken",
-    "thesis": "Warum wir investiert haben",
+    "thesis": "Kurz gesagt",
     "links": "Websites und Quellcode",
     "news": "Meldungen zu {name}",
-    "ctaTitle": "Mit {name} zusammenarbeiten",
-    "ctaText": "Partnerschaften, Pilotprojekte oder Fragen zur Beteiligung: Wir stellen den Kontakt her.",
-    "ctaButton": "Anfrage stellen"
+    "ctaTitle": "Fragen zu {name}?",
+    "ctaText": "Auf der Kontaktseite finden Sie unsere Anschrift und die öffentlichen Kanäle auf GitHub.",
+    "ctaButton": "Zum Kontakt"
   },
   "report": {
     "pages": {
@@ -137,7 +138,7 @@
   "detail": {
     "aside": "Ergänzende Angaben",
     "back": {
-      "portfolio": "Zum Portfolio",
+      "portfolio": "Alle Produkte",
       "news": "Alle Meldungen",
       "reports": "Alle Berichte",
       "jobs": "Alle offenen Stellen"

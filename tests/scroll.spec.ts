@@ -1,12 +1,12 @@
 // HAREKET.md sections 1, 2, 3 and 5: scroll parallax inside a fixed mask, reveal on entry,
 // card micro-interactions, sticky side columns and the reading-progress bar.
 import { expect, test } from '@playwright/test';
-import { open, pathOf } from './helpers';
+import { open, pathOf, pagesWithSection, HIDDEN, ROUTES } from './helpers';
 
 test('card images drift inside their mask with a scroll timeline; reduced motion keeps them still', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1366, height: 900 });
-  await open(page, 'en-gb');
+  await open(page, 'en-gb/about');
   const photo = page.locator('.card-media .photo').first();
   const supported = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
   const s = await photo.evaluate((el) => ({ name: getComputedStyle(el).animationName, scale: getComputedStyle(el).scale, mask: getComputedStyle(el.parentElement!.closest('.card-media')!).overflow }));
@@ -16,7 +16,7 @@ test('card images drift inside their mask with a scroll timeline; reduced motion
     expect(s.scale).toBe('1.12');
   } else expect(s.name).toBe('none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await open(page, 'en-gb');
+  await open(page, 'en-gb/about');
   expect(await photo.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
 });
 
@@ -45,7 +45,7 @@ test('items below the fold reveal once on entry; nothing is hidden without JavaS
 test('cards lift on hover and settle back', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1366, height: 900 });
-  await open(page, 'en-gb');
+  await open(page, 'en-gb/about');
   const card = page.locator('a.card:has(.card-media)').first();
   await card.scrollIntoViewIfNeeded();
   const media = card.locator('.card-media');
@@ -58,8 +58,10 @@ test('cards lift on hover and settle back', async ({ page }) => {
 });
 
 test('the side photo of a two-column section stays in view at 1366 px and does not stick at 390 px', async ({ page }) => {
+  const withSplit = pagesWithSection('split');
+  test.skip(!withSplit.length, HIDDEN);
   await page.setViewportSize({ width: 1366, height: 900 });
-  await open(page, 'en-gb/careers');
+  await open(page, withSplit[0]);
   const media = page.locator('.split-media').first();
   expect(await media.evaluate((el) => getComputedStyle(el).position)).toBe('sticky');
   const text = page.locator('.split-text').first();
@@ -72,13 +74,13 @@ test('the side photo of a two-column section stays in view at 1366 px and does n
   expect(box!.y + box!.height).toBeLessThanOrEqual(section + 1);
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await open(page, 'en-gb/careers');
+  await open(page, withSplit[0]);
   expect(await media.evaluate((el) => getComputedStyle(el).position)).not.toBe('sticky');
 });
 
 test('a focused link is never hidden under the sticky header', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
-  await open(page, 'en-gb/news/first-esg-report-published');
+  await open(page, pathOf('portfolio', 'idp-pass', 'en-GB'));
   const pad = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop));
   const header = await page.locator('.site-header').boundingBox();
   expect(pad).toBeGreaterThanOrEqual(header!.height);
@@ -86,7 +88,7 @@ test('a focused link is never hidden under the sticky header', async ({ page }) 
 
 test('long reading pages carry a decorative reading-progress bar', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await open(page, 'en-gb/news/first-esg-report-published');
+  await open(page, pathOf('portfolio', 'idp-pass', 'en-GB'));
   const bar = page.locator('.reading-progress');
   await expect(bar).toHaveAttribute('aria-hidden', 'true');
   const supported = await page.evaluate(() => CSS.supports('animation-timeline: scroll()'));
@@ -119,12 +121,15 @@ test('legal and detail pages list their sections and mark the one being read', a
   expect(box!.y).toBeGreaterThanOrEqual(0);
   expect(box!.y).toBeLessThan(300);
 
-  // A job advert has several sections, so its side column lists them.
-  await open(page, pathOf('jobs', 'investment-manager', 'en-GB'));
+  // A product page has several sections, so its side column lists them.
+  await open(page, pathOf('portfolio', 'corecore', 'en-GB'));
   await expect(page.locator('aside nav.toc')).toHaveCount(1);
 });
 
 test('the photo band can carry a short figure or a quote beside the text', async ({ page }) => {
+  // The figure and the quote were demo content; the check returns once a real one exists.
+  const ctas = ROUTES.filter((r) => r.kind === 'page').flatMap((r) => (r.record.sections ?? []).filter((s: any) => s.type === 'cta').map((s: any) => r.record.translations[r.locale].texts?.[s.id] ?? {}));
+  test.skip(!ctas.some((t: any) => t.stat_value) || !ctas.some((t: any) => t.quote), HIDDEN);
   await open(page, 'en-gb/portfolio');
   await expect(page.locator('.band-photo .band-stat-value')).toHaveText('€21.5 million');
   await open(page, 'en-gb/about');

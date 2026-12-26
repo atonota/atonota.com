@@ -1,7 +1,7 @@
 # Build, test and publish to GitHub Pages at the custom domain https://atonota.com (site root).
 # Tests run on every push and pull request. The Pages deploy runs on main right after the build; the
 # tests report afterwards and do not block it (owner's decision, 1 December 2026). The custom domain is set in the repository's Pages settings; a workflow build needs no
-# CNAME file. Search indexing is controlled by SEARCH_INDEXING in src/site.config.mjs.
+# CNAME file. Search indexing is controlled by SEARCH_INDEXING in src/site.config.mjs (on since 26 December 2026).
 name: Deploy
 
 on:

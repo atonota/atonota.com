@@ -32,7 +32,7 @@ test('the container ID is set in one place and has the GTM form', () => {
 
 test('undecided: no request off the site, no cookie, no tag manager, no dataLayer', async ({ page, context }) => {
   const requests = track(page);
-  for (const path of ['de', 'en-gb/portfolio', 'tr/haberler']) {
+  for (const path of ['de', 'en-gb/portfolio', 'tr/hakkimizda']) {
     await openFresh(page, path);
     await expect(page.locator('#consent')).toBeVisible();
     expect(await gtmScripts(page), path).toBe(0);

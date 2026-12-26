@@ -29,7 +29,8 @@ const make = (folder: string, extra = {}) =>
 
 export const collections = {
   pages: make('pages'),
-  portfolio: make('portfolio', { website: z.string().url(), founded: z.number(), invested: isoDate }),
+  // Products of the company. Founding year, investment date and stake are shown only when they are given.
+  portfolio: make('portfolio', { website: z.string().url(), founded: z.number().optional(), invested: isoDate.optional(), stake: z.number().optional(), licence: z.string().optional() }),
   news: make('news', { kind: z.enum(['press', 'news', 'ir']), date: isoDate, company_ids: z.array(z.string()).optional() }),
   reports: make('reports', { kind: z.enum(['annual', 'interim', 'esg', 'presentation']), date: isoDate }),
   // Job titles name level + discipline + role (IS-ILANI-ADLARI.md); a renamed job keeps its old address.

@@ -2,7 +2,7 @@
 // JavaScript, page characters, the human sitemap, tabs and the legal page rules.
 import { expect, test, type Page } from '@playwright/test';
 import { LOCALE_CODES } from '../src/lib/registry.mjs';
-import { RECORDS, focusIndicatorProblem, open, pathOf } from './helpers';
+import { HIDDEN, RECORDS, focusIndicatorProblem, open, pagesWithSection, pathOf, published } from './helpers';
 
 /** Number of columns of the first visible card grid with at least `min` items in a section. */
 const gridColumns = (page: Page, scope: string, min = 3) =>
@@ -16,11 +16,11 @@ const gridColumns = (page: Page, scope: string, min = 3) =>
   );
 
 test.describe('listing pages', () => {
+  // Card grids with at least three cards on published pages (demo listings never ship).
   const LISTINGS = [
-    ['reports', 'de/investor-relations/berichte'],
-    ['presentations', 'en-gb/investor-relations/presentations'],
-    ['home news', 'tr'],
-    ['about cards', 'de/ueber-uns'],
+    ['contact channels', 'de/kontakt'],
+    ['contact channels', 'en-gb/contact'],
+    ['contact channels', 'tr/iletisim'],
   ] as const;
   for (const [width, columns] of [[1366, 3], [768, 2], [390, 1]] as const) {
     test(`card grids show ${columns} column(s) at ${width} px`, async ({ page }) => {
@@ -32,7 +32,18 @@ test.describe('listing pages', () => {
     });
   }
 
+  test('the portfolio showcase shows one panel per published product and no invented next company', async ({ page }) => {
+    for (const locale of LOCALE_CODES) {
+      await open(page, pathOf('pages', 'portfolio', locale));
+      const products = RECORDS.portfolio.filter((r: any) => r.translations[locale].status === 'published');
+      expect(products.length).toBe(2);
+      expect(await page.locator('main .showcase > .venture:not(.venture-next)').count()).toBe(products.length);
+      await expect(page.locator('main .showcase > .venture-next')).toHaveCount(0);
+    }
+  });
+
   test('each listing has its own character: featured story and timeline, open-roles table, portfolio showcase', async ({ page }) => {
+    test.skip(!published('pages', 'news') || !published('pages', 'careers') || !published('pages', 'reports'), HIDDEN);
     for (const locale of LOCALE_CODES) {
       await open(page, pathOf('pages', 'news', locale));
       await expect(page.locator('main .feature-story')).toHaveCount(1);
@@ -61,6 +72,7 @@ test.describe('listing pages', () => {
 test.describe('filter chips without JavaScript', () => {
   for (const [path, kind] of [['de/investor-relations/berichte', 'annual'], ['de/presse', 'press']] as const) {
     test(`chips narrow the list on /${path}`, async ({ browser }) => {
+      test.skip(!published('pages', 'reports') || !published('pages', 'news'), HIDDEN);
       const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
       const page = await context.newPage();
       await page.goto(path);
@@ -84,6 +96,7 @@ test.describe('filter chips without JavaScript', () => {
   }
 
   test('chips are keyboard operable and show the focus bar under the whole chip', async ({ page, browserName }) => {
+    test.skip(!published('pages', 'reports'), HIDDEN);
     await open(page, 'en-gb/investor-relations/reports');
     const first = page.locator('main fieldset.chips input').first();
     await first.focus();
@@ -102,7 +115,8 @@ test.describe('sitemap page', () => {
     for (const locale of LOCALE_CODES) {
       await open(page, pathOf('pages', 'site_map', locale));
       const groups = page.locator('main .sitemap-group');
-      expect(await groups.count(), locale).toBeGreaterThanOrEqual(5);
+      // Groups without a published page disappear (the investor group holds only demo pages today).
+      expect(await groups.count(), locale).toBeGreaterThanOrEqual(4);
       let sum = 0;
       for (const g of await groups.all()) {
         await expect(g.locator('h2')).toHaveCount(1);
@@ -130,7 +144,9 @@ test.describe('sitemap page', () => {
 
 test.describe('tabs', () => {
   test('arrow keys, Home and End move between tabs; only the selected panel shows', async ({ page }) => {
-    await open(page, 'de/investmentansatz');
+    const withTabs = pagesWithSection('tabs');
+    test.skip(!withTabs.length, HIDDEN);
+    await open(page, withTabs[0]);
     const tabs = page.locator('main [role="tablist"]').first().locator('[role="tab"]');
     const count = await tabs.count();
     expect(count).toBeGreaterThan(1);
@@ -158,9 +174,11 @@ test.describe('tabs', () => {
   });
 
   test('without JavaScript every panel is shown under its heading', async ({ browser }) => {
+    const withTabs = pagesWithSection('tabs');
+    test.skip(!withTabs.length, HIDDEN);
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    for (const path of ['de/investmentansatz', 'en-gb/about/governance', 'tr/is-ortaklari']) {
+    for (const path of withTabs.slice(0, 3)) {
       await page.goto(path);
       await expect(page.locator('main [role="tablist"]').first()).toBeHidden();
       const panels = page.locator('main [data-tabs]').first().locator('[data-tab-panel]');
@@ -175,18 +193,20 @@ test.describe('tabs', () => {
 });
 
 test.describe('legal pages', () => {
-  // Owner's decision (round 4): no register, tax or representative sections anywhere.
+  // Owner's decision (round 4): no register or representative sections. The owner gave the tax office and the
+  // tax number on 26 December 2026, so the legal notice shows them, as on corecore.dev.
   const FORBIDDEN: Record<string, RegExp[]> = {
     'de-DE': [/Registergericht/i, /Handelsregister/i, /\bUSt\b/, /Umsatzsteuer/i, /vertreten durch/i, /Vertretungsberechtigt/i],
     'en-GB': [/\bregister\b/i, /\bVAT\b/, /represented by/i, /\bcompany number\b/i],
-    'tr-TR': [/ticaret sicil/i, /vergi (dairesi|numarası|kimlik)/i, /(^|\s)vergi(\s|$)/im, /\btemsil/i, /\bMERSİS\b/i],
+    'tr-TR': [/ticaret sicil/i, /\btemsil/i, /\bMERSİS\b/i],
   };
-  test('the Impressum has no register, tax or representative details in any language', async ({ page }) => {
+  test('the Impressum shows the real provider and tax details, and no register or representative details', async ({ page }) => {
     for (const locale of LOCALE_CODES) {
       await open(page, pathOf('pages', 'impressum', locale));
       const text = await page.locator('main').innerText();
       const hits = FORBIDDEN[locale].filter((re) => re.test(text)).map((re) => `${re}: "${text.match(re)![0]}"`);
       expect(hits, locale).toEqual([]);
+      for (const fact of ['AtonotA Arge Teknolojileri A.Ş.', 'Başakşehir', 'Halkalı Vergi Dairesi', '5050332467']) expect(text, `${locale}: ${fact}`).toContain(fact);
     }
   });
 

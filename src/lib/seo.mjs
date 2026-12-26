@@ -90,6 +90,13 @@ export function dublinCore(page) {
  * @param {object} [p.main]      the record this page is about: { type, ... } (see below)
  * @param {{ q: string, a: string }[]} [p.faq]
  */
+/** Licence names used in the content and their canonical addresses. */
+const LICENCE_URLS = { MIT: 'https://opensource.org/license/mit' };
+
+/** schema.org PostalAddress from the company settings (company.postal_address in src/site.config.mjs). */
+const postalAddress = (a) =>
+  a ? { '@type': 'PostalAddress', streetAddress: a.street, postalCode: a.postal_code, addressLocality: a.locality, addressRegion: a.region, addressCountry: a.country } : undefined;
+
 export function jsonLdGraph(p) {
   const orgId = `${p.siteUrl}/#organization`;
   const siteId = `${p.siteUrl}/#website`;
@@ -98,7 +105,7 @@ export function jsonLdGraph(p) {
   // Shared JSON-LD helpers of the bulunabilirlik package: organisation with sameAs to GitHub,
   // website, page and breadcrumbs. Portfolio companies, articles, events and jobs are written here.
   const graph = [
-    organization({ id: orgId, name: p.org.name, legalName: p.org.legalName, url: `${p.siteUrl}/`, logo: { url: p.org.logo, width: 512, height: 512 }, github: p.org.github, sameAs: p.org.sameAs }),
+    organization({ id: orgId, name: p.org.name, legalName: p.org.legalName, address: postalAddress(p.org.address), taxID: p.org.taxID, url: `${p.siteUrl}/`, logo: { url: p.org.logo, width: 512, height: 512 }, github: p.org.github, sameAs: p.org.sameAs }),
     website({ id: siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: orgId, inLanguage: p.languages ?? ['de-DE', 'en-GB', 'tr-TR'] }),
     webPage({
       type: p.pageType,
@@ -121,7 +128,17 @@ export function jsonLdGraph(p) {
     if (m.type === 'Organization') {
       graph.push({ '@type': 'Organization', name: p.name, description: p.description, url: m.url, foundingDate: m.foundingDate, ...(p.image ? { image: p.image } : {}), parentOrganization: { '@id': orgId }, subjectOf: { '@id': pageId } });
     } else if (m.type === 'SoftwareApplication') {
-      graph.push(softwareApplication({ ...common, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', publisher: orgId }));
+      graph.push(
+        softwareApplication({
+          ...common,
+          ...(m.url ? { url: m.url } : {}),
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Web',
+          license: m.license ? LICENCE_URLS[m.license] ?? m.license : undefined,
+          sameAs: m.codeRepository ? [m.codeRepository] : undefined,
+          publisher: orgId,
+        }),
+      );
     } else if (m.type === 'Service') {
       graph.push({ '@type': 'Service', ...common, provider: { '@id': orgId }, ...(m.serviceType ? { serviceType: m.serviceType } : {}) });
     } else if (m.type === 'Article' || m.type === 'NewsArticle' || m.type === 'Report') {

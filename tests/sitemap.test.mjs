@@ -10,10 +10,11 @@ import { ALL_CRAWLERS, findReservations, normalizeConfig, parseRobots, isAllowed
 import findability from '../bulunabilirlik.config.mjs';
 import { CONTACT_CONTEXT_FIELDS, LOCALES } from '../src/lib/registry.mjs';
 import { allRoutes, COLLECTIONS } from '../src/lib/site-data.mjs';
-import { fillTokens } from '../src/loaders/yaml-records.mjs';
+import { readRawRecords } from '../src/lib/raw-records.mjs';
+import { withoutDemo } from '../src/lib/demo.mjs';
 import { INDEXNOW_KEY, SEARCH_INDEXING } from '../src/site.config.mjs';
 
-const records = Object.fromEntries(COLLECTIONS.map((c) => [c, readdirSync(join('src/content', c)).filter((f) => f.endsWith('.yaml')).map((f) => fillTokens(parse(readFileSync(join('src/content', c, f), 'utf8')), f))]));
+const records = Object.fromEntries(Object.entries(readRawRecords()).map(([c, list]) => [c, list.map(withoutDemo)]));
 const INDEXABLE = allRoutes(records).filter((r) => r.indexable).map((r) => r.path);
 
 test('the settings are valid and follow the site config', () => {
@@ -27,7 +28,9 @@ test('the settings are valid and follow the site config', () => {
 
 test('the build expects exactly the published, indexable routes of AtonotA\'s own collections', () => {
   assert.deepEqual([...findability.expectedPages()].sort(), [...INDEXABLE].sort());
-  assert.ok(INDEXABLE.some((p) => p.startsWith('/de/portfolio/')) && INDEXABLE.some((p) => p.startsWith('/en-gb/investor-relations/reports/')));
+  assert.ok(INDEXABLE.some((p) => p.startsWith('/de/portfolio/')) && INDEXABLE.some((p) => p.startsWith('/en-gb/portfolio/')));
+  // Demo records never ship, so the sitemap never expects them (src/lib/demo.mjs).
+  assert.ok(!INDEXABLE.some((p) => p.startsWith('/en-gb/investor-relations')));
 });
 
 test('robots.txt: every crawler, AI training bots included, reads every page; Clean-param names the contact fields', () => {

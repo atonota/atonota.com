@@ -31,12 +31,12 @@ translations:
           Die Seiten sind ohne JavaScript lesbar und vollständig mit der Tastatur bedienbar. Der Tastaturfokus ist sichtbar, ein Sprunglink führt direkt zum Inhalt. Die Darstellung passt sich ab einer Breite von 320 CSS-Pixeln an, Texte bleiben bei 200 % Schriftgröße lesbar. Wer in seinem System reduzierte Bewegung eingestellt hat, sieht keine Animationen.
       testing:
         title: Wie wir prüfen
-        text: Die Prüfungen laufen automatisch vor jeder Veröffentlichung der Website.
+        text: Die Prüfungen laufen automatisch bei jeder Veröffentlichung der Website.
         caption: Prüfverfahren für diese Website
         head: ["Prüfung", "Was sie abdeckt", "Umgebung"]
         rows:
-          - ["Automatische Prüfung mit axe", "jede Seite im hellen und dunklen Design, bei 320 und 1366 CSS-Pixeln Breite", "Chromium und WebKit"]
-          - ["Tastaturbedienung", "Fokusreihenfolge, sichtbarer Fokus, Menüs und Formulare mit Tab, Umschalt+Tab, Enter und Escape", "Chromium und WebKit"]
+          - ["Automatische Prüfung mit axe", "jede Seite im hellen Design bei 320 und im dunklen Design bei 1366 CSS-Pixeln Breite, ausgewählte Seiten auch umgekehrt", "Chromium und WebKit"]
+          - ["Tastaturbedienung", "Fokusreihenfolge, sichtbarer Fokus, Menüs mit Tab, Umschalt+Tab, Enter und Escape", "Chromium und WebKit"]
           - ["Kleine Bildschirme", "Darstellung ohne waagerechtes Scrollen ab 320 CSS-Pixeln, dazu Querformat, Tablet und Desktop", "Chromium und WebKit"]
           - ["Vergrößerter Text", "Lesbarkeit und Bedienbarkeit bei 200 % Schriftgröße", "Chromium und WebKit"]
           - ["Reduzierte Bewegung", "keine Übergänge und Animationen, wenn die Systemeinstellung aktiv ist", "Chromium und WebKit"]
@@ -46,7 +46,7 @@ translations:
         md: |
           - Die Website wurde noch nicht mit Menschen getestet, die im Alltag assistive Technologien wie Screenreader, Sprachsteuerung oder Schaltersteuerung nutzen.
           - Die Prüfungen laufen in Browser-Engines auf Desktop-Rechnern. Auf echten Geräten mit iOS und Android haben wir noch nicht geprüft.
-          - Verlinkte Dokumente und Websites anderer Anbieter, auch die unserer Portfoliounternehmen, liegen außerhalb dieser Erklärung.
+          - Verlinkte Dokumente, Websites anderer Anbieter und die Websites unserer Produkte liegen außerhalb dieser Erklärung.
 
           Wir arbeiten daran, diese Lücken zu schließen, und aktualisieren diese Erklärung, sobald neue Ergebnisse vorliegen.
       feedback:
@@ -54,8 +54,8 @@ translations:
         md: |
           Ist Ihnen eine Barriere aufgefallen, oder brauchen Sie einen Inhalt in einer anderen Form? Wir freuen uns über jeden Hinweis.
 
-          - "Öffentlich: Beschreiben Sie das Problem in einem [Issue im Repository dieser Website]({{issues}}). Bitte geben Sie dort keine personenbezogenen Daten an."
-          - Vertraulich: Schreiben Sie an [{{email}}](mailto:{{email}}).
+          - **Öffentlich.** Beschreiben Sie das Problem in einem [Issue im Repository dieser Website]({{issues}}). Bitte geben Sie dort keine personenbezogenen Daten an.
+          - **Vertraulich.** Schreiben Sie per Post an die Anschrift im [Impressum](/~page/impressum).
 
           Wir bestätigen den Eingang und melden uns innerhalb von zwei Wochen mit einer Antwort oder einem Zeitplan.
       enforcement:
@@ -67,7 +67,7 @@ translations:
       date:
         title: Erstellung dieser Erklärung
         md: |
-          Diese Erklärung wurde am 1. Dezember 2026 erstellt. Sie beruht auf einer Selbstbewertung und den oben beschriebenen automatischen Prüfungen. Diese Fassung ist ein Entwurf und wird derzeit rechtlich geprüft.
+          Diese Erklärung wurde am 1. Dezember 2026 erstellt. Sie beruht auf einer Selbstbewertung und den oben beschriebenen automatischen Prüfungen. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Accessibility statement
@@ -87,12 +87,12 @@ translations:
           The pages can be read without JavaScript and used entirely with the keyboard. Keyboard focus is visible, and a skip link leads straight to the content. The layout adapts from a width of 320 CSS pixels, and text remains readable at 200% text size. If you have set reduced motion in your system, you see no animations.
       testing:
         title: How we test
-        text: The checks run automatically before every release of the website.
+        text: The checks run automatically with every release of the website.
         caption: Test procedures for this website
         head: ["Check", "What it covers", "Environment"]
         rows:
-          - ["Automated checks with axe", "every page in the light and dark themes, at widths of 320 and 1366 CSS pixels", "Chromium and WebKit"]
-          - ["Keyboard use", "focus order, visible focus, menus and forms with Tab, Shift+Tab, Enter and Escape", "Chromium and WebKit"]
+          - ["Automated checks with axe", "every page in the light theme at 320 and in the dark theme at 1366 CSS pixels wide, selected pages also the other way round", "Chromium and WebKit"]
+          - ["Keyboard use", "focus order, visible focus, menus with Tab, Shift+Tab, Enter and Escape", "Chromium and WebKit"]
           - ["Small screens", "layout without horizontal scrolling from 320 CSS pixels, plus landscape, tablet and desktop", "Chromium and WebKit"]
           - ["Enlarged text", "readability and operation at 200% text size", "Chromium and WebKit"]
           - ["Reduced motion", "no transitions or animations when the system setting is on", "Chromium and WebKit"]
@@ -102,7 +102,7 @@ translations:
         md: |
           - The website has not yet been tested with people who use assistive technologies such as screen readers, voice control or switch access in their daily lives.
           - The checks run in browser engines on desktop computers. We have not yet tested on real iOS and Android devices.
-          - Linked documents and websites of other providers, including those of our portfolio companies, fall outside this statement.
+          - Linked documents, websites of other providers and the websites of our products fall outside this statement.
 
           We are working to close these gaps and will update this statement as soon as new results are available.
       feedback:
@@ -111,19 +111,19 @@ translations:
           Have you come across a barrier, or do you need content in a different format? We welcome every report.
 
           - In public: describe the problem in an [issue in this website's repository]({{issues}}). Please do not share personal details there.
-          - In confidence: write to [{{email}}](mailto:{{email}}).
+          - In confidence: write by post to the address in the [legal notice](/~page/impressum).
 
           We acknowledge receipt and reply within two weeks with an answer or a timetable.
       enforcement:
         title: Enforcement procedure
         md: |
-          The conciliation body under section 16 of the German Disability Equality Act (BGG) handles disputes with federal public bodies. It is not responsible for private companies such as {{company}}.
+          The conciliation body under section 16 of the German Disability Equality Act (BGG) handles disputes with federal public bodies. It is not responsible for private companies such as {{company}}
 
           Please therefore contact us first. We review every complaint and work with you to find a solution. Your other statutory rights remain unaffected.
       date:
         title: Preparation of this statement
         md: |
-          This statement was prepared on 1 December 2026. It is based on a self-assessment and the automated checks described above. This version is a draft and is currently under legal review.
+          This statement was prepared on 1 December 2026. It is based on a self-assessment and the automated checks described above. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Erişilebilirlik beyanı
@@ -143,12 +143,12 @@ translations:
           Sayfalar JavaScript olmadan okunabilir ve tamamen klavyeyle kullanılabilir. Klavye odağı görünür. Bir atlama bağlantısı doğrudan içeriğe götürür. Görünüm 320 CSS pikselden itibaren ekrana uyum sağlar. Metinler yüzde 200 yazı boyutunda da okunur kalır. Sisteminizde hareketi azaltma ayarı açıksa animasyon görmezsiniz.
       testing:
         title: Nasıl denetliyoruz?
-        text: Denetimler, site her yayımlanmadan önce kendiliğinden çalışır.
+        text: Denetimler sitenin her yayınında kendiliğinden çalışır.
         caption: Bu sitenin denetim yöntemleri
         head: ["Denetim", "Kapsamı", "Ortam"]
         rows:
-          - ["axe ile otomatik denetim", "her sayfa açık ve koyu temada, 320 ve 1366 CSS piksel genişlikte", "Chromium ve WebKit"]
-          - ["Klavye kullanımı", "odak sırası, görünür odak, Tab, Shift+Tab, Enter ve Escape ile menüler ve formlar", "Chromium ve WebKit"]
+          - ["axe ile otomatik denetim", "her sayfa açık temada 320, koyu temada 1366 CSS piksel genişlikte, seçilmiş sayfalar bunun tersiyle de", "Chromium ve WebKit"]
+          - ["Klavye kullanımı", "odak sırası, görünür odak, Tab, Shift+Tab, Enter ve Escape ile menüler", "Chromium ve WebKit"]
           - ["Küçük ekranlar", "320 CSS pikselden itibaren yatay kaydırma olmadan görünüm, ayrıca yatay telefon, tablet ve masaüstü", "Chromium ve WebKit"]
           - ["Büyütülmüş metin", "yüzde 200 yazı boyutunda okunabilirlik ve kullanım", "Chromium ve WebKit"]
           - ["Azaltılmış hareket", "sistem ayarı açıkken geçiş ve animasyon olmaması", "Chromium ve WebKit"]
@@ -158,7 +158,7 @@ translations:
         md: |
           - Site henüz günlük hayatta ekran okuyucu, sesli komut ya da anahtar erişimi gibi yardımcı teknolojiler kullanan kişilerle denenmedi.
           - Denetimler masaüstü bilgisayarlardaki tarayıcı motorlarında çalışır. Gerçek iOS ve Android cihazlarda henüz denetim yapmadık.
-          - Bağlantı verilen belgeler ve başka sağlayıcıların siteleri bu beyanın dışındadır. Portföy şirketlerimizin siteleri de bu kapsamın dışında kalır.
+          - Bağlantı verilen belgeler ve başka sağlayıcıların siteleri bu beyanın dışındadır. Ürünlerimizin siteleri de bu kapsamın dışında kalır.
 
           Bu eksikleri kapatmak için çalışıyoruz. Yeni sonuçlar çıktığında bu beyanı güncelleriz.
       feedback:
@@ -167,7 +167,7 @@ translations:
           Bir engelle mi karşılaştınız ya da bir içeriğe başka bir biçimde mi ihtiyacınız var? Her bildirimi memnuniyetle karşılarız.
 
           - Herkese açık bildirim için sorunu [bu sitenin deposunda bir kayıt (issue) açarak]({{issues}}) anlatın. Lütfen orada kişisel bilgi paylaşmayın.
-          - Gizli bildirim için [{{email}}](mailto:{{email}}) adresine yazın.
+          - Gizli bildirim için [künyedeki](/~page/impressum) adrese posta ile yazın.
 
           Bildiriminizin geldiğini onaylarız. İki hafta içinde size bir yanıt ya da bir zaman planı göndeririz.
       enforcement:
@@ -179,4 +179,4 @@ translations:
       date:
         title: Bu beyanın hazırlanması
         md: |
-          Bu beyan 1 Aralık 2026'da hazırlandı. Beyan, kendi değerlendirmemize ve yukarıda anlatılan otomatik denetimlere dayanır. Bu sürüm bir taslaktır ve şu anda hukuki incelemededir.
+          Bu beyan 1 Aralık 2026'da hazırlandı. Beyan, kendi değerlendirmemize ve yukarıda anlatılan otomatik denetimlere dayanır. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.

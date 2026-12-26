@@ -8,6 +8,7 @@ import { fillTokens } from '../src/loaders/yaml-records.mjs';
 import { COLLECTIONS, allRoutes, validate } from '../src/lib/site-data.mjs';
 import { PAGE_REGISTRY, LOCALE_CODES } from '../src/lib/registry.mjs';
 import { loadRegistry } from '../src/lib/image-registry.mjs';
+import { withoutDemo } from '../src/lib/demo.mjs';
 
 const root = process.cwd();
 const problems = [];
@@ -126,8 +127,10 @@ for (const [collection, list] of Object.entries(records)) {
 }
 
 try {
-  validate(records);
-  const routes = allRoutes(records);
+  // Routes as the site builds them: demo records unpublished, demo sections dropped (src/lib/demo.mjs).
+  const shipped = Object.fromEntries(Object.entries(records).map(([c, list]) => [c, list.map(withoutDemo)]));
+  validate(shipped);
+  const routes = allRoutes(shipped);
   for (const id of Object.keys(PAGE_REGISTRY)) if (!records.pages.find((p) => p.id === id)) problems.push(`pages/${id}.yaml is missing`);
   if (!problems.length) console.log(`OK: ${routes.length} routes, ${Object.values(records).flat().length} records`);
 } catch (e) {

@@ -1,6 +1,8 @@
 id: presentations
 type: page
 owner: investor-relations
+# Invented holding content (sample text). It is not published until the owner gives real facts.
+demo: true
 image: head-presentations
 sections:
   - { id: decks, type: collection, source: reports, kinds: [presentation], layout: grid }

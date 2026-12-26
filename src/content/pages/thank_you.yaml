@@ -1,6 +1,9 @@
 id: thank_you
 type: page
 owner: holding-team
+# The forms send nothing until an endpoint is set, and no page shows a form today. The promises below
+# (reply times) are not confirmed by the owner, so the page stays out until then.
+demo: true
 sections:
   - { id: next-steps, type: prose }
   - id: onward

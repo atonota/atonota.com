@@ -9,7 +9,8 @@ export const GET: APIRoute = () => {
   expires.setUTCHours(0, 0, 0, 0);
   const body = [
     `Contact: ${site.siteRepoUrl}/security/advisories/new`,
-    `Contact: mailto:${company.contact_channels.email}`,
+    // A mail contact only once the owner has given an address (an empty mailto: is invalid).
+    ...(company.contact_channels.email ? [`Contact: mailto:${company.contact_channels.email}`] : []),
     `Expires: ${expires.toISOString()}`,
     'Preferred-Languages: de, en, tr',
     `Canonical: ${SITE_URL}${SITE_BASE}/.well-known/security.txt`,

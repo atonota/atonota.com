@@ -6,6 +6,8 @@ import folderIndex from './src/integrations/folder-index.mjs';
 import bulunabilirlik from 'bulunabilirlik';
 import findability from './bulunabilirlik.config.mjs';
 import denyGuard from './src/integrations/deny-guard.mjs';
+import demoGuard from './src/integrations/demo-guard.mjs';
+import pruneImages from './src/integrations/prune-images.mjs';
 import { assetFileNames } from './src/lib/asset-names.mjs';
 
 // Production: the custom domain https://atonota.com at the root (SITE_BASE ""), served by GitHub Pages.
@@ -25,8 +27,9 @@ export default defineConfig({
   // Order matters: the sitemap is written from the built pages, and llms-full.txt reads the sitemap.
   // bulunabilirlik reads the finished pages (after the folder copies) and writes robots.txt, ai.txt,
   // llms.txt, llms-full.txt, the Markdown twins, the sitemap, tdmrep.json and the IndexNow key file
-  // (settings: bulunabilirlik.config.mjs). The white label guard then scans those files too.
-  integrations: [folderIndex(), bulunabilirlik(findability), denyGuard()],
+  // (settings: bulunabilirlik.config.mjs). The white label guard and the demo guard then scan those
+  // files too. Unused photo files are removed first, so no later step and no visitor sees them.
+  integrations: [pruneImages(), folderIndex(), bulunabilirlik(findability), denyGuard(), demoGuard()],
   // Photographs: AVIF and WebP with a JPEG fallback (src/components/Photo.astro picks the widths).
   // Qualities are set per format, because the same number means different things in each encoder.
   image: {

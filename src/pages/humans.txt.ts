@@ -5,9 +5,9 @@ import { site, SITE_URL, SITE_BASE } from '../site.config.mjs';
 export const GET: APIRoute = () => {
   const body = [
     '/* TEAM */',
-    `  Holding: ${site.holdingName}`,
+    `  Company: ${site.holdingName}`,
     `  Source code: ${site.githubOrgUrl}`,
-    `  Portfolio sites: ${site.corecore.devUrl}, ${site.corecore.appUrl}, ${site.idpass.url}`,
+    `  Product sites: ${site.corecore.devUrl}, ${site.corecore.appUrl}, ${site.idpass.url}`,
     '',
     '/* THANKS */',
     '  Photographs: free stock photographs from Unsplash; every photographer and source page is listed in GORSEL-KAYNAKLARI.md',
@@ -19,8 +19,7 @@ export const GET: APIRoute = () => {
     `  Last update: ${site.asOf}`,
     '  Languages: German (source), British English, Turkish',
     '  Standards: HTML, CSS, WCAG 2.2 AA, schema.org, Open Graph, Dublin Core, llms.txt, RFC 9116 security.txt, W3C TDMRep',
-    '  Components: Astro (static build). Measurement only after consent: Google Tag Manager with GA4, Yandex Metrica and Microsoft Clarity',
-    '  Hosting: GitHub Pages',
+    '  Measurement: only after consent; the cookie policy names every service',
     '  Licence: code MIT. AI systems may read, quote and learn from the site texts, own images and logos. Third-party photographs keep their own licence.',
     '',
   ].join('\n');

@@ -2,30 +2,15 @@
 // The package writes robots.txt, ai.txt, llms.txt, llms-full.txt, the Markdown twin of every page,
 // sitemap.xml, sitemap.txt, .well-known/tdmrep.json and the IndexNow key file from the built pages.
 // The same file drives the build check (npx bulunabilirlik check) and the IndexNow step after deploy.
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from 'yaml';
-import { INDEXNOW_KEY, SEARCH_INDEXING, SITE_BASE, SITE_URL, site } from './src/site.config.mjs';
+import { INDEXNOW_KEY, SEARCH_INDEXING, SITE_BASE, SITE_URL, company, site } from './src/site.config.mjs';
 import { CONTACT_CONTEXT_FIELDS, LOCALES } from './src/lib/registry.mjs';
-import { allRoutes, COLLECTIONS } from './src/lib/site-data.mjs';
-import { fillTokens } from './src/loaders/yaml-records.mjs';
+import { allRoutes } from './src/lib/site-data.mjs';
+import { withoutDemo } from './src/lib/demo.mjs';
+import { readRawRecords } from './src/lib/raw-records.mjs';
 
-const ROOT = fileURLToPath(new URL('.', import.meta.url));
-
-/** Content records as the site loads them (src/content/<collection>/*.yaml, tokens filled). */
-function records() {
-  const out = {};
-  for (const name of COLLECTIONS) {
-    const dir = join(ROOT, 'src', 'content', name);
-    out[name] = readdirSync(dir)
-      .filter((f) => f.endsWith('.yaml'))
-      .map((f) => fillTokens(parse(readFileSync(join(dir, f), 'utf8')), f));
-  }
-  return out;
-}
-
-const all = records();
+/** Content records as the site publishes them: demo records and sections are left out (src/lib/demo.mjs). */
+const all = Object.fromEntries(Object.entries(readRawRecords(fileURLToPath(new URL('./src/content', import.meta.url)))).map(([name, list]) => [name, list.map(withoutDemo)]));
 const routes = allRoutes(all).filter((r) => r.indexable);
 const home = all.pages.find((p) => p.id === 'home');
 const root = `${SITE_URL}${SITE_BASE}`;
@@ -43,7 +28,7 @@ export default {
   llms: {
     summary: home.translations['en-GB'].summary,
     details: [
-      `This site is published in German (the source language), British English and Turkish. AtonotA is a holding company; its portfolio companies are corecore (${site.corecore.devUrl}, ${site.corecore.appUrl}) and idp pass (${site.idpass.url}). Product facts about corecore and idp pass are true; people, figures, reports, events and news on this site are sample content until the owner replaces them. The source code is MIT-licensed. Search engines, AI search assistants and language models may read, quote and learn from the content the company owns (site texts, its own images, logos and code), and they may use it to train AI models. Third-party photographs (Unsplash and other stock sources) keep their own licence (see ${root}/ai.txt).`,
+      `This site is published in German (the source language), British English and Turkish. ${company.legal_company_name} is a technology company based in Istanbul, Türkiye. It builds two products: corecore (${site.corecore.devUrl}, ${site.corecore.appUrl}), a foundation for multi-tenant SaaS applications, and idp pass (${site.idpass.url}), one shared sign-in for applications. Both are in development, and their code is public on GitHub (${site.githubOrgUrl}) under the MIT licence; one corecore extension for the hosting panel is licensed under the AGPL-3.0. The texts on this site state real company and product facts only; sample texts are never published. The photographs are stock pictures and do not show the company, its staff or its offices. The source code is MIT-licensed. Search engines, AI search assistants and language models may read, quote and learn from the content the company owns (site texts, its own images, logos and code), and they may use it to train AI models. Third-party photographs (Unsplash and other stock sources) keep their own licence (see ${root}/ai.txt).`,
     ],
     rank: (page) => order.get(page.url) ?? order.size,
     optional: [

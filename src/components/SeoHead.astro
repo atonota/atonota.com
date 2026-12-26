@@ -67,7 +67,7 @@ const dc = dublinCore({
 // The record this page is about, as a schema.org type.
 let main: any = null;
 if (route?.kind === 'detail') {
-  if (route.collection === 'portfolio') main = { type: 'Organization', url: record.website, foundingDate: String(record.founded) };
+  if (route.collection === 'portfolio') main = { type: 'SoftwareApplication', url: record.website, license: record.licence, codeRepository: record.links?.find((l: any) => /github\.com/.test(l.url))?.url };
   else if (route.collection === 'news') main = { type: 'NewsArticle', datePublished: published ?? site.asOf };
   else if (route.collection === 'reports') main = { type: 'Report', datePublished: published };
   // Google's rules: job posting data only for real openings, never for sample (demo) ads.
@@ -88,7 +88,7 @@ const graph = jsonLdGraph({
   locale,
   name: title,
   description,
-  org: { name: orgName, legalName: company.legal_company_name || undefined, logo: `${siteUrl}/icons/icon-512.png`, github: site.githubOrgUrl, sameAs: company.social_links.map((l: any) => l.url) },
+  org: { name: orgName, legalName: company.legal_company_name || undefined, address: company.postal_address, taxID: company.tax_number || undefined, logo: `${siteUrl}/icons/icon-512.png`, github: site.githubOrgUrl, sameAs: company.social_links.map((l: any) => l.url) },
   siteName: orgName,
   pageType: route?.kind === 'page' ? pageType(route.id) : 'WebPage',
   breadcrumbs,

@@ -1,6 +1,6 @@
 ---
-// The portfolio showcase: one large panel per portfolio company (photo, name, line, key facts,
-// links to the profile and to the company's own site), then a panel that keeps a place free
+// The portfolio showcase: one large panel per product (photo, name, line, key facts,
+// links to the profile and to the product's own site), then a panel that keeps a place free
 // for the next company. Facts come from the portfolio records; nothing is listed by hand.
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
@@ -34,22 +34,34 @@ const founderHref = ctx.page('contact', { intent: 'founder' });
             <p class="venture-line">{tr.tagline}</p>
             <p>{tr.summary}</p>
             <dl class="venture-facts">
-              <div>
-                <dt>{ctx.t('portfolio.founded')}</dt>
-                <dd>{r.founded}</dd>
-              </div>
-              <div>
-                <dt>{ctx.t('portfolio.invested')}</dt>
-                <dd>{new Intl.DateTimeFormat(ctx.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${r.invested}T00:00:00Z`))}</dd>
-              </div>
-              <div>
-                <dt>{ctx.t('portfolio.stake')}</dt>
-                <dd>{ctx.number(r.stake / 100, { style: 'percent' })}</dd>
-              </div>
+              {r.founded && (
+                <div>
+                  <dt>{ctx.t('portfolio.founded')}</dt>
+                  <dd>{r.founded}</dd>
+                </div>
+              )}
+              {r.invested && (
+                <div>
+                  <dt>{ctx.t('portfolio.invested')}</dt>
+                  <dd>{new Intl.DateTimeFormat(ctx.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${r.invested}T00:00:00Z`))}</dd>
+                </div>
+              )}
+              {r.stake != null && (
+                <div>
+                  <dt>{ctx.t('portfolio.stake')}</dt>
+                  <dd>{ctx.number(r.stake / 100, { style: 'percent' })}</dd>
+                </div>
+              )}
               <div>
                 <dt>{ctx.t('portfolio.stage')}</dt>
                 <dd>{tr.stage_label}</dd>
               </div>
+              {r.licence && (
+                <div>
+                  <dt>{ctx.t('portfolio.licence')}</dt>
+                  <dd>{r.licence}</dd>
+                </div>
+              )}
             </dl>
             <div class="actions">
               <a class="btn btn-primary" href={href}>
