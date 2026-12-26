@@ -67,6 +67,9 @@ const policy = ctx.page('cookies');
 <script is:inline>
   (function () {
     var KEY = 'atonota-consent';
+    // Raise this number when the services behind a category change: an older choice is asked again.
+    // Version 1 was stored before the site had any measurement.
+    var VERSION = 2;
     var box = document.querySelector('[data-consent]');
     var skip = document.querySelector('[data-consent-skip]');
     if (!box) return;
@@ -74,7 +77,7 @@ const policy = ctx.page('cookies');
     var read = function () {
       try {
         var v = JSON.parse(localStorage.getItem(KEY) || 'null');
-        return v && v.v === 1 ? v : null;
+        return v && v.v === VERSION ? v : null;
       } catch (e) {
         return null;
       }
@@ -115,7 +118,7 @@ const policy = ctx.page('cookies');
       setTimeout(done, ms + 20);
     };
     var save = function (analytics, marketing) {
-      state = { v: 1, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10) };
+      state = { v: VERSION, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10) };
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       publish(state);
       var opener = document.querySelector('button[data-consent-open]');

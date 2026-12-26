@@ -4,7 +4,7 @@ export { ALL_PAGES as PAGES, SAMPLE_PAGES, ROUTES, RECORDS, rel, localeOfPath, p
 
 /** The stored consent choice that ordinary tests start with, so the banner does not cover pages. */
 export const CONSENT_KEY = 'atonota-consent';
-export const CONSENT_PRESET = { v: 1, analytics: false, marketing: false, date: '2026-12-01' };
+export const CONSENT_PRESET = { v: 2, analytics: false, marketing: false, date: '2026-12-01' };
 
 /** Measurement hosts. Tests never reach them: gtm.js gets an empty stub, everything else is aborted. */
 export const TRACKER_HOSTS = [/(^|\.)googletagmanager\.com$/, /(^|\.)google-analytics\.com$/, /^mc\.yandex\.(ru|com)$/, /(^|\.)clarity\.ms$/, /^c\.bing\.com$/];

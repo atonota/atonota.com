@@ -116,7 +116,7 @@ test('settings show three categories; necessary is on and fixed; save stores the
   await banner(page).locator('label.switch', { has: page.locator('input[data-category="analytics"]') }).click();
   await banner(page).getByRole('button', { name: 'Auswahl speichern' }).click();
   await expect(banner(page)).toBeHidden();
-  expect(await stored(page)).toMatchObject({ v: 1, analytics: true, marketing: false, date: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
+  expect(await stored(page)).toMatchObject({ v: 2, analytics: true, marketing: false, date: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
   expect(await page.evaluate(() => (window as any).consent)).toMatchObject({ analytics: true, marketing: false, decided: true });
   expect(await page.evaluate(() => (window as any).events)).toEqual([expect.objectContaining({ analytics: true, marketing: false })]);
   // A reload keeps the choice: no banner.
@@ -133,7 +133,7 @@ test('reject all is stored; the footer button reopens the banner by keyboard and
   await openFresh(page, 'en-gb');
   await banner(page).getByRole('button', { name: 'Reject all' }).click();
   await expect(banner(page)).toBeHidden();
-  expect(await stored(page)).toMatchObject({ v: 1, analytics: false, marketing: false });
+  expect(await stored(page)).toMatchObject({ v: 2, analytics: false, marketing: false });
 
   await page.goto('en-gb/portfolio');
   await expect(banner(page)).toBeHidden();

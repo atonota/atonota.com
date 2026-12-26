@@ -43,6 +43,22 @@ test('undecided: no request off the site, no cookie, no tag manager, no dataLaye
   expect(await context.cookies()).toEqual([]);
 });
 
+test('a choice stored before measurement existed counts as undecided: the banner asks again and nothing loads', async ({ page, context }) => {
+  const requests = track(page);
+  // Version 1 was stored while the site had no measurement, so it cannot cover these services.
+  await page.addInitScript((key) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ v: 1, analytics: true, marketing: true, date: '2026-12-01' }));
+  }, CONSENT_KEY);
+  await page.goto('de');
+  await expect(page.locator('#consent')).toBeVisible();
+  expect(await page.evaluate(() => (window as any).consent)).toMatchObject({ analytics: false, marketing: false, decided: false });
+  await page.waitForTimeout(600);
+  expect(await gtmScripts(page)).toBe(0);
+  expect(await dataLayer(page)).toBeNull();
+  expect(offSite(requests)).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
+});
+
 test('rejected: no request off the site, no cookie and no tag manager on any page', async ({ page, context }) => {
   const requests = track(page);
   for (const path of PAGES.filter((_, i) => i % 9 === 0)) {
