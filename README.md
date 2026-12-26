@@ -1,8 +1,8 @@
 # atonota.com
 
-Bu depo AtonotA holdinginin sitesidir. AtonotA, corecore ve idp pass şirketlerine yatırım yapan holdingdir. Site Astro ile üretilir. Site GitHub Pages üzerinde `https://atonota.com` adresinde yayımlanır. Adres alan adının köküdür.
+Bu depo AtonotA Arge Teknolojileri A.Ş. şirketinin sitesidir. Şirket corecore ve idp pass ürünlerini geliştirir. Site Astro ile üretilir. Site GitHub Pages üzerinde `https://atonota.com` adresinde yayımlanır. Adres alan adının köküdür.
 
-Site bugün arama motorlarına kapalıdır. Her sayfada `noindex, nofollow` etiketi bulunur. Bunu `src/site.config.mjs` dosyasındaki `SEARCH_INDEXING` ayarı belirler. Ayrıntı `ICERIK.md` dosyasındadır.
+Site arama motorlarına ve yapay zekâ araçlarına açıktır. Bu, site sahibinin 26 Aralık 2026 Cumartesi günkü kararıdır. Bunu `src/site.config.mjs` dosyasındaki `SEARCH_INDEXING` ayarı belirler. Ayrıntı `ICERIK.md` dosyasındadır.
 
 ## Diller
 
@@ -26,14 +26,17 @@ Kök adres ziyaretçiyi Almanca ana sayfaya gönderir. GitHub Pages gerçek bir 
 8. Örnek içerik listesini üretin: `npm run demo:report`
 9. Fotoğraf kaynak listesini üretin: `npm run images:credits`
 10. Marka görselini ve simgeleri üretin: `npm run brand:images`
+11. Derlenmiş sitede örnek içerik adresi arayın: `npm run check:demo`
 
 Derleme iki denetimle başlar. İlk denetim içerik dosyalarını okur. İkinci denetim yasaklı adları arar. Yasaklı ad listesi depoda açık yazıyla durmaz. Depoda yalnız adların özetleri durur.
+
+Derleme iki denetimle de biter. Birinci denetim derlenmiş sitede yasaklı adları arar. İkinci denetim örnek içerik adreslerini arar. Bir sayfada, site haritasında ya da `llms` dosyalarında örnek içerik adresi varsa derleme durur.
 
 ## İçerik
 
 İçeriğin nasıl düzenleneceği `ICERIK.md` dosyasında yazılı.
 
-Sitedeki şirket, kişi, rakam ve haberlerin çoğu örnek içeriktir. Örnek öğeler `demo: true` işaretini taşır. `DEMO-ICERIK-LISTESI.md` dosyası bu öğeleri listeler.
+Sitede yalnız gerçek bilgi yayımlanır. Örnek içerik `demo: true` işaretini taşır. Site bu içeriği hiçbir dilde yayımlamaz. `DEMO-ICERIK-LISTESI.md` dosyası bu içerikleri listeler. Liste, site sahibinin gerçek bilgiyle dolduracağı işlerin listesidir.
 
 Sayfa metinleri üç dilde zengin bir dille yazıldı. Bu, site sahibinin 1 Aralık 2026 Salı günkü kararıdır. Yalın Türkçe kuralı bu sitenin sayfa metinlerine uygulanmaz. Bu kural `ICERIK.md` gibi site sahibine yazılan belgelerde sürer.
 

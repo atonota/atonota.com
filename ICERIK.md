@@ -6,13 +6,13 @@ Bu belge site sahibi için yazıldı. Belge, sitedeki metinleri nasıl değişti
 
 Her sayfa ve her kayıt tek bir dosyadır. Dosyalar `src/content` klasöründedir.
 
-- `pages` klasöründe sabit sayfalar durur. Ana sayfa, hakkımızda, yatırımcı ilişkileri, iletişim ve yasal sayfalar buradadır.
-- `portfolio` klasöründe portföy şirketleri durur. Bugün iki şirket var: corecore ve idp pass.
+- `pages` klasöründe sabit sayfalar durur. Ana sayfa, hakkımızda, iletişim ve yasal sayfalar buradadır.
+- `portfolio` klasöründe şirketin ürünleri durur. Bugün iki ürün var: corecore ve idp pass.
 - `news` klasöründe haberler ve basın bültenleri durur.
 - `reports` klasöründe raporlar ve sunumlar durur.
 - `jobs` klasöründe iş ilanları durur.
 
-Menü adları ve sayfa adresleri `src/lib/registry.mjs` dosyasındadır. Arayüz metinleri `src/i18n` klasöründeki üç dosyadadır. Holding adı, adresler ve şirket bilgileri `src/site.config.mjs` dosyasındadır.
+Menü adları ve sayfa adresleri `src/lib/registry.mjs` dosyasındadır. Arayüz metinleri `src/i18n` klasöründeki üç dosyadadır. Şirket adı, adresler ve şirket bilgileri `src/site.config.mjs` dosyasındadır.
 
 ## Bir dosyanın yapısı
 
@@ -26,22 +26,41 @@ Her dosyada üç dil bölümü vardır. Bölümlerin adları `de-DE`, `en-GB` ve
 
 Şirket adlarını dosyaya elle yazmayın. Onların yerine işaret yazın. Site bu işaretleri derlerken doldurur.
 
-- Holdingin adı için `{{holding}}` yazın.
-- Portföy şirketlerinin adları için `{{corecore}}` ve `{{idpass}}` yazın.
+- Şirketin kısa adı için `{{holding}}` yazın.
+- Ürünlerin adları için `{{corecore}}` ve `{{idpass}}` yazın.
 - E-posta ve telefon için `{{email}}`, `{{ir_email}}`, `{{press_email}}` ve `{{phone}}` yazın.
 - Şirketin resmî adı için `{{company}}`, adresi için `{{address}}` yazın.
+- Vergi dairesi için `{{tax_office}}`, vergi numarası için `{{tax_number}}` yazın.
 
 Bu işaretlerin değerleri `src/site.config.mjs` dosyasındadır. Bilinmeyen bir işaret yazarsanız derleme durur.
 
 ## Örnek içerik nasıl değiştirilir?
 
-Sitedeki birçok metin örnektir. Örnek metin uydurma şirketler, kişiler ve rakamlar içerir. Bu metinler `demo: true` işaretini taşır.
+Sitede yalnız gerçek bilgi yayımlanır. Bu, sizin 26 Aralık 2026 Cumartesi günkü kararınızdır.
 
-1. Listeyi üretin: `npm run demo:report`. Liste `DEMO-ICERIK-LISTESI.md` dosyasına yazılır. Listede taslak kayıtlar da vardır. Taslak kayıtlar sitede görünmez.
+Bazı dosyalarda hâlâ örnek metin var. Örnek metin uydurma kişiler, rakamlar, raporlar ve haberler içerir. Bu metinler `demo: true` işaretini taşır. Site bu metinleri yayımlamaz.
+
+- Kaydın başında `demo: true` yazıyorsa kayıt hiçbir dilde yayımlanmaz. Kayda menüde, alt bilgide, site haritasında ve `llms` dosyalarında da yer verilmez.
+- Bir bölümde `demo: true` yazıyorsa yalnız o bölüm sayfadan çıkar.
+- Derleme sonunda bir denetim çalışır. Denetim, örnek kayıtların adreslerini derlenmiş sitede arar. Adres bulunursa derleme durur.
+
+Örnek bir içeriği yayımlamak için şu adımları izleyin:
+
+1. Listeyi üretin: `npm run demo:report`. Liste `DEMO-ICERIK-LISTESI.md` dosyasına yazılır.
 2. Listedeki dosyayı açın.
 3. Örnek metni gerçek bilgiyle değiştirin. Bunu üç dilde de yapın.
 4. `demo: true` satırını silin.
 5. Siteyi derleyin ve kontrol edin: `npm run build && npm run preview`.
+
+Bugün şu sayfalar gizlidir:
+
+- yatırım yaklaşımı ve "Nasıl destekliyoruz" sayfası,
+- yönetim, kurumsal yönetim ve sorumluluk sayfaları,
+- yatırımcı ilişkileri, raporlar, finansal takvim, pay sahibi bilgileri ve sunumlar,
+- haberler, kariyer ve iş ortakları sayfaları,
+- çerez politikası ve teşekkür sayfası.
+
+Bütün haberler, raporlar ve iş ilanları da gizlidir.
 
 ## Fotoğraflar nasıl değiştirilir?
 
@@ -81,27 +100,23 @@ Yayından önce şunu yapın:
 
 Site `https://atonota.com` adresinde yayımlanır. Adres alan adının köküdür. `main` dalına yapılan her gönderim siteyi günceller. GitHub üzerindeki yayın akışı önce siteyi derler ve yayımlar. Testler aynı akışta ayrıca çalışır. Bu, sizin "önce yayın, sonra test" kuralınızdır.
 
-Site bugün arama motorlarına kapalıdır. Bunu `src/site.config.mjs` dosyasındaki tek bir ayar belirler. Ayarın adı `SEARCH_INDEXING` olur.
+Site arama motorlarına açıktır. Bütün şirket sitelerinin arama motorlarında ve yapay zekâ araçlarında bulunması gerekir. Bu, sizin 26 Aralık 2026 Cumartesi günkü kararınızdır. Bu karar 1 Aralık 2026 Salı günkü eski kararın yerine geçer.
 
-- Ayar `false` ise her sayfada `noindex, nofollow` etiketi bulunur. Bu etiket, sayfanın arama sonuçlarına girmesini engeller. Arama motoru sayfadaki bağlantıları da izlemez.
-- Ayar `true` ise bu etiket kalkar. Teşekkür sayfası ve bulunamayan sayfa yine arama sonuçlarına girmez. Yayın akışı her yayından sonra adresleri IndexNow ile Bing ve Yandex'e bildirir.
+Bunu `src/site.config.mjs` dosyasındaki tek bir ayar belirler. Ayarın adı `SEARCH_INDEXING` olur. Bugün ayarın değeri `true` olur.
+
+- Ayar `true` ise sayfalar arama sonuçlarına girebilir. Teşekkür sayfası ve bulunamayan sayfa yine arama sonuçlarına girmez.
+- Ayar `false` ise her sayfada `noindex, nofollow` etiketi bulunur. Bu etiket, sayfanın arama sonuçlarına girmesini engeller.
 
 `robots.txt` dosyası taramaya her iki durumda da izin verir. Arama motoru etiketi ancak sayfayı okursa görür.
 
-Siteyi arama motorlarına açmak için şu adımları izleyin:
+Yayın akışı her yayından sonra adresleri IndexNow ile Bing ve Yandex'e bildirir. IndexNow, arama motorlarına yeni adresleri haber veren bir hizmettir. Bildirim adımı derlenmiş klasörü görmez. Bu yüzden adım, yayından sonra canlı site haritasını okur. Site haritasının adresi `https://atonota.com/sitemap.xml` olur. Ayar `false` ise bildirim gönderilmez.
 
-1. `src/site.config.mjs` dosyasını açın.
-2. `SEARCH_INDEXING = false` satırını `SEARCH_INDEXING = true` yapın.
-3. `tests/scripts.test.mjs` dosyasında `the owner has not switched indexing on yet` satırını silin.
-4. Değişikliği `main` dalına gönderin.
+Şu bilgiler henüz eksiktir. Bu bilgiler gelince ilgili alanları doldurun:
 
-Yayından önce şu bilgileri de tamamlayın:
-
-1. Örnek içerikleri değiştirin ve `demo: true` satırlarını silin. `npm run demo:report` komutu kalan örnek içeriği listeler.
-2. `src/site.config.mjs` dosyasında `legal_company_name`, `registered_address` ve `registration_number` alanlarına gerçek bilgileri yazın. Bugün bu alanlarda "Muster" ile başlayan örnek değerler var. Sonra aynı bölümdeki `demo: true` satırını silin. Alt bilgideki telif satırı şirket adından ve yıldan oluşur.
-3. Aynı dosyada `contact_channels.form_endpoint` alanına formların gönderileceği adresi yazın.
-4. Gerekirse `social_links` listesine gerçek profil adreslerini ekleyin.
-5. Form adresi dolunca gizlilik bildirimindeki "Formlar" bölümünü güncelleyin. Bugün bu bölüm formların veri göndermediğini söylüyor.
+1. E-posta adresi ve telefon numarası. Alanlar `src/site.config.mjs` dosyasındaki `contact_channels` bölümündedir. Alan boşsa site o bilgiyi göstermez.
+2. Formların gönderileceği adres. Alanın adı `contact_channels.form_endpoint` olur. Adres boşsa hiçbir sayfada form görünmez.
+3. Ticaret sicili numarası, MERSİS numarası ve şirketi temsil eden kişiler.
+4. Kullanım koşullarında geçerli hukuk ve yetkili mahkeme. Bu bölüm bugün gizlidir.
 
 ## Arama motoru ve paylaşım bilgileri
 
@@ -109,7 +124,7 @@ Her sayfa arama motorları, sosyal ağlar ve yapay zekâ araçları için ek bil
 
 - Sayfa başlığı ve kısa açıklama her dilde ayrıdır.
 - Paylaşım görseli, sayfanın kendi fotoğrafından üretilir. Fotoğrafı olmayan sayfa marka görselini kullanır.
-- schema.org bilgisi sayfanın türünü anlatır. Örneğin portföy şirketi sayfası bir kuruluşu anlatır. Müşteri sözlerinden puan ya da yorum bilgisi üretilmez.
+- schema.org bilgisi sayfanın türünü anlatır. Örneğin ürün sayfası bir yazılımı anlatır. Müşteri sözlerinden puan ya da yorum bilgisi üretilmez.
 - Dublin Core bilgisi sayfanın başlığını, dilini, tarihini ve lisansını anlatır.
 - `llms.txt` dosyası yapay zekâ araçları için bütün sayfaları listeler. `llms-full.txt` dosyası bütün sayfaların metnini taşır.
 - Site haritası derlemeden sonra üretilir. Harita yalnız gerçekten var olan sayfaları listeler. Kayıtlı bir sayfa eksikse derleme durur.
@@ -169,9 +184,9 @@ Geniş ekranda üst bilgi, sayfa kayınca biraz yukarı kayar ve logo biraz kü�
 
 ## Formlar nasıl çalışır?
 
-Form gönderim adresi boşken formlar örnek modda çalışır. Bu modda form hiçbir veri göndermez. Ziyaretçi formu gönderince yalnız teşekkür sayfası açılır.
+Form gönderim adresi boşken hiçbir sayfada form görünmez. Bugün adres boştur. Bu yüzden iletişim sayfası posta adresini ve GitHub kanallarını gösterir.
 
-Gönderim adresini yazınca formlar bu adrese veri gönderir.
+Gönderim adresini yazınca formlar görünür. Formlar bu adrese veri gönderir. Form açılmadan önce teşekkür sayfasındaki metni gerçek bilgiyle doldurun. Sonra o sayfadaki `demo: true` satırını silin.
 
 ## Derleme ne üretir?
 
@@ -193,4 +208,4 @@ Bugün taslak içerik yoktur. Bütün kayıtlar üç dilde de yayındadır.
 
 ## Impressum
 
-Almanca yayın için Impressum sayfası gerekir. Sayfa `src/content/pages/impressum.yaml` dosyasındadır. Sayfadaki şirket bilgileri bugün yer tutucudur. Gerçek şirket bilgilerini yayından önce yazın.
+Künye sayfası `src/content/pages/impressum.yaml` dosyasındadır. Sayfa gerçek şirket bilgilerini gösterir. Bu bilgiler şirket adı, adres, vergi dairesi ve vergi numarasıdır. Bilgiler `src/site.config.mjs` dosyasındaki `company` bölümünden gelir. Adresteki posta kodu ikincil bir kaynaktan alındı.
