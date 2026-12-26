@@ -11,12 +11,14 @@ export function normalizeBase(value) {
 }
 
 /**
- * Search engine indexing switch (owner's decision, 1 December 2026). While it is false, every page
- * carries <meta name="robots"> and <meta name="googlebot"> with "noindex, nofollow"; robots.txt still
- * allows crawling so that crawlers can read those tags. Set it to true when the owner says so.
- * SEARCH_INDEXING=true in the environment turns it on for one build (used by the tests).
+ * Search engine indexing switch. The owner turned indexing on on 26 December 2026: every company site
+ * must be found by search engines and AI models. While it is true, only system pages (thank-you,
+ * redirects, 404) say "noindex"; every other page may be indexed. Demo content never ships
+ * (src/lib/demo.mjs), so only real content is indexed. The owner's earlier decision of
+ * 1 December 2026 kept the switch off. SEARCH_INDEXING=false in the environment turns it off for one
+ * build (used by the tests).
  */
-const INDEXING_SWITCH = false;
+const INDEXING_SWITCH = true;
 export const SEARCH_INDEXING = env.SEARCH_INDEXING ? env.SEARCH_INDEXING === 'true' : INDEXING_SWITCH;
 
 /**
@@ -55,26 +57,31 @@ export const site = {
   themeColor: { light: '#f5f7f6', dark: '#0a1613' },
 
   // Date this site's statements were last checked (ISO date).
-  asOf: '2026-12-01',
+  asOf: '2026-12-26',
 };
 
 /**
  * Company settings. The footer and the pages show a field only when it has a value.
- * The legal fields hold German placeholder ("Muster") values today: `demo: true` marks them,
- * and the demo report (npm run demo:report) lists them until the owner replaces them.
- * Register, tax and representative fields are left out on purpose (owner's decision, round 4).
+ * Real data from the owner (26 December 2026): legal name, address, tax office and tax number.
+ * The postal code of the address comes from a secondary source. "Başakşehir/İstanbul" is written with a comma,
+ * as on corecore.dev. E-mail, telephone, trade register,
+ * MERSİS number and representatives are not given yet: they stay empty and are not shown.
  */
 export const company = {
-  demo: true,
-  legal_company_name: 'AtonotA Holding AG',
-  registered_address: 'Musterstraße 1, 60311 Frankfurt am Main',
+  legal_company_name: 'AtonotA Arge Teknolojileri A.Ş.',
+  registered_address:
+    'Woop Point Hazır Ofis Hizmetleri A.Ş. Deposite Şubesi, İkitelli OSB Mah., Giyim Sanatkarları 1A Blok Sk., Giyim Sanatkarları Tic. Merkezi 1A Blok No:1 A-Blok 1B023, 34490 Başakşehir, İstanbul, Türkiye',
+  tax_office: 'Halkalı Vergi Dairesi',
+  tax_number: '5050332467',
+  // ISO 3166-1 country code of the registered address (structured data).
+  country: 'TR',
   social_links: [{ platform: 'GitHub', url: githubOrgUrl }],
   contact_channels: {
-    // The forms post here once it is set; while it is empty they never send data.
+    // The contact form is shown only once this endpoint is set; until then no page carries a form.
     form_endpoint: '',
-    email: 'kontakt@example.com',
-    investor_email: 'ir@example.com',
-    press_email: 'presse@example.com',
-    phone: '+49 69 1234567',
+    email: '',
+    investor_email: '',
+    press_email: '',
+    phone: '',
   },
 };

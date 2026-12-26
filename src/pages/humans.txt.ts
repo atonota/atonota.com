@@ -5,9 +5,9 @@ import { site, SITE_URL, SITE_BASE } from '../site.config.mjs';
 export const GET: APIRoute = () => {
   const body = [
     '/* TEAM */',
-    `  Holding: ${site.holdingName}`,
+    `  Company: ${site.holdingName}`,
     `  Source code: ${site.githubOrgUrl}`,
-    `  Portfolio sites: ${site.corecore.devUrl}, ${site.corecore.appUrl}, ${site.idpass.url}`,
+    `  Product sites: ${site.corecore.devUrl}, ${site.corecore.appUrl}, ${site.idpass.url}`,
     '',
     '/* THANKS */',
     '  Photographs: free stock photographs from Unsplash; every photographer and source page is listed in GORSEL-KAYNAKLARI.md',

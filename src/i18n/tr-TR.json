@@ -23,12 +23,12 @@
     "primaryAction": "Bize ulaşın"
   },
   "footer": {
-    "holding": "Holding",
+    "holding": "AtonotA",
     "investors": "Yatırımcılar",
     "company": "Şirket",
-    "portfolioSites": "Portföy siteleri",
+    "portfolioSites": "Ürün siteleri",
     "cookieSettings": "Çerez ayarları",
-    "summary": "Açık Avrupa kurumsal yazılımı için bağımsız holding. Sabırlı sermaye, yaşayan ortaklık.",
+    "summary": "İstanbul'da kurulu bir teknoloji şirketiyiz. SaaS uygulamaları için corecore'u, giriş için idp pass'i geliştiririz.",
     "licence": "Kaynak kodu MIT lisanslıdır.",
     "aiUse": "Yapay zekâ sistemleri bu sitenin metinlerini okuyabilir, alıntılayabilir ve onlardan öğrenebilir.",
     "checked": "Bilgiler {date} tarihine göredir.",
@@ -81,7 +81,8 @@
     "founded": "Kuruluş",
     "invested": "Yatırım tarihi",
     "stake": "AtonotA payı",
-    "stage": "Aşama",
+    "stage": "Durum",
+    "licence": "Lisans",
     "hq": "Merkez",
     "profile": "{name} profili",
     "visit": "{host} sitesine gidin",
@@ -90,12 +91,12 @@
     "allocationText": "AtonotA'nın {name} için taahhüdü böyle dağılıyor.",
     "quoteLabel": "{name} yönetiminden",
     "milestones": "Kilometre taşları",
-    "thesis": "Neden yatırım yaptık",
+    "thesis": "Kısaca",
     "links": "Siteler ve kaynak kodu",
     "news": "{name} ile ilgili haberler",
-    "ctaTitle": "{name} ile çalış",
-    "ctaText": "İş ortaklığı, pilot proje ya da yatırımla ilgili sorularınız için sizi doğru kişiyle buluşturalım.",
-    "ctaButton": "Talep gönder"
+    "ctaTitle": "{name} hakkında sorunuz mu var?",
+    "ctaText": "İletişim sayfasında adresimiz ve GitHub'daki açık kanallar yazılıdır.",
+    "ctaButton": "İletişim sayfasına gidin"
   },
   "report": {
     "pages": {
@@ -137,7 +138,7 @@
   "detail": {
     "aside": "Ek bilgiler",
     "back": {
-      "portfolio": "Portföye dön",
+      "portfolio": "Bütün ürünler",
       "news": "Tüm haberler",
       "reports": "Tüm raporlar",
       "jobs": "Tüm açık pozisyonlar"

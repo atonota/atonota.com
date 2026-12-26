@@ -1,6 +1,8 @@
 id: reports
 type: page
 owner: investor-relations
+# Invented holding content (sample text). It is not published until the owner gives real facts.
+demo: true
 image: head-reports
 sections:
   - { id: library, type: collection, source: reports, kinds: [annual, interim, esg], filters: true, layout: grid }

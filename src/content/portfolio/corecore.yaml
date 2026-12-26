@@ -1,93 +1,58 @@
 id: corecore
 type: portfolio_company
-owner: portfolio-team
+owner: product-team
 order: 1
-demo: true
+# Real product facts, checked on 26 December 2026 against the public repository and corecore.dev.
 image: portfolio-corecore
 website: "{{corecore_dev}}"
-founded: 2025
-invested: 2025-03-14
-stake: 62
-ceo: { name: Selim Aydemir, photo: portrait-selim-aydemir }
+licence: MIT
 links:
   - { id: link-dev, url: "{{corecore_dev}}" }
   - { id: link-app, url: "{{corecore_app}}" }
   - { id: link-repo, url: "{{corecore_repo}}" }
-figures:
-  - { id: fig-commitment, value: 14.5, unit: eur_m }
-  - { id: fig-stake, value: 62, unit: percent }
-  - { id: fig-people, value: 41 }
-  - { id: fig-founded, value: 2025, unit: year }
-allocation:
-  - { id: alloc-product, value: 45 }
-  - { id: alloc-team, value: 35 }
-  - { id: alloc-markets, value: 20 }
-milestones:
-  - { id: ms-founding, date: "2025-01" }
-  - { id: ms-investment, date: "2025-03" }
-  - { id: ms-open, date: "2025-11" }
-  - { id: ms-hrms, date: "2026-04" }
-  - { id: ms-idpass, date: "2026-11" }
 translations:
   de-DE:
     status: published
     title: corecore
     slug: corecore
-    summary: Ein offenes SaaS-SDK mit Headless Panel auf einem bewährten Anwendungs-Framework. Jeder Mandant erhält eine eigene Site und Datenbank. MIT-lizenziert, im Aufbau, noch nicht live.
-    tagline: Das Fundament, auf dem Geschäftssoftware stehen kann
-    sector: Unternehmenssoftware
-    stage_label: Im Aufbau, noch nicht live
-    hq: Frankfurt am Main
+    summary: Eine offene Grundlage für SaaS-Anwendungen mit vielen Mandanten. Jedes Unternehmen erhält eine eigene Site und eine eigene Datenbank. Der Code ist öffentlich und MIT-lizenziert.
+    tagline: Die gemeinsame Grundlage für SaaS-Anwendungen
+    sector: SaaS-Plattform
+    stage_label: In Entwicklung, Registrierung und Zahlung noch nicht geöffnet
     body: |
-      Am Anfang stand ein Ärgernis, das jede Softwarefirma kennt. Wer ein Produkt für Unternehmen baut, verbringt die ersten Monate mit Dingen, die niemand bestellt hat: Anmeldung, Rechte, Mandantentrennung, Rechnungen, Druckansichten. Erst wenn dieser Keller gegossen ist, darf das eigentliche Haus wachsen. Selim Aydemir und sein Gründungsteam haben diesen Keller zu oft gebaut, um ihn noch einmal von Hand zu mauern.
+      ## Was {{corecore}} ist
 
-      ### Was {{corecore}} baut
+      {{corecore}} ist eine gemeinsame Grundlage für SaaS-Anwendungen. SaaS bedeutet Software als Dienst: Unternehmen nutzen eine Anwendung über das Internet, statt sie selbst zu installieren. Viele Unternehmen arbeiten dabei in derselben Anwendung. Jedes dieser Unternehmen heißt Mandant.
 
-      {{corecore}} ist ein offenes SaaS-SDK, ein Werkzeugkasten, mit dem Entwicklerinnen und Entwickler eigene Geschäftssoftware bauen. Das Backend ruht auf einem bewährten Anwendungs-Framework. Jeder Mandant erhält eine eigene Instanz mit eigener Datenbank, sodass die Daten zweier Kunden nie im selben Topf liegen. Eine Mandanten- und Instanzverwaltung kümmert sich um Instanzen, Tarife und Rechnungen, die Server stehen in Rechenzentren in Deutschland (EU). Darüber liegt ein vollständig headless gebautes Panel. Es spricht nur über die API mit dem Backend und setzt Listen und Formulare aus den Metadaten der Datentypen zusammen.
+      Bei {{corecore}} erhält jeder Mandant eine eigene Site und eine eigene Datenbank. Die Daten zweier Unternehmen liegen also nie in derselben Datenbank. {{corecore}} baut auf einem bewährten Open-Source-Anwendungsframework auf.
 
-      Angemeldet wird über OIDC. Voreingestellt ist {{idpass}}, doch jeder andere OIDC-Anbieter lässt sich anschließen. Ein KI-Assistent schlägt Aktionen vor und handelt erst, wenn ein Mensch zustimmt, und jede Aktion landet im Protokoll. Die erste Anwendung auf diesem Fundament ist HRMS TR, eine Personalsoftware für die Türkei, die gerade entsteht. Der eigene Code steht unter der MIT-Lizenz und ist für alle lesbar.
+      ## Was {{corecore}} mitbringt
 
-      ### Wofür das Kapital von {{holding}} arbeitet
+      - Einrichtung von Mandanten und Trennung ihrer Daten
+      - Mitgliedschaften und Berechtigungen
+      - Anmeldung über OpenID Connect (OIDC), einen offenen Standard
+      - Abonnements und Datensicherung
+      - einen KI-Assistenten, der erst nach der Zustimmung eines Menschen handelt
 
-      {{holding}} hat sich im März 2025 mit 62 Prozent beteiligt und 14,5 Mio. Euro zugesagt. Rund 45 Prozent fließen in das Produkt, also in Plattformkern, Panel und die erste Anwendung. 35 Prozent tragen das Team, 20 Prozent ebnen den Weg in die ersten Märkte. Eine Frist für den Ausstieg steht in keinem Vertrag.
+      ## Wie {{corecore}} und {{idpass}} zusammenarbeiten
 
-      Und weil Offenheit beim eigenen Stand beginnt: {{corecore}} ist noch nicht live. Es gibt weder Registrierung noch Zahlung. Wer heute vorbeischaut, findet offenen Code, eine wachsende Dokumentation und ein Team, das lieber ein Jahr länger am Fundament arbeitet, als ein Haus auf Sand zu verkaufen.
+      {{idpass}} prüft, wer sich anmeldet. {{corecore}} prüft danach, in welchem Unternehmen diese Person Mitglied ist und was sie dort tun darf. Eine Person sieht deshalb nie die Daten eines Unternehmens, dessen Mitglied sie nicht ist.
+
+      ## Stand
+
+      {{corecore}} ist in Entwicklung. Registrierung und Zahlung sind noch nicht geöffnet. Den aktuellen Stand jeder Funktion zeigt [{{corecore_dev}}]({{corecore_dev}}).
+
+      ## Offener Code
+
+      Der Code liegt öffentlich auf GitHub: [{{corecore_repo}}]({{corecore_repo}}). Er steht unter der MIT-Lizenz. Eine Erweiterung für das Hosting-Panel steht unter der AGPL-3.0.
     thesis:
-      - title: Ein Fundament, das jeder prüfen darf
-        text: Der eigene Code steht unter der MIT-Lizenz. Einkauf, Prüfung und Entwicklung können jede Zeile lesen, bevor sie sich festlegen, und genau das schafft Vertrauen.
-      - title: Trennung als Bauprinzip
-        text: Jeder Mandant bekommt eine eigene Instanz und eine eigene Datenbank. Datensparsamkeit und DSGVO stehen damit im Grundriss, nicht in einer Fußnote.
-      - title: Der Mensch behält das letzte Wort
-        text: Der KI-Assistent schlägt vor, ein Mensch entscheidet, das Protokoll erinnert sich. So wird künstliche Intelligenz zum Werkzeug und nicht zum Risiko.
+      - title: Eine Datenbank je Unternehmen
+        text: Jeder Mandant erhält eine eigene Site und eine eigene Datenbank.
+      - title: Offener Code
+        text: Der Code ist öffentlich auf GitHub und steht unter der MIT-Lizenz.
+      - title: Der Mensch entscheidet
+        text: Der KI-Assistent schlägt vor. Er handelt erst, wenn ein Mensch zustimmt.
     texts:
-      fig-commitment: { title: "von {{holding}} zugesagt" }
-      fig-stake: { title: "Anteil von {{holding}}" }
-      fig-people: { title: Menschen im Team }
-      fig-founded: { title: Gründungsjahr }
-      alloc-product:
-        title: Produkt
-        text: Plattformkern, Headless Panel und die erste Anwendung HRMS TR
-      alloc-team:
-        title: Team
-        text: Entwicklung, Sicherheit und Betrieb in Frankfurt und Istanbul
-      alloc-markets:
-        title: Märkte
-        text: Dokumentation, Partnernetz und der Weg zu den ersten Kunden
-      ms-founding:
-        title: Gründung
-        text: Ein kleines Team beschließt, den Unterbau für Geschäftssoftware ein einziges Mal richtig zu bauen, offen und auf einem bewährten Anwendungs-Framework.
-      ms-investment:
-        title: Beteiligung von {{holding}}
-        text: "{{holding}} übernimmt 62 Prozent und sagt 14,5 Mio. Euro zu. Es ist die erste Beteiligung der Holding."
-      ms-open:
-        title: Der Code wird offen
-        text: Das SDK erscheint unter der MIT-Lizenz. Jede Zeile lässt sich lesen, ändern und weitergeben.
-      ms-hrms:
-        title: Arbeit an HRMS TR beginnt
-        text: Die erste Anwendung auf {{corecore}} nimmt Gestalt an, eine Personalsoftware für die Türkei auf Basis eines offenen HRMS.
-      ms-idpass:
-        title: Schwester für die Anmeldung
-        text: "{{holding}} beteiligt sich an {{idpass}}, der voreingestellten Anmeldung von {{corecore}}. Was das eine baut, schützt das andere."
       link-dev:
         title: corecore.dev
         text: Produkt, Architektur und Dokumentation für Entwicklerinnen und Entwickler.
@@ -96,69 +61,49 @@ translations:
         text: Die Seite für Unternehmen, die mit {{corecore}} arbeiten wollen.
       link-repo:
         title: GitHub
-        text: Der offene Quellcode unter MIT-Lizenz, mit Fehlerberichten und Diskussionen.
-      quote:
-        quote: Wir gießen den Keller, den niemand sieht und auf den sich alle verlassen. Wenn uns das gelingt, spricht keiner über {{corecore}}, sondern über die Software, die darauf steht.
-        role: CEO, {{corecore}}
+        text: Der offene Quellcode unter der MIT-Lizenz.
   en-GB:
     status: published
     title: corecore
     slug: corecore
-    summary: An open SaaS SDK with a headless panel, built on a proven application framework. Every tenant gets its own site and database. MIT-licensed, in development, not yet live.
-    tagline: The foundation business software can stand on
-    sector: Business software
-    stage_label: In development, not yet live
-    hq: Frankfurt am Main
+    summary: An open foundation for multi-tenant SaaS applications. Every company gets its own site and its own database. The code is public and MIT-licensed.
+    tagline: The shared foundation for SaaS applications
+    sector: SaaS platform
+    stage_label: In development, sign-up and payment not open yet
     body: |
-      It began with an irritation every software company knows. Build a product for businesses and you spend your first months on things nobody ordered: sign-in, permissions, tenant separation, invoices, print layouts. Only once that basement is poured can the house itself rise. Selim Aydemir and his founding team had poured it too many times to lay the bricks by hand once more.
+      ## What {{corecore}} is
 
-      ### What {{corecore}} builds
+      {{corecore}} is a shared foundation for SaaS applications. SaaS means software as a service: companies use an application over the internet instead of installing it themselves. Many companies work in the same application. Each of these companies is called a tenant.
 
-      {{corecore}} is an open SaaS SDK, a toolkit with which developers build business software of their own. The backend rests on a proven application framework. Every tenant receives its own instance with its own database, so two customers' data never share a drawer. A tenant and site management layer looks after sites, plans and invoices, and the servers are hosted in data centres in Germany (EU). Above all this sits a fully headless panel. It speaks to the backend only through the API and assembles lists and forms from the metadata of each data type.
+      With {{corecore}}, every tenant gets its own site and its own database. The data of two companies is therefore never kept in the same database. {{corecore}} is built on a proven open-source application framework.
 
-      Sign-in uses OIDC. {{idpass}} is the default, yet any other OIDC provider can be plugged in. An AI assistant proposes actions and acts only once a person approves, and every action is written to the log. The first application on this foundation is HRMS TR, HR software for Türkiye, now taking shape. The company's own code is released under the MIT licence and open for anyone to read.
+      ## What {{corecore}} brings
 
-      ### What {{holding}}'s capital pays for
+      - setting up tenants and keeping their data apart
+      - memberships and permissions
+      - sign-in through OpenID Connect (OIDC), an open standard
+      - subscriptions and backups
+      - an AI assistant that acts only after a person agrees
 
-      {{holding}} took a 62 per cent stake in March 2025 and committed €14.5 million. Around 45 per cent goes into the product: the platform core, the panel and the first application. 35 per cent funds the team, 20 per cent clears the path into the first markets. No contract names an exit date.
+      ## How {{corecore}} and {{idpass}} work together
 
-      Openness begins with honesty about our own progress, so let us say it plainly: {{corecore}} is not yet live. There is no sign-up and no payment. Visit today and you will find open code, growing documentation and a team that would rather spend another year on the foundation than sell a house built on sand.
+      {{idpass}} checks who is signing in. {{corecore}} then checks which company the person belongs to and what they may do there. A person therefore never sees the data of a company they are not a member of.
+
+      ## Status
+
+      {{corecore}} is in development. Sign-up and payment are not open yet. [{{corecore_dev}}]({{corecore_dev}}) shows the current status of each capability.
+
+      ## Open code
+
+      The code is public on GitHub: [{{corecore_repo}}]({{corecore_repo}}). It is licensed under the MIT licence. One extension for the hosting panel is licensed under the AGPL-3.0.
     thesis:
-      - title: A foundation anyone may inspect
-        text: The company's own code is MIT-licensed. Buyers, auditors and developers can read every line before they commit, and that is precisely what earns trust.
-      - title: Separation as a design principle
-        text: Each tenant gets its own instance and its own database. Data minimisation and GDPR are drawn into the floor plan, not tucked into a footnote.
-      - title: People keep the final word
-        text: The AI assistant proposes, a person decides, the log remembers. That is how artificial intelligence becomes a tool rather than a liability.
+      - title: One database per company
+        text: Every tenant gets its own site and its own database.
+      - title: Open code
+        text: The code is public on GitHub and licensed under the MIT licence.
+      - title: A person decides
+        text: The AI assistant suggests. It acts only when a person agrees.
     texts:
-      fig-commitment: { title: "committed by {{holding}}" }
-      fig-stake: { title: "{{holding}}'s stake" }
-      fig-people: { title: people on the team }
-      fig-founded: { title: year founded }
-      alloc-product:
-        title: Product
-        text: Platform core, headless panel and the first application, HRMS TR
-      alloc-team:
-        title: Team
-        text: Engineering, security and operations in Frankfurt and Istanbul
-      alloc-markets:
-        title: Markets
-        text: Documentation, a partner network and the road to the first customers
-      ms-founding:
-        title: Founded
-        text: A small team resolves to build the groundwork for business software once and properly, in the open and on a proven application framework.
-      ms-investment:
-        title: "{{holding}} invests"
-        text: "{{holding}} takes a 62 per cent stake and commits €14.5 million. It is the holding's first investment."
-      ms-open:
-        title: The code opens
-        text: The SDK is released under the MIT licence. Every line may be read, changed and passed on.
-      ms-hrms:
-        title: Work on HRMS TR begins
-        text: The first application on {{corecore}} takes shape, HR software for Türkiye built on an open HRMS.
-      ms-idpass:
-        title: A sister company for sign-in
-        text: "{{holding}} invests in {{idpass}}, the default sign-in for {{corecore}}. What the one builds, the other protects."
       link-dev:
         title: corecore.dev
         text: Product, architecture and documentation for developers.
@@ -167,78 +112,55 @@ translations:
         text: The site for businesses that want to work with {{corecore}}.
       link-repo:
         title: GitHub
-        text: The open source code under the MIT licence, with issues and discussions.
-      quote:
-        quote: We are pouring the basement nobody sees and everybody relies on. If we get it right, nobody will talk about {{corecore}}. They will talk about the software standing on it.
-        role: CEO, {{corecore}}
+        text: The open source code under the MIT licence.
   tr-TR:
     status: published
     title: corecore
     slug: corecore
-    summary: Kendini kanıtlamış bir uygulama çatısı üzerine kurulu, headless panelli açık bir SaaS SDK. Her müşteriye ayrı site ve veri tabanı. MIT lisanslı, geliştiriliyor, henüz yayında değil.
-    tagline: İş yazılımının üzerinde yükseleceği temel
-    sector: Kurumsal yazılım
-    stage_label: Geliştiriliyor, henüz yayında değil
-    hq: Frankfurt am Main
+    summary: Çok kiracılı SaaS uygulamaları için açık bir temeldir. Her şirketin kendi sitesi ve kendi veritabanı olur. Kod herkese açıktır ve MIT lisanslıdır.
+    tagline: SaaS uygulamaları için ortak temel
+    sector: SaaS platformu
+    stage_label: Geliştiriliyor, kayıt ve ödeme henüz açık değil
     body: |
-      Her şey, her yazılım şirketinin iyi tanıdığı bir sıkıntıyla başladı. Şirketler için ürün geliştiren herkes ilk aylarını kimsenin açıkça istemediği işlerle geçirir: giriş, yetkiler, müşteri verilerinin ayrılması, faturalar, baskı görünümleri. Bu bodrum katı dökülmeden asıl bina yükselemez. Selim Aydemir ve kurucu ekibi bu bodrumu o kadar çok kez dökmüştü ki bir kez daha baştan dökmek istemedi.
+      ## {{corecore}} nedir?
 
-      ### {{corecore}} ne geliştiriyor?
+      {{corecore}}, SaaS uygulamaları için ortak bir temeldir. SaaS, hizmet olarak yazılım demektir. Şirketler uygulamayı kendileri kurmaz. Uygulamayı internet üzerinden kullanır. Aynı uygulamada birçok şirket çalışır. Bu şirketlerin her birine kiracı denir.
 
-      {{corecore}}, açık bir SaaS SDK'dır. Yani geliştiricilerin kendi iş yazılımlarını kurdukları bir araç kutusudur. Arka uç, kendini kanıtlamış bir uygulama çatısı üzerinde durur. Her müşteri, kendi veri tabanı olan ayrı bir örnek alır, böylece iki müşterinin verisi asla aynı çekmeceye girmez. Siteleri, planları ve faturaları bir kiracı ve site yönetimi katmanı yönetir. Sunucular Almanya'daki veri merkezlerindedir (AB). Bütün bunların üstünde tamamen headless bir panel yer alır. Panel arka uçla yalnızca API üzerinden konuşur, listeleri ve formları veri türü tanımlarındaki bilgilerden kendisi kurar.
+      {{corecore}} ile her kiracının kendi sitesi ve kendi veritabanı olur. Bu yüzden iki şirketin verisi hiçbir zaman aynı veritabanında durmaz. {{corecore}}, kendini kanıtlamış açık kaynaklı bir uygulama çatısı üzerine kuruludur.
 
-      Giriş OIDC ile yapılır. Varsayılan sağlayıcı {{idpass}} ürünüdür, ama dilediğiniz başka bir OIDC sağlayıcısını da bağlayabilirsiniz. Bir yapay zekâ asistanı işlem önerir, ama yalnızca bir insan onay verdikten sonra harekete geçer ve her işlem kayda geçer. Bu temel üzerindeki ilk uygulama HRMS TR'dir. Türkiye için geliştirilen bu insan kaynakları yazılımı şu anda şekilleniyor. Şirketin kendi kodu MIT lisansıyla yayımlanır ve herkesin okumasına açıktır.
+      ## {{corecore}} neler sunar?
 
-      ### {{holding}} sermayesi nereye gidiyor?
+      - Kiracıların kurulmasını ve verilerinin ayrı tutulmasını sağlar.
+      - Üyelikleri ve izinleri yönetir.
+      - Girişi açık bir standart olan OpenID Connect (OIDC) ile yapar.
+      - Abonelikleri ve yedeklemeyi yönetir.
+      - Bir yapay zekâ yardımcısı sunar. Yardımcı yalnız bir kişi onay verince işlem yapar.
 
-      {{holding}}, Mart 2025'te yüzde 62 pay aldı ve 14,5 milyon avro taahhüt etti. Bu tutarın yaklaşık yüzde 45'i ürüne, yani platform çekirdeğine, panele ve ilk uygulamaya gidiyor. Yüzde 35'i ekibi taşıyor, yüzde 20'si ilk pazarlara giden yolu açıyor. Hiçbir sözleşmede bir çıkış tarihi yazmıyor.
+      ## {{corecore}} ve {{idpass}} birlikte nasıl çalışır?
 
-      Açıklık insanın kendi durumunu dürüstçe söylemesiyle başlar. {{corecore}} henüz yayında değil. Ne kayıt ne de ödeme var. Bugün uğrayan biri açık kod, büyüyen bir belge arşivi ve kumdan bir ev satmaktansa temele bir yıl daha emek vermeyi seçen bir ekip bulur.
+      {{idpass}}, giriş yapan kişinin kim olduğunu doğrular. Sonra {{corecore}}, kişinin hangi şirkete üye olduğunu denetler. Kişinin o şirkette neler yapabileceğini de {{corecore}} denetler. Bu yüzden kişi, üyesi olmadığı şirketin verisini hiç görmez.
+
+      ## Bugünkü durum
+
+      {{corecore}} geliştiriliyor. Kayıt ve ödeme henüz açık değil. Her özelliğin güncel durumu [{{corecore_dev}}]({{corecore_dev}}) sitesindedir.
+
+      ## Açık kod
+
+      Kod GitHub'da herkese açıktır: [{{corecore_repo}}]({{corecore_repo}}). Kod MIT lisanslıdır. Barındırma paneli için yazılan bir eklenti AGPL-3.0 lisanslıdır.
     thesis:
-      - title: Herkesin inceleyebileceği bir temel
-        text: Şirketin kendi kodu MIT lisanslıdır. Satın almacılar, denetçiler ve geliştiriciler karar vermeden önce her satırı okur. Güveni yaratan da tam olarak budur.
-      - title: Veri ayrımını tasarımın merkezine almak
-        text: Her müşteri kendi örneğini ve kendi veri tabanını alır. Veri koruma ve KVKK böylece bir dipnotta değil, yapı planının tam ortasında durur.
-      - title: Son söz insanda kalır
-        text: Yapay zekâ asistanı önerir, insan karar verir, kayıt her şeyi hatırlar. Yapay zekâ böylece bir risk değil, güvenilir bir araç olur.
+      - title: Her şirkete bir veritabanı
+        text: Her kiracının kendi sitesi ve kendi veritabanı olur.
+      - title: Açık kod
+        text: Kod GitHub'da herkese açıktır ve MIT lisanslıdır.
+      - title: Son kararı kişi verir
+        text: Yapay zekâ yardımcısı öneri yapar. Yardımcı yalnız bir kişi onay verince işlem yapar.
     texts:
-      fig-commitment: { title: "{{holding}} taahhüdü" }
-      fig-stake: { title: "{{holding}} payı" }
-      fig-people: { title: ekipteki kişi sayısı }
-      fig-founded: { title: kuruluş yılı }
-      alloc-product:
-        title: Ürün
-        text: Platform çekirdeği, headless panel ve ilk uygulama HRMS TR
-      alloc-team:
-        title: Ekip
-        text: Frankfurt ve İstanbul'da geliştirme, güvenlik ve işletim
-      alloc-markets:
-        title: Pazarlar
-        text: Belgeler, iş ortağı ağı ve ilk müşterilere uzanan yol
-      ms-founding:
-        title: Kuruluş
-        text: Küçük bir ekip, iş yazılımının altyapısını bir kez ve doğru biçimde, açık kaynakla ve kendini kanıtlamış bir uygulama çatısı üzerinde kurmaya karar verir.
-      ms-investment:
-        title: "{{holding}} ortak oluyor"
-        text: "{{holding}} yüzde 62 pay alır ve 14,5 milyon avro taahhüt eder. Bu, holdingin ilk yatırımıdır."
-      ms-open:
-        title: Kod herkese açılıyor
-        text: SDK, MIT lisansıyla yayımlanır. Her satır okunabilir, değiştirilebilir ve paylaşılabilir.
-      ms-hrms:
-        title: HRMS TR çalışması başlıyor
-        text: "{{corecore}} üzerindeki ilk uygulama şekillenmeye başlar. Açık bir HRMS tabanlı bu yazılım Türkiye için insan kaynakları işlerini kapsar."
-      ms-idpass:
-        title: Giriş için bir kardeş şirket
-        text: "{{holding}}, {{corecore}} ürününün varsayılan giriş ürünü olan {{idpass}} şirketine yatırım yapar. Birinin inşa ettiğini öteki korur."
       link-dev:
         title: corecore.dev
-        text: Geliştiriciler için ürün, mimari ve belgeler.
+        text: Yazılımcılar için ürün, mimari ve belgeler.
       link-app:
         title: corecore.app
-        text: "{{corecore}} ile çalışmak isteyen şirketler için hazırlanan site."
+        text: "{{corecore}} ile çalışmak isteyen şirketler için site."
       link-repo:
         title: GitHub
-        text: MIT lisanslı açık kaynak kod, hata kayıtları ve tartışmalarla birlikte.
-      quote:
-        quote: Kimsenin görmediği ama herkesin güvendiği bodrum katını döküyoruz. Bunu başarırsak kimse {{corecore}} ürününden söz etmez. Herkes onun üzerinde duran yazılımı konuşur.
-        role: CEO, {{corecore}}
+        text: MIT lisanslı açık kaynak kod.

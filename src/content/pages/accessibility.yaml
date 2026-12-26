@@ -46,7 +46,7 @@ translations:
         md: |
           - Die Website wurde noch nicht mit Menschen getestet, die im Alltag assistive Technologien wie Screenreader, Sprachsteuerung oder Schaltersteuerung nutzen.
           - Die Prüfungen laufen in Browser-Engines auf Desktop-Rechnern. Auf echten Geräten mit iOS und Android haben wir noch nicht geprüft.
-          - Verlinkte Dokumente und Websites anderer Anbieter, auch die unserer Portfoliounternehmen, liegen außerhalb dieser Erklärung.
+          - Verlinkte Dokumente und Websites anderer Anbieter, auch die unserer Produkte, liegen außerhalb dieser Erklärung.
 
           Wir arbeiten daran, diese Lücken zu schließen, und aktualisieren diese Erklärung, sobald neue Ergebnisse vorliegen.
       feedback:
@@ -55,7 +55,7 @@ translations:
           Ist Ihnen eine Barriere aufgefallen, oder brauchen Sie einen Inhalt in einer anderen Form? Wir freuen uns über jeden Hinweis.
 
           - "Öffentlich: Beschreiben Sie das Problem in einem [Issue im Repository dieser Website]({{issues}}). Bitte geben Sie dort keine personenbezogenen Daten an."
-          - Vertraulich: Schreiben Sie an [{{email}}](mailto:{{email}}).
+          - Vertraulich: Schreiben Sie per Post an die Anschrift im [Impressum](/~page/impressum).
 
           Wir bestätigen den Eingang und melden uns innerhalb von zwei Wochen mit einer Antwort oder einem Zeitplan.
       enforcement:
@@ -102,7 +102,7 @@ translations:
         md: |
           - The website has not yet been tested with people who use assistive technologies such as screen readers, voice control or switch access in their daily lives.
           - The checks run in browser engines on desktop computers. We have not yet tested on real iOS and Android devices.
-          - Linked documents and websites of other providers, including those of our portfolio companies, fall outside this statement.
+          - Linked documents and websites of other providers, including those of our products, fall outside this statement.
 
           We are working to close these gaps and will update this statement as soon as new results are available.
       feedback:
@@ -111,7 +111,7 @@ translations:
           Have you come across a barrier, or do you need content in a different format? We welcome every report.
 
           - In public: describe the problem in an [issue in this website's repository]({{issues}}). Please do not share personal details there.
-          - In confidence: write to [{{email}}](mailto:{{email}}).
+          - In confidence: write by post to the address in the [legal notice](/~page/impressum).
 
           We acknowledge receipt and reply within two weeks with an answer or a timetable.
       enforcement:
@@ -158,7 +158,7 @@ translations:
         md: |
           - Site henüz günlük hayatta ekran okuyucu, sesli komut ya da anahtar erişimi gibi yardımcı teknolojiler kullanan kişilerle denenmedi.
           - Denetimler masaüstü bilgisayarlardaki tarayıcı motorlarında çalışır. Gerçek iOS ve Android cihazlarda henüz denetim yapmadık.
-          - Bağlantı verilen belgeler ve başka sağlayıcıların siteleri bu beyanın dışındadır. Portföy şirketlerimizin siteleri de bu kapsamın dışında kalır.
+          - Bağlantı verilen belgeler ve başka sağlayıcıların siteleri bu beyanın dışındadır. Ürünlerimizin siteleri de bu kapsamın dışında kalır.
 
           Bu eksikleri kapatmak için çalışıyoruz. Yeni sonuçlar çıktığında bu beyanı güncelleriz.
       feedback:
@@ -167,7 +167,7 @@ translations:
           Bir engelle mi karşılaştınız ya da bir içeriğe başka bir biçimde mi ihtiyacınız var? Her bildirimi memnuniyetle karşılarız.
 
           - Herkese açık bildirim için sorunu [bu sitenin deposunda bir kayıt (issue) açarak]({{issues}}) anlatın. Lütfen orada kişisel bilgi paylaşmayın.
-          - Gizli bildirim için [{{email}}](mailto:{{email}}) adresine yazın.
+          - Gizli bildirim için [künyedeki](/~page/impressum) adrese posta ile yazın.
 
           Bildiriminizin geldiğini onaylarız. İki hafta içinde size bir yanıt ya da bir zaman planı göndeririz.
       enforcement:

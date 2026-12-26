@@ -5,13 +5,13 @@ legal: true
 # Draft privacy notice awaiting legal review. The controller's name, address and e-mail are placeholders (demo).
 sections:
   - { id: overview, type: prose }
-  - { id: controller, type: facts, demo: true }
+  - { id: controller, type: facts }
   - { id: hosting, type: prose }
   - { id: storage, type: table }
   - { id: tracking, type: prose }
   - { id: forms, type: prose }
   - { id: email, type: prose }
-  - { id: applications, type: prose }
+  - { id: applications, type: prose, demo: true }
   - { id: rights, type: table }
   - { id: exercise, type: prose }
   - { id: authorities, type: prose }
@@ -35,8 +35,8 @@ translations:
         title: Verantwortlicher
         rows:
           - ["Name", "{{company}}"]
-          - ["Anschrift", "{{address}}, Deutschland"]
-          - ["E-Mail", "{{email}}"]
+          - ["Anschrift", "{{address}}"]
+          - ["Kontakt", "per Post an die Anschrift oben"]
           - ["Rolle", "Verantwortlicher nach Art. 4 Nr. 7 DSGVO und Verantwortlicher (veri sorumlusu) nach Art. 3 KVKK"]
       hosting:
         title: Bereitstellung und Server-Protokolle
@@ -62,7 +62,7 @@ translations:
 
           Die beiden Einstellungen im lokalen Speicher sind unbedingt erforderlich, um eine von Ihnen ausdrücklich gewünschte Funktion bereitzustellen. Sie beruhen auf § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO.
 
-          Sollten wir später Analyse- oder Marketingdienste einsetzen, geschieht das nur mit Ihrer Einwilligung. Welche Dienste dafür vorgesehen sind und wie Sie Ihre Wahl jederzeit ändern, erklärt unsere [Cookie-Richtlinie](/~page/cookies).
+          Sollten wir später Analyse- oder Marketingdienste einsetzen, geschieht das nur mit Ihrer Einwilligung. Wie Sie Ihre Wahl jederzeit ändern, erklärt unsere [Cookie-Richtlinie](/~page/cookies).
       forms:
         title: Kontaktformulare
         md: |
@@ -82,7 +82,7 @@ translations:
         md: |
           Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihrer Nachricht, um Ihr Anliegen zu bearbeiten. Rechtsgrundlagen und Löschfristen entsprechen denen für die Kontaktformulare.
 
-          Geschäftliche Korrespondenz bewahren wir auf, soweit Handels- und Steuerrecht es verlangen. Das sind nach § 257 HGB und § 147 AO bis zu zehn Jahre.
+          Geschäftliche Korrespondenz bewahren wir auf, soweit Handels- und Steuerrecht es verlangen. Nach Art. 82 des türkischen Handelsgesetzbuchs (Türk Ticaret Kanunu) sind das bis zu zehn Jahre.
       applications:
         title: Bewerbungen
         md: |
@@ -107,13 +107,13 @@ translations:
       exercise:
         title: So machen Sie Ihre Rechte geltend
         md: |
-          Eine formlose Nachricht an [{{email}}](mailto:{{email}}) genügt. Damit wir Ihre Daten keiner falschen Person herausgeben, fragen wir bei Bedarf nach einem Nachweis Ihrer Identität.
+          Eine formlose Nachricht per Post an die Anschrift oben genügt. Damit wir Ihre Daten keiner falschen Person herausgeben, fragen wir bei Bedarf nach einem Nachweis Ihrer Identität.
 
           Wir antworten innerhalb eines Monats (Art. 12 Abs. 3 DSGVO). Anträge nach dem KVKK beantworten wir innerhalb von 30 Tagen und grundsätzlich kostenlos (Art. 13 KVKK).
       authorities:
         title: Aufsichtsbehörden
         md: |
-          Sie können sich bei jeder Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Gustav-Stresemann-Ring 1, 65189 Wiesbaden, [datenschutz.hessen.de](https://datenschutz.hessen.de).
+          Gilt für Sie die DSGVO, können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat, in dem Sie wohnen oder arbeiten (Art. 77 DSGVO).
 
           In der Türkei ist der Datenschutzrat (Kişisel Verileri Koruma Kurulu) zuständig, [kvkk.gov.tr](https://www.kvkk.gov.tr). Nach Art. 14 KVKK wenden Sie sich zuerst an uns. Lehnen wir Ihren Antrag ab oder antworten wir nicht fristgerecht, können Sie innerhalb von 30 Tagen nach unserer Antwort, spätestens 60 Tage nach Ihrem Antrag, Beschwerde einlegen.
       transfers:
@@ -145,8 +145,8 @@ translations:
         title: Controller
         rows:
           - ["Name", "{{company}}"]
-          - ["Address", "{{address}}, Germany"]
-          - ["Email", "{{email}}"]
+          - ["Address", "{{address}}"]
+          - ["Contact", "by post to the address above"]
           - ["Role", "Controller under Art. 4(7) GDPR and data controller (veri sorumlusu) under Art. 3 KVKK"]
       hosting:
         title: Hosting and server logs
@@ -172,7 +172,7 @@ translations:
 
           The two settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)⁠(f) GDPR.
 
-          Should we use analytics or marketing services in future, we will do so only with your consent. Our [cookie policy](/~page/cookies) explains which services are planned and how you can change your choice at any time.
+          Should we use analytics or marketing services in future, we will do so only with your consent. Our [cookie policy](/~page/cookies) explains how you can change your choice at any time.
       forms:
         title: Contact forms
         md: |
@@ -192,7 +192,7 @@ translations:
         md: |
           When you write to us or call, we process your contact details and the content of your message in order to deal with your matter. The legal bases and deletion periods are the same as for the contact forms.
 
-          We keep business correspondence for as long as commercial and tax law require. Under § 257 of the German Commercial Code (HGB) and § 147 of the Fiscal Code (AO) this is up to ten years.
+          We keep business correspondence for as long as commercial and tax law require. Under Art. 82 of the Turkish Commercial Code (Türk Ticaret Kanunu) this is up to ten years.
       applications:
         title: Applications
         md: |
@@ -217,13 +217,13 @@ translations:
       exercise:
         title: How to exercise your rights
         md: |
-          An informal message to [{{email}}](mailto:{{email}}) is enough. So that we never hand your data to the wrong person, we may ask for proof of your identity.
+          An informal letter to the address above is enough. So that we never hand your data to the wrong person, we may ask for proof of your identity.
 
           We reply within one month (Art. 12(3) GDPR). We answer requests under the KVKK within 30 days and, as a rule, free of charge (Art. 13 KVKK).
       authorities:
         title: Supervisory authorities
         md: |
-          You may lodge a complaint with any data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is the Hessian Commissioner for Data Protection and Freedom of Information, Gustav-Stresemann-Ring 1, 65189 Wiesbaden, Germany, [datenschutz.hessen.de](https://datenschutz.hessen.de).
+          If the GDPR applies to you, you may lodge a complaint with a data protection supervisory authority, in particular in the member state where you live or work (Art. 77 GDPR).
 
           In Türkiye the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu) is responsible, [kvkk.gov.tr](https://www.kvkk.gov.tr). Under Art. 14 KVKK you must first contact us. If we reject your request or do not reply in time, you may complain within 30 days of our reply, and no later than 60 days after your request.
       transfers:
@@ -255,8 +255,8 @@ translations:
         title: Veri sorumlusu
         rows:
           - ["Ad", "{{company}}"]
-          - ["Adres", "{{address}}, Almanya"]
-          - ["E-posta", "{{email}}"]
+          - ["Adres", "{{address}}"]
+          - ["İletişim", "yukarıdaki adrese posta ile"]
           - ["Rol", "GDPR 4. madde 7. bent ve KVKK 3. madde anlamında veri sorumlusu"]
       hosting:
         title: Barındırma ve sunucu kayıtları
@@ -282,7 +282,7 @@ translations:
 
           Yerel bellekteki iki ayar, açıkça istediğiniz bir işlevi sunmak için zorunludur. Bu ayarlar Alman TDDDG 25. madde 2. fıkra 2. bent ile GDPR 6. madde 1. fıkra f bendine dayanır.
 
-          İleride analiz ya da pazarlama hizmetleri kullanırsak bunu yalnızca onayınızla yaparız. Hangi hizmetlerin öngörüldüğünü ve tercihinizi nasıl değiştireceğinizi [çerez politikamız](/~page/cookies) açıklar.
+          İleride analiz ya da pazarlama hizmetleri kullanırsak bunu yalnızca onayınızla yaparız. Tercihinizi nasıl değiştireceğinizi [çerez politikamız](/~page/cookies) açıklar.
       forms:
         title: İletişim formları
         md: |
@@ -302,7 +302,7 @@ translations:
         md: |
           Bize yazdığınızda ya da bizi aradığınızda, talebinizi yürütmek için iletişim bilgilerinizi ve mesajınızın içeriğini işleriz. Hukuki dayanaklar ve silme süreleri iletişim formlarıyla aynıdır.
 
-          Ticari yazışmaları ticaret ve vergi hukukunun gerektirdiği süre boyunca saklarız. Alman Ticaret Kanunu (HGB) 257. madde ve Vergi Usul Kanunu (AO) 147. madde uyarınca bu süre on yıla kadar çıkabilir.
+          Ticari yazışmaları ticaret ve vergi hukukunun gerektirdiği süre boyunca saklarız. Türk Ticaret Kanunu 82. madde uyarınca bu süre on yıla kadar çıkabilir.
       applications:
         title: İş başvuruları
         md: |
@@ -327,13 +327,13 @@ translations:
       exercise:
         title: Haklarımı nasıl kullanırım?
         md: |
-          [{{email}}](mailto:{{email}}) adresine kısa bir mesaj yeterlidir. Verilerinizi yanlış kişiye vermemek için gerekirse kimliğinizi doğrulamanızı isteriz.
+          Yukarıdaki adrese posta ile kısa bir mektup göndermeniz yeterlidir. Verilerinizi yanlış kişiye vermemek için gerekirse kimliğinizi doğrulamanızı isteriz.
 
           Bir ay içinde yanıt veririz (GDPR 12. madde 3. fıkra). KVKK kapsamındaki başvuruları 30 gün içinde ve kural olarak ücretsiz yanıtlarız (KVKK 13. madde).
       authorities:
         title: Denetim makamları
         md: |
-          Her veri koruma denetim makamına şikâyette bulunabilirsiniz (GDPR 77. madde). Bizden sorumlu makam, Hessen Eyaleti Veri Koruma ve Bilgi Edinme Özgürlüğü Görevlisidir. Adresi Gustav-Stresemann-Ring 1, 65189 Wiesbaden, Almanya'dır. Sitesi [datenschutz.hessen.de](https://datenschutz.hessen.de) adresindedir.
+          GDPR sizin için geçerliyse bir veri koruma denetim makamına şikâyette bulunabilirsiniz. Bu makam özellikle yaşadığınız ya da çalıştığınız AB ülkesindeki makam olabilir (GDPR 77. madde).
 
           Türkiye'de Kişisel Verileri Koruma Kurulu yetkilidir, [kvkk.gov.tr](https://www.kvkk.gov.tr). KVKK 14. madde uyarınca önce bize başvurursunuz. Başvurunuzu reddedersek ya da süresinde yanıt vermezsek, yanıtımızdan itibaren 30 gün içinde, her durumda başvurunuzdan itibaren en geç 60 gün içinde Kurul'a şikâyette bulunabilirsiniz.
       transfers:

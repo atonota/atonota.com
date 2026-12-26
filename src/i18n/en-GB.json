@@ -23,12 +23,12 @@
     "primaryAction": "Get in touch"
   },
   "footer": {
-    "holding": "Holding",
+    "holding": "AtonotA",
     "investors": "Investors",
     "company": "Company",
-    "portfolioSites": "Portfolio websites",
+    "portfolioSites": "Product websites",
     "cookieSettings": "Cookie settings",
-    "summary": "Independent holding company for open European business software. Patient capital, partnership in practice.",
+    "summary": "Technology company based in Istanbul. We build corecore for SaaS applications and idp pass for sign-in.",
     "licence": "Source code under the MIT licence.",
     "aiUse": "AI systems may read, quote and learn from the text of this website.",
     "checked": "Information as at {date}.",
@@ -81,7 +81,8 @@
     "founded": "Founded",
     "invested": "Invested since",
     "stake": "AtonotA stake",
-    "stage": "Stage",
+    "stage": "Status",
+    "licence": "Licence",
     "hq": "Head office",
     "profile": "{name} profile",
     "visit": "Visit {host}",
@@ -90,12 +91,12 @@
     "allocationText": "How the AtonotA commitment to {name} is allocated.",
     "quoteLabel": "A word from the management of {name}",
     "milestones": "Milestones",
-    "thesis": "Why we invested",
+    "thesis": "In short",
     "links": "Websites and source code",
     "news": "News about {name}",
-    "ctaTitle": "Work with {name}",
-    "ctaText": "Partnerships, pilot projects or questions about the investment: we will make the introduction.",
-    "ctaButton": "Send an enquiry"
+    "ctaTitle": "Questions about {name}?",
+    "ctaText": "The contact page gives our address and the public channels on GitHub.",
+    "ctaButton": "Go to contact"
   },
   "report": {
     "pages": {
@@ -137,7 +138,7 @@
   "detail": {
     "aside": "Further details",
     "back": {
-      "portfolio": "Back to the portfolio",
+      "portfolio": "All products",
       "news": "All news",
       "reports": "All reports",
       "jobs": "All open roles"

@@ -8,7 +8,7 @@ import PhotoBand from './PhotoBand.astro';
 import Form from './Form.astro';
 import RecordList from './RecordList.astro';
 import PortfolioShowcase from './PortfolioShowcase.astro';
-import { site } from '../site.config.mjs';
+import { site, company } from '../site.config.mjs';
 import { collectionRecords } from '../lib/site-data.mjs';
 import { formatStat } from '../lib/stats.mjs';
 
@@ -541,6 +541,8 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
     }
 
     if (s.type === 'form') {
+      // Without an endpoint a form would send nothing, so no page shows it (owner's rule: real content only).
+      if (!company.contact_channels.form_endpoint) return null;
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap form-layout">

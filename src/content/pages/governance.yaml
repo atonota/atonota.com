@@ -1,6 +1,8 @@
 id: governance
 type: page
 owner: legal
+# Invented holding content (sample text). It is not published until the owner gives real facts.
+demo: true
 image: head-governance
 sections:
   - { id: intro, type: statement }

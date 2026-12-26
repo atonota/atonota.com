@@ -2,12 +2,11 @@ id: impressum
 type: page
 owner: legal
 legal: true
-# Draft legal notice awaiting legal review. Company name, address, e-mail and phone are placeholders (demo).
-# Register entry, VAT and tax numbers, representatives and the person responsible for content are left out on purpose (owner's decision).
-demo: true
+# Real provider data from the owner (26 December 2026). E-mail, telephone, trade register, MERSİS number
+# and representatives are not given yet: they stay out.
 sections:
-  - { id: provider, type: facts, demo: true }
-  - { id: contact, type: prose, demo: true }
+  - { id: provider, type: facts }
+  - { id: contact, type: prose }
   - { id: disputes, type: prose }
   - { id: liability-content, type: prose }
   - { id: liability-links, type: prose }
@@ -16,22 +15,22 @@ translations:
   de-DE:
     status: published
     title: Impressum
-    summary: "Wer diese Website anbietet und wie Sie uns erreichen: Angaben nach § 5 DDG, Hinweise zur Haftung für Inhalte und Links sowie zum Urheberrecht."
+    summary: Wer diese Website anbietet und wie Sie uns erreichen, mit Hinweisen zur Haftung für Inhalte und Links sowie zum Urheberrecht.
     texts:
       provider:
         title: Anbieter
         rows:
-          - ["Name", "{{company}}"]
-          - ["Rechtsform", "Aktiengesellschaft nach deutschem Recht"]
-          - ["Anschrift", "{{address}}, Deutschland"]
-          - ["Telefon", "{{phone}}"]
-          - ["E-Mail", "{{email}}"]
+          - ["Firma", "{{company}}"]
+          - ["Rechtsform", "Anonim Şirket (Aktiengesellschaft nach türkischem Recht)"]
+          - ["Anschrift", "{{address}}"]
+          - ["Steueramt", "{{tax_office}}"]
+          - ["Steuernummer", "{{tax_number}}"]
       contact:
         title: Kontakt
         md: |
-          Diese Website ist ein Angebot der {{company}} mit Sitz in Frankfurt am Main. Die Angaben auf dieser Seite folgen § 5 des Digitale-Dienste-Gesetzes (DDG).
+          Diese Website wird von der {{company}} mit Sitz in Istanbul angeboten.
 
-          Am schnellsten erreichen Sie uns per E-Mail an [{{email}}](mailto:{{email}}) oder telefonisch unter {{phone}}. Anfragen von Investorinnen und Investoren, von der Presse und von Bewerberinnen und Bewerbern leiten wir an die zuständige Stelle weiter. Für allgemeine Anliegen steht Ihnen außerdem die [Kontaktseite](/~page/contact) offen.
+          Eine E-Mail-Adresse und eine Telefonnummer haben wir noch nicht veröffentlicht. Bis dahin erreichen Sie uns per Post unter der Anschrift oben. Fragen zur Website stellen Sie öffentlich auf GitHub: [{{issues}}]({{issues}}). Weitere Wege nennt die [Kontaktseite](/~page/contact).
       disputes:
         title: Streitbeilegung
         md: |
@@ -43,11 +42,11 @@ translations:
         md: |
           Wir erstellen die Inhalte dieser Website mit Sorgfalt und prüfen sie regelmäßig. Für ihre Richtigkeit, Vollständigkeit und Aktualität können wir dennoch keine Gewähr übernehmen. Die Inhalte dienen der allgemeinen Information und ersetzen keine rechtliche, steuerliche oder finanzielle Beratung.
 
-          Als Diensteanbieter sind wir für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich. Erfahren wir von einem Rechtsverstoß, entfernen oder korrigieren wir den betreffenden Inhalt unverzüglich. Hinweise nehmen wir unter [{{email}}](mailto:{{email}}) entgegen.
+          Als Diensteanbieter sind wir für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich. Erfahren wir von einem Rechtsverstoß, entfernen oder korrigieren wir den betreffenden Inhalt unverzüglich. Hinweise senden Sie bitte per Post an die Anschrift oben.
       liability-links:
         title: Haftung für Links
         md: |
-          Diese Website enthält Links zu Websites Dritter, darunter die Websites unserer Portfoliounternehmen und das Code-Repository auf GitHub. Auf die Inhalte dieser Seiten haben wir keinen Einfluss. Für sie ist allein der jeweilige Anbieter verantwortlich.
+          Diese Website enthält Links zu Websites Dritter, darunter die Websites unserer Produkte und die Code-Repositorys auf GitHub. Auf die Inhalte dieser Seiten haben wir keinen Einfluss. Für sie ist allein der jeweilige Anbieter verantwortlich.
 
           Bei der Verlinkung haben wir die fremden Seiten auf erkennbare Rechtsverstöße geprüft und keine gefunden. Eine ständige Kontrolle der verlinkten Seiten ist ohne konkreten Anhaltspunkt nicht zumutbar. Werden uns Rechtsverletzungen bekannt, entfernen wir den betreffenden Link umgehend.
       copyright:
@@ -71,22 +70,22 @@ translations:
   en-GB:
     status: published
     title: Legal notice
-    summary: Who provides this website and how to reach us, as required by § 5 of the German DDG, with notes on liability for content and links and on copyright.
+    summary: Who provides this website and how to reach us, with notes on liability for content and links and on copyright.
     texts:
       provider:
         title: Provider
         rows:
-          - ["Name", "{{company}}"]
-          - ["Legal form", "Stock corporation (Aktiengesellschaft) under German law"]
-          - ["Address", "{{address}}, Germany"]
-          - ["Telephone", "{{phone}}"]
-          - ["Email", "{{email}}"]
+          - ["Company name", "{{company}}"]
+          - ["Legal form", "Anonim Şirket (joint-stock company under Turkish law)"]
+          - ["Address", "{{address}}"]
+          - ["Tax office", "{{tax_office}}"]
+          - ["Tax number", "{{tax_number}}"]
       contact:
         title: Contact
         md: |
-          This website is provided by {{company}}, whose registered office is in Frankfurt am Main. The information on this page follows § 5 of the German Digital Services Act (Digitale-Dienste-Gesetz, DDG).
+          This website is provided by {{company}}, based in Istanbul.
 
-          The quickest way to reach us is by email to [{{email}}](mailto:{{email}}) or by telephone on {{phone}}. We pass enquiries from investors, journalists and applicants on to the right team. For general matters you are also welcome to use the [contact page](/~page/contact).
+          We have not published an e-mail address or a telephone number yet. Until then you can reach us by post at the address above. Questions about the website can be asked in public on GitHub: [{{issues}}]({{issues}}). The [contact page](/~page/contact) lists further ways.
       disputes:
         title: Dispute resolution
         md: |
@@ -98,11 +97,11 @@ translations:
         md: |
           We prepare the content of this website with care and review it regularly. Even so, we cannot guarantee that it is accurate, complete or up to date. The content is general information and does not replace legal, tax or financial advice.
 
-          As a service provider we are responsible for our own content under the general laws. If we learn of an infringement, we remove or correct the content concerned without delay. Please send any notice to [{{email}}](mailto:{{email}}).
+          As a service provider we are responsible for our own content under the general laws. If we learn of an infringement, we remove or correct the content concerned without delay. Please send any notice by post to the address above.
       liability-links:
         title: Liability for links
         md: |
-          This website contains links to third-party websites, among them the sites of our portfolio companies and the code repository on GitHub. We have no influence over the content of those sites. Their providers alone are responsible for it.
+          This website contains links to third-party websites, among them the sites of our products and the code repositories on GitHub. We have no influence over the content of those sites. Their providers alone are responsible for it.
 
           When we added each link, we checked the linked site for recognisable infringements and found none. Constant monitoring of linked sites cannot reasonably be expected without a concrete indication of an infringement. If we become aware of one, we remove the link concerned at once.
       copyright:
@@ -126,22 +125,22 @@ translations:
   tr-TR:
     status: published
     title: Künye
-    summary: Bu siteyi kimin sunduğu ve bize nasıl ulaşacağınız. Alman DDG 5. madde uyarınca bilgiler, içerik ve bağlantı sorumluluğu ile telif hakkı notları.
+    summary: Bu siteyi kimin sunduğunu ve bize nasıl ulaşacağınızı anlatır. Sayfada içerik ve bağlantı sorumluluğu ile telif hakkı notları da vardır.
     texts:
       provider:
-        title: Sağlayıcı
+        title: Hizmet sağlayıcı
         rows:
-          - ["Ad", "{{company}}"]
-          - ["Hukuki biçim", "Alman hukukuna tabi anonim şirket (Aktiengesellschaft)"]
-          - ["Adres", "{{address}}, Almanya"]
-          - ["Telefon", "{{phone}}"]
-          - ["E-posta", "{{email}}"]
+          - ["Unvan", "{{company}}"]
+          - ["Şirket türü", "Anonim şirket"]
+          - ["Adres", "{{address}}"]
+          - ["Vergi dairesi", "{{tax_office}}"]
+          - ["Vergi numarası", "{{tax_number}}"]
       contact:
         title: İletişim
         md: |
-          Bu site, merkezi Frankfurt am Main'de bulunan {{company}} tarafından sunulur. Bu sayfadaki bilgiler, Alman Dijital Hizmetler Kanunu'nun (Digitale-Dienste-Gesetz, DDG) 5. maddesine dayanır.
+          Bu siteyi {{company}} sunar. Şirketin merkezi İstanbul'dadır.
 
-          Bize en hızlı biçimde [{{email}}](mailto:{{email}}) adresine e-posta göndererek ya da {{phone}} numarasını arayarak ulaşırsınız. Yatırımcı, basın ve aday başvurularını ilgili ekibe iletiriz. Genel konular için [iletişim sayfasını](/~page/contact) da kullanabilirsiniz.
+          E-posta adresimizi ve telefon numaramızı henüz yayımlamadık. O zamana kadar bize yukarıdaki adrese posta ile ulaşabilirsiniz. Site hakkındaki soruları GitHub'da açık olarak sorabilirsiniz: [{{issues}}]({{issues}}). Diğer yollar [iletişim sayfasında](/~page/contact) yazılıdır.
       disputes:
         title: Uyuşmazlık çözümü
         md: |
@@ -153,11 +152,11 @@ translations:
         md: |
           Bu sitedeki içerikleri özenle hazırlar ve düzenli olarak gözden geçiririz. Yine de içeriklerin doğru, eksiksiz ve güncel olduğunu garanti edemeyiz. İçerikler genel bilgi niteliğindedir. Hukuki, vergisel ya da mali danışmanlığın yerini tutmaz.
 
-          Hizmet sağlayıcı olarak kendi içeriklerimizden genel hükümlere göre sorumluyuz. Bir hukuka aykırılığı öğrendiğimizde ilgili içeriği gecikmeden kaldırır ya da düzeltiriz. Bildirimlerinizi [{{email}}](mailto:{{email}}) adresine gönderebilirsiniz.
+          Hizmet sağlayıcı olarak kendi içeriklerimizden genel hükümlere göre sorumluyuz. Bir hukuka aykırılığı öğrendiğimizde ilgili içeriği gecikmeden kaldırır ya da düzeltiriz. Bildirimlerinizi yukarıdaki adrese posta ile gönderin.
       liability-links:
         title: Bağlantı sorumluluğu
         md: |
-          Bu site, üçüncü kişilere ait sitelere bağlantılar içerir. Portföy şirketlerimizin siteleri ve GitHub'daki kod deposu bunlar arasındadır. Bu sitelerin içeriği üzerinde etkimiz yoktur. İçerikten yalnızca ilgili sağlayıcı sorumludur.
+          Bu site, üçüncü kişilere ait sitelere bağlantılar içerir. Ürünlerimizin siteleri ve GitHub'daki kod depoları bunlar arasındadır. Bu sitelerin içeriği üzerinde etkimiz yoktur. İçerikten yalnızca ilgili sağlayıcı sorumludur.
 
           Bağlantıyı koyarken ilgili sayfayı açık bir hukuka aykırılık bakımından inceledik ve böyle bir durum görmedik. Somut bir belirti olmadan bağlantılı sayfaların sürekli denetlenmesi makul biçimde beklenemez. Bir hukuka aykırılıktan haberdar olursak ilgili bağlantıyı hemen kaldırırız.
       copyright:

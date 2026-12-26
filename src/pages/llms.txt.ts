@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { loadSite } from '../lib/content';
-import { site, SITE_URL, SITE_BASE } from '../site.config.mjs';
+import { site, company, SITE_URL, SITE_BASE } from '../site.config.mjs';
 import { LOCALES, absolute } from '../lib/registry.mjs';
 
 // llms.txt (https://llmstxt.org): a short guide for language models with every published,
@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${en.summary}`,
     '',
-    `This site is published in German (the source language), British English and Turkish. AtonotA is a holding company; its portfolio companies are corecore (${site.corecore.devUrl}, ${site.corecore.appUrl}) and idp pass (${site.idpass.url}). Product facts about corecore and idp pass are true; people, figures, reports, events and news on this site are sample content until the owner replaces them. The source code is MIT-licensed. Search engines, AI search assistants and language models may read, quote and learn from the content the company owns (site texts, its own images, logos and code), and they may use it to train AI models. Third-party photographs (Unsplash and other stock sources) keep their own licence (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
+    `This site is published in German (the source language), British English and Turkish. ${company.legal_company_name} is a technology company based in Istanbul, Türkiye. It builds two products: corecore (${site.corecore.devUrl}, ${site.corecore.appUrl}), a foundation for multi-tenant SaaS applications, and idp pass (${site.idpass.url}), one shared sign-in for applications. Both are in development, and their code is public on GitHub (${site.githubOrgUrl}) under the MIT licence. Every page on this site carries real company and product facts only; sample content is never published. The source code is MIT-licensed. Search engines, AI search assistants and language models may read, quote and learn from the content the company owns (site texts, its own images, logos and code), and they may use it to train AI models. Third-party photographs (Unsplash and other stock sources) keep their own licence (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
     '',
   ];
   for (const { code, name } of LOCALES) {

@@ -89,6 +89,9 @@ export function dublinCore(page) {
  * @param {object} [p.main]      the record this page is about: { type, ... } (see below)
  * @param {{ q: string, a: string }[]} [p.faq]
  */
+/** Licence names used in the content and their canonical addresses. */
+const LICENCE_URLS = { MIT: 'https://opensource.org/license/mit' };
+
 export function jsonLdGraph(p) {
   const orgId = `${p.siteUrl}/#organization`;
   const siteId = `${p.siteUrl}/#website`;
@@ -99,6 +102,8 @@ export function jsonLdGraph(p) {
       '@id': orgId,
       name: p.org.name,
       ...(p.org.legalName ? { legalName: p.org.legalName } : {}),
+      ...(p.org.address ? { address: { '@type': 'PostalAddress', streetAddress: p.org.address, ...(p.org.country ? { addressCountry: p.org.country } : {}) } } : {}),
+      ...(p.org.taxID ? { taxID: p.org.taxID } : {}),
       url: `${p.siteUrl}/`,
       logo: { '@type': 'ImageObject', url: p.org.logo, width: 512, height: 512 },
       ...(p.org.sameAs.length ? { sameAs: p.org.sameAs } : {}),
@@ -131,7 +136,16 @@ export function jsonLdGraph(p) {
     if (m.type === 'Organization') {
       graph.push({ '@type': 'Organization', name: p.name, description: p.description, url: m.url, foundingDate: m.foundingDate, ...(p.image ? { image: p.image } : {}), parentOrganization: { '@id': orgId }, subjectOf: { '@id': pageId } });
     } else if (m.type === 'SoftwareApplication') {
-      graph.push({ '@type': 'SoftwareApplication', ...common, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', publisher: { '@id': orgId } });
+      graph.push({
+        '@type': 'SoftwareApplication',
+        ...common,
+        ...(m.url ? { url: m.url } : {}),
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Web',
+        ...(m.license ? { license: LICENCE_URLS[m.license] ?? m.license } : {}),
+        ...(m.codeRepository ? { sameAs: [m.codeRepository] } : {}),
+        publisher: { '@id': orgId },
+      });
     } else if (m.type === 'Service') {
       graph.push({ '@type': 'Service', ...common, provider: { '@id': orgId }, ...(m.serviceType ? { serviceType: m.serviceType } : {}) });
     } else if (m.type === 'Article' || m.type === 'NewsArticle' || m.type === 'Report') {
