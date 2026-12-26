@@ -52,10 +52,15 @@ test('robots meta: noindex, nofollow everywhere while indexing is off; once on, 
   assert.equal(robotsContent({ indexing: true, noindex: true }), 'noindex');
 });
 
-test('the IndexNow key file matches the key, and the ping does nothing while indexing is off', () => {
-  const { INDEXNOW_KEY } = { INDEXNOW_KEY: readFileSync('src/site.config.mjs', 'utf8').match(/INDEXNOW_KEY = '([0-9a-f]{32})'/)[1] };
-  assert.equal(readFileSync(`public/${INDEXNOW_KEY}.txt`, 'utf8'), INDEXNOW_KEY);
-  const run = spawnSync(process.execPath, ['scripts/indexnow.mjs'], { encoding: 'utf8' });
-  assert.equal(run.status, 0);
-  assert.match(run.stdout, /skipped/);
+test('the IndexNow key file comes from the bulunabilirlik package, and the ping does nothing while indexing is off', async () => {
+  const { existsSync } = await import('node:fs');
+  const { default: findability } = await import('../bulunabilirlik.config.mjs');
+  const { submitIndexNow } = await import('bulunabilirlik');
+  const INDEXNOW_KEY = readFileSync('src/site.config.mjs', 'utf8').match(/INDEXNOW_KEY = '([0-9a-f]{32})'/)[1];
+  assert.equal(findability.indexnow.key, INDEXNOW_KEY);
+  assert.ok(!existsSync(`public/${INDEXNOW_KEY}.txt`), 'the package writes dist/<key>.txt; a copy in public/ would stop the build');
+  const calls = [];
+  const result = await submitIndexNow(findability, { fetch: async (u) => calls.push(u), log: () => {} });
+  assert.equal(result.skipped, 'indexing is off');
+  assert.equal(calls.length, 0);
 });

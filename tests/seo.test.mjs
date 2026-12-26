@@ -11,7 +11,7 @@ const base = {
   locale: 'de-DE',
   name: 'X',
   description: 'Y',
-  org: { name: 'Org', logo: 'https://example.org/icons/icon-512.png', sameAs: [] },
+  org: { name: 'Org', logo: 'https://example.org/icons/icon-512.png', github: 'https://github.com/example', sameAs: [] },
   siteName: 'Org',
   pageType: 'WebPage',
   breadcrumbs: [{ name: 'Start', url: 'https://example.org/de' }, { name: 'X', url: 'https://example.org/de/x' }],
@@ -23,7 +23,7 @@ test('the graph links organisation, website, page and breadcrumbs by id', () => 
   assert.equal(page.isPartOf['@id'], 'https://example.org/#website');
   assert.equal(page.breadcrumb['@id'], 'https://example.org/de/x#breadcrumb');
   assert.equal(g.find((n) => n['@type'] === 'BreadcrumbList').itemListElement[1].position, 2);
-  assert.equal(g.find((n) => n['@type'] === 'Organization').sameAs, undefined, 'no sameAs without social links');
+  assert.deepEqual(g.find((n) => n['@type'] === 'Organization').sameAs, ['https://github.com/example'], 'sameAs always names the GitHub organisation');
 });
 
 test('each record type becomes its schema.org type with the required fields', () => {

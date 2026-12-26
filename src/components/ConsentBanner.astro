@@ -17,7 +17,7 @@ const policy = ctx.page('cookies');
     <!-- The text part scrolls inside the banner; the action row below always stays in view. -->
     <div class="consent-body">
     <div class="consent-text">
-      <h2 id="consent-title">{ctx.t('consent.title')}</h2>
+      <h2 id="consent-title" tabindex="-1">{ctx.t('consent.title')}</h2>
       <!-- The policy link runs inline at the end of the text, so the whole message fits on a phone. -->
       <p>{ctx.t('consent.text')}{policy && <> <a href={policy}>{ctx.t('consent.policy')}</a></>}</p>
     </div>
@@ -64,6 +64,7 @@ const policy = ctx.page('cookies');
   (function () {
     var KEY = 'atonota-consent';
     var box = document.querySelector('[data-consent]');
+    var skip = document.querySelector('[data-consent-skip]');
     if (!box) return;
     var d = document.documentElement;
     var read = function () {
@@ -95,6 +96,7 @@ const policy = ctx.page('cookies');
       toggles.analytics.checked = !!(state && state.analytics);
       toggles.marketing.checked = !!(state && state.marketing);
       box.hidden = false;
+      if (skip) skip.hidden = false;
       // The next frame starts the slide-in transition from the closed position. A decision taken
       // before that frame (a fast keyboard user) cancels it, so the banner does not come back.
       var token = ++showToken;
@@ -102,6 +104,7 @@ const policy = ctx.page('cookies');
     };
     var hide = function () {
       showToken++;
+      if (skip) skip.hidden = true;
       d.removeAttribute('data-consent-shown');
       var done = function () { if (!d.hasAttribute('data-consent-shown')) box.hidden = true; };
       var ms = parseFloat(getComputedStyle(box).transitionDuration) * 1000 || 0;

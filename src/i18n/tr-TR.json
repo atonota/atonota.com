@@ -247,6 +247,7 @@
     }
   },
   "consent": {
+    "skip": "Çerez ayarlarına geç",
     "title": "Gizliliğiniz, sizin kararınız",
     "text": "Bu site bugün hiçbir analiz ya da reklam hizmeti yüklemiyor. İleride kullanırsak önce onayınızı alırız ve onayınızı dilediğiniz zaman geri alabilirsiniz.",
     "policy": "Çerez politikasını okuyun",

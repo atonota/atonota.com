@@ -247,6 +247,7 @@
     }
   },
   "consent": {
+    "skip": "Skip to cookie settings",
     "title": "Your privacy, your decision",
     "text": "This website loads no analytics or advertising services today. Should we add them later, we will ask for your consent first, and you can withdraw it at any time.",
     "policy": "Read the cookie policy",
