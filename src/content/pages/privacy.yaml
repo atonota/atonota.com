@@ -63,7 +63,7 @@ translations:
         md: |
           Stimmen Sie im Cookie-Hinweis der Analyse zu, messen wir Besuche mit drei Diensten. Wir sehen dann, welche Seiten gelesen werden und wie Besucher die Seiten nutzen. Ohne Ihre Einwilligung lädt die Website keinen dieser Dienste.
 
-          - **Google Tag Manager und Google Analytics 4** der Google Ireland Limited, Irland. Der Tag Manager lädt die Messdienste. Google Analytics 4 zählt Besuche und wertet die Nutzung zusammengefasst aus.
+          - **Google Tag Manager und Google Analytics 4** der Google Ireland Limited, Irland. Der Tag Manager lädt die Messdienste. Google Analytics 4 zählt Besuche und wertet die Nutzung zusammengefasst aus. Ereignisdaten bewahrt Google Analytics 4 14 Monate auf.
           - **Yandex Metrica** der Yandex LLC, Russland. Der Dienst zählt Besuche und zeigt, wie sich Besucher auf den Seiten bewegen.
           - **Microsoft Clarity** der Microsoft Ireland Operations Limited, Irland. Der Dienst erstellt Heatmaps und Aufzeichnungen von Sitzungen.
 
@@ -183,7 +183,7 @@ translations:
         md: |
           If you agree to analytics in the cookie notice, we measure visits with three services. We then see which pages are read and how visitors use the pages. Without your consent the website loads none of these services.
 
-          - **Google Tag Manager and Google Analytics 4** from Google Ireland Limited, Ireland. Tag Manager loads the measurement services. Google Analytics 4 counts visits and analyses use in aggregated form.
+          - **Google Tag Manager and Google Analytics 4** from Google Ireland Limited, Ireland. Tag Manager loads the measurement services. Google Analytics 4 counts visits and analyses use in aggregated form. It keeps event data for 14 months.
           - **Yandex Metrica** from Yandex LLC, Russia. The service counts visits and shows how visitors move through the pages.
           - **Microsoft Clarity** from Microsoft Ireland Operations Limited, Ireland. The service creates heatmaps and recordings of sessions.
 
@@ -303,7 +303,7 @@ translations:
         md: |
           Çerez bildiriminde analize onay verirseniz ziyaretleri üç hizmetle ölçeriz. Böylece hangi sayfaların okunduğunu görürüz. Ziyaretçilerin sayfaları nasıl kullandığını da görürüz. Onayınız yoksa site bu hizmetlerin hiçbirini yüklemez.
 
-          - **Google Tag Manager ve Google Analytics 4.** Sağlayıcı İrlanda'daki Google Ireland Limited şirketidir. Google Tag Manager ölçüm hizmetlerini yükler. Google Analytics 4 ziyaretleri sayar ve kullanımı toplu olarak inceler.
+          - **Google Tag Manager ve Google Analytics 4.** Sağlayıcı İrlanda'daki Google Ireland Limited şirketidir. Google Tag Manager ölçüm hizmetlerini yükler. Google Analytics 4 ziyaretleri sayar ve kullanımı toplu olarak inceler. Etkinlik verilerini 14 ay saklar.
           - **Yandex Metrica.** Sağlayıcı Rusya'daki Yandex LLC şirketidir. Bu hizmet ziyaretleri sayar. Ziyaretçilerin sayfalarda nasıl ilerlediğini de gösterir.
           - **Microsoft Clarity.** Sağlayıcı İrlanda'daki Microsoft Ireland Operations Limited şirketidir. Bu hizmet ısı haritaları ve oturum kayıtları oluşturur.
 

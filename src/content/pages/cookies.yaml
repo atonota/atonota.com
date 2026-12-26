@@ -98,7 +98,7 @@ translations:
           - **Verarbeitete Daten:** eine pseudonyme Client-Kennung, aufgerufene Seiten, verweisende Seite, Gerät, Browser, ungefährer Standort und Interaktionen. Google Analytics 4 protokolliert und speichert nach Angaben von Google keine IP-Adressen von Nutzern in der EU.
           - **Rechtsgrundlage:** Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO, in der Türkei nach Art. 5 Abs. 1 KVKK.
           - **Drittlandübermittlung:** Eine Übermittlung an die Google LLC in den USA ist möglich. Die Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert. Ergänzend gelten Standardvertragsklauseln. Für die Türkei gilt Art. 9 KVKK.
-          - **Speicherdauer:** Für Ereignisdaten stellen wir die kürzeste Aufbewahrungsfrist ein, derzeit 2 Monate. Die Cookies laufen nach den Fristen der Tabelle ab.
+          - **Speicherdauer:** Google Analytics 4 bewahrt Ereignisdaten 14 Monate auf. Diese Frist haben wir eingestellt. Die Cookies laufen nach den Fristen der Tabelle ab.
           - **Widerspruch und Datenschutz:** [Datenschutzerklärung von Google](https://policies.google.com/privacy), [Browser-Add-on zur Deaktivierung von Google Analytics](https://tools.google.com/dlpage/gaoptout).
       google-cookies:
         title: Cookies von Google Analytics 4
@@ -229,7 +229,7 @@ translations:
           - **Data processed:** a pseudonymous client identifier, pages visited, referring page, device, browser, approximate location and interactions. According to Google, Google Analytics 4 does not log or store the IP addresses of users in the EU.
           - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
           - **Transfers to third countries:** a transfer to Google LLC in the USA is possible. Google LLC is certified under the EU-US Data Privacy Framework. Standard contractual clauses apply in addition. For Türkiye, Art. 9 KVKK applies.
-          - **Retention:** we set the shortest retention period for event data, currently 2 months. The cookies expire after the periods in the table.
+          - **Retention:** Google Analytics 4 keeps event data for 14 months. We have set this period. The cookies expire after the periods in the table.
           - **Opt-out and privacy:** [Google privacy policy](https://policies.google.com/privacy), [browser add-on to opt out of Google Analytics](https://tools.google.com/dlpage/gaoptout).
       google-cookies:
         title: Google Analytics 4 cookies
@@ -360,7 +360,7 @@ translations:
           - **İşlenen veriler:** Takma adlı bir istemci kimliği, açılan sayfalar, yönlendiren sayfa, cihaz, tarayıcı, yaklaşık konum ve etkileşimler. Google'ın açıklamasına göre Google Analytics 4, AB'deki kullanıcıların IP adreslerini kaydetmez ve saklamaz.
           - **Hukuki dayanak:** TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınız. Türkiye'de KVKK 5. madde 1. fıkra uyarınca açık rızanız.
           - **Yurt dışına aktarım:** ABD'deki Google LLC şirketine aktarım mümkündür. Google LLC, AB-ABD Veri Gizliliği Çerçevesi kapsamında sertifikalıdır. Buna ek olarak standart sözleşme hükümleri uygulanır. Türkiye için KVKK 9. madde geçerlidir.
-          - **Saklama süresi:** Etkinlik verileri için en kısa saklama süresini seçeriz. Bu süre şu anda 2 aydır. Çerezler tablodaki sürelerin sonunda sona erer.
+          - **Saklama süresi:** Google Analytics 4 etkinlik verilerini 14 ay saklar. Bu süreyi biz ayarladık. Çerezler tablodaki sürelerin sonunda sona erer.
           - **İtiraz ve gizlilik:** [Google gizlilik politikası](https://policies.google.com/privacy), [Google Analytics'i devre dışı bırakan tarayıcı eklentisi](https://tools.google.com/dlpage/gaoptout).
       google-cookies:
         title: Google Analytics 4 çerezleri

@@ -132,6 +132,17 @@ test('the cookie policy lists GA4, Yandex Metrica and Microsoft Clarity in every
     for (const name of ['Google Analytics 4', 'Yandex Metrica', 'Microsoft Clarity', 'Google Tag Manager']) expect(text, `${path}: ${name}`).toContain(name);
     for (const name of [/Criteo/, /AdRoll/, /Taboola/, /\bMeta\b/, /_fbp/]) expect(text, `${path}: ${name}`).not.toMatch(name);
   }
+  // GA4 keeps event data for 14 months (the property's setting); both legal pages say so.
+  const RETENTION = { de: [/14 Monate/, /\b2 Monate/], 'en-gb': [/14 months/, /\b2 months/], tr: [/14 ay/, /\b2 ay/] } as const;
+  const PRIVACY = { de: 'de/rechtliches/datenschutz', 'en-gb': 'en-gb/legal/privacy', tr: 'tr/yasal/gizlilik' } as const;
+  for (const [key, [now, old]] of Object.entries(RETENTION)) {
+    for (const path of [POLICY[key as keyof typeof POLICY], PRIVACY[key as keyof typeof PRIVACY]]) {
+      await open(page, path);
+      const text = await page.locator('main').innerText();
+      expect(text, `${path}: 14 months`).toMatch(now);
+      expect(text, `${path}: no 2 months`).not.toMatch(old);
+    }
+  }
   const record = parse(readFileSync('src/content/pages/cookies.yaml', 'utf8'));
   const ids = record.sections.map((s: any) => s.id);
   for (const id of ['google', 'google-cookies', 'yandex', 'yandex-cookies', 'clarity', 'clarity-cookies']) {
