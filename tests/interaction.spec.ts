@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { site } from '../src/site.config.mjs';
 import { HEADER_NAV, registryLabel } from '../src/lib/registry.mjs';
-import { PAGES, SAMPLE_PAGES, focusIndicatorProblem, focusShown, label, open, tabKeys } from './helpers';
+import { focusIndicatorProblem, focusShown, HIDDEN, label, live, open, PAGES, SAMPLE_PAGES, tabKeys, published, pagesWithSection } from './helpers';
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
 
@@ -128,8 +128,8 @@ test.describe('menu disclosure at 320', () => {
     await expect(page.locator('.theme-toggle')).toBeHidden();
     await expect(page.locator('#site-nav')).toBeVisible();
     // Every page of the header registry, by its English label.
-    const names = HEADER_NAV.flatMap((n: any) => (n.type === 'dropdown' ? n.pages : [n.page])).map((id: string) => registryLabel(id, 'en-GB'));
-    expect(names.length).toBeGreaterThanOrEqual(10);
+    const names = HEADER_NAV.flatMap((n: any) => (n.type === 'dropdown' ? n.pages : [n.page])).filter((id: string) => published('pages', id, 'en-GB')).map((id: string) => registryLabel(id, 'en-GB'));
+    expect(names.length).toBeGreaterThanOrEqual(2);
     for (const name of names) {
       await expect(page.locator('#site-nav').getByRole('link', { name, exact: true }).first()).toBeVisible();
     }
@@ -144,8 +144,10 @@ test.describe('dropdowns at 1366', () => {
     await open(page, 'en-gb');
     await expect(page.locator('.nav-toggle')).toBeHidden();
     const buttons = page.locator('.nav-main .nav-group-btn');
-    // Every dropdown of the header registry is a button (about and investor relations).
-    expect(await buttons.count()).toBe(HEADER_NAV.filter((n) => n.type === 'dropdown').length);
+    // Every dropdown with a published page is a button (the investor dropdown holds only demo pages today).
+    const dropdowns = HEADER_NAV.filter((n: any) => n.type === 'dropdown' && n.pages.some((id: string) => published('pages', id, 'en-GB')));
+    test.skip(dropdowns.length < 2, HIDDEN);
+    expect(await buttons.count()).toBe(dropdowns.length);
     expect(await buttons.count()).toBeGreaterThanOrEqual(2);
     const first = buttons.nth(0);
     const second = buttons.nth(1);
@@ -233,7 +235,9 @@ test.describe('theme button', () => {
 
 test('details elements open and close by keyboard', async ({ page }) => {
   let checked = 0;
-  for (const path of ['de/investmentansatz', 'en-gb/investor-relations/financial-calendar', 'tr/iletisim']) {
+  const paths = pagesWithSection('faq').slice(0, 3);
+  test.skip(!paths.length, HIDDEN);
+  for (const path of paths) {
     await open(page, path);
     const count = await page.locator('details').count();
     for (let i = 0; i < count; i += 1) {

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { SITE_BASE } from '../src/site.config.mjs';
-import { ROUTES, open, rel } from './helpers';
+import { HIDDEN, ROUTES, live, open, pagesWithSection, rel } from './helpers';
 
 const DIST = 'dist';
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
@@ -40,7 +40,7 @@ test('every img has width, height and alt; pictures offer AVIF and WebP; nothing
     for (const u of urls) if (!u.startsWith(`${SITE_BASE}/`) && !u.startsWith('data:')) problems.push(`${where}: image from elsewhere ${u}`);
   }
   expect(problems).toEqual([]);
-  expect(count, 'photos appear on the built pages').toBeGreaterThan(300);
+  expect(count, 'photos appear on the built pages').toBeGreaterThan(50);
 });
 
 test('one priority hero image per page at most; every other image is lazy and decodes async', () => {
@@ -77,7 +77,9 @@ test('no built image file is larger than 250 KB', () => {
 
 // People shown next to a name or a quote are photos; they are decorative (the name is the text).
 test('leadership cards and quotes show portraits; the decorative ones are hidden from screen readers', async ({ page }) => {
-  for (const path of ['de/ueber-uns/fuehrung', 'en-gb/about', 'tr/kariyer', 'de/portfolio']) {
+  const withPeople = [...new Set(['people', 'quote', 'quotes'].flatMap((t) => pagesWithSection(t)))];
+  test.skip(!withPeople.length, HIDDEN);
+  for (const path of withPeople.slice(0, 4)) {
     await open(page, path);
     const portraits = page.locator('main :is(.person, .quote figcaption) img');
     expect(await portraits.count(), path).toBeGreaterThan(0);
@@ -99,7 +101,7 @@ test('meaningful photos carry alt text that differs per language', async ({ page
 });
 
 // The head photo keeps its space before it loads (no layout shift) and fits the column at 320 px.
-const SAMPLE = ['de', 'de/portfolio', 'en-gb/about', 'tr/haberler', 'de/presse/atonota-beteiligt-sich-an-idp-pass', 'en-gb/investor-relations/reports/annual-report-2025'];
+const SAMPLE = live(['de', 'de/portfolio', 'en-gb/about', 'tr/haberler', 'de/presse/atonota-beteiligt-sich-an-idp-pass', 'en-gb/investor-relations/reports/annual-report-2025', 'en-gb/portfolio/idp-pass', 'tr/iletisim']);
 for (const width of [320, 1366]) {
   test(`head photos at ${width}: sized boxes, inside the page, meaningful alt text`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -123,5 +125,8 @@ for (const width of [320, 1366]) {
 
 test('photo pages exist in all three languages', () => {
   const withPhoto = ROUTES.filter((r) => r.record.image).map((r) => rel(r.path));
-  for (const prefix of ['de', 'en-gb', 'tr']) expect(withPhoto.filter((p) => p === prefix || p.startsWith(`${prefix}/`)).length, prefix).toBeGreaterThan(30);
+  // Demo pages never ship, so fewer pages carry a photo; every language still has the same set.
+  const count = (prefix: string) => withPhoto.filter((p) => p === prefix || p.startsWith(`${prefix}/`)).length;
+  for (const prefix of ['de', 'en-gb', 'tr']) expect(count(prefix), prefix).toBeGreaterThanOrEqual(5);
+  expect(new Set(['de', 'en-gb', 'tr'].map(count)).size).toBe(1);
 });

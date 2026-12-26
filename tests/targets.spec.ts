@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { PAGES, SAMPLE_PAGES, label, open, overlappingControls, standaloneControls } from './helpers';
+import { PAGES, SAMPLE_PAGES, label, open, overlappingControls, standaloneControls, FORM_SHOWN } from './helpers';
 
 // Every standalone control meets the hit size: 44 CSS px for fine pointers, 48 on coarse pointers.
 // Inline text links inside running text are exempt.
@@ -42,6 +42,7 @@ test('touch profile: every standalone control is at least 48px @touch', async ({
 });
 
 test('touch profile: the intent combobox opens and picks by tap @touch', async ({ page }) => {
+  test.skip(!FORM_SHOWN, 'no page shows a form: the form endpoint is not set yet');
   await open(page, 'de/kontakt');
   const combo = page.locator('#form-contact [role="combobox"]').first();
   const box = (await combo.boundingBox())!;

@@ -26,6 +26,17 @@ test('the graph links organisation, website, page and breadcrumbs by id', () => 
   assert.equal(g.find((n) => n['@type'] === 'Organization').sameAs, undefined, 'no sameAs without social links');
 });
 
+test('the organisation carries its legal name, postal address and tax number when they are known', () => {
+  const org = (o) => jsonLdGraph({ ...base, org: { ...base.org, ...o } })['@graph'].find((n) => n['@type'] === 'Organization');
+  const real = org({ legalName: 'AtonotA Arge Teknolojileri A.Ş.', address: 'Street 1, 34490 Başakşehir/İstanbul, Türkiye', country: 'TR', taxID: '5050332467' });
+  assert.equal(real.legalName, 'AtonotA Arge Teknolojileri A.Ş.');
+  assert.deepEqual(real.address, { '@type': 'PostalAddress', streetAddress: 'Street 1, 34490 Başakşehir/İstanbul, Türkiye', addressCountry: 'TR' });
+  assert.equal(real.taxID, '5050332467');
+  const bare = org({});
+  assert.equal(bare.address, undefined);
+  assert.equal(bare.taxID, undefined);
+});
+
 test('each record type becomes its schema.org type with the required fields', () => {
   const of = (main) => jsonLdGraph({ ...base, main })['@graph'].at(-1);
   // A portfolio company is its own Organization, owned by the holding.
@@ -34,6 +45,9 @@ test('each record type becomes its schema.org type with the required fields', ()
   const report = of({ type: 'Report', datePublished: '2026-03-27' });
   assert.deepEqual([report['@type'], report.headline, report.datePublished, report.publisher['@id']], ['Report', 'X', '2026-03-27', 'https://example.org/#organization']);
   assert.equal(of({ type: 'SoftwareApplication' })['@type'], 'SoftwareApplication');
+  // A product of the company: its own site, its licence and its public code, published by the company.
+  const product = of({ type: 'SoftwareApplication', url: 'https://corecore.dev', license: 'MIT', codeRepository: 'https://github.com/atonota/corecore' });
+  assert.deepEqual([product.url, product.license, product.sameAs, product.publisher['@id']], ['https://corecore.dev', 'https://opensource.org/license/mit', ['https://github.com/atonota/corecore'], 'https://example.org/#organization']);
   assert.equal(of({ type: 'NewsArticle', datePublished: '2026-11-12' }).datePublished, '2026-11-12');
   assert.equal(of({ type: 'Event', startDate: '2027-01-21' }).location['@type'], 'VirtualLocation');
   const job = of({ type: 'JobPosting', descriptionHtml: '<p>a</p>', datePosted: '2026-11-30', location: 'Berlin' });

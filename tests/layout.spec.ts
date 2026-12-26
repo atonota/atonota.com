@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PAGES, SAMPLE_PAGES, VIEWPORTS, label, localeOfPath, open, overlappingControls, pageOverflow, smallText } from './helpers';
+import { label, live, localeOfPath, open, overlappingControls, pageOverflow, PAGES, SAMPLE_PAGES, smallText, VIEWPORTS } from './helpers';
 
 // Mobile first: every page is accepted at 320 CSS px first; the sample pages then at every width in order.
 for (const path of PAGES) {
@@ -139,7 +139,8 @@ for (const path of SAMPLE_PAGES) {
 test('tables scroll inside their own container at 320', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   let overflowing = 0;
-  for (const path of ['de/investor-relations/aktionaersinformationen', 'en-gb/careers', 'tr/kariyer', 'de/karriere']) {
+  // Tables on published pages: the privacy notice and the accessibility statement.
+  for (const path of live(['de/investor-relations/aktionaersinformationen', 'en-gb/careers', 'de/rechtliches/datenschutz', 'en-gb/accessibility', 'tr/yasal/gizlilik'])) {
     await open(page, path);
     const wraps = page.locator('main .table-wrap');
     expect(await wraps.count(), `a table on ${path}`).toBeGreaterThan(0);

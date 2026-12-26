@@ -1,7 +1,7 @@
 // HAREKET.md section 8: one shared scrim (2 px blur, black at 0.2) fades in behind every open
 // overlay and out when it closes. A click on it closes the overlay; Escape returns focus.
 import { expect, test } from '@playwright/test';
-import { open } from './helpers';
+import { open, FORM_SHOWN } from './helpers';
 
 const scrim = (page: import('@playwright/test').Page) =>
   page.locator('.scrim').evaluate((el) => {
@@ -40,6 +40,7 @@ test('a header dropdown shows the scrim, a click on it closes the dropdown, the 
 });
 
 test('the form dropdown shows the scrim and stays above it', async ({ page }) => {
+  test.skip(!FORM_SHOWN, 'no page shows a form: the form endpoint is not set yet');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, 'de/kontakt');
   const combo = page.locator('#form-contact [role="combobox"]').first();

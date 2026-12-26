@@ -4,7 +4,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { CONTACT_INTENTS } from '../src/lib/registry.mjs';
-import { PAGES, open } from './helpers';
+import { FORM_SHOWN, PAGES, open } from './helpers';
+
+// No page shows a form while the endpoint is empty (src/components/Sections.astro).
+test.skip(!FORM_SHOWN, 'no page shows a form: the form endpoint is not set yet');
 
 const COMBO = '#form-contact fieldset[data-field-box="intent"] [role="combobox"]';
 const DE: Record<string, string> = JSON.parse(readFileSync('src/i18n/de-DE.json', 'utf8')).contact.intent;

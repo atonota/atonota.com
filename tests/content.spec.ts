@@ -6,7 +6,7 @@ import { PAGES, RECORDS, ROUTES, label, open, rel } from './helpers';
 
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
 
-test('home pages present both portfolio companies with links to their own sites', async ({ page }) => {
+test('home pages present both products with links to their own sites', async ({ page }) => {
   for (const path of ['de', 'en-gb', 'tr']) {
     await open(page, path);
     const text = await page.locator('main').innerText();
@@ -120,12 +120,17 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
   expect(problems).toEqual([]);
 });
 
-test('the contact page shows the e-mail address, telephone and postal address from the settings in every language', async ({ page }) => {
+// No e-mail address or telephone number is given yet: the contact page shows the postal address and the
+// public GitHub channels, and never an empty mail or phone link.
+test('the contact page shows the postal address and the GitHub channels, and no empty mail or phone link', async ({ page }) => {
   for (const path of ['de/kontakt', 'en-gb/contact', 'tr/iletisim']) {
     await open(page, path);
     const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
-    expect(text, path).toContain(company.contact_channels.email);
-    expect(text, path).toContain(company.contact_channels.phone);
+    expect(text, path).toContain(company.legal_company_name);
     expect(text, path).toContain(company.registered_address.split(',')[0]);
+    expect(await page.locator('main a[href$="/atonota.com/issues"]').count(), path).toBe(1);
+    expect(await page.locator('main a[href$="/security/advisories/new"]').count(), path).toBe(1);
+    if (!company.contact_channels.email) await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    if (!company.contact_channels.phone) await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   }
 });

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { PAGES, SAMPLE_PAGES, label, open } from './helpers';
+import { PAGES, SAMPLE_PAGES, label, open, FORM_SHOWN } from './helpers';
 
 // Automated rules cover part of WCAG 2.2 AA; they do not prove full conformance.
 // Colours are judged in their final state: with reduced motion, items appear at once instead of
@@ -56,6 +56,7 @@ test('open menus and dropdowns pass axe in both themes', async ({ page }) => {
 });
 
 test('the open intent combobox passes axe in both themes', async ({ page }) => {
+  test.skip(!FORM_SHOWN, 'no page shows a form: the form endpoint is not set yet');
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await open(page, 'de/kontakt');
@@ -66,6 +67,7 @@ test('the open intent combobox passes axe in both themes', async ({ page }) => {
 });
 
 test('form errors pass axe', async ({ page }) => {
+  test.skip(!FORM_SHOWN, 'no page shows a form: the form endpoint is not set yet');
   await open(page, 'de/kontakt');
   await page.getByRole('button', { name: 'Nachricht senden' }).click();
   await expect(page.locator('.form-errors')).toBeVisible();

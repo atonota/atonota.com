@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { gzipSync } from 'node:zlib';
 import { BASE_URL } from '../playwright.config';
+import { live } from './helpers';
 
 // First-view budget, gzip at the zlib default level. Fonts are already compressed and count as sent.
 // A cold visit is a first visit, so the consent banner and its script are part of the first view.
@@ -8,7 +9,7 @@ const BUDGET = { js: 10 * 1024, css: 30 * 1024, font: 90 * 1024, html: 40 * 1024
 const origin = new URL(BASE_URL).origin;
 
 for (const width of [320, 1366]) {
-  for (const path of ['de', 'de/portfolio/corecore', 'en-gb/contact', 'tr/haberler', 'de/investor-relations/berichte']) {
+  for (const path of live(['de', 'de/portfolio/corecore', 'en-gb/contact', 'tr/haberler', 'de/investor-relations/berichte', 'tr/hakkimizda'])) {
     test(`network /${path} at ${width}: local only, no failures, within budget`, async ({ browser }, testInfo) => {
       // A cold, isolated context: no cache and no service worker.
       const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
@@ -69,7 +70,7 @@ for (const width of [320, 1366]) {
 const IMAGE_BUDGET: Record<number, number> = { 390: 200 * 1024, 1366: 400 * 1024 };
 const IMAGE_FILE_MAX = 250 * 1024;
 for (const [width, dpr] of [[390, 1], [1366, 1], [390, 3], [1366, 2]] as const) {
-  for (const path of ['de', 'de/portfolio', 'de/ueber-uns', 'en-gb/portfolio/idp-pass', 'en-gb/news', 'tr/kariyer']) {
+  for (const path of live(['de', 'de/portfolio', 'de/ueber-uns', 'en-gb/portfolio/idp-pass', 'en-gb/news', 'tr/kariyer', 'tr/iletisim'])) {
     test(`images /${path} at ${width} (${dpr}x): first view within the image budget`, async ({ browser }, testInfo) => {
       const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: dpr, serviceWorkers: 'block' });
       const page = await context.newPage();

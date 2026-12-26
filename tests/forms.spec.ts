@@ -2,7 +2,10 @@
 // fields have no name, and a valid submit only opens the thank-you page of the same language.
 import { expect, test } from '@playwright/test';
 import { company } from '../src/site.config.mjs';
-import { focusIndicatorProblem, open, pathOf, tabKeys } from './helpers';
+import { FORM_SHOWN, focusIndicatorProblem, open, pathOf, tabKeys } from './helpers';
+
+// No page shows a form while the endpoint is empty (src/components/Sections.astro).
+test.skip(!FORM_SHOWN, 'no page shows a form: the form endpoint is not set yet');
 
 let KEYS = tabKeys('chromium');
 test.beforeEach(({ browserName }) => {

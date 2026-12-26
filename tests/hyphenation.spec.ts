@@ -1,7 +1,7 @@
 // Only long words may hyphenate: with hyphenate-limit-chars 12 5 5 a word needs twelve
 // characters, so no word of ten letters or fewer (with or without punctuation) breaks.
 import { expect, test } from '@playwright/test';
-import { PAGES, open } from './helpers';
+import { PAGES, live, open } from './helpers';
 
 const GERMAN = PAGES.filter((p) => p === 'de' || p.startsWith('de/'));
 
@@ -51,7 +51,7 @@ test('no German word of ten letters or fewer is hyphenated at 320 px', async ({ 
 // Simulated here by giving the page a language without a dictionary: the head script must notice
 // that hyphenation does not work and switch to the last-resort word break (never break-all).
 // The longest German pages: shareholder information, cookie policy, leadership, sitemap, contact.
-const LONG_GERMAN = [
+const LONG_GERMAN = live([
   // The investor relations page has a featured title with one long word ("Unternehmenspräsentation").
   'de/investor-relations',
   'de/investor-relations/aktionaersinformationen',
@@ -62,7 +62,9 @@ const LONG_GERMAN = [
   'de/rechtliches/datenschutz',
   'de/ueber-uns/corporate-governance',
   'de/wertschoepfung',
-];
+  // The legal notice carries the long registered address.
+  'de/impressum',
+]);
 for (const [path, lang] of LONG_GERMAN.flatMap((p) => [[p, 'zz-ZZ'], [p, 'zxx']] as const)) {
   test(`without a hyphenation dictionary (lang ${lang}) /${path} still fits 320 px at 200 % text`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
@@ -105,7 +107,7 @@ test('where hyphenation works, the fallback stays off', async ({ page, browserNa
 
 // The same simulation with the menu and every submenu open (the CI failures on Linux WebKit),
 // and the forced-split check: without a dictionary only words longer than their line may break.
-for (const path of ['de', 'de/portfolio/corecore', 'de/karriere', ...LONG_GERMAN.slice(0, 5)]) {
+for (const path of live(['de', 'de/portfolio/corecore', 'de/karriere', 'de/ueber-uns', ...LONG_GERMAN.slice(0, 5)])) {
   test(`without a hyphenation dictionary /${path}: open submenus fit, only over-long words break`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await open(page, path);
