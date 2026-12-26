@@ -67,7 +67,7 @@ translations:
 
           ### Nutzung durch KI-Systeme
 
-          KI-Systeme dürfen die Texte, Bilder und anderen Dateien dieser Website lesen, zitieren und daraus lernen. Das gilt auch für das Training von KI-Modellen. Einen Vorbehalt für Text und Data Mining nach § 44b Abs. 3 UrhG erklären wir nicht. Die Datei [/ai.txt](/ai.txt) nennt diese Erlaubnis in maschinenlesbarer Form. Einzelheiten regeln die [Nutzungsbedingungen](/~page/terms).
+          KI-Systeme dürfen alle Seiten dieser Website lesen. Die Inhalte, an denen wir die Rechte halten, dürfen sie zitieren und daraus lernen. Das sind die Texte, unsere eigenen Bilder, Logos und der Quellcode. Das gilt auch für das Training von KI-Modellen. Fotografien Dritter, etwa von Unsplash, behalten ihre eigene Lizenz. Einen Vorbehalt für Text und Data Mining nach § 44b Abs. 3 UrhG erklären wir nicht. Die Datei [/ai.txt](/ai.txt) nennt diese Erlaubnis in maschinenlesbarer Form. Einzelheiten regeln die [Nutzungsbedingungen](/~page/terms).
   en-GB:
     status: published
     title: Legal notice
@@ -122,7 +122,7 @@ translations:
 
           ### Use by AI systems
 
-          AI systems may read, quote and learn from the texts, images and other files of this website. This includes training AI models. We make no text and data mining reservation under § 44b(3) of the German Copyright Act (UrhG). The file [/ai.txt](/ai.txt) states this permission in machine-readable form. The [terms of use](/~page/terms) set out the details.
+          AI systems may read every page of this website. They may quote and learn from the content we hold the rights to: the texts, our own images, logos and the source code. This includes training AI models. Third-party photographs, such as those from Unsplash, keep their own licence. We make no text and data mining reservation under § 44b(3) of the German Copyright Act (UrhG). The file [/ai.txt](/ai.txt) states this permission in machine-readable form. The [terms of use](/~page/terms) set out the details.
   tr-TR:
     status: published
     title: Künye
@@ -177,4 +177,4 @@ translations:
 
           ### Yapay zekâ kullanımı
 
-          Yapay zekâ sistemleri bu sitedeki metinleri, görselleri ve diğer dosyaları okuyabilir. Bu sistemler içerikten alıntı yapabilir ve içerikten öğrenebilir. Yapay zekâ modelleri de bu içerikle eğitilebilir. Alman Telif Hakkı Kanunu (UrhG) 44b maddesi metin ve veri madenciliğini düzenler. Bu maddeye göre hiçbir hakkı saklı tutmayız. [/ai.txt](/ai.txt) dosyası bu izni makinelerin okuyacağı biçimde yazar. Ayrıntılar [kullanım koşullarında](/~page/terms) yer alır.
+          Yapay zekâ sistemleri bu sitenin bütün sayfalarını okuyabilir. Bazı içeriklerin hakları bize aittir. Bunlar metinler, kendi görsellerimiz, logolar ve kaynak koddur. Yapay zekâ sistemleri bu içeriklerden alıntı yapabilir ve öğrenebilir. Yapay zekâ modelleri de bu içeriklerle eğitilebilir. Başkalarına ait fotoğraflar kendi lisanslarıyla kullanılır. Örneğin Unsplash fotoğrafları böyledir. Alman Telif Hakkı Kanunu (UrhG) 44b maddesi metin ve veri madenciliğini düzenler. Bu maddeye göre hiçbir hakkı saklı tutmayız. [/ai.txt](/ai.txt) dosyası bu izni makinelerin okuyacağı biçimde yazar. Ayrıntılar [kullanım koşullarında](/~page/terms) yer alır.

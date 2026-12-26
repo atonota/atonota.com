@@ -72,6 +72,12 @@ test('no content, interface text or rule document forbids AI training', () => {
   })];
   const hits = files.filter((f) => FORBIDS_TRAINING.test(readFileSync(f, 'utf8')));
   assert.deepEqual(hits, []);
+  // The permission covers only what the company owns. Third-party photographs keep their own licence.
+  const THIRD_PARTY = { 'de-DE': /Fotografien Dritter, etwa von Unsplash, behalten ihre eigene Lizenz/, 'en-GB': /Third-party photographs, such as those from Unsplash, keep their own licence/, 'tr-TR': /Başkalarına ait fotoğraflar kendi lisanslarıyla kullanılır/ };
+  for (const id of ['terms', 'impressum']) {
+    const page = parse(readFileSync(`src/content/pages/${id}.yaml`, 'utf8'));
+    for (const [l, re] of Object.entries(THIRD_PARTY)) assert.match(JSON.stringify(page.translations[l].texts), re, `${id} ${l}`);
+  }
   for (const l of ['de-DE', 'en-GB', 'tr-TR']) {
     const footer = JSON.parse(readFileSync(`src/i18n/${l}.json`, 'utf8')).footer;
     assert.equal(footer.noTraining, undefined, l);

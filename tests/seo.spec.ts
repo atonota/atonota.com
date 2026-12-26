@@ -209,6 +209,10 @@ test('machine files: ai.txt, tdmrep.json, humans.txt, security.txt and sitemap.t
   expect(ai).toMatch(/^Allow: \/$/m);
   expect(ai).not.toMatch(/^Disallow:/m);
   expect(ai).toMatch(/may be used to train AI models/);
+  // The permission covers only what the company owns; third-party photographs keep their own licence.
+  expect(ai).toMatch(/content the company owns/);
+  expect(ai).toMatch(/^# Third-party photographs .*keep their own licence\.$/m);
+  expect(ai).not.toMatch(/photographs[^\n]*may be used to train/);
   const tdm = JSON.parse(readFileSync(join(DIST, '.well-known', 'tdmrep.json'), 'utf8'));
   expect(tdm[0]['tdm-reservation']).toBe(0);
   expect(tdm[0]['tdm-policy']).toBeUndefined();
@@ -217,6 +221,8 @@ test('machine files: ai.txt, tdmrep.json, humans.txt, security.txt and sitemap.t
   for (const part of ['/* TEAM */', '/* THANKS */', '/* SITE */', 'GORSEL-KAYNAKLARI.md', 'WCAG 2.2 AA', `${ORIGIN}/`]) expect(humans).toContain(part);
   expect(humans).not.toMatch(/not licensed for AI/);
   expect(readFileSync(join(DIST, 'llms.txt'), 'utf8')).not.toMatch(/not licensed for AI/);
+  expect(humans).toMatch(/Third-party photographs keep their own licence/);
+  expect(readFileSync(join(DIST, 'llms.txt'), 'utf8')).toMatch(/Third-party photographs .*keep their own licence/);
   const security = readFileSync(join(DIST, '.well-known', 'security.txt'), 'utf8');
   const field = (name: string) => security.match(new RegExp(`^${name}: (.+)$`, 'm'))?.[1];
   expect(field('Contact')).toMatch(/^https:\/\/github\.com\/.+\/security\/advisories\/new$/);

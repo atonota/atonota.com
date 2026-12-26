@@ -67,7 +67,7 @@ translations:
       ai:
         title: Nutzung durch KI-Systeme
         md: |
-          Suchmaschinen, KI-gestützte Suchassistenten und Sprachmodelle dürfen diese Website lesen. Sie dürfen die Texte, Bilder und sonstigen Dateien zitieren und daraus lernen. Die Inhalte dürfen auch zum Training von KI-Modellen genutzt werden.
+          Suchmaschinen, KI-gestützte Suchassistenten und Sprachmodelle dürfen alle Seiten dieser Website lesen. Die Inhalte, an denen wir die Rechte halten, dürfen sie zitieren und daraus lernen. Das sind die Texte, unsere eigenen Bilder, Logos und der Quellcode. Diese Inhalte dürfen auch zum Training von KI-Modellen genutzt werden. Fotografien Dritter, etwa von Unsplash, behalten ihre eigene Lizenz. Für sie räumen wir keine Rechte ein.
 
           Einen Vorbehalt für Text und Data Mining nach § 44b Abs. 3 UrhG erklären wir nicht. Die maschinenlesbare Fassung dieser Erlaubnis steht in der Datei [/ai.txt](/ai.txt).
       liability:
@@ -140,7 +140,7 @@ translations:
       ai:
         title: Use by AI systems
         md: |
-          Search engines, AI search assistants and language models may read this website. They may quote and learn from its texts, images and other files. The content may also be used to train AI models.
+          Search engines, AI search assistants and language models may read every page of this website. They may quote and learn from the content we hold the rights to: the texts, our own images, logos and the source code. This content may also be used to train AI models. Third-party photographs, such as those from Unsplash, keep their own licence, and we grant no rights to them.
 
           We make no text and data mining reservation under § 44b(3) of the German Copyright Act (UrhG). The machine-readable form of this permission is in the file [/ai.txt](/ai.txt).
       liability:
@@ -213,7 +213,7 @@ translations:
       ai:
         title: Yapay zekâ kullanımı
         md: |
-          Arama motorları, yapay zekâ destekli arama yardımcıları ve dil modelleri bu siteyi okuyabilir. Bu sistemler sitedeki metinlerden, görsellerden ve diğer dosyalardan alıntı yapabilir. Bu sistemler içerikten öğrenebilir. Yapay zekâ modelleri de bu içerikle eğitilebilir.
+          Arama motorları, yapay zekâ destekli arama yardımcıları ve dil modelleri bu sitenin bütün sayfalarını okuyabilir. Bazı içeriklerin hakları bize aittir. Bunlar metinler, kendi görsellerimiz, logolar ve kaynak koddur. Bu sistemler bu içeriklerden alıntı yapabilir ve öğrenebilir. Yapay zekâ modelleri de bu içeriklerle eğitilebilir. Başkalarına ait fotoğraflar kendi lisanslarıyla kullanılır. Örneğin Unsplash fotoğrafları böyledir. Bu fotoğraflar için hiçbir hak vermeyiz.
 
           Alman Telif Hakkı Kanunu (UrhG) 44b maddesi metin ve veri madenciliğini düzenler. Bu maddeye göre hiçbir hakkı saklı tutmayız. Bu iznin makinelerin okuyabileceği hâli [/ai.txt](/ai.txt) dosyasındadır.
       liability:
