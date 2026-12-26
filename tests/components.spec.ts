@@ -198,13 +198,13 @@ test.describe('legal pages', () => {
     }
   });
 
-  test('the cookie policy covers every named vendor in all three languages', async ({ page }) => {
+  test('the cookie policy covers every service in use in all three languages', async ({ page }) => {
     for (const locale of LOCALE_CODES) {
       await open(page, pathOf('pages', 'cookies', locale));
       const text = await page.locator('main').innerText();
-      for (const vendor of ['Yandex Metrica', 'Google Analytics', 'Meta', 'Criteo', 'AdRoll', 'Taboola']) expect(text, `${locale}: ${vendor}`).toContain(vendor);
-      // Each vendor has its cookie table (names and lifetimes).
-      expect(await page.locator('main .table-wrap table').count(), locale).toBeGreaterThanOrEqual(6);
+      for (const vendor of ['Google Tag Manager', 'Google Analytics', 'Yandex Metrica', 'Microsoft Clarity']) expect(text, `${locale}: ${vendor}`).toContain(vendor);
+      // Each measurement service has its cookie table (names and lifetimes).
+      expect(await page.locator('main .table-wrap table').count(), locale).toBeGreaterThanOrEqual(3);
     }
   });
 });

@@ -12,7 +12,7 @@ test('demo items are found in records and sections', () => {
   // Invented portfolio figures, news and reports are demo records; sections can be demo on their own.
   assert.ok(items.some((i) => i.collection === 'portfolio' && i.id === 'corecore' && !i.section));
   assert.ok(items.some((i) => i.collection === 'news' && !i.section));
-  assert.ok(items.some((i) => i.collection === 'pages' && i.id === 'cookies' && i.section === 'yandex'));
+  assert.ok(items.some((i) => i.collection === 'pages' && i.id === 'cookies' && i.section === 'contact'));
   assert.ok(items.some((i) => i.collection === 'pages' && i.id === 'impressum'));
 });
 

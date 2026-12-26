@@ -3,16 +3,20 @@
 // 30 and 45 percent of the viewport height, in the inverse theme. "Accept all" and "Reject all" have
 // equal weight; "Settings" opens the category switches (necessary always on; analytics; marketing).
 // The choice is kept on this device (localStorage, guarded) and the footer link reopens the banner.
-// No tracker is ever loaded: the state is only exposed as window.consent and a "consentchange" event.
+// The state is exposed as window.consent and a "consentchange" event on document. Measurement runs
+// through Google Tag Manager (GTM_ID in site.config.mjs). It loads only after the visitor agrees to
+// analytics or marketing, with Consent Mode v2: "default" (all denied) first, then the "update".
+// A later rejection sends a denied update and removes the measurement cookies; nothing loads twice.
 // It is a labelled region, not a modal: focus is never trapped and the page stays usable.
 // Without JavaScript nothing is stored and nothing could be loaded, so the banner stays hidden.
+import { GTM_ID } from '../site.config.mjs';
 interface Props {
   ctx: any;
 }
 const { ctx } = Astro.props;
 const policy = ctx.page('cookies');
 ---
-<section class="consent" id="consent" aria-labelledby="consent-title" data-consent hidden>
+<section class="consent" id="consent" aria-labelledby="consent-title" data-consent data-gtm={GTM_ID} hidden>
   <div class="consent-inner">
     <!-- The text part scrolls inside the banner; the action row below always stays in view. -->
     <div class="consent-body">
@@ -63,6 +67,9 @@ const policy = ctx.page('cookies');
 <script is:inline>
   (function () {
     var KEY = 'atonota-consent';
+    // Raise this number when the services behind a category change: an older choice is asked again.
+    // Version 1 was stored before the site had any measurement.
+    var VERSION = 2;
     var box = document.querySelector('[data-consent]');
     var skip = document.querySelector('[data-consent-skip]');
     if (!box) return;
@@ -70,7 +77,7 @@ const policy = ctx.page('cookies');
     var read = function () {
       try {
         var v = JSON.parse(localStorage.getItem(KEY) || 'null');
-        return v && v.v === 1 ? v : null;
+        return v && v.v === VERSION ? v : null;
       } catch (e) {
         return null;
       }
@@ -111,7 +118,7 @@ const policy = ctx.page('cookies');
       setTimeout(done, ms + 20);
     };
     var save = function (analytics, marketing) {
-      state = { v: 1, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10) };
+      state = { v: VERSION, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10) };
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       publish(state);
       var opener = document.querySelector('button[data-consent-open]');
@@ -150,6 +157,42 @@ const policy = ctx.page('cookies');
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
     else wire();
+    // Measurement. Nothing runs, and no dataLayer exists, until analytics or marketing is allowed.
+    var gtm = box.getAttribute('data-gtm');
+    var loaded = false;
+    document.addEventListener('consentchange', function (e) {
+      var c = e.detail;
+      var on = c.analytics || c.marketing;
+      // Without analytics consent, remove the measurement cookies on this host and its parents.
+      if (!c.analytics) {
+        document.cookie.split(/; */).forEach(function (pair) {
+          var name = pair.split('=')[0];
+          if (!/^(_ga|_gid|_ym_|_clck|_clsk)/.test(name)) return;
+          var host = location.hostname.split('.');
+          var gone = name + '=; Max-Age=0; path=/';
+          document.cookie = gone;
+          for (var i = 0; i < host.length - 1; i++) document.cookie = gone + '; domain=.' + host.slice(i).join('.');
+        });
+      }
+      if (!gtm || (!loaded && !on)) return;
+      var w = window;
+      var dl = (w.dataLayer = w.dataLayer || []);
+      if (!w.gtag) {
+        w.gtag = function () { dl.push(arguments); };
+        w.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+      }
+      var a = c.analytics ? 'granted' : 'denied';
+      var m = c.marketing ? 'granted' : 'denied';
+      w.gtag('consent', 'update', { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m });
+      dl.push({ event: 'consent_update', consent_analytics: c.analytics, consent_marketing: c.marketing });
+      if (loaded) return;
+      loaded = true;
+      dl.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm);
+      document.head.appendChild(s);
+    });
     publish(state);
     if (!state) show();
   })();

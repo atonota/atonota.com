@@ -143,9 +143,10 @@ const theme = {
           });
           document.documentElement.classList.add('reveal');
         }
-        // "On this page": mark the section being read (a band in the upper part of the viewport).
+        // "On this page": mark the section being read, the last one whose heading has reached the
+        // upper 30 % of the viewport. Checked on scroll, so a jump that skips the band still counts.
         var toc = document.querySelector('[data-toc]');
-        if (toc && 'IntersectionObserver' in window) {
+        if (toc) {
           var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
           var mark = function (id) {
             links.forEach(function (l) {
@@ -153,13 +154,16 @@ const theme = {
               else l.removeAttribute('aria-current');
             });
           };
-          var spy = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
-          }, { rootMargin: '-15% 0px -70% 0px' });
-          links.forEach(function (l) {
-            var t = document.getElementById(decodeURIComponent(l.getAttribute('href').slice(1)));
-            if (t) spy.observe(t);
-          });
+          var heads = links.map(function (l) { return document.getElementById(decodeURIComponent(l.getAttribute('href').slice(1))); }).filter(Boolean);
+          var queued = false;
+          var spy = function () {
+            queued = false;
+            var id = null;
+            heads.forEach(function (t) { if (t.getBoundingClientRect().top <= innerHeight * 0.3) id = t.id; });
+            if (id) mark(id);
+          };
+          addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+          spy();
         }
         // Words that do not fit even after hyphenation (for example "Geschäftsbericht" at 200 %
         // text on a 320 px screen): WebKit ignores overflow-wrap while hyphens is auto, so such a
