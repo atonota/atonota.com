@@ -113,7 +113,8 @@ Her sayfa arama motorları, sosyal ağlar ve yapay zekâ araçları için ek bil
 - Dublin Core bilgisi sayfanın başlığını, dilini, tarihini ve lisansını anlatır.
 - `llms.txt` dosyası yapay zekâ araçları için bütün sayfaları listeler. `llms-full.txt` dosyası bütün sayfaların metnini taşır.
 - Site haritası derlemeden sonra üretilir. Harita yalnız gerçekten var olan sayfaları listeler. Kayıtlı bir sayfa eksikse derleme durur.
-- Arama motorları ve yapay zekâ arama botları siteyi okuyabilir. Model eğitimi yapan botlar siteyi kullanamaz. Bunu `robots.txt`, `ai.txt` ve `.well-known/tdmrep.json` dosyaları söyler. Bu, sizin 1 Aralık 2026 Salı günkü kararınızdır.
+- Bütün botlar siteyi okuyabilir. Arama motorları ve yapay zekâ arama botları da okuyabilir. Model eğitimi yapan botlar da siteyi okuyabilir. Yapay zekâ sistemleri metinleri alıntılayabilir ve onlardan öğrenebilir. Bunu `robots.txt`, `ai.txt` ve `.well-known/tdmrep.json` dosyaları söyler. Bu, sizin 26 Aralık 2026 Cumartesi günkü kararınızdır. Bu karar 1 Aralık 2026 Salı günkü eski kararın yerine geçer.
+- Hiçbir yapay zekâ botuna engel koymayın. Örneğin `robots.txt` dosyasına `Disallow` satırı eklemeyin. Sayfalara `noai` ya da `tdm-reservation` etiketi de eklemeyin. Künye ve kullanım koşulları sayfaları da yapay zekâ kullanımına izin verir. Testler bu engellerin geri gelmesini yakalar.
 - Bot listesi `src/lib/crawlers.mjs` dosyasındadır.
 
 Marka görselini ve uygulama simgelerini `public` klasörü tutar. Ürün adı ya da logo değişirse bu görselleri yeniden üretin: `npm run brand:images`.

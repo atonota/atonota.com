@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readPage, sitemapXml, expectedPaths, writeSitemaps } from '../src/integrations/sitemap.ts';
-import { robotsTxt, SEARCH_BOTS, TRAINING_BOTS } from '../src/lib/crawlers.mjs';
+import { robotsTxt, SEARCH_BOTS, AI_MODEL_BOTS } from '../src/lib/crawlers.mjs';
 import { CONTACT_CONTEXT_FIELDS } from '../src/lib/registry.mjs';
 import { allRoutes, COLLECTIONS } from '../src/lib/site-data.mjs';
 import { fillTokens } from '../src/loaders/yaml-records.mjs';
@@ -45,18 +45,36 @@ test('a registry page missing from the build stops the build with a clear messag
   assert.throws(() => writeSitemaps(dist, '.', 'https://atonota.com', ''), /missing from the build/);
 });
 
-test('robots.txt: search bots read, training bots do not, everything parses as groups', () => {
+test('robots.txt: search bots and AI model bots read every page, everything parses as groups', () => {
   const txt = robotsTxt({ siteUrl: 'https://atonota.com', base: '' });
   assert.equal(SEARCH_BOTS.length, 11);
-  assert.equal(TRAINING_BOTS.length, 11);
+  assert.equal(AI_MODEL_BOTS.length, 11);
   // Yandex Clean-param names the contact page's own query parameters.
   assert.match(txt, new RegExp(`^Clean-param: ${CONTACT_CONTEXT_FIELDS.join('&')} /$`, 'm'));
   for (const line of txt.split('\n')) assert.match(line, /^(|#.*|User-agent: \S+|Allow: \/|Disallow: \/|Clean-param: \S+ \/|Sitemap: https:\/\/\S+)$/, line);
   const groups = txt.split('\n\n').map((g) => g.split('\n').filter((l) => !l.startsWith('#')));
   const groupOf = (bot) => groups.find((g) => g.includes(`User-agent: ${bot}`));
   for (const b of SEARCH_BOTS) assert.ok(groupOf(b).includes('Allow: /'), b);
-  for (const b of TRAINING_BOTS) assert.ok(groupOf(b).includes('Disallow: /'), b);
+  // Owner's decision (26 December 2026): AI training and dataset crawlers may read the site too.
+  for (const b of AI_MODEL_BOTS) assert.ok(groupOf(b).includes('Allow: /'), b);
+  assert.ok(!/^Disallow:/m.test(txt), 'no crawler is refused');
   assert.ok(groupOf('*').includes('Allow: /'));
   assert.match(txt, /^Sitemap: https:\/\/atonota\.com\/sitemap\.xml$/m);
   assert.ok(!/msvalidate|google-site-verification|yandex-verification/.test(readFileSync('src/components/SeoHead.astro', 'utf8')), 'no verification tags');
+});
+
+// Owner's decision (26 December 2026): AI systems may read, quote and learn from the site. No page
+// text, interface message or rule document may forbid AI training again.
+const FORBIDS_TRAINING = /not licensed for (AI|training)|not be used to train|no training of AI|nicht (zum|für das) Training|kein Training von KI|eğitiminde kullanılamaz|eğitimi için lisanslanmamış|eğitimi yasağı|Nutzungsvorbehalt|reservation of rights under § 44b|44b maddesinin 3/i;
+test('no content, interface text or rule document forbids AI training', () => {
+  const files = ['ICERIK.md', 'README.md', ...['src/content', 'src/i18n', 'src/data'].flatMap(function walk(dir) {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : /\.(ya?ml|json)$/.test(e.name) ? [join(dir, e.name)] : []));
+  })];
+  const hits = files.filter((f) => FORBIDS_TRAINING.test(readFileSync(f, 'utf8')));
+  assert.deepEqual(hits, []);
+  for (const l of ['de-DE', 'en-GB', 'tr-TR']) {
+    const footer = JSON.parse(readFileSync(`src/i18n/${l}.json`, 'utf8')).footer;
+    assert.equal(footer.noTraining, undefined, l);
+    assert.ok(footer.aiUse, l);
+  }
 });

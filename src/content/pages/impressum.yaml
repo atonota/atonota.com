@@ -59,15 +59,15 @@ translations:
 
           ### Texte
 
-          Die Texte dieser Website sind urheberrechtlich geschützt. Rechteinhaberin ist die {{company}}. Kurze Zitate mit Quellenangabe sind im gesetzlichen Rahmen erlaubt. Jede darüber hinausgehende Vervielfältigung oder Bearbeitung bedarf unserer schriftlichen Zustimmung.
+          Die Texte dieser Website sind urheberrechtlich geschützt. Rechteinhaberin ist die {{company}}. Kurze Zitate mit Quellenangabe sind im gesetzlichen Rahmen erlaubt. Jede darüber hinausgehende Vervielfältigung oder Bearbeitung bedarf unserer schriftlichen Zustimmung. Für KI-Systeme gilt die Erlaubnis im Abschnitt „Nutzung durch KI-Systeme“.
 
           ### Fotografien
 
           Die Fotografien stammen von Unsplash und werden nach der Unsplash-Lizenz genutzt. Die Namen der Fotografinnen und Fotografen nennen wir in der Datei [/humans.txt](/humans.txt).
 
-          ### Kein Training von KI-Modellen
+          ### Nutzung durch KI-Systeme
 
-          Texte, Bilder und andere Dateien dieser Website sind nicht für das Training von KI-Modellen lizenziert. Den maschinenlesbaren Nutzungsvorbehalt nach § 44b Abs. 3 UrhG erklären wir in der Datei [/ai.txt](/ai.txt). Einzelheiten regeln die [Nutzungsbedingungen](/~page/terms).
+          KI-Systeme dürfen die Texte, Bilder und anderen Dateien dieser Website lesen, zitieren und daraus lernen. Das gilt auch für das Training von KI-Modellen. Einen Vorbehalt für Text und Data Mining nach § 44b Abs. 3 UrhG erklären wir nicht. Die Datei [/ai.txt](/ai.txt) nennt diese Erlaubnis in maschinenlesbarer Form. Einzelheiten regeln die [Nutzungsbedingungen](/~page/terms).
   en-GB:
     status: published
     title: Legal notice
@@ -114,15 +114,15 @@ translations:
 
           ### Texts
 
-          The texts of this website are protected by copyright. The rights belong to {{company}}. Short quotations with attribution are permitted within the limits of the law. Any further reproduction or adaptation requires our written consent.
+          The texts of this website are protected by copyright. The rights belong to {{company}}. Short quotations with attribution are permitted within the limits of the law. Any further reproduction or adaptation requires our written consent. For AI systems, the permission in the section “Use by AI systems” applies.
 
           ### Photographs
 
           The photographs come from Unsplash and are used under the Unsplash licence. The photographers are credited in the file [/humans.txt](/humans.txt).
 
-          ### No training of AI models
+          ### Use by AI systems
 
-          The texts, images and other files of this website are not licensed for training AI models. We declare the machine-readable reservation of rights under § 44b(3) of the German Copyright Act (UrhG) in the file [/ai.txt](/ai.txt). The [terms of use](/~page/terms) set out the details.
+          AI systems may read, quote and learn from the texts, images and other files of this website. This includes training AI models. We make no text and data mining reservation under § 44b(3) of the German Copyright Act (UrhG). The file [/ai.txt](/ai.txt) states this permission in machine-readable form. The [terms of use](/~page/terms) set out the details.
   tr-TR:
     status: published
     title: Künye
@@ -169,12 +169,12 @@ translations:
 
           ### Metinler
 
-          Bu sitedeki metinler telif hakkıyla korunur. Haklar {{company}} şirketine aittir. Kaynak gösterilerek yapılan kısa alıntılar yasal sınırlar içinde serbesttir. Bunun ötesindeki her çoğaltma ve uyarlama için yazılı onayımız gerekir.
+          Bu sitedeki metinler telif hakkıyla korunur. Haklar {{company}} şirketine aittir. Kaynak gösterilerek yapılan kısa alıntılar yasal sınırlar içinde serbesttir. Bunun ötesindeki her çoğaltma ve uyarlama için yazılı onayımız gerekir. Yapay zekâ sistemleri için “Yapay zekâ kullanımı” bölümündeki izin geçerlidir.
 
           ### Fotoğraflar
 
           Fotoğraflar Unsplash'ten alınmıştır ve Unsplash lisansıyla kullanılır. Fotoğrafçıların adları [/humans.txt](/humans.txt) dosyasında yer alır.
 
-          ### Yapay zekâ eğitimi yasağı
+          ### Yapay zekâ kullanımı
 
-          Bu sitedeki metinler, görseller ve diğer dosyalar yapay zekâ modellerinin eğitimi için lisanslanmamıştır. Alman Telif Hakkı Kanunu (UrhG) 44b maddesinin 3. fıkrası uyarınca makinece okunabilir hak saklı tutma beyanımız [/ai.txt](/ai.txt) dosyasındadır. Ayrıntılar [kullanım koşullarında](/~page/terms) yer alır.
+          Yapay zekâ sistemleri bu sitedeki metinleri, görselleri ve diğer dosyaları okuyabilir. Bu sistemler içerikten alıntı yapabilir ve içerikten öğrenebilir. Yapay zekâ modelleri de bu içerikle eğitilebilir. Alman Telif Hakkı Kanunu (UrhG) 44b maddesi metin ve veri madenciliğini düzenler. Bu maddeye göre hiçbir hakkı saklı tutmayız. [/ai.txt](/ai.txt) dosyası bu izni makinelerin okuyacağı biçimde yazar. Ayrıntılar [kullanım koşullarında](/~page/terms) yer alır.

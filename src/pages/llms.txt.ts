@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${en.summary}`,
     '',
-    `This site is published in German (the source language), British English and Turkish. AtonotA is a holding company; its portfolio companies are corecore (${site.corecore.devUrl}, ${site.corecore.appUrl}) and idp pass (${site.idpass.url}). Product facts about corecore and idp pass are true; people, figures, reports, events and news on this site are sample content until the owner replaces them. The source code is MIT-licensed. The texts and photographs of this website may be read and quoted by search and answer engines, but they are not licensed for AI model training (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
+    `This site is published in German (the source language), British English and Turkish. AtonotA is a holding company; its portfolio companies are corecore (${site.corecore.devUrl}, ${site.corecore.appUrl}) and idp pass (${site.idpass.url}). Product facts about corecore and idp pass are true; people, figures, reports, events and news on this site are sample content until the owner replaces them. The source code is MIT-licensed. Search engines, AI search assistants and language models may read, quote and learn from the texts and photographs of this website, and they may use them to train AI models (see ${SITE_URL}${SITE_BASE}/ai.txt).`,
     '',
   ];
   for (const { code, name } of LOCALES) {

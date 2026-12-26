@@ -59,17 +59,17 @@ translations:
 
           ### Inhalte
 
-          Texte, Grafiken und Gestaltung der Website sind urheberrechtlich geschützt und fallen nicht unter die MIT-Lizenz. Die Fotografien stammen von Unsplash und werden nach der Unsplash-Lizenz genutzt. Ohne unsere schriftliche Zustimmung dürfen Sie die Inhalte nicht über die gesetzlich erlaubten Zwecke hinaus vervielfältigen, verbreiten oder bearbeiten.
+          Texte, Grafiken und Gestaltung der Website sind urheberrechtlich geschützt und fallen nicht unter die MIT-Lizenz. Die Fotografien stammen von Unsplash und werden nach der Unsplash-Lizenz genutzt. Ohne unsere schriftliche Zustimmung dürfen Sie die Inhalte nicht über die gesetzlich erlaubten Zwecke hinaus vervielfältigen, verbreiten oder bearbeiten. Für KI-Systeme gilt die Erlaubnis im Abschnitt „Nutzung durch KI-Systeme“.
 
           ### Marken
 
           {{holding}}, {{corecore}} und {{idpass}} sind Namen von {{holding}} und ihren Portfoliounternehmen. Andere genannte Namen gehören ihren jeweiligen Inhabern.
       ai:
-        title: Kein Training von KI-Modellen
+        title: Nutzung durch KI-Systeme
         md: |
-          Die Texte, Bilder und sonstigen Dateien dieser Website sind nicht für das Training von KI-Modellen lizenziert. Wir behalten uns die Nutzung für Text und Data Mining nach § 44b Abs. 3 UrhG ausdrücklich vor. Die maschinenlesbare Fassung dieses Vorbehalts steht in der Datei [/ai.txt](/ai.txt).
+          Suchmaschinen, KI-gestützte Suchassistenten und Sprachmodelle dürfen diese Website lesen. Sie dürfen die Texte, Bilder und sonstigen Dateien zitieren und daraus lernen. Die Inhalte dürfen auch zum Training von KI-Modellen genutzt werden.
 
-          Suchmaschinen und KI-gestützte Suchassistenten dürfen die Seiten lesen, auffinden und mit Quellenangabe kurz zitieren. Das Training von Modellen mit unseren Inhalten ist davon nicht umfasst.
+          Einen Vorbehalt für Text und Data Mining nach § 44b Abs. 3 UrhG erklären wir nicht. Die maschinenlesbare Fassung dieser Erlaubnis steht in der Datei [/ai.txt](/ai.txt).
       liability:
         title: Haftung
         md: |
@@ -132,17 +132,17 @@ translations:
 
           ### Content
 
-          The texts, graphics and design of the website are protected by copyright and are not covered by the MIT licence. The photographs come from Unsplash and are used under the Unsplash licence. Without our written consent you may not reproduce, distribute or adapt the content beyond the purposes permitted by law.
+          The texts, graphics and design of the website are protected by copyright and are not covered by the MIT licence. The photographs come from Unsplash and are used under the Unsplash licence. Without our written consent you may not reproduce, distribute or adapt the content beyond the purposes permitted by law. For AI systems, the permission in the section “Use by AI systems” applies.
 
           ### Names
 
           {{holding}}, {{corecore}} and {{idpass}} are names of {{holding}} and its portfolio companies. Other names mentioned belong to their respective owners.
       ai:
-        title: No training of AI models
+        title: Use by AI systems
         md: |
-          The texts, images and other files of this website are not licensed for training AI models. We expressly reserve the use for text and data mining under § 44b(3) of the German Copyright Act (UrhG). The machine-readable form of this reservation is in the file [/ai.txt](/ai.txt).
+          Search engines, AI search assistants and language models may read this website. They may quote and learn from its texts, images and other files. The content may also be used to train AI models.
 
-          Search engines and AI search assistants may read and find the pages and quote them briefly with attribution. This does not extend to training models on our content.
+          We make no text and data mining reservation under § 44b(3) of the German Copyright Act (UrhG). The machine-readable form of this permission is in the file [/ai.txt](/ai.txt).
       liability:
         title: Liability
         md: |
@@ -205,17 +205,17 @@ translations:
 
           ### İçerik
 
-          Sitedeki metinler, grafikler ve tasarım telif hakkıyla korunur. Bunlar MIT lisansının kapsamında değildir. Fotoğraflar Unsplash'ten alınmıştır ve Unsplash lisansıyla kullanılır. Yazılı onayımız olmadan içerikleri yasanın izin verdiği amaçların ötesinde çoğaltamaz, yayamaz ve uyarlayamazsınız.
+          Sitedeki metinler, grafikler ve tasarım telif hakkıyla korunur. Bunlar MIT lisansının kapsamında değildir. Fotoğraflar Unsplash'ten alınmıştır ve Unsplash lisansıyla kullanılır. Yazılı onayımız olmadan içerikleri yasanın izin verdiği amaçların ötesinde çoğaltamaz, yayamaz ve uyarlayamazsınız. Yapay zekâ sistemleri için “Yapay zekâ kullanımı” bölümündeki izin geçerlidir.
 
           ### Adlar
 
           {{holding}}, {{corecore}} ve {{idpass}}, {{holding}} ile portföy şirketlerinin adlarıdır. Sitede geçen diğer adlar kendi sahiplerine aittir.
       ai:
-        title: Yapay zekâ eğitimi yasağı
+        title: Yapay zekâ kullanımı
         md: |
-          Bu sitedeki metinler, görseller ve diğer dosyalar yapay zekâ modellerinin eğitimi için lisanslanmamıştır. Metin ve veri madenciliği için kullanım hakkını Alman Telif Hakkı Kanunu (UrhG) 44b maddesinin 3. fıkrası uyarınca açıkça saklı tutarız. Bu beyanın makinelerin okuyabileceği hâli [/ai.txt](/ai.txt) dosyasındadır.
+          Arama motorları, yapay zekâ destekli arama yardımcıları ve dil modelleri bu siteyi okuyabilir. Bu sistemler sitedeki metinlerden, görsellerden ve diğer dosyalardan alıntı yapabilir. Bu sistemler içerikten öğrenebilir. Yapay zekâ modelleri de bu içerikle eğitilebilir.
 
-          Arama motorları ve yapay zekâ destekli arama yardımcıları sayfaları bulabilir ve okuyabilir. Sayfalardan kaynak göstererek kısa alıntı da yapabilirler. İçeriklerimizle model eğitimi bu izne dâhil değildir.
+          Alman Telif Hakkı Kanunu (UrhG) 44b maddesi metin ve veri madenciliğini düzenler. Bu maddeye göre hiçbir hakkı saklı tutmayız. Bu iznin makinelerin okuyabileceği hâli [/ai.txt](/ai.txt) dosyasındadır.
       liability:
         title: Sorumluluk
         md: |

@@ -30,7 +30,7 @@
     "cookieSettings": "Çerez ayarları",
     "summary": "Açık Avrupa kurumsal yazılımı için bağımsız holding. Sabırlı sermaye, yaşayan ortaklık.",
     "licence": "Kaynak kodu MIT lisanslıdır.",
-    "noTraining": "Bu sitenin metinleri yapay zekâ modellerinin eğitiminde kullanılamaz.",
+    "aiUse": "Yapay zekâ sistemleri bu sitenin metinlerini okuyabilir, alıntılayabilir ve onlardan öğrenebilir.",
     "checked": "Bilgiler {date} tarihine göredir.",
     "copyright": "© {year} {company}"
   },
