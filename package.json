@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "AtonotA holding sitesi (Astro, GitHub Pages, de-DE, en-GB, tr-TR)",
+  "description": "AtonotA şirket sitesi (Astro, GitHub Pages, de-DE, en-GB, tr-TR)",
   "license": "MIT",
   "engines": {
     "node": ">=22.23.4"
@@ -18,11 +18,12 @@
     "test:pseudo": "PSEUDO=1 OUT_DIR=dist-pseudo playwright test tests/pseudo.spec.ts",
     "audit:tr": "node scripts/extract-text.mjs",
     "demo:report": "node scripts/demo-report.mjs",
-    "test:scripts": "node --test tests/scripts.test.mjs tests/workflow.test.mjs tests/images.test.mjs tests/seo.test.mjs tests/sitemap.test.mjs tests/deny.test.mjs",
+    "test:scripts": "node --test tests/scripts.test.mjs tests/workflow.test.mjs tests/images.test.mjs tests/seo.test.mjs tests/sitemap.test.mjs tests/deny.test.mjs tests/demo.test.mjs tests/prune.test.mjs",
     "images:credits": "node scripts/image-credits.mjs",
     "brand:images": "node scripts/brand-images.mjs",
     "check:content": "node scripts/check-content.mjs",
-    "check:deny": "node scripts/check-deny.mjs"
+    "check:deny": "node scripts/check-deny.mjs",
+    "check:demo": "node scripts/check-demo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.0",

@@ -10,6 +10,7 @@ import { parse } from 'yaml';
 import type { AstroIntegration } from 'astro';
 import { fillTokens } from '../loaders/yaml-records.mjs';
 import { allRoutes, COLLECTIONS } from '../lib/site-data.mjs';
+import { withoutDemo } from '../lib/demo.mjs';
 
 // The collection list comes from site-data.mjs, so the sitemap check follows the real content folders.
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -53,7 +54,7 @@ export function expectedPaths(root: string) {
   const records: Record<string, any[]> = {};
   for (const name of COLLECTIONS) {
     const dir = join(root, 'src', 'content', name);
-    records[name] = readdirSync(dir).filter((f) => f.endsWith('.yaml')).map((f) => fillTokens(parse(readFileSync(join(dir, f), 'utf8')), f));
+    records[name] = readdirSync(dir).filter((f) => f.endsWith('.yaml')).map((f) => withoutDemo(fillTokens(parse(readFileSync(join(dir, f), 'utf8')), f)));
   }
   return allRoutes(records).filter((r: any) => r.indexable).map((r: any) => r.path as string);
 }

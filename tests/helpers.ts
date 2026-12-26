@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-export { ALL_PAGES as PAGES, SAMPLE_PAGES, ROUTES, RECORDS, rel, localeOfPath, pathOf } from './site';
+export { ALL_PAGES as PAGES, SAMPLE_PAGES, ROUTES, RECORDS, rel, localeOfPath, pathOf, HIDDEN, published, pagesWithSection, FORM_SHOWN, live } from './site';
 
 /** The stored consent choice that ordinary tests start with, so the banner does not cover pages. */
 export const CONSENT_KEY = 'atonota-consent';

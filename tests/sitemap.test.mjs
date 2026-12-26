@@ -1,18 +1,18 @@
 // Node tests for the build-verified sitemap (src/integrations/sitemap.ts) and the crawler policy.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readPage, sitemapXml, expectedPaths, writeSitemaps } from '../src/integrations/sitemap.ts';
 import { robotsTxt, SEARCH_BOTS, AI_MODEL_BOTS } from '../src/lib/crawlers.mjs';
 import { CONTACT_CONTEXT_FIELDS } from '../src/lib/registry.mjs';
 import { allRoutes, COLLECTIONS } from '../src/lib/site-data.mjs';
-import { fillTokens } from '../src/loaders/yaml-records.mjs';
+import { readRawRecords } from '../src/lib/raw-records.mjs';
+import { withoutDemo } from '../src/lib/demo.mjs';
 import { parse } from 'yaml';
-import { readdirSync } from 'node:fs';
 
-const records = Object.fromEntries(COLLECTIONS.map((c) => [c, readdirSync(join('src/content', c)).filter((f) => f.endsWith('.yaml')).map((f) => fillTokens(parse(readFileSync(join('src/content', c, f), 'utf8')), f))]));
+const records = Object.fromEntries(Object.entries(readRawRecords()).map(([c, list]) => [c, list.map(withoutDemo)]));
 const INDEXABLE = allRoutes(records).filter((r) => r.indexable).map((r) => r.path);
 
 const doc = (head) => `<!doctype html><html lang="de-DE"><head>${head}</head><body><main>x</main></body></html>`;
@@ -41,7 +41,9 @@ test('a registry page missing from the build stops the build with a clear messag
   writeFileSync(join(dist, 'de.html'), doc('<link rel="canonical" href="https://atonota.com/de"><meta name="DCTERMS.modified" content="2026-12-01">'));
   // The integration expects exactly the published, indexable routes of AtonotA's own collections.
   assert.deepEqual([...expectedPaths('.')].sort(), [...INDEXABLE].sort());
-  assert.ok(INDEXABLE.some((p) => p.startsWith('/de/portfolio/')) && INDEXABLE.some((p) => p.startsWith('/en-gb/investor-relations/reports/')));
+  assert.ok(INDEXABLE.some((p) => p.startsWith('/de/portfolio/')) && INDEXABLE.some((p) => p.startsWith('/en-gb/portfolio/')));
+  // Demo records never ship, so the sitemap never expects them (src/lib/demo.mjs).
+  assert.ok(!INDEXABLE.some((p) => p.startsWith('/en-gb/investor-relations')));
   assert.throws(() => writeSitemaps(dist, '.', 'https://atonota.com', ''), /missing from the build/);
 });
 

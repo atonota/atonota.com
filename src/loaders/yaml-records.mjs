@@ -5,6 +5,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { site, company, SITE_BASE } from '../site.config.mjs';
+import { withoutDemo } from '../lib/demo.mjs';
 
 export const TOKENS = {
   holding: site.holdingName,
@@ -22,6 +23,8 @@ export const TOKENS = {
   security_txt: `${SITE_BASE}/.well-known/security.txt`,
   company: company.legal_company_name,
   address: company.registered_address,
+  tax_office: company.tax_office,
+  tax_number: company.tax_number,
   email: company.contact_channels.email,
   ir_email: company.contact_channels.investor_email,
   press_email: company.contact_channels.press_email,
@@ -55,7 +58,8 @@ export function yamlRecords(folder) {
         const url = new URL(file, dir);
         const text = await readFile(url, 'utf8');
         const where = `src/content/${folder}/${file}`;
-        const raw = fillTokens(parse(text), where);
+        // Demo records are published in no language, demo sections are dropped (src/lib/demo.mjs).
+        const raw = withoutDemo(fillTokens(parse(text), where));
         if (!raw || !raw.id) throw new Error(`${where}: the record has no id`);
         if (`${raw.id}.yaml` !== file) throw new Error(`${where}: the file name must be "${raw.id}.yaml"`);
         for (const tr of Object.values(raw.translations ?? {})) {
