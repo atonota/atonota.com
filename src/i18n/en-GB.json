@@ -30,7 +30,7 @@
     "cookieSettings": "Cookie settings",
     "summary": "Independent holding company for open European business software. Patient capital, partnership in practice.",
     "licence": "Source code under the MIT licence.",
-    "noTraining": "The text of this website may not be used to train AI models.",
+    "aiUse": "AI systems may read, quote and learn from the text of this website.",
     "checked": "Information as at {date}.",
     "copyright": "© {year} {company}"
   },
@@ -247,6 +247,7 @@
     }
   },
   "consent": {
+    "skip": "Skip to cookie settings",
     "title": "Your privacy, your decision",
     "text": "With your consent we measure visits with Google Analytics, Yandex Metrica and Microsoft Clarity. These services load only after that. You can withdraw at any time.",
     "policy": "Read the cookie policy",

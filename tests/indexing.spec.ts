@@ -11,10 +11,10 @@ import { ROUTES } from './helpers';
 const DIST = 'dist';
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
 
-// The owner's crawler lists (YAYIN.md, 1 December 2026): search and user-fetch bots may read,
-// training and dataset bots may not.
+// The owner's crawler lists. Owner's decision (26 December 2026, replaces 1 December 2026): every
+// crawler may read the site, AI model training and dataset bots included.
 const SEARCH = ['Googlebot', 'Bingbot', 'YandexBot', 'DuckDuckBot', 'Applebot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'];
-const TRAINING = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider', 'cohere-training-data-crawler', 'Amazonbot', 'img2dataset'];
+const AI_MODEL = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider', 'cohere-training-data-crawler', 'Amazonbot', 'img2dataset'];
 
 test('production addresses: the custom domain at its root', () => {
   expect(SITE_URL).toBe(process.env.SITE_URL ? process.env.SITE_URL.replace(/\/+$/, '') : 'https://atonota.com');
@@ -48,13 +48,14 @@ test('every built page carries the robots and googlebot tags the indexing switch
   expect(problems).toEqual([]);
 });
 
-test('robots.txt allows the 11 search bots and every other crawler, refuses the 11 training bots, lists the sitemap', async ({ request }) => {
+test('robots.txt allows the 11 search bots, the 11 AI model bots and every other crawler, lists the sitemap', async ({ request }) => {
   const robots = await (await request.get(`${new URL(BASE_URL).origin}${SITE_BASE}/robots.txt`)).text();
   const groups = robots.split('\n\n').map((g) => g.split('\n').filter((l) => !l.startsWith('#')));
   const groupOf = (bot: string) => groups.find((g) => g.includes(`User-agent: ${bot}`));
   for (const bot of SEARCH) expect(groupOf(bot), bot).toContain('Allow: /');
   for (const bot of SEARCH) expect(groupOf(bot), bot).not.toContain('Disallow: /');
-  for (const bot of TRAINING) expect(groupOf(bot), bot).toContain('Disallow: /');
+  for (const bot of AI_MODEL) expect(groupOf(bot), bot).toContain('Allow: /');
+  expect(robots).not.toMatch(/^Disallow:/m);
   expect(groupOf('*')).toContain('Allow: /');
   expect(robots).toContain(`Sitemap: ${SITE_URL}${SITE_BASE}/sitemap.xml`);
   // Yandex: the contact page's own query parameters are not separate pages.

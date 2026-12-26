@@ -88,12 +88,15 @@ const theme = {
   <body>
     {reading && <div class="reading-progress" aria-hidden="true"></div>}
     <a class="skip-link" href="#main">{ctx.t('meta.skip')}</a>
-    <ConsentBanner ctx={ctx} />
+    {/* The consent banner sits after the main content (findability: crawlers and screen readers meet
+        the page first). While the banner is shown, this second skip link leads to it. */}
+    <a class="skip-link-consent" href="#consent-title" data-consent-skip hidden>{ctx.t('consent.skip')}</a>
     {minimal ? <slot name="header" /> : <Header ctx={ctx} versions={versions} />}
     <main id="main" tabindex="-1">
       <slot />
     </main>
     {minimal ? <slot name="footer" /> : <Footer ctx={ctx} />}
+    <ConsentBanner ctx={ctx} />
     <!-- One shared scrim behind every open overlay (CSS shows it); a click on it closes the overlay. -->
     <div class="scrim" aria-hidden="true"></div>
     <script is:inline>

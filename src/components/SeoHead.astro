@@ -7,6 +7,7 @@ import { photo } from '../lib/images';
 import { site, company, SITE_URL, SITE_BASE, SEARCH_INDEXING } from '../site.config.mjs';
 import { DEFAULT_LOCALE, absolute, localeInfo } from '../lib/registry.mjs';
 import { recordDate } from '../lib/record-date.mjs';
+import { alternateLinks, headLinks } from 'bulunabilirlik/head';
 import { dublinCore, jsonLdGraph, jsonLdScript, metaDescription, pageType, plainText, robotsContent } from '../lib/seo.mjs';
 
 interface Props {
@@ -30,6 +31,7 @@ const robots = robotsContent({ indexing: SEARCH_INDEXING, noindex });
 const xDefault = alternates.find((a) => a.locale === DEFAULT_LOCALE);
 const siteUrl = `${SITE_URL}${SITE_BASE}`;
 const url = canonical ?? (route ? absolute(route.path) : `${siteUrl}/`);
+const languageLinks = noindex ? { alternates: [] } : { alternates: alternates.map((a) => ({ hreflang: a.locale, href: a.url })), xDefault: xDefault?.url };
 
 // Social image: the page's own photo cropped to 1200 x 630, otherwise the branded default.
 let image = { url: `${siteUrl}/og/default.png`, alt: ctx.t('meta.ogDefaultAlt'), type: 'image/png' };
@@ -46,7 +48,7 @@ const published = record?.date && record.date <= site.asOf ? record.date : undef
 const modified = record && route ? recordDate(route.collection, record.id) : site.asOf;
 const otherLocales = versions.filter((v) => v.locale !== locale).map((v) => localeInfo(v.locale).og);
 const orgName = site.productName;
-const rights = [ctx.t('footer.licence'), ctx.t('footer.noTraining'), company.legal_company_name ? ctx.t('footer.copyright', { year: new Date().getUTCFullYear(), company: company.legal_company_name }) : '']
+const rights = [ctx.t('footer.licence'), ctx.t('footer.aiUse'), company.legal_company_name ? ctx.t('footer.copyright', { year: new Date().getUTCFullYear(), company: company.legal_company_name }) : '']
   .filter(Boolean)
   .join(' ');
 const sections = trail.slice(1, -1).map((c) => c.label);
@@ -86,7 +88,7 @@ const graph = jsonLdGraph({
   locale,
   name: title,
   description,
-  org: { name: orgName, legalName: company.legal_company_name || undefined, logo: `${siteUrl}/icons/icon-512.png`, sameAs: company.social_links.map((l: any) => l.url) },
+  org: { name: orgName, legalName: company.legal_company_name || undefined, logo: `${siteUrl}/icons/icon-512.png`, github: site.githubOrgUrl, sameAs: company.social_links.map((l: any) => l.url) },
   siteName: orgName,
   pageType: route?.kind === 'page' ? pageType(route.id) : 'WebPage',
   breadcrumbs,
@@ -99,9 +101,8 @@ const graph = jsonLdGraph({
 <meta name="description" content={description} />
 {robots && <meta name="robots" content={robots} />}
 {robots && <meta name="googlebot" content={robots} />}
-{canonical && <link rel="canonical" href={canonical} />}
-{!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.url} />)}
-{!noindex && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.url} />}
+{/* Canonical and language links come from the shared bulunabilirlik package; noindex pages list no languages. */}
+<Fragment set:html={canonical ? headLinks({ url: canonical, ...languageLinks }) : alternateLinks(languageLinks)} />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content={site.themeColor.light} />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content={site.themeColor.dark} />
 <link rel="icon" href={`${SITE_BASE}/favicon.svg`} type="image/svg+xml" />
@@ -109,8 +110,6 @@ const graph = jsonLdGraph({
 <link rel="apple-touch-icon" href={`${SITE_BASE}/icons/apple-touch-icon.png`} />
 <link rel="manifest" href={`${SITE_BASE}/site.webmanifest`} />
 <link rel="author" href={`${SITE_BASE}/humans.txt`} />
-{/* Text and data mining rights are reserved (W3C TDMRep); see /.well-known/tdmrep.json and /ai.txt. */}
-<meta name="tdm-reservation" content="1" />
 <meta property="og:type" content={isArticle ? 'article' : 'website'} />
 <meta property="og:site_name" content={site.productName} />
 <meta property="og:title" content={fullTitle} />

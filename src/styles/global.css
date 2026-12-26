@@ -386,7 +386,8 @@ main:focus {
 
 /* ---------- Skip link ---------- */
 
-.skip-link {
+.skip-link,
+.skip-link-consent {
   position: absolute;
   inset-inline-start: var(--sp-2);
   inset-block-start: var(--sp-2);
@@ -404,7 +405,9 @@ main:focus {
 }
 
 .skip-link:focus,
-.skip-link:focus-visible {
+.skip-link:focus-visible,
+.skip-link-consent:focus,
+.skip-link-consent:focus-visible {
   transform: none;
   color: var(--c-on-inverse);
 }

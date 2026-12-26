@@ -317,3 +317,37 @@ for (const [width, height] of [[390, 664], [390, 844]] as const) {
     }
   });
 }
+
+// Findability (bulunabilirlik package): the banner comes after the main content in the HTML, so
+// crawlers and screen readers meet the page first. A second skip link leads keyboard users to it.
+// window.consent and the "consentchange" event stay as they are.
+test('the banner comes after the main content; while it is shown a skip link leads to it', async ({ page, browserName }) => {
+  const keys = tabKeys(browserName);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openFresh(page, 'de');
+  const order = await page.evaluate(() => {
+    const main = document.querySelector('main')!;
+    const banner = document.querySelector('[data-consent]')!;
+    return main.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING;
+  });
+  expect(order).toBeTruthy();
+  await expect(page.getByRole('region', { name: 'Ihre Privatsphäre, Ihre Entscheidung' })).toBeVisible();
+  const skip = page.locator('[data-consent-skip]');
+  await expect(skip).toHaveText('Zu den Cookie-Einstellungen');
+  // The second skip link follows the skip-to-content link in the tab order.
+  await page.keyboard.press(keys.next);
+  await page.keyboard.press(keys.next);
+  await expect(skip).toBeFocused();
+  expect(await focusIndicatorProblem(page)).toBe('');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#consent-title')).toBeFocused();
+  await page.getByRole('button', { name: 'Alle ablehnen' }).click();
+  await expect(skip).toBeHidden();
+  expect(await page.evaluate(() => (window as any).consent?.decided)).toBe(true);
+});
+
+test('without a stored choice the HTML puts the banner after </main> and hides the skip link until a script shows it', async ({ request }) => {
+  const html = await (await request.get(`${origin}/de`)).text();
+  expect(html.indexOf('data-consent ')).toBeGreaterThan(html.indexOf('</main>'));
+  expect(html).toMatch(/<a class="skip-link-consent" href="#consent-title" data-consent-skip hidden>/);
+});
