@@ -35,8 +35,8 @@ translations:
         caption: Prüfverfahren für diese Website
         head: ["Prüfung", "Was sie abdeckt", "Umgebung"]
         rows:
-          - ["Automatische Prüfung mit axe", "jede Seite im hellen und dunklen Design, bei 320 und 1366 CSS-Pixeln Breite", "Chromium und WebKit"]
-          - ["Tastaturbedienung", "Fokusreihenfolge, sichtbarer Fokus, Menüs und Formulare mit Tab, Umschalt+Tab, Enter und Escape", "Chromium und WebKit"]
+          - ["Automatische Prüfung mit axe", "jede Seite im hellen Design bei 320 und im dunklen Design bei 1366 CSS-Pixeln Breite, ausgewählte Seiten auch umgekehrt", "Chromium und WebKit"]
+          - ["Tastaturbedienung", "Fokusreihenfolge, sichtbarer Fokus, Menüs mit Tab, Umschalt+Tab, Enter und Escape", "Chromium und WebKit"]
           - ["Kleine Bildschirme", "Darstellung ohne waagerechtes Scrollen ab 320 CSS-Pixeln, dazu Querformat, Tablet und Desktop", "Chromium und WebKit"]
           - ["Vergrößerter Text", "Lesbarkeit und Bedienbarkeit bei 200 % Schriftgröße", "Chromium und WebKit"]
           - ["Reduzierte Bewegung", "keine Übergänge und Animationen, wenn die Systemeinstellung aktiv ist", "Chromium und WebKit"]
@@ -46,7 +46,7 @@ translations:
         md: |
           - Die Website wurde noch nicht mit Menschen getestet, die im Alltag assistive Technologien wie Screenreader, Sprachsteuerung oder Schaltersteuerung nutzen.
           - Die Prüfungen laufen in Browser-Engines auf Desktop-Rechnern. Auf echten Geräten mit iOS und Android haben wir noch nicht geprüft.
-          - Verlinkte Dokumente und Websites anderer Anbieter, auch die unserer Produkte, liegen außerhalb dieser Erklärung.
+          - Verlinkte Dokumente, Websites anderer Anbieter und die Websites unserer Produkte liegen außerhalb dieser Erklärung.
 
           Wir arbeiten daran, diese Lücken zu schließen, und aktualisieren diese Erklärung, sobald neue Ergebnisse vorliegen.
       feedback:
@@ -54,8 +54,8 @@ translations:
         md: |
           Ist Ihnen eine Barriere aufgefallen, oder brauchen Sie einen Inhalt in einer anderen Form? Wir freuen uns über jeden Hinweis.
 
-          - "Öffentlich: Beschreiben Sie das Problem in einem [Issue im Repository dieser Website]({{issues}}). Bitte geben Sie dort keine personenbezogenen Daten an."
-          - Vertraulich: Schreiben Sie per Post an die Anschrift im [Impressum](/~page/impressum).
+          - **Öffentlich.** Beschreiben Sie das Problem in einem [Issue im Repository dieser Website]({{issues}}). Bitte geben Sie dort keine personenbezogenen Daten an.
+          - **Vertraulich.** Schreiben Sie per Post an die Anschrift im [Impressum](/~page/impressum).
 
           Wir bestätigen den Eingang und melden uns innerhalb von zwei Wochen mit einer Antwort oder einem Zeitplan.
       enforcement:
@@ -91,8 +91,8 @@ translations:
         caption: Test procedures for this website
         head: ["Check", "What it covers", "Environment"]
         rows:
-          - ["Automated checks with axe", "every page in the light and dark themes, at widths of 320 and 1366 CSS pixels", "Chromium and WebKit"]
-          - ["Keyboard use", "focus order, visible focus, menus and forms with Tab, Shift+Tab, Enter and Escape", "Chromium and WebKit"]
+          - ["Automated checks with axe", "every page in the light theme at 320 and in the dark theme at 1366 CSS pixels wide, selected pages also the other way round", "Chromium and WebKit"]
+          - ["Keyboard use", "focus order, visible focus, menus with Tab, Shift+Tab, Enter and Escape", "Chromium and WebKit"]
           - ["Small screens", "layout without horizontal scrolling from 320 CSS pixels, plus landscape, tablet and desktop", "Chromium and WebKit"]
           - ["Enlarged text", "readability and operation at 200% text size", "Chromium and WebKit"]
           - ["Reduced motion", "no transitions or animations when the system setting is on", "Chromium and WebKit"]
@@ -102,7 +102,7 @@ translations:
         md: |
           - The website has not yet been tested with people who use assistive technologies such as screen readers, voice control or switch access in their daily lives.
           - The checks run in browser engines on desktop computers. We have not yet tested on real iOS and Android devices.
-          - Linked documents and websites of other providers, including those of our products, fall outside this statement.
+          - Linked documents, websites of other providers and the websites of our products fall outside this statement.
 
           We are working to close these gaps and will update this statement as soon as new results are available.
       feedback:
@@ -147,8 +147,8 @@ translations:
         caption: Bu sitenin denetim yöntemleri
         head: ["Denetim", "Kapsamı", "Ortam"]
         rows:
-          - ["axe ile otomatik denetim", "her sayfa açık ve koyu temada, 320 ve 1366 CSS piksel genişlikte", "Chromium ve WebKit"]
-          - ["Klavye kullanımı", "odak sırası, görünür odak, Tab, Shift+Tab, Enter ve Escape ile menüler ve formlar", "Chromium ve WebKit"]
+          - ["axe ile otomatik denetim", "her sayfa açık temada 320, koyu temada 1366 CSS piksel genişlikte, seçilmiş sayfalar bunun tersiyle de", "Chromium ve WebKit"]
+          - ["Klavye kullanımı", "odak sırası, görünür odak, Tab, Shift+Tab, Enter ve Escape ile menüler", "Chromium ve WebKit"]
           - ["Küçük ekranlar", "320 CSS pikselden itibaren yatay kaydırma olmadan görünüm, ayrıca yatay telefon, tablet ve masaüstü", "Chromium ve WebKit"]
           - ["Büyütülmüş metin", "yüzde 200 yazı boyutunda okunabilirlik ve kullanım", "Chromium ve WebKit"]
           - ["Azaltılmış hareket", "sistem ayarı açıkken geçiş ve animasyon olmaması", "Chromium ve WebKit"]

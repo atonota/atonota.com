@@ -36,7 +36,7 @@ translations:
       forward-looking:
         title: Zukunftsgerichtete Aussagen
         md: |
-          Diese Website enthält Aussagen über künftige Entwicklungen, etwa über Pläne, Ziele, Produkte und Märkte. Sie beruhen auf unseren heutigen Einschätzungen und Annahmen.
+          Diese Website beschreibt Produkte, die wir noch entwickeln. Aussagen über ihre künftigen Funktionen beruhen auf unseren heutigen Einschätzungen und Annahmen.
 
           Solche Aussagen sind mit Risiken und Unsicherheiten verbunden. Die tatsächliche Entwicklung kann wesentlich davon abweichen, zum Beispiel durch Marktveränderungen, technische Verzögerungen, regulatorische Entscheidungen oder den Wettbewerb. Wir übernehmen keine Pflicht, zukunftsgerichtete Aussagen zu aktualisieren, soweit das Gesetz es nicht verlangt.
       no-advice:
@@ -107,7 +107,7 @@ translations:
       forward-looking:
         title: Forward-looking statements
         md: |
-          This website contains statements about future developments, for example about plans, goals, products and markets. They are based on our current assessments and assumptions.
+          This website describes products that are still in development. Statements about their future features are based on our current assessments and assumptions.
 
           Such statements involve risks and uncertainties. Actual developments may differ materially, for example because of market changes, technical delays, regulatory decisions or competition. We undertake no obligation to update forward-looking statements unless the law requires it.
       no-advice:
@@ -178,7 +178,7 @@ translations:
       forward-looking:
         title: Geleceğe yönelik ifadeler
         md: |
-          Bu site gelecekteki gelişmelere ilişkin ifadeler içerir. Planlar, hedefler, ürünler ve pazarlarla ilgili ifadeler buna örnektir. Bu ifadeler bugünkü değerlendirmelerimize ve varsayımlarımıza dayanır.
+          Bu site, geliştirmesi süren ürünleri anlatır. Bu ürünlerin gelecekteki özellikleriyle ilgili ifadeler bugünkü değerlendirmelerimize ve varsayımlarımıza dayanır.
 
           Bu tür ifadeler risk ve belirsizlik taşır. Gerçek gelişme bunlardan önemli ölçüde farklı olabilir. Pazardaki değişiklikler, teknik gecikmeler, düzenleyici kararlar ya da rekabet buna yol açabilir. Yasa gerektirmedikçe geleceğe yönelik ifadeleri güncelleme yükümlülüğü üstlenmeyiz.
       no-advice:

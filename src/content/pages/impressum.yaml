@@ -46,7 +46,7 @@ translations:
       liability-links:
         title: Haftung für Links
         md: |
-          Diese Website enthält Links zu Websites Dritter, darunter die Websites unserer Produkte und die Code-Repositorys auf GitHub. Auf die Inhalte dieser Seiten haben wir keinen Einfluss. Für sie ist allein der jeweilige Anbieter verantwortlich.
+          Diese Website enthält Links zu Websites Dritter, zum Beispiel zu GitHub. Auf die Inhalte dieser Seiten haben wir keinen Einfluss. Für sie ist allein der jeweilige Anbieter verantwortlich.
 
           Bei der Verlinkung haben wir die fremden Seiten auf erkennbare Rechtsverstöße geprüft und keine gefunden. Eine ständige Kontrolle der verlinkten Seiten ist ohne konkreten Anhaltspunkt nicht zumutbar. Werden uns Rechtsverletzungen bekannt, entfernen wir den betreffenden Link umgehend.
       copyright:
@@ -101,7 +101,7 @@ translations:
       liability-links:
         title: Liability for links
         md: |
-          This website contains links to third-party websites, among them the sites of our products and the code repositories on GitHub. We have no influence over the content of those sites. Their providers alone are responsible for it.
+          This website contains links to third-party websites, for example GitHub. We have no influence over the content of those sites. Their providers alone are responsible for it.
 
           When we added each link, we checked the linked site for recognisable infringements and found none. Constant monitoring of linked sites cannot reasonably be expected without a concrete indication of an infringement. If we become aware of one, we remove the link concerned at once.
       copyright:
@@ -156,7 +156,7 @@ translations:
       liability-links:
         title: Bağlantı sorumluluğu
         md: |
-          Bu site, üçüncü kişilere ait sitelere bağlantılar içerir. Ürünlerimizin siteleri ve GitHub'daki kod depoları bunlar arasındadır. Bu sitelerin içeriği üzerinde etkimiz yoktur. İçerikten yalnızca ilgili sağlayıcı sorumludur.
+          Bu site, üçüncü kişilere ait sitelere bağlantılar içerir. GitHub bu sitelere örnektir. Bu sitelerin içeriği üzerinde etkimiz yoktur. İçerikten yalnızca ilgili sağlayıcı sorumludur.
 
           Bağlantıyı koyarken ilgili sayfayı açık bir hukuka aykırılık bakımından inceledik ve böyle bir durum görmedik. Somut bir belirti olmadan bağlantılı sayfaların sürekli denetlenmesi makul biçimde beklenemez. Bir hukuka aykırılıktan haberdar olursak ilgili bağlantıyı hemen kaldırırız.
       copyright:
