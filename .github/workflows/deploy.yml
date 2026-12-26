@@ -1,7 +1,7 @@
 # Build, test and publish to GitHub Pages at the custom domain https://atonota.com (site root).
 # Tests run on every push and pull request. The Pages deploy runs on main right after the build; the
 # tests report afterwards and do not block it (owner's decision, 1 December 2026). The custom domain is set in the repository's Pages settings; a workflow build needs no
-# CNAME file. Search indexing is controlled by SEARCH_INDEXING in src/site.config.mjs.
+# CNAME file. Search indexing is controlled by SEARCH_INDEXING in src/site.config.mjs (on since 26 December 2026).
 name: Deploy
 
 on:
@@ -132,7 +132,8 @@ jobs:
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      # IndexNow ping (Bing, Yandex): the script does nothing while SEARCH_INDEXING is false.
+      # IndexNow ping (Bing, Yandex): this job has no build folder, so the script reads the live
+      # https://atonota.com/sitemap.xml after the deploy. It does nothing while SEARCH_INDEXING is false.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: source
@@ -140,4 +141,4 @@ jobs:
         with:
           node-version: 24
       - name: IndexNow
-        run: node source/scripts/indexnow.mjs dist
+        run: node source/scripts/indexnow.mjs
