@@ -280,7 +280,8 @@ for (const [width, height] of [[390, 664], [320, 568]] as const) {
     for (const b of await inView()) expect(b, `settings open: ${b.name}`).toMatchObject({ inside: true, hit: true });
 
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-    await page.waitForTimeout(100);
+    // The banner measures itself again in one of the next frames.
+    await expect(banner(page)).toHaveAttribute('data-consent-whole', '');
     const buttons = page.locator('#consent button:not([hidden])');
     for (let i = 0; i < await buttons.count(); i++) {
       await buttons.nth(i).evaluate((b) => b.scrollIntoView({ block: 'nearest' }));

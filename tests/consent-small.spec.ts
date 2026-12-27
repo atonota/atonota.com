@@ -130,6 +130,8 @@ for (const [width, height, zoom] of SCREENS) {
       await check(page, `${locale} first view`, { height, pinned: zoom === 100 });
       const more = page.locator(`${BOX} ${MORE}`);
       await more.focus();
+      // WebKit scrolls to the focused button after focus() has returned; a visitor presses Enter later than that.
+      await expect.poll(async () => (await visible(page, [`${BOX} ${MORE}`]))[0]?.full).toBe(true);
       await page.keyboard.press('Enter');
       await rest(page);
       await expect(more).toBeFocused();
