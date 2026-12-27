@@ -1,6 +1,7 @@
 ---
 // Cookie consent banner (round 4, owner's rules). It slides in from the bottom and covers between
-// 30 and 45 percent of the viewport height, in the inverse theme. "Accept all" and "Reject all" have
+// 30 and 45 percent of the viewport height (more only where the text would get less than
+// --consent-text-min), in the inverse theme. "Accept all" and "Reject all" have
 // equal weight; "Settings" opens the category switches (necessary always on; analytics; marketing).
 // The choice is kept on this device (localStorage, guarded) and the footer link reopens the banner.
 // The state is exposed as window.consent and a "consentchange" event on document. Measurement runs
@@ -9,6 +10,21 @@
 // A later rejection sends a denied update and removes the measurement cookies; nothing loads twice.
 // It is a labelled region, not a modal: focus is never trapped and the page stays usable.
 // Without JavaScript nothing is stored and nothing could be loaded, so the banner stays hidden.
+// Fitting the banner to the screen (the inline script below ships with every page, so its notes are here):
+// - fit() publishes the height of everything except the text part, which gets what is left. When not even
+//   its least height is left, the whole banner scrolls instead (data-consent-whole). It also publishes
+//   the banner height: the page keeps that much room at its end and for its focused links.
+// - reveal() runs when the settings open or close. The focus stays on the button, so the scroll area
+//   moves: to the start of the settings when the first optional category then shows, else to that
+//   category. At the end of the scroll area the target may not reach the top edge; then cut() shows the
+//   lines of text that the edge cuts whole (it looks again, because the boxes of two lines may overlap).
+//   Closing the settings returns to the position the visitor came from.
+// One press is one decision:
+// - The leaving banner takes no click and no focus, so a decision cannot change while it slides away.
+// - Enter held down does nothing more in the banner or on the footer button.
+// - A press that follows the one that closed or opened the banner within PAUSE is part of it (a double
+//   press): by keyboard in the banner or on the footer button, by pointer at the same place (NEAR), also
+//   on what lies there by then. A click elsewhere passes. Only real input counts; scripts may reopen.
 import { GTM_ID } from '../site.config.mjs';
 interface Props {
   ctx: any;
@@ -18,7 +34,8 @@ const policy = ctx.page('cookies');
 ---
 <section class="consent" id="consent" aria-labelledby="consent-title" data-consent data-gtm={GTM_ID} hidden>
   <div class="consent-inner">
-    <!-- The text part scrolls inside the banner; the action row below always stays in view. -->
+    <!-- The text part scrolls inside the banner and the action row stays in view; when the screen is too
+         small for both, the whole banner scrolls (data-consent-whole). -->
     <div class="consent-body">
     <div class="consent-text">
       <h2 id="consent-title" tabindex="-1">{ctx.t('consent.title')}</h2>
@@ -90,19 +107,98 @@ const policy = ctx.page('cookies');
     var settings = box.querySelector('#consent-settings');
     var btn = function (name) { return box.querySelector('[data-consent-action="' + name + '"]'); };
     var toggles = { analytics: box.querySelector('[data-category="analytics"]'), marketing: box.querySelector('[data-category="marketing"]') };
-    // The banner may take at most --consent-max; the action row always keeps its full height, and
-    // the text part gets what is left ("chrome" = everything in the banner except the text part).
+    var inner = box.querySelector('.consent-inner');
     var body = box.querySelector('.consent-body');
-    var fitBody = function () {
-      if (box.hidden || !body) return;
-      d.style.setProperty('--consent-chrome', (box.offsetHeight - body.offsetHeight) + 'px');
+    var shown = false;
+    var fit = function () {
+      if (!shown) return;
+      var tops = [box.scrollTop, body.scrollTop];
+      box.removeAttribute('data-consent-whole');
+      box.style.setProperty('--consent-chrome', '0px');
+      box.style.setProperty('--consent-chrome', (inner.offsetHeight - body.offsetHeight) + 'px');
+      box.toggleAttribute('data-consent-whole', inner.offsetHeight > box.clientHeight + 1);
+      d.style.setProperty('--consent-height', box.offsetHeight + 'px');
+      box.scrollTop = tops[0];
+      body.scrollTop = tops[1];
     };
-    if ('ResizeObserver' in window) new ResizeObserver(fitBody).observe(box);
+    if ('ResizeObserver' in window) {
+      var watch = new ResizeObserver(fit);
+      watch.observe(box);
+      watch.observe(box.querySelector('.consent-actions'));
+    }
+    var before = null;
+    var reveal = function (open) {
+      if (!open) {
+        fit();
+        if (before) { box.scrollTop = before[0]; body.scrollTop = before[1]; }
+        before = null;
+        return;
+      }
+      before = [box.scrollTop, body.scrollTop];
+      fit();
+      var area = box.hasAttribute('data-consent-whole') ? box : body;
+      var view = area.getBoundingClientRect();
+      var name = box.querySelector('.switch:has([data-category="analytics"]) .switch-title').getBoundingClientRect();
+      if (name.top >= view.top && name.bottom <= view.bottom) return;
+      var start = settings.getBoundingClientRect().top;
+      var pad = parseFloat(getComputedStyle(area).scrollPaddingTop) || 0;
+      area.scrollTop += (name.bottom - start + 2 * pad <= area.clientHeight ? start : name.top) - pad - view.top;
+      var cut = function () {
+        var most = 0, range = document.createRange(), walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          range.selectNodeContents(walk.currentNode);
+          Array.prototype.forEach.call(range.getClientRects(), function (r) {
+            if (r.top < view.top - 1 && r.bottom > view.top + 1) most = Math.max(most, view.top - r.top);
+          });
+        }
+        return Math.ceil(most);
+      };
+      for (var i = 0, by; i < 3 && (by = cut()); i++) area.scrollTop -= by;
+    };
+    // Puts the settings away without moving the scroll position back: nobody is looking at them.
+    var fold = function () {
+      settings.hidden = true;
+      btn('save').hidden = true;
+      btn('settings').setAttribute('aria-expanded', 'false');
+      before = null;
+    };
+    var PAUSE = 500;
+    var NEAR = 24;
+    var opener = null;
+    var fromFooter = false;
+    // The latest real press, and the one that closed or opened the banner.
+    var last = null;
+    var press = null;
+    document.addEventListener('click', function (e) {
+      var key = !e.detail;
+      var stop = !shown && box.contains(e.target);
+      if (e.isTrusted) {
+        if (press && e.timeStamp - press.time < PAUSE && (key
+          ? e.target === opener || e.target === btn('accept')
+          : !press.key && Math.abs(e.clientX - press.x) <= NEAR && Math.abs(e.clientY - press.y) <= NEAR)) stop = true;
+        last = { time: e.timeStamp, key: key, x: e.clientX, y: e.clientY };
+        if (stop && press) press = last;
+      }
+      if (stop) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.repeat && e.key === 'Enter' && (e.target === opener || box.contains(e.target))) e.preventDefault();
+    }, true);
+    box.addEventListener('mousedown', function (e) { if (!shown) e.preventDefault(); });
+    box.addEventListener('focusin', function () { if (!shown && opener) opener.focus(); });
     var showToken = 0;
     var show = function () {
+      fold();
       toggles.analytics.checked = !!(state && state.analytics);
       toggles.marketing.checked = !!(state && state.marketing);
       box.hidden = false;
+      shown = true;
+      box.scrollTop = 0;
+      body.scrollTop = 0;
+      fit();
       if (skip) skip.hidden = false;
       // The next frame starts the slide-in transition from the closed position. A decision taken
       // before that frame (a fast keyboard user) cancels it, so the banner does not come back.
@@ -114,7 +210,16 @@ const policy = ctx.page('cookies');
       var token = ++showToken;
       if (skip) skip.hidden = true;
       d.removeAttribute('data-consent-shown');
-      var done = function () { if (token === showToken) box.hidden = true; };
+      shown = false;
+      d.style.removeProperty('--consent-height');
+      // The scrim follows aria-expanded (motion.css), so it leaves together with the banner. The settings
+      // themselves are put away once the banner is out of sight; its button row does not jump on the way.
+      btn('settings').setAttribute('aria-expanded', 'false');
+      var done = function () {
+        if (token !== showToken) return;
+        box.hidden = true;
+        fold();
+      };
       var ms = parseFloat(getComputedStyle(box).transitionDuration) * 1000 || 0;
       setTimeout(done, ms + 20);
     };
@@ -122,37 +227,45 @@ const policy = ctx.page('cookies');
       state = { v: VERSION, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10) };
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       publish(state);
-      var opener = document.querySelector('button[data-consent-open]');
-      var hadFocus = box.contains(document.activeElement);
+      press = last;
+      // Safari does not focus a clicked button, so a banner opened from the footer always returns there.
+      var back = fromFooter || box.contains(document.activeElement);
+      fromFooter = false;
       hide();
-      if (hadFocus && opener) opener.focus();
+      if (back && opener) opener.focus();
     };
     btn('accept').addEventListener('click', function () { save(true, true); });
     btn('reject').addEventListener('click', function () { save(false, false); });
     btn('save').addEventListener('click', function () { save(toggles.analytics.checked, toggles.marketing.checked); });
     btn('settings').addEventListener('click', function () {
+      if (!shown) return;
       var open = settings.hidden;
       settings.hidden = !open;
       btn('settings').setAttribute('aria-expanded', open ? 'true' : 'false');
       btn('save').hidden = !open;
+      reveal(open);
     });
     // Escape closes the settings panel only; the decision itself stays with the visitor. It listens
     // on the document: Safari does not focus a button on click, so focus may be outside the banner.
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !settings.hidden) {
+      if (e.key === 'Escape' && shown && !settings.hidden) {
         settings.hidden = true;
         btn('save').hidden = true;
         btn('settings').setAttribute('aria-expanded', 'false');
+        reveal(false);
         btn('settings').focus();
       }
     });
     // The banner comes first in the document, so the footer button exists only once parsing is done.
     var wire = function () {
-      var opener = document.querySelector('button[data-consent-open]');
+      opener = document.querySelector('button[data-consent-open]');
       if (!opener) return;
       opener.hidden = false;
       opener.addEventListener('click', function () {
-        show();
+        press = last;
+        fromFooter = true;
+        // An open banner keeps the switches the visitor has not saved yet; only the focus moves there.
+        if (!shown) show();
         btn('accept').focus();
       });
     };
