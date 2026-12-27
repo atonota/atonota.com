@@ -351,3 +351,26 @@ test('without a stored choice the HTML puts the banner after </main> and hides t
   expect(html.indexOf('data-consent ')).toBeGreaterThan(html.indexOf('</main>'));
   expect(html).toMatch(/<a class="skip-link-consent" href="#consent-title" data-consent-skip hidden>/);
 });
+
+test('reopening the settings while the banner is still closing keeps it open', async ({ page }) => {
+  // Slow frames, as on a busy device: the closing timer of the first decision runs out after the
+  // reopening click but before the first frame of the reopened banner.
+  await page.addInitScript(() => {
+    window.requestAnimationFrame = (cb) => window.setTimeout(() => cb(performance.now()), 500);
+  });
+  await openFresh(page, 'en-gb');
+  await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
+  const closing = await page.evaluate(() => {
+    const box = document.querySelector<HTMLElement>('#consent')!;
+    box.querySelector<HTMLElement>('[data-consent-action="accept"]')!.click();
+    document.querySelector<HTMLElement>('footer button[data-consent-open]')!.click();
+    return parseFloat(getComputedStyle(box).transitionDuration) * 1000;
+  });
+  expect(closing).toBeGreaterThan(0);
+  expect(closing).toBeLessThan(1000);
+  await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
+  await expect(banner(page)).toBeVisible();
+  await banner(page).getByRole('button', { name: 'Reject all' }).click();
+  await expect(banner(page)).toBeHidden();
+  expect(await stored(page)).toMatchObject({ v: 2, analytics: false, marketing: false });
+});
