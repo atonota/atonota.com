@@ -72,6 +72,8 @@ Bu ölçümler 3 Aralık 2026 Perşembe günü Chromium ile alındı. Genişlik 
 
 Bütçe aşılırsa test düşer. Yayın akışı testleri beklemez. Site sahibinin kuralı "önce yayın, sonra test" şeklindedir. Bu yüzden düşen test GitHub'daki koşuda kırmızı görünür.
 
+Yayın akışı yalnız ana dalın son commit'ini yayımlar. Eski bir koşu geç biterse yayın adımı atlanır. Eski sürüme dönmek için ana dala geri alma commit'i ekleyin. Eski koşuyu yeniden başlatmak eski sürümü yayımlamaz.
+
 ## Lisans
 
 Kod MIT lisanslıdır. Ayrıntı `LICENSE` dosyasındadır.

@@ -21,6 +21,8 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-24.04
+    outputs:
+      newest: ${{ steps.newest.outputs.newest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,6 +53,22 @@ jobs:
           path: dist
           # .well-known/security.txt is a hidden folder; without this it is left out of the site.
           include-hidden-files: true
+      # Only main's latest commit is published. An older run can finish its build after a newer one;
+      # its deploy would then cancel the newer deploy (this happened on 27 December 2026). The check
+      # sits here because a job that enters the deploy lock cancels the other before its first step.
+      - id: newest
+        name: Is this still the latest commit on main?
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "newest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "newest=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Not published: main has moved on to $head, whose own run publishes it."
+          fi
 
   scripts:
     name: Script tests
@@ -118,12 +136,14 @@ jobs:
   deploy:
     name: Deploy to Pages
     # Only the deploy is serialised: a newer push replaces a waiting or running deploy,
-    # while the test jobs of every push run to the end and report.
+    # while the test jobs of every push run to the end and report. A run that is no longer main's
+    # latest commit skips this job (see the last build step), and its lock name is its own, so even
+    # a skipped job cannot touch the lock of the newer deploy.
     concurrency:
-      group: pages-deploy-${{ github.ref }}
+      group: pages-deploy-${{ needs.build.outputs.newest == 'true' && github.ref || github.run_id }}
       cancel-in-progress: true
     # Owner's decision (1 Dec 2026): publish at once; tests still run and report, but do not block the deploy.
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.newest == 'true'
     needs: [build]
     runs-on: ubuntu-24.04
     permissions:
@@ -134,6 +154,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # "Re-run failed jobs" keeps the build job's old answer, so a repeated deploy asks again.
+      - name: Refuse to publish an older commit on a re-run
+        if: github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::error::Not published: main is at $head. Start the Deploy workflow on main instead."
+            exit 1
+          fi
       # The Pages artifact comes from the build job, so the deploy step finds it at once.
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - id: deployment

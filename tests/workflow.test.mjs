@@ -1,7 +1,10 @@
 // Node tests for the deploy workflow (run: npm run test:scripts).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { parse } from 'yaml';
 
 const workflow = parse(readFileSync('.github/workflows/deploy.yml', 'utf8'));
@@ -43,6 +46,58 @@ test('the deploy job publishes the build to Pages at once, with no publish lock 
   assert.ok(check > built && check < upload);
   // The sitemap's lastmod needs the full history in the build job.
   assert.equal(workflow.jobs.build.steps[0].with?.['fetch-depth'], 0);
+});
+
+// Runs a workflow step's shell the way the runner does (bash -e), with a stand-in `gh` that
+// answers with the given head of main. A null head makes the stand-in fail like a broken API call.
+function runStep(step, sha, head) {
+  const dir = mkdtempSync(join(tmpdir(), 'deploy-order-'));
+  try {
+    const out = join(dir, 'out');
+    writeFileSync(out, '');
+    writeFileSync(join(dir, 'gh'), head === null ? '#!/bin/sh\nexit 1\n' : `#!/bin/sh\necho ${head}\n`);
+    chmodSync(join(dir, 'gh'), 0o755);
+    const { status, stdout } = spawnSync('bash', ['-e', '-c', step.run], {
+      encoding: 'utf8',
+      env: { PATH: `${dir}:${process.env.PATH}`, GITHUB_OUTPUT: out, GITHUB_SHA: sha, GITHUB_REPOSITORY: 'o/r' },
+    });
+    return { status, stdout, output: readFileSync(out, 'utf8').trim() };
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+}
+
+test('an older run that finishes late never enters the deploy lock, so it cannot cancel a newer deploy', () => {
+  const { build, deploy } = workflow.jobs;
+  // The check must sit before the lock: a job that enters the lock cancels the running deploy
+  // before its first step starts.
+  const check = build.steps.at(-1);
+  assert.equal(check.id, 'newest', 'the check is the last build step, right before the deploy');
+  assert.match(check.if, /refs\/heads\/main/);
+  assert.equal(build.outputs.newest, '${{ steps.newest.outputs.newest }}');
+  assert.match(deploy.if, /needs\.build\.outputs\.newest == 'true'/);
+  assert.equal(deploy.concurrency.group, "pages-deploy-${{ needs.build.outputs.newest == 'true' && github.ref || github.run_id }}");
+  assert.equal(deploy.concurrency['cancel-in-progress'], true, 'a newer deploy still replaces an older one');
+
+  assert.deepEqual(runStep(check, 'aaa', 'aaa'), { status: 0, stdout: '', output: 'newest=true' });
+  const late = runStep(check, 'aaa', 'bbb');
+  assert.equal(late.status, 0, 'an older run is skipped, not failed');
+  assert.equal(late.output, 'newest=false');
+  assert.match(late.stdout, /::notice::/);
+  const broken = runStep(check, 'aaa', null);
+  assert.notEqual(broken.status, 0, 'an unknown head of main stops the run instead of guessing');
+  assert.equal(broken.output, '');
+});
+
+test('re-running an old deploy by hand does not put an older version online', () => {
+  // "Re-run failed jobs" keeps the build job's old answer, so the deploy job asks again.
+  const guard = workflow.jobs.deploy.steps[0];
+  assert.match(guard.if, /github\.run_attempt > 1/);
+  assert.equal(runStep(guard, 'aaa', 'aaa').status, 0);
+  const old = runStep(guard, 'aaa', 'bbb');
+  assert.notEqual(old.status, 0);
+  assert.match(old.stdout, /::error::/);
+  assert.notEqual(runStep(guard, 'aaa', null).status, 0);
 });
 
 test('the build targets the AtonotA domain at its root', () => {
