@@ -110,10 +110,11 @@ const policy = ctx.page('cookies');
       requestAnimationFrame(function () { requestAnimationFrame(function () { if (token === showToken) d.setAttribute('data-consent-shown', ''); }); });
     };
     var hide = function () {
-      showToken++;
+      // Reopening before the timer ends changes the token, so the old timer cannot hide the new banner.
+      var token = ++showToken;
       if (skip) skip.hidden = true;
       d.removeAttribute('data-consent-shown');
-      var done = function () { if (!d.hasAttribute('data-consent-shown')) box.hidden = true; };
+      var done = function () { if (token === showToken) box.hidden = true; };
       var ms = parseFloat(getComputedStyle(box).transitionDuration) * 1000 || 0;
       setTimeout(done, ms + 20);
     };
