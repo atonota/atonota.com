@@ -218,6 +218,8 @@ test('the page works when storage throws, and without JavaScript the banner stay
   page.on('pageerror', (e) => errors.push(e.message));
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); }, configurable: true });
+    // Nothing can be stored, so the language window stays away only for a visitor who reads German.
+    Object.defineProperty(navigator, 'languages', { get: () => ['de-DE'], configurable: true });
   });
   await openFresh(page, 'de');
   await banner(page).getByRole('button', { name: 'Alle ablehnen' }).click();

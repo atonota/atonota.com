@@ -264,6 +264,14 @@
     "settings": "Einstellungen",
     "save": "Auswahl speichern"
   },
+  "language": {
+    "name": "Deutsch",
+    "title": "Sprache wählen",
+    "text": "In welcher Sprache möchten Sie diese Website lesen?",
+    "confirm": "Weiter",
+    "close": "Schließen",
+    "note": "Sie können die Sprache später im Menü ändern."
+  },
   "sitemap": {
     "total": {
       "one": "{count} Seite auf Deutsch",

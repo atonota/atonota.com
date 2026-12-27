@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SeoHead from '../components/SeoHead.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import LanguageDialog from '../components/LanguageDialog.astro';
 import { site } from '../site.config.mjs';
 // Only the face used above the fold is preloaded (Outfit, latin subset).
 import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
@@ -27,9 +28,14 @@ interface Props {
   trail?: { label: string; href: string | null }[];
   /** Long reading pages (articles, legal texts) show a thin reading-progress bar under the header. */
   reading?: boolean;
+  /**
+   * Language question: "ask" on real pages (the window may open, the cookie question waits for it),
+   * "wait" on the root address, which leaves at once, so the cookie banner must not flash there.
+   */
+  language?: 'ask' | 'wait';
 }
 
-const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail, reading = false } = Astro.props;
+const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail, reading = false, language } = Astro.props;
 const { locale } = ctx;
 const fullTitle = home ? `${site.productName}: ${title}` : `${title} | ${site.productName}`;
 const theme = {
@@ -39,7 +45,7 @@ const theme = {
 };
 ---
 <!doctype html>
-<html lang={locale} dir="ltr">
+<html lang={locale} dir="ltr" data-language-wait={language ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -96,9 +102,18 @@ const theme = {
       <slot />
     </main>
     {minimal ? <slot name="footer" /> : <Footer ctx={ctx} />}
+    {language === 'ask' && <LanguageDialog locale={locale} versions={versions} />}
     <ConsentBanner ctx={ctx} />
     <!-- One shared scrim behind every open overlay (CSS shows it); a click on it closes the overlay. -->
     <div class="scrim" aria-hidden="true"></div>
+    {/* The window where its template is, the language menu, and the end of the wait. The root address
+        does without it: its own script has already left the page, and it holds no code that guesses. */}
+    {language !== 'wait' && (
+      <script>
+        import { startLanguageChoice } from 'bulunabilirlik/language';
+        startLanguageChoice();
+      </script>
+    )}
     <script is:inline>
       (function () {
         var scrim = document.querySelector('.scrim');

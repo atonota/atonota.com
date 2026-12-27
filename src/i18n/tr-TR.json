@@ -264,6 +264,14 @@
     "settings": "Ayarlar",
     "save": "Seçimi kaydet"
   },
+  "language": {
+    "name": "Türkçe",
+    "title": "Dil seçin",
+    "text": "Bu siteyi hangi dilde okumak istersiniz?",
+    "confirm": "Devam et",
+    "close": "Kapat",
+    "note": "Dili daha sonra menüden değiştirebilirsiniz."
+  },
   "sitemap": {
     "total": {
       "one": "Türkçe {count} sayfa",

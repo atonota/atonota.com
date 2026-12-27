@@ -1,0 +1,54 @@
+---
+// Language choice window. The page never changes its language by itself: the window offers the
+// language the visitor probably reads, and the visitor confirms or closes it. When it opens and what
+// each answer does is shared by the four sister sites (bulunabilirlik/language); this file holds the
+// markup. It sits in a <template>, so the HTML that crawlers fetch and the page without JavaScript stay as
+// before. A crawler that runs scripts may see the open window; data-nosnippet keeps its text out of search
+// results. Search engines read that attribute on div, span and section only, so it sits on the inner <div>.
+// The answer is kept on this device only (localStorage "site-language").
+import { DEFAULT_LOCALE, LOCALES, localPath } from '../lib/registry.mjs';
+import { SITE_BASE } from '../site.config.mjs';
+import { t } from '../i18n/index.mjs';
+
+interface Props {
+  locale: string;
+  /** Every published version of the current page; a missing one leads to the home page of that language. */
+  versions: { locale: string; path: string }[];
+}
+const { locale, versions } = Astro.props;
+const options = LOCALES.map((l) => ({
+  code: l.code,
+  name: t(l.code, 'language.name'),
+  href: versions.find((v) => v.locale === l.code)?.path ?? localPath(l.code),
+}));
+---
+<template data-language-choice data-page-locale={locale} data-default-locale={DEFAULT_LOCALE} data-base={`${SITE_BASE}/`}>
+  {
+    LOCALES.map(({ code }) => (
+      <dialog class="language-dialog" lang={code} aria-labelledby={`language-title-${code}`} aria-describedby={`language-text-${code}`}>
+        <div data-nosnippet>
+          <h2 id={`language-title-${code}`}>{t(code, 'language.title')}</h2>
+          <p id={`language-text-${code}`}>{t(code, 'language.text')}</p>
+          <form method="dialog">
+            <fieldset>
+              <legend class="sr-only">{t(code, 'language.title')}</legend>
+              <div class="choices">
+                {options.map((o) => (
+                  <label class="choice">
+                    <input type="radio" name="language" value={o.code} data-href={o.href} />
+                    <span lang={o.code}>{o.name}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div class="language-actions">
+              <button class="btn btn-primary" type="submit">{t(code, 'language.confirm')}</button>
+              <button class="btn btn-secondary" type="button" data-language-close>{t(code, 'language.close')}</button>
+            </div>
+          </form>
+          <p class="language-note">{t(code, 'language.note')}</p>
+        </div>
+      </dialog>
+    ))
+  }
+</template>

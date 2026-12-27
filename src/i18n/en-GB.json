@@ -264,6 +264,14 @@
     "settings": "Settings",
     "save": "Save selection"
   },
+  "language": {
+    "name": "English",
+    "title": "Choose your language",
+    "text": "Which language would you like to read this website in?",
+    "confirm": "Continue",
+    "close": "Close",
+    "note": "You can change the language later in the menu."
+  },
   "sitemap": {
     "total": {
       "one": "{count} page in English",

@@ -1,18 +1,22 @@
 ---
 // Root address: GitHub Pages cannot answer with a 301, so this page sends visitors to the
 // German home page with a meta refresh, a canonical link and a visible link (noindex).
-// Never redirect by browser language or location.
+// The inline script only follows a choice the visitor made earlier (stored on this device). It never
+// guesses: everyone else goes to the German home page, where the language window asks.
 import Base from '../layouts/Base.astro';
 import { loadSite } from '../lib/content';
 import { makeContext } from '../lib/context.mjs';
-import { DEFAULT_LOCALE, absolute } from '../lib/registry.mjs';
+import { DEFAULT_LOCALE, LOCALE_CODES, absolute, localPath } from '../lib/registry.mjs';
+import { rootScript } from 'bulunabilirlik/language';
 
 const { records, routes } = await loadSite();
 const ctx = makeContext({ locale: DEFAULT_LOCALE, records, routes, route: null });
 const target = ctx.page('home');
+const homes = Object.fromEntries(LOCALE_CODES.map((code) => [code, localPath(code)]));
 const versions = routes.filter((r) => r.collection === 'pages' && r.id === 'home').map((r) => ({ locale: r.locale, path: r.path }));
 ---
-<Base ctx={ctx} title={ctx.t('redirect.title')} description={ctx.t('redirect.text')} alternates={[]} versions={versions} canonical={absolute(target)} noindex>
+<Base ctx={ctx} title={ctx.t('redirect.title')} description={ctx.t('redirect.text')} alternates={[]} versions={versions} canonical={absolute(target)} noindex language="wait">
+  <script is:inline slot="head" set:html={rootScript({ homes, defaultLocale: DEFAULT_LOCALE })} />
   <meta slot="head" http-equiv="refresh" content={`0; url=${target}`} />
   <section class="section" aria-labelledby="page-title">
     <div class="wrap">

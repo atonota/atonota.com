@@ -26,7 +26,7 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
         <a class="brand" href={de.home}>
           <Logo />
         </a>
-        <ul class="min-langs">
+        <ul class="min-langs" data-language-links>
           {blocks.map((b) => <li><a class="nav-link" href={b.home} hreflang={b.code} lang={b.code}>{b.name}</a></li>)}
         </ul>
       </div>
@@ -56,8 +56,8 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
       <p class="footer-mark">
         <Logo play="view" />
       </p>
-      <ul class="footer-inline">
-        {blocks.map((b) => <li><a class="footer-link" href={b.home} lang={b.code}>{b.ctx.t('meta.homeName')}</a></li>)}
+      <ul class="footer-inline" data-language-links>
+        {blocks.map((b) => <li><a class="footer-link" href={b.home} hreflang={b.code} lang={b.code}>{b.ctx.t('meta.homeName')}</a></li>)}
       </ul>
     </div>
   </footer>

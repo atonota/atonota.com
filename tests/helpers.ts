@@ -6,6 +6,10 @@ export { ALL_PAGES as PAGES, SAMPLE_PAGES, ROUTES, RECORDS, rel, localeOfPath, p
 export const CONSENT_KEY = 'atonota-consent';
 export const CONSENT_PRESET = { v: 2, analytics: false, marketing: false, date: '2026-12-01' };
 
+/** The stored answer of a visitor who closed the language window; tests/language.spec.ts tests the window. */
+export const LANGUAGE_KEY = 'site-language';
+export const LANGUAGE_PRESET = 'closed';
+
 /** Measurement hosts. Tests never reach them: gtm.js gets an empty stub, everything else is aborted. */
 export const TRACKER_HOSTS = [/(^|\.)googletagmanager\.com$/, /(^|\.)google-analytics\.com$/, /^mc\.yandex\.(ru|com)$/, /(^|\.)clarity\.ms$/, /^c\.bing\.com$/];
 const isTracker = (url: URL) => TRACKER_HOSTS.some((re) => re.test(url.hostname));
@@ -43,8 +47,25 @@ export async function ready(page: Page) {
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
 
-// Pages that already carry the consent preset (the init script runs on every later navigation).
+// Pages that already carry the stored answers (the init script runs on every later navigation).
 const consentPreset = new WeakSet<Page>();
+const languagePreset = new WeakSet<Page>();
+
+/** The visitor has already closed the language window. A later choice on the page is kept. */
+export async function answerLanguage(page: Page) {
+  if (languagePreset.has(page)) return;
+  languagePreset.add(page);
+  await page.addInitScript(
+    ([key, value]) => {
+      try {
+        if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
+      } catch {
+        // Storage may be blocked on purpose in a test; the page must work anyway.
+      }
+    },
+    [LANGUAGE_KEY, LANGUAGE_PRESET] as const,
+  );
+}
 
 /** Opens a page as a returning visitor who has already rejected optional cookies. */
 export async function open(page: Page, path: string) {
@@ -61,11 +82,13 @@ export async function open(page: Page, path: string) {
       [CONSENT_KEY, JSON.stringify(CONSENT_PRESET)] as const,
     );
   }
+  await answerLanguage(page);
   await visit(page, path);
 }
 
-/** Opens a page as a first-time visitor: nothing stored, so the consent banner shows. */
+/** Opens a page as a visitor who has not answered the cookie question yet, so the consent banner shows. */
 export async function openFresh(page: Page, path: string) {
+  await answerLanguage(page);
   await visit(page, path);
 }
 

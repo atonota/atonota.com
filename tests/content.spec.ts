@@ -13,7 +13,9 @@ test('home pages present both products with links to their own sites', async ({ 
     for (const p of RECORDS.portfolio) {
       const locale = path === 'de' ? 'de-DE' : path === 'en-gb' ? 'en-GB' : 'tr-TR';
       expect(text, `${path}: ${p.id}`).toContain(p.translations[locale].title);
-      expect(await page.locator(`main a[href="${p.website}"]`).count(), `${path} links to ${p.website}`).toBeGreaterThan(0);
+      // A sister site opens in the language the visitor reads here.
+      const href = `${p.website.replace(/\/$/, '')}/${path}`;
+      expect(await page.locator(`main a[href="${href}"]`).count(), `${path} links to ${href}`).toBeGreaterThan(0);
     }
   }
 });

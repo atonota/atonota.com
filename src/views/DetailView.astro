@@ -110,7 +110,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
   )}
   <div class="actions">
     {collection === 'portfolio' && (
-      <a class="btn btn-primary" href={record.website}>
+      <a class="btn btn-primary" href={ctx.external(record.website)}>
         {ctx.t('portfolio.visit', { host: host(record.website) })}
         <Icon name="external" />
         <span class="sr-only">{ctx.t('meta.externalLink')}</span>
@@ -168,7 +168,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
           <ul class="link-list" role="list">
             {record.links.map((l: any) => (
               <li>
-                <a class="link-row" href={l.url}>
+                <a class="link-row" href={ctx.external(l.url)}>
                   <span class="link-row-title">{tr.texts?.[l.id]?.title ?? host(l.url)}<Icon name="external" /></span>
                   {tr.texts?.[l.id]?.text && <span class="link-row-text">{tr.texts[l.id].text}</span>}
                   <span class="sr-only">{ctx.t('meta.externalLink')}</span>
