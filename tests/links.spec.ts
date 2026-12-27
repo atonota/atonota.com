@@ -22,6 +22,9 @@ const LEGAL_HOSTS = new Set([
 const LEGAL_PAGES = new Set(ROUTES.filter((r) => r.record.legal).map((r) => rel(r.path)));
 const PHONE = `tel:${company.contact_channels.phone.replace(/\s+/g, '')}`;
 
+// The company's own profile pages, by exact address: no other page on those hosts is allowed.
+const PROFILES = new Set<string>(company.social_links.map((l: any) => l.url));
+
 test('internal links and in-page anchors resolve on every page; addresses have no trailing slash', async ({ page, request }) => {
   const status = new Map<string, number>();
   const ids = new Map<string, Set<string>>();
@@ -42,7 +45,7 @@ test('internal links and in-page anchors resolve on every page; addresses have n
       continue;
     }
     if (target.origin !== origin) {
-      if (!ALLOWED_HOSTS.has(target.host) && !(LEGAL_PAGES.has(from) && LEGAL_HOSTS.has(target.host))) problems.push(`${label(from)} links to an unexpected host: ${href}`);
+      if (!PROFILES.has(href) && !ALLOWED_HOSTS.has(target.host) && !(LEGAL_PAGES.has(from) && LEGAL_HOSTS.has(target.host))) problems.push(`${label(from)} links to an unexpected host: ${href}`);
       if (target.protocol !== 'https:') problems.push(`${label(from)} uses a non-https link: ${href}`);
       continue;
     }

@@ -2,6 +2,7 @@ id: terms
 type: page
 owner: legal
 legal: true
+written: "2026-12-27"
 # Draft terms of use awaiting legal review. The governing law and the place of jurisdiction need the
 # owner's decision for the Turkish company: the `law` section stays demo until then.
 sections:
@@ -86,7 +87,7 @@ translations:
         md: |
           Wir können diese Bedingungen ändern, wenn sich die Website oder die Rechtslage ändert. Es gilt die beim Aufruf veröffentlichte Fassung.
 
-          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus. Fragen senden Sie bitte per Post an die Anschrift im [Impressum](/~page/impressum).
+          Stand: 27. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus. Fragen senden Sie bitte per Post an die Anschrift im [Impressum](/~page/impressum).
   en-GB:
     status: published
     title: Terms of use
@@ -157,7 +158,7 @@ translations:
         md: |
           We may change these terms when the website or the law changes. The version published at the time of your visit applies.
 
-          As at 26 December 2026. This version is a draft. The legal review is still to come. Please send questions by post to the address in the [legal notice](/~page/impressum).
+          As at 27 December 2026. This version is a draft. The legal review is still to come. Please send questions by post to the address in the [legal notice](/~page/impressum).
   tr-TR:
     status: published
     title: Kullanım koşulları
@@ -228,4 +229,4 @@ translations:
         md: |
           Site ya da hukuki durum değiştiğinde bu koşulları değiştirebiliriz. Siteyi açtığınız anda yayımlanmış olan sürüm geçerlidir.
 
-          Sürüm tarihi 26 Aralık 2026'dır. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı. Sorularınızı [künyedeki](/~page/impressum) adrese posta ile gönderin.
+          Sürüm tarihi 27 Aralık 2026 Pazar günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı. Sorularınızı [künyedeki](/~page/impressum) adrese posta ile gönderin.

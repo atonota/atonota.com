@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dublinCore, jsonLdGraph, jsonLdScript, metaDescription, pageType, plainText } from '../src/lib/seo.mjs';
-import { site } from '../src/site.config.mjs';
+import { parse } from 'yaml';
+import { company, site } from '../src/site.config.mjs';
 
 const base = {
   siteUrl: 'https://example.org',
@@ -86,4 +87,18 @@ test('meta descriptions stay within 160 characters, cut after a sentence or a wo
   assert.match(metaDescription(long), /endet\.$/);
   assert.match(metaDescription('Wort '.repeat(60)), /…$/);
   assert.ok(metaDescription('Wort '.repeat(60)).length <= 160);
+});
+
+test('the company names its GitHub, LinkedIn and YouTube pages', () => {
+  assert.deepEqual(
+    company.social_links.map((l) => l.url),
+    [site.githubOrgUrl, 'https://www.linkedin.com/company/atonota/', 'https://www.youtube.com/@atonota'],
+  );
+});
+
+test('every legal page that carries the draft notice states the day its own text last changed', () => {
+  for (const id of ['accessibility', 'cookies', 'impressum', 'privacy', 'terms']) {
+    const record = parse(readFileSync(new URL(`../src/content/pages/${id}.yaml`, import.meta.url), 'utf8'));
+    assert.match(String(record.written ?? ''), /^2026-12-\d{2}$|^202[7-9]-\d{2}-\d{2}$/, `${id}: written`);
+  }
 });

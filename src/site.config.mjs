@@ -89,7 +89,11 @@ export const company = {
   postal_address: POSTAL_ADDRESS,
   tax_office: 'Halkalı Vergi Dairesi',
   tax_number: '5050332467',
-  social_links: [{ platform: 'GitHub', url: githubOrgUrl }],
+  social_links: [
+    { platform: 'GitHub', url: githubOrgUrl },
+    { platform: 'LinkedIn', url: 'https://www.linkedin.com/company/atonota/' },
+    { platform: 'YouTube', url: 'https://www.youtube.com/@atonota' },
+  ],
   contact_channels: {
     // The contact form is shown only once this endpoint is set; until then no page carries a form.
     form_endpoint: '',

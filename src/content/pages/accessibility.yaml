@@ -2,7 +2,8 @@ id: accessibility
 type: page
 owner: legal
 legal: true
-# Draft accessibility statement awaiting legal review. Statement date: 1 December 2026.
+written: "2026-12-27"
+# Draft accessibility statement awaiting legal review. Prepared on 1 December 2026, last changed on 27 December 2026.
 sections:
   - { id: commitment, type: prose }
   - { id: status, type: prose }
@@ -67,7 +68,7 @@ translations:
       date:
         title: Erstellung dieser Erklärung
         md: |
-          Diese Erklärung wurde am 1. Dezember 2026 erstellt. Sie beruht auf einer Selbstbewertung und den oben beschriebenen automatischen Prüfungen. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
+          Diese Erklärung wurde am 1. Dezember 2026 erstellt und zuletzt am 27. Dezember 2026 geändert. Sie beruht auf einer Selbstbewertung und den oben beschriebenen automatischen Prüfungen. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Accessibility statement
@@ -123,7 +124,7 @@ translations:
       date:
         title: Preparation of this statement
         md: |
-          This statement was prepared on 1 December 2026. It is based on a self-assessment and the automated checks described above. This version is a draft. The legal review is still to come.
+          This statement was prepared on 1 December 2026 and last changed on 27 December 2026. It is based on a self-assessment and the automated checks described above. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Erişilebilirlik beyanı
@@ -179,4 +180,4 @@ translations:
       date:
         title: Bu beyanın hazırlanması
         md: |
-          Bu beyan 1 Aralık 2026'da hazırlandı. Beyan, kendi değerlendirmemize ve yukarıda anlatılan otomatik denetimlere dayanır. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
+          Bu beyan 1 Aralık 2026 Salı günü hazırlandı. Beyan en son 27 Aralık 2026 Pazar günü değişti. Beyan, kendi değerlendirmemize ve yukarıda anlatılan otomatik denetimlere dayanır. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
