@@ -20,14 +20,22 @@ test('home pages present both products with links to their own sites', async ({ 
   }
 });
 
-test('legal pages start with the draft notice in their language', async ({ page }) => {
+// The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026. The other legal texts are still drafts.
+const REVIEWED = ['privacy', 'cookies'];
+const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme/i;
+
+test('legal pages start with the draft notice, reviewed ones with the date of their text', async ({ page }) => {
   const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft: awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
+  const dated: Record<string, string> = { 'de-DE': 'Stand dieses Textes', 'en-GB': 'Date of this text', 'tr-TR': 'Metnin tarihi' };
   const legal = ROUTES.filter((x) => x.kind === 'page' && x.record.legal);
   expect(legal.length, 'legal pages in three languages').toBeGreaterThanOrEqual(15);
   for (const r of legal) {
     await open(page, rel(r.path));
     const first = page.locator('main .notice').first();
-    await expect(first).toContainText(notice[r.locale]);
+    const reviewed = REVIEWED.includes(r.id);
+    expect(r.record.legal_draft === false, `${r.path} is marked as reviewed`).toBe(reviewed);
+    await expect(first).toContainText((reviewed ? dated : notice)[r.locale]);
+    if (reviewed) expect((await page.locator('main').textContent())!.replace(/[\u00ad\u2060\u200b]/g, ''), r.path).not.toMatch(DRAFT_WORDS);
     const order = await page.evaluate(() => {
       const n = document.querySelector('main .notice');
       const h2 = Array.from(document.querySelectorAll('main h2')).find((h) => !h.closest('.sr-only'));

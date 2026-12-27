@@ -36,7 +36,9 @@
   },
   "notice": {
     "draftLegalTitle": "Draft: awaiting legal review",
-    "draftLegalText": "This text is a draft dated {date}. Lawyers have not reviewed it yet."
+    "draftLegalText": "This text is a draft dated {date}. Lawyers have not reviewed it yet.",
+    "legalDateTitle": "Date of this text",
+    "legalDateText": "This text describes the position on {date}."
   },
   "listing": {
     "count": {

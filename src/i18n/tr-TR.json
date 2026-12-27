@@ -36,7 +36,9 @@
   },
   "notice": {
     "draftLegalTitle": "Taslak: hukukçu onayı bekliyor",
-    "draftLegalText": "Bu metin {date} tarihli bir taslaktır. Hukukçular bu metni henüz incelemedi."
+    "draftLegalText": "Bu metin {date} tarihli bir taslaktır. Hukukçular bu metni henüz incelemedi.",
+    "legalDateTitle": "Metnin tarihi",
+    "legalDateText": "Bu metin {date} günkü durumu anlatır."
   },
   "listing": {
     "count": {

@@ -36,7 +36,9 @@
   },
   "notice": {
     "draftLegalTitle": "Entwurf: rechtliche Prüfung ausstehend",
-    "draftLegalText": "Dieser Text ist ein Entwurf vom {date}. Die juristische Prüfung steht noch aus."
+    "draftLegalText": "Dieser Text ist ein Entwurf vom {date}. Die juristische Prüfung steht noch aus.",
+    "legalDateTitle": "Stand dieses Textes",
+    "legalDateText": "Dieser Text gibt den Stand vom {date} wieder."
   },
   "listing": {
     "count": {

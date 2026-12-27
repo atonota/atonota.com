@@ -8,7 +8,9 @@ interface Props {
   record: any;
 }
 const { ctx, record } = Astro.props;
+// `legal_draft: false` marks a text whose legal review is done; it shows only its date.
+const draft = record.legal_draft !== false;
 ---
-<Notice title={ctx.t('notice.draftLegalTitle')} icon="draft">
-  <p><DateText ctx={ctx} key="notice.draftLegalText" iso={record.written ?? site.asOf} /></p>
+<Notice title={ctx.t(draft ? 'notice.draftLegalTitle' : 'notice.legalDateTitle')} icon={draft ? 'draft' : 'info'}>
+  <p><DateText ctx={ctx} key={draft ? 'notice.draftLegalText' : 'notice.legalDateText'} iso={record.written ?? site.asOf} /></p>
 </Notice>

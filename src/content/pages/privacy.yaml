@@ -2,8 +2,9 @@ id: privacy
 type: page
 owner: legal
 legal: true
+legal_draft: false
 written: "2026-12-27"
-# Draft privacy notice awaiting legal review. The controller's name, address and e-mail are placeholders (demo).
+# Privacy notice, reviewed by a lawyer (owner, 27 December 2026). The controller's name, address and e-mail are placeholders (demo).
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
 sections:
   - { id: overview, type: prose }
@@ -140,7 +141,7 @@ translations:
         md: |
           Wir passen diesen Hinweis an, wenn sich die Website, ihre Dienste oder die Rechtslage ändern. Es gilt die hier veröffentlichte Fassung.
 
-          Stand: 27. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
+          Stand: 27. Dezember 2026.
   en-GB:
     status: published
     title: Privacy notice
@@ -261,7 +262,7 @@ translations:
         md: |
           We update this notice when the website, its services or the law change. The version published here applies.
 
-          As at 27 December 2026. This version is a draft. The legal review is still to come.
+          As at 27 December 2026.
   tr-TR:
     status: published
     title: Gizlilik bildirimi
@@ -382,4 +383,4 @@ translations:
         md: |
           Site, hizmetleri ya da hukuki durum değiştiğinde bu bildirimi güncelleriz. Burada yayımlanan sürüm geçerlidir.
 
-          Sürüm tarihi 27 Aralık 2026 Pazar günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
+          Sürüm tarihi 27 Aralık 2026 Pazar günüdür.
