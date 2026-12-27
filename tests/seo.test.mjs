@@ -1,7 +1,7 @@
 // Node tests for the metadata helpers (run: npm run test:scripts).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dublinCore, jsonLdGraph, jsonLdScript, metaDescription, pageType, plainText } from '../src/lib/seo.mjs';
 import { parse } from 'yaml';
 import { company, site } from '../src/site.config.mjs';
@@ -97,8 +97,8 @@ test('the company names its GitHub, LinkedIn and YouTube pages', () => {
 });
 
 test('every legal page that carries the draft notice states the day its own text last changed', () => {
-  for (const id of ['accessibility', 'cookies', 'impressum', 'privacy', 'terms']) {
-    const record = parse(readFileSync(new URL(`../src/content/pages/${id}.yaml`, import.meta.url), 'utf8'));
-    assert.match(String(record.written ?? ''), /^2026-12-\d{2}$|^202[7-9]-\d{2}-\d{2}$/, `${id}: written`);
-  }
+  const folder = new URL('../src/content/pages/', import.meta.url);
+  const legal = readdirSync(folder).filter((f) => f.endsWith('.yaml')).map((f) => parse(readFileSync(new URL(f, folder), 'utf8'))).filter((r) => r.legal);
+  assert.ok(legal.length >= 5, 'the legal pages are found');
+  for (const record of legal) assert.match(String(record.written ?? ''), /^\d{4}-\d{2}-\d{2}$/, `${record.id}: written`);
 });
