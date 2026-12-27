@@ -4,9 +4,11 @@ import DateText from './DateText.astro';
 import { site } from '../site.config.mjs';
 interface Props {
   ctx: any;
+  /** The legal page the notice stands on; its `written` date is the day its text last changed. */
+  record: any;
 }
-const { ctx } = Astro.props;
+const { ctx, record } = Astro.props;
 ---
 <Notice title={ctx.t('notice.draftLegalTitle')} icon="draft">
-  <p><DateText ctx={ctx} key="notice.draftLegalText" iso={site.asOf} /></p>
+  <p><DateText ctx={ctx} key="notice.draftLegalText" iso={record.written ?? site.asOf} /></p>
 </Notice>

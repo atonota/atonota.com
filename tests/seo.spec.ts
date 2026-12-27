@@ -151,7 +151,8 @@ test('schema.org: every published page has a valid graph with the type of what i
     if (/"@type":"(AggregateRating|Review|Rating)"/.test(html)) problems.push(`${r.path}: rating or review markup`);
     if (types.length < 3) problems.push(`${r.path}: graph too small`);
     // AI answers and snippets may quote the pages: no snippet limits.
-    if (/nosnippet|max-snippet/.test(html)) problems.push(`${r.path}: snippet limit`);
+    // The inert language window is not page content; it alone is marked data-nosnippet.
+    if (/nosnippet|max-snippet/.test(html.replace(/<template data-language-choice[\s\S]*?<\/template>/, ''))) problems.push(`${r.path}: snippet limit`);
   }
   expect(problems.slice(0, 40)).toEqual([]);
 });

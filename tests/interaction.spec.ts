@@ -214,6 +214,8 @@ test.describe('theme button', () => {
   test('the page works when storage throws', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('blocked'); }, configurable: true });
+      // Nothing can be stored, so the language window stays away only for a visitor who reads English.
+      Object.defineProperty(navigator, 'languages', { get: () => ['en-GB'], configurable: true });
     });
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));

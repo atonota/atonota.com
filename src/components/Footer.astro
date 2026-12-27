@@ -58,7 +58,7 @@ const portfolio = ctx.records.portfolio.filter((p: any) => p.translations[locale
             <ul aria-labelledby="footer-col-sites">
               {portfolio.map((p: any) => (
                 <li>
-                  <a class="footer-link" href={p.website} lang="en">
+                  <a class="footer-link" href={ctx.external(p.website)} lang="en">
                     {p.translations[locale].title}
                     <Icon name="external" />
                     <span class="sr-only">{ctx.t('meta.externalLink')}</span>

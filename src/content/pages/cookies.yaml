@@ -2,6 +2,7 @@ id: cookies
 type: page
 owner: legal
 legal: true
+written: "2026-12-27"
 # Draft cookie policy awaiting legal review. Owner's decision, 26 December 2026: after consent the site measures
 # visits with Google Tag Manager, GA4, Yandex Metrica and Microsoft Clarity. Only these services are listed.
 sections:
@@ -33,7 +34,7 @@ translations:
 
           Stimmen Sie der Analyse oder dem Marketing zu, lädt die Website den Google Tag Manager. Nur wenn Sie der Analyse zustimmen, startet er die Messdienste Google Analytics 4, Yandex Metrica und Microsoft Clarity. Diese Dienste setzen die Cookies, die die Tabellen unten nennen.
 
-          Im lokalen Speicher Ihres Browsers legt die Website außerdem zwei Einstellungen ab: Ihre Wahl zwischen hellem und dunklem Design und Ihre Entscheidung im Cookie-Hinweis. Beide bleiben auf Ihrem Gerät. Einzelheiten nennt unser [Datenschutzhinweis](/~page/privacy).
+          Im lokalen Speicher Ihres Browsers legt die Website außerdem drei Einstellungen ab. Zwei davon sind Ihre Wahl zwischen hellem und dunklem Design und Ihre Entscheidung im Cookie-Hinweis. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen. Alle drei bleiben auf Ihrem Gerät. Einzelheiten nennt unser [Datenschutzhinweis](/~page/privacy).
 
           Ihre Einwilligung widerrufen Sie jederzeit mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich jeder Seite.
       what:
@@ -49,7 +50,7 @@ translations:
         md: |
           Bevor ein Dienst geladen wird, der eine Einwilligung erfordert, zeigt die Website einen Hinweis. Dort entscheiden Sie für jede Kategorie einzeln. Ablehnen ist genauso einfach wie Zustimmen. Solange Sie nicht zustimmen, bleibt jeder Dienst ausgeschaltet.
 
-          - **Unbedingt erforderlich.** Speicherungen, ohne die die Website nicht wie gewünscht funktioniert, etwa Ihre Designauswahl und Ihre Einwilligungsentscheidung. Sie sind immer aktiv und brauchen keine Einwilligung.
+          - **Unbedingt erforderlich.** Speicherungen, ohne die die Website nicht wie gewünscht funktioniert, etwa Ihre Designauswahl, Ihre Einwilligungsentscheidung und Ihre Sprachwahl. Sie sind immer aktiv und brauchen keine Einwilligung.
           - **Analyse.** Dienste, die Besuche zählen und zeigen, welche Seiten gelesen werden. Wir nutzen Google Analytics 4, Yandex Metrica und Microsoft Clarity.
           - **Marketing.** Dienste, die den Erfolg von Werbung messen. Heute nutzen wir keinen solchen Dienst. Stimmen Sie nur dem Marketing zu, lädt die Website den Google Tag Manager. Die Messdienste bleiben dann ausgeschaltet.
       withdraw:
@@ -135,7 +136,7 @@ translations:
         md: |
           Cookies bleiben höchstens so lange in Ihrem Browser, wie die Tabellen angeben. Sie können sie jederzeit in Ihren Browsereinstellungen löschen.
 
-          Ihre Einwilligungsentscheidung bleibt auf Ihrem Gerät, bis Sie sie ändern oder den Browserspeicher leeren. Welche Daten die Anbieter auf ihren eigenen Servern speichern und wie lange, regeln deren Datenschutzerklärungen.
+          Ihre Einwilligungsentscheidung bleibt auf Ihrem Gerät, bis Sie sie ändern oder den Browserspeicher leeren. Ihre Sprachwahl bleibt, bis Sie den Eintrag löschen. Welche Daten die Anbieter auf ihren eigenen Servern speichern und wie lange, regeln deren Datenschutzerklärungen.
       rights:
         title: Ihre Rechte
         md: |
@@ -151,7 +152,7 @@ translations:
         md: |
           Bevor wir einen Dienst einschalten, ändern oder entfernen, passen wir diese Richtlinie an. Ändert sich der Zweck oder kommt ein Dienst hinzu, bitten wir Sie erneut um Ihre Einwilligung.
 
-          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
+          Stand: 27. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Cookie policy
@@ -164,7 +165,7 @@ translations:
 
           If you agree to analytics or marketing, the website loads Google Tag Manager. Only if you agree to analytics does it start the measurement services Google Analytics 4, Yandex Metrica and Microsoft Clarity. These services set the cookies listed in the tables below.
 
-          In your browser's local storage the website also keeps two settings: your choice between the light and the dark theme, and your decision in the cookie notice. Both stay on your device. Our [privacy notice](/~page/privacy) gives the details.
+          In your browser's local storage the website also keeps three settings. Two of them are your choice between the light and the dark theme, and your decision in the cookie notice. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it. All three stay on your device. Our [privacy notice](/~page/privacy) gives the details.
 
           You can withdraw your consent at any time with the "Cookie settings" button in the footer of every page.
       what:
@@ -180,7 +181,7 @@ translations:
         md: |
           Before any service that needs consent is loaded, the website shows a notice. There you decide on each category separately. Declining is as easy as accepting. Until you agree, every service stays switched off.
 
-          - **Strictly necessary.** Storage without which the website cannot work as you asked, such as your theme choice and your consent decision. It is always active and needs no consent.
+          - **Strictly necessary.** Storage without which the website cannot work as you asked, such as your theme choice, your consent decision and your language choice. It is always active and needs no consent.
           - **Analytics.** Services that count visits and show which pages are read. We use Google Analytics 4, Yandex Metrica and Microsoft Clarity.
           - **Marketing.** Services that measure the success of advertising. We use no such service today. If you agree to marketing only, the website loads Google Tag Manager. The measurement services then stay switched off.
       withdraw:
@@ -266,7 +267,7 @@ translations:
         md: |
           Cookies stay in your browser for no longer than the tables state. You can delete them at any time in your browser settings.
 
-          Your consent decision stays on your device until you change it or clear your browser storage. What data the providers keep on their own servers, and for how long, is governed by their privacy policies.
+          Your consent decision stays on your device until you change it or clear your browser storage. Your language choice stays until you delete the entry. What data the providers keep on their own servers, and for how long, is governed by their privacy policies.
       rights:
         title: Your rights
         md: |
@@ -282,7 +283,7 @@ translations:
         md: |
           Before we switch on, change or remove a service, we update this policy. If the purpose changes or a service is added, we ask for your consent again.
 
-          As at 26 December 2026. This version is a draft. The legal review is still to come.
+          As at 27 December 2026. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Çerez politikası
@@ -295,7 +296,7 @@ translations:
 
           Analize ya da pazarlamaya onay verirseniz site Google Tag Manager'ı yükler. Google Tag Manager ölçüm hizmetlerini yalnızca analize onay verirseniz başlatır. Bu hizmetler Google Analytics 4, Yandex Metrica ve Microsoft Clarity'dir. Bu hizmetler aşağıdaki tablolarda yazan çerezleri koyar.
 
-          Site, tarayıcınızın yerel belleğinde ayrıca iki ayar saklar. Birincisi açık ya da koyu tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. İki ayar da cihazınızda kalır. Ayrıntılar [gizlilik bildirimimizde](/~page/privacy) yer alır.
+          Site, tarayıcınızın yerel belleğinde ayrıca üç ayar saklar. Birincisi açık ya da koyu tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır. Üç ayar da cihazınızda kalır. Ayrıntılar [gizlilik bildirimimizde](/~page/privacy) yer alır.
 
           Onayınızı istediğiniz zaman geri alabilirsiniz. Bunun için her sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
       what:
@@ -311,7 +312,7 @@ translations:
         md: |
           Onay gerektiren bir hizmet yüklenmeden önce site bir bildirim gösterir. Bu bildirimde her kategori için ayrı karar verirsiniz. Reddetmek, kabul etmek kadar kolaydır. Onay vermediğiniz sürece her hizmet kapalı kalır.
 
-          - **Zorunlu.** Sitenin istediğiniz gibi çalışması için gereken kayıtlardır. Tema tercihiniz ve onay kararınız bu gruptadır. Bu kayıtlar her zaman etkindir ve onay gerektirmez.
+          - **Zorunlu.** Sitenin istediğiniz gibi çalışması için gereken kayıtlardır. Tema tercihiniz, onay kararınız ve dil seçiminiz bu gruptadır. Bu kayıtlar her zaman etkindir ve onay gerektirmez.
           - **Analiz.** Ziyaretleri sayan ve hangi sayfaların okunduğunu gösteren hizmetlerdir. Bu grupta Google Analytics 4, Yandex Metrica ve Microsoft Clarity kullanıyoruz.
           - **Pazarlama.** Reklamların başarısını ölçen hizmetlerdir. Bugün bu grupta hiçbir hizmet kullanmıyoruz. Yalnızca pazarlamaya onay verirseniz site Google Tag Manager'ı yükler. Ölçüm hizmetleri o zaman kapalı kalır.
       withdraw:
@@ -397,7 +398,7 @@ translations:
         md: |
           Çerezler tarayıcınızda en fazla tablolarda belirtilen süre kadar kalır. Çerezleri tarayıcı ayarlarınızdan her zaman silebilirsiniz.
 
-          Onay kararınız cihazınızda kalır. Siz kararı değiştirene ya da tarayıcı belleğini temizleyene kadar orada durur. Sağlayıcıların kendi sunucularında hangi verileri ne kadar sakladığını onların gizlilik politikaları belirler.
+          Onay kararınız cihazınızda kalır. Siz kararı değiştirene ya da tarayıcı belleğini temizleyene kadar orada durur. Dil seçiminiz siz kaydı silene kadar kalır. Sağlayıcıların kendi sunucularında hangi verileri ne kadar sakladığını onların gizlilik politikaları belirler.
       rights:
         title: Haklarınız
         md: |
@@ -413,4 +414,4 @@ translations:
         md: |
           Bir hizmeti açmadan, değiştirmeden ya da kaldırmadan önce bu politikayı güncelleriz. Amaç değişirse ya da yeni bir hizmet eklenirse onayınızı yeniden isteriz.
 
-          Sürüm tarihi 26 Aralık 2026 Cumartesi günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
+          Sürüm tarihi 27 Aralık 2026 Pazar günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.

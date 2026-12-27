@@ -86,7 +86,7 @@ const current = LOCALES.find((l) => l.code === locale)!;
             <span><span class="sr-only">{ctx.t('meta.language')}: </span><span lang={current.code}>{current.name}</span></span>
             <Icon name="chevron" class="chevron" />
           </button>
-          <ul id="dd-language" class="nav-sub lang-list" aria-label={ctx.t('meta.language')}>
+          <ul id="dd-language" class="nav-sub lang-list" data-language-links aria-label={ctx.t('meta.language')}>
             {
               languages.map((l) =>
                 l.code === locale ? (

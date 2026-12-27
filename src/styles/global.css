@@ -444,6 +444,8 @@ main:focus {
 }
 
 .btn-primary {
+  /* The usual focus colour is too close to this surface (below 3:1). */
+  --c-focus: var(--c-on-primary);
   background: var(--c-primary);
   color: var(--c-on-primary);
 }
@@ -2603,6 +2605,14 @@ tbody th {
   background-color: var(--c-field-invalid);
 }
 
+/* Forced colours remove the gradient that draws the chosen dot, so the system draws the button. */
+@media (forced-colors: active) {
+  .choice input[type="radio"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+}
+
 .field-consent .choice {
   align-items: flex-start;
   padding-block: var(--sp-2);
@@ -2956,6 +2966,100 @@ html[data-consent-shown] .consent {
   :root {
     --consent-min: 30svh;
     --consent-max: 45svh;
+  }
+}
+
+/* ---------- Language choice window: a modal dialog over the shared scrim (motion.css) ---------- */
+
+.language-dialog {
+  /* Side spacing gives way on a narrow screen with large text, so no word has to break. */
+  --edge: min(var(--gutter), 5vw);
+  /* Its own position: while it closes it is no longer modal and must stay where it was. */
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  width: min(100% - 2 * var(--edge), 28rem);
+  height: fit-content;
+  max-width: none;
+  max-height: calc(100vh - 2 * var(--edge));
+  max-height: calc(100dvh - 2 * var(--edge));
+  margin: auto;
+  padding: var(--sp-5) min(var(--sp-5), 7.5vw);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* Transparent here; forced colours paint it, so the window keeps an edge. */
+  border: var(--line-w) solid transparent;
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: var(--sh-2);
+}
+
+.language-dialog::backdrop {
+  background: none;
+}
+
+.language-dialog h2 {
+  margin-block-end: var(--sp-2);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+}
+
+.language-dialog fieldset {
+  margin: var(--sp-4) 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The chosen language: a filled row and a dot in the darker shade (3:1 against the field). */
+.language-dialog .choice input {
+  --c-primary: var(--c-primary-ink);
+}
+
+.language-dialog .choice {
+  gap: min(var(--sp-3), 4vw);
+  padding-inline: min(var(--sp-2), 2.5vw);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.language-dialog .choice:hover {
+  background: var(--c-surface-2);
+}
+
+.language-dialog .choice:has(input:checked) {
+  background: var(--c-primary-soft);
+  font-weight: var(--fw-medium);
+}
+
+.language-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.language-note {
+  margin-block-start: var(--sp-4);
+  color: var(--c-ink-2);
+  font-size: var(--fs-small);
+}
+
+/* A phone on its side: the languages stand next to each other, so the window needs less height. */
+@media (max-height: 30rem) and (min-width: 30rem) {
+  .language-dialog {
+    width: min(100% - 2 * var(--edge), 34rem);
+    padding: var(--sp-4) min(var(--sp-4), 5vw);
+  }
+
+  .language-dialog fieldset {
+    margin-block: var(--sp-3);
+  }
+
+  .language-dialog .choices {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+
+  .language-note {
+    margin-block-start: var(--sp-3);
   }
 }
 

@@ -68,7 +68,7 @@ const founderHref = ctx.page('contact', { intent: 'founder' });
                 {ctx.t('portfolio.profile', { name: tr.title })}
                 <Icon name="arrow" />
               </a>
-              <a class="btn btn-secondary" href={r.website}>
+              <a class="btn btn-secondary" href={ctx.external(r.website)}>
                 {host(r.website)}
                 <Icon name="external" />
                 <span class="sr-only">{ctx.t('meta.externalLink')}</span>

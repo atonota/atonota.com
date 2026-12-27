@@ -254,7 +254,7 @@
     "policy": "Çerez politikasını okuyun",
     "categories": "Kategoriler",
     "necessary": "Gerekli",
-    "necessaryText": "Seçiminizi ve temanızı bu cihazda saklar. Her zaman açık.",
+    "necessaryText": "Seçiminizi, temanızı ve dilinizi bu cihazda saklar. Her zaman açık.",
     "analytics": "Analiz",
     "analyticsText": "Google Analytics, Yandex Metrica ve Microsoft Clarity hangi sayfaların okunduğunu gösterir.",
     "marketing": "Pazarlama",
@@ -263,6 +263,14 @@
     "reject": "Tümünü reddet",
     "settings": "Ayarlar",
     "save": "Seçimi kaydet"
+  },
+  "language": {
+    "name": "Türkçe",
+    "title": "Dil seçin",
+    "text": "Bu siteyi hangi dilde okumak istersiniz?",
+    "confirm": "Devam et",
+    "close": "Kapat",
+    "note": "Dili daha sonra menüden değiştirebilirsiniz."
   },
   "sitemap": {
     "total": {

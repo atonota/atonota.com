@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { BASE_URL } from '../playwright.config';
 import { GTM_ID } from '../src/site.config.mjs';
-import { CONSENT_KEY, PAGES, blockTrackers, open, openFresh } from './helpers';
+import { CONSENT_KEY, PAGES, answerLanguage, blockTrackers, open, openFresh } from './helpers';
 
 const origin = new URL(BASE_URL).origin;
 const GTM_URL = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
@@ -49,6 +49,7 @@ test('a choice stored before measurement existed counts as undecided: the banner
   await page.addInitScript((key) => {
     if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ v: 1, analytics: true, marketing: true, date: '2026-12-01' }));
   }, CONSENT_KEY);
+  await answerLanguage(page);
   await page.goto('de');
   await expect(page.locator('#consent')).toBeVisible();
   expect(await page.evaluate(() => (window as any).consent)).toMatchObject({ analytics: false, marketing: false, decided: false });

@@ -87,6 +87,54 @@ html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true
   z-index: 19;
 }
 
+/* The language window: the scrim also covers the header and the skip links while the window is on the
+   page. The package closes the dialog at once and removes it when its transition has ended. */
+html:has(.language-dialog) .scrim {
+  z-index: 35;
+}
+
+html:has(.language-dialog[open]) .scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.language-dialog {
+  /* WebKit does not run a transition on the way to display: none, so the closed window keeps its box
+     and visibility hides it. "overlay" keeps it in the top layer while it leaves, where supported. */
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease),
+    translate var(--dur) var(--ease),
+    visibility var(--dur) var(--ease),
+    overlay var(--dur) var(--ease);
+  transition-behavior: allow-discrete;
+}
+
+.language-dialog[open] {
+  visibility: visible;
+  opacity: 1;
+}
+
+@starting-style {
+  .language-dialog[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .language-dialog:not([open]) {
+    translate: 0 var(--sp-3);
+  }
+
+  @starting-style {
+    .language-dialog[open] {
+      translate: 0 var(--sp-3);
+    }
+  }
+}
+
 /* ---------- 6 and 6a. Full-width photo bands with a fixed "window" photo ---------- */
 /* The band clips its own photo layer. The photo is absolute (simply covers the band) until the
    band comes near the viewport; then a small script sets data-near and the photo becomes fixed to

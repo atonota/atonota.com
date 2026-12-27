@@ -2,6 +2,7 @@ id: privacy
 type: page
 owner: legal
 legal: true
+written: "2026-12-27"
 # Draft privacy notice awaiting legal review. The controller's name, address and e-mail are placeholders (demo).
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
 sections:
@@ -29,7 +30,7 @@ translations:
         md: |
           Diese Website ist statisch. Sie wird bei GitHub Pages bereitgestellt und besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
 
-          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur zwei Einstellungen ab, die Ihr Gerät nicht verlassen. Formulare gibt es auf dieser Website derzeit nicht.
+          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur drei Einstellungen ab, die Ihr Gerät nicht verlassen. Zwei davon sind Ihre Design-Wahl und Ihre Entscheidung im Cookie-Hinweis. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen. Formulare gibt es auf dieser Website derzeit nicht.
 
           Mit Ihrer Einwilligung messen wir Besuche mit Google Analytics 4, Yandex Metrica und Microsoft Clarity. Wir laden diese Dienste über den Google Tag Manager. Einzelheiten stehen im Abschnitt zur Reichweitenmessung und in der [Cookie-Richtlinie](/~page/cookies).
 
@@ -51,13 +52,14 @@ translations:
           Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Auslieferung der Website (Art. 6 Abs. 1 lit. f DSGVO, Art. 5 Abs. 2 lit. f KVKK). Wie lange GitHub die Daten speichert und wie es sie schützt, beschreibt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
       storage:
         title: Einstellungen im lokalen Speicher
-        text: Zwei Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ohne Ihre Einwilligung setzt die Website keine Cookies.
+        text: Drei Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ohne Ihre Einwilligung setzt die Website keine Cookies.
         caption: Einträge, die diese Website im Browser ablegt
         head: ["Eintrag", "Zweck", "Speicherdauer", "Art"]
         rows:
           - ["Design-Wahl", "merkt sich, ob Sie das helle oder das dunkle Design gewählt haben", "bis Sie die Einstellung zurücksetzen oder den Browserspeicher leeren", "lokaler Speicher, unbedingt erforderlich"]
           - ["Einwilligungsentscheidung", "merkt sich Ihre Entscheidung im Cookie-Hinweis", "bis Sie die Entscheidung ändern oder den Browserspeicher leeren", "lokaler Speicher, unbedingt erforderlich"]
-        note: Beide Einträge bleiben auf Ihrem Gerät und werden an keinen Server übertragen.
+          - ["Sprachwahl", "merkt sich, welche Sprache Sie gewählt haben oder dass Sie das Sprachfenster geschlossen haben", "bis Sie den Eintrag löschen", "lokaler Speicher, unbedingt erforderlich"]
+        note: Alle drei Einträge bleiben auf Ihrem Gerät und werden an keinen Server übertragen.
       tracking:
         title: Reichweitenmessung nur mit Einwilligung
         md: |
@@ -69,7 +71,7 @@ translations:
 
           Die Dienste verarbeiten Ihre IP-Adresse, pseudonyme Kennungen, aufgerufene Seiten, Angaben zu Gerät und Browser sowie Ihre Interaktionen. Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO, in der Türkei Ihre ausdrückliche Einwilligung nach Art. 5 Abs. 1 KVKK. Sie können die Einwilligung jederzeit mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich widerrufen.
 
-          Die beiden Einstellungen im lokalen Speicher sind unbedingt erforderlich, um eine von Ihnen ausdrücklich gewünschte Funktion bereitzustellen. Sie beruhen auf § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO.
+          Die drei Einstellungen im lokalen Speicher sind unbedingt erforderlich, um eine von Ihnen ausdrücklich gewünschte Funktion bereitzustellen. Sie beruhen auf § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO.
 
           Welche Cookies die Dienste setzen und wie lange sie gelten, erklärt unsere [Cookie-Richtlinie](/~page/cookies).
       forms:
@@ -138,7 +140,7 @@ translations:
         md: |
           Wir passen diesen Hinweis an, wenn sich die Website, ihre Dienste oder die Rechtslage ändern. Es gilt die hier veröffentlichte Fassung.
 
-          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
+          Stand: 27. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Privacy notice
@@ -149,7 +151,7 @@ translations:
         md: |
           This is a static website. It is served by GitHub Pages and consists of finished pages that are simply delivered when you visit.
 
-          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only two settings, and they never leave your device. This website has no forms at present.
+          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only three settings, and they never leave your device. Two of them are your theme choice and your decision in the cookie notice. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it. This website has no forms at present.
 
           With your consent we measure visits with Google Analytics 4, Yandex Metrica and Microsoft Clarity. We load these services through Google Tag Manager. The section on audience measurement and our [cookie policy](/~page/cookies) give the details.
 
@@ -171,13 +173,14 @@ translations:
           The legal basis is our legitimate interest in delivering the website securely and reliably (Art. 6(1)⁠(f) GDPR, Art. 5(2)⁠(f) KVKK). How long GitHub keeps the data and how it protects it is described in [GitHub's privacy statement]({{github_privacy}}).
       storage:
         title: Settings in local storage
-        text: Two entries in your browser's local storage (localStorage). Without your consent the website sets no cookies.
+        text: Three entries in your browser's local storage (localStorage). Without your consent the website sets no cookies.
         caption: Entries this website keeps in the browser
         head: ["Entry", "Purpose", "Storage period", "Type"]
         rows:
           - ["Theme choice", "remembers whether you chose the light or the dark theme", "until you reset the setting or clear your browser storage", "local storage, strictly necessary"]
           - ["Consent decision", "remembers your choice in the cookie notice", "until you change your choice or clear your browser storage", "local storage, strictly necessary"]
-        note: Both entries stay on your device and are never sent to a server.
+          - ["Language choice", "remembers which language you chose, or that you closed the language window", "until you delete the entry", "local storage, strictly necessary"]
+        note: All three entries stay on your device and are never sent to a server.
       tracking:
         title: Audience measurement only with consent
         md: |
@@ -189,7 +192,7 @@ translations:
 
           The services process your IP address, pseudonymous identifiers, pages visited, device and browser details and your interactions. The legal basis is your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye your explicit consent under Art. 5(1) KVKK. You can withdraw your consent at any time with the "Cookie settings" button in the footer.
 
-          The two settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)⁠(f) GDPR.
+          The three settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)⁠(f) GDPR.
 
           Our [cookie policy](/~page/cookies) explains which cookies the services set and how long they last.
       forms:
@@ -258,7 +261,7 @@ translations:
         md: |
           We update this notice when the website, its services or the law change. The version published here applies.
 
-          As at 26 December 2026. This version is a draft. The legal review is still to come.
+          As at 27 December 2026. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Gizlilik bildirimi
@@ -269,7 +272,7 @@ translations:
         md: |
           Bu site statik bir sitedir. GitHub Pages üzerinden sunulur. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
-          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca iki ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Bu sitede şu anda form yoktur.
+          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca üç ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır. Bu sitede şu anda form yoktur.
 
           Onay verirseniz ziyaretleri Google Analytics 4, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetleri Google Tag Manager ile yükleriz. Ayrıntılar ziyaret ölçümü bölümünde ve [çerez politikamızda](/~page/cookies) yer alır.
 
@@ -291,13 +294,14 @@ translations:
           Hukuki dayanak, sitenin güvenli ve kesintisiz sunulmasındaki meşru menfaatimizdir (GDPR 6. madde 1. fıkra f bendi, KVKK 5. madde 2. fıkra f bendi). GitHub'ın verileri ne kadar sakladığını ve nasıl koruduğunu [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
       storage:
         title: Yerel bellekteki ayarlar
-        text: Tarayıcınızın yerel belleğinde (localStorage) iki kayıt bulunur. Onayınız olmadan site çerez kullanmaz.
+        text: Tarayıcınızın yerel belleğinde (localStorage) üç kayıt bulunur. Onayınız olmadan site çerez kullanmaz.
         caption: Bu sitenin tarayıcıda sakladığı kayıtlar
         head: ["Kayıt", "Amaç", "Saklama süresi", "Tür"]
         rows:
           - ["Tema tercihi", "açık ya da koyu temayı seçip seçmediğinizi hatırlar", "ayarı sıfırlayana ya da tarayıcı belleğini temizleyene kadar", "yerel bellek, zorunlu"]
           - ["Onay kararı", "çerez bildirimindeki kararınızı hatırlar", "kararınızı değiştirene ya da tarayıcı belleğini temizleyene kadar", "yerel bellek, zorunlu"]
-        note: İki kayıt da cihazınızda kalır ve hiçbir sunucuya gönderilmez.
+          - ["Dil seçimi", "seçtiğiniz dili ya da dil penceresini kapattığınızı hatırlar", "siz kaydı silene kadar", "yerel bellek, zorunlu"]
+        note: Üç kayıt da cihazınızda kalır ve hiçbir sunucuya gönderilmez.
       tracking:
         title: Ziyaret ölçümü yalnızca onayla
         md: |
@@ -309,7 +313,7 @@ translations:
 
           Bu hizmetler IP adresinizi, takma adlı kimlikleri, açılan sayfaları, cihaz ve tarayıcı bilgilerini işler. Sayfadaki etkileşimlerinizi de işler. Hukuki dayanak TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınızdır. Türkiye'de dayanak KVKK 5. madde 1. fıkra uyarınca açık rızanızdır. Onayınızı istediğiniz zaman geri alabilirsiniz. Bunun için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
 
-          Yerel bellekteki iki ayar, açıkça istediğiniz bir işlevi sunmak için zorunludur. Bu ayarlar Alman TDDDG 25. madde 2. fıkra 2. bent ile GDPR 6. madde 1. fıkra f bendine dayanır.
+          Yerel bellekteki üç ayar, açıkça istediğiniz bir işlevi sunmak için zorunludur. Bu ayarlar Alman TDDDG 25. madde 2. fıkra 2. bent ile GDPR 6. madde 1. fıkra f bendine dayanır.
 
           Hizmetlerin hangi çerezleri koyduğunu ve bu çerezlerin ne kadar kaldığını [çerez politikamız](/~page/cookies) açıklar.
       forms:
@@ -378,4 +382,4 @@ translations:
         md: |
           Site, hizmetleri ya da hukuki durum değiştiğinde bu bildirimi güncelleriz. Burada yayımlanan sürüm geçerlidir.
 
-          Sürüm tarihi 26 Aralık 2026 Cumartesi günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
+          Sürüm tarihi 27 Aralık 2026 Pazar günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
