@@ -29,7 +29,7 @@ translations:
         md: |
           Diese Website ist statisch. Sie wird bei GitHub Pages bereitgestellt und besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
 
-          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur drei Einstellungen ab, die Ihr Gerät nicht verlassen. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen. Formulare gibt es auf dieser Website derzeit nicht.
+          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur drei Einstellungen ab, die Ihr Gerät nicht verlassen. Zwei davon sind Ihre Design-Wahl und Ihre Entscheidung im Cookie-Hinweis. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen. Formulare gibt es auf dieser Website derzeit nicht.
 
           Mit Ihrer Einwilligung messen wir Besuche mit Google Analytics 4, Yandex Metrica und Microsoft Clarity. Wir laden diese Dienste über den Google Tag Manager. Einzelheiten stehen im Abschnitt zur Reichweitenmessung und in der [Cookie-Richtlinie](/~page/cookies).
 
@@ -150,7 +150,7 @@ translations:
         md: |
           This is a static website. It is served by GitHub Pages and consists of finished pages that are simply delivered when you visit.
 
-          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only three settings, and they never leave your device. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it. This website has no forms at present.
+          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only three settings, and they never leave your device. Two of them are your theme choice and your decision in the cookie notice. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it. This website has no forms at present.
 
           With your consent we measure visits with Google Analytics 4, Yandex Metrica and Microsoft Clarity. We load these services through Google Tag Manager. The section on audience measurement and our [cookie policy](/~page/cookies) give the details.
 
@@ -271,7 +271,7 @@ translations:
         md: |
           Bu site statik bir sitedir. GitHub Pages üzerinden sunulur. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
-          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca üç ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır. Bu sitede şu anda form yoktur.
+          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca üç ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır. Bu sitede şu anda form yoktur.
 
           Onay verirseniz ziyaretleri Google Analytics 4, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetleri Google Tag Manager ile yükleriz. Ayrıntılar ziyaret ölçümü bölümünde ve [çerez politikamızda](/~page/cookies) yer alır.
 

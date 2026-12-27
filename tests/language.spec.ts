@@ -627,6 +627,11 @@ const STORED = {
   'en-GB': 'Your browser also stores your language choice, or that you closed the language window (entry site-language). This entry stays on your device until you delete it.',
   'tr-TR': 'Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı site-language olur. Siz silene kadar bu kayıt cihazınızda kalır.',
 } as const;
+const NECESSARY = {
+  'de-DE': 'Speichert Ihre Wahl, Ihr Design und Ihre Sprache auf diesem Gerät. Immer aktiv.',
+  'en-GB': 'Keeps your choice, your theme and your language on this device. Always on.',
+  'tr-TR': 'Seçiminizi, temanızı ve dilinizi bu cihazda saklar. Her zaman açık.',
+} as const;
 test('privacy notice and cookie policy describe the language entry in every language', async ({ page }) => {
   for (const [locale, sentence] of Object.entries(STORED)) {
     for (const path of [pathOf('pages', 'privacy', locale), pathOf('pages', 'cookies', locale)]) {
@@ -634,6 +639,9 @@ test('privacy notice and cookie policy describe the language entry in every lang
       const text = (await page.locator('main').innerText()).replace(/[\u00ad\u2060\u200b„“”]/g, '').replace(/\s+/g, ' ');
       expect(text, path).toContain(sentence);
       expect(text, path).not.toMatch(/(zwei|beiden?) (Einträge|Einstellungen)|(two|both) (entries|settings)|\biki (kayıt|kaydı|ayar)/i);
+      // The consent banner names the entry as well.
+      const banner = (await page.evaluate(() => document.body.textContent ?? '')).replace(/[\u00ad\u2060\u200b]/g, '').replace(/\s+/g, ' ');
+      expect(banner, path).toContain(NECESSARY[locale as keyof typeof NECESSARY]);
     }
   }
 });
