@@ -186,18 +186,17 @@ test('the banner follows a turned screen and a text size changed while it is ope
   }
 });
 
-test('settings opened on tablet and desktop screens: the first optional category shows, no text line is cut', async ({ page }) => {
-  for (const locale of LOCALES) {
-    for (const [width, height] of [[390, 844], [768, 700], [768, 1024], [1024, 600], [1024, 768], [1280, 720], [1440, 650], [1440, 820], [1920, 700], [1920, 900]] as const) {
+for (const [width, height] of [[390, 844], [768, 700], [768, 1024], [1024, 600], [1024, 768], [1280, 720], [1440, 650], [1440, 820], [1920, 700], [1920, 900]] as const) {
+  test(`settings opened at ${width} x ${height}: the first optional category shows, no text line is cut`, async ({ page }) => {
+    for (const locale of LOCALES) {
       await start(page, locale, width, height, 100);
       await page.locator(`${BOX} ${MORE}`).click();
       await rest(page);
-      const what = `${locale} ${width} x ${height}`;
-      expect((await visible(page, [OPTION_NAME, OPTION_CONTROL].map((s) => `${BOX} ${s}`))).map((o) => o.full), what).toEqual([true, true]);
-      expect(await cutLines(page), what).toEqual([]);
+      expect((await visible(page, [OPTION_NAME, OPTION_CONTROL].map((s) => `${BOX} ${s}`))).map((o) => o.full), locale).toEqual([true, true]);
+      expect(await cutLines(page), locale).toEqual([]);
     }
-  }
-});
+  });
+}
 
 // The banner may cover the whole screen with very large text, so the skip links must lie above it.
 for (const [width, height, zoom] of [[320, 480, 100], [568, 320, 100], [1366, 768, 100], [320, 640, 200], [390, 844, 200], [640, 320, 200]] as const) {
