@@ -20,6 +20,20 @@ const banner = (page: Page) => page.locator('#consent');
 const settled = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => !('ScrollTimeline' in window && a.timeline instanceof (window as any).ScrollTimeline)).map((a) => a.finished.catch(() => undefined))));
 const stored = (page: Page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), CONSENT_KEY);
 
+// On a small screen 45 % would leave the text only a line or two, so there the banner may grow until the
+// text part shows 8rem (or all of its text). The 45 % limit is checked wherever it leaves that much.
+// tests/consent-small.spec.ts covers the small screens in detail.
+const limitProblem = (page: Page) =>
+  page.locator('#consent').evaluate((box) => {
+    const body = box.querySelector<HTMLElement>('.consent-body')!;
+    const height = box.getBoundingClientRect().height;
+    const chrome = box.querySelector<HTMLElement>('.consent-inner')!.offsetHeight - body.offsetHeight;
+    const text = Math.min(body.scrollHeight, 8 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+    if (height > innerHeight + 0.5) return `taller than the screen: ${height}`;
+    if (0.45 * innerHeight - chrome >= text) return height / innerHeight <= 0.455 ? '' : `above 45 %: ${height}`;
+    return body.clientHeight >= text - 1 ? '' : `text part too low: ${body.clientHeight}`;
+  });
+
 test.beforeEach(async ({ context }) => blockTrackers(context));
 
 test('a first visit shows the banner as a labelled region in every language; a returning visitor does not see it', async ({ page }) => {
@@ -40,7 +54,7 @@ test('a first visit shows the banner as a labelled region in every language; a r
 });
 
 for (const [width, height] of [[390, 844], [1366, 900], [320, 568], [768, 1024]] as const) {
-  test(`at ${width} x ${height} the banner sits at the bottom and covers 30 to 45 % of the viewport`, async ({ page }) => {
+  test(`at ${width} x ${height} the banner sits at the bottom and covers 30 to 45 % of the viewport, more only for the text`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await openFresh(page, 'de');
     await expect(banner(page)).toBeVisible();
@@ -49,7 +63,7 @@ for (const [width, height] of [[390, 844], [1366, 900], [320, 568], [768, 1024]]
     await settled(page);
     const box = (await banner(page).boundingBox())!;
     expect(box.height / height, `share of ${height}px`).toBeGreaterThanOrEqual(0.3 - 0.005);
-    expect(box.height / height, `share of ${height}px`).toBeLessThanOrEqual(0.45 + 0.005);
+    expect(await limitProblem(page), `share of ${height}px`).toBe('');
     expect(Math.round(box.y + box.height)).toBe(height);
     expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   });
@@ -148,6 +162,8 @@ test('reject all is stored; the footer button reopens the banner by keyboard and
   await expect(banner(page)).toBeVisible();
   // Focus moves into the banner, and the earlier choice is shown.
   expect(await page.evaluate(() => !!document.activeElement?.closest('#consent'))).toBe(true);
+  // A second Enter within half a second would be part of the press that opened the banner (consent-repeat.spec.ts).
+  await page.waitForTimeout(600);
   await banner(page).getByRole('button', { name: 'Accept all' }).focus();
   await page.keyboard.press('Enter');
   await expect(banner(page)).toBeHidden();
@@ -237,10 +253,11 @@ test('the page works when storage throws, and without JavaScript the banner stay
 });
 
 // Phones: Safari's bars take part of the screen (CEREZ-BANDI-MOBIL.md). At the visible heights the
-// banner stays between 30 and 45 % of the screen and every button is fully inside it and usable,
-// also with the settings open and with 200 % text (then the text part scrolls, the buttons stay).
+// banner keeps its height limit and every button is fully inside it and usable, also with the settings
+// open. With 200 % text these screens cannot hold the buttons and a readable text height together, so
+// the whole banner scrolls and every button is reached by scrolling.
 for (const [width, height] of [[390, 664], [320, 568]] as const) {
-  test(`phone ${width} x ${height}: every banner button is fully visible and the text part scrolls`, async ({ page }) => {
+  test(`phone ${width} x ${height}: every banner button is fully visible; at 200 % text the whole banner scrolls`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await openFresh(page, 'tr');
     await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
@@ -255,7 +272,7 @@ for (const [width, height] of [[390, 664], [320, 568]] as const) {
       );
     const box = (await banner(page).boundingBox())!;
     expect(box.height / height).toBeGreaterThanOrEqual(0.3 - 0.005);
-    expect(box.height / height).toBeLessThanOrEqual(0.45 + 0.005);
+    expect(await limitProblem(page)).toBe('');
     for (const b of await inView()) expect(b, b.name).toMatchObject({ inside: true, hit: true });
 
     await banner(page).locator('[data-consent-action="settings"]').click();
@@ -263,10 +280,16 @@ for (const [width, height] of [[390, 664], [320, 568]] as const) {
     for (const b of await inView()) expect(b, `settings open: ${b.name}`).toMatchObject({ inside: true, hit: true });
 
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-    await page.waitForTimeout(100);
-    for (const b of await inView()) expect(b, `200 %: ${b.name}`).toMatchObject({ inside: true, hit: true });
-    const scrolls = await page.locator('#consent .consent-body').evaluate((el) => el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY === 'auto');
-    expect(scrolls, 'the text part scrolls at 200 %').toBe(true);
+    // The banner measures itself again in one of the next frames.
+    await expect(banner(page)).toHaveAttribute('data-consent-whole', '');
+    const buttons = page.locator('#consent button:not([hidden])');
+    for (let i = 0; i < await buttons.count(); i++) {
+      await buttons.nth(i).evaluate((b) => b.scrollIntoView({ block: 'nearest' }));
+      const b = (await inView())[i];
+      expect(b, `200 %: ${b.name}`).toMatchObject({ inside: true, hit: true });
+    }
+    const scrolls = await banner(page).evaluate((el) => el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY === 'auto');
+    expect(scrolls, 'the banner scrolls at 200 %').toBe(true);
   });
 }
 
