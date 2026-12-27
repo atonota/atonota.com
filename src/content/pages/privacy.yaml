@@ -2,6 +2,7 @@ id: privacy
 type: page
 owner: legal
 legal: true
+written: "2026-12-27"
 # Draft privacy notice awaiting legal review. The controller's name, address and e-mail are placeholders (demo).
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
 sections:

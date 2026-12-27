@@ -1,14 +1,14 @@
 ---
 import Notice from './Notice.astro';
 import DateText from './DateText.astro';
-import { recordDate } from '../lib/record-date.mjs';
+import { site } from '../site.config.mjs';
 interface Props {
   ctx: any;
-  /** The legal page the notice stands on; the notice gives the date of that page's last change. */
+  /** The legal page the notice stands on; its `written` date is the day its text last changed. */
   record: any;
 }
 const { ctx, record } = Astro.props;
 ---
 <Notice title={ctx.t('notice.draftLegalTitle')} icon="draft">
-  <p><DateText ctx={ctx} key="notice.draftLegalText" iso={recordDate('pages', record.id)} /></p>
+  <p><DateText ctx={ctx} key="notice.draftLegalText" iso={record.written ?? site.asOf} /></p>
 </Notice>

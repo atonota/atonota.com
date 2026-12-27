@@ -2,6 +2,7 @@ id: cookies
 type: page
 owner: legal
 legal: true
+written: "2026-12-27"
 # Draft cookie policy awaiting legal review. Owner's decision, 26 December 2026: after consent the site measures
 # visits with Google Tag Manager, GA4, Yandex Metrica and Microsoft Clarity. Only these services are listed.
 sections:
