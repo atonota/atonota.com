@@ -290,7 +290,8 @@ test('two tabs: closing the window in one keeps the language chosen in the other
 });
 
 test('a language link on the error page counts as a choice', async ({ browser }) => {
-  const { context, page } = await visit(browser, '404.html');
+  // A stored consent choice: the cookie banner would slide over the footer link while the test clicks it.
+  const { context, page } = await visit(browser, '404.html', { consent: true });
   await expect(dialog(page)).toHaveCount(0);
   await page.locator('.min-langs a[hreflang="en-GB"]').click();
   await page.waitForURL('**/en-gb');
