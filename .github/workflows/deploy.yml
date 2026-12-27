@@ -139,9 +139,11 @@ jobs:
     # while the test jobs of every push run to the end and report. A run that is no longer main's
     # latest commit skips this job (see the last build step), and its lock name is its own, so even
     # a skipped job cannot touch the lock of the newer deploy.
+    # A re-run by hand waits behind a running deploy instead of cancelling it: "Re-run failed jobs"
+    # reuses the build job's old answer, and only the first step below can tell that it is old.
     concurrency:
       group: pages-deploy-${{ needs.build.outputs.newest == 'true' && github.ref || github.run_id }}
-      cancel-in-progress: true
+      cancel-in-progress: ${{ github.run_attempt == 1 }}
     # Owner's decision (1 Dec 2026): publish at once; tests still run and report, but do not block the deploy.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.newest == 'true'
     needs: [build]

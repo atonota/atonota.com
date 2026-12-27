@@ -55,7 +55,7 @@ function runStep(step, sha, head) {
   try {
     const out = join(dir, 'out');
     writeFileSync(out, '');
-    writeFileSync(join(dir, 'gh'), head === null ? '#!/bin/sh\nexit 1\n' : `#!/bin/sh\necho ${head}\n`);
+    writeFileSync(join(dir, 'gh'), head === null ? '#!/bin/sh\nexit 1\n' : `#!/bin/sh\n[ "$*" = "api repos/o/r/commits/main --jq .sha" ] || exit 2\necho ${head}\n`);
     chmodSync(join(dir, 'gh'), 0o755);
     const { status, stdout } = spawnSync('bash', ['-e', '-c', step.run], {
       encoding: 'utf8',
@@ -73,11 +73,16 @@ test('an older run that finishes late never enters the deploy lock, so it cannot
   // before its first step starts.
   const check = build.steps.at(-1);
   assert.equal(check.id, 'newest', 'the check is the last build step, right before the deploy');
+  assert.equal(check.env.GH_TOKEN, '${{ github.token }}');
   assert.match(check.if, /refs\/heads\/main/);
   assert.equal(build.outputs.newest, '${{ steps.newest.outputs.newest }}');
   assert.match(deploy.if, /needs\.build\.outputs\.newest == 'true'/);
   assert.equal(deploy.concurrency.group, "pages-deploy-${{ needs.build.outputs.newest == 'true' && github.ref || github.run_id }}");
-  assert.equal(deploy.concurrency['cancel-in-progress'], true, 'a newer deploy still replaces an older one');
+  assert.equal(
+    deploy.concurrency['cancel-in-progress'],
+    '${{ github.run_attempt == 1 }}',
+    'a new push replaces a running deploy; a re-run waits behind it, because its build answer may be old',
+  );
 
   assert.deepEqual(runStep(check, 'aaa', 'aaa'), { status: 0, stdout: '', output: 'newest=true' });
   const late = runStep(check, 'aaa', 'bbb');
@@ -92,6 +97,7 @@ test('an older run that finishes late never enters the deploy lock, so it cannot
 test('re-running an old deploy by hand does not put an older version online', () => {
   // "Re-run failed jobs" keeps the build job's old answer, so the deploy job asks again.
   const guard = workflow.jobs.deploy.steps[0];
+  assert.equal(guard.env.GH_TOKEN, '${{ github.token }}');
   assert.match(guard.if, /github\.run_attempt > 1/);
   assert.equal(runStep(guard, 'aaa', 'aaa').status, 0);
   const old = runStep(guard, 'aaa', 'bbb');
