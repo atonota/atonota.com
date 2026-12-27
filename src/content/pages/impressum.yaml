@@ -2,6 +2,7 @@ id: impressum
 type: page
 owner: legal
 legal: true
+written: "2026-12-27"
 # Real provider data from the owner (26 December 2026). E-mail, telephone, trade register, MERSİS number
 # and representatives are not given yet: they stay out.
 sections:
