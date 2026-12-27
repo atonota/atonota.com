@@ -231,11 +231,14 @@ test('coming back to the page from the browser memory: no window, no scrim, menu
   await context.close();
 });
 
-test('the query of the address goes along to the other language', async ({ browser }) => {
-  const { context, page } = await visit(browser, `${PORTFOLIO.de}?utm_source=test&intent=sales`);
+test('the query and the section mark of the address go along to the other language', async ({ browser }) => {
+  const { context, page } = await visit(browser, `${PORTFOLIO.de}?utm_source=test&intent=sales#main`);
   await expectWindow(page, 'tr-TR');
+  // The browser goes to the section while the page loads; the focus still ends up in the window.
+  await page.waitForTimeout(300);
+  await expect(dialog(page).locator('input[value="tr-TR"]')).toBeFocused();
   await dialog(page).getByRole('button', { name: 'Devam et' }).click();
-  await page.waitForURL(`**/${PORTFOLIO.tr}?utm_source=test&intent=sales`);
+  await page.waitForURL(`**/${PORTFOLIO.tr}?utm_source=test&intent=sales#main`);
   await context.close();
 });
 
