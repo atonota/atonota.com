@@ -33,7 +33,7 @@ translations:
 
           Stimmen Sie der Analyse oder dem Marketing zu, lädt die Website den Google Tag Manager. Nur wenn Sie der Analyse zustimmen, startet er die Messdienste Google Analytics 4, Yandex Metrica und Microsoft Clarity. Diese Dienste setzen die Cookies, die die Tabellen unten nennen.
 
-          Im lokalen Speicher Ihres Browsers legt die Website außerdem zwei Einstellungen ab: Ihre Wahl zwischen hellem und dunklem Design und Ihre Entscheidung im Cookie-Hinweis. Beide bleiben auf Ihrem Gerät. Einzelheiten nennt unser [Datenschutzhinweis](/~page/privacy).
+          Im lokalen Speicher Ihres Browsers legt die Website außerdem drei Einstellungen ab. Zwei davon sind Ihre Wahl zwischen hellem und dunklem Design und Ihre Entscheidung im Cookie-Hinweis. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen. Alle drei bleiben auf Ihrem Gerät. Einzelheiten nennt unser [Datenschutzhinweis](/~page/privacy).
 
           Ihre Einwilligung widerrufen Sie jederzeit mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich jeder Seite.
       what:
@@ -151,7 +151,7 @@ translations:
         md: |
           Bevor wir einen Dienst einschalten, ändern oder entfernen, passen wir diese Richtlinie an. Ändert sich der Zweck oder kommt ein Dienst hinzu, bitten wir Sie erneut um Ihre Einwilligung.
 
-          Stand: 26. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
+          Stand: 27. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Cookie policy
@@ -164,7 +164,7 @@ translations:
 
           If you agree to analytics or marketing, the website loads Google Tag Manager. Only if you agree to analytics does it start the measurement services Google Analytics 4, Yandex Metrica and Microsoft Clarity. These services set the cookies listed in the tables below.
 
-          In your browser's local storage the website also keeps two settings: your choice between the light and the dark theme, and your decision in the cookie notice. Both stay on your device. Our [privacy notice](/~page/privacy) gives the details.
+          In your browser's local storage the website also keeps three settings. Two of them are your choice between the light and the dark theme, and your decision in the cookie notice. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it. All three stay on your device. Our [privacy notice](/~page/privacy) gives the details.
 
           You can withdraw your consent at any time with the "Cookie settings" button in the footer of every page.
       what:
@@ -282,7 +282,7 @@ translations:
         md: |
           Before we switch on, change or remove a service, we update this policy. If the purpose changes or a service is added, we ask for your consent again.
 
-          As at 26 December 2026. This version is a draft. The legal review is still to come.
+          As at 27 December 2026. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Çerez politikası
@@ -295,7 +295,7 @@ translations:
 
           Analize ya da pazarlamaya onay verirseniz site Google Tag Manager'ı yükler. Google Tag Manager ölçüm hizmetlerini yalnızca analize onay verirseniz başlatır. Bu hizmetler Google Analytics 4, Yandex Metrica ve Microsoft Clarity'dir. Bu hizmetler aşağıdaki tablolarda yazan çerezleri koyar.
 
-          Site, tarayıcınızın yerel belleğinde ayrıca iki ayar saklar. Birincisi açık ya da koyu tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. İki ayar da cihazınızda kalır. Ayrıntılar [gizlilik bildirimimizde](/~page/privacy) yer alır.
+          Site, tarayıcınızın yerel belleğinde ayrıca üç ayar saklar. Birincisi açık ya da koyu tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır. Üç ayar da cihazınızda kalır. Ayrıntılar [gizlilik bildirimimizde](/~page/privacy) yer alır.
 
           Onayınızı istediğiniz zaman geri alabilirsiniz. Bunun için her sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
       what:
@@ -413,4 +413,4 @@ translations:
         md: |
           Bir hizmeti açmadan, değiştirmeden ya da kaldırmadan önce bu politikayı güncelleriz. Amaç değişirse ya da yeni bir hizmet eklenirse onayınızı yeniden isteriz.
 
-          Sürüm tarihi 26 Aralık 2026 Cumartesi günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
+          Sürüm tarihi 27 Aralık 2026 Pazar günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
