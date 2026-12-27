@@ -49,7 +49,7 @@ translations:
         md: |
           Bevor ein Dienst geladen wird, der eine Einwilligung erfordert, zeigt die Website einen Hinweis. Dort entscheiden Sie für jede Kategorie einzeln. Ablehnen ist genauso einfach wie Zustimmen. Solange Sie nicht zustimmen, bleibt jeder Dienst ausgeschaltet.
 
-          - **Unbedingt erforderlich.** Speicherungen, ohne die die Website nicht wie gewünscht funktioniert, etwa Ihre Designauswahl und Ihre Einwilligungsentscheidung. Sie sind immer aktiv und brauchen keine Einwilligung.
+          - **Unbedingt erforderlich.** Speicherungen, ohne die die Website nicht wie gewünscht funktioniert, etwa Ihre Designauswahl, Ihre Einwilligungsentscheidung und Ihre Sprachwahl. Sie sind immer aktiv und brauchen keine Einwilligung.
           - **Analyse.** Dienste, die Besuche zählen und zeigen, welche Seiten gelesen werden. Wir nutzen Google Analytics 4, Yandex Metrica und Microsoft Clarity.
           - **Marketing.** Dienste, die den Erfolg von Werbung messen. Heute nutzen wir keinen solchen Dienst. Stimmen Sie nur dem Marketing zu, lädt die Website den Google Tag Manager. Die Messdienste bleiben dann ausgeschaltet.
       withdraw:
@@ -135,7 +135,7 @@ translations:
         md: |
           Cookies bleiben höchstens so lange in Ihrem Browser, wie die Tabellen angeben. Sie können sie jederzeit in Ihren Browsereinstellungen löschen.
 
-          Ihre Einwilligungsentscheidung bleibt auf Ihrem Gerät, bis Sie sie ändern oder den Browserspeicher leeren. Welche Daten die Anbieter auf ihren eigenen Servern speichern und wie lange, regeln deren Datenschutzerklärungen.
+          Ihre Einwilligungsentscheidung bleibt auf Ihrem Gerät, bis Sie sie ändern oder den Browserspeicher leeren. Ihre Sprachwahl bleibt, bis Sie den Eintrag löschen. Welche Daten die Anbieter auf ihren eigenen Servern speichern und wie lange, regeln deren Datenschutzerklärungen.
       rights:
         title: Ihre Rechte
         md: |
@@ -180,7 +180,7 @@ translations:
         md: |
           Before any service that needs consent is loaded, the website shows a notice. There you decide on each category separately. Declining is as easy as accepting. Until you agree, every service stays switched off.
 
-          - **Strictly necessary.** Storage without which the website cannot work as you asked, such as your theme choice and your consent decision. It is always active and needs no consent.
+          - **Strictly necessary.** Storage without which the website cannot work as you asked, such as your theme choice, your consent decision and your language choice. It is always active and needs no consent.
           - **Analytics.** Services that count visits and show which pages are read. We use Google Analytics 4, Yandex Metrica and Microsoft Clarity.
           - **Marketing.** Services that measure the success of advertising. We use no such service today. If you agree to marketing only, the website loads Google Tag Manager. The measurement services then stay switched off.
       withdraw:
@@ -266,7 +266,7 @@ translations:
         md: |
           Cookies stay in your browser for no longer than the tables state. You can delete them at any time in your browser settings.
 
-          Your consent decision stays on your device until you change it or clear your browser storage. What data the providers keep on their own servers, and for how long, is governed by their privacy policies.
+          Your consent decision stays on your device until you change it or clear your browser storage. Your language choice stays until you delete the entry. What data the providers keep on their own servers, and for how long, is governed by their privacy policies.
       rights:
         title: Your rights
         md: |
@@ -311,7 +311,7 @@ translations:
         md: |
           Onay gerektiren bir hizmet yüklenmeden önce site bir bildirim gösterir. Bu bildirimde her kategori için ayrı karar verirsiniz. Reddetmek, kabul etmek kadar kolaydır. Onay vermediğiniz sürece her hizmet kapalı kalır.
 
-          - **Zorunlu.** Sitenin istediğiniz gibi çalışması için gereken kayıtlardır. Tema tercihiniz ve onay kararınız bu gruptadır. Bu kayıtlar her zaman etkindir ve onay gerektirmez.
+          - **Zorunlu.** Sitenin istediğiniz gibi çalışması için gereken kayıtlardır. Tema tercihiniz, onay kararınız ve dil seçiminiz bu gruptadır. Bu kayıtlar her zaman etkindir ve onay gerektirmez.
           - **Analiz.** Ziyaretleri sayan ve hangi sayfaların okunduğunu gösteren hizmetlerdir. Bu grupta Google Analytics 4, Yandex Metrica ve Microsoft Clarity kullanıyoruz.
           - **Pazarlama.** Reklamların başarısını ölçen hizmetlerdir. Bugün bu grupta hiçbir hizmet kullanmıyoruz. Yalnızca pazarlamaya onay verirseniz site Google Tag Manager'ı yükler. Ölçüm hizmetleri o zaman kapalı kalır.
       withdraw:
@@ -397,7 +397,7 @@ translations:
         md: |
           Çerezler tarayıcınızda en fazla tablolarda belirtilen süre kadar kalır. Çerezleri tarayıcı ayarlarınızdan her zaman silebilirsiniz.
 
-          Onay kararınız cihazınızda kalır. Siz kararı değiştirene ya da tarayıcı belleğini temizleyene kadar orada durur. Sağlayıcıların kendi sunucularında hangi verileri ne kadar sakladığını onların gizlilik politikaları belirler.
+          Onay kararınız cihazınızda kalır. Siz kararı değiştirene ya da tarayıcı belleğini temizleyene kadar orada durur. Dil seçiminiz siz kaydı silene kadar kalır. Sağlayıcıların kendi sunucularında hangi verileri ne kadar sakladığını onların gizlilik politikaları belirler.
       rights:
         title: Haklarınız
         md: |

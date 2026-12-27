@@ -639,6 +639,7 @@ test('privacy notice and cookie policy describe the language entry in every lang
       const text = (await page.locator('main').innerText()).replace(/[\u00ad\u2060\u200b„“”]/g, '').replace(/\s+/g, ' ');
       expect(text, path).toContain(sentence);
       expect(text, path).not.toMatch(/(zwei|beiden?) (Einträge|Einstellungen)|(two|both) (entries|settings)|\biki (kayıt|kaydı|ayar)/i);
+      expect(text, `${path} lists the entries without the language`).not.toMatch(/Designauswahl und Ihre Einwilligungsentscheidung|theme choice and your consent decision|Tema tercihiniz ve onay kararınız/i);
       // The consent banner names the entry as well.
       const banner = (await page.evaluate(() => document.body.textContent ?? '')).replace(/[\u00ad\u2060\u200b]/g, '').replace(/\s+/g, ' ');
       expect(banner, path).toContain(NECESSARY[locale as keyof typeof NECESSARY]);

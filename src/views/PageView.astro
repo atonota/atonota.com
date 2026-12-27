@@ -23,7 +23,7 @@ const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.
 {
   record.legal && (
     <section class="section section-tight" aria-label={ctx.t('notice.draftLegalTitle')}>
-      <div class="wrap"><DraftNotice ctx={ctx} /></div>
+      <div class="wrap"><DraftNotice ctx={ctx} record={record} /></div>
     </section>
   )
 }
