@@ -3,6 +3,7 @@ import { statSync } from 'node:fs';
 import { makeLab, type Translate } from './CompanyLabData';
 import CompanyLabSearch from './CompanyLabSearch.astro';
 import { site } from '../site.config.mjs';
+import LabScene from './LabScene.astro';
 
 interface Props { lang:string, path:string, ctx:any, record:any }
 const {lang,path,ctx,record} = Astro.props;
@@ -45,6 +46,8 @@ const founder = path==='girisim-basvurusu';
          {data.style==='compare' && <label class="choice"><input type="checkbox" data-difference/>{t('Yalnız farklar','Differences only','Nur Unterschiede')}</label>}
          {['flow','compare','experiment','map'].includes(data.style) && <button class="more" type="button" data-reset>{reset}</button>}
        </div>
+       <div class="visual-result">
+       {data.style!=='reader' && <LabScene topic={path} layout={data.style} count={data.choices.length}/>}
        <div id="lab-result" aria-live="polite" aria-atomic="true">
          {data.choices.map((item,i)=>(
            <article data-pane={i}>
@@ -62,9 +65,11 @@ const founder = path==='girisim-basvurusu';
            </article>
          ))}
        </div>
+       </div>
      </div>
    </div>
  )}
+ {search && path!=='site-haritasi' && <LabScene topic={path} layout="map" count={3}/>}
  {search && <CompanyLabSearch ctx={ctx} path={path} t={t} />}
  {brand && <div class="side">
    <div>
@@ -86,6 +91,7 @@ const founder = path==='girisim-basvurusu';
    <button class="btn btn-secondary" type="button" data-settings>{ctx.t('consent.settings')}</button>
    <button class="btn btn-secondary" type="button" data-undo hidden>{t('Kaydedilmemiş değişiklikleri geri al','Undo unsaved changes','Ungespeicherte Änderungen zurücknehmen')}</button>
  </div>}
+ {founder && <LabScene topic={path} layout="journal" count={4}/>}
  {founder && <details>
    <summary>{t('Taslağı hazırlamadan önce','Before drafting','Vor dem Entwurf')}</summary>
    <p>{ctx.tr(record).texts.content.privacy}</p>
@@ -193,6 +199,7 @@ const founder = path==='girisim-basvurusu';
 </script>
 <style>
   .company {overflow-wrap:anywhere;}
+  .visual-result {min-width:0;}
   :global(html.js) .workspace:has([data-pickers][hidden]) article:not(:first-child) {display:none;}
   .company h2 {font-size:var(--fs-quote);}
   .company :is(h2,h3,summary,p,code,.options,.chips,.side) {margin-block-end:var(--sp-4);}

@@ -1,0 +1,204 @@
+---
+import Icon from './Icon.astro';
+interface Props { topic:string; count:number; layout:string }
+const {topic,count,layout}=Astro.props;
+const icons:Record<string,string[]> = {
+  '':['layers','growth','building'],
+  'grup-yapisi':['layers','key','growth'],
+  'yonetim-ve-sorumluluk':['code','shield','growth','mail'],
+  'ekip-ve-kariyer':['compass','draft','code'],
+  'yatirimci-profili':['briefcase','users'],
+  'gelismeler':['doc','layers','building'],
+  'ekosistem':['handshake','building','euro'],
+  'kullanim-ornekleri':['briefcase','calendar','layers'],
+  'hakkimizda':['building','people'],
+  'vizyonumuz':['key','layers','globe'],
+  'ar-ge':['key','shield','users'],
+  'acik-kaynak':['code','eye','github'],
+  'guven-merkezi':['shield','lock'],
+  'yatirim-yaklasimi':['people','growth','handshake'],
+  'is-ortaklari':['layers','code','handshake'],
+  'iletisim':['doc','growth','code','shield'],
+  'portfoy/corecore':['briefcase','calendar'],
+  'portfoy/idp-pass':['building','building'],
+  'urun-vizyonu':['handshake','euro','people','briefcase','draft','chart','code','building'],
+  'sektorler':['heart','book','pin','building','users','euro','layers','globe'],
+  'kurucu-rehberleri':['people','target','chart','growth','doc','mail'],
+  'saglik':['heart','calendar','calendar'],
+  'egitim':['calendar','calendar','calendar'],
+  'sivil-toplum':['euro','book','book'],
+  'gayrimenkul':['building','leaf'],
+  'insaat':['draft','draft'],
+  'perakende':['layers','briefcase'],
+  'uretim':['check','layers','draft'],
+  'yatirim-sunumu':['compass','chart','target'],
+  'musteri-gorusmeleri':['people','compass'],
+  'pilot-proje':['calendar','target','chart'],
+  'bilgi-dosyasi':['people','code','chart','handshake'],
+  'sorular':['mail','doc','draft'],
+  'girisim-basvurusu':['draft','target','chart','mail'],
+  'portfoy':['layers','code','draft'],
+  'urun-durumu':['layers','code','draft']
+};
+const grid = (length:number)=>Array.from({length},(_,i)=>i);
+const city=layout==='sector'||layout==='index';
+const radial=layout==='map'||layout==='experiment';
+const ratio=topic==='erken-asama-olcumleri';
+const papers=['journal','archive','register'].includes(layout)&&!ratio;
+const height=topic===''?142:246;
+const cy=height/2;
+const points=grid(count).map(i=>{
+  const u=i/Math.max(1,count-1);
+  const a=2*Math.PI/count*i+Math.PI;
+  const x=radial ? 300+218*Math.cos(a) : 72+456*u;
+  const y=radial ? cy+78*Math.sin(a) : city ? 138+Math.cos(i*Math.PI)*20 : cy+Math.sin(u*Math.PI*2+.7)*(cy*.25);
+  return {x,y,name:icons[topic]?.[i] ?? 'layers'};
+});
+const route=points.map(({x,y},i)=>i===0?'M'+x+' '+y:'C'+(x+points[i-1].x)/2+' '+points[i-1].y+' '+(x+points[i-1].x)/2+' '+y+' '+x+' '+y).join(' ');
+const tileWidth=count>5?31:50;
+---
+<svg data-lab-scene={layout} class:list={['scene',{city,radial,ratio,light:!city&&!radial&&!ratio}]} viewBox={'0 0 600 '+height} aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+  <defs>
+    <pattern id="lab-grid" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0L48 24M48 0L0 24" opacity=".16" stroke-width=".65"/>
+    </pattern>
+    <radialGradient id="lab-aura">
+      <stop stop-color="var(--c-primary)" stop-opacity=".46"/>
+      <stop offset="1" stop-color="var(--c-primary)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g data-depth="14">
+    {city ? <>
+      <path d="M-20 30H620V290H-20Z" fill="url(#lab-grid)" stroke="none"/>
+      {grid(16).map(i=><path d={`M${i*40} 90v-${24+18*Math.sin(i)}l20 -10 20 10v${24+18*Math.sin(i)}l-20 10z m20 10v-${24+18*Math.sin(i)}l20 -10m-20 10-20 -10`} opacity=".22"/>)}
+    </> : radial||ratio ? <>
+      {grid(8).map(i=><ellipse cx="300" cy={cy} rx={116+i*25} ry={45+i*9} opacity={.35-i*.028} stroke-dasharray={i%2?'3 7':undefined}/>)}
+      <path d="M0 123H600M300 0V246M70 0L530 246M70 246L530 0" opacity=".25"/>
+    </> : grid(topic===''?10:21).map(i=><path opacity={.1+i*.012} d={`M-8 ${cy+i*3} Q100 ${-40+i*6} 211 ${cy+i} T450 ${cy-i*2} Q530 ${height+i*4} 608 ${cy+i}`}/>)}
+  </g>
+  {ratio ? <g transform="translate(300 123)">
+    {grid(60).map(i=><path transform={'rotate('+i*6+')'} d={i%5?'M0 -98v-5':'M0 -98v-11'} opacity=".65"/>)}
+    <circle r="80" stroke-width="14" opacity=".17"/>
+    <circle data-gauge r="80" pathLength="100" stroke-width="14" stroke-dasharray="100" stroke-dashoffset="50" transform="rotate(-90)"/>
+    <g transform="translate(-23 -23)" stroke="none"><Icon name="chart" class="meter"/></g>
+  </g> : <>
+    {radial ? <>
+      {points.map(({x,y},i)=><path data-wire={i} d={`M300 123L${x} ${y}`} stroke-dasharray="3 5"/>)}
+      <g transform="translate(300 123)">
+        {grid(5).map(i=><path class="plate" transform={'translate(0 '+(18-i*9)+')'} d="M-63 0L0 -30L63 0L0 30Z"/>)}
+        <path d="M-23 -10L-7 -26L0 -19L7 -26L23 -10" stroke-width="3"/>
+      </g>
+    </> : <>
+      <path d={route} stroke-width="11" opacity=".11"/>
+      <path d={route} stroke-width="2" stroke-dasharray="5 6" opacity=".7"/>
+    </>}
+    {points.map(({x,y,name},i)=>
+      <g transform={`translate(${x} ${y})`}>
+        <g data-station={i} class:list={['station',{selected:i===0}]}>
+          <circle class="aura" r="76" stroke="none" fill="url(#lab-aura)"/>
+          {city&&<g transform={'scale('+(tileWidth/50)+')'}>
+            <path d="M-50 37L0 12L50 37V47L0 72L-50 47Z M-50 37L0 62L50 37M0 62V72" class="plate"/>
+            <g class="tower">
+              <path class="plate" d="M-38 34V-20L0 -39L38 -20V34L0 53Z M-38 -20L0 -1L38 -20M0 -1V53"/>
+              {grid(4).map(n=><path d={'M-33 '+(-9+n*11)+'l27 13.5m12 0l27 -13.5'} opacity=".63" stroke-width="3" stroke-dasharray="5 3"/>)}
+            </g>
+          </g>}
+          {papers && <g class="folio">
+            <path class="plate" opacity=".6" d="M-59 -50L32 -67L57 62L-34 79Z"/>
+            <path class="plate" d="M-45 -65H27L45 -47V65H-45Z M27 -65V-47H45"/>
+            <path d="M-29 31H29M-29 40H29M-29 49H8" stroke-width="2"/>
+            <path d="M-29 -48H-9" stroke-width="4"/>
+          </g>}
+          <g class:list={['beacon',{document:papers}]}>
+            <circle r="32" class="orbit" stroke-dasharray="2 4"/>
+            <g class="pointer"><circle cy="-33" r="4" fill="currentColor"/></g>
+            <circle r="25" class="plate" stroke-width="1.6"/>
+            <g transform="translate(-13 -13)" stroke="none"><Icon name={name} class="symbol"/></g>
+          </g>
+        </g>
+      </g>
+    )}
+  </>}
+</svg>
+<script>
+  for(const scene of document.querySelectorAll<SVGSVGElement>('[data-lab-scene]')){
+    const root=scene.closest<HTMLElement>('[data-guide-lab],[data-company-lab],[data-guide-index]')!;
+    const stations=[...scene.querySelectorAll<SVGGElement>('[data-station]')];
+    const wires=[...scene.querySelectorAll('[data-wire]')];
+    const gauge=scene.querySelector<SVGCircleElement>('[data-gauge]');
+    const index=root.hasAttribute('data-guide-index');
+    const source=root.dataset.companyLab==='girisim-basvurusu' ? document.querySelector('#founder-draft') : root;
+    if(!source) continue;
+    function draw(){
+      if(gauge){
+        const [a,b]=[...root.querySelectorAll<HTMLInputElement>('input[type=number]')];
+        const available=a.validity.valid&&b.validity.valid&&a.valueAsNumber>0&&b.valueAsNumber<=a.valueAsNumber;
+        gauge.style.strokeDashoffset=String(available?100-100*b.valueAsNumber/a.valueAsNumber:100);
+        gauge.style.opacity=available?'1':'0';
+        return;
+      }
+      const items=source!.querySelectorAll<HTMLElement>('[data-topic]');
+      const docs=source!.querySelectorAll<HTMLInputElement>('[name=doc]');
+      const draft=source!.querySelectorAll<HTMLInputElement>('#founder-draft input,#founder-draft textarea');
+      const picker=source!.querySelector<HTMLElement>('[data-choice][aria-pressed=true]');
+      const radios=[...source!.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+      const first=radios.filter(input=>input.name===radios[0].name);
+      const selected=picker?Number(picker.dataset.choice):first.findIndex(input=>input.checked);
+      const secondary=radios.filter(r=>(picker||r.name!==first[0]?.name)&&r.checked);
+      const accent=secondary.reduce((n,r)=>n*3+(Number(r.value)||0),0);
+      const difference=source!.querySelector('[data-difference]:checked');
+      scene.style.setProperty('--tilt',(difference?90:accent*52)+'deg');
+      stations.forEach((station,i)=>{
+        const on=index?!items[i]?.hidden:docs.length?docs[i].checked:draft.length?!!draft[i].value.trim():i===selected;
+        station.classList.toggle('selected',on);
+        wires[i]?.classList.toggle('selected',on);
+      });
+    }
+    const refresh=()=>queueMicrotask(draw);
+    for(const action of ['input','change','click','reset']) source.addEventListener(action,refresh);
+    window.addEventListener('pageshow',refresh);
+    window.addEventListener('hashchange',refresh);
+    refresh();
+  }
+</script>
+<style>
+  .scene {
+    display:block;
+    width:100%;
+    max-height:var(--hero-peak);
+    overflow:hidden;
+    background:var(--hero-base);
+    color:var(--hero-light);
+    border-radius:var(--r-lg);
+    margin-block-end:var(--sp-4);
+    --plate:var(--hero-base);
+  }
+  .light {background:var(--c-surface-2);color:var(--c-primary-ink);--plate:var(--c-surface);}
+  .plate {fill:var(--plate);}
+  .scene :global(.symbol) {width:26px;height:26px;}
+  .scene :global(.meter) {width:46px;height:46px;}
+  .station,[data-wire] {opacity:.55;}
+  .selected {opacity:1;}
+  .selected[data-wire] {stroke-width:3;stroke-dasharray:none;}
+  .aura {opacity:0;}
+  .selected .aura {opacity:1;}
+  .city .beacon {transform:translateY(-42px);}
+  .selected .beacon {transform:scale(1.16);}
+  .document {transform:translateY(-11px);}
+  .selected .document {transform:translateY(-21px) scale(1.12);}
+  .selected .folio {transform:translateY(-10px);}
+  .city .selected .beacon {transform:translateY(-70px) scale(1.12);}
+  .city .selected .tower {transform:translateY(-18px);}
+  .selected .beacon .plate {fill:currentColor;}
+  .selected .beacon :global(.symbol) {color:var(--plate);}
+  .selected .orbit {transform:rotate(var(--tilt,0deg));stroke-width:3;stroke-dasharray:12 6 3 6;}
+  .pointer {opacity:0;}
+  .selected .pointer {opacity:1;transform:rotate(var(--tilt,0deg));}
+  @media(prefers-reduced-motion:no-preference) {
+    .station,.aura,[data-wire] {transition:opacity var(--dur) var(--ease);}
+    .beacon,.tower,.orbit,.folio,.pointer {transition:transform var(--dur-slow) var(--ease);}
+    .beacon .plate {transition:fill var(--dur-fast) var(--ease);}
+    .beacon :global(.symbol) {transition:color var(--dur-fast) var(--ease);}
+    [data-gauge] {transition:stroke-dashoffset var(--dur-slow) var(--ease), opacity var(--dur) var(--ease);}
+  }
+</style>

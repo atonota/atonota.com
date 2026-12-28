@@ -559,3 +559,23 @@ html:has(.language-dialog[open]) .scrim {
     scale: 0.9;
   }
 }
+
+/* Depth only on graphic planes. The individual translate property preserves SVG transforms. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  main [data-depth] { translate: 0 var(--depth-y, 0px); }
+  .orbits > g { transform-origin: center; animation: orbit-settle var(--dur-logo) var(--ease) backwards; }
+  .orbits > g:nth-child(even) { animation-delay: var(--dur-fast); }
+}
+@keyframes orbit-settle {
+  from { transform: rotate(-12deg) scale(.92); opacity: .15; }
+}
+@supports not (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .hero-media,.split-media { overflow: hidden; }
+    .split-media { border-radius: var(--r-lg); }
+    main :is(.hero-media,.page-head-media,.split-media) img.photo {
+      scale: var(--parallax-scale);
+      translate: 0 var(--depth-y, 0%);
+    }
+  }
+}

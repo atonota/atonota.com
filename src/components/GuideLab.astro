@@ -1,6 +1,7 @@
 ---
 import { cases } from './GuideLabCases'
 import GuideLabIndex from './GuideLabIndex.astro'
+import LabScene from './LabScene.astro'
 interface Props { lang:string; path:string; ctx:any }
 const {lang,path,ctx} = Astro.props
 const t = (tr:string,en:string,de:string) => lang==='de' ? de : lang==='en' ? en : tr
@@ -29,7 +30,10 @@ const controls = example?.controls ?? (pilot ? [
   [t('Durdurma koşulu','Stop rule','Abbruchbedingung'),stop]
 ] as [string,string[]][] : [])
 ---
-{!slug ? <GuideLabIndex ctx={ctx} sectors={path==='sektorler'} t={t}/> :
+{!slug ? <div data-guide-index>
+  <div class="wrap"><LabScene topic={path} layout="index" count={path==='sektorler'?8:6}/></div>
+  <GuideLabIndex ctx={ctx} sectors={path==='sektorler'} t={t}/>
+</div> :
 <section class="section section-tight band" aria-labelledby="guide-title" data-guide-lab={slug} hidden>
   <div class="wrap bench">
     <div>
@@ -67,6 +71,7 @@ const controls = example?.controls ?? (pilot ? [
         </fieldset>}
       </div>
       <div class="outcome" role="status" aria-atomic="true">
+        <LabScene topic={slug} layout={path.startsWith('sektorler/')?'sector':faq?'map':'journal'} count={checklist?docs.length:faq?3:(controls[0]?.[1].length??0)}/>
         {example && <>
           {slug==='lojistik' && <h3 data-parcel></h3>}
           {example.layout==='drawing' && <svg viewBox="0 0 220 130" aria-hidden="true" fill="none" stroke="currentColor">
@@ -139,7 +144,7 @@ const controls = example?.controls ?? (pilot ? [
   .comparison dl > div:nth-child(-n+6) {grid-column:1;}
   .comparison dl {grid-auto-flow:dense;}
   .stock dd, #rate {font-size:var(--fs-quote);}
-  .drawing svg {width:100%; max-height:var(--hero-peak); margin-block-end:var(--sp-4);}
+  .drawing svg:not([data-lab-scene]) {width:100%; max-height:var(--hero-peak); margin-block-end:var(--sp-4);}
   .notes dd {font-size:var(--fs-lead);}
   [data-parcel] {margin-block-end:var(--sp-4);}
   .slides .options, .plan .options {display:grid;}
