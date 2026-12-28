@@ -17,6 +17,17 @@ export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
 /** id -> menu label and path per locale (paths start with "/" or are empty for the home page). */
 export const PAGE_REGISTRY = {
   home: { 'de-DE': ['Startseite', ''], 'en-GB': ['Home', ''], 'tr-TR': ['Ana sayfa', ''] },
+  group: { 'de-DE': ['Gruppenstruktur', '/gruppe'], 'en-GB': ['Group structure', '/group'], 'tr-TR': ['Grup yapısı', '/grup-yapisi'] },
+  stewardship: { 'de-DE': ['Verantwortung im Konzern', '/verantwortung-im-konzern'], 'en-GB': ['Governance', '/group-governance'], 'tr-TR': ['Yönetim ve sorumluluk', '/yonetim-ve-sorumluluk'] },
+  work: { 'de-DE': ['Team und Beruf', '/team-und-beruf'], 'en-GB': ['Team and careers', '/team-and-careers'], 'tr-TR': ['Ekip ve kariyer', '/ekip-ve-kariyer'] },
+  capital: { 'de-DE': ['Informationen für Investoren', '/investorenprofil'], 'en-GB': ['Investor information', '/investor-profile'], 'tr-TR': ['Yatırımcılar için', '/yatirimci-profili'] },
+  developments: { 'de-DE': ['Aktuelles', '/aktuelles'], 'en-GB': ['Updates', '/updates'], 'tr-TR': ['Gelişmeler', '/gelismeler'] },
+  ecosystem: { 'de-DE': ['Ökosystem', '/oekosystem'], 'en-GB': ['Ecosystem', '/ecosystem'], 'tr-TR': ['Ekosistem', '/ekosistem'] },
+  cases: { 'de-DE': ['Anwendungsbeispiele', '/anwendungsbeispiele'], 'en-GB': ['Use cases', '/use-cases'], 'tr-TR': ['Kullanım örnekleri', '/kullanim-ornekleri'] },
+  sectors: { 'de-DE': ['Branchen', '/branchen'], 'en-GB': ['Industries', '/industries'], 'tr-TR': ['Sektörler', '/sektorler'] },
+  media: { 'de-DE': ['Presse und Marke', '/medienzentrum'], 'en-GB': ['Press and brand', '/media-centre'], 'tr-TR': ['Basın ve marka', '/basin-ve-marka'] },
+  founders: { 'de-DE': ['Für Gründer', '/gruendung'], 'en-GB': ['For founders', '/founders'], 'tr-TR': ['Girişim başvurusu', '/girisim-basvurusu'] },
+  product_status: { 'de-DE': ['Produktstatus', '/produktstatus'], 'en-GB': ['Product status', '/product-status'], 'tr-TR': ['Ürün durumu', '/urun-durumu'] },
   about: { 'de-DE': ['Über uns', '/ueber-uns'], 'en-GB': ['About us', '/about'], 'tr-TR': ['Hakkımızda', '/hakkimizda'] },
   vision: { 'de-DE': ['Unsere Vision', '/vision'], 'en-GB': ['Our vision', '/vision'], 'tr-TR': ['Vizyonumuz', '/vizyonumuz'] },
   research: { 'de-DE': ['Forschung', '/forschung'], 'en-GB': ['R&D', '/research'], 'tr-TR': ['Ar-Ge', '/ar-ge'] },
@@ -71,29 +82,28 @@ export const PAGE_PARENT = {
 
 /** Header navigation (maximum depth two). Labels for dropdowns live in the message files. */
 export const HEADER_NAV = [
-  { id: 'about_menu', type: 'dropdown', label: 'nav.about', pages: ['about', 'vision', 'trust', 'partners', 'leadership', 'governance', 'responsibility', 'news', 'careers'] },
-  { id: 'products_menu', type: 'dropdown', label: 'nav.products', pages: ['portfolio', 'product_vision'] },
-  { id: 'research_link', type: 'link', page: 'research' },
-  { id: 'open_link', type: 'link', page: 'open_source' },
-  { id: 'approach_link', type: 'link', page: 'approach' },
-  { id: 'investors_menu', type: 'dropdown', label: 'nav.investors', pages: ['investors', 'value_creation', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'about_menu', type: 'dropdown', label: 'nav.about', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'leadership', 'governance', 'responsibility', 'careers'] },
+  { id: 'products_menu', type: 'dropdown', label: 'nav.products', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'cases'] },
+  { id: 'technology_menu', type: 'dropdown', label: 'footer.technology', pages: ['research', 'open_source', 'trust'] },
+  { id: 'investors_menu', type: 'dropdown', label: 'footer.investment', pages: ['approach', 'founders', 'partners', 'capital', 'investors', 'value_creation', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'media_menu', type: 'dropdown', label: 'nav.media', pages: ['media', 'developments', 'news'] },
 ];
 export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', intent: 'general' };
 
 /** Footer structure. Empty columns are removed. */
 export const FOOTER_COLUMNS = [
-  { label: 'footer.holding', pages: ['about', 'vision', 'trust', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
-  { label: 'footer.technology', pages: ['portfolio', 'product_vision', 'research', 'open_source'] },
-  { label: 'footer.investment', pages: ['approach', 'partners', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { label: 'footer.holding', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'media', 'developments', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
+  { label: 'footer.technology', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'cases', 'research', 'open_source', 'trust'] },
+  { label: 'footer.investment', pages: ['approach', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
 ];
 export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'];
 
 /** Sitemap page groups (human sitemap): heading key -> page ids. Detail records follow their parent. */
 export const SITEMAP_GROUPS = [
-  { id: 'holding', pages: ['home', 'about', 'vision', 'trust', 'leadership', 'governance', 'responsibility'] },
-  { id: 'portfolio', pages: ['portfolio', 'product_vision', 'research', 'open_source'] },
-  { id: 'investors', pages: ['approach', 'partners', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
-  { id: 'press', pages: ['news', 'careers', 'contact'] },
+  { id: 'holding', pages: ['home', 'group', 'about', 'vision', 'stewardship', 'work', 'leadership', 'governance', 'responsibility'] },
+  { id: 'portfolio', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'cases', 'research', 'open_source', 'trust'] },
+  { id: 'investors', pages: ['approach', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'press', pages: ['media', 'developments', 'news', 'careers', 'contact'] },
   { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },
 ];
 

@@ -1,0 +1,40 @@
+id: product_status
+type: page
+owner: company
+translations:
+  tr-TR:
+    status: published
+    title: "Ürünlerin durumu"
+    summary: "Geliştirdiğimiz ürünlerin kullanım koşullarını ve ürün planlarını ayrı ayrı inceleyin. Planlar için henüz bir çıkış tarihi açıklamadık."
+    texts:
+      content:
+        checked: "Son kontrol"
+        filter: "Duruma göre süzün"
+        all: "Tümü"
+        development: "Geliştiriliyor"
+        planned: "Planlanıyor"
+        roadmap: "Ürün alanlarını inceleyin"
+  en-GB:
+    status: published
+    title: "Product status"
+    summary: "Check availability for products in development and explore our plans. We have not announced release dates for planned products."
+    texts:
+      content:
+        checked: "Last checked"
+        filter: "Filter by stage"
+        all: "All"
+        development: "In development"
+        planned: "Planned"
+        roadmap: "Explore product areas"
+  de-DE:
+    status: published
+    title: "Produktstatus"
+    summary: "Prüfen Sie die Verfügbarkeit der Produkte in Entwicklung und entdecken Sie unsere Pläne. Für geplante Produkte haben wir noch keine Veröffentlichungstermine bekannt gegeben."
+    texts:
+      content:
+        checked: "Zuletzt geprüft"
+        filter: "Nach Status filtern"
+        all: "Alle"
+        development: "In Entwicklung"
+        planned: "Geplant"
+        roadmap: "Produktbereiche ansehen"

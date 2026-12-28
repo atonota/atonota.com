@@ -1,0 +1,75 @@
+id: cases
+type: page
+owner: company
+image: head-value-creation
+sections:
+  - id: production
+    type: statement
+  - id: commerce
+    type: statement
+    band: true
+  - id: service
+    type: statement
+  - id: plan
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Sektörlerden örnek iş akışları"
+    summary: "Bu üç kurgusal örnek, planladığımız uygulamaların nasıl birlikte çalışabileceğini gösteriyor. Gerçek müşteri deneyimi aktarmıyoruz."
+    texts:
+      production:
+        title: "Mobilya üretimi"
+        lead: "Bir otel, odaları için iki farklı ölçüde dolap ister."
+        md: "Satış ekibi oda listesinden teklif hazırlar. Otel onay verince atölye her ölçü için kesim listesini çıkarır. Atölyeye yalnızca ölçüler ve adetler gider. Sevkiyat ekibi teslimatı oda listesiyle karşılaştırır. Muhasebe teslim edilen dolapları faturaya işler."
+      commerce:
+        title: "Perakende"
+        lead: "Bir müşteri çevrim içi mağazadan altı sandalye sipariş eder. Depoda dört tane vardır."
+        md: "Depo dört sandalyeyi ayırır. Satış ekibi müşteriye iki ayrı teslimat önerir. Müşteri kabul ederse depo ilk partiyi gönderir. Kalan iki sandalye gelince ekip ikinci teslimatı tamamlar. Müşteri her iki gönderiyi aynı siparişte izler."
+      service:
+        title: "Teknik servis"
+        lead: "Bir kafe, soğutucusundaki arızayı müşteri portalından bildirir."
+        md: "Destek ekibi cihaz kaydını kontrol edip servis randevusu oluşturur. Teknisyen arızalı parçayı değiştirir ve kullandığı parçayı kaydeder. Depo stok miktarını günceller. Kafe onarımı onaylayınca destek ekibi talebi kapatır."
+      plan:
+        title: "Hangi uygulamalar geliştiriliyor?"
+        md: "[Ürün durumunu inceleyin](/~page/product_status) veya [sektörlere göre ürün fikirlerine](/~page/sectors) gidin."
+  en-GB:
+    status: published
+    title: "Workflows by industry"
+    summary: "These fictional examples illustrate how planned applications could work together. They describe possible workflows rather than customer deployments."
+    texts:
+      production:
+        title: "Furniture manufacturing"
+        lead: "A hotel needs wardrobes in two sizes for its rooms."
+        md: "Sales prepares a quote from the room list. After approval, the workshop draws up cutting lists using only measurements and quantities. Dispatch checks deliveries against the room list. Accounting invoices the hotel for the wardrobes delivered."
+      commerce:
+        title: "Retail"
+        lead: "A customer orders six chairs online. The warehouse has four."
+        md: "The warehouse reserves four chairs. Sales offers two deliveries. If the customer agrees, the warehouse dispatches the first four and sends the balance when stock arrives. The customer tracks both shipments under one order."
+      service:
+        title: "Field service"
+        lead: "A café reports a faulty fridge through its customer portal."
+        md: "Support checks the equipment record and books a visit. A technician replaces the faulty part and records the replacement. The warehouse updates stock. Once the café confirms the repair, support closes the request."
+      plan:
+        title: "Which applications are in development?"
+        md: "Check [product status](/~page/product_status) or explore [product concepts by sector](/~page/sectors)."
+  de-DE:
+    status: published
+    title: "Abläufe aus drei Branchen"
+    summary: "Drei fiktive Beispiele zeigen, wie geplante Anwendungen zusammenspielen könnten. Sie beschreiben keine tatsächlichen Kundenprojekte."
+    texts:
+      production:
+        title: "Möbelbau"
+        lead: "Ein Hotel benötigt Schränke in zwei Größen."
+        md: "Der Vertrieb erstellt anhand der Zimmerliste ein Angebot. Nach der Freigabe erhält die Werkstatt nur Maße und Stückzahlen für den Zuschnitt. Der Versand prüft die Lieferung anhand der Zimmerliste. Die Buchhaltung stellt die gelieferten Schränke in Rechnung."
+      commerce:
+        title: "Einzelhandel"
+        lead: "Ein Kunde bestellt online sechs Stühle. Vier sind auf Lager."
+        md: "Das Lager reserviert vier Stühle. Der Vertrieb bietet zwei Lieferungen an. Stimmt der Kunde zu, verschickt das Lager zuerst vier Stühle. Die übrigen zwei folgen nach Wareneingang. Der Kunde verfolgt beide Sendungen unter derselben Bestellung."
+      service:
+        title: "Technischer Kundendienst"
+        lead: "Ein Café meldet einen defekten Kühlschrank im Kundenportal."
+        md: "Der Kundendienst prüft die Gerätedaten und vereinbart einen Termin. Ein Techniker tauscht das defekte Teil aus und erfasst das Ersatzteil. Das Lager aktualisiert den Bestand. Sobald das Café die Reparatur bestätigt, schließt der Kundendienst den Vorgang."
+      plan:
+        title: "Welche Anwendungen sind in Entwicklung?"
+        md: "Prüfen Sie den [Produktstatus](/~page/product_status) oder erkunden Sie die [Produktideen nach Branche](/~page/sectors)."

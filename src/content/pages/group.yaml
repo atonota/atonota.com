@@ -1,0 +1,95 @@
+id: group
+type: page
+owner: company
+image: head-leadership
+sections:
+  - id: company
+    type: statement
+  - id: activities
+    type: cards
+    band: true
+    items:
+      - { id: products, target: "/~page/ecosystem", icon: code }
+      - { id: research, target: "/~page/research", icon: key }
+      - { id: investments, target: "/~page/approach", icon: growth }
+  - id: names
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Grup yapısı"
+    summary: "İstanbul merkezli {{holding}}, yazılım geliştirme, araştırma ve yatırımı aynı çatı altında topluyor."
+    texts:
+      company:
+        title: "Çatı şirketimiz"
+        lead: "{{company}} kendi ürünlerini geliştiriyor ve bağımsız girişimlere yatırım yapıyor."
+        md: "{{corecore}} ve {{idpass}} ürünlerimizin adlarıdır. Şirketimizin ticari unvanını ve adresini [şirket bilgilerinde](/~page/about) bulabilirsiniz."
+      activities:
+        title: "Faaliyet alanlarımız"
+      products:
+        title: "Ürün geliştirme"
+        text: "Birden çok şirkette çalışan kişiler için tek hesapla giriş ve şirkete özel yetkiler geliştiriyoruz."
+        cta: "Ürünlerin ilişkisini inceleyin"
+      research:
+        title: "Araştırma ve geliştirme"
+        text: "Bir siparişte hangi bilgilerin atölyeye, hangilerinin muhasebeye ulaşması gerektiğini araştırıyoruz."
+        cta: "Araştırma örneğini okuyun"
+      investments:
+        title: "Bağımsız girişimler"
+        text: "Kendi ekibimizin dışındaki kurucuların geliştirdiği girişimlere de yatırım yapıyoruz."
+        cta: "Yatırım yaklaşımımızı okuyun"
+      names:
+        title: "Portföyde neler var?"
+        md: "[Ürün planımızdaki](/~page/product_vision) 73 başlık, kendi yazılım çalışmalarımızı kapsıyor. Bağımsız girişimlere yaptığımız yatırımların ayrıntılarını burada yayımlamıyoruz."
+  en-GB:
+    status: published
+    title: "Group structure"
+    summary: "Based in Istanbul, {{holding}} brings software development, research and investment together."
+    texts:
+      company:
+        title: "Our parent company"
+        lead: "{{company}} develops its own products and invests in independent ventures."
+        md: "{{corecore}} and {{idpass}} are product names. See our [company details](/~page/about) for our registered name and address."
+      activities:
+        title: "Our activities"
+      products:
+        title: "Product development"
+        text: "We develop a single sign-in and separate permissions for people working across companies."
+        cta: "See how the products work together"
+      research:
+        title: "Research and development"
+        text: "We explore which parts of an order a workshop needs and which should reach accounting."
+        cta: "Explore our research"
+      investments:
+        title: "Independent ventures"
+        text: "We also invest in businesses founded by teams outside our company."
+        cta: "Read our investment approach"
+      names:
+        title: "What does our portfolio cover?"
+        md: "The 73 concepts in our [product vision](/~page/product_vision) cover our own software. We do not publish details of investments in independent ventures here."
+  de-DE:
+    status: published
+    title: "Gruppenstruktur"
+    summary: "{{holding}} verbindet am Standort Istanbul Softwareentwicklung, Forschung und Investitionen."
+    texts:
+      company:
+        title: "Unsere Dachgesellschaft"
+        lead: "{{company}} entwickelt eigene Produkte und investiert in unabhängige Unternehmen."
+        md: "{{corecore}} und {{idpass}} sind Produktnamen. Den Firmennamen und die Anschrift finden Sie in unseren [Unternehmensangaben](/~page/about)."
+      activities:
+        title: "Unsere Tätigkeitsfelder"
+      products:
+        title: "Produktentwicklung"
+        text: "Für Menschen, die in mehreren Unternehmen arbeiten, entwickeln wir eine gemeinsame Anmeldung mit getrennten Zugriffsrechten."
+        cta: "Zusammenspiel der Produkte ansehen"
+      research:
+        title: "Forschung und Entwicklung"
+        text: "Welche Auftragsdaten braucht die Werkstatt und welche die Buchhaltung? Dieser Frage gehen wir nach."
+        cta: "Forschungsbeispiel lesen"
+      investments:
+        title: "Unabhängige Unternehmen"
+        text: "Wir investieren auch in Unternehmen, die Teams außerhalb unserer Gruppe gründen."
+        cta: "Investitionsansatz lesen"
+      names:
+        title: "Was umfasst das Portfolio?"
+        md: "Die 73 Konzepte unserer [Produktvision](/~page/product_vision) betreffen unsere eigene Software. Einzelheiten zu Beteiligungen an unabhängigen Unternehmen veröffentlichen wir hier nicht."

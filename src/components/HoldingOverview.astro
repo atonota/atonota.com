@@ -1,0 +1,106 @@
+---
+import groups from '../data/product-vision.json';
+import Icon from './Icon.astro';
+
+interface Props {
+  ctx: any;
+  head: Record<string, string>;
+}
+const { ctx, head } = Astro.props;
+const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+const links = ['group', 'ecosystem', 'sectors', 'capital'].filter(id => ctx.page(id));
+// One branch per category. Each dot stands for one entry in the product vision.
+const angle = 360 / groups.length;
+const branches = groups.map((group, i) => ({
+  angle: i * angle,
+  points: group.items.map((_, j) => {
+    const theta = angle * ((j + .5) / group.items.length - .5) * .86 * Math.PI / 180;
+    return { x: 224 * Math.sin(theta), y: -224 * Math.cos(theta) };
+  }),
+}));
+---
+<section class="section band holding-overview" aria-labelledby="holding-heading">
+  <div class="wrap overview-layout">
+    <div>
+      <p class="kicker">{head.label}</p>
+      <h2 id="holding-heading">{head.title}</h2>
+      <p class="section-lead">{head.lead}</p>
+      <ul role="list">
+        {links.map(id => (
+          <li><a class="more" href={ctx.page(id)}>{head[id]}<Icon name="arrow" /></a></li>
+        ))}
+      </ul>
+    </div>
+    <figure>
+      <div class="map" aria-hidden="true">
+        <svg viewBox="-250 -250 500 500" fill="none" focusable="false">
+          <circle r="244" stroke="currentColor" stroke-dasharray="1 6" />
+          <circle r="152" stroke="currentColor" opacity=".3" />
+          <circle r="105" fill="var(--c-surface)" stroke="currentColor" />
+          {branches.map(branch => (
+            <g transform={`rotate(${branch.angle})`}>
+              <path d="M0 -105V-152" stroke="currentColor" stroke-width="2" />
+              {branch.points.map(({ x, y }) => (
+                <g>
+                  <path d={`M0 -152 Q0 -192 ${x} ${y}`} opacity=".45" stroke="currentColor" />
+                  <circle cx={x} cy={y} r="4" fill="currentColor" />
+                </g>
+              ))}
+              <circle cy="-152" r="12" fill="var(--c-surface)" stroke="currentColor" stroke-width="2" />
+              <circle cy="-152" r="6" fill="currentColor" />
+            </g>
+          ))}
+        </svg>
+        <strong>{ctx.number(total)}</strong>
+      </div>
+      <figcaption>{ctx.number(total)} {head.caption}</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .overview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: center;
+  }
+  h2 { margin-block: var(--sp-3) var(--sp-5); text-wrap: balance; }
+  ul {
+    list-style: none;
+    margin-block-start: var(--sp-5);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    column-gap: var(--sp-6);
+  }
+  li { border-block-start: var(--line-w) solid var(--c-line); }
+  .more {
+    width: 100%;
+    justify-content: space-between;
+    padding-block: var(--sp-3);
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .more:hover { background-color: var(--c-primary-soft); }
+  .more:active { background-color: var(--c-surface-3); }
+  figure { text-align: center; min-width: 0; }
+  .map {
+    position: relative;
+    margin-inline: auto;
+    max-width: calc(var(--hero-peak) * 1.4);
+    color: var(--c-primary-ink);
+    container-type: inline-size;
+  }
+  svg { width: 100%; display: block; }
+  strong {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-weight: var(--fw-medium);
+    font-size: min(var(--fs-hero), 22cqi);
+    letter-spacing: var(--ls-tight);
+  }
+  figcaption { margin-top: var(--sp-3); color: var(--c-ink-2); }
+  @media (min-width: 56rem) {
+    .overview-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--sp-8); }
+  }
+</style>

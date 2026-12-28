@@ -7,7 +7,7 @@ import { HEADER_NAV, FOOTER_COLUMNS, SITEMAP_GROUPS, registryPath } from '../src
 const read = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
 
 test('Product vision is reachable alongside the portfolio', () => {
-  assert.ok(HEADER_NAV.some(entry => entry.type === 'dropdown' && entry.pages.join() === 'portfolio,product_vision'));
+  assert.ok(HEADER_NAV.some(entry => entry.type === 'dropdown' && entry.pages.includes('portfolio') && entry.pages.includes('product_vision')));
   for (const groups of [FOOTER_COLUMNS, SITEMAP_GROUPS]) {
     assert.equal(groups.filter(group => group.pages.includes('product_vision')).length, 1);
   }

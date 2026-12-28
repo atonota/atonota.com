@@ -1,0 +1,31 @@
+id: sectors
+type: page
+owner: company
+translations:
+  tr-TR:
+    status: published
+    title: "Sektörler"
+    summary: "Beş sektör için planladığımız yazılımları günlük işlerden örneklerle inceleyin. Her sektörün yanında başka ekiplerin de kullanabileceği ürün planlarını bulabilirsiniz."
+    texts:
+      content:
+        related: "İlgili ürün planları"
+        detail: "Sektör planını inceleyin"
+        status: "Tüm ürünlerin durumunu görün"
+  en-GB:
+    status: published
+    title: "Industries"
+    summary: "Explore software plans for five industries through examples of everyday work. Each example links to related products we plan to build for teams across industries."
+    texts:
+      content:
+        related: "Related product plans"
+        detail: "Explore the industry plan"
+        status: "Check all product stages"
+  de-DE:
+    status: published
+    title: "Branchen"
+    summary: "An fünf Beispielen aus dem Arbeitsalltag zeigen wir, welche Software wir für einzelne Branchen planen. Dazu finden Sie passende Produkte aus der branchenübergreifenden Planung."
+    texts:
+      content:
+        related: "Verwandte Produktpläne"
+        detail: "Branchenplan ansehen"
+        status: "Alle Produktstände ansehen"

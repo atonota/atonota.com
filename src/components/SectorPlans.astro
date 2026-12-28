@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+interface Props { ctx: any; copy: Record<string, string> }
+const { ctx, copy } = Astro.props;
+const products = new Map<string, any>(ctx.records.products.map((item: any) => [item.id, item]));
+const sectors = [...products.values()].filter(item => item.topic.group === 'industries');
+---
+<nav class="section section-tight band" aria-label={copy.related}>
+  <div class="wrap">
+    <ol class="product-index-list" role="list">
+      {sectors.map((sector, i) => <li>
+        <a href={'#' + sector.id}>
+          <span aria-hidden="true">{ctx.number(i+1, {minimumIntegerDigits: 2})}</span>
+          <span>{ctx.tr(sector).title}</span>
+          <Icon name="arrow-down" />
+        </a>
+      </li>)}
+    </ol>
+  </div>
+</nav>
+{sectors.map((sector, i) => (
+  <section class:list={['section', {band: i % 2 === 1}]} aria-labelledby={sector.id}>
+    <div class="wrap form-layout">
+      <div class="form-intro">
+        <p class="kicker" aria-hidden="true">{ctx.number(i+1, {minimumIntegerDigits: 2})}</p>
+        <h2 id={sector.id}>{ctx.tr(sector).title}</h2>
+        <a class="more" href={ctx.record('products', sector.id)}>{copy.detail}<Icon name="arrow" /></a>
+      </div>
+      <div class="form-intro">
+        <p class="statement-lead">{ctx.tr(sector).scenario}</p>
+        <h3>{copy.related}</h3>
+        <ul role="list">
+          {sector.topic.related.map((id: string) => <li>
+            <a class="more" href={ctx.record('products', id)}>{ctx.tr(products.get(id)).title}<Icon name="arrow" /></a>
+          </li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+))}
+<div class="section section-tight band">
+  <div class="wrap"><a class="btn btn-primary" href={ctx.page('product_status')}>{copy.status}<Icon name="arrow" /></a></div>
+</div>
+<style>
+  h2 {scroll-margin-block-start: calc(var(--header-h, var(--hit)) + var(--sp-4));}
+  ul {list-style: none;}
+  li {border-block-start: var(--line-w) solid var(--c-line);}
+  .more {justify-self: start; max-width: 100%;}
+</style>
