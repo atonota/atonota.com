@@ -3,6 +3,7 @@ type: page
 owner: company
 image: head-portfolio
 sections:
+  - { id: roadmap, type: statement }
   - id: applications
     type: cards
     items:
@@ -22,7 +23,7 @@ sections:
       - { id: suite-slides }
       - { id: suite-draw }
   - id: modules
-    type: faq
+    type: accordion
     items:
       - { id: orders }
       - { id: inventory }
@@ -38,10 +39,16 @@ translations:
   de-DE:
     status: published
     title: Unsere Produkte
-    summary: "Mit {{corecore}} entwickeln wir Anwendungen für Unternehmen. Wir beginnen mit Urlaubsanträgen. Kundenverwaltung und Onlinehandel sind geplant."
+    summary: "Wir entwickeln mit {{corecore}} eine gemeinsame Grundlage für Geschäftsanwendungen. Hier sehen Sie, was wir planen und woran wir arbeiten."
     texts:
+      roadmap:
+        title: "8 Bereiche, 73 Produktideen"
+        md: |
+          [Produktvision ansehen](/~page/product_vision)
+
+          Unsere Produktplanung reicht vom Vertrieb über Finanzen und Personal bis zu Branchenlösungen. Die folgenden Beispiele zeigen den jeweiligen Entwicklungsstand.
       applications:
-        title: "Anwendungen auf Basis von {{corecore}}"
+        title: "Erste Anwendungen auf {{corecore}}"
       hrms-tr:
         title: "HRMS TR"
         text: "In Entwicklung. Bei unserer Personalsoftware für die Türkei beginnen wir mit Urlaubsanträgen."
@@ -125,10 +132,16 @@ translations:
   en-GB:
     status: published
     title: Our products
-    summary: "We are building business applications on {{corecore}}, starting with leave requests. Customer management and online shopping are next in our plans."
+    summary: "We are developing {{corecore}} as a shared foundation for business applications. See what we are building and what we have planned."
     texts:
+      roadmap:
+        title: "8 areas, 73 product concepts"
+        md: |
+          [Explore the product vision](/~page/product_vision)
+
+          Our product plans span sales, finance, human resources and industry-specific software. The examples below show the current stage of each application.
       applications:
-        title: "Applications built on {{corecore}}"
+        title: "First applications on {{corecore}}"
       hrms-tr:
         title: "HRMS TR"
         text: "In development. Our human resources application for Türkiye starts with employee leave requests."
@@ -212,10 +225,16 @@ translations:
   tr-TR:
     status: published
     title: Ürünlerimiz
-    summary: "{{corecore}} üzerinde şirketler için iş uygulamaları geliştiriyoruz. İlk adımımız izin talepleri. Müşteri yönetimi ve çevrim içi satış da planlarımız arasında."
+    summary: "İş uygulamalarını ortak bir altyapıda buluşturmak için {{corecore}} üzerinde çalışıyoruz. Geliştirdiğimiz uygulamaları ve uzun vadeli planlarımızı inceleyin."
     texts:
+      roadmap:
+        title: "8 alan, 73 ürün başlığı"
+        md: |
+          [Ürün vizyonunu inceleyin](/~page/product_vision)
+
+          Ürün planımız satıştan finansa, insan kaynaklarından sektöre özel yazılımlara kadar uzanıyor. Aşağıdaki örneklerde her uygulamanın bugünkü durumunu görebilirsiniz.
       applications:
-        title: "{{corecore}} üzerinde iş uygulamaları"
+        title: "{{corecore}} üzerinde ilk uygulamalar"
       hrms-tr:
         title: "HRMS TR"
         text: "Geliştiriliyor. Türkiye için hazırladığımız insan kaynakları uygulamasında çalışanların izin talepleriyle başlıyoruz."

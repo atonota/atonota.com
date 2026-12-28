@@ -1029,12 +1029,107 @@ html.no-hyphenation .lang-group .lang-btn {
   padding-block: var(--sp-7);
 }
 
-.hero + .section .path {
+.product-index {
+  background: var(--c-surface);
+}
+
+.product-index-head,
+.product-index-stats,
+.product-index-stats > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-6);
+  align-items: baseline;
+}
+
+.product-index-head {
+  justify-content: space-between;
+  margin-block-end: var(--sp-4);
+}
+
+.product-index-head > *,
+.product-index-stats > span {
+  min-width: 0;
+}
+
+.product-index-stats > span {
+  gap: var(--sp-2);
+}
+
+.product-index-stats strong {
+  color: var(--c-primary-ink);
+  line-height: var(--lh-head);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-h2);
+}
+
+.product-index-list {
+  container-type: inline-size;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--sp-7);
+  margin-block-start: var(--sp-6);
+}
+
+@media (min-width: 56rem) {
+  .product-index-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.product-index-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-block-start: var(--line-w) solid var(--c-line);
+}
+
+.product-index-list a {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--hit);
+  padding-block: var(--sp-5);
+  color: var(--c-ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.product-index-list a > span:first-child {
+  color: var(--c-primary-ink);
+  font-size: var(--fs-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-index-list a:hover {
+  background: var(--c-primary-soft);
+  color: var(--c-primary-ink-hover);
+}
+
+.product-index-list a:active {
+  background: var(--c-surface-3);
+}
+
+@container (width < 16rem) {
+  .product-index-list a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .product-index-list a > span:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.product-index + .section .path {
   background: transparent;
   padding: var(--sp-4);
 }
 
-.hero + .section .path:hover {
+.product-index + .section .path:hover {
   background: var(--c-primary-soft);
 }
 

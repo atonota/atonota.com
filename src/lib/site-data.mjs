@@ -176,7 +176,7 @@ export function validate(records) {
 }
 
 /** Section types whose items each need their own entry in `texts`. */
-const ITEM_TEXT_TYPES = new Set(['pillars', 'stats', 'people', 'offices', 'timeline', 'steps', 'faq', 'cards', 'tabs', 'calendar', 'allocation', 'icons', 'paths', 'bento', 'quotes', 'compare']);
+const ITEM_TEXT_TYPES = new Set(['pillars', 'stats', 'people', 'offices', 'timeline', 'steps', 'faq', 'accordion', 'cards', 'tabs', 'calendar', 'allocation', 'icons', 'paths', 'bento', 'quotes', 'compare']);
 
 /** Ids whose title and text live in each translation's `texts` map. */
 function textIds(record) {

@@ -7,6 +7,7 @@ import DraftNotice from '../components/DraftNotice.astro';
 import Sections from '../components/Sections.astro';
 import SiteMapList from '../components/SiteMapList.astro';
 import Toc from '../components/Toc.astro';
+import ProductVision from '../components/ProductVision.astro';
 
 interface Props {
   ctx: any;
@@ -20,7 +21,13 @@ const hero = record.sections?.[0]?.type === 'hero';
 // Legal texts are long: their titled sections form the "On this page" list.
 const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.[s.id]?.title).map((s: any) => ({ id: `sec-${s.id}`, label: tr.texts[s.id].title })) : [];
 ---
-{!hero && <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where}>{record.id === 'contact' && <MailLink slot="first" />}</PageHead>}
+{!hero && (
+  <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where}>
+    {record.id === 'contact' && <MailLink slot="first" />}
+    {record.id === 'product_vision' && <a class="more" href={ctx.page('portfolio')}>{tr.texts.index.portfolio}</a>}
+  </PageHead>
+)}
+{record.id === 'product_vision' && <ProductVision locale={ctx.locale} texts={tr.texts} />}
 {
   record.legal && (
     <section class="section section-tight" aria-label={ctx.t(record.legal_draft === false ? 'notice.legalDateTitle' : 'notice.draftLegalTitle')}>

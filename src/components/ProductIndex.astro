@@ -1,0 +1,37 @@
+---
+import groups from '../data/product-vision.json';
+import Icon from './Icon.astro';
+
+interface Props {
+  ctx: any;
+  headingId: string;
+  head: { title: string; lead: string; groups: string; areas: string };
+}
+const { ctx, headingId, head } = Astro.props;
+const page = ctx.page('product_vision');
+const total = groups.reduce((count, group) => count + group.items.length, 0);
+const locale = ctx.locale as keyof (typeof groups)[number]['title'];
+---
+<section class="section band product-index" aria-labelledby={headingId}>
+  <div class="wrap">
+    <div class="product-index-head">
+      <h2 id={headingId}>{head.title}</h2>
+      <p class="product-index-stats">
+        <span><strong>{ctx.number(groups.length)}</strong> {head.groups}</span>
+        <span><strong>{ctx.number(total)}</strong> {head.areas}</span>
+      </p>
+    </div>
+    <p class="section-lead">{head.lead}</p>
+    <ol class="product-index-list" role="list">
+      {groups.map((group, i) => (
+        <li>
+          <a href={`${page}#${group.id}`}>
+            <span aria-hidden="true">{ctx.number(i + 1, { minimumIntegerDigits: 2 })}</span>
+            <span>{group.title[locale]}</span>
+            <Icon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

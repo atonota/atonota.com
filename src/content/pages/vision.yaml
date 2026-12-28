@@ -21,9 +21,12 @@ translations:
     summary: "Yazılım ekiplerinin her yeni uygulamada hesap, giriş ve yetki yönetimini baştan kurmadan çalışabilmesini istiyoruz."
     texts:
       intro:
-        title: "Aynı hesap, farklı sorumluluklar"
-        lead: "Bir danışman iki şirketle çalışabilir. İki şirketteki yetkileri farklı olabilir."
-        md: "Danışman bir şirkette ekibe yeni üye eklerken diğerinde yalnızca rapor okuyabilir. Hedefimiz, tek hesapla giriş kolaylığını her şirketin kendi kararlarını verebilmesiyle birleştirmek."
+        title: "Siparişten teslimata"
+        lead: "Bir mobilya üreticisi satış, üretim ve muhasebe ekiplerini {{corecore}} ile nasıl buluşturabilir?"
+        md: |
+          Hedefimiz, satış ekibinin siparişi bir kez kaydetmesi. Atölye bu kayıttan ölçüleri ve teslim tarihini görebilecek. Teslimattan sonra muhasebe aynı sipariş üzerinden fatura düzenleyebilecek. Her çalışan tek hesapla giriş yapacak ve yalnızca yetkisi olan bilgileri görecek.
+
+          [Ürün vizyonunu inceleyin](/~page/product_vision)
       goals:
         title: "Ürünlerimize yön veren tercihler"
       access:
@@ -44,9 +47,12 @@ translations:
     summary: "We want software teams to build new applications without rebuilding accounts, sign-in and permissions each time."
     texts:
       intro:
-        title: "One account, different responsibilities"
-        lead: "A consultant might work for two companies with a different role at each."
-        md: "They might invite colleagues at one company and only read reports at the other. We want one simple sign-in while each company retains control over access."
+        title: "From order to delivery"
+        lead: "How could a furniture maker connect sales, production and accounting with {{corecore}}?"
+        md: |
+          We want sales staff to enter an order once. The workshop would see the dimensions and delivery date. After delivery, accounts would use the same order to issue an invoice. Each person would sign in once and see only the information their role allows.
+
+          [Explore the product vision](/~page/product_vision)
       goals:
         title: "Choices that shape our products"
       access:
@@ -67,9 +73,12 @@ translations:
     summary: "Softwareteams sollen Konten, Anmeldung und Berechtigungen bei neuen Anwendungen wiederverwenden können."
     texts:
       intro:
-        title: "Ein Konto, verschiedene Aufgaben"
-        lead: "Eine Beraterin kann bei zwei Firmen unterschiedliche Aufgaben haben."
-        md: "Bei einer Firma darf sie Kollegen einladen, bei der anderen nur Berichte lesen. Wir möchten eine einfache Anmeldung ermöglichen. Jede Firma soll selbst über Zugriffsrechte entscheiden."
+        title: "Vom Auftrag zur Lieferung"
+        lead: "Wie könnte ein Möbelhersteller Vertrieb, Produktion und Buchhaltung mit {{corecore}} verbinden?"
+        md: |
+          Unser Ziel ist ein gemeinsamer Ablauf. Der Vertrieb erfasst eine Bestellung. Die Werkstatt sieht Maße und Liefertermin. Nach der Lieferung erstellt die Buchhaltung die Rechnung. Jede Person meldet sich einmal an und sieht nur die für sie freigegebenen Daten.
+
+          [Produktvision ansehen](/~page/product_vision)
       goals:
         title: "Was unsere Produkte prägt"
       access:

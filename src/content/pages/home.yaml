@@ -5,8 +5,9 @@ image: hero-home
 sections:
   - id: hero
     type: hero
-    primary: "/~page/portfolio"
+    primary: "/~page/product_vision"
     secondary: "/~page/contact"
+  - { id: directory, type: statement, variant: product-index }
   - id: intro
     type: paths
     items:
@@ -26,12 +27,17 @@ translations:
   de-DE:
     status: published
     title: Wir entwickeln Technologie. Wir investieren in die Zukunft.
-    summary: "Bei {{holding}} in Istanbul entwickeln wir Software für Unternehmen, forschen und investieren in unabhängige Start-ups."
+    summary: "Bei {{holding}} entwickeln wir {{corecore}} als gemeinsame Basis für Unternehmenssoftware von Vertrieb bis Personal. Wir investieren auch in unabhängige Start-ups."
     texts:
       hero:
-        primary: Produkte entdecken
+        primary: Produktvision ansehen
         secondary: Kontakt aufnehmen
         about: "Über {{holding}}"
+      directory:
+        title: "Eine gemeinsame Basis mit {{corecore}}"
+        groups: Themen
+        areas: Arbeitsbereiche
+        lead: "Wir entwickeln {{corecore}}, {{idpass}} und HRMS TR. Unsere Produktvision umfasst auch geplante Anwendungen wie CRM und Webshop."
       intro:
         title: Unsere Arbeitsfelder
       products:
@@ -84,12 +90,17 @@ translations:
   en-GB:
     status: published
     title: We build technology. We invest in the future.
-    summary: "At {{holding}} in Istanbul, we develop software for businesses, conduct research and invest in independent startups."
+    summary: "At {{holding}}, we’re building {{corecore}} as a shared foundation for business software, from sales to HR. We also invest in independent startups."
     texts:
       hero:
-        primary: Explore our products
+        primary: Explore our product vision
         secondary: Get in touch
         about: "About {{holding}}"
+      directory:
+        title: "One shared foundation with {{corecore}}"
+        groups: categories
+        areas: areas of work
+        lead: "We’re developing {{corecore}}, {{idpass}} and HRMS TR. Our product vision also includes planned applications such as CRM and Webshop."
       intro:
         title: What we do
       products:
@@ -142,14 +153,19 @@ translations:
   tr-TR:
     status: published
     title: Teknoloji geliştiriyor, geleceğe yatırım yapıyoruz.
-    summary: "İstanbul merkezli {{holding}} olarak şirketler için yazılım geliştiriyor, araştırma yapıyor ve bağımsız girişimlere yatırım yapıyoruz."
+    summary: "{{holding}} olarak şirketlerin satıştan insan kaynaklarına kadar kullanacağı yazılımları {{corecore}} üzerine kuruyoruz. Bağımsız girişimlere de yatırım yapıyoruz."
     texts:
       hero:
-        primary: Ürünleri keşfedin
+        primary: Ürün vizyonunu keşfedin
         secondary: Bize ulaşın
         about: "{{holding}} hakkında"
+      directory:
+        title: "{{corecore}} ile ortak bir altyapı"
+        groups: ana başlık
+        areas: çalışma alanı
+        lead: "{{corecore}}, {{idpass}} ve HRMS TR’yi geliştiriyoruz. Ürün vizyonumuz CRM ve Webshop gibi planlanan uygulamaları da kapsıyor."
       intro:
-        title: Çalışma alanlarımız
+        title: Faaliyetlerimiz
       products:
         title: Kurumsal yazılım
         text: İnternet üzerinden çalışan uygulamalar için ortak giriş hizmeti ve yazılım altyapısı geliştiriyoruz.

@@ -1,0 +1,106 @@
+---
+import areas from '../data/product-vision.json';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: keyof (typeof areas)[number]['title'];
+  texts: Record<string, { text: string }> & { index: { title: string; back: string } };
+}
+const { locale, texts } = Astro.props;
+const number = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 });
+const starts = areas.map((_, i) => areas.slice(0, i).reduce((n, area) => n + area.items.length, 1));
+---
+<nav class="section band" aria-labelledby="areas">
+  <div class="wrap">
+    <h2 id="areas">{texts.index.title}</h2>
+    <ol class="product-index-list" role="list">
+      {areas.map((area, i) => (
+        <li>
+          <a href={`#${area.id}`}>
+            <span aria-hidden="true">{number.format(i + 1)}</span>
+            <span>{area.title[locale]}</span>
+            <Icon name="arrow-down" />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+{areas.map((area, i) => (
+  <section class:list={['section', { band: i % 2 === 1 }]} aria-labelledby={area.id}>
+    <div class="wrap">
+      <div class="area-head">
+        <h2 id={area.id}>
+          <span aria-hidden="true">{number.format(i + 1)}</span>
+          {area.title[locale]}
+        </h2>
+        <p class="section-lead">{texts[area.id].text}</p>
+      </div>
+      <ol class="topics" start={starts[i]}>
+        {area.items.map(item => <li>
+          <span>{item[locale]}</span>
+          {'description' in item && item.description && <p>{item.description[locale]}</p>}
+        </li>)}
+      </ol>
+      <a class="more" href="#areas">{texts.index.back}<Icon name="arrow-up" /></a>
+    </div>
+  </section>
+))}
+<style>
+  h2 {
+    scroll-margin-block-start: calc(var(--header-h, var(--hit)) + var(--sp-4));
+  }
+
+  .area-head,
+  .topics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4) var(--sp-7);
+  }
+
+  .area-head {
+    align-items: end;
+    margin-block-end: var(--sp-6);
+  }
+
+  h2 span {
+    display: block;
+    margin-block-end: var(--sp-2);
+    color: var(--c-primary-ink);
+    font-size: var(--fs-h3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .topics {
+    margin-block-end: var(--sp-5);
+    row-gap: 0;
+    list-style: decimal-leading-zero;
+    font-size: var(--fs-text);
+  }
+
+  .topics li {
+    padding-block: var(--sp-4);
+    margin-inline-start: var(--topic-number-space);
+    padding-inline-start: var(--sp-2);
+    border-block-start: var(--line-w) solid var(--c-line);
+  }
+
+  .topics p {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--fs-body);
+  }
+
+  .topics li::marker {
+    color: var(--c-primary-ink);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 56rem) {
+    .area-head,
+    .topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

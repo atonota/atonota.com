@@ -7,6 +7,20 @@ import { LOCALE_CODES } from '../src/lib/registry.mjs';
 const page = id => parse(readFileSync(new URL(`../src/content/pages/${id}.yaml`, import.meta.url), 'utf8'));
 
 for (const locale of LOCALE_CODES) {
+  test(`Product vision is distinct from current availability in ${locale}`, () => {
+    const portfolio = page('portfolio');
+    const first = portfolio.sections[0];
+    const intro = portfolio.translations[locale].texts[first.id];
+    assert.match(intro.md, /\]\(\/~page\/product_vision\)/);
+    assert.match(JSON.stringify(intro), /\b73\b/);
+    assert.match(JSON.stringify(intro), /\b8\b/);
+    for (const id of ['about', 'vision', 'research']) {
+      assert.match(JSON.stringify(page(id).translations[locale].texts), /\]\(\/~page\/product_vision\)/);
+    }
+    const details = parse(readFileSync(new URL('../src/content/portfolio/corecore.yaml', import.meta.url), 'utf8'));
+    assert.match(details.translations[locale].body, /\]\(\/~page\/product_vision\)/);
+  });
+
   test(`Portfolio separates application stages and planned integrations in ${locale}`, () => {
     const [path, developing, planned] = {
       'tr-TR': ['tr/urunler', 'Geliştiriliyor', 'Planlandı'],

@@ -58,6 +58,7 @@ const TEXTS = {
   collection: [['title'], []],
   tabs: [['title'], ['title', 'md']],
   faq: [['title'], ['title', 'text']],
+  accordion: [['title'], ['title', 'text']],
   table: [['title', 'head', 'rows'], []],
   facts: [['title', 'rows'], []],
   allocation: [['title'], ['title']],

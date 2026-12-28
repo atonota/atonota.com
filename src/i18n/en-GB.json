@@ -18,9 +18,10 @@
     "externalLink": "(external website)"
   },
   "nav": {
+    "products": "Products",
     "about": "Company",
     "investors": "Investor relations",
-    "primaryAction": "Get in touch"
+    "primaryAction": "Contact"
   },
   "footer": {
     "holding": "AtonotA",
