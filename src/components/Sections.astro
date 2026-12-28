@@ -74,7 +74,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
                 {s.secondary && <a class="btn btn-ghost-inverse" href={ctx.target(s.secondary, where)}>{head.secondary}</a>}
               </div>
             </div>
-            <Peak />
+            <Peak ctx={ctx} head={text('holding')} />
             {s.facts && (
               <dl class="hero-facts">
                 {s.facts.map((f: any) => (

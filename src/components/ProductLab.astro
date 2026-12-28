@@ -14,6 +14,23 @@ const slider = ['calendar','drawing','ledger','bars','stock'].includes(example?.
 const amount = (value: string) => parseFloat(value.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.'))
 const reset = t('Sıfırla','Reset','Zurücksetzen')
 const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
+const missingAlt = t('Görsel açıklaması eksik.', 'Alt text is missing.', 'Alternativtext fehlt.')
+const missingLink = t('Bağlantı eksik.', 'Link is missing.', 'Link fehlt.')
+const shortSubject = t('Mobil görünümde konu kısalıyor.', 'The subject is shortened on mobile.', 'Der Betreff wird mobil gekürzt.')
+const graphic = example?.layout === 'poster'
+const email = slug === 'email-marketing'
+const web = slug === 'web-content'
+const fallback = (i:number) => web && i===3 ? missingLink : (email && i===3 || web && i===4) ? missingAlt : empty
+const visual = example?.layout ?? ''
+const isData = ['bars','stock','ledger'].includes(visual)
+const isDocument = ['paper','receipt','diff','library','rank'].includes(visual)
+const isNetwork = ['links','match','flow','board'].includes(visual)
+const chartValues = example?.frames.map(frame => {
+  const i = visual==='stock' ? 1 : frame.cells.length-1
+  const value = slug==='non-profits' ? frame.cells[1] : frame.cells[i]
+  return amount(value.match(/[\d.,]+/)?.[0] ?? '0') || 0
+}) ?? []
+const chartMax = Math.max(1,...chartValues)
 ---
 {example && (
   <section class="section" data-product-lab={slug} aria-labelledby="sample-title">
@@ -24,7 +41,7 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
           ? t('Örnek metni düzenleyin. Önizleme salt okunur. Değişiklikler kaydedilmez.', 'Edit the sample text. The preview is read-only. Changes are not saved.', 'Bearbeiten Sie den Beispieltext. Die Vorschau ist schreibgeschützt. Änderungen werden nicht gespeichert.')
           : t('Örnek seçin. Kayıtlar salt okunur. Seçiminiz kaydedilmez.', 'Choose an example. Records are read-only. Your selection is not saved.', 'Wählen Sie ein Beispiel. Die Daten sind schreibgeschützt. Ihre Auswahl wird nicht gespeichert.')}</span>
       </div>
-      <product-lab data-layout={example.layout} data-empty={empty} data-reset={t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')}>
+      <product-lab data-layout={example.layout} data-empty={empty} data-reset={t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')} data-short={shortSubject}>
         <div class="lab-tools">
           <div class="lab-controls" role="group" aria-labelledby="sample-title">
             {example.frames.map((frame, i) => (
@@ -33,11 +50,60 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
           </div>
           {slider && <input type="range" min="0" max={example.frames.length-1} step="1" value="0" aria-label={example.labels[0]} aria-valuetext={example.frames[0].action}/>}
           {editable && example.labels.map((label,i)=> (i>0 && (slug !== 'graphic-design'||i===2)) && (
-            <label>{label}<input type="text" maxlength="70" data-cell={i} value={example.frames[0].cells[i]} /></label>
+            <label>{label}<input type="text" maxlength="70" data-cell={i} data-fallback={fallback(i)} value={example.frames[0].cells[i]} /></label>
           ))}
           <button type="button" data-reset-example>{reset}</button>
         </div>
         <div class="lab-preview">
+          {(email || web) && <div class="lab-browser" aria-hidden="true">
+            <svg viewBox="0 0 300 94" fill="none" stroke="currentColor">
+              <rect x="1" y="1" width="298" height="92" rx="8"/>
+              <path d="M1 18H299M10 10h3m5 0h3m5 0h3M97 37h176M97 50h150M97 63h160M97 76h83"/>
+              {email ? <g class="lab-symbol"><rect x="19" y="34" width="58" height="42" rx="4"/><path d="M19 36l29 23 29-23M19 76l22-22m36 22L55 54"/></g>
+               : <g class="lab-symbol"><rect x="19" y="34" width="58" height="42" rx="4"/><circle cx="60" cy="45" r="5"/><path d="M19 69l19-20 18 20 9-9 12 12"/></g>}
+            </svg>
+          </div>}
+          {(isData || isDocument || isNetwork || visual==='calendar' || visual==='chat') && (
+            <svg class="lab-diagram" viewBox="0 0 300 92" fill="none" stroke="currentColor" aria-hidden="true">
+              <g class="lab-lines">
+                {Array.from({length:10},(_,i)=><path d={`M${15+i*30} 7v78`} stroke-dasharray="1 5"/>)}
+              </g>
+              {isData && <g>
+                <path d="M22 78H278" />
+                {chartValues.map((value,i)=>{
+                  const x=150+(i-(chartValues.length-1)/2)*60
+                  const height=Math.max(2,value/chartMax*60)
+                  return <g data-mark={i} class:list={['lab-mark',{active:i===0}]}>
+                    <rect x={x-16} y={78-height} width="32" height={height} rx="2" fill="currentColor"/>
+                    <path d={`M${x-4} 85h8`} stroke-width="3"/>
+                  </g>
+                })}
+              </g>}
+              {isNetwork && <g>
+                <path class="lab-route" stroke-dasharray="5 4" d="M44 46H256"/>
+                {example.frames.map((_,i)=><g data-mark={i} transform={`translate(${44+i*212/(example.frames.length-1)} 46)`} class:list={['lab-mark',{active:i===0}]}>
+                  <rect x="-23" y="-23" width="46" height="46" rx="9" fill="var(--c-surface)"/>
+                  <path d="M-12 -9H12M-12 0H7M-12 9H1" stroke-width="2"/>
+                  <circle cx="20" cy="-20" r="6" fill="currentColor"/>
+                </g>)}
+              </g>}
+              {visual==='calendar' && <g>
+                <rect x="34" y="8" width="232" height="76" rx="6"/>
+                <path d="M34 26H266M54 4V14M246 4V14" stroke-width="2"/>
+                {Array.from({length:14},(_,i)=><rect x={46+i%7*31} y={34+Math.floor(i/7)*24} width="22" height="16" rx="3" opacity=".35"/>)}
+                {example.frames.map((_,i)=><rect x={46+(1+i*2)%7*31} y={34+(i%2)*24} width="22" height="16" rx="3" fill="currentColor" data-mark={i} class:list={['lab-mark',{active:i===0}]}/>)}
+              </g>}
+              {isDocument && example.frames.map((_,i)=><g data-mark={i} class:list={['lab-mark',{active:i===0}]} transform={`translate(${150+(i-(example.frames.length-1)/2)*74} 46)`}>
+                <path d="M-25 -34H9L25 -18V34H-25ZM9 -34V-18H25M-15 -8H13M-15 1H6M-15 10H12M-15 19H-3" />
+                <circle cx="19" cy="22" r="10" fill="var(--c-surface)"/>
+                <path d="M14 22l4 4 6-8" stroke-width="2"/>
+              </g>)}
+              {visual==='chat' && example.frames.map((_,i)=><g data-mark={i} class:list={['lab-mark',{active:i===0}]} transform={`translate(${64+90*i} ${10+i*20})`}>
+                <path d="M0 0h80v38H22L8 49V38H0Z" fill="var(--c-surface)"/>
+                <path d="M14 14h50M14 24h34" stroke-width="2"/>
+              </g>)}
+            </svg>
+          )}
           {example.frames.map((frame,index)=>(
             <div class="lab-frame" hidden={index!==0} data-frame={index}>
               {example.layout==='drawing' && (
@@ -46,18 +112,28 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
                   <path d="M110 14V154M25 5H195" stroke="currentColor" stroke-dasharray="4 2"/>
                 </svg>
               )}
-              {example.layout==='strip' && <div class="lab-strip" aria-hidden="true">{Array.from({length:Number(frame.cells[1])}, (_,i)=><span>{i*3}–{i*3+3} s</span>)}</div>}
+              {example.layout==='strip' && <div class="lab-strip" aria-hidden="true">{Array.from({length:Number(frame.cells[1])}, (_,i)=><span>
+                <svg viewBox="0 0 72 42" stroke="currentColor" fill="none"><rect x="1" y="1" width="70" height="40" rx="4"/><circle cx={15+i*12} cy="14" r="6"/><path d="M1 38l23-18 17 12 13-9 17 12"/></svg>
+                {i*3}–{i*3+3} s</span>)}</div>}
               <dl>
                 {example.labels.map((label,i)=>(
                   <div class="lab-item">
                     <dt>{label}</dt>
-                    <dd data-original={frame.cells[i]}>{frame.cells[i]}</dd>
+                    <dd data-original={frame.cells[i]}>
+                      {graphic && i===2 && <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <rect x="8" y="12" width="84" height="76" stroke="currentColor" fill="none" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+                        <path d="M8 23V12H19M81 88H92V77" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/>
+                      </svg>}
+                      <span data-value>{frame.cells[i] || fallback(i)}</span>
+                    </dd>
                     {example.layout==='bars' && i===frame.cells.length-1 && (
                       <meter min="0" max={Math.max(...example.frames.map(f=>amount(f.cells[i])))} value={amount(frame.cells[i])} aria-label={label} />
                     )}
                   </div>
                 ))}
               </dl>
+              {graphic && <small>{t('Kesikli çizgi başlığın güvenli alanını gösterir.','The dashed line shows the safe area for the title.','Die gestrichelte Linie zeigt den sicheren Titelbereich.')}</small>}
+              {email && <small data-cut hidden={frame.cells[1].length<=24}>{shortSubject}</small>}
             </div>
           ))}
           <p role="status" aria-atomic="true">{example.frames[0].action} · {example.labels.at(-1)} {example.frames[0].cells.at(-1)}</p>
@@ -78,9 +154,36 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
       const inputs = this.querySelectorAll<HTMLInputElement>('[data-cell]')
       const status = this.querySelector<HTMLElement>('[role="status"]')!
       let selected = 0
+      let title = inputs[0]?.value
+      const graphic = this.dataset.layout === 'poster'
+      const renderInput = (input: HTMLInputElement) => {
+        const i = Number(input.dataset.cell)
+        const cell = frames[selected].querySelectorAll('dd')[i]
+        const value = input.value.trim()
+        const cut = frames[selected].querySelector<HTMLElement>('[data-cut]')
+        const shorten = cut && i === 1 && value.length > 24
+        if (cut && i === 1) cut.hidden = !shorten
+        const display = shorten ? value.slice(0,23)+'…' : value || input.dataset.fallback!
+        cell.querySelector('[data-value]')!.textContent = display
+        return shorten ? this.dataset.short! : display
+      }
+      const preview = this.querySelector<HTMLElement>('.lab-preview')!
+      const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover)')
+      preview.addEventListener('pointermove', event => {
+        if (!motion.matches) return
+        const rect = preview.getBoundingClientRect()
+        preview.style.setProperty('--shift-x', ((event.clientX - rect.left)/rect.width-.5)*8+'px')
+        preview.style.setProperty('--shift-y', ((event.clientY - rect.top)/rect.height-.5)*6+'px')
+      })
+      preview.addEventListener('pointerleave', () => {
+        preview.style.removeProperty('--shift-x')
+        preview.style.removeProperty('--shift-y')
+      })
 
       const show = (index: number, reset = false) => {
         selected = index
+        this.querySelectorAll<SVGElement>('[data-mark]').forEach(mark =>
+          mark.classList.toggle('active', Number(mark.dataset.mark) === index))
         frames.forEach((frame,i) => { frame.hidden = i !== index })
         choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
         const action = choices[index].textContent!.trim()
@@ -91,7 +194,9 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
         const cells = frames[index].querySelectorAll<HTMLElement>('dd')
         inputs.forEach(input => {
           const cell = cells[Number(input.dataset.cell)]
-          cell.textContent = input.value = cell.dataset.original!
+          input.value = graphic && !reset ? title : cell.dataset.original!
+          if (graphic) title = input.value
+          renderInput(input)
         })
         const result = Array.from(frames[index].querySelectorAll('dt'), (dt,i)=>dt.textContent+' '+cells[i].textContent)
         status.textContent = reset ? this.dataset.reset! : [action,...result.filter((_,i)=>cells[i].textContent!==frames[0].querySelectorAll('dd')[i].textContent || i===cells.length-1)].join(' · ')
@@ -101,9 +206,8 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
       this.querySelector('[data-reset-example]')!.addEventListener('click',()=>show(0,true))
       inputs.forEach(input=>input.addEventListener('input',()=>{
         const i = Number(input.dataset.cell)
-        const value = input.value.trim()
-        frames[selected].querySelectorAll('dd')[i].textContent = value || '—'
-        status.textContent = value ? frames[selected].querySelectorAll('dt')[i].textContent+' · '+value : this.dataset.empty!
+        if (graphic) title = input.value
+        status.textContent = frames[selected].querySelectorAll('dt')[i].textContent+' · '+renderInput(input)
       }))
     }
   }
@@ -163,5 +267,28 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
     .lab-tools {gap:var(--sp-2)}
     .lab-controls {gap:var(--sp-2)}
     .lab-preview {padding:var(--sp-4)}
+  }
+  .lab-diagram,.lab-browser svg {display:block;width:min(100%,24rem);margin:0 auto var(--sp-4);color:var(--c-primary-ink);stroke-width:1.5}
+  .lab-lines {opacity:.3}
+  .lab-mark {opacity:.3}
+  .lab-mark.active {opacity:1;stroke-width:2}
+  .lab-frame small {display:block;font:inherit;color:var(--c-ink-2);margin-top:var(--sp-3)}
+  .lab-frame small[hidden] {display:none}
+  .lab-strip svg {display:block;width:100%;max-width:8rem;margin:0 auto var(--sp-2);color:var(--c-primary-ink)}
+  [data-layout=poster] .lab-item:last-child {position:relative;padding:var(--sp-6) var(--sp-5);grid-template-columns:minmax(0,1fr);background:linear-gradient(135deg,var(--c-bg),var(--c-surface));border:var(--line-w) solid var(--c-line)}
+  [data-layout=poster] [data-frame="1"] .lab-item:last-child {padding-block:calc(var(--sp-6)*2)}
+  [data-layout=poster] .lab-item svg {position:absolute;inset:0;width:100%;height:100%;color:var(--c-primary-ink);pointer-events:none}
+  @media (prefers-reduced-motion:no-preference) {
+    .lab-diagram,.lab-browser svg,.lab-frame>svg,.lab-strip svg {transform:translate(var(--shift-x,0),var(--shift-y,0));transition:transform var(--dur) var(--ease)}
+    .lab-lines {transform:translate(calc(-1 * var(--shift-x,0)),calc(-1 * var(--shift-y,0)));transition:transform var(--dur-slow) var(--ease)}
+    .lab-mark {transition:opacity var(--dur) var(--ease),stroke-width var(--dur) var(--ease)}
+    .lab-frame:not([hidden]) {animation:lab-enter var(--dur) var(--ease)}
+    .lab-frame:not([hidden]) .lab-strip span {animation:lab-enter var(--dur-slow) var(--ease) backwards}
+    .lab-strip span:nth-child(even) {animation-delay:var(--dur-fast)}
+    .lab-tools button {transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur-fast) var(--ease)}
+    .lab-tools button:active {transform:scale(.97)}
+    .lab-tools:focus-within + .lab-preview .lab-symbol {transform:translateY(-2px)}
+    .lab-symbol {transition:transform var(--dur) var(--ease)}
+    @keyframes lab-enter {from{opacity:.55;transform:translateY(var(--sp-1))}to{opacity:1;transform:translateY(0)}}
   }
 </style>

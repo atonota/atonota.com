@@ -9,7 +9,10 @@ export function productExample(slug: string, lang: string): Example | undefined 
   const num = (n: number) => n.toLocaleString(lang, {maximumFractionDigits: 2})
   const euro = (n: number) => num(n) + ' €'
   const days = (n: number) => num(n) + t(' gün| days| Tage')
-  const row = (action: string, ...cells: string[]): Frame => ({action: t(action), cells: cells.map(t)})
+  const row = (action: string, ...cells: string[]): Frame => ({
+    action: t(action),
+    cells: cells.map(value => t(value === '—' ? 'Yok|None|Keine Angabe' : value))
+  })
   const demo = (layout: string, labels: string, ...frames: Frame[]): Example => ({
     layout, labels: t(labels).split('/'), frames
   })
@@ -78,9 +81,9 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Katıldı ve izin verdi|Attended and opted in|Teilnahme mit Einwilligung','✓','✓','Teşekkür e-postası|Thank-you email|Dankesmail'),
         row('Katılmadı, izin var|Absent but opted in|Abwesend mit Einwilligung','—','✓','Kayıt bağlantısı|Recording link|Link zur Aufnahme'))
     case 'email-marketing':
-      return demo('mail','Gönderen/Konu/Önizleme|From/Subject/Preview|Absender/Betreff/Vorschau',
-        row(start,'Luma','Atölye daveti|Workshop invitation|Workshop-Einladung','Cuma günü buluşalım.|Join us on Friday.|Wir treffen uns am Freitag.'),
-        row('Hatırlatma|Reminder|Erinnerung','Luma','Yarın görüşürüz|See you tomorrow|Bis morgen','Başlangıç 10.00|Starts at 10 am|Beginn um 10 Uhr'))
+      return demo('mail','Gönderen/Konu/Önizleme/Görsel açıklaması|From/Subject/Preview/Alt text|Absender/Betreff/Vorschau/Alternativtext',
+        row(start,'Luma','Atölye daveti|Workshop invitation|Workshop-Einladung','Cuma günü buluşalım.|Join us on Friday.|Wir treffen uns am Freitag.','Atölye takvimi|Workshop calendar|Workshop-Kalender'),
+        row('Hatırlatma|Reminder|Erinnerung','Luma','Yarın tasarım atölyemizde görüşürüz|See you tomorrow at our design workshop|Bis morgen in unserem Designworkshop','Başlangıç 10.00|Starts at 10 am|Beginn um 10 Uhr',''))
     case 'social-media':
       return demo('board','İletiler/Kayıtlar/Ekip|Messages/Tickets/Team|Nachrichten/Tickets/Team',
         row(start,'#41 · #42 · #50','3',waiting),
@@ -191,7 +194,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
     case 'graphic-design':
       return demo('poster','Mecra/Boyut/Başlık|Channel/Size/Headline|Medium/Größe/Titel',
         row('Kare|Square|Quadrat','Akış|Feed|Feed','1080 × 1080','Yeni sezon|New season|Neue Saison'),
-        row('Dikey|Portrait|Hochformat','Hikâye|Story|Story','1080 × 1920','İlk bakış|First look|Erster Blick'))
+        row('Dikey|Portrait|Hochformat','Hikâye|Story|Story','1080 × 1920','Yeni sezon|New season|Neue Saison'))
     case 'desktop-publishing':
       return demo('paper','Başlık/Satır/Gövde başlangıcı|Title/Lines/Body starts|Titel/Zeilen/Textbeginn',
         row(start,'Kent|City|Stadt','1','24 mm'),row('Başlığı uzat|Extend title|Titel verlängern','Kentin yeni yüzü|A new face for the city|Das neue Gesicht der Stadt','2','36 mm'))
@@ -199,9 +202,9 @@ export function productExample(slug: string, lang: string): Example | undefined 
       return demo('board','Arama/Ödeme/Diğer|Search/Payment/Other|Suche/Zahlung/Sonstiges',
         row(start,'—','—','A1 · A2 · B1'),row('Fikirleri grupla|Group ideas|Ideen gruppieren','A1 · A2','B1','—'))
     case 'web-content':
-      return demo('mail','Site/Menü/Başlık|Site/Menu/Title|Website/Menü/Titel',
-        row(start,'Luma','Ürünler|Products|Produkte','Katalog|Catalogue|Katalog'),
-        row('Yeni koleksiyon|New collection|Neue Kollektion','Luma','Yeniler|New|Neu','Yaz koleksiyonu|Summer collection|Sommerkollektion'))
+      return demo('mail','Site/Menü/Başlık/Bağlantı/Görsel açıklaması|Site/Menu/Title/Link/Alt text|Website/Menü/Titel/Link/Alternativtext',
+        row(start,'Luma','Ürünler|Products|Produkte','Katalog|Catalogue|Katalog','/luma','Ürün kataloğu|Product catalogue|Produktkatalog'),
+        row('Yeni koleksiyon|New collection|Neue Kollektion','Luma','Yeniler|New|Neu','Yaz koleksiyonu|Summer collection|Sommerkollektion','',''))
     case 'digital-assets':
       return demo('library','Mecra/Dosya/Boyut|Medium/File/Dimensions|Medium/Datei/Größe',
         row('Web','Web','atlas.webp','1280 × 720'),row('Baskı|Print|Druck','A4','atlas.pdf','210 × 297 mm'))

@@ -1,9 +1,16 @@
 ---
 // Three connected peaks share the horizon of the AtonotA mark.
+interface Props {
+  ctx: any;
+  head: Record<string, string>;
+}
+const { ctx, head } = Astro.props;
 const ridges = Array.from({ length: 41 }, (_, i) => i);
 const nodes = [[134, 212], [310, 63], [479, 166]];
+const destinations = ['group', 'ecosystem', 'sectors'];
 ---
-<svg class="peak" viewBox="0 0 600 460" fill="none" aria-hidden="true" focusable="false">
+<div class="peak">
+<svg viewBox="0 0 600 460" fill="none" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="ridge" x1="0%" y1="0%" x2="95%" y2="35%">
       <stop stop-color="var(--c-primary)" stop-opacity=".08"/>
@@ -16,7 +23,7 @@ const nodes = [[134, 212], [310, 63], [479, 166]];
       <stop offset="1" stop-color="var(--c-primary)" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <g stroke="var(--hero-light)" opacity=".28" stroke-width=".8">
+  <g data-depth="18" stroke="var(--hero-light)" opacity=".28" stroke-width=".8">
     <ellipse cx="300" cy="320" rx="283" ry="104"/>
     <ellipse cx="300" cy="320" rx="235" ry="86" stroke-dasharray="3 7"/>
     <path d="M22 320H578M300 180V438M79 240L521 400M79 400L521 240"/>
@@ -32,11 +39,83 @@ const nodes = [[134, 212], [310, 63], [479, 166]];
     ))}
   </g>
   <path d="M134 212 310 63 479 166 134 212" stroke="var(--hero-light)" stroke-dasharray="3 6" opacity=".65"/>
-  {nodes.map(([cx, cy]) => (
-    <g>
-      <circle cx={cx} cy={cy} r="42" fill="url(#beacon)"/>
-      <circle cx={cx} cy={cy} r="13" stroke="var(--hero-light)"/>
-      <circle cx={cx} cy={cy} r="5" fill="var(--c-on-scrim)"/>
+  {nodes.map(([cx, cy], i) => (
+    <g class="summit">
+      <path d={`M${cx} ${cy}V350`} stroke="var(--hero-light)" pathLength="1" stroke-dasharray="1" />
+      <circle cx={cx} cy={cy} r="50" fill="url(#beacon)"/>
     </g>
   ))}
 </svg>
+{destinations.map((id, i) => ctx.page(id) && (
+  <a href={ctx.page(id)} style={`--x:${nodes[i][0] / 6}%; --y:${nodes[i][1] / 6}cqi`}>
+    <span class="pin" aria-hidden="true">{ctx.number(i + 1)}</span>
+    <span class="key" aria-hidden="true">{ctx.number(i + 1)}</span>
+    {head[id]}
+  </a>
+))}
+</div>
+<style>
+  .peak {
+    position: relative;
+    container-type: inline-size;
+    max-height: none;
+    max-width: calc(var(--hero-peak) * 1.5);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    column-gap: var(--sp-2);
+  }
+  @media (min-width: 56rem) {
+    .peak { max-width: none; }
+  }
+  svg { width: 100%; grid-column: 1 / -1; }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    color: var(--c-on-scrim);
+    font-size: var(--fs-body);
+    min-height: var(--hit);
+    overflow-wrap: anywhere;
+    transition: color var(--dur-fast) var(--ease);
+  }
+  .key { color: var(--hero-light); font-weight: var(--fw-medium); }
+  .pin {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    width: var(--hit);
+    height: var(--hit);
+    display: grid;
+    place-items: center;
+    color: var(--hero-base);
+    font-weight: var(--fw-medium);
+    isolation: isolate;
+  }
+  .pin::before {
+    content: "";
+    position: absolute;
+    inset: var(--sp-1);
+    border-radius: var(--r-pill);
+    background: var(--hero-light);
+    z-index: -1;
+    transition: transform var(--dur) var(--ease), background-color var(--dur-fast) var(--ease);
+  }
+  a:is(:hover, :focus-visible) { color: var(--hero-light); }
+  a:is(:hover, :focus-visible) .pin::before { transform: scale(1.15); background: var(--c-on-scrim); }
+  a:active .pin::before { transform: scale(.94); }
+  .summit path { stroke-dashoffset: 1; transition: stroke-dashoffset var(--dur-slow) var(--ease); }
+  .peak:has(a:nth-of-type(1):is(:hover, :focus-visible)) .summit:nth-last-child(3) path,
+  .peak:has(a:nth-of-type(2):is(:hover, :focus-visible)) .summit:nth-last-child(2) path,
+  .peak:has(a:nth-of-type(3):is(:hover, :focus-visible)) .summit:nth-last-child(1) path {
+    stroke-dashoffset: 0;
+  }
+  @container (width < 25rem) {
+    a { grid-column: 1 / -1; justify-content: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pin::before, .summit path { transition: none; }
+    a:is(:hover, :focus-visible, :active) .pin::before { transform: none; }
+  }
+</style>
