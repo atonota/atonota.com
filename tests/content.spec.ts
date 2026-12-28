@@ -22,7 +22,7 @@ test('home pages present both products with links to their own sites', async ({ 
 
 // The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026. The other legal texts are still drafts.
 const REVIEWED = ['privacy', 'cookies'];
-const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme/i;
+const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme|hukuken incelen|rechtlich geprüft|legally reviewed/i;
 
 test('legal pages start with the draft notice, reviewed ones with the date of their text', async ({ page }) => {
   const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft: awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
