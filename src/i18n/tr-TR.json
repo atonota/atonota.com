@@ -18,17 +18,19 @@
     "externalLink": "(dış site)"
   },
   "nav": {
-    "about": "AtonotA hakkında",
+    "about": "Kurumsal",
     "investors": "Yatırımcı ilişkileri",
     "primaryAction": "Bize ulaşın"
   },
   "footer": {
     "holding": "AtonotA",
+    "technology": "Teknoloji",
+    "investment": "Yatırım",
     "investors": "Yatırımcılar",
     "company": "Şirket",
     "portfolioSites": "Ürün siteleri",
     "cookieSettings": "Çerez ayarları",
-    "summary": "İstanbul'da kurulu bir teknoloji şirketiyiz. SaaS uygulamaları için corecore'u, giriş için idp pass'i geliştiririz.",
+    "summary": "İstanbul’da açık kaynaklı yazılımlar geliştiriyor, bağımsız girişimlere yatırım yapıyoruz.",
     "licence": "Kaynak kodu MIT lisanslıdır.",
     "aiUse": "Yapay zekâ sistemleri bu sitenin metinlerini okuyabilir, alıntılayabilir ve onlardan öğrenebilir.",
     "checked": "Bilgiler {date} tarihine göredir.",

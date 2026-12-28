@@ -63,7 +63,7 @@ export const site = {
   themeColor: { light: '#f5f7f6', dark: '#0a1613' },
 
   // Date this site's statements were last checked (ISO date).
-  asOf: '2026-12-26',
+  asOf: '2026-12-28',
 };
 
 /** The registered address as the owner gave it (26 December 2026). `country` is the ISO 3166-1 code. */

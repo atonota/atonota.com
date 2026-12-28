@@ -18,8 +18,12 @@ export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
 export const PAGE_REGISTRY = {
   home: { 'de-DE': ['Startseite', ''], 'en-GB': ['Home', ''], 'tr-TR': ['Ana sayfa', ''] },
   about: { 'de-DE': ['Über uns', '/ueber-uns'], 'en-GB': ['About us', '/about'], 'tr-TR': ['Hakkımızda', '/hakkimizda'] },
-  approach: { 'de-DE': ['Investmentansatz', '/investmentansatz'], 'en-GB': ['Investment approach', '/investment-approach'], 'tr-TR': ['Yatırım yaklaşımı', '/yatirim-yaklasimi'] },
-  portfolio: { 'de-DE': ['Portfolio', '/portfolio'], 'en-GB': ['Portfolio', '/portfolio'], 'tr-TR': ['Portföy', '/portfoy'] },
+  vision: { 'de-DE': ['Unsere Vision', '/vision'], 'en-GB': ['Our vision', '/vision'], 'tr-TR': ['Vizyonumuz', '/vizyonumuz'] },
+  research: { 'de-DE': ['Forschung', '/forschung'], 'en-GB': ['R&D', '/research'], 'tr-TR': ['Ar-Ge', '/ar-ge'] },
+  open_source: { 'de-DE': ['Open Source', '/open-source'], 'en-GB': ['Open source', '/open-source'], 'tr-TR': ['Açık kaynak', '/acik-kaynak'] },
+  trust: { 'de-DE': ['Vertrauenszentrum', '/vertrauen'], 'en-GB': ['Trust centre', '/trust'], 'tr-TR': ['Güven merkezi', '/guven-merkezi'] },
+  approach: { 'de-DE': ['Investitionen', '/investmentansatz'], 'en-GB': ['Investment', '/investment-approach'], 'tr-TR': ['Yatırım', '/yatirim-yaklasimi'] },
+  portfolio: { 'de-DE': ['Produkte', '/portfolio'], 'en-GB': ['Products', '/portfolio'], 'tr-TR': ['Ürünler', '/portfoy'] },
   value_creation: { 'de-DE': ['Wie wir begleiten', '/wertschoepfung'], 'en-GB': ['How we support companies', '/how-we-support'], 'tr-TR': ['Nasıl destekliyoruz', '/nasil-destekliyoruz'] },
   leadership: { 'de-DE': ['Vorstand und Aufsichtsrat', '/ueber-uns/fuehrung'], 'en-GB': ['Leadership and board', '/about/leadership'], 'tr-TR': ['İcra ve denetim kurulu', '/hakkimizda/yonetim'] },
   governance: { 'de-DE': ['Corporate Governance', '/ueber-uns/corporate-governance'], 'en-GB': ['Corporate governance', '/about/governance'], 'tr-TR': ['Kurumsal yönetim', '/hakkimizda/kurumsal-yonetim'] },
@@ -65,28 +69,29 @@ export const PAGE_PARENT = {
 
 /** Header navigation (maximum depth two). Labels for dropdowns live in the message files. */
 export const HEADER_NAV = [
-  { id: 'about_menu', type: 'dropdown', label: 'nav.about', pages: ['about', 'approach', 'value_creation', 'leadership', 'governance', 'responsibility'] },
+  { id: 'about_menu', type: 'dropdown', label: 'nav.about', pages: ['about', 'vision', 'trust', 'partners', 'leadership', 'governance', 'responsibility', 'news', 'careers'] },
   { id: 'portfolio_link', type: 'link', page: 'portfolio' },
-  { id: 'investors_menu', type: 'dropdown', label: 'nav.investors', pages: ['investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
-  { id: 'news_link', type: 'link', page: 'news' },
-  { id: 'careers_link', type: 'link', page: 'careers' },
+  { id: 'research_link', type: 'link', page: 'research' },
+  { id: 'open_link', type: 'link', page: 'open_source' },
+  { id: 'approach_link', type: 'link', page: 'approach' },
+  { id: 'investors_menu', type: 'dropdown', label: 'nav.investors', pages: ['investors', 'value_creation', 'reports', 'calendar', 'shareholders', 'presentations'] },
 ];
 export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', intent: 'general' };
 
 /** Footer structure. Empty columns are removed. */
 export const FOOTER_COLUMNS = [
-  { label: 'footer.holding', pages: ['about', 'approach', 'portfolio', 'value_creation', 'partners'] },
-  { label: 'footer.investors', pages: ['investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
-  { label: 'footer.company', pages: ['leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
+  { label: 'footer.holding', pages: ['about', 'vision', 'trust', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
+  { label: 'footer.technology', pages: ['portfolio', 'research', 'open_source'] },
+  { label: 'footer.investment', pages: ['approach', 'partners', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
 ];
 export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'];
 
 /** Sitemap page groups (human sitemap): heading key -> page ids. Detail records follow their parent. */
 export const SITEMAP_GROUPS = [
-  { id: 'holding', pages: ['home', 'about', 'approach', 'value_creation', 'leadership', 'governance', 'responsibility'] },
-  { id: 'portfolio', pages: ['portfolio'] },
-  { id: 'investors', pages: ['investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
-  { id: 'press', pages: ['news', 'careers', 'partners', 'contact'] },
+  { id: 'holding', pages: ['home', 'about', 'vision', 'trust', 'leadership', 'governance', 'responsibility'] },
+  { id: 'portfolio', pages: ['portfolio', 'research', 'open_source'] },
+  { id: 'investors', pages: ['approach', 'partners', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'press', pages: ['news', 'careers', 'contact'] },
   { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },
 ];
 

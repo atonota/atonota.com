@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-28",
+  "products": {
+    "corecore": {
+      "labels": {
+        "tr-TR": "Geliştiriliyor. Kayıt ve ödeme henüz açık değil.",
+        "de-DE": "In Entwicklung. Registrierung und Zahlung sind noch nicht möglich.",
+        "en-GB": "In development. Registration and payments are not yet available."
+      }
+    },
+    "idp-pass": {
+      "labels": {
+        "tr-TR": "Geliştiriliyor. Canlı kullanıma henüz açılmadı.",
+        "de-DE": "In Entwicklung. Noch nicht für den produktiven Einsatz verfügbar.",
+        "en-GB": "In development. Not yet available for production use."
+      }
+    }
+  }
+}

@@ -18,17 +18,19 @@
     "externalLink": "(externe Website)"
   },
   "nav": {
-    "about": "Über AtonotA",
+    "about": "Firma",
     "investors": "Investor Relations",
-    "primaryAction": "Kontakt aufnehmen"
+    "primaryAction": "Kontakt"
   },
   "footer": {
     "holding": "AtonotA",
+    "technology": "Technologie",
+    "investment": "Investitionen",
     "investors": "Investoren",
     "company": "Unternehmen",
     "portfolioSites": "Produkt-Websites",
     "cookieSettings": "Cookie-Einstellungen",
-    "summary": "Technologieunternehmen aus Istanbul. Wir entwickeln corecore für SaaS-Anwendungen und idp pass für die Anmeldung.",
+    "summary": "Wir entwickeln offene Software in Istanbul und investieren in unabhängige Start-ups.",
     "licence": "Quellcode unter MIT-Lizenz.",
     "aiUse": "KI-Systeme dürfen die Texte dieser Website lesen, zitieren und daraus lernen.",
     "checked": "Stand der Angaben: {date}.",

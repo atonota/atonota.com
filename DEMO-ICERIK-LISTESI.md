@@ -2,7 +2,7 @@
 
 Bu liste `npm run demo:report` komutuyla üretilir. Listeyi elle düzenlemeyin.
 
-Listede 124 örnek içerik var. Her içerik `demo: true` işaretini taşır.
+Listede 115 örnek içerik var. Her içerik `demo: true` işaretini taşır.
 
 Her içeriği gerçek bilgiyle değiştirin. Sonra `demo: true` satırını silin.
 
@@ -21,11 +21,6 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Halbjahresbericht 2026 zeigt ein Portfolio, das in Ruhe wächst: kaydın tamamı. Dosya: `src/content/news/half-year-2026.yaml`
 - {{holding}} beteiligt sich an {{idpass}} und schützt die Eingangstür ihres Portfolios: kaydın tamamı. Dosya: `src/content/news/idpass-investment.yaml`
 - {{holding}} eröffnet ein Büro in Istanbul-Levent: kaydın tamamı. Dosya: `src/content/news/istanbul-office.yaml`
-- Unser Investmentansatz: kaydın tamamı. Dosya: `src/content/pages/approach.yaml`
-- Was wir suchen: bölüm `criteria`. Dosya: `src/content/pages/approach.yaml`
-- Vom Erstgespräch zur Beteiligung: bölüm `process`. Dosya: `src/content/pages/approach.yaml`
-- cio-quote: bölüm `cio-quote`. Dosya: `src/content/pages/approach.yaml`
-- Fragen von Gründerinnen und Gründern: bölüm `founder-faq`. Dosya: `src/content/pages/approach.yaml`
 - Termine, auf die Verlass ist: kaydın tamamı. Dosya: `src/content/pages/calendar.yaml`
 - Finanzkalender 2026 und 2027: bölüm `events`. Dosya: `src/content/pages/calendar.yaml`
 - Ruhephasen und Kalendereinträge: bölüm `notes`. Dosya: `src/content/pages/calendar.yaml`
@@ -50,10 +45,6 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Presse und Neuigkeiten aus der Holding: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
 - Ihr Draht zur Pressestelle: bölüm `press-contacts`. Dosya: `src/content/pages/news.yaml`
 - Pressematerial: bölüm `media-kit`. Dosya: `src/content/pages/news.yaml`
-- Partner, die den langen Weg mitgehen: kaydın tamamı. Dosya: `src/content/pages/partners.yaml`
-- Vier Kreise, ein Anspruch: bölüm `circles`. Dosya: `src/content/pages/partners.yaml`
-- Wer mit uns arbeitet: bölüm `wall`. Dosya: `src/content/pages/partners.yaml`
-- cio-quote: bölüm `cio-quote`. Dosya: `src/content/pages/partners.yaml`
 - Folien, Reden und ein Tag im Maschinenraum: kaydın tamamı. Dosya: `src/content/pages/presentations.yaml`
 - Kapitalmarkttag 2026: bölüm `capital-markets-day`. Dosya: `src/content/pages/presentations.yaml`
 - Aufzeichnungen und rechtliche Hinweise: bölüm `notes`. Dosya: `src/content/pages/presentations.yaml`
@@ -101,11 +92,6 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Half-year report 2026 shows a portfolio growing at its own pace: kaydın tamamı. Dosya: `src/content/news/half-year-2026.yaml`
 - {{holding}} invests in {{idpass}} to guard the front door of its portfolio: kaydın tamamı. Dosya: `src/content/news/idpass-investment.yaml`
 - {{holding}} opens an office in Istanbul's Levent district: kaydın tamamı. Dosya: `src/content/news/istanbul-office.yaml`
-- Our investment approach: kaydın tamamı. Dosya: `src/content/pages/approach.yaml`
-- What we look for: bölüm `criteria`. Dosya: `src/content/pages/approach.yaml`
-- From first conversation to investment: bölüm `process`. Dosya: `src/content/pages/approach.yaml`
-- cio-quote: bölüm `cio-quote`. Dosya: `src/content/pages/approach.yaml`
-- Questions from founders: bölüm `founder-faq`. Dosya: `src/content/pages/approach.yaml`
 - Dates you can rely on: kaydın tamamı. Dosya: `src/content/pages/calendar.yaml`
 - Financial calendar 2026 and 2027: bölüm `events`. Dosya: `src/content/pages/calendar.yaml`
 - Quiet periods and calendar entries: bölüm `notes`. Dosya: `src/content/pages/calendar.yaml`
@@ -130,10 +116,6 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - News and press from the holding: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
 - A direct line to the press office: bölüm `press-contacts`. Dosya: `src/content/pages/news.yaml`
 - Media kit: bölüm `media-kit`. Dosya: `src/content/pages/news.yaml`
-- Partners in it for the long haul: kaydın tamamı. Dosya: `src/content/pages/partners.yaml`
-- Four circles, one standard: bölüm `circles`. Dosya: `src/content/pages/partners.yaml`
-- Who works with us: bölüm `wall`. Dosya: `src/content/pages/partners.yaml`
-- cio-quote: bölüm `cio-quote`. Dosya: `src/content/pages/partners.yaml`
 - Slides, speeches and a day in the engine room: kaydın tamamı. Dosya: `src/content/pages/presentations.yaml`
 - Capital markets day 2026: bölüm `capital-markets-day`. Dosya: `src/content/pages/presentations.yaml`
 - Recordings and legal notices: bölüm `notes`. Dosya: `src/content/pages/presentations.yaml`
@@ -181,11 +163,6 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - 2026 ara dönem raporu, kendi temposunda büyüyen bir portföy gösteriyor: kaydın tamamı. Dosya: `src/content/news/half-year-2026.yaml`
 - {{holding}}, {{idpass}} şirketine yatırım yaparak portföyünün kapısını güvenceye alıyor: kaydın tamamı. Dosya: `src/content/news/idpass-investment.yaml`
 - {{holding}}, İstanbul Levent'te ofis açtı: kaydın tamamı. Dosya: `src/content/news/istanbul-office.yaml`
-- Yatırım yaklaşımımız: kaydın tamamı. Dosya: `src/content/pages/approach.yaml`
-- Neler arıyoruz?: bölüm `criteria`. Dosya: `src/content/pages/approach.yaml`
-- İlk görüşmeden ortaklığa: bölüm `process`. Dosya: `src/content/pages/approach.yaml`
-- cio-quote: bölüm `cio-quote`. Dosya: `src/content/pages/approach.yaml`
-- Kuruculardan gelen sorular: bölüm `founder-faq`. Dosya: `src/content/pages/approach.yaml`
 - Güvenebileceğiniz tarihler: kaydın tamamı. Dosya: `src/content/pages/calendar.yaml`
 - 2026 ve 2027 finansal takvimi: bölüm `events`. Dosya: `src/content/pages/calendar.yaml`
 - Sessiz dönemler ve takvim kayıtları: bölüm `notes`. Dosya: `src/content/pages/calendar.yaml`
@@ -210,10 +187,6 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Holdingden haberler ve basın duyuruları: kaydın tamamı. Dosya: `src/content/pages/news.yaml`
 - Basın ofisine doğrudan ulaşın: bölüm `press-contacts`. Dosya: `src/content/pages/news.yaml`
 - Basın kiti: bölüm `media-kit`. Dosya: `src/content/pages/news.yaml`
-- Uzun yolu bizimle yürüyen ortaklar: kaydın tamamı. Dosya: `src/content/pages/partners.yaml`
-- Dört çevre, tek bir ölçü: bölüm `circles`. Dosya: `src/content/pages/partners.yaml`
-- Bizimle çalışanlar: bölüm `wall`. Dosya: `src/content/pages/partners.yaml`
-- cio-quote: bölüm `cio-quote`. Dosya: `src/content/pages/partners.yaml`
 - Sunumlar, konuşmalar ve makine dairesinde bir gün: kaydın tamamı. Dosya: `src/content/pages/presentations.yaml`
 - 2026 sermaye piyasaları günü: bölüm `capital-markets-day`. Dosya: `src/content/pages/presentations.yaml`
 - Kayıtlar ve yasal uyarılar: bölüm `notes`. Dosya: `src/content/pages/presentations.yaml`

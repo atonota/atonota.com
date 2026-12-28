@@ -16,17 +16,15 @@ translations:
   de-DE:
     status: published
     title: Über {{holding}}
-    summary: "{{company}} ist ein Technologieunternehmen mit Sitz in Istanbul. Es entwickelt die Produkte {{corecore}} und {{idpass}}."
+    summary: "{{company}} ist ein Technologieunternehmen aus Istanbul. Wir entwickeln eigene Software und investieren in unabhängige Unternehmen."
     texts:
       intro:
-        title: Wer wir sind
-        lead: Wir entwickeln offene Software für SaaS-Anwendungen und für die Anmeldung.
+        title: "Wie wir arbeiten"
+        lead: "Zwei Aufgaben begegnen uns in vielen Anwendungen. Wer meldet sich an? Wer darf was tun?"
         md: |
-          {{company}} ist eine Aktiengesellschaft nach türkischem Recht. Der Sitz ist in Istanbul.
+          Mit {{idpass}} und {{corecore}} entwickeln wir dafür wiederverwendbare Software. Unsere [Forschung und Entwicklung](/~page/research) verbindet Identität und Zugriffsrechte. Den [Quellcode](/~page/open_source) veröffentlichen wir auf GitHub.
 
-          Wir entwickeln zwei Produkte. [{{corecore}}](/~portfolio/corecore) ist eine Grundlage für SaaS-Anwendungen mit vielen Mandanten. [{{idpass}}](/~portfolio/idp-pass) ist eine gemeinsame Anmeldung für Anwendungen. Beide Produkte sind in Entwicklung.
-
-          Der Code beider Produkte liegt öffentlich auf GitHub: [{{github}}]({{github}}). Er steht unter der MIT-Lizenz.
+          Lesen Sie, [was uns antreibt](/~page/vision) und [wie wir investieren](/~page/approach).
       company-facts:
         title: Angaben zum Unternehmen
         rows:
@@ -44,7 +42,7 @@ translations:
         cta: "{{corecore}} ansehen"
       card-idpass:
         title: "{{idpass}}"
-        text: Eine gemeinsame Anmeldung für Anwendungen, gebaut auf einer Open-Source-Identitätsschicht.
+        text: Eine gemeinsame Anmeldung für mehrere Anwendungen.
         cta: "{{idpass}} ansehen"
       cta:
         title: Fragen an {{holding}}?
@@ -53,17 +51,15 @@ translations:
   en-GB:
     status: published
     title: About {{holding}}
-    summary: "{{company}} is a technology company based in Istanbul. It builds the products {{corecore}} and {{idpass}}."
+    summary: "{{company}} is a technology company based in Istanbul. We build our own software and invest in independent ventures."
     texts:
       intro:
-        title: Who we are
-        lead: We build open software for SaaS applications and for sign-in.
+        title: "How we work"
+        lead: "Two questions recur across applications. Who is signing in? What are they allowed to do?"
         md: |
-          {{company}} is a joint-stock company under Turkish law. It is based in Istanbul.
+          We build reusable software for both tasks with {{idpass}} and {{corecore}}. Our [research and development](/~page/research) connects identity and access control. We publish the [source code](/~page/open_source) on GitHub.
 
-          We build two products. [{{corecore}}](/~portfolio/corecore) is a foundation for multi-tenant SaaS applications. [{{idpass}}](/~portfolio/idp-pass) is one shared sign-in for applications. Both products are in development.
-
-          The code of both products is public on GitHub: [{{github}}]({{github}}). It is licensed under the MIT licence.
+          Explore [our vision](/~page/vision) and [how we invest](/~page/approach).
       company-facts:
         title: Company details
         rows:
@@ -81,7 +77,7 @@ translations:
         cta: See {{corecore}}
       card-idpass:
         title: "{{idpass}}"
-        text: One shared sign-in for applications, built on an open-source identity layer.
+        text: One account to sign in across applications.
         cta: See {{idpass}}
       cta:
         title: Questions for {{holding}}?
@@ -90,17 +86,15 @@ translations:
   tr-TR:
     status: published
     title: "{{holding}} hakkında"
-    summary: "{{company}}, merkezi İstanbul'da olan bir teknoloji şirketidir. Şirket {{corecore}} ve {{idpass}} ürünlerini geliştirir."
+    summary: "{{company}}, İstanbul merkezli bir teknoloji şirketidir. Kendi yazılım ürünlerimizi geliştiriyor, bağımsız girişimlere de yatırım yapıyoruz."
     texts:
       intro:
-        title: Biz kimiz?
-        lead: SaaS uygulamaları ve giriş için açık yazılım geliştiririz.
+        title: "Nasıl çalışıyoruz?"
+        lead: "Birçok uygulamada karşımıza iki soru çıkıyor. Kim giriş yapıyor? Hangi işlemleri yapabilir?"
         md: |
-          {{company}}, Türk hukukuna göre kurulmuş bir anonim şirkettir. Şirketin merkezi İstanbul'dadır.
+          {{idpass}} ve {{corecore}} ile ekiplerin farklı uygulamalarda kullanabileceği çözümler geliştiriyoruz. [Araştırma ve geliştirme çalışmalarımızda](/~page/research) kimlik ve erişim yetkilerini birlikte ele alıyoruz. [Kaynak kodumuzu](/~page/open_source) GitHub’da yayımlıyoruz.
 
-          İki ürün geliştiririz. [{{corecore}}](/~portfolio/corecore), çok kiracılı SaaS uygulamaları için bir temeldir. [{{idpass}}](/~portfolio/idp-pass), uygulamalar için ortak bir giriş ürünüdür. İki ürün de geliştiriliyor.
-
-          İki ürünün kodu da GitHub'da herkese açıktır: [{{github}}]({{github}}). Kod MIT lisanslıdır.
+          [Vizyonumuzu](/~page/vision) ve [yatırım yaklaşımımızı](/~page/approach) inceleyin.
       company-facts:
         title: Şirket bilgileri
         rows:
@@ -111,14 +105,14 @@ translations:
           - ["Vergi numarası", "{{tax_number}}"]
       products:
         title: Ürünlerimiz
-        text: Her ürün sayfası güncel durumu yazar. Sayfa açık koda da bağlantı verir.
+        text: Ürün sayfalarında güncel durumu ve kaynak kodunu bulabilirsiniz.
       card-corecore:
         title: "{{corecore}}"
-        text: SaaS uygulamaları için ortak temeldir. Her şirketin kendi sitesi ve kendi veritabanı olur.
+        text: İnternet üzerinden kullanılan uygulamalar için altyapı sağlar. Her şirketin kendi sitesi ve kendi veritabanı olur.
         cta: "{{corecore}} sayfasını açın"
       card-idpass:
         title: "{{idpass}}"
-        text: Uygulamalar için ortak bir giriş ürünüdür. Açık kaynaklı bir kimlik katmanı üzerine kuruludur.
+        text: Birden çok uygulamaya aynı hesapla giriş yapmayı sağlar.
         cta: "{{idpass}} sayfasını açın"
       cta:
         title: "{{holding}} için sorunuz mu var?"

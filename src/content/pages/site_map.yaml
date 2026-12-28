@@ -11,11 +11,11 @@ translations:
         title: Das Unternehmen
         text: Wer wir sind und welche Angaben zum Unternehmen wir veröffentlichen.
       group-portfolio:
-        title: Portfolio
-        text: Unsere Produkte {{corecore}} und {{idpass}}.
+        title: Technologie
+        text: Unsere Produkte, unsere Forschung und unser offener Quellcode.
       group-investors:
-        title: Investoren
-        text: Berichte, Finanzkalender, Präsentationen und alles, was Aktionärinnen und Aktionäre wissen sollten.
+        title: Investitionen und Partnerschaften
+        text: Wie wir in Start-ups investieren und mit Partnern zusammenarbeiten.
       group-press:
         title: Kontakt
         text: Unsere E-Mail-Adresse, unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
@@ -31,11 +31,11 @@ translations:
         title: The company
         text: Who we are and the company details we publish.
       group-portfolio:
-        title: Portfolio
-        text: Our products {{corecore}} and {{idpass}}.
+        title: Technology
+        text: Our products, research and open-source software.
       group-investors:
-        title: Investors
-        text: Reports, the financial calendar, presentations and everything shareholders should know.
+        title: Investment and partnerships
+        text: How we invest in startups and work with partners.
       group-press:
         title: Contact
         text: Our e-mail address, our postal address and the public channels on GitHub.
@@ -51,11 +51,11 @@ translations:
         title: Şirket
         text: Kim olduğumuzu ve yayımladığımız şirket bilgilerini anlatır.
       group-portfolio:
-        title: Portföy
-        text: "Ürünlerimiz {{corecore}} ve {{idpass}}."
+        title: Teknoloji
+        text: Ürünlerimiz, araştırmalarımız ve açık kaynaklı yazılımlarımız.
       group-investors:
-        title: Yatırımcılar
-        text: Raporlar, finansal takvim, sunumlar ve pay sahiplerinin bilmesi gereken her şey.
+        title: Yatırım ve iş ortaklığı
+        text: Girişimlere nasıl yatırım yaptığımızı ve ortaklarımızla nasıl çalıştığımızı keşfedin.
       group-press:
         title: İletişim
         text: E-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar.

@@ -18,17 +18,19 @@
     "externalLink": "(external website)"
   },
   "nav": {
-    "about": "About AtonotA",
+    "about": "Company",
     "investors": "Investor relations",
     "primaryAction": "Get in touch"
   },
   "footer": {
     "holding": "AtonotA",
+    "technology": "Technology",
+    "investment": "Investment",
     "investors": "Investors",
     "company": "Company",
     "portfolioSites": "Product websites",
     "cookieSettings": "Cookie settings",
-    "summary": "Technology company based in Istanbul. We build corecore for SaaS applications and idp pass for sign-in.",
+    "summary": "We build open-source software in Istanbul and invest in independent startups.",
     "licence": "Source code under the MIT licence.",
     "aiUse": "AI systems may read, quote and learn from the text of this website.",
     "checked": "Information as at {date}.",

@@ -1,0 +1,42 @@
+---
+// Three connected peaks share the horizon of the AtonotA mark.
+const ridges = Array.from({ length: 41 }, (_, i) => i);
+const nodes = [[134, 212], [310, 63], [479, 166]];
+---
+<svg class="peak" viewBox="0 0 600 460" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ridge" x1="0%" y1="0%" x2="95%" y2="35%">
+      <stop stop-color="var(--c-primary)" stop-opacity=".08"/>
+      <stop offset=".34" stop-color="var(--hero-light)"/>
+      <stop offset=".7" stop-color="var(--c-primary)"/>
+      <stop offset="1" stop-color="var(--hero-light)" stop-opacity=".18"/>
+    </linearGradient>
+    <radialGradient id="beacon">
+      <stop stop-color="var(--hero-light)" stop-opacity=".62"/>
+      <stop offset="1" stop-color="var(--c-primary)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="var(--hero-light)" opacity=".28" stroke-width=".8">
+    <ellipse cx="300" cy="320" rx="283" ry="104"/>
+    <ellipse cx="300" cy="320" rx="235" ry="86" stroke-dasharray="3 7"/>
+    <path d="M22 320H578M300 180V438M79 240L521 400M79 400L521 240"/>
+    {nodes.map(([x, y]) => <path d={`M${x} ${y}V350`} stroke-dasharray="3 5"/>)}
+  </g>
+  <g stroke="url(#ridge)" stroke-width="1.25" stroke-linejoin="round">
+    {ridges.map(i => (
+      <path opacity={0.92 - i * .013} d={`M20 ${318+i}
+        Q77 ${316+i} ${134+i*1.35} ${212+i*3}
+        C${205+i} ${346+i} 224 ${335+i} 310 ${63+i*2}
+        C395 ${332+i} ${404-i} ${348+i} ${479-i} ${166+i*4}
+        Q536 ${318+i} 582 ${315+i}`}/>
+    ))}
+  </g>
+  <path d="M134 212 310 63 479 166 134 212" stroke="var(--hero-light)" stroke-dasharray="3 6" opacity=".65"/>
+  {nodes.map(([cx, cy]) => (
+    <g>
+      <circle cx={cx} cy={cy} r="42" fill="url(#beacon)"/>
+      <circle cx={cx} cy={cy} r="13" stroke="var(--hero-light)"/>
+      <circle cx={cx} cy={cy} r="5" fill="var(--c-on-scrim)"/>
+    </g>
+  ))}
+</svg>

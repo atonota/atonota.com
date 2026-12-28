@@ -2,7 +2,6 @@ id: corecore
 type: portfolio_company
 owner: product-team
 order: 1
-# Real product facts, checked on 26 December 2026 against the public repository and corecore.dev.
 image: portfolio-corecore
 website: "{{corecore_dev}}"
 licence: MIT
@@ -15,36 +14,39 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: Eine offene Grundlage für SaaS-Anwendungen mit vielen Mandanten. Jedes Unternehmen erhält eine eigene Site und eine eigene Datenbank. Der Code ist öffentlich und MIT-lizenziert.
-    tagline: Die gemeinsame Grundlage für SaaS-Anwendungen
-    sector: SaaS-Plattform
-    stage_label: In Entwicklung, Registrierung und Zahlung noch nicht geöffnet
+    summary: "{{holding}} entwickelt {{corecore}} für Teams, die eine Anwendung für mehrere Firmen betreiben. Jede Firma erhält eine eigene Website und Datenbank."
+    tagline: "Eigene Datenbank für jede Firma"
+    sector: "Anwendungsplattform"
     body: |
-      ## Was {{corecore}} ist
+      ## Eine Anwendung für mehrere Firmen
 
-      {{corecore}} ist eine gemeinsame Grundlage für SaaS-Anwendungen. SaaS bedeutet Software als Dienst: Unternehmen nutzen eine Anwendung über das Internet, statt sie selbst zu installieren. Viele Unternehmen arbeiten dabei in derselben Anwendung. Jedes dieser Unternehmen heißt Mandant.
+      Bei Software als Dienst (SaaS) nutzen Firmen eine Anwendung über das Internet. Jede Firma bildet einen eigenen Bereich, einen sogenannten Mandanten. {{corecore}} trennt diese Bereiche bereits bei der Einrichtung.
 
-      Bei {{corecore}} erhält jeder Mandant eine eigene Site und eine eigene Datenbank. Die Daten zweier Unternehmen liegen also nie in derselben Datenbank. {{corecore}} baut auf einem bewährten Open-Source-Anwendungsframework auf.
+      ## Ein Urlaubsantrag in HRMS TR
 
-      ## Was {{corecore}} mitbringt
+      Wir entwickeln HRMS TR für Personalteams in der Türkei. Ein Beispiel für den geplanten Ablauf zeigt die Aufgabenverteilung. Eine Mitarbeiterin meldet sich an und beantragt Urlaub. Die Anwendung leitet den Antrag zur Entscheidung an eine berechtigte Person der Firma weiter.
 
-      - Einrichtung von Mandanten und Trennung ihrer Daten
-      - Mitgliedschaften und Berechtigungen
-      - Anmeldung über OpenID Connect (OIDC), einen offenen Standard
-      - Abonnements und Datensicherung
-      - einen KI-Assistenten, der erst nach der Zustimmung eines Menschen handelt
+      [Anwendungen und geplante Module ansehen](/~page/portfolio)
 
-      ## Wie {{corecore}} und {{idpass}} zusammenarbeiten
+      ## Werkzeuge für Entwicklung und Verwaltung
 
-      {{idpass}} prüft, wer sich anmeldet. {{corecore}} prüft danach, in welchem Unternehmen diese Person Mitglied ist und was sie dort tun darf. Eine Person sieht deshalb nie die Daten eines Unternehmens, dessen Mitglied sie nicht ist.
+      Mit dem Entwicklungspaket (SDK) können Teams ihre Anwendungen an {{corecore}} anbinden. Im Verwaltungsbereich sollen Verantwortliche die Mitglieder und Rechte ihrer Firma verwalten.
 
-      ## Stand
+      ## Was Teams gemeinsam nutzen
 
-      {{corecore}} ist in Entwicklung. Registrierung und Zahlung sind noch nicht geöffnet. Den aktuellen Stand jeder Funktion zeigt [{{corecore_dev}}]({{corecore_dev}}).
+      {{corecore}} bündelt Mitgliedschaften, Berechtigungen, Abonnements und Datensicherung. Ein Assistent mit künstlicher Intelligenz schlägt Aktionen vor. Er führt sie erst nach menschlicher Zustimmung aus.
 
-      ## Offener Code
+      ## Anmeldung und Rechte
 
-      Der Code liegt öffentlich auf GitHub: [{{corecore_repo}}]({{corecore_repo}}). Er steht unter der MIT-Lizenz. Eine Erweiterung für das Hosting-Panel steht unter der AGPL-3.0.
+      [{{idpass}}](/~portfolio/idp-pass) bestätigt die Identität über den offenen Standard OpenID Connect. {{corecore}} prüft danach die Rechte in der jeweiligen Firma. [Ein Beispiel aus der Entwicklung](/~page/research) zeigt, wie das bei einer Einladung funktioniert.
+
+      ## Stand und Dokumentation
+
+      Für {{corecore}} Cloud sind die Betriebsumgebungen noch nicht eingerichtet. Registrierung und Zahlung sind noch geschlossen. [{{corecore_dev}}]({{corecore_dev}}) zeigt den Entwicklungsstand. [{{corecore_app}}]({{corecore_app}}) richtet sich an Unternehmen.
+
+      ## Quellcode
+
+      Der [Hauptcode auf GitHub]({{corecore_repo}}) steht unter der MIT-Lizenz. Für eine Erweiterung des Hosting-Panels gilt AGPL-3.0.
     thesis:
       - title: Eine Datenbank je Unternehmen
         text: Jeder Mandant erhält eine eigene Site und eine eigene Datenbank.
@@ -66,36 +68,39 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: An open foundation for multi-tenant SaaS applications. Every company gets its own site and its own database. The code is public and MIT-licensed.
-    tagline: The shared foundation for SaaS applications
-    sector: SaaS platform
-    stage_label: In development, sign-up and payment not open yet
+    summary: "{{holding}} builds {{corecore}} for teams running one application for many companies. Each company gets its own site and database."
+    tagline: "A separate database for each company"
+    sector: "Application platform"
     body: |
-      ## What {{corecore}} is
+      ## One application for many companies
 
-      {{corecore}} is a shared foundation for SaaS applications. SaaS means software as a service: companies use an application over the internet instead of installing it themselves. Many companies work in the same application. Each of these companies is called a tenant.
+      With software as a service (SaaS), companies use an application over the internet. Each company has a separate workspace, called a tenant. {{corecore}} separates these workspaces from the moment they are created.
 
-      With {{corecore}}, every tenant gets its own site and its own database. The data of two companies is therefore never kept in the same database. {{corecore}} is built on a proven open-source application framework.
+      ## A leave request in HRMS TR
 
-      ## What {{corecore}} brings
+      We are developing HRMS TR for human resources teams in Türkiye. Here is an example of the intended workflow. An employee signs in and requests leave. The application routes the request to someone authorised to review it at that company.
 
-      - setting up tenants and keeping their data apart
-      - memberships and permissions
-      - sign-in through OpenID Connect (OIDC), an open standard
-      - subscriptions and backups
-      - an AI assistant that acts only after a person agrees
+      [Explore applications and planned modules](/~page/portfolio)
 
-      ## How {{corecore}} and {{idpass}} work together
+      ## Development and administration tools
 
-      {{idpass}} checks who is signing in. {{corecore}} then checks which company the person belongs to and what they may do there. A person therefore never sees the data of a company they are not a member of.
+      Teams can use the software development kit (SDK) to connect applications to {{corecore}}. The administration panel is designed to let companies manage their own members and permissions.
 
-      ## Status
+      ## What teams can reuse
 
-      {{corecore}} is in development. Sign-up and payment are not open yet. [{{corecore_dev}}]({{corecore_dev}}) shows the current status of each capability.
+      {{corecore}} brings together memberships, permissions, subscriptions and backups. An artificial intelligence assistant suggests actions and waits for human approval before acting.
 
-      ## Open code
+      ## Sign-in and permissions
 
-      The code is public on GitHub: [{{corecore_repo}}]({{corecore_repo}}). It is licensed under the MIT licence. One extension for the hosting panel is licensed under the AGPL-3.0.
+      [{{idpass}}](/~portfolio/idp-pass) confirms identity through OpenID Connect, an open standard. {{corecore}} then checks permissions in the relevant company. [Our research example](/~page/research) follows an invitation from sign-in to the permission check.
+
+      ## Status and documentation
+
+      We have yet to set up the environments for {{corecore}} Cloud. Sign-up and payment are closed. [{{corecore_dev}}]({{corecore_dev}}) shows development progress. Business users can explore [{{corecore_app}}]({{corecore_app}}).
+
+      ## Source code
+
+      The [main code on GitHub]({{corecore_repo}}) uses the MIT licence. One hosting panel extension uses AGPL-3.0.
     thesis:
       - title: One database per company
         text: Every tenant gets its own site and its own database.
@@ -117,36 +122,39 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: Çok kiracılı SaaS uygulamaları için açık bir temeldir. Her şirketin kendi sitesi ve kendi veritabanı olur. Kod herkese açıktır ve MIT lisanslıdır.
-    tagline: SaaS uygulamaları için ortak temel
-    sector: SaaS platformu
-    stage_label: Geliştiriliyor, kayıt ve ödeme henüz açık değil
+    summary: "{{holding}} olarak {{corecore}} altyapısını tek uygulamayla birçok şirkete hizmet veren ekipler için geliştiriyoruz. Her şirketin ayrı bir sitesi ve veritabanı olur."
+    tagline: "Her şirket için ayrı veritabanı"
+    sector: "Uygulama altyapısı"
     body: |
-      ## {{corecore}} nedir?
+      ## Tek uygulama, birden çok şirket
 
-      {{corecore}}, SaaS uygulamaları için ortak bir temeldir. SaaS, hizmet olarak yazılım demektir. Şirketler uygulamayı kendileri kurmaz. Uygulamayı internet üzerinden kullanır. Aynı uygulamada birçok şirket çalışır. Bu şirketlerin her birine kiracı denir.
+      Hizmet olarak yazılım (SaaS) modelinde şirketler aynı uygulamayı internet üzerinden kullanır. Her şirketin ayrı çalışma alanına kiracı denir. {{corecore}} bu alanları kurulum sırasında ayırır.
 
-      {{corecore}} ile her kiracının kendi sitesi ve kendi veritabanı olur. Bu yüzden iki şirketin verisi hiçbir zaman aynı veritabanında durmaz. {{corecore}}, kendini kanıtlamış açık kaynaklı bir uygulama çatısı üzerine kuruludur.
+      ## HRMS TR ile izin talebi
 
-      ## {{corecore}} neler sunar?
+      HRMS TR uygulamasını Türkiye’deki insan kaynakları ekipleri için geliştiriyoruz. Planladığımız akışta çalışan, hesabına giriş yapar ve izin ister. Uygulama, talebi aynı şirkette izinleri değerlendirme yetkisi olan kişiye iletir.
 
-      - Kiracıların kurulmasını ve verilerinin ayrı tutulmasını sağlar.
-      - Üyelikleri ve izinleri yönetir.
-      - Girişi açık bir standart olan OpenID Connect (OIDC) ile yapar.
-      - Abonelikleri ve yedeklemeyi yönetir.
-      - Bir yapay zekâ yardımcısı sunar. Yardımcı yalnız bir kişi onay verince işlem yapar.
+      [Uygulamaları ve planlanan modülleri inceleyin](/~page/portfolio)
 
-      ## {{corecore}} ve {{idpass}} birlikte nasıl çalışır?
+      ## Geliştirme ve yönetim araçları
 
-      {{idpass}}, giriş yapan kişinin kim olduğunu doğrular. Sonra {{corecore}}, kişinin hangi şirkete üye olduğunu denetler. Kişinin o şirkette neler yapabileceğini de {{corecore}} denetler. Bu yüzden kişi, üyesi olmadığı şirketin verisini hiç görmez.
+      Ekipler, yazılım geliştirme kiti (SDK) ile uygulamalarını {{corecore}} altyapısına bağlayabilir. Yönetim panelini, şirketlerin kendi üyelerini ve erişim izinlerini yönetebilmesi için tasarlıyoruz.
 
-      ## Bugünkü durum
+      ## Ekipler hangi özellikleri kullanabilir?
 
-      {{corecore}} geliştiriliyor. Kayıt ve ödeme henüz açık değil. Her özelliğin güncel durumu [{{corecore_dev}}]({{corecore_dev}}) sitesindedir.
+      {{corecore}} üyelikleri, izinleri, abonelikleri ve yedeklemeyi bir araya getirir. Yapay zekâ yardımcısı yapılacak işlemi önerir. Yalnızca bir kişi onay verirse işlemi gerçekleştirir.
 
-      ## Açık kod
+      ## Giriş ve yetkiler
 
-      Kod GitHub'da herkese açıktır: [{{corecore_repo}}]({{corecore_repo}}). Kod MIT lisanslıdır. Barındırma paneli için yazılan bir eklenti AGPL-3.0 lisanslıdır.
+      [{{idpass}}](/~portfolio/idp-pass), OpenID Connect adlı açık standart üzerinden kimliği doğrular. {{corecore}} ardından ilgili şirketteki yetkileri denetler. [Araştırma ve geliştirme sayfasında](/~page/research) ekip arkadaşı davet etme örneğini inceleyin.
+
+      ## Güncel durum ve belgeler
+
+      {{corecore}} Cloud için çalışma ortamlarını henüz kurmadık. Kayıt ve ödeme henüz açık değil. Geliştirme durumunu [{{corecore_dev}}]({{corecore_dev}}) sitesinden takip edebilirsiniz. Şirketler için hazırladığımız tanıtım [{{corecore_app}}]({{corecore_app}}) sitesinde.
+
+      ## Kaynak kodu
+
+      [GitHub’daki ana kod]({{corecore_repo}}) MIT lisanslıdır. Barındırma paneli eklentilerinden biri AGPL-3.0 lisansını kullanır.
     thesis:
       - title: Her şirkete bir veritabanı
         text: Her kiracının kendi sitesi ve kendi veritabanı olur.
