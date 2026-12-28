@@ -1,0 +1,57 @@
+id: industry_retail
+type: page
+owner: company
+sections:
+  - id: flow
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: review
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Perakende"
+    summary: "İnternetten verilen bir siparişi mağazada teslime kadar izleyin. Raftaki ürün sayısı yetersizse ekibin hangi seçenekleri sunabileceğini inceleyin."
+    texts:
+      flow:
+        title: "Mağazadan teslim"
+        lead: "Teslim saati vermeden önce raftaki miktarı doğrulayın."
+        md: "Mağaza ekibi siparişi stok kaydıyla karşılaştırır. Eksik ürün varsa diğer şubelerin durumunu sorar. Müşteri bir seçenek belirleyince ekip ürünleri ayırır ve teslim yerini bildirir."
+      example:
+        title: "Kurgusal örnek"
+        md: "Müşteri dört sandalye sipariş eder. Mağazada üç sandalye vardır. Müşteri ayrı teslim almak yerine beklemeyi seçer. Başka şubeden son sandalye gelir. Görevli dört sandalyeyi birlikte teslim eder ve siparişi kapatır."
+      review:
+        title: "Ekibiniz için sorular"
+        md: "Stok farkını kim araştırıyor? Ayrılan ürünler ne kadar bekliyor? Müşteri vazgeçerse şubeler arası gönderiyi kim durduruyor?\n\n**İlgili ürün planları**\n\n[E-ticaret](/~products/product-ecommerce)\n\n[Tedarik zinciri](/~products/product-supply-chain)\n\n[Müşteri desteği](/~products/product-help-desk)\n\n[Tüm sektörler](/~page/sectors)"
+  en-GB:
+    status: published
+    title: "Retail"
+    summary: "Follow an online order through to in-store collection. Explore the options staff can offer when the shelf count falls short."
+    texts:
+      flow:
+        title: "Collecting an order in store"
+        lead: "Check the shelf count before offering a collection time."
+        md: "Staff compare the order with stock records. If items are missing, they check other branches. Once the customer chooses an option, staff reserve the items and confirm the collection point."
+      example:
+        title: "Fictional example"
+        md: "A customer orders four chairs. The shop has three. The customer prefers to wait and collect all four together. Another branch sends the final chair. Staff hand over all four and close the order."
+      review:
+        title: "Questions for your team"
+        md: "Who investigates stock discrepancies? How long are items held? Who stops a transfer if the customer cancels?\n\n**Related product plans**\n\n[E-commerce](/~products/product-ecommerce)\n\n[Supply chain](/~products/product-supply-chain)\n\n[Customer support](/~products/product-help-desk)\n\n[All industries](/~page/sectors)"
+  de-DE:
+    status: published
+    title: "Einzelhandel"
+    summary: "Verfolgen Sie eine Onlinebestellung bis zur Abholung im Laden. Welche Möglichkeiten gibt es, wenn der Bestand im Regal zu knapp ist?"
+    texts:
+      flow:
+        title: "Abholung in der Filiale"
+        lead: "Prüfen Sie vor der Terminzusage den Bestand im Regal."
+        md: "Das Team vergleicht Bestellung und Lagerbestand. Bei fehlender Ware fragt es andere Filialen an. Nach der Entscheidung des Kunden reserviert das Team die Ware und bestätigt den Abholort."
+      example:
+        title: "Fiktives Beispiel"
+        md: "Ein Kunde bestellt vier Stühle. Die Filiale hat drei. Er möchte alle zusammen abholen und wartet. Eine andere Filiale liefert den vierten Stuhl. Das Team übergibt alle vier und schließt den Auftrag ab."
+      review:
+        title: "Fragen für Ihr Team"
+        md: "Wer klärt Abweichungen im Bestand? Wie lange gilt eine Reservierung? Wer stoppt bei einer Stornierung den Transport?\n\n**Passende Produktpläne**\n\n[Onlinehandel](/~products/product-ecommerce)\n\n[Lieferkette](/~products/product-supply-chain)\n\n[Kundenservice](/~products/product-help-desk)\n\n[Alle Branchen](/~page/sectors)"

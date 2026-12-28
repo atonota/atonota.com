@@ -5,7 +5,7 @@ translations:
   tr-TR:
     status: published
     title: "Basın ve marka"
-    summary: "Haberlerinizde kullanabileceğiniz şirket tanıtımını ve {{holding}} logosunu burada bulabilirsiniz."
+    summary: "Haberlerinizde kullanabileceğiniz şirket tanıtımını ve {{holding}} logosunu burada bulabilirsiniz. Örneğin bir ürün haberinin sonunda kısa tanıtıma yer verebilirsiniz. Baskıda boyutu değişse de net kalan SVG dosyasını, sunumlarda PNG dosyasını kullanabilirsiniz."
     texts:
       content:
         title: "Kısa şirket tanıtımı"

@@ -1,0 +1,57 @@
+id: industry_health
+type: page
+owner: company
+sections:
+  - id: flow
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: review
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Sağlık"
+    summary: "Bir klinikte oda değişikliğinin randevu takvimini nasıl etkilediğini inceleyin. Görev dağılımını ve bildirim adımlarını planlayın."
+    texts:
+      flow:
+        title: "Oda değişikliğinde randevu takvimi"
+        lead: "Bir oda kapanınca önce o odadaki randevuları belirleyin."
+        md: "Danışma ekibi boş odaları ve görev çizelgesini karşılaştırır. Uygun oda yoksa ekip yeni saat önerir. Hasta onay verince görevli takvimi günceller."
+      example:
+        title: "Kurgusal örnek"
+        md: "Klinikte ikinci oda öğleden sonra bakıma alınır. Görevli üç randevudan ikisini aynı saatte başka odaya taşır. Üçüncü hasta ertesi sabahı seçer. Görevli yeni saati teyit eder ve eski kaydı kapatır."
+      review:
+        title: "Ekibiniz için sorular"
+        md: "Oda takvimini kim değiştirebilir? Danışma ekibinin hangi bilgilere ihtiyacı var? Yanıt gelmeyen talepleri kim takip eder?\n\n**İlgili ürün planları**\n\n[Klinik yönetimi](/~products/product-clinic-management)\n\n[Çalışma planlaması](/~products/product-workforce-management)\n\n[Tüm sektörler](/~page/sectors)"
+  en-GB:
+    status: published
+    title: "Healthcare"
+    summary: "See how a room closure affects a clinic’s appointment diary. Plan who checks availability and who confirms changes with patients."
+    texts:
+      flow:
+        title: "Moving appointments between rooms"
+        lead: "Start by identifying bookings in the room that will close."
+        md: "Reception compares free rooms with the staff rota. If no room is available, reception offers another time. Staff update the diary once the patient agrees."
+      example:
+        title: "Fictional example"
+        md: "Room two closes for maintenance in the afternoon. Reception moves two of three bookings without changing the time. The third patient chooses the following morning. Reception confirms the new time and closes the old booking."
+      review:
+        title: "Questions for your team"
+        md: "Who can change room bookings? What information does reception need? Who follows up on unanswered requests?\n\n**Related product plans**\n\n[Clinic management](/~products/product-clinic-management)\n\n[Workforce management](/~products/product-workforce-management)\n\n[All industries](/~page/sectors)"
+  de-DE:
+    status: published
+    title: "Gesundheit"
+    summary: "Wie wirkt sich eine Raumsperrung auf den Terminkalender einer Praxis aus? Planen Sie die Aufgaben und die Benachrichtigung der Betroffenen."
+    texts:
+      flow:
+        title: "Termine in andere Räume verlegen"
+        lead: "Ermitteln Sie zuerst die Termine im gesperrten Raum."
+        md: "Der Empfang gleicht freie Räume mit dem Dienstplan ab. Fehlt ein Raum, schlägt das Team eine andere Uhrzeit vor. Nach der Zusage ändert es den Kalender."
+      example:
+        title: "Fiktives Beispiel"
+        md: "Raum zwei bleibt nachmittags wegen Wartungsarbeiten geschlossen. Der Empfang verlegt zwei von drei Terminen ohne Zeitänderung. Die dritte Patientin wählt den nächsten Morgen. Der Empfang bestätigt den neuen Termin und storniert den alten."
+      review:
+        title: "Fragen für Ihr Team"
+        md: "Wer darf Räume umbuchen? Welche Angaben braucht der Empfang? Wer fragt bei ausbleibender Antwort nach?\n\n**Passende Produktpläne**\n\n[Praxisverwaltung](/~products/product-clinic-management)\n\n[Personaleinsatzplanung](/~products/product-workforce-management)\n\n[Alle Branchen](/~page/sectors)"

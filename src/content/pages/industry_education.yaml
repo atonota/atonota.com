@@ -1,0 +1,57 @@
+id: industry_education
+type: page
+owner: company
+sections:
+  - id: flow
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: review
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Eğitim"
+    summary: "Bir kursun bekleme listesinden boş yerlere nasıl kayıt aldığını inceleyin. Katılım teyidi ve grup dağılımı için soruları değerlendirin."
+    texts:
+      flow:
+        title: "Boşalan kurs kontenjanı"
+        lead: "Kesin kayıtlarla yanıt bekleyen davetleri ayrı sayın."
+        md: "Koordinatör boş yer açılınca sıradaki kişiye ders saatini ve yanıt süresini bildirir. Kişi kabul ederse eğitmenin listesini günceller. Reddederse sıradaki kişiye ulaşır."
+      example:
+        title: "Kurgusal örnek"
+        md: "On iki kişilik seramik kursundan iki kişi ayrılır. İlk aday daveti kabul eder. İkinci aday yalnız akşamları gelebilir. Koordinatör onu akşam listesine alır. Üçüncü aday gündüz grubunu tamamlar."
+      review:
+        title: "Ekibiniz için sorular"
+        md: "Sıralamayı hangi ölçüt belirliyor? Davet ne kadar geçerli? Grup değiştiğinde eğitmeni kim bilgilendiriyor?\n\n**İlgili ürün planları**\n\n[Eğitim](/~products/product-education)\n\n[Anketler](/~products/product-surveys)\n\n[Tüm sektörler](/~page/sectors)"
+  en-GB:
+    status: published
+    title: "Education"
+    summary: "Follow a course coordinator filling vacant places from a waiting list. Review how to handle replies and changes between groups."
+    texts:
+      flow:
+        title: "Filling a vacant place"
+        lead: "Count confirmed places separately from invitations awaiting a reply."
+        md: "The coordinator sends the next person the class time and reply deadline. An acceptance updates the tutor’s register. A refusal prompts another invitation."
+      example:
+        title: "Fictional example"
+        md: "Two learners leave a pottery class of twelve. The first candidate accepts. The second can only attend evenings and joins the evening waiting list. A third candidate fills the daytime group."
+      review:
+        title: "Questions for your team"
+        md: "How do you order the waiting list? When does an offer expire? Who tells the tutor about group changes?\n\n**Related product plans**\n\n[Education](/~products/product-education)\n\n[Surveys](/~products/product-surveys)\n\n[All industries](/~page/sectors)"
+  de-DE:
+    status: published
+    title: "Bildung"
+    summary: "Wie vergibt eine Kursleitung freie Plätze über die Warteliste? Prüfen Sie den Ablauf bei Zusagen und beim Wechsel zwischen Gruppen."
+    texts:
+      flow:
+        title: "Freie Kursplätze vergeben"
+        lead: "Zählen Sie feste Zusagen und offene Einladungen getrennt."
+        md: "Die Kursleitung nennt der nächsten Person Unterrichtszeit und Antwortfrist. Bei Zusage aktualisiert sie die Kursliste. Bei Absage lädt sie eine weitere Person ein."
+      example:
+        title: "Fiktives Beispiel"
+        md: "Zwei Personen verlassen einen Töpferkurs mit zwölf Plätzen. Die erste eingeladene Person sagt zu. Die zweite wechselt auf die Warteliste des Abendkurses. Die dritte nimmt den letzten freien Platz im Tageskurs an."
+      review:
+        title: "Fragen für Ihr Team"
+        md: "Was bestimmt die Reihenfolge? Wann verfällt ein Angebot? Wer informiert die Lehrkraft über Gruppenwechsel?\n\n**Passende Produktpläne**\n\n[Bildung](/~products/product-education)\n\n[Umfragen](/~products/product-surveys)\n\n[Alle Branchen](/~page/sectors)"

@@ -1,0 +1,57 @@
+id: industry_construction
+type: page
+owner: company
+sections:
+  - id: flow
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: review
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "İnşaat"
+    summary: "Bir çizim değişikliğini tasarımdan atölyeye kadar izleyin. Hangi sürümün üretim için onaylandığını ekibinizle nasıl doğrulayacağınızı inceleyin."
+    texts:
+      flow:
+        title: "Çizim değişikliğinin onayı"
+        lead: "Yeni çizime bir sürüm numarası verin."
+        md: "Proje sorumlusu değişen ölçüleri ve etkilenen parçaları listeler. Atölye bekleyen işleri belirtir. Onaydan sonra sorumlu eski sürümü arşivler ve yeni çizimin teslimini doğrular."
+      example:
+        title: "Kurgusal örnek"
+        md: "Bir otel projesinde iki kapının genişliği değişir. Atölyede bir kasa kesilmiştir. Usta bu kasayı incelemeye ayırır. Proje sorumlusu yeni çizimi onaylar. Usta ikinci kasa için güncel sürümü teslim aldığını bildirir."
+      review:
+        title: "Ekibiniz için sorular"
+        md: "Hangi değişiklik üretimi durdurur? Eski basılı kopyaları kim toplar? Daha önce kesilen parçaları kim değerlendirir?\n\n**İlgili ürün planları**\n\n[İnşaat projeleri](/~products/product-construction)\n\n[Ortak belgeler](/~products/product-shared-documents)\n\n[Tüm sektörler](/~page/sectors)"
+  en-GB:
+    status: published
+    title: "Construction"
+    summary: "Trace a drawing revision from design to workshop. Identify who approves the new dimensions and how the workshop confirms receipt."
+    texts:
+      flow:
+        title: "Approving a revised drawing"
+        lead: "Give the revised drawing a version number."
+        md: "The project lead lists changed dimensions and affected parts. The workshop identifies outstanding jobs. After approval, the lead archives the old drawing and checks delivery of the revision."
+      example:
+        title: "Fictional example"
+        md: "Two door widths change on a hotel project. The workshop has already cut one frame. The supervisor sets it aside for review. The lead approves the revision. The supervisor confirms receipt for the second frame."
+      review:
+        title: "Questions for your team"
+        md: "Which changes pause production? Who collects old printouts? Who reviews parts already cut?\n\n**Related product plans**\n\n[Construction projects](/~products/product-construction)\n\n[Shared documents](/~products/product-shared-documents)\n\n[All industries](/~page/sectors)"
+  de-DE:
+    status: published
+    title: "Bauwirtschaft"
+    summary: "Verfolgen Sie einen geänderten Plan vom Entwurf bis zur Werkstatt. Klären Sie, wer Maße freigibt und den Empfang bestätigt."
+    texts:
+      flow:
+        title: "Geänderte Zeichnung freigeben"
+        lead: "Geben Sie der Zeichnung eine neue Versionsnummer."
+        md: "Die Projektleitung listet neue Maße und betroffene Teile auf. Die Werkstatt meldet offene Aufträge. Nach Freigabe archiviert die Projektleitung die alte Fassung und prüft den Empfang."
+      example:
+        title: "Fiktives Beispiel"
+        md: "In einem Hotelprojekt ändern sich zwei Türbreiten. Eine Zarge ist bereits zugeschnitten. Der Meister legt sie zur Prüfung beiseite. Die Projektleitung gibt die Änderung frei. Der Meister bestätigt den Empfang der Zeichnung für die zweite Zarge."
+      review:
+        title: "Fragen für Ihr Team"
+        md: "Welche Änderungen stoppen die Fertigung? Wer sammelt alte Ausdrucke ein? Wer prüft bereits zugeschnittene Teile?\n\n**Passende Produktpläne**\n\n[Bauprojekte](/~products/product-construction)\n\n[Gemeinsame Dokumente](/~products/product-shared-documents)\n\n[Alle Branchen](/~page/sectors)"

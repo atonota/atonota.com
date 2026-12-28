@@ -1,0 +1,57 @@
+id: industry_logistics
+type: page
+owner: company
+sections:
+  - id: flow
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: review
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Lojistik"
+    summary: "Kısmi teslimatta eksik kolinin depodan alıcıya kadar nasıl izlenebileceğini inceleyin. Teslim kaydını kapatma koşullarını belirleyin."
+    texts:
+      flow:
+        title: "Eksik koli takibi"
+        lead: "Sevk listesindeki koli numaralarını teslim kaydıyla karşılaştırın."
+        md: "Alıcı teslim aldığı kolileri işaretler. Sevkiyat ekibi eksik kolinin son görüldüğü noktayı araştırır. Depo koliyi bulduğunda ekip yeni teslim saatini alıcıyla teyit eder."
+      example:
+        title: "Kurgusal örnek"
+        md: "Sekiz kolilik gönderiden yedisi mağazaya ulaşır. Dağıtım merkezi sekizinci koliyi farklı bir araç için ayrılan alanda bulur. Ekip koliyi ertesi gün gönderir. Mağaza son koliyi doğrulayınca görevli teslim kaydını kapatır."
+      review:
+        title: "Ekibiniz için sorular"
+        md: "Eksik koliyi kim araştırıyor? Alıcı yeni saati kabul etmezse hangi seçenekler var? Teslimi kapatmak için hangi belge gerekiyor?\n\n**İlgili ürün planları**\n\n[Tedarik zinciri](/~products/product-supply-chain)\n\n[Elektronik veri alışverişi](/~products/product-edi)\n\n[Müşteri desteği](/~products/product-help-desk)\n\n[Tüm sektörler](/~page/sectors)"
+  en-GB:
+    status: published
+    title: "Logistics"
+    summary: "Trace a missing parcel from depot to recipient after a partial delivery. Decide what evidence your team needs to close the delivery record."
+    texts:
+      flow:
+        title: "Tracing a missing parcel"
+        lead: "Compare parcel numbers on the dispatch list with the delivery record."
+        md: "The recipient marks parcels received. Dispatch staff trace the missing parcel to its last known location. Once the depot finds it, the team agrees a new delivery time with the recipient."
+      example:
+        title: "Fictional example"
+        md: "Seven of eight parcels reach a shop. The depot locates the eighth in the loading area for a different van. Staff send it the next day. The shop confirms receipt and dispatch closes the delivery record."
+      review:
+        title: "Questions for your team"
+        md: "Who investigates missing parcels? What if the recipient declines the new time? Which document is needed to close the delivery?\n\n**Related product plans**\n\n[Supply chain](/~products/product-supply-chain)\n\n[Electronic data interchange](/~products/product-edi)\n\n[Customer support](/~products/product-help-desk)\n\n[All industries](/~page/sectors)"
+  de-DE:
+    status: published
+    title: "Logistik"
+    summary: "Verfolgen Sie ein fehlendes Paket vom Depot bis zum Empfang. Klären Sie, welcher Nachweis zum Abschluss einer Teillieferung nötig ist."
+    texts:
+      flow:
+        title: "Ein fehlendes Paket suchen"
+        lead: "Vergleichen Sie die Paketnummern auf Versandliste und Empfangsbeleg."
+        md: "Der Empfänger markiert die erhaltenen Pakete. Der Versand ermittelt den letzten bekannten Standort des fehlenden Pakets. Sobald das Depot es findet, vereinbart das Team einen neuen Liefertermin."
+      example:
+        title: "Fiktives Beispiel"
+        md: "Sieben von acht Paketen erreichen ein Geschäft. Das Depot findet das achte im Ladebereich eines anderen Fahrzeugs. Das Team verschickt es am Folgetag. Das Geschäft bestätigt den Empfang und der Versand schließt den Vorgang ab."
+      review:
+        title: "Fragen für Ihr Team"
+        md: "Wer sucht fehlende Pakete? Was passiert, wenn der Empfänger den Termin ablehnt? Welcher Beleg schließt den Vorgang ab?\n\n**Passende Produktpläne**\n\n[Lieferkette](/~products/product-supply-chain)\n\n[Elektronischer Datenaustausch](/~products/product-edi)\n\n[Kundenservice](/~products/product-help-desk)\n\n[Alle Branchen](/~page/sectors)"
