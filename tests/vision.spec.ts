@@ -13,7 +13,7 @@ for (const [locale, home, path] of [['tr-TR','tr','urun-vizyonu'], ['en-GB','en-
     }
     await links.nth(5).click();
     await expect(page.locator('h2#data')).toBeInViewport();
-    await expect(page.locator('.topics li')).toHaveText(groups.flatMap(g => g.items.map(i => i[locale])));
+    await expect(page.locator('.topics li > span')).toHaveText(groups.flatMap(g => g.items.map(i => i[locale])));
     for (const group of groups) {
       await expect(page.locator('h2#' + group.id)).toContainText(group.title[locale]);
     }

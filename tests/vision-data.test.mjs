@@ -14,3 +14,12 @@ test('the eight fields cover all 73 distinct product areas in every locale', () 
     assert.equal(new Set(labels).size, 73);
   }
 });
+
+test('abbreviated topic titles retain their labels and include plain-language explanations', () => {
+  const groups = JSON.parse(readFileSync('src/data/product-vision.json', 'utf8'));
+  const items = groups.flatMap(group => group.items);
+  for (const term of ['CRM', 'ERP', 'HCM', 'MLOps', 'VoIP', 'SEO', 'PaaS', 'SaaS', 'CAD']) {
+    const item = items.find(row => row['tr-TR'].includes(term));
+    for (const locale of LOCALE_CODES) assert.ok(item.description?.[locale]?.trim(), term + ' ' + locale);
+  }
+});

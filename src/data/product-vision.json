@@ -10,7 +10,12 @@
       {
         "tr-TR": "CRM",
         "en-GB": "CRM",
-        "de-DE": "CRM"
+        "de-DE": "CRM",
+        "description": {
+          "tr-TR": "Müşteri ilişkilerini, görüşmeleri ve satış fırsatlarını yönetme.",
+          "en-GB": "Manage customer relationships, conversations and sales opportunities.",
+          "de-DE": "Kundenbeziehungen, Gespräche und Verkaufschancen verwalten."
+        }
       },
       {
         "tr-TR": "Satış Zekâsı",
@@ -60,7 +65,12 @@
       {
         "tr-TR": "SEO ve Yerel SEO",
         "en-GB": "SEO and local SEO",
-        "de-DE": "Suchmaschinenoptimierung und lokale SEO"
+        "de-DE": "Suchmaschinenoptimierung und lokale SEO",
+        "description": {
+          "tr-TR": "Arama motorlarında ve yerel aramalarda bulunmayı kolaylaştırma.",
+          "en-GB": "Make a business easier to find in search engines and local results.",
+          "de-DE": "Unternehmen in Suchmaschinen und lokalen Ergebnissen leichter auffindbar machen."
+        }
       },
       {
         "tr-TR": "Hesap Tabanlı Pazarlama ve Satış Ortaklığı",
@@ -110,7 +120,12 @@
       {
         "tr-TR": "ERP",
         "en-GB": "ERP",
-        "de-DE": "ERP"
+        "de-DE": "ERP",
+        "description": {
+          "tr-TR": "Kurumsal kaynak planlamasıyla finans, stok ve üretimi birlikte yönetme.",
+          "en-GB": "Use enterprise resource planning to connect finance, stock and production.",
+          "de-DE": "Finanzen, Lager und Produktion durch gemeinsame Ressourcenplanung verbinden."
+        }
       },
       {
         "tr-TR": "Muhasebe ve Finans",
@@ -175,7 +190,12 @@
       {
         "tr-TR": "Çekirdek İK ve HCM",
         "en-GB": "Core HR and human capital management (HCM)",
-        "de-DE": "Personalverwaltung und Human Capital Management (HCM)"
+        "de-DE": "Personalverwaltung und Human Capital Management (HCM)",
+        "description": {
+          "tr-TR": "İnsan kaynaklarını, çalışan kayıtlarını ve yetenek gelişimini yönetme.",
+          "en-GB": "Manage employee records and development through human capital management.",
+          "de-DE": "Personaldaten und die Entwicklung von Mitarbeitenden gemeinsam verwalten."
+        }
       },
       {
         "tr-TR": "Bordro ve Küresel Bordro",
@@ -245,7 +265,12 @@
       {
         "tr-TR": "VoIP ve Kurumsal Telefon",
         "en-GB": "VoIP and business telephony",
-        "de-DE": "VoIP und Unternehmenstelefonie"
+        "de-DE": "VoIP und Unternehmenstelefonie",
+        "description": {
+          "tr-TR": "İnternet üzerinden telefon görüşmeleri yapma ve çağrıları yönlendirme.",
+          "en-GB": "Make and route phone calls over the internet.",
+          "de-DE": "Telefonate über das Internet führen und weiterleiten."
+        }
       },
       {
         "tr-TR": "Ofis Yönetimi ve Çalışan İntraneti",
@@ -350,7 +375,12 @@
       {
         "tr-TR": "MLOps ve Vektör Veritabanları",
         "en-GB": "MLOps and vector databases",
-        "de-DE": "MLOps und Vektordatenbanken"
+        "de-DE": "MLOps und Vektordatenbanken",
+        "description": {
+          "tr-TR": "Makine öğrenimi modellerini kullanıma alma, izleme ve benzer verileri arama.",
+          "en-GB": "Deploy and monitor machine learning models and search for similar data.",
+          "de-DE": "Modelle für maschinelles Lernen bereitstellen, überwachen und ähnliche Daten finden."
+        }
       },
       {
         "tr-TR": "İş Akışı Otomasyonu",
@@ -390,7 +420,12 @@
       {
         "tr-TR": "Barındırma (Hosting) ve PaaS",
         "en-GB": "Hosting and platform as a service (PaaS)",
-        "de-DE": "Hosting und Platform as a Service (PaaS)"
+        "de-DE": "Hosting und Platform as a Service (PaaS)",
+        "description": {
+          "tr-TR": "Sunucu yönetmeden yazılım geliştirip çalıştırabileceğiniz bir bulut platformu.",
+          "en-GB": "A cloud platform for building and running software without managing servers.",
+          "de-DE": "Eine Cloud-Plattform, auf der Teams Anwendungen ohne eigene Serververwaltung entwickeln und betreiben."
+        }
       },
       {
         "tr-TR": "İlişkisel Veritabanları",
@@ -405,7 +440,12 @@
       {
         "tr-TR": "SaaS Yedekleme ve Kurtarma",
         "en-GB": "SaaS backup and recovery",
-        "de-DE": "SaaS-Datensicherung und Wiederherstellung"
+        "de-DE": "SaaS-Datensicherung und Wiederherstellung",
+        "description": {
+          "tr-TR": "İnternet üzerinden kullanılan uygulamaların verilerini yedekleme ve geri yükleme.",
+          "en-GB": "Back up and restore data from applications delivered over the internet.",
+          "de-DE": "Daten aus online genutzten Anwendungen sichern und wiederherstellen."
+        }
       }
     ]
   },
@@ -435,7 +475,12 @@
       {
         "tr-TR": "İnşaat Proje Yönetimi, CAD, BIM ve CAM",
         "en-GB": "Construction project management, CAD, BIM and CAM",
-        "de-DE": "Bauprojektmanagement, CAD, BIM und CAM"
+        "de-DE": "Bauprojektmanagement, CAD, BIM und CAM",
+        "description": {
+          "tr-TR": "Bilgisayar destekli tasarım, yapı bilgi modellemesi ve bilgisayar destekli üretim.",
+          "en-GB": "Computer-aided design, building information modelling and computer-aided manufacturing.",
+          "de-DE": "Rechnergestütztes Entwerfen, digitale Gebäudemodellierung und rechnergestützte Fertigung."
+        }
       },
       {
         "tr-TR": "Kâr Amacı Gütmeyen Kuruluşlar",

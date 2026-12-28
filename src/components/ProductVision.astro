@@ -37,7 +37,10 @@ const starts = areas.map((_, i) => areas.slice(0, i).reduce((n, area) => n + are
         <p class="section-lead">{texts[area.id].text}</p>
       </div>
       <ol class="topics" start={starts[i]}>
-        {area.items.map(item => <li>{item[locale]}</li>)}
+        {area.items.map(item => <li>
+          <span>{item[locale]}</span>
+          {'description' in item && item.description && <p>{item.description[locale]}</p>}
+        </li>)}
       </ol>
       <a class="more" href="#areas">{texts.index.back}<Icon name="arrow-up" /></a>
     </div>
@@ -77,9 +80,14 @@ const starts = areas.map((_, i) => areas.slice(0, i).reduce((n, area) => n + are
 
   .topics li {
     padding-block: var(--sp-4);
-    margin-inline-start: 4ch;
+    margin-inline-start: var(--topic-number-space);
     padding-inline-start: var(--sp-2);
     border-block-start: var(--line-w) solid var(--c-line);
+  }
+
+  .topics p {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--fs-body);
   }
 
   .topics li::marker {
