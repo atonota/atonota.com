@@ -2,7 +2,7 @@
 // Measured in real screenshots, because a style on the element says nothing about what covers it.
 import { expect, test, type Page } from '@playwright/test';
 import sharp from 'sharp';
-import { blockTrackers, open, openFresh, pathOf } from './helpers';
+import { blockTrackers, focusIndicatorProblem, open, openFresh, pathOf, tabKeys } from './helpers';
 
 const HOME = 'tr';
 const CONTACT = pathOf('pages', 'contact', 'tr-TR');
@@ -106,4 +106,32 @@ for (const [width, height] of SIZES) {
       expect(await top()).toBe(on);
     });
   }
+}
+
+// A visitor who walks the whole page with Tab meets the banner at the end of the document. The main content is out of
+// view there, so its bar could not be seen: the focus goes to the button that reopens the banner.
+for (const [width, height] of [[320, 640], [640, 320], [1280, 800]] as const) {
+  test(`end of the page, ${width} x ${height}: a decision by keyboard keeps a visible focus on the screen`, async ({ page, browserName }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openFresh(page, HOME);
+    await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
+    const reject = page.locator('#consent [data-consent-action="reject"]');
+    for (let i = 0; i < 90 && !(await reject.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press(tabKeys(browserName).next);
+    await expect(reject).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#consent')).toBeHidden();
+    await page.waitForTimeout(300);
+    const button = page.locator('button[data-consent-open]');
+    await expect(button).toBeFocused();
+    await expect(button).toBeInViewport({ ratio: 1 });
+    expect(await focusIndicatorProblem(page)).toBe('');
+    const withFocus = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer();
+    await button.evaluate((e: HTMLElement) => e.blur());
+    await page.waitForTimeout(200);
+    const without = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer();
+    let changed = 0;
+    for (let i = 0; i < withFocus.length; i += 3) if (Math.abs(withFocus[i] - without[i]) + Math.abs(withFocus[i + 1] - without[i + 1]) + Math.abs(withFocus[i + 2] - without[i + 2]) > 60) changed++;
+    expect(changed, 'pixels of the mark').toBeGreaterThan(100);
+  });
 }

@@ -41,6 +41,8 @@
 //   there. Otherwise the focus goes to the main content, unless the visitor is already somewhere on the
 //   page. The page stays where it is: without preventScroll the focus would drag it to the end or the
 //   start.
+//   By keyboard at the end of the page ("end") the main content and its focus bar are out of view: the
+//   footer button gets the focus and is scrolled into view if it has to be.
 // - Escape: Escape closes the settings panel only; the decision itself stays with the visitor. It
 //   listens on the document: Safari does not focus a button on click, so focus may be outside the
 //   banner.
@@ -300,10 +302,12 @@ const policy = ctx.page('cookies');
       press = last;
       var at = document.activeElement;
       var back = fromFooter || !at || at === document.body || box.contains(at);
-      home = (fromFooter && opener) || document.getElementById('main');
-      fromFooter = false;
+      var main = document.getElementById('main');
       hide();
-      if (back) home.focus({ preventScroll: true });
+      var end = !fromFooter && d.hasAttribute('data-kbd') && main.getBoundingClientRect().bottom < 100;
+      home = ((fromFooter || end) && opener) || main;
+      fromFooter = false;
+      if (back) home.focus({ preventScroll: !end });
     };
     btn('accept').addEventListener('click', function () { save(true, true); });
     btn('reject').addEventListener('click', function () { save(false, false); });
