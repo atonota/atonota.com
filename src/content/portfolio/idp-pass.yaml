@@ -14,30 +14,29 @@ translations:
     status: published
     title: idp pass
     slug: idp-pass
-    summary: Eine gemeinsame Anmeldung für Anwendungen, gebaut auf einer Open-Source-Identitätsschicht. Der Code ist öffentlich und MIT-lizenziert.
-    tagline: Anmelden heißt noch nicht, alles tun zu dürfen
-    sector: Anmeldung und Identität
-    stage_label: In Entwicklung
+    summary: "{{holding}} entwickelt {{idpass}} für Teams, die mehrere Anwendungen über ein gemeinsames Konto verbinden möchten. Jede Anwendung verwaltet ihre eigenen Berechtigungen."
+    tagline: "Ein Konto für mehrere Anwendungen"
+    sector: "Anmeldung und Identität"
     body: |
-      ## Was {{idpass}} ist
+      ## Was übernimmt {{idpass}}?
 
-      {{idpass}} ist eine gemeinsame Anmeldung für Anwendungen. Das Produkt baut auf einer Open-Source-Identitätsschicht auf. Zum Umfang gehören die Anmeldung, die Registrierung und die Wiederherstellung eines Kontos. Dazu kommen eine zusätzliche Bestätigung für Administratoren und die Abmeldung.
+      Zum Projekt gehören Registrierung, Anmeldung, Kontowiederherstellung und Abmeldung. Für Administratoren ist ein zusätzlicher Bestätigungsschritt vorgesehen.
 
-      ## Anmelden ist noch keine Erlaubnis
+      ## Wie verbinden sich Anwendungen?
 
-      Die Anmeldung beweist nur, wer jemand ist. Ob diese Person eine bestimmte Aktion ausführen darf, entscheidet die Anwendung getrennt davon. In {{corecore}} prüft zum Beispiel {{corecore}} die Mitgliedschaft und die Berechtigungen.
+      Die Anwendung leitet zur Anmeldung bei {{idpass}} weiter. Über den offenen Standard OpenID Connect erhält sie die bestätigte Identität. So muss sie das Passwort nicht selbst abfragen.
 
-      ## So verbinden sich Anwendungen
+      ## Wer darf Mitglieder einladen?
 
-      Anwendungen verbinden sich über OpenID Connect (OIDC), einen offenen Standard. Eine Anwendung braucht dann kein eigenes Passwortfeld und keine eigene Benutzertabelle.
+      In [{{corecore}}](/~portfolio/corecore) prüft die Anwendung nach der Anmeldung die Mitgliedschaft und die Berechtigungen. Eine Person kann sich also anmelden, ohne andere einladen zu dürfen. [Den Ablauf ansehen](/~page/research).
 
-      ## Stand
+      ## Entwicklungsstand
 
-      {{idpass}} ist in Entwicklung. Den aktuellen Stand zeigt [{{idpass_url}}]({{idpass_url}}).
+      {{idpass}} ist noch nicht für den produktiven Einsatz verfügbar. Auf [{{idpass_url}}]({{idpass_url}}) finden Sie den aktuellen Stand und die Dokumentation.
 
-      ## Offener Code
+      ## Quellcode
 
-      Der Code liegt öffentlich auf GitHub: [{{idpass_repo}}]({{idpass_repo}}). Er steht unter der MIT-Lizenz.
+      Der [Quellcode auf GitHub]({{idpass_repo}}) steht unter der MIT-Lizenz. Für Sicherheitslücken nutzen Sie bitte unseren [vertraulichen Meldeweg](/~page/trust).
     thesis:
       - title: Anmeldung und Erlaubnis getrennt
         text: "{{idpass}} prüft, wer jemand ist. Die Anwendung prüft, was diese Person tun darf."
@@ -56,30 +55,29 @@ translations:
     status: published
     title: idp pass
     slug: idp-pass
-    summary: One shared sign-in for applications, built on an open-source identity layer. The code is public and MIT-licensed.
-    tagline: Signing in does not mean being allowed to do everything
-    sector: Sign-in and identity
-    stage_label: In development
+    summary: "{{holding}} builds {{idpass}} for teams that want one account across multiple applications. Each application manages its own permissions."
+    tagline: "One account across applications"
+    sector: "Sign-in and identity"
     body: |
-      ## What {{idpass}} is
+      ## What does {{idpass}} handle?
 
-      {{idpass}} is one shared sign-in for applications. It is built on an open-source identity layer. Its scope covers sign-in, registration and account recovery. It also covers an extra confirmation step for administrators and signing out.
+      The project covers registration, sign-in, account recovery and sign-out. It includes an extra verification step for administrators.
 
-      ## Signing in is not permission
+      ## How do applications connect?
 
-      Signing in only proves who someone is. Whether that person may carry out a given action is decided separately by the application. In {{corecore}}, for example, {{corecore}} checks the membership and the permissions.
+      The application redirects users to {{idpass}} for sign-in. It receives a verified identity through OpenID Connect, an open standard. The application can then avoid collecting passwords itself.
 
-      ## How applications connect
+      ## Who can invite members?
 
-      Applications connect through OpenID Connect (OIDC), an open standard. An application then needs no password field and no user table of its own.
+      After sign-in, [{{corecore}}](/~portfolio/corecore) checks company membership and permissions. Someone who can sign in may still lack permission to invite others. [Explore the steps](/~page/research).
 
-      ## Status
+      ## Development status
 
-      {{idpass}} is in development. [{{idpass_url}}]({{idpass_url}}) shows the current status.
+      {{idpass}} is not yet available for production use. Find the current status and documentation at [{{idpass_url}}]({{idpass_url}}).
 
-      ## Open code
+      ## Source code
 
-      The code is public on GitHub: [{{idpass_repo}}]({{idpass_repo}}). It is licensed under the MIT licence.
+      The [source code on GitHub]({{idpass_repo}}) uses the MIT licence. Please report vulnerabilities through our [private channel](/~page/trust).
     thesis:
       - title: Sign-in and permission kept apart
         text: "{{idpass}} checks who someone is. The application checks what that person may do."
@@ -98,30 +96,29 @@ translations:
     status: published
     title: idp pass
     slug: idp-pass
-    summary: Uygulamalar için ortak bir giriş ürünüdür. Açık kaynaklı bir kimlik katmanı üzerine kuruludur. Kod herkese açıktır ve MIT lisanslıdır.
-    tagline: Giriş yapmak, her şeyi yapma izni değildir
-    sector: Giriş ve kimlik
-    stage_label: Geliştiriliyor
+    summary: "{{holding}} olarak {{idpass}} ürününü birden çok uygulamada tek hesap kullanmak isteyen ekipler için geliştiriyoruz. Her uygulama kendi yetkilerini yönetir."
+    tagline: "Birden çok uygulama için tek hesap"
+    sector: "Giriş ve kimlik"
     body: |
-      ## {{idpass}} nedir?
+      ## {{idpass}} hangi işlemleri kapsar?
 
-      {{idpass}}, uygulamalar için ortak bir giriş ürünüdür. Ürün, açık kaynaklı bir kimlik katmanı üzerine kuruludur. Ürünün kapsamında giriş, kayıt ve hesap kurtarma vardır. Yöneticiler için ek doğrulama ve çıkış da kapsamdadır.
-
-      ## Giriş yapmak izin değildir
-
-      Giriş, yalnız kişinin kim olduğunu kanıtlar. Kişinin bir işlemi yapıp yapamayacağına uygulama ayrıca karar verir. Örneğin {{corecore}} içinde üyeliği ve izinleri {{corecore}} denetler.
+      Kayıt, giriş, hesap kurtarma ve çıkış işlemleri üzerinde çalışıyoruz. Yöneticiler için ek bir doğrulama adımı da geliştiriyoruz.
 
       ## Uygulamalar nasıl bağlanır?
 
-      Uygulamalar, açık bir standart olan OpenID Connect (OIDC) ile bağlanır. Böylece uygulamanın kendi parola alanına ihtiyacı kalmaz. Kendi kullanıcı tablosuna da ihtiyacı kalmaz.
+      Uygulama, giriş yapmak isteyen kişiyi {{idpass}} sayfasına yönlendirir. Doğrulanan kimlik bilgisini OpenID Connect adlı açık standart üzerinden alır. Böylece uygulamanın ayrıca parola istemesi gerekmez.
 
-      ## Bugünkü durum
+      ## Kimler üye davet edebilir?
 
-      {{idpass}} geliştiriliyor. Güncel durum [{{idpass_url}}]({{idpass_url}}) sitesindedir.
+      Girişten sonra [{{corecore}}](/~portfolio/corecore) şirket üyeliğini ve izinleri denetler. Bir çalışan hesabına giriş yapabilse de başkalarını davet etme yetkisi olmayabilir. [İşlemin adımlarını inceleyin](/~page/research).
 
-      ## Açık kod
+      ## Geliştirme durumu
 
-      Kod GitHub'da herkese açıktır: [{{idpass_repo}}]({{idpass_repo}}). Kod MIT lisanslıdır.
+      {{idpass}} henüz canlı kullanıma açık değil. Güncel durumu ve belgeleri [{{idpass_url}}]({{idpass_url}}) sitesinde bulabilirsiniz.
+
+      ## Kaynak kodu
+
+      [GitHub’daki kaynak kodu]({{idpass_repo}}) MIT lisanslıdır. Güvenlik açıklarını [özel bildirim yoluyla](/~page/trust) iletin.
     thesis:
       - title: Giriş ve izin ayrıdır
         text: "{{idpass}} kişinin kim olduğunu doğrular. Uygulama, kişinin neler yapabileceğini denetler."

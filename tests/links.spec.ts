@@ -98,3 +98,12 @@ test('external links are recorded @external', async ({ page, request }, testInfo
     console.log(`external ${res.status()} ${url}`);
   }
 });
+
+test('business applications link to the corresponding language of the product site', async ({ page }) => {
+  for (const [portfolio, products] of [['de/portfolio', 'de/produkte'], ['en-gb/portfolio', 'en-gb/products'], ['tr/portfoy', 'tr/urunler']]) {
+    await page.goto(portfolio);
+    for (const slug of ['hrms-tr', 'crm', 'webshop']) {
+      await expect(page.locator(`main a[href="https://corecore.app/${products}/${slug}"]`)).toHaveCount(1);
+    }
+  }
+});

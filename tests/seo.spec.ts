@@ -231,6 +231,7 @@ test('machine files: ai.txt, tdmrep.json, humans.txt, security.txt and sitemap.t
   const security = readFileSync(join(DIST, '.well-known', 'security.txt'), 'utf8');
   const field = (name: string) => security.match(new RegExp(`^${name}: (.+)$`, 'm'))?.[1];
   expect(field('Contact')).toMatch(/^https:\/\/github\.com\/.+\/security\/advisories\/new$/);
+  expect(field('Policy')).toBe(`${ORIGIN}/en-gb/trust`);
   expect(field('Preferred-Languages')).toBe('de, en, tr');
   expect(field('Canonical')).toBe(`${ORIGIN}/.well-known/security.txt`);
   const days = (new Date(field('Expires') ?? '').getTime() - Date.now()) / 86_400_000;

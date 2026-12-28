@@ -2,8 +2,7 @@
 // demo flags still in place. Node scripts and tests use it; the Astro build uses its own loader.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { parse } from 'yaml';
-import { fillTokens } from '../loaders/yaml-records.mjs';
+import { parseRecord } from '../loaders/yaml-records.mjs';
 import { COLLECTIONS } from './site-data.mjs';
 
 export function readRawRecords(root = join(process.cwd(), 'src', 'content')) {
@@ -13,7 +12,7 @@ export function readRawRecords(root = join(process.cwd(), 'src', 'content')) {
     records[name] = readdirSync(dir)
       .filter((f) => f.endsWith('.yaml'))
       .sort()
-      .map((f) => fillTokens(parse(readFileSync(join(dir, f), 'utf8')), `src/content/${name}/${f}`));
+      .map((f) => parseRecord(readFileSync(join(dir, f), 'utf8'), name, `src/content/${name}/${f}`));
   }
   return records;
 }

@@ -1,0 +1,89 @@
+id: research
+type: page
+owner: company
+image: head-value-creation
+sections:
+  - id: case
+    type: steps
+    items:
+      - { id: login }
+      - { id: membership }
+      - { id: action }
+  - id: data
+    type: statement
+    band: true
+  - id: source
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Araştırma ve geliştirme"
+    summary: "Birden çok şirketin kullandığı yazılımlarda kimlik, erişim yetkisi ve veri ayrımı üzerine çalışıyoruz."
+    texts:
+      case:
+        title: "Bir çalışan ekip arkadaşı davet etmek istediğinde"
+        text: "Bu örnekte iki ürünün sorumlulukları üç adımda ayrılıyor."
+      login:
+        title: "Kim giriş yaptı?"
+        text: "{{idpass}} kişinin kimliğini doğrular. Uygulama bu bilgiyi OpenID Connect adlı açık standart üzerinden alır."
+      membership:
+        title: "Hangi şirkette?"
+        text: "{{corecore}} kişinin seçtiği şirkette üyeliği olup olmadığını denetler."
+      action:
+        title: "Davete yetkisi var mı?"
+        text: "{{corecore}} kişinin o şirkette üye davet etme iznini ayrıca denetler."
+      data:
+        title: "Şirket verilerini nasıl ayırıyoruz?"
+        lead: "{{corecore}} içinde her şirket için ayrı bir site ve veritabanı kullanıyoruz."
+        md: "Aynı uygulamayı kullanan iki şirket düşünün. Birinin verilerini yedeklerken diğerinin kayıtlarını ayıklamak gerekmez. [{{corecore}} mimarisini inceleyin]({{corecore_dev}})."
+      source:
+        title: "Kodu ve belgeleri inceleyin"
+        md: "[{{idpass}} belgelerinde]({{idpass_url}}) uygulamaların nasıl bağlandığını okuyun. İki ürünün koduna [açık kaynak sayfasından](/~page/open_source) ulaşabilirsiniz."
+  en-GB:
+    status: published
+    title: "Research and development"
+    summary: "We work on identity, permissions and data separation in software used by multiple companies."
+    texts:
+      case:
+        title: "When an employee invites a colleague"
+        text: "This example shows how the two products divide the work."
+      login:
+        title: "Who signed in?"
+        text: "{{idpass}} verifies the person’s identity. The application receives that information through OpenID Connect, an open standard."
+      membership:
+        title: "Which company?"
+        text: "{{corecore}} checks whether the person belongs to the selected company."
+      action:
+        title: "Can they invite others?"
+        text: "{{corecore}} checks separately whether the person may invite members to that company."
+      data:
+        title: "How do we separate company data?"
+        lead: "Each company in {{corecore}} has its own site and database."
+        md: "Consider two companies using the same application. Backing up one database requires no filtering of the other company’s records. [Explore the {{corecore}} architecture]({{corecore_dev}})."
+      source:
+        title: "Explore code and documentation"
+        md: "Read how applications connect in the [{{idpass}} documentation]({{idpass_url}}). Find both repositories on our [open source page](/~page/open_source)."
+  de-DE:
+    status: published
+    title: "Forschung und Entwicklung"
+    summary: "Wir arbeiten an Identität, Zugriffsrechten und Datentrennung in Software, die mehrere Firmen nutzen."
+    texts:
+      case:
+        title: "Eine Mitarbeiterin möchte einen Kollegen einladen"
+        text: "Das Beispiel zeigt, wie die beiden Produkte die Aufgaben aufteilen."
+      login:
+        title: "Wer meldet sich an?"
+        text: "{{idpass}} bestätigt die Identität. Die Anwendung erhält diese Information über den offenen Standard OpenID Connect."
+      membership:
+        title: "Welche Firma?"
+        text: "{{corecore}} prüft die Mitgliedschaft in der ausgewählten Firma."
+      action:
+        title: "Darf sie andere einladen?"
+        text: "{{corecore}} prüft gesondert, ob die Mitarbeiterin in dieser Firma Mitglieder einladen darf."
+      data:
+        title: "Wie trennen wir Firmendaten?"
+        lead: "Jede Firma hat in {{corecore}} eine eigene Website und eine eigene Datenbank."
+        md: "Zwei Firmen nutzen dieselbe Anwendung. Bei einer Datensicherung für eine Firma müssen keine fremden Datensätze herausgefiltert werden. [Architektur von {{corecore}} ansehen]({{corecore_dev}})."
+      source:
+        title: "Code und Dokumentation"
+        md: "Die [Dokumentation von {{idpass}}]({{idpass_url}}) erklärt, wie Anwendungen sich verbinden. Beide Projekte finden Sie auf unserer [Open-Source-Seite](/~page/open_source)."

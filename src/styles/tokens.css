@@ -37,6 +37,11 @@
   --c-scrim: rgb(6 22 18 / 0.62);
   --c-scrim-strong: rgb(6 22 18 / 0.82);
   --c-on-scrim: #ffffff;
+  --hero-base: #061c1a;
+  --hero-light: #83f0d2;
+  --hero-glow: rgb(29 185 146 / .21);
+  --hero-title: clamp(2.25rem, 1.25rem + 3.35vw, 4.5rem);
+  --hero-peak: 18rem;
   --c-error: #b3261e;
   --c-error-soft: #fbe9e7;
   /* Form fields have their own surface: one step darker than page and card, never a "hole".

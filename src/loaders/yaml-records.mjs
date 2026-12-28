@@ -5,6 +5,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { site, company, SITE_BASE } from '../site.config.mjs';
+import status from '../product-status.json' with { type: 'json' };
 import { withoutDemo } from '../lib/demo.mjs';
 
 export const TOKENS = {
@@ -46,6 +47,19 @@ export function fillTokens(value, where) {
   return value;
 }
 
+// The CLI checks and the Astro build must see the same localised status.
+export function parseRecord(text, folder, where) {
+  const record = fillTokens(parse(text), where);
+  if (folder === 'portfolio' && !record.demo) {
+    for (const [locale, translation] of Object.entries(record.translations)) {
+      const label = status.products[record.id]?.labels[locale];
+      if (!label) throw new Error(`${where}: missing product status for ${locale}`);
+      translation.stage_label = label;
+    }
+  }
+  return record;
+}
+
 export function yamlRecords(folder) {
   return {
     name: 'yaml-records',
@@ -59,7 +73,7 @@ export function yamlRecords(folder) {
         const text = await readFile(url, 'utf8');
         const where = `src/content/${folder}/${file}`;
         // Demo records are published in no language, demo sections are dropped (src/lib/demo.mjs).
-        const raw = withoutDemo(fillTokens(parse(text), where));
+        const raw = withoutDemo(parseRecord(text, folder, where));
         if (!raw || !raw.id) throw new Error(`${where}: the record has no id`);
         if (`${raw.id}.yaml` !== file) throw new Error(`${where}: the file name must be "${raw.id}.yaml"`);
         for (const tr of Object.values(raw.translations ?? {})) {
@@ -69,7 +83,7 @@ export function yamlRecords(folder) {
           for (const item of tr.faq ?? []) item.a_html = await html(item.a);
         }
         const data = await parseData({ id: raw.id, data: raw, filePath: where });
-        store.set({ id: raw.id, data, digest: generateDigest(text), filePath: where });
+        store.set({ id: raw.id, data, digest: generateDigest(data), filePath: where });
       }
     },
   };

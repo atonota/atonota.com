@@ -2,129 +2,198 @@ id: home
 type: page
 owner: company
 image: hero-home
-# Real content (26 December 2026): company and product facts only, no invented figures.
 sections:
   - id: hero
     type: hero
     primary: "/~page/portfolio"
     secondary: "/~page/contact"
-  - { id: intro, type: statement }
-  - { id: portfolio, type: portfolio }
+  - id: intro
+    type: paths
+    items:
+      - { id: products, target: "/~page/portfolio", icon: layers }
+      - { id: research, target: "/~page/research", icon: code }
+      - { id: investment, target: "/~page/approach", icon: growth }
+  - { id: portfolio, type: portfolio, band: true }
+  - { id: modules, type: statement }
   - id: open
     type: cards
     items:
-      - { id: card-github, target: "{{github}}", icon: code }
-      - { id: card-contact, target: "/~page/contact", icon: mail }
+      - { id: lab, target: "/~page/research", icon: compass }
+      - { id: source, target: "/~page/open_source", icon: github }
+  - { id: founders, type: statement, band: true }
   - { id: cta, type: cta, target: contact, intent: general, photo: resp-climate, align: center }
 translations:
   de-DE:
     status: published
-    title: Offene Software für Anmeldung und SaaS-Anwendungen
-    summary: "{{company}} ist ein Technologieunternehmen aus Istanbul. Es entwickelt {{corecore}}, eine Grundlage für SaaS-Anwendungen, und {{idpass}}, eine gemeinsame Anmeldung. Der Code beider Produkte ist öffentlich."
+    title: Wir entwickeln Technologie. Wir investieren in die Zukunft.
+    summary: "Bei {{holding}} in Istanbul entwickeln wir Software für Unternehmen, forschen und investieren in unabhängige Start-ups."
     texts:
       hero:
-        primary: Die Produkte ansehen
+        primary: Produkte entdecken
         secondary: Kontakt aufnehmen
+        about: "Über {{holding}}"
       intro:
-        title: Wer wir sind
-        lead: "{{holding}} entwickelt zwei Produkte und veröffentlicht ihren Code."
-        md: |
-          {{company}} ist eine Aktiengesellschaft nach türkischem Recht mit Sitz in Istanbul.
-
-          [{{corecore}}](/~portfolio/corecore) ist eine Grundlage für SaaS-Anwendungen. Jedes Unternehmen erhält dort eine eigene Site und eine eigene Datenbank. [{{idpass}}](/~portfolio/idp-pass) ist eine gemeinsame Anmeldung für Anwendungen.
-
-          Beide Produkte sind in Entwicklung. Ihr Code liegt öffentlich auf GitHub und steht unter der MIT-Lizenz.
-
-          [Über {{holding}}](/~page/about)
+        title: Unsere Arbeitsfelder
+      products:
+        title: Software für Unternehmen
+        text: Wir entwickeln eine gemeinsame Anmeldung und eine Plattform für Anwendungen im Internet.
+        cta: Produkte ansehen
+      research:
+        title: Forschung und Entwicklung
+        text: Wir untersuchen, wie sich Daten verschiedener Unternehmen in einer Anwendung trennen lassen.
+        cta: Forschung kennenlernen
+      investment:
+        title: Investitionen in Start-ups
+        text: Neben unseren eigenen Produkten unterstützen wir unabhängige Gründungsteams mit Kapital.
+        cta: Investmentansatz ansehen
       portfolio:
-        title: Unsere Produkte
-        text: Beide Produkte sind in Entwicklung. Jede Seite nennt den aktuellen Stand.
+        title: Zwei Produkte für eine Anwendung
+        text: "{{idpass}} prüft die Identität. {{corecore}} regelt, wer in welchem Unternehmen was tun darf. Beide Produkte sind in Entwicklung."
+        screen: "{{corecore}} auf Englisch mit Beispieldaten"
+      modules:
+        title: "Module auf Basis von {{corecore}}"
+        lead: Wir entwickeln HRMS TR für die Personalverwaltung. Den Anfang machen Urlaubsanträge.
+        md: |
+          - **CRM** ist für die Verwaltung von Kunden und Verkaufschancen geplant.
+          - **Webshop** ist für den Produktkatalog, den Warenkorb und Bestellungen geplant.
+
+          [Alle Produkte und Module ansehen](/~page/portfolio)
       open:
-        title: Offen nachlesen
-        text: Den Code und den Stand der Produkte können Sie selbst prüfen.
-      card-github:
-        title: Der Code auf GitHub
-        text: Die Repositorys von {{corecore}} und {{idpass}} sind öffentlich. Der Code steht unter der MIT-Lizenz.
-        cta: GitHub öffnen
-      card-contact:
-        title: Kontakt
-        text: Unsere E-Mail-Adresse, unsere Postanschrift und weitere Wege zu uns.
-        cta: Zum Kontakt
+        title: Einblick in unsere Entwicklung
+      lab:
+        title: Wie bleibt der Zugriff begrenzt?
+        text: Eine Person kann in mehreren Unternehmen arbeiten. Wie lassen sich ihre Rechte je Unternehmen getrennt verwalten?
+        cta: Unsere Forschungsfragen
+      source:
+        title: Offener Quellcode
+        text: "Der Code von {{corecore}} und {{idpass}} ist öffentlich. Lesen Sie den Code und die Lizenzbedingungen auf GitHub."
+        cta: Zu den Projekten und Lizenzen
+      founders:
+        title: Investitionen und Partnerschaften
+        lead: Wir investieren auch in Start-ups, die unabhängig von {{holding}} entstehen.
+        md: |
+          Unsere eigenen Produkte sind {{corecore}} und {{idpass}}. Bei technischen Partnerschaften geht es zum Beispiel darum, andere Anwendungen mit diesen Produkten zu verbinden.
+
+          [Unser Investmentansatz](/~page/approach)
+
+          [Mit uns zusammenarbeiten](/~page/partners)
       cta:
-        title: Fragen zu {{corecore}} oder {{idpass}}?
-        text: Auf der Kontaktseite finden Sie unsere E-Mail-Adresse, unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
+        title: Sprechen wir über Ihr Vorhaben
+        text: Schreiben Sie uns zu einem Produkt, einer Partnerschaft oder Ihrem Start-up.
         button: Kontakt aufnehmen
   en-GB:
     status: published
-    title: Open software for sign-in and SaaS applications
-    summary: "{{company}} is a technology company based in Istanbul. It builds {{corecore}}, a foundation for SaaS applications, and {{idpass}}, one shared sign-in. The code of both products is public."
+    title: We build technology. We invest in the future.
+    summary: "At {{holding}} in Istanbul, we develop software for businesses, conduct research and invest in independent startups."
     texts:
       hero:
-        primary: See the products
+        primary: Explore our products
         secondary: Get in touch
+        about: "About {{holding}}"
       intro:
-        title: Who we are
-        lead: "{{holding}} builds two products and publishes their code."
-        md: |
-          {{company}} is a joint-stock company under Turkish law, based in Istanbul.
-
-          [{{corecore}}](/~portfolio/corecore) is a foundation for SaaS applications. Every company gets its own site and its own database there. [{{idpass}}](/~portfolio/idp-pass) is one shared sign-in for applications.
-
-          Both products are in development. Their code is public on GitHub and licensed under the MIT licence.
-
-          [About {{holding}}](/~page/about)
+        title: What we do
+      products:
+        title: Business software
+        text: We build a shared sign-in service and a platform for applications that run online.
+        cta: Explore our products
+      research:
+        title: Research and development
+        text: We study how to keep each company’s data separate in a shared application.
+        cta: Explore our research
+      investment:
+        title: Startup investment
+        text: Alongside our own products, we invest in independent teams building new companies.
+        cta: Our investment approach
       portfolio:
-        title: Our products
-        text: Both products are in development. Each page states the current status.
+        title: Two products working together
+        text: "{{idpass}} checks your identity. {{corecore}} determines what you can do at each company. Both products are in development."
+        screen: "{{corecore}} dashboard with sample data"
+      modules:
+        title: "Modules for {{corecore}}"
+        lead: We’re developing HRMS TR for human resources teams, starting with leave requests.
+        md: |
+          - **CRM** is planned for managing customers and sales opportunities.
+          - **Webshop** is planned for managing the product catalogue, shopping basket and orders.
+
+          [See all products and modules](/~page/portfolio)
       open:
-        title: Check for yourself
-        text: You can read the code and the status of the products yourself.
-      card-github:
-        title: The code on GitHub
-        text: The repositories of {{corecore}} and {{idpass}} are public. The code is licensed under the MIT licence.
-        cta: Open GitHub
-      card-contact:
-        title: Contact
-        text: Our e-mail address, our postal address and other ways to reach us.
-        cta: Go to contact
+        title: Inside our engineering work
+      lab:
+        title: Who can access what?
+        text: One person may work for several companies. How can each company manage that person’s permissions independently?
+        cta: Explore our research questions
+      source:
+        title: Open source
+        text: "We publish the source code of {{corecore}} and {{idpass}} on GitHub. You can inspect the code and licence terms there."
+        cta: See projects and licences
+      founders:
+        title: Investment and partnerships
+        lead: We invest in startups founded independently of {{holding}}.
+        md: |
+          We build {{corecore}} and {{idpass}} ourselves. Technical partnerships can involve connecting other applications to these products.
+
+          [Our investment approach](/~page/approach)
+
+          [Partner with us](/~page/partners)
       cta:
-        title: Questions about {{corecore}} or {{idpass}}?
-        text: The contact page gives our e-mail address, our postal address and the public channels on GitHub.
-        button: Get in touch
+        title: Tell us about your plans
+        text: Get in touch about a product, a partnership or your startup.
+        button: Contact us
   tr-TR:
     status: published
-    title: Giriş ve SaaS uygulamaları için açık yazılım
-    summary: "{{company}}, İstanbul'da kurulu bir teknoloji şirketidir. Şirket iki ürün geliştirir. {{corecore}}, SaaS uygulamaları için bir temeldir. {{idpass}}, ortak bir giriş ürünüdür. İki ürünün kodu da herkese açıktır."
+    title: Teknoloji geliştiriyor, geleceğe yatırım yapıyoruz.
+    summary: "İstanbul merkezli {{holding}} olarak şirketler için yazılım geliştiriyor, araştırma yapıyor ve bağımsız girişimlere yatırım yapıyoruz."
     texts:
       hero:
-        primary: Ürünleri inceleyin
+        primary: Ürünleri keşfedin
         secondary: Bize ulaşın
+        about: "{{holding}} hakkında"
       intro:
-        title: Biz kimiz?
-        lead: "{{holding}} iki ürün geliştirir ve ürünlerin kodunu yayımlar."
-        md: |
-          {{company}}, Türk hukukuna göre kurulmuş bir anonim şirkettir. Şirketin merkezi İstanbul'dadır.
-
-          [{{corecore}}](/~portfolio/corecore), SaaS uygulamaları için bir temeldir. Burada her şirketin kendi sitesi ve kendi veritabanı olur. [{{idpass}}](/~portfolio/idp-pass), uygulamalar için ortak bir giriş ürünüdür.
-
-          İki ürün de geliştiriliyor. Ürünlerin kodu GitHub'da herkese açıktır. Kod MIT lisanslıdır.
-
-          [{{holding}} hakkında](/~page/about)
+        title: Çalışma alanlarımız
+      products:
+        title: Kurumsal yazılım
+        text: İnternet üzerinden çalışan uygulamalar için ortak giriş hizmeti ve yazılım altyapısı geliştiriyoruz.
+        cta: Ürünleri inceleyin
+      research:
+        title: Araştırma ve geliştirme
+        text: Aynı uygulamayı kullanan şirketlerin verilerini nasıl ayrı tutabileceğimizi araştırıyoruz.
+        cta: Ar-Ge çalışmalarını inceleyin
+      investment:
+        title: Girişim yatırımları
+        text: Kendi ürünlerimizin yanında bağımsız şirketler kuran ekiplere sermaye sağlıyoruz.
+        cta: Yatırım yaklaşımımız
       portfolio:
-        title: Ürünlerimiz
-        text: İki ürün de geliştiriliyor. Her ürünün sayfası güncel durumu gösterir.
+        title: Birlikte çalışan iki ürün
+        text: "{{idpass}} kimliğinizi doğrular. {{corecore}} hangi şirkette neler yapabileceğinizi belirler. İki ürünü de geliştirmeye devam ediyoruz."
+        screen: "Örnek verilerle {{corecore}} yönetim paneli"
+      modules:
+        title: "{{corecore}} modülleri"
+        lead: İnsan kaynakları için HRMS TR’yi geliştiriyoruz. İlk adımda izin taleplerine odaklanıyoruz.
+        md: |
+          - **CRM**, müşterileri ve satış fırsatlarını takip etmek için planlandı.
+          - **Webshop**, ürün kataloğunu, alışveriş sepetini ve siparişleri yönetmek için planlandı.
+
+          [Tüm ürün ve modülleri inceleyin](/~page/portfolio)
       open:
-        title: Kendiniz inceleyin
-        text: Ürünlerin kodunu ve durumunu kendiniz okuyabilirsiniz.
-      card-github:
-        title: GitHub'daki kod
-        text: "{{corecore}} ve {{idpass}} depoları herkese açıktır. Kod MIT lisanslıdır."
-        cta: GitHub'ı açın
-      card-contact:
-        title: İletişim
-        text: E-posta adresimiz, posta adresimiz ve bize ulaşabileceğiniz diğer yollar.
-        cta: İletişim sayfasına gidin
+        title: Yazılımı nasıl geliştiriyoruz?
+      lab:
+        title: Kim hangi verilere erişebilir?
+        text: Bir kişi birden fazla şirkette çalışabilir. Her şirketteki yetkilerini birbirinden bağımsız nasıl yönetebiliriz?
+        cta: Araştırma konularını inceleyin
+      source:
+        title: Açık kaynak
+        text: "{{corecore}} ve {{idpass}} ürünlerinin kaynak kodunu GitHub’da yayımlıyoruz. Kodu ve lisans koşullarını inceleyebilirsiniz."
+        cta: Projeleri ve lisansları görün
+      founders:
+        title: Yatırım ve iş ortaklığı
+        lead: "{{holding}} dışında kurulan girişimlere de yatırım yapıyoruz."
+        md: |
+          {{corecore}} ve {{idpass}} kendi ürünlerimiz. Teknik iş birliği kapsamında başka uygulamaları bu ürünlere bağlamak için birlikte çalışabiliriz.
+
+          [Yatırım yaklaşımımız](/~page/approach)
+
+          [İş ortaklığı fırsatları](/~page/partners)
       cta:
-        title: "{{corecore}} ya da {{idpass}} hakkında sorunuz mu var?"
-        text: İletişim sayfasında e-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar yazılıdır.
+        title: Projenizi konuşalım
+        text: Ürünlerimiz, iş ortaklığı veya girişiminiz hakkında bize yazın.
         button: Bize ulaşın

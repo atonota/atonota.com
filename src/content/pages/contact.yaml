@@ -11,22 +11,21 @@ sections:
     type: cards
     items:
       - { id: channel-issues, target: "{{issues}}", icon: github }
-      - { id: channel-security, target: "{{site_repo}}/security/advisories/new", icon: shield }
       - { id: channel-corecore, target: "{{corecore_repo}}/issues", icon: code }
       - { id: channel-idpass, target: "{{idpass_repo}}/issues", icon: key }
 translations:
   de-DE:
     status: published
     title: Kontakt
-    summary: So erreichen Sie {{company}} heute, per E-Mail, per Post oder öffentlich auf GitHub.
+    summary: "Für allgemeine Fragen an {{company}} erreichen Sie uns per E-Mail. Nennen Sie das Thema im Betreff."
     texts:
       intro:
-        title: So erreichen Sie uns
-        lead: "Schreiben Sie uns eine E-Mail an {{email}}."
+        title: "Welches Anliegen haben Sie?"
+        lead: "Melden Sie Sicherheitslücken direkt an {{email}}."
         md: |
-          Sie erreichen uns auch per Post unter der Anschrift unten. Eine Telefonnummer haben wir noch nicht veröffentlicht. Fragen zu dieser Website und zu unseren Produkten können Sie auch öffentlich auf GitHub stellen.
+          Lesen Sie vorab unsere [Hinweise zur vertraulichen Meldung](/~page/trust). Für diese Website können Sie auch [eine vertrauliche Meldung auf GitHub erstellen]({{site_repo}}/security/advisories/new).
 
-          Eine Sicherheitslücke melden Sie bitte vertraulich über GitHub. Nur wir sehen diese Meldung.
+          Für [Investitionen](/~page/approach) oder [Partnerschaften](/~page/partners) beschreiben Sie Ihr Vorhaben in wenigen Sätzen. Bei Produktfragen nennen Sie bitte {{corecore}} oder {{idpass}} im Betreff.
       address:
         title: Postanschrift
         rows:
@@ -39,10 +38,6 @@ translations:
         title: Fragen zu dieser Website
         text: Melden Sie Fehler oder stellen Sie Fragen zur Website atonota.com.
         cta: Issue öffnen
-      channel-security:
-        title: Sicherheitslücke melden
-        text: Die Meldung ist vertraulich und nur für uns sichtbar.
-        cta: Vertraulich melden
       channel-corecore:
         title: Fragen zu {{corecore}}
         text: Stellen Sie Fragen oder melden Sie Fehler im Repository von {{corecore}}.
@@ -54,15 +49,15 @@ translations:
   en-GB:
     status: published
     title: Contact
-    summary: How to reach {{company}} today, by e-mail, by post or in public on GitHub.
+    summary: "Contact {{company}} by e-mail for general enquiries. Include your topic in the subject line."
     texts:
       intro:
-        title: How to reach us
-        lead: "Write us an e-mail at {{email}}."
+        title: "What do you need help with?"
+        lead: "Send vulnerability reports directly to {{email}}."
         md: |
-          You can also reach us by post at the address below. We have not published a telephone number yet. Questions about this website and our products can also be asked in public on GitHub.
+          Read our [private reporting guidance](/~page/trust) before sharing details. For this website, you can also [report privately on GitHub]({{site_repo}}/security/advisories/new).
 
-          Please report a security vulnerability in confidence through GitHub. Only we can see the report.
+          For [investment](/~page/approach) or [partnership](/~page/partners) enquiries, briefly describe your project. For product support, include {{corecore}} or {{idpass}} in the subject line.
       address:
         title: Postal address
         rows:
@@ -75,10 +70,6 @@ translations:
         title: Questions about this website
         text: Report a mistake or ask a question about the website atonota.com.
         cta: Open an issue
-      channel-security:
-        title: Report a security vulnerability
-        text: The report is confidential and visible only to us.
-        cta: Report in confidence
       channel-corecore:
         title: Questions about {{corecore}}
         text: Ask a question or report a bug in the {{corecore}} repository.
@@ -90,15 +81,15 @@ translations:
   tr-TR:
     status: published
     title: İletişim
-    summary: "{{company}} şirketine bugün e-posta, posta ya da GitHub ile ulaşabilirsiniz."
+    summary: "{{company}} ile e-posta yoluyla iletişime geçebilirsiniz. Konu satırına talebinizi yazın."
     texts:
       intro:
-        title: Bize nasıl ulaşırsınız?
-        lead: "Bize {{email}} adresine e-posta yazabilirsiniz."
+        title: "Hangi konuda yazıyorsunuz?"
+        lead: "Güvenlik açıklarını doğrudan {{email}} adresine bildirin."
         md: |
-          Bize aşağıdaki adresten posta ile de ulaşabilirsiniz. Telefon numaramızı henüz yayımlamadık. Bu site ve ürünlerimiz hakkındaki soruları GitHub'da açık olarak da sorabilirsiniz.
+          Ayrıntıları paylaşmadan önce [güvenli bildirim adımlarını](/~page/trust) okuyun. Bu site için [GitHub’da gizli bildirim de oluşturabilirsiniz]({{site_repo}}/security/advisories/new).
 
-          Bir güvenlik açığı bulursanız açığı GitHub üzerinden gizli olarak bildirin. Bildirimi yalnız biz görürüz.
+          [Yatırım](/~page/approach) veya [iş birliği](/~page/partners) için projenizi kısaca anlatın. Ürün desteği için konu satırına {{corecore}} veya {{idpass}} yazın.
       address:
         title: Posta adresi
         rows:
@@ -111,10 +102,6 @@ translations:
         title: Bu site hakkında sorular
         text: atonota.com sitesindeki bir hatayı bildirin ya da site hakkında soru sorun.
         cta: Konu kaydı açın
-      channel-security:
-        title: Güvenlik açığı bildirin
-        text: Bildirim gizlidir. Bildirimi yalnız biz görürüz.
-        cta: Gizli olarak bildirin
       channel-corecore:
         title: "{{corecore}} hakkında sorular"
         text: "{{corecore}} deposunda soru sorun ya da hata bildirin."

@@ -21,7 +21,7 @@
   --underline: 0.07em;
   --underline-offset: 0.2em;
   --photo-bg: var(--c-surface-3);
-  --hero-min: min(92svh, 56rem);
+  --hero-min: min(76svh, 48rem);
   /* Small-viewport units: the part of the screen a phone browser always shows, without its bars. */
   --consent-min: 30vh;
   --consent-max: 45vh;
@@ -524,7 +524,7 @@ html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:f
 
 .btn-ghost-inverse:hover {
   background: var(--c-on-scrim);
-  color: var(--c-inverse);
+  color: var(--c-on-primary);
 }
 
 .more,
@@ -841,6 +841,12 @@ html.no-hyphenation .lang-group .lang-btn {
 }
 
 /* Wide header: one row (brand, navigation, language, theme, action), only when it really fits. */
+@container site-header (60rem <= width < 72rem) {
+  html.js .site-header:not([data-compact]) .site-nav {
+    --row-pad: var(--sp-2);
+  }
+}
+
 @container site-header (min-width: 60rem) {
   html.js .site-header:not([data-compact]) .header-main {
     --wide: 1;
@@ -910,7 +916,7 @@ html.no-hyphenation .lang-group .lang-btn {
   }
 }
 
-/* ---------- Home hero: full-bleed photograph, light oversized headline, facts on a line ---------- */
+/* ---------- Home hero ---------- */
 
 .hero {
   position: relative;
@@ -919,7 +925,7 @@ html.no-hyphenation .lang-group .lang-btn {
   color: var(--c-on-scrim);
   isolation: isolate;
   overflow: hidden;
-  background: var(--c-inverse);
+  background: var(--hero-base);
 }
 
 .hero-media {
@@ -932,47 +938,117 @@ html.no-hyphenation .lang-group .lang-btn {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: grayscale(1);
+  opacity: .24;
 }
 
-/* Scrim: darker at the bottom and on the reading side, so text keeps AA contrast on any photo. */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to top, var(--c-scrim-strong) 0%, var(--c-scrim) 45%, transparent 100%),
-    linear-gradient(to right, var(--c-scrim) 0%, transparent 75%);
+    linear-gradient(to right, var(--hero-base), transparent 96%),
+    linear-gradient(to top, var(--hero-base), transparent 50%),
+    radial-gradient(ellipse at 75% 47%, var(--hero-glow), transparent 54%);
 }
 
 .hero-inner {
   display: grid;
-  align-content: end;
-  gap: var(--sp-7);
-  padding-block: var(--sp-9) var(--sp-6);
+  align-content: center;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-block: var(--sp-6);
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.hero-copy {
-  max-width: 52rem;
+.peak {
+  width: 100%;
+  max-height: var(--hero-peak);
+  justify-self: center;
+}
+
+.hero-about {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-height: var(--hit);
+  margin-block-end: var(--sp-3);
+  color: var(--hero-light);
+  text-decoration: none;
+  font-weight: var(--fw-medium);
+}
+
+.hero-about:hover {
+  color: var(--c-on-scrim);
+  text-decoration: underline;
 }
 
 .hero h1 {
-  font-size: var(--fs-hero);
-  font-weight: var(--fw-light);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: var(--hero-title);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-head);
+  letter-spacing: var(--ls-tight);
+  text-wrap: balance;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--hero-light);
 }
 
 .hero-lead {
   margin-block-start: var(--sp-5);
   max-width: var(--text-max);
   font-size: var(--fs-lead);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-book);
   line-height: 1.5;
 }
 
-.hero .btn-primary {
-  --c-focus: var(--c-inverse-focus);
+:is(html[data-kbd], html:not(.js)) :is(.hero, .section-cta) :focus-visible {
+  --c-focus: var(--hero-light);
+}
+
+:is(html[data-kbd], html:not(.js)) :is(.hero, .section-cta) .btn-primary:focus-visible {
+  --c-focus: var(--c-on-primary);
+}
+
+@media (min-width: 56rem) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    padding-block: var(--sp-8);
+  }
+
+  .peak {
+    max-height: none;
+  }
+}
+
+.hero + .section {
+  padding-block: var(--sp-7);
+}
+
+.hero + .section .path {
+  background: transparent;
+  padding: var(--sp-4);
+}
+
+.hero + .section .path:hover {
+  background: var(--c-primary-soft);
+}
+
+.product-screen img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-2);
+}
+
+.product-screen figcaption {
+  margin-block-start: var(--sp-4);
+  color: var(--c-ink-2);
+  font-size: var(--fs-small);
 }
 
 /* The horizon line: one turquoise rule under the facts, the brand's single bold gesture. */
@@ -1242,6 +1318,7 @@ html.no-hyphenation .lang-group .lang-btn {
 
 .venture-media .photo {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--r-lg);
@@ -1290,6 +1367,10 @@ html.no-hyphenation .lang-group .lang-btn {
 
 .venture-facts dd {
   font-weight: var(--fw-medium);
+}
+
+.venture-facts:has(> :nth-child(2):last-child) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 
 .venture .actions {

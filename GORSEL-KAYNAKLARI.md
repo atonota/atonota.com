@@ -37,7 +37,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Welldone Izere (https://unsplash.com/@izere_visuals)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/approach.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/approach.yaml` (sayfa görseli ve kart görseli), `src/content/pages/vision.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 4. head-portfolio
@@ -57,7 +57,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/value_creation.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/research.yaml` (sayfa görseli ve kart görseli), `src/content/pages/value_creation.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 6. head-leadership

@@ -2,6 +2,9 @@
 // The portfolio showcase: one large panel per product (photo, name, line, key facts,
 // links to the profile and to the product's own site), then a panel that keeps a place free
 // for the next company. Facts come from the portfolio records; nothing is listed by hand.
+import { Picture } from 'astro:assets';
+import panel from '../assets/panel-home-pending-desktop.jpg';
+import panelTR from '../assets/panel-home-pending-tr-desktop.jpg';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import { publishedList } from '../lib/site-data.mjs';
@@ -26,7 +29,14 @@ const founderHref = ctx.page('contact', { intent: 'founder' });
       return (
         <li class={`venture${i % 2 ? ' venture-reverse' : ''}`}>
           <div class="venture-media">
-            <Photo ctx={ctx} id={r.image} preset="wide" where={`portfolio/${r.id}`} />
+            {r.id === 'corecore' && head.screen ? (
+              <figure class="product-screen">
+                <Picture src={ctx.locale === 'tr-TR' ? panelTR : panel} alt=""
+                  widths={[360, 540, 720, 960, 1200]} sizes="(min-width: 56rem) 40rem, calc(100vw - 2rem)"
+                  formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" decoding="async" />
+                <figcaption>{head.screen}</figcaption>
+              </figure>
+            ) : <Photo ctx={ctx} id={r.image} preset="wide" where={`portfolio/${r.id}`} />}
           </div>
           <div class="venture-text">
             <p class="venture-sector">{tr.sector}</p>
@@ -52,10 +62,12 @@ const founderHref = ctx.page('contact', { intent: 'founder' });
                   <dd>{ctx.number(r.stake / 100, { style: 'percent' })}</dd>
                 </div>
               )}
-              <div>
-                <dt>{ctx.t('portfolio.stage')}</dt>
-                <dd>{tr.stage_label}</dd>
-              </div>
+              {tr.stage_label && (
+                <div>
+                  <dt>{ctx.t('portfolio.stage')}</dt>
+                  <dd>{tr.stage_label}</dd>
+                </div>
+              )}
               {r.licence && (
                 <div>
                   <dt>{ctx.t('portfolio.licence')}</dt>

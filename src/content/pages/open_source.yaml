@@ -1,0 +1,81 @@
+id: open_source
+type: page
+owner: company
+sections:
+  - id: repositories
+    type: cards
+    items:
+      - { id: core, target: "{{corecore_repo}}" }
+      - { id: identity, target: "{{idpass_repo}}" }
+  - id: licences
+    type: statement
+    band: true
+  - id: contribute
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Açık kaynak"
+    summary: "{{corecore}} ve {{idpass}} kaynak kodunu GitHub’da yayımlıyoruz. Projeleri inceleyebilir, değişiklikleri takip edebilir ve katkı önerebilirsiniz."
+    texts:
+      repositories:
+        title: "Kod depoları"
+      core:
+        title: "{{corecore}}"
+        text: "Şirket hesapları, veritabanı ayrımı, üyelikler ve yetki yönetimi."
+        cta: "{{corecore}} kodunu açın"
+      identity:
+        title: "{{idpass}}"
+        text: "Uygulamalarda ortak giriş, hesap kurtarma ve kimlik doğrulama."
+        cta: "{{idpass}} kodunu açın"
+      licences:
+        title: "Hangi lisans geçerli?"
+        lead: "İki ürünün ana kodunu MIT lisansıyla yayımlıyoruz."
+        md: "{{corecore}} barındırma paneli eklentilerinden biri AGPL-3.0 lisansını kullanır. Kodu kullanmadan önce ilgili bileşenin lisans dosyasını inceleyin."
+      contribute:
+        title: "Katkıda bulunun"
+        md: "Bir hata bulduysanız önce projenin GitHub sayfasındaki açık kayıtlara bakın. Yeni bir kayıt açarken beklediğiniz sonucu ve gördüğünüz davranışı anlatın.\n\nGüvenlik açığı bulduysanız [özel bildirim yolunu](/~page/trust) kullanın."
+  en-GB:
+    status: published
+    title: "Open source"
+    summary: "We publish the source code for {{corecore}} and {{idpass}} on GitHub. Explore the projects, follow changes and suggest improvements."
+    texts:
+      repositories:
+        title: "Code repositories"
+      core:
+        title: "{{corecore}}"
+        text: "Company accounts, separate databases, membership and permissions."
+        cta: "View {{corecore}} code"
+      identity:
+        title: "{{idpass}}"
+        text: "Shared sign-in, account recovery and identity verification for applications."
+        cta: "View {{idpass}} code"
+      licences:
+        title: "Which licence applies?"
+        lead: "We release the main code of both products under the MIT licence."
+        md: "One {{corecore}} hosting panel extension uses AGPL-3.0. Check the licence file for the component before using its code."
+      contribute:
+        title: "Contribute"
+        md: "If you find a bug, check existing issues on the project’s GitHub page. When opening an issue, describe what you expected and what happened.\n\nFor vulnerabilities, use our [private reporting channel](/~page/trust)."
+  de-DE:
+    status: published
+    title: "Open Source"
+    summary: "Wir veröffentlichen den Quellcode von {{corecore}} und {{idpass}} auf GitHub. Sie können Änderungen verfolgen und Verbesserungen vorschlagen."
+    texts:
+      repositories:
+        title: "Quellcode auf GitHub"
+      core:
+        title: "{{corecore}}"
+        text: "Firmenkonten, getrennte Datenbanken, Mitgliedschaften und Berechtigungen."
+        cta: "Code von {{corecore}} ansehen"
+      identity:
+        title: "{{idpass}}"
+        text: "Gemeinsame Anmeldung, Kontowiederherstellung und Identitätsprüfung für Anwendungen."
+        cta: "Code von {{idpass}} ansehen"
+      licences:
+        title: "Welche Lizenz gilt?"
+        lead: "Den Hauptcode beider Produkte veröffentlichen wir unter der MIT-Lizenz."
+        md: "Eine Erweiterung des Hosting-Panels von {{corecore}} verwendet AGPL-3.0. Prüfen Sie vor der Nutzung die Lizenzdatei der jeweiligen Komponente."
+      contribute:
+        title: "Mitwirken"
+        md: "Bei Fehlern prüfen Sie zuerst die vorhandenen Einträge auf GitHub. Beschreiben Sie in einem neuen Eintrag das erwartete und das tatsächliche Verhalten.\n\nMelden Sie Sicherheitslücken über unseren [vertraulichen Meldeweg](/~page/trust)."

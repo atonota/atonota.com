@@ -1,0 +1,86 @@
+id: vision
+type: page
+owner: company
+image: head-approach
+sections:
+  - id: intro
+    type: statement
+  - id: goals
+    type: pillars
+    band: true
+    items:
+      - { id: access, icon: key }
+      - { id: isolation, icon: shield }
+      - { id: source, icon: code }
+  - id: capital
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Vizyonumuz"
+    summary: "Yazılım ekiplerinin her yeni uygulamada hesap, giriş ve yetki yönetimini baştan kurmadan çalışabilmesini istiyoruz."
+    texts:
+      intro:
+        title: "Aynı hesap, farklı sorumluluklar"
+        lead: "Bir danışman iki şirketle çalışabilir. İki şirketteki yetkileri farklı olabilir."
+        md: "Danışman bir şirkette ekibe yeni üye eklerken diğerinde yalnızca rapor okuyabilir. Hedefimiz, tek hesapla giriş kolaylığını her şirketin kendi kararlarını verebilmesiyle birleştirmek."
+      goals:
+        title: "Ürünlerimize yön veren tercihler"
+      access:
+        title: "Ortak giriş"
+        text: "{{idpass}} ile kişinin kimliğini doğrulamayı uygulamaların paylaşabileceği bir hizmet olarak geliştiriyoruz."
+      isolation:
+        title: "Şirkete özel alan"
+        text: "{{corecore}} ile her şirketin verisini ayrı bir veritabanında tutuyoruz. Üyelikleri şirket düzeyinde ele alıyoruz."
+      source:
+        title: "İncelenebilir kod"
+        text: "Ekiplerin kullandıkları yazılımın nasıl çalıştığını görebilmeleri için kodu yayımlıyoruz."
+      capital:
+        title: "Ürünlerin ötesinde"
+        md: "[Araştırma ve geliştirme çalışmalarımız](/~page/research) bu tercihleri somutlaştırıyor. Kendi ekibimizin dışında ürün geliştiren girişimlere de [yatırım yapıyoruz](/~page/approach)."
+  en-GB:
+    status: published
+    title: "Our vision"
+    summary: "We want software teams to build new applications without rebuilding accounts, sign-in and permissions each time."
+    texts:
+      intro:
+        title: "One account, different responsibilities"
+        lead: "A consultant might work for two companies with a different role at each."
+        md: "They might invite colleagues at one company and only read reports at the other. We want one simple sign-in while each company retains control over access."
+      goals:
+        title: "Choices that shape our products"
+      access:
+        title: "Shared sign-in"
+        text: "With {{idpass}} we are building identity verification as a service applications can share."
+      isolation:
+        title: "Separate workspaces"
+        text: "In {{corecore}} each company has a separate database. Membership belongs to a specific company."
+      source:
+        title: "Code you can inspect"
+        text: "We publish our code so teams can see how the software they use works."
+      capital:
+        title: "Beyond our products"
+        md: "Our [research and development](/~page/research) puts these choices into practice. We also [invest in independent ventures](/~page/approach) building products of their own."
+  de-DE:
+    status: published
+    title: "Unsere Vision"
+    summary: "Softwareteams sollen Konten, Anmeldung und Berechtigungen bei neuen Anwendungen wiederverwenden können."
+    texts:
+      intro:
+        title: "Ein Konto, verschiedene Aufgaben"
+        lead: "Eine Beraterin kann bei zwei Firmen unterschiedliche Aufgaben haben."
+        md: "Bei einer Firma darf sie Kollegen einladen, bei der anderen nur Berichte lesen. Wir möchten eine einfache Anmeldung ermöglichen. Jede Firma soll selbst über Zugriffsrechte entscheiden."
+      goals:
+        title: "Was unsere Produkte prägt"
+      access:
+        title: "Gemeinsame Anmeldung"
+        text: "Mit {{idpass}} entwickeln wir einen Dienst, über den mehrere Anwendungen die Identität prüfen können."
+      isolation:
+        title: "Eigener Arbeitsbereich"
+        text: "Bei {{corecore}} erhält jede Firma eine eigene Datenbank. Mitgliedschaften gelten für die jeweilige Firma."
+      source:
+        title: "Einsehbarer Code"
+        text: "Wir veröffentlichen den Code, damit Teams die Funktionsweise ihrer Software nachvollziehen können."
+      capital:
+        title: "Über unsere Produkte hinaus"
+        md: "Unsere [Forschung und Entwicklung](/~page/research) setzt diese Ideen um. Wir [investieren auch in unabhängige Unternehmen](/~page/approach), die eigene Produkte entwickeln."

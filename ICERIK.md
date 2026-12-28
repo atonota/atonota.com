@@ -214,3 +214,16 @@ Bugün taslak içerik yoktur. Bütün kayıtlar üç dilde de yayındadır.
 ## Impressum
 
 Künye sayfası `src/content/pages/impressum.yaml` dosyasındadır. Sayfa gerçek şirket bilgilerini gösterir. Bu bilgiler şirket adı, adres, vergi dairesi ve vergi numarasıdır. Bilgiler `src/site.config.mjs` dosyasındaki `company` bölümünden gelir. Adresteki posta kodu ikincil bir kaynaktan alındı.
+
+## Ürünlerin yayın durumu
+
+Dört siteyi aynı klasöre indirin. Ürün durumunu doğruladığınızda bu depodaki
+`src/product-status.json` dosyasında üç dili ve `checkedAt` tarihini güncelleyin.
+`node scripts/product-status.mjs --write` ile kaydı diğer üç siteye kopyalayın.
+`node scripts/product-status.mjs` ile kopyaların aynı olduğunu doğrulayın.
+Değişiklikleri dört depoda birlikte yayımlayın. Her site kendi kopyasıyla derlenir.
+
+Ana sayfadaki iki dildeki panel görüntüleri corecore.dev deposunun
+`src/assets/images/screens/panel-home-pending-desktop.jpg` ve
+`panel-home-pending-tr-desktop.jpg` dosyalarından gelir.
+Ürün ekibi bu görüntüleri örnek verilerle hazırladı.

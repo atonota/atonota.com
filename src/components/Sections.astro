@@ -3,6 +3,7 @@
 // `texts` map in the page locale: texts[section.id] for the section, texts[item.id] for each item.
 // Section types and their fields are described in ICERIK.md (section "Bölüm türleri").
 import Icon from './Icon.astro';
+import Peak from './Peak.astro';
 import MailLink from './MailLink.astro';
 import Photo from './Photo.astro';
 import PhotoBand from './PhotoBand.astro';
@@ -61,13 +62,15 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
           </div>
           <div class="wrap hero-inner">
             <div class="hero-copy">
-              <h1 id="page-title">{tr.title}</h1>
+              {head.about && <a class="hero-about" href={ctx.page('about')}>{head.about}<Icon name="arrow" /></a>}
+              <h1 id="page-title">{tr.title.split(/(?<=[.,]) /u).map((part: string, index: number) => index ? <span> {part}</span> : part)}</h1>
               <p class="hero-lead">{tr.summary}</p>
               <div class="actions">
                 {s.primary && <a class="btn btn-primary" href={ctx.target(s.primary, where)}>{head.primary}<Icon name="arrow" /></a>}
                 {s.secondary && <a class="btn btn-ghost-inverse" href={ctx.target(s.secondary, where)}>{head.secondary}</a>}
               </div>
             </div>
+            <Peak />
             {s.facts && (
               <dl class="hero-facts">
                 {s.facts.map((f: any) => (
@@ -294,7 +297,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
             {Head()}
             <ul class={s.type === 'paths' ? 'paths' : 'grid'} role="list">
               {s.items.map((item: any) => {
-                const href = item.intent ? ctx.page('contact', { intent: item.intent }) : ctx.target(item.target, where);
+                const href = item.intent ? ctx.page('contact', { intent: item.intent }) : ctx.target(text(item.id).target ?? item.target, where);
                 const external = /^https?:/.test(href);
                 return (
                   <li>
