@@ -12,14 +12,12 @@ export interface Option {
   columns?:string[][];
   code?:string;
   detail?:string;
-  related?:Link[];
 }
 export interface Lab {
   title:string;
   style:'route'|'map'|'register'|'journal'|'flow'|'compare'|'reader'|'experiment'|'archive';
   choices:Option[];
   note?:string;
-  shared?:string;
   sub?:string[];
 }
 export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undefined {
@@ -156,8 +154,15 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
     case 'urun-vizyonu': return {style:'map',title:t('Bağlantılı alanlar','Connected areas','Verbundene Bereiche'),choices:groups.map(group=>{
       const locale = ctx.locale as keyof typeof group.title;
       const topic = ctx.records.products.find((r:any)=>r.id==='product-'+group.items[0].slug);
-      const related = ctx.records.products.filter((r:any)=>topic.topic.related.includes(r.id));
-      return {label:group.title[locale],body:ctx.tr(topic).summary,links:[product(group.items[0].slug),...related.map((r:any)=>link(ctx.tr(r).title,ctx.record('products',r.id))),link(group.title[locale]+' ('+group.items.length+')','#'+group.id)]};
+      const neighbours = new Set(ctx.records.products
+        .filter((r:any)=>r.topic.group===group.id)
+        .flatMap((r:any)=>r.topic.related));
+      const related = groups.filter(g=>g.id!==group.id).flatMap(g=>{
+        const other=g.items.find(item=>neighbours.has('product-'+item.slug));
+        if(!other) return [];
+        return [link(g.title[locale]+' · '+other[locale],ctx.record('products','product-'+other.slug))];
+      });
+      return {label:group.title[locale],body:ctx.tr(topic).summary,links:[product(group.items[0].slug),...related.slice(0,2),link(group.title[locale]+' ('+group.items.length+')','#'+group.id)]};
     })};
   }
 }
