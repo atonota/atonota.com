@@ -223,7 +223,7 @@ const chartMax = Math.max(1,...chartValues)
   .lab-tools {align-content:center;flex-direction:column;align-items:stretch}
   .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
   .lab-tools button,.lab-tools input[type=text] {border:var(--line-w) solid var(--c-line);background:var(--c-bg);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm)}
-  .lab-tools button {cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+  .lab-tools button {cursor:pointer;white-space:normal;overflow-wrap:anywhere;transition:none}
   .lab-tools input {display:block;width:100%;margin:0}
   .lab-tools button:hover {border-color:currentColor}
   .lab-tools button:is(:hover,:active) {transform:none}
@@ -288,7 +288,6 @@ const chartMax = Math.max(1,...chartValues)
     .lab-frame:not([hidden]) {animation:lab-enter var(--dur) var(--ease)}
     .lab-frame:not([hidden]) .lab-strip span {animation:lab-enter var(--dur-slow) var(--ease) backwards}
     .lab-strip span:nth-child(even) {animation-delay:var(--dur-fast)}
-    .lab-tools button {transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
     .lab-tools:focus-within + .lab-preview .lab-symbol {transform:translateY(-2px)}
     .lab-symbol {transition:transform var(--dur) var(--ease)}
     @keyframes lab-enter {from{opacity:.55;transform:translateY(var(--sp-1))}to{opacity:1;transform:translateY(0)}}
