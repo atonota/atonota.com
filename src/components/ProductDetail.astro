@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from './Breadcrumbs.astro';
 import Icon from './Icon.astro';
+import PhotoBand from './PhotoBand.astro';
 import { groups } from '../lib/products.mjs';
 import { registryLabel } from '../lib/registry.mjs';
 
@@ -10,26 +11,32 @@ interface Props {
   trail: { label: string; href: string | null }[];
 }
 const { ctx, record, trail } = Astro.props;
+const tr = ctx.tr(record);
 const copy = {
   'tr-TR': {
     stage: 'Ürün planı', example: 'Örnek iş akışı', related: 'İlgili ürünler',
     platform: 'Bu ürünü corecore üzerinde geliştirmeyi planlıyoruz. Ekiplerin erişim yetkilerini tek yerden yönetmesini hedefliyoruz.',
     learn: 'corecore platformunu inceleyin',
+    contactTitle: 'Ekibiniz hangi işi kolaylaştırmak istiyor?',
+    contactText: `E-postanızın konusuna “${tr.title}” yazın. Bugün nasıl çalıştığınızı ve nerede zorlandığınızı anlatın.`,
   },
   'en-GB': {
     stage: 'Product roadmap', example: 'Example workflow', related: 'Related products',
     platform: 'We plan to build this product on corecore so teams can manage access in one place.',
     learn: 'Explore the corecore platform',
+    contactTitle: 'What would your team like to simplify?',
+    contactText: `Use “${tr.title}” as your email subject. Tell us how you work today and what gets in the way.`,
   },
   'de-DE': {
     stage: 'Produktplanung', example: 'Beispielablauf', related: 'Verwandte Produkte',
     platform: 'Wir wollen dieses Produkt auf corecore entwickeln. Teams sollen ihre Zugriffsrechte zentral verwalten können.',
     learn: 'Die Plattform corecore kennenlernen',
+    contactTitle: 'Was möchte Ihr Team vereinfachen?',
+    contactText: `Schreiben Sie „${tr.title}“ in den Betreff Ihrer E-Mail. Beschreiben Sie Ihren Arbeitsablauf und was Ihnen dabei schwerfällt.`,
   },
 };
 const locale = ctx.locale as keyof typeof copy;
 const labels = copy[locale];
-const tr = ctx.tr(record);
 const { group, related, number } = record.topic;
 const area = groups.find(g => g.id === group)!;
 const item = area.items.find(i => i.slug === tr.slug);
@@ -86,7 +93,6 @@ const corecore = ctx.record('portfolio', 'corecore');
       <div class="platform">
         <p>{labels.platform}</p>
         {corecore && <a class="more" href={corecore}><span>{labels.learn}</span><Icon name="arrow" /></a>}
-        {contact && <a class="btn btn-primary" href={contact}><span>{registryLabel('contact', locale)}</span><Icon name="arrow" /></a>}
       </div>
     </div>
   </section>
@@ -106,6 +112,10 @@ const corecore = ctx.record('portfolio', 'corecore');
         </ul>
       </div>
     </section>
+  )}
+  {contact && (
+    <PhotoBand ctx={ctx} headingId="product-contact" title={labels.contactTitle} text={labels.contactText}
+      button={registryLabel('contact', locale)} href={contact} photo="head-approach" where={`products/${record.id}`} />
   )}
 </article>
 <style>

@@ -67,6 +67,7 @@ test('demo contact data uses only example domains and placeholder names', async 
 
 test('plain-language rules: no semicolons, long dashes or "-mektedir" forms in visible text', async ({ page }) => {
   const problems: string[] = [];
+  test.setTimeout(90_000 + PAGES.length * 1_000); // Each route requires a browser navigation.
   for (const path of PAGES) {
     await open(page, path);
     const text = await page.evaluate(() => {

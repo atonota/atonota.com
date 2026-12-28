@@ -32,6 +32,7 @@ test('internal links and in-page anchors resolve on every page; addresses have n
   const ids = new Map<string, Set<string>>();
   const problems: string[] = [];
   const collected: { from: string; href: string }[] = [];
+  test.setTimeout(90_000 + PAGES.length * 1_000); // Each route requires a browser navigation.
   for (const path of PAGES) {
     await open(page, path);
     for (const href of await page.evaluate(() => Array.from(document.querySelectorAll('a[href]')).map((a) => (a as HTMLAnchorElement).href))) collected.push({ from: path, href });
@@ -71,6 +72,7 @@ test('internal links and in-page anchors resolve on every page; addresses have n
 });
 
 test('each page has a description and a title', async ({ page }) => {
+  test.setTimeout(90_000 + PAGES.length * 1_000); // Each route requires a browser navigation.
   for (const path of PAGES) {
     await open(page, path);
     const description = await page.locator('meta[name="description"]').getAttribute('content');

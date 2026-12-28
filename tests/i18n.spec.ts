@@ -120,6 +120,7 @@ test('every header and footer link resolves to a published page', async ({ reque
 test('the language selector lists Deutsch, English (UK), Türkçe and goes to the same record', async ({ page }) => {
   const names = LOCALES.map((l) => l.name);
   expect(names).toEqual(['Deutsch', 'English (UK)', 'Türkçe']);
+  test.setTimeout(90_000 + ROUTES.length * 1_000); // Each route requires a browser navigation.
   for (const r of ROUTES.filter((x) => x.kind === 'detail' || ['home', 'portfolio', 'contact', 'impressum', 'thank_you'].includes(x.id))) {
     await open(page, rel(r.path));
     const options = await page.locator('#dd-language > li').evaluateAll((lis) =>
@@ -182,6 +183,7 @@ test('main content stays in the page language', async ({ page }) => {
     'tr-TR': ['ve', 'bir', 'bu', 'için', 'ile', 'değil', 'olarak', 'gibi', 'daha', 'çok', 'olan', 'veya'],
   };
   const problems: string[] = [];
+  test.setTimeout(90_000 + ROUTES.length * 1_000); // Each route requires a browser navigation.
   for (const r of ROUTES) {
     await open(page, rel(r.path));
     const words = await page.evaluate((locale) => {
