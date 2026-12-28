@@ -1,0 +1,79 @@
+id: product_vision
+type: page
+owner: company
+translations:
+  tr-TR:
+    status: published
+    title: "{{corecore}} ile geliştirme vizyonu"
+    summary: "{{corecore}} ile geliştirmeyi planladığımız yazılımları 8 alanda ve 73 başlıkta topladık. Bugün geliştirdiğimiz ve planladığımız ürünlerle modülleri portföyümüzde bulabilirsiniz."
+    texts:
+      index:
+        title: Ürün alanları
+        back: Alan dizinine dönün
+        portfolio: Ürün ve modüllerin güncel durumunu inceleyin
+      sales:
+        text: Bir kampanyayla başlayan müşteri ilişkisini satış görüşmesinden destek talebine kadar takip etmek.
+      finance:
+        text: Faturaları tahsilatlarla eşleştirmek, giderleri izlemek ve denetim için gereken kayıtları bir araya getirmek.
+      people:
+        text: Çalışanların izinlerini ve vardiyalarını planlamak. Depodan sahaya kadar her ekip için iş dağılımını görmek.
+      work:
+        text: Bir toplantıda alınan kararları görevlere dönüştürmek ve ilgili belgeleri proje ekibiyle paylaşmak.
+      design:
+        text: İlk taslağı birlikte çizmek, görselleri düzenlemek ve onaylanan içeriği web sitesinde yayımlamak.
+      data:
+        text: Taranmış bir faturadan tutarı okumak, kayıtlarla karşılaştırmak ve farkları inceleme için işaretlemek.
+      technology:
+        text: Bir ekip üyesinin uygulamalara erişimini yönetmek, yazılımı güncellemek ve gerektiğinde yedekten geri yüklemek.
+      industries:
+        text: Klinik randevularından inşaat projelerine kadar her sektörün kendi işleyişine uygun yazılımlar geliştirmek.
+  en-GB:
+    status: published
+    title: "Our vision for building with {{corecore}}"
+    summary: "Our product vision for {{corecore}} covers 73 product topics across 8 areas. The portfolio shows which products and modules we are building or planning."
+    texts:
+      index:
+        title: Product areas
+        back: Back to product areas
+        portfolio: Check the status of products and modules
+      sales:
+        text: Follow a customer relationship from the first campaign through sales conversations and support requests.
+      finance:
+        text: Match invoices with payments, track expenses and gather records for an audit.
+      people:
+        text: Plan leave and shifts. See how work is assigned across warehouse and field teams.
+      work:
+        text: Turn meeting decisions into tasks and share the relevant documents with the project team.
+      design:
+        text: Sketch ideas together, edit images and publish approved content on the website.
+      data:
+        text: Read amounts from scanned invoices, compare them with existing records and flag differences for review.
+      technology:
+        text: Manage a colleague’s access to applications, update software and restore data from backups when needed.
+      industries:
+        text: Build software around the routines of each sector, from clinic appointments to construction projects.
+  de-DE:
+    status: published
+    title: "Unsere Produktvision für {{corecore}}"
+    summary: "Unsere Produktvision für {{corecore}} umfasst 73 Produktthemen in 8 Bereichen. Im Portfolio zeigen wir, welche Produkte und Module wir entwickeln oder planen."
+    texts:
+      index:
+        title: Produktbereiche
+        back: Zurück zur Übersicht
+        portfolio: Stand der Produkte und Module ansehen
+      sales:
+        text: Kundenbeziehungen von der ersten Kampagne über Verkaufsgespräche bis zur Supportanfrage verfolgen.
+      finance:
+        text: Rechnungen mit Zahlungen abgleichen, Ausgaben verfolgen und Unterlagen für eine Prüfung zusammenstellen.
+      people:
+        text: Urlaub und Schichten planen. Die Aufgabenverteilung im Lager und im Außendienst überblicken.
+      work:
+        text: Beschlüsse aus Besprechungen in Aufgaben überführen und die zugehörigen Dokumente mit dem Projektteam teilen.
+      design:
+        text: Gemeinsam Ideen skizzieren, Bilder bearbeiten und freigegebene Inhalte auf der Website veröffentlichen.
+      data:
+        text: Beträge aus gescannten Rechnungen lesen, mit Buchungen vergleichen und Abweichungen zur Prüfung markieren.
+      technology:
+        text: Zugriffsrechte für Anwendungen verwalten, Software aktualisieren und bei Bedarf Daten aus Sicherungen wiederherstellen.
+      industries:
+        text: Software auf die Abläufe einzelner Branchen abstimmen, von der Terminvergabe in Kliniken bis zu Bauprojekten.

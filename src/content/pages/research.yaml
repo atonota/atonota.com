@@ -35,7 +35,10 @@ translations:
       data:
         title: "Şirket verilerini nasıl ayırıyoruz?"
         lead: "{{corecore}} içinde her şirket için ayrı bir site ve veritabanı kullanıyoruz."
-        md: "Aynı uygulamayı kullanan iki şirket düşünün. Birinin verilerini yedeklerken diğerinin kayıtlarını ayıklamak gerekmez. [{{corecore}} mimarisini inceleyin]({{corecore_dev}})."
+        md: |
+          Aynı uygulamayı kullanan iki şirket düşünün. Birinin verilerini yedeklerken diğerinin kayıtlarını ayıklamak gerekmez. [{{corecore}} mimarisini inceleyin]({{corecore_dev}}).
+
+          [Ürün vizyonumuzdaki uygulamalarda](/~page/product_vision) ekiplerin sipariş bilgilerini nasıl paylaşabileceğini araştırıyoruz. Örneğin atölye, ödeme bilgilerine erişmeden dolabın ölçülerini görebilmeli.
       source:
         title: "Kodu ve belgeleri inceleyin"
         md: "[{{idpass}} belgelerinde]({{idpass_url}}) uygulamaların nasıl bağlandığını okuyun. İki ürünün koduna [açık kaynak sayfasından](/~page/open_source) ulaşabilirsiniz."
@@ -59,7 +62,10 @@ translations:
       data:
         title: "How do we separate company data?"
         lead: "Each company in {{corecore}} has its own site and database."
-        md: "Consider two companies using the same application. Backing up one database requires no filtering of the other company’s records. [Explore the {{corecore}} architecture]({{corecore_dev}})."
+        md: |
+          Consider two companies using the same application. Backing up one database requires no filtering of the other company’s records. [Explore the {{corecore}} architecture]({{corecore_dev}}).
+
+          For our [planned applications](/~page/product_vision), we are exploring how teams could share order details. A workshop should see a wardrobe’s measurements without gaining access to payment details.
       source:
         title: "Explore code and documentation"
         md: "Read how applications connect in the [{{idpass}} documentation]({{idpass_url}}). Find both repositories on our [open source page](/~page/open_source)."
@@ -83,7 +89,10 @@ translations:
       data:
         title: "Wie trennen wir Firmendaten?"
         lead: "Jede Firma hat in {{corecore}} eine eigene Website und eine eigene Datenbank."
-        md: "Zwei Firmen nutzen dieselbe Anwendung. Bei einer Datensicherung für eine Firma müssen keine fremden Datensätze herausgefiltert werden. [Architektur von {{corecore}} ansehen]({{corecore_dev}})."
+        md: |
+          Zwei Firmen nutzen dieselbe Anwendung. Bei einer Datensicherung für eine Firma müssen keine fremden Datensätze herausgefiltert werden. [Architektur von {{corecore}} ansehen]({{corecore_dev}}).
+
+          Für die [geplanten Anwendungen](/~page/product_vision) untersuchen wir, wie Teams Auftragsdaten teilen können. Die Werkstatt soll etwa die Maße eines Schranks sehen, ohne Zugriff auf Zahlungsdaten zu erhalten.
       source:
         title: "Code und Dokumentation"
         md: "Die [Dokumentation von {{idpass}}]({{idpass_url}}) erklärt, wie Anwendungen sich verbinden. Beide Projekte finden Sie auf unserer [Open-Source-Seite](/~page/open_source)."

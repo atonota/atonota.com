@@ -28,6 +28,12 @@ translations:
 
       [Anwendungen und geplante Module ansehen](/~page/portfolio)
 
+      ## Was wir mit {{corecore}} vorhaben
+
+      Unsere Produktvision umfasst 73 Produktideen aus acht Bereichen. Wir wollen gemeinsame Berechtigungen für Vertrieb, Finanzen und weitere Anwendungen nutzen. HRMS TR ist in Entwicklung. CRM und Webshop sind geplant. Diese drei Anwendungen sind noch nicht verfügbar.
+
+      [Produktvision ansehen](/~page/product_vision)
+
       ## Werkzeuge für Entwicklung und Verwaltung
 
       Mit dem Entwicklungspaket (SDK) können Teams ihre Anwendungen an {{corecore}} anbinden. Im Verwaltungsbereich sollen Verantwortliche die Mitglieder und Rechte ihrer Firma verwalten.
@@ -82,6 +88,12 @@ translations:
 
       [Explore applications and planned modules](/~page/portfolio)
 
+      ## What we plan to build with {{corecore}}
+
+      Our product vision covers 73 product concepts across eight areas. We aim to share permissions across sales, finance and other applications. HRMS TR is in development. CRM and Webshop are planned. None of these three applications is available yet.
+
+      [Explore the product vision](/~page/product_vision)
+
       ## Development and administration tools
 
       Teams can use the software development kit (SDK) to connect applications to {{corecore}}. The administration panel is designed to let companies manage their own members and permissions.
@@ -135,6 +147,12 @@ translations:
       HRMS TR uygulamasını Türkiye’deki insan kaynakları ekipleri için geliştiriyoruz. Planladığımız akışta çalışan, hesabına giriş yapar ve izin ister. Uygulama, talebi aynı şirkette izinleri değerlendirme yetkisi olan kişiye iletir.
 
       [Uygulamaları ve planlanan modülleri inceleyin](/~page/portfolio)
+
+      ## {{corecore}} ile neler planlıyoruz?
+
+      Ürün vizyonumuz sekiz alanda 73 ürün başlığını kapsıyor. Satış, finans ve diğer uygulamalarda yetkileri aynı altyapı üzerinden yönetmeyi hedefliyoruz. HRMS TR geliştiriliyor. CRM ve Webshop planlandı. Bu üç uygulama henüz kullanıma açılmadı.
+
+      [Ürün vizyonunu inceleyin](/~page/product_vision)
 
       ## Geliştirme ve yönetim araçları
 

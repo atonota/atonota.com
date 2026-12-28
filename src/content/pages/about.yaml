@@ -24,6 +24,8 @@ translations:
         md: |
           Mit {{idpass}} und {{corecore}} entwickeln wir dafür wiederverwendbare Software. Unsere [Forschung und Entwicklung](/~page/research) verbindet Identität und Zugriffsrechte. Den [Quellcode](/~page/open_source) veröffentlichen wir auf GitHub.
 
+          In unserer [Produktvision für {{corecore}}](/~page/product_vision) verbinden wir 73 Produktideen aus acht Bereichen.
+
           Lesen Sie, [was uns antreibt](/~page/vision) und [wie wir investieren](/~page/approach).
       company-facts:
         title: Angaben zum Unternehmen
@@ -59,6 +61,8 @@ translations:
         md: |
           We build reusable software for both tasks with {{idpass}} and {{corecore}}. Our [research and development](/~page/research) connects identity and access control. We publish the [source code](/~page/open_source) on GitHub.
 
+          Our [product vision for {{corecore}}](/~page/product_vision) brings together 73 product concepts across eight areas.
+
           Explore [our vision](/~page/vision) and [how we invest](/~page/approach).
       company-facts:
         title: Company details
@@ -93,6 +97,8 @@ translations:
         lead: "Birçok uygulamada karşımıza iki soru çıkıyor. Kim giriş yapıyor? Hangi işlemleri yapabilir?"
         md: |
           {{idpass}} ve {{corecore}} ile ekiplerin farklı uygulamalarda kullanabileceği çözümler geliştiriyoruz. [Araştırma ve geliştirme çalışmalarımızda](/~page/research) kimlik ve erişim yetkilerini birlikte ele alıyoruz. [Kaynak kodumuzu](/~page/open_source) GitHub’da yayımlıyoruz.
+
+          [{{corecore}} ile geliştirme vizyonumuz](/~page/product_vision) sekiz alanda 73 ürün başlığını kapsıyor.
 
           [Vizyonumuzu](/~page/vision) ve [yatırım yaklaşımımızı](/~page/approach) inceleyin.
       company-facts:

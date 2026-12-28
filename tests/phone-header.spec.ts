@@ -174,12 +174,12 @@ test('turning the screen or a wider window: the open menu ends cleanly, no scrim
   await page.setViewportSize({ width: 768, height: 1024 });
   await open(page, home('tr-TR'));
   await toggle(page).click();
-  await page.locator('.nav-main .nav-group-btn').focus();
+  await page.locator('.nav-main .nav-group-btn').first().focus();
   await page.setViewportSize({ width: 1366, height: 900 });
   await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
   await expect(toggle(page)).toBeHidden();
   await expect.poll(() => page.locator('.scrim').evaluate((el) => getComputedStyle(el).opacity)).toBe('0');
-  await expect(page.locator('.nav-main .nav-group-btn')).toBeFocused();
+  await expect(page.locator('.nav-main .nav-group-btn').first()).toBeFocused();
   // Between two compact sizes the menu stays open with its place.
   await page.setViewportSize({ width: 320, height: 400 });
   await toggle(page).click();

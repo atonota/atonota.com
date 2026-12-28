@@ -227,3 +227,14 @@ Ana sayfadaki iki dildeki panel görüntüleri corecore.dev deposunun
 `src/assets/images/screens/panel-home-pending-desktop.jpg` ve
 `panel-home-pending-tr-desktop.jpg` dosyalarından gelir.
 Ürün ekibi bu görüntüleri örnek verilerle hazırladı.
+
+## Ürün vizyonu
+
+Ana sayfadaki sekiz alan ve ürün vizyonu sayfasındaki 73 başlık
+`src/data/product-vision.json` dosyasından gelir. Bir çeviriyi düzeltirken
+aynı kaydın dil alanını değiştirin. Alan kimlikleri doğrudan bağlantılarda kullanılır.
+Ürün vizyonunda yer almak kullanıma açılma anlamına gelmez.
+Ürünlerin geliştirme durumlarını portföyde ayrıca belirtin.
+
+Portföydeki iş modülleri için `accordion` bölümünü kullanın.
+`faq` yalnızca kullanıcıya soru ve yanıt olarak gösterilen içerikler içindir.

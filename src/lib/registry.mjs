@@ -23,7 +23,8 @@ export const PAGE_REGISTRY = {
   open_source: { 'de-DE': ['Open Source', '/open-source'], 'en-GB': ['Open source', '/open-source'], 'tr-TR': ['Açık kaynak', '/acik-kaynak'] },
   trust: { 'de-DE': ['Vertrauenszentrum', '/vertrauen'], 'en-GB': ['Trust centre', '/trust'], 'tr-TR': ['Güven merkezi', '/guven-merkezi'] },
   approach: { 'de-DE': ['Investitionen', '/investmentansatz'], 'en-GB': ['Investment', '/investment-approach'], 'tr-TR': ['Yatırım', '/yatirim-yaklasimi'] },
-  portfolio: { 'de-DE': ['Produkte', '/portfolio'], 'en-GB': ['Products', '/portfolio'], 'tr-TR': ['Ürünler', '/portfoy'] },
+  portfolio: { 'de-DE': ['Portfolio', '/portfolio'], 'en-GB': ['Portfolio', '/portfolio'], 'tr-TR': ['Portföy', '/portfoy'] },
+  product_vision: { 'de-DE': ['Produktvision', '/produktvision'], 'en-GB': ['Product vision', '/product-vision'], 'tr-TR': ['Ürün vizyonu', '/urun-vizyonu'] },
   value_creation: { 'de-DE': ['Wie wir begleiten', '/wertschoepfung'], 'en-GB': ['How we support companies', '/how-we-support'], 'tr-TR': ['Nasıl destekliyoruz', '/nasil-destekliyoruz'] },
   leadership: { 'de-DE': ['Vorstand und Aufsichtsrat', '/ueber-uns/fuehrung'], 'en-GB': ['Leadership and board', '/about/leadership'], 'tr-TR': ['İcra ve denetim kurulu', '/hakkimizda/yonetim'] },
   governance: { 'de-DE': ['Corporate Governance', '/ueber-uns/corporate-governance'], 'en-GB': ['Corporate governance', '/about/governance'], 'tr-TR': ['Kurumsal yönetim', '/hakkimizda/kurumsal-yonetim'] },
@@ -70,7 +71,7 @@ export const PAGE_PARENT = {
 /** Header navigation (maximum depth two). Labels for dropdowns live in the message files. */
 export const HEADER_NAV = [
   { id: 'about_menu', type: 'dropdown', label: 'nav.about', pages: ['about', 'vision', 'trust', 'partners', 'leadership', 'governance', 'responsibility', 'news', 'careers'] },
-  { id: 'portfolio_link', type: 'link', page: 'portfolio' },
+  { id: 'products_menu', type: 'dropdown', label: 'nav.products', pages: ['portfolio', 'product_vision'] },
   { id: 'research_link', type: 'link', page: 'research' },
   { id: 'open_link', type: 'link', page: 'open_source' },
   { id: 'approach_link', type: 'link', page: 'approach' },
@@ -81,7 +82,7 @@ export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', int
 /** Footer structure. Empty columns are removed. */
 export const FOOTER_COLUMNS = [
   { label: 'footer.holding', pages: ['about', 'vision', 'trust', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
-  { label: 'footer.technology', pages: ['portfolio', 'research', 'open_source'] },
+  { label: 'footer.technology', pages: ['portfolio', 'product_vision', 'research', 'open_source'] },
   { label: 'footer.investment', pages: ['approach', 'partners', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
 ];
 export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'];
@@ -89,7 +90,7 @@ export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'acces
 /** Sitemap page groups (human sitemap): heading key -> page ids. Detail records follow their parent. */
 export const SITEMAP_GROUPS = [
   { id: 'holding', pages: ['home', 'about', 'vision', 'trust', 'leadership', 'governance', 'responsibility'] },
-  { id: 'portfolio', pages: ['portfolio', 'research', 'open_source'] },
+  { id: 'portfolio', pages: ['portfolio', 'product_vision', 'research', 'open_source'] },
   { id: 'investors', pages: ['approach', 'partners', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
   { id: 'press', pages: ['news', 'careers', 'contact'] },
   { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },

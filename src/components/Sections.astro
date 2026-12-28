@@ -4,6 +4,7 @@
 // Section types and their fields are described in ICERIK.md (section "Bölüm türleri").
 import Icon from './Icon.astro';
 import Peak from './Peak.astro';
+import ProductIndex from './ProductIndex.astro';
 import MailLink from './MailLink.astro';
 import Photo from './Photo.astro';
 import PhotoBand from './PhotoBand.astro';
@@ -87,6 +88,9 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
     }
 
     if (s.type === 'statement') {
+      if (s.variant === 'product-index' && ctx.page('product_vision')) {
+        return <ProductIndex ctx={ctx} head={head} headingId={hid} />;
+      }
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap statement">
@@ -357,7 +361,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       );
     }
 
-    if (s.type === 'faq') {
+    if (s.type === 'faq' || s.type === 'accordion') {
       return (
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap faq-layout">

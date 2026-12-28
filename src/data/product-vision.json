@@ -1,0 +1,447 @@
+[
+  {
+    "id": "sales",
+    "title": {
+      "tr-TR": "Satış, Pazarlama ve Müşteri",
+      "en-GB": "Sales, marketing and customer relationships",
+      "de-DE": "Vertrieb, Marketing und Kundenbeziehungen"
+    },
+    "items": [
+      {
+        "tr-TR": "CRM",
+        "en-GB": "CRM",
+        "de-DE": "CRM"
+      },
+      {
+        "tr-TR": "Satış Zekâsı",
+        "en-GB": "Sales intelligence",
+        "de-DE": "Vertriebsanalysen"
+      },
+      {
+        "tr-TR": "Satış Etkileşimi ve Satış Hızlandırma",
+        "en-GB": "Sales engagement and acceleration",
+        "de-DE": "Kundenansprache und Vertriebsbeschleunigung"
+      },
+      {
+        "tr-TR": "Satış Etkinleştirme",
+        "en-GB": "Sales enablement",
+        "de-DE": "Vertriebsunterstützung"
+      },
+      {
+        "tr-TR": "Gelir Operasyonları ve Zekâsı (RO&I)",
+        "en-GB": "Revenue operations and intelligence (RO&I)",
+        "de-DE": "Umsatzsteuerung und Umsatzanalysen (RO&I)"
+      },
+      {
+        "tr-TR": "Sözleşme Yaşam Döngüsü Yönetimi (CLM)",
+        "en-GB": "Contract lifecycle management (CLM)",
+        "de-DE": "Vertragslebenszyklusmanagement (CLM)"
+      },
+      {
+        "tr-TR": "Pazarlama Otomasyonu",
+        "en-GB": "Marketing automation",
+        "de-DE": "Marketingautomatisierung"
+      },
+      {
+        "tr-TR": "Dijital Reklamcılık",
+        "en-GB": "Digital advertising",
+        "de-DE": "Digitale Werbung"
+      },
+      {
+        "tr-TR": "E-posta Pazarlama",
+        "en-GB": "Email marketing",
+        "de-DE": "E-Mail-Marketing"
+      },
+      {
+        "tr-TR": "Sosyal Medya Yönetimi ve Sosyal Medya Dinleme",
+        "en-GB": "Social media management and listening",
+        "de-DE": "Social-Media-Management und Social Listening"
+      },
+      {
+        "tr-TR": "SEO ve Yerel SEO",
+        "en-GB": "SEO and local SEO",
+        "de-DE": "Suchmaschinenoptimierung und lokale SEO"
+      },
+      {
+        "tr-TR": "Hesap Tabanlı Pazarlama ve Satış Ortaklığı",
+        "en-GB": "Account-based marketing and affiliate marketing",
+        "de-DE": "Account-basiertes Marketing und Affiliate-Marketing"
+      },
+      {
+        "tr-TR": "Müşteri Veri Platformları (CDP)",
+        "en-GB": "Customer data platforms (CDP)",
+        "de-DE": "Kundendatenplattformen (CDP)"
+      },
+      {
+        "tr-TR": "Çevrim İçi İtibar Yönetimi",
+        "en-GB": "Online reputation management",
+        "de-DE": "Online-Reputationsmanagement"
+      },
+      {
+        "tr-TR": "Müşteri Hizmetleri ve Yardım Masası",
+        "en-GB": "Customer service and help desk",
+        "de-DE": "Kundenservice und Helpdesk"
+      },
+      {
+        "tr-TR": "Canlı Sohbet",
+        "en-GB": "Live chat",
+        "de-DE": "Livechat"
+      },
+      {
+        "tr-TR": "Müşteri Başarısı",
+        "en-GB": "Customer success",
+        "de-DE": "Kundenerfolg"
+      },
+      {
+        "tr-TR": "Müşteri Hizmetleri Otomasyonu",
+        "en-GB": "Customer service automation",
+        "de-DE": "Automatisierung im Kundenservice"
+      }
+    ]
+  },
+  {
+    "id": "finance",
+    "title": {
+      "tr-TR": "Finans, Hukuk ve Kurumsal Yönetim",
+      "en-GB": "Finance, legal and corporate governance",
+      "de-DE": "Finanzen, Recht und Unternehmensführung"
+    },
+    "items": [
+      {
+        "tr-TR": "ERP",
+        "en-GB": "ERP",
+        "de-DE": "ERP"
+      },
+      {
+        "tr-TR": "Muhasebe ve Finans",
+        "en-GB": "Accounting and finance",
+        "de-DE": "Buchhaltung und Finanzen"
+      },
+      {
+        "tr-TR": "Gider Yönetimi",
+        "en-GB": "Expense management",
+        "de-DE": "Ausgabenverwaltung"
+      },
+      {
+        "tr-TR": "Faturalandırma ve Tahsilat",
+        "en-GB": "Billing and collections",
+        "de-DE": "Abrechnung und Forderungseinzug"
+      },
+      {
+        "tr-TR": "Abonelik Gelir Yönetimi",
+        "en-GB": "Subscription revenue management",
+        "de-DE": "Verwaltung von Abonnementerlösen"
+      },
+      {
+        "tr-TR": "Ödeme Ağ Geçitleri",
+        "en-GB": "Payment gateways",
+        "de-DE": "Zahlungsschnittstellen"
+      },
+      {
+        "tr-TR": "Borç Hesapları Otomasyonu",
+        "en-GB": "Accounts payable automation",
+        "de-DE": "Automatisierung der Kreditorenbuchhaltung"
+      },
+      {
+        "tr-TR": "Satış Vergisi ve KDV Uyumu",
+        "en-GB": "Sales tax and VAT compliance",
+        "de-DE": "Einhaltung von Verkaufs- und Umsatzsteuervorschriften"
+      },
+      {
+        "tr-TR": "Yönetişim, Risk ve Uyum",
+        "en-GB": "Governance, risk and compliance",
+        "de-DE": "Governance, Risiko und Compliance"
+      },
+      {
+        "tr-TR": "Kurumsal Risk Yönetimi (ERM) ve Denetim Yönetimi",
+        "en-GB": "Enterprise risk management (ERM) and audit management",
+        "de-DE": "Unternehmensweites Risikomanagement (ERM) und Prüfungsmanagement"
+      },
+      {
+        "tr-TR": "Hukuk Yazılımları",
+        "en-GB": "Legal software",
+        "de-DE": "Rechtssoftware"
+      }
+    ]
+  },
+  {
+    "id": "people",
+    "title": {
+      "tr-TR": "İnsan Kaynakları ve Operasyon",
+      "en-GB": "Human resources and operations",
+      "de-DE": "Personal und betriebliche Abläufe"
+    },
+    "items": [
+      {
+        "tr-TR": "Çekirdek İK ve HCM",
+        "en-GB": "Core HR and human capital management (HCM)",
+        "de-DE": "Personalverwaltung und Human Capital Management (HCM)"
+      },
+      {
+        "tr-TR": "Bordro ve Küresel Bordro",
+        "en-GB": "Payroll and global payroll",
+        "de-DE": "Lokale und internationale Lohnabrechnung"
+      },
+      {
+        "tr-TR": "Zaman Takibi ve İş Gücü Yönetimi",
+        "en-GB": "Time tracking and workforce management",
+        "de-DE": "Zeiterfassung und Personaleinsatzplanung"
+      },
+      {
+        "tr-TR": "İK Analitiği",
+        "en-GB": "HR analytics",
+        "de-DE": "Personalanalysen"
+      },
+      {
+        "tr-TR": "E-Ticaret Platformları",
+        "en-GB": "E-commerce platforms",
+        "de-DE": "E-Commerce-Plattformen"
+      },
+      {
+        "tr-TR": "Tedarik Zinciri ve Lojistik",
+        "en-GB": "Supply chain and logistics",
+        "de-DE": "Lieferkette und Logistik"
+      },
+      {
+        "tr-TR": "Elektronik Veri Değişimi (EDI)",
+        "en-GB": "Electronic data interchange (EDI)",
+        "de-DE": "Elektronischer Datenaustausch (EDI)"
+      },
+      {
+        "tr-TR": "Saha Hizmetleri Yönetimi",
+        "en-GB": "Field service management",
+        "de-DE": "Außendienststeuerung"
+      }
+    ]
+  },
+  {
+    "id": "work",
+    "title": {
+      "tr-TR": "Üretkenlik, İletişim ve İş Birliği",
+      "en-GB": "Productivity, communication and collaboration",
+      "de-DE": "Produktivität, Kommunikation und Zusammenarbeit"
+    },
+    "items": [
+      {
+        "tr-TR": "Proje ve İş Yönetimi",
+        "en-GB": "Project and work management",
+        "de-DE": "Projekt- und Arbeitsmanagement"
+      },
+      {
+        "tr-TR": "Ürün Yönetimi",
+        "en-GB": "Product management",
+        "de-DE": "Produktmanagement"
+      },
+      {
+        "tr-TR": "İletişim ve İş Birliği",
+        "en-GB": "Communication and collaboration",
+        "de-DE": "Kommunikation und Zusammenarbeit"
+      },
+      {
+        "tr-TR": "Video Konferans ve Web Semineri",
+        "en-GB": "Video conferencing and webinars",
+        "de-DE": "Videokonferenzen und Webinare"
+      },
+      {
+        "tr-TR": "VoIP ve Kurumsal Telefon",
+        "en-GB": "VoIP and business telephony",
+        "de-DE": "VoIP und Unternehmenstelefonie"
+      },
+      {
+        "tr-TR": "Ofis Yönetimi ve Çalışan İntraneti",
+        "en-GB": "Office management and employee intranet",
+        "de-DE": "Büroverwaltung und Intranet für Mitarbeitende"
+      },
+      {
+        "tr-TR": "Bulut İçerik İş Birliği ve Doküman Oluşturma",
+        "en-GB": "Cloud content collaboration and document creation",
+        "de-DE": "Gemeinsame Inhalte in der Cloud und Dokumentenerstellung"
+      },
+      {
+        "tr-TR": "E-İmza",
+        "en-GB": "Electronic signatures",
+        "de-DE": "Elektronische Signaturen"
+      },
+      {
+        "tr-TR": "Anket ve Deneyim Yönetimi",
+        "en-GB": "Surveys and experience management",
+        "de-DE": "Umfragen und Erfahrungsmanagement"
+      },
+      {
+        "tr-TR": "Dijital Adaptasyon Platformları",
+        "en-GB": "Digital adoption platforms",
+        "de-DE": "Plattformen zur Einführung digitaler Anwendungen"
+      }
+    ]
+  },
+  {
+    "id": "design",
+    "title": {
+      "tr-TR": "Tasarım ve İçerik",
+      "en-GB": "Design and content",
+      "de-DE": "Design und Inhalte"
+    },
+    "items": [
+      {
+        "tr-TR": "Tasarım ve Grafik Düzenleme",
+        "en-GB": "Design and graphics editing",
+        "de-DE": "Design und Grafikbearbeitung"
+      },
+      {
+        "tr-TR": "Masaüstü Yayıncılık ve İçerik Üretimi",
+        "en-GB": "Desktop publishing and content creation",
+        "de-DE": "Desktop-Publishing und Inhaltserstellung"
+      },
+      {
+        "tr-TR": "Görsel İş Birliği ve Dijital Beyaz Tahta",
+        "en-GB": "Visual collaboration and digital whiteboards",
+        "de-DE": "Visuelle Zusammenarbeit und digitale Whiteboards"
+      },
+      {
+        "tr-TR": "Web İçerik Yönetimi",
+        "en-GB": "Web content management",
+        "de-DE": "Verwaltung von Webinhalten"
+      },
+      {
+        "tr-TR": "Dijital Varlık Yönetimi",
+        "en-GB": "Digital asset management",
+        "de-DE": "Verwaltung digitaler Medien"
+      }
+    ]
+  },
+  {
+    "id": "data",
+    "title": {
+      "tr-TR": "Veri, Yapay Zekâ ve Otomasyon",
+      "en-GB": "Data, artificial intelligence and automation",
+      "de-DE": "Daten, künstliche Intelligenz und Automatisierung"
+    },
+    "items": [
+      {
+        "tr-TR": "İş Zekâsı (BI) ve Analitik",
+        "en-GB": "Business intelligence (BI) and analytics",
+        "de-DE": "Business Intelligence (BI) und Analysen"
+      },
+      {
+        "tr-TR": "Dijital Analitik ve Ürün Analitiği",
+        "en-GB": "Digital and product analytics",
+        "de-DE": "Digitale Analysen und Produktanalysen"
+      },
+      {
+        "tr-TR": "Yapay Zekâ Sohbet Botları ve Diyaloğa Dayalı Yapay Zekâ",
+        "en-GB": "AI chatbots and conversational AI",
+        "de-DE": "KI-Chatbots und dialogorientierte KI"
+      },
+      {
+        "tr-TR": "Büyük Dil Modelleri (LLM)",
+        "en-GB": "Large language models (LLM)",
+        "de-DE": "Große Sprachmodelle (LLM)"
+      },
+      {
+        "tr-TR": "Yapay Zekâ Ajanları ve Ajan Oluşturucular",
+        "en-GB": "AI agents and agent builders",
+        "de-DE": "KI-Agenten und Werkzeuge zur Agentenerstellung"
+      },
+      {
+        "tr-TR": "Yapay Zekâ Görsel Üreticileri ve Metinden Sese Dönüştürme",
+        "en-GB": "AI image generation and text-to-speech",
+        "de-DE": "KI-Bildgenerierung und Sprachsynthese aus Text"
+      },
+      {
+        "tr-TR": "MLOps ve Vektör Veritabanları",
+        "en-GB": "MLOps and vector databases",
+        "de-DE": "MLOps und Vektordatenbanken"
+      },
+      {
+        "tr-TR": "İş Akışı Otomasyonu",
+        "en-GB": "Workflow automation",
+        "de-DE": "Automatisierung von Arbeitsabläufen"
+      },
+      {
+        "tr-TR": "Optik Karakter Tanıma (OCR)",
+        "en-GB": "Optical character recognition (OCR)",
+        "de-DE": "Optische Zeichenerkennung (OCR)"
+      }
+    ]
+  },
+  {
+    "id": "technology",
+    "title": {
+      "tr-TR": "BT, Güvenlik ve Geliştirici Araçları",
+      "en-GB": "IT, security and developer tools",
+      "de-DE": "IT, Sicherheit und Entwicklungswerkzeuge"
+    },
+    "items": [
+      {
+        "tr-TR": "Siber Güvenlik ve Güvenlik Uyumu",
+        "en-GB": "Cybersecurity and security compliance",
+        "de-DE": "Cybersicherheit und Einhaltung von Sicherheitsvorgaben"
+      },
+      {
+        "tr-TR": "Tekli Oturum Açma (SSO) ve Kimlik Yönetimi",
+        "en-GB": "Single sign-on (SSO) and identity management",
+        "de-DE": "Single Sign-on (SSO) und Identitätsverwaltung"
+      },
+      {
+        "tr-TR": "BT Yönetimi ve BT Altyapısı",
+        "en-GB": "IT management and infrastructure",
+        "de-DE": "IT-Verwaltung und IT-Infrastruktur"
+      },
+      {
+        "tr-TR": "Barındırma (Hosting) ve PaaS",
+        "en-GB": "Hosting and platform as a service (PaaS)",
+        "de-DE": "Hosting und Platform as a Service (PaaS)"
+      },
+      {
+        "tr-TR": "İlişkisel Veritabanları",
+        "en-GB": "Relational databases",
+        "de-DE": "Relationale Datenbanken"
+      },
+      {
+        "tr-TR": "Sürekli Dağıtım ve Mobil Geliştirme Platformları",
+        "en-GB": "Continuous deployment and mobile development platforms",
+        "de-DE": "Kontinuierliche Bereitstellung und mobile Entwicklungsplattformen"
+      },
+      {
+        "tr-TR": "SaaS Yedekleme ve Kurtarma",
+        "en-GB": "SaaS backup and recovery",
+        "de-DE": "SaaS-Datensicherung und Wiederherstellung"
+      }
+    ]
+  },
+  {
+    "id": "industries",
+    "title": {
+      "tr-TR": "Dikey Sektör Yazılımları",
+      "en-GB": "Industry-specific software",
+      "de-DE": "Branchensoftware"
+    },
+    "items": [
+      {
+        "tr-TR": "Sağlık, Klinik Yönetimi ve Teletıp",
+        "en-GB": "Healthcare, clinic management and telemedicine",
+        "de-DE": "Gesundheit, Praxisverwaltung und Telemedizin"
+      },
+      {
+        "tr-TR": "Eğitim",
+        "en-GB": "Education",
+        "de-DE": "Bildung"
+      },
+      {
+        "tr-TR": "Gayrimenkul",
+        "en-GB": "Real estate",
+        "de-DE": "Immobilien"
+      },
+      {
+        "tr-TR": "İnşaat Proje Yönetimi, CAD, BIM ve CAM",
+        "en-GB": "Construction project management, CAD, BIM and CAM",
+        "de-DE": "Bauprojektmanagement, CAD, BIM und CAM"
+      },
+      {
+        "tr-TR": "Kâr Amacı Gütmeyen Kuruluşlar",
+        "en-GB": "Non-profit organisations",
+        "de-DE": "Gemeinnützige Organisationen"
+      }
+    ]
+  }
+]
