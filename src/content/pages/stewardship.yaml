@@ -1,0 +1,89 @@
+id: stewardship
+type: page
+owner: company
+image: head-governance
+sections:
+  - id: company
+    type: statement
+  - id: teams
+    type: pillars
+    band: true
+    items:
+      - { id: identity }
+      - { id: access }
+      - { id: data }
+  - id: report
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Kurumsal yönetim ve sorumluluk"
+    summary: "Şirket bilgilerimizi, ürün ekiplerimizin çalışma alanlarını ve sorun bildirme yollarını burada bulabilirsiniz."
+    texts:
+      company:
+        title: "Şirketin sorumluluğu"
+        lead: "{{company}} bu siteyi işletir. Site üzerinden işlediğimiz kişisel verilerden biz sorumluyuz."
+        md: "[Şirket künyesinde](/~page/impressum) resmi bilgilerimizi bulabilirsiniz. [Gizlilik bildiriminde](/~page/privacy) hangi verileri neden işlediğimizi açıklıyoruz."
+      teams:
+        title: "Ürün ekiplerinin sorumlulukları"
+        text: "İki ürünün kodunu da açık olarak yayımlıyoruz."
+      identity:
+        title: "Kimlik doğrulama"
+        text: "{{idpass}} ekibi, uygulamaların giriş yapan kişinin kimliğini doğrulayabilmesi için ortak giriş yazılımını geliştiriyor."
+      access:
+        title: "Erişim kararları"
+        text: "{{corecore}} ekibi, şirket üyeliği ve işlem yetkisi için ayrı kontroller geliştiriyor."
+      data:
+        title: "Veri ayrımı"
+        text: "{{corecore}} ekibi her şirketin kayıtlarını ayrı bir veritabanında tutacak altyapıyı geliştiriyor."
+      report:
+        title: "Hangi kanalı kullanmalısınız?"
+        md: "Kod ve belgeler için [açık kaynak sayfasına](/~page/open_source) bakın. Genel hataları [ürünün herkese açık kanalında](/~page/contact) bildirebilirsiniz. Güvenlik açığı bulduysanız [gizli bildirim yolunu](/~page/trust) kullanın."
+  en-GB:
+    status: published
+    title: "Governance and responsibility"
+    summary: "Find company disclosures, product team responsibilities and ways to report concerns."
+    texts:
+      company:
+        title: "Company responsibilities"
+        lead: "{{company}} operates this website. We are responsible for the personal data we process through it."
+        md: "Our [legal notice](/~page/impressum) contains our company details. Our [privacy notice](/~page/privacy) explains what data we process and why."
+      teams:
+        title: "Product team responsibilities"
+        text: "We publish the source code of both products."
+      identity:
+        title: "Identity verification"
+        text: "The {{idpass}} team develops shared sign-in software so applications can verify who signed in."
+      access:
+        title: "Access decisions"
+        text: "The {{corecore}} team develops separate checks for company membership and permission to perform an action."
+      data:
+        title: "Data separation"
+        text: "The {{corecore}} team develops the infrastructure that gives each company its own database."
+      report:
+        title: "Where to raise a concern"
+        md: "Find code and documentation on our [open source page](/~page/open_source). Report general bugs through the [public product channels](/~page/contact). For security issues, use our [private reporting guidance](/~page/trust)."
+  de-DE:
+    status: published
+    title: "Unternehmensführung und Verantwortung"
+    summary: "Hier finden Sie Unternehmensangaben, die Aufgaben der Produktteams und Meldewege für Probleme."
+    texts:
+      company:
+        title: "Verantwortung des Unternehmens"
+        lead: "{{company}} betreibt diese Website. Wir sind für die personenbezogenen Daten verantwortlich, die wir hier verarbeiten."
+        md: "Im [Impressum](/~page/impressum) finden Sie unsere Firmendaten. Die [Datenschutzhinweise](/~page/privacy) erläutern, welche Daten wir zu welchem Zweck verarbeiten."
+      teams:
+        title: "Aufgaben der Produktteams"
+        text: "Wir veröffentlichen den Quellcode beider Produkte."
+      identity:
+        title: "Identitätsprüfung"
+        text: "Das Team von {{idpass}} entwickelt die gemeinsame Anmeldung, mit der Anwendungen die Identität einer Person prüfen können."
+      access:
+        title: "Zugriffsrechte"
+        text: "Das Team von {{corecore}} entwickelt getrennte Prüfungen für Unternehmenszugehörigkeit und einzelne Berechtigungen."
+      data:
+        title: "Datentrennung"
+        text: "Das Team von {{corecore}} entwickelt die Infrastruktur für eine eigene Datenbank je Unternehmen."
+      report:
+        title: "Wo melden Sie Probleme?"
+        md: "Code und Dokumentation finden Sie auf der [Open-Source-Seite](/~page/open_source). Melden Sie allgemeine Fehler über die [öffentlichen Produktkanäle](/~page/contact). Bei Sicherheitslücken nutzen Sie die [vertraulichen Meldewege](/~page/trust)."

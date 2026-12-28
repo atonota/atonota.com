@@ -4,6 +4,7 @@
 // Section types and their fields are described in ICERIK.md (section "Bölüm türleri").
 import Icon from './Icon.astro';
 import Peak from './Peak.astro';
+import HoldingOverview from './HoldingOverview.astro';
 import ProductIndex from './ProductIndex.astro';
 import ProductDirectory from './ProductDirectory.astro';
 import MailLink from './MailLink.astro';
@@ -90,7 +91,12 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
 
     if (s.type === 'statement') {
       if (s.variant === 'product-index' && ctx.page('product_vision')) {
-        return <ProductIndex ctx={ctx} head={head} headingId={hid} />;
+        return (
+          <>
+            {record.id === 'home' && <HoldingOverview ctx={ctx} head={text('holding')} />}
+            <ProductIndex ctx={ctx} head={head} headingId={hid} />
+          </>
+        );
       }
       return (
         <section class={cls} aria-labelledby={hid}>

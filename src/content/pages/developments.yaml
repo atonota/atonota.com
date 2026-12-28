@@ -1,0 +1,58 @@
+id: developments
+type: page
+owner: company
+image: head-news
+sections:
+  - id: details
+    type: statement
+  - id: vision
+    type: statement
+    band: true
+  - id: company
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Gelişmeler"
+    summary: "28 Aralık 2026 Pazartesi günü kurumsal sitemize ürün planımızı ve çalışmalarımızı anlatan yeni sayfalar ekledik."
+    texts:
+      details:
+        title: "Her ürün fikri için bir kullanım örneği"
+        lead: "73 ürün fikrini Türkçe, İngilizce ve Almanca toplam 219 sayfada anlattık."
+        md: "Bir ürünü incelerken ilgili fikirlere geçebilir veya aynı sayfayı başka dilde okuyabilirsiniz. [Ürünleri inceleyin](/~page/portfolio). [GitHub değişiklik kaydı 17]({{site_repo}}/pull/17)."
+      vision:
+        title: "Ürün planımızı sekiz alanda topladık"
+        md: "[Ürün vizyonumuzda](/~page/product_vision) her alana doğrudan ulaşabilirsiniz. Hangi çalışmaların geliştirme aşamasında olduğunu [ürün durumundan](/~page/product_status) kontrol edebilirsiniz. [GitHub değişiklik kaydı 16]({{site_repo}}/pull/16)."
+      company:
+        title: "Teknoloji ve yatırım çalışmalarımızı üç dilde anlattık"
+        md: "[Araştırma projelerimizi](/~page/research), [açık kaynak çalışmalarımızı](/~page/open_source) ve [yatırım yaklaşımımızı](/~page/approach) tanıttık. İş ortakları için iletişim yollarını ekledik. [GitHub değişiklik kaydı 14]({{site_repo}}/pull/14)."
+  en-GB:
+    status: published
+    title: "Company updates"
+    summary: "On Monday 28 December 2026 we added new pages about our work and product plans to our website."
+    texts:
+      details:
+        title: "A use case for each product concept"
+        lead: "We presented 73 concepts across 219 pages in Turkish, English and German."
+        md: "You can follow links to related concepts or switch languages while reading about the same product. [Explore the portfolio](/~page/portfolio). [GitHub change 17]({{site_repo}}/pull/17)."
+      vision:
+        title: "Eight areas in our product plan"
+        md: "Go directly to any area in our [product vision](/~page/product_vision). Check [product status](/~page/product_status) to see which projects are in development. [GitHub change 16]({{site_repo}}/pull/16)."
+      company:
+        title: "Technology and investment in three languages"
+        md: "We introduced our [research](/~page/research), [open source work](/~page/open_source) and [investment approach](/~page/approach). We also added contact information for prospective partners. [GitHub change 14]({{site_repo}}/pull/14)."
+  de-DE:
+    status: published
+    title: "Aktuelles"
+    summary: "Am Montag, dem 28. Dezember 2026, haben wir unsere Website um neue Seiten zu unseren Projekten und Produktplänen ergänzt."
+    texts:
+      details:
+        title: "Ein Anwendungsbeispiel für jede Produktidee"
+        lead: "Wir stellen 73 Ideen auf insgesamt 219 Seiten auf Türkisch, Englisch und Deutsch vor."
+        md: "Sie können verwandte Ideen aufrufen oder beim selben Produkt die Sprache wechseln. [Portfolio ansehen](/~page/portfolio). [Änderung 17 auf GitHub]({{site_repo}}/pull/17)."
+      vision:
+        title: "Acht Bereiche im Produktplan"
+        md: "In unserer [Produktvision](/~page/product_vision) erreichen Sie jeden Bereich direkt. Der [Produktstatus](/~page/product_status) zeigt, welche Projekte wir bereits entwickeln. [Änderung 16 auf GitHub]({{site_repo}}/pull/16)."
+      company:
+        title: "Technologie und Investitionen in drei Sprachen"
+        md: "Wir haben unsere [Forschung](/~page/research), [Open-Source-Projekte](/~page/open_source) und unseren [Investitionsansatz](/~page/approach) vorgestellt. Außerdem haben wir Kontaktmöglichkeiten für künftige Partner ergänzt. [Änderung 14 auf GitHub]({{site_repo}}/pull/14)."

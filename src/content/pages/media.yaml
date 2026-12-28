@@ -1,0 +1,43 @@
+id: media
+type: page
+owner: company
+translations:
+  tr-TR:
+    status: published
+    title: "Basın ve marka"
+    summary: "Haberlerinizde kullanabileceğiniz şirket tanıtımını ve {{holding}} logosunu burada bulabilirsiniz."
+    texts:
+      content:
+        title: "Kısa şirket tanıtımı"
+        quote: "{{holding}}, İstanbul merkezli bir teknoloji grubudur. Kendi araştırma ve geliştirme ekibiyle yazılım üretir ve bağımsız girişimlere yatırım yapar. Geliştirdiği ürünler arasında {{corecore}} platformu ve kimlik yönetimi için {{idpass}} yer alır."
+        legal: "Ticaret unvanı"
+        assets: "Logo dosyaları"
+        kit: "Marka paketini indirin (ZIP)"
+        logo: "Logoyu indirin"
+        contact: "Basın sorularınız için yayın adınızı ve sorunuzu e-postayla iletin."
+  en-GB:
+    status: published
+    title: "Press and brand"
+    summary: "Find a company description for publication and download the {{holding}} logo."
+    texts:
+      content:
+        title: "About {{holding}}"
+        quote: "{{holding}} is a technology group based in Istanbul. It develops software through in-house research and development and invests in independent ventures. Its products in development include the {{corecore}} platform and {{idpass}} for identity management."
+        legal: "Registered company name"
+        assets: "Logo files"
+        kit: "Download the brand kit (ZIP)"
+        logo: "Download logo"
+        contact: "For press enquiries, email your question and the name of your publication."
+  de-DE:
+    status: published
+    title: "Presse und Marke"
+    summary: "Hier finden Sie einen Kurztext für Ihre Berichterstattung und das Logo von {{holding}} zum Herunterladen."
+    texts:
+      content:
+        title: "Kurzprofil"
+        quote: "{{holding}} ist eine Technologiegruppe mit Sitz in Istanbul. Sie entwickelt eigene Software, betreibt Forschung und investiert in unabhängige Start-ups. Zu den Produkten in Entwicklung gehören die Plattform {{corecore}} und {{idpass}} für die Identitätsverwaltung."
+        legal: "Eingetragener Firmenname"
+        assets: "Logodateien"
+        kit: "Markenpaket herunterladen (ZIP)"
+        logo: "Logo herunterladen"
+        contact: "Für Presseanfragen senden Sie uns Ihre Frage und den Namen Ihres Mediums per E-Mail."

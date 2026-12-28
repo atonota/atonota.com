@@ -8,6 +8,10 @@ import Sections from '../components/Sections.astro';
 import SiteMapList from '../components/SiteMapList.astro';
 import Toc from '../components/Toc.astro';
 import ProductVision from '../components/ProductVision.astro';
+import SectorPlans from '../components/SectorPlans.astro';
+import BrandKit from '../components/BrandKit.astro';
+import FounderDraft from '../components/FounderDraft.astro';
+import ProductStatus from '../components/ProductStatus.astro';
 
 interface Props {
   ctx: any;
@@ -28,6 +32,10 @@ const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.
   </PageHead>
 )}
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
+{record.id === 'sectors' && <SectorPlans ctx={ctx} copy={tr.texts.content} />}
+{record.id === 'media' && <BrandKit copy={tr.texts.content} />}
+{record.id === 'founders' && <FounderDraft copy={tr.texts.content} title={tr.title} />}
+{record.id === 'product_status' && <ProductStatus ctx={ctx} copy={tr.texts.content} />}
 {
   record.legal && (
     <section class="section section-tight" aria-label={ctx.t(record.legal_draft === false ? 'notice.legalDateTitle' : 'notice.draftLegalTitle')}>

@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 interface Props {
   ctx: any;
   headingId: string;
-  head: { title: string; lead: string; groups: string; areas: string };
+  head: { title: string; lead: string; groups: string; areas: string; status: string; cases: string };
 }
 const { ctx, headingId, head } = Astro.props;
 const page = ctx.page('product_vision');
@@ -33,5 +33,9 @@ const locale = ctx.locale as keyof (typeof groups)[number]['title'];
         </li>
       ))}
     </ol>
+    <div class="actions">
+      {ctx.page('product_status') && <a class="more" href={ctx.page('product_status')}>{head.status}<Icon name="arrow" /></a>}
+      {ctx.page('cases') && <a class="more" href={ctx.page('cases')}>{head.cases}<Icon name="arrow" /></a>}
+    </div>
   </div>
 </section>

@@ -1,0 +1,67 @@
+id: capital
+type: page
+owner: company
+image: head-investors
+sections:
+  - id: profile
+    type: facts
+  - id: scope
+    type: statement
+    band: true
+  - id: contact
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Yatırımcılar için"
+    summary: "{{holding}} olarak kendi teknolojimizi geliştiriyor, bağımsız girişimlere de yatırım yapıyoruz."
+    texts:
+      profile:
+        title: "Şirket profili"
+        rows:
+          - ["Ticari unvan","{{company}}"]
+          - ["Merkez","İstanbul, Türkiye"]
+          - ["Ürünler","{{idpass}} ve {{corecore}}"]
+          - ["Araştırma alanları","Kimlik doğrulama, erişim yetkileri ve şirket verilerinin ayrılması"]
+      scope:
+        title: "Ürün planı ve yatırımlar"
+        md: "[Ürün durumu](/~page/product_status) sayfasında planladığımız ve geliştirdiğimiz yazılımları ayırıyoruz. [Yatırım yaklaşımımız](/~page/approach) bağımsız girişimleri kapsıyor. Bu sayfada yatırım tutarlarını veya ortaklık oranlarını paylaşmıyoruz."
+      contact:
+        title: "Yatırımcı soruları"
+        md: "[{{email}}](mailto:{{email}}) adresine “Yatırımcı ilişkileri” konusuyla yazın. Kurumunuzu ve görüşmek istediğiniz konuyu belirtin. Girişiminiz için yatırım arıyorsanız [kurucular bölümünü](/~page/founders) inceleyin."
+  en-GB:
+    status: published
+    title: "For investors"
+    summary: "At {{holding}} we develop our own technology and invest in independent ventures."
+    texts:
+      profile:
+        title: "Company profile"
+        rows:
+          - ["Registered name","{{company}}"]
+          - ["Headquarters","Istanbul, Türkiye"]
+          - ["Products","{{idpass}} and {{corecore}}"]
+          - ["Research areas","Identity verification, permissions and separation of company data"]
+      scope:
+        title: "Product plans and investments"
+        md: "[Product status](/~page/product_status) distinguishes planned software from projects in development. Our [investment approach](/~page/approach) covers independent ventures. We do not disclose investment amounts or ownership percentages here."
+      contact:
+        title: "Investor enquiries"
+        md: "Email [{{email}}](mailto:{{email}}) with “Investor relations” in the subject line. Tell us about your organisation and the topic you wish to discuss. If you seek funding, see [information for founders](/~page/founders)."
+  de-DE:
+    status: published
+    title: "Für Investoren"
+    summary: "Bei {{holding}} entwickeln wir eigene Technologien und investieren in unabhängige Unternehmen."
+    texts:
+      profile:
+        title: "Unternehmensprofil"
+        rows:
+          - ["Firma","{{company}}"]
+          - ["Sitz","Istanbul, Türkei"]
+          - ["Produkte","{{idpass}} und {{corecore}}"]
+          - ["Forschung","Identitätsprüfung, Zugriffsrechte und Trennung von Unternehmensdaten"]
+      scope:
+        title: "Produktpläne und Beteiligungen"
+        md: "Der [Produktstatus](/~page/product_status) unterscheidet geplante Software von laufenden Entwicklungsprojekten. Unser [Investitionsansatz](/~page/approach) betrifft unabhängige Unternehmen. Investitionssummen und Beteiligungsquoten veröffentlichen wir hier nicht."
+      contact:
+        title: "Anfragen von Investoren"
+        md: "Schreiben Sie an [{{email}}](mailto:{{email}}) mit dem Betreff „Investorenanfrage“. Nennen Sie Ihre Organisation und Ihr Anliegen. Sie suchen Kapital für Ihr Unternehmen? Lesen Sie die [Hinweise für Gründungsteams](/~page/founders)."
