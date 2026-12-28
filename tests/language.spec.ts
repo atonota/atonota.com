@@ -610,7 +610,13 @@ test('links to the sister sites lead to the same language; structured data keeps
     const { prefix } = LOCALES.find((l) => l.code === r.locale)!;
     for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="(https:\/\/(?:corecore\.(?:dev|app)|idpass\.dev)[^"]*)"[^>]*>/g)) {
       found += 1;
-      if (new URL(href).pathname !== prefix) problems.push(`${r.path}: ${href}`);
+      // Application cards link directly to the translated product page, not the site root.
+      const { pathname, hostname } = new URL(href);
+      const catalogue = { '/de': 'produkte', '/en-gb': 'products', '/tr': 'urunler' }[prefix as '/de' | '/en-gb' | '/tr'];
+      const product = hostname === 'corecore.app' && ['hrms-tr', 'crm', 'webshop'].some(
+        slug => pathname === `${prefix}/${catalogue}/${slug}`,
+      );
+      if (pathname !== prefix && !product) problems.push(`${r.path}: ${href}`);
       if (tag.includes('noreferrer')) problems.push(`${r.path}: noreferrer on ${href}`);
     }
     const data = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
