@@ -20,6 +20,8 @@ const LEGAL_HOSTS = new Set([
   'learn.microsoft.com',
 ]);
 const LEGAL_PAGES = new Set(ROUTES.filter((r) => r.record.legal).map((r) => rel(r.path)));
+// The one e-mail address and the one number the site may link to (src/site.config.mjs).
+const MAIL = `mailto:${company.contact_channels.email}`;
 const PHONE = `tel:${company.contact_channels.phone.replace(/\s+/g, '')}`;
 
 // The company's own profile pages, by exact address: no other page on those hosts is allowed.
@@ -37,7 +39,7 @@ test('internal links and in-page anchors resolve on every page; addresses have n
   for (const { from, href } of collected) {
     const target = new URL(href);
     if (target.protocol === 'mailto:') {
-      if (!/@example\.(com|org|net)$/.test(target.pathname)) problems.push(`${label(from)} mails a real-looking address: ${href}`);
+      if (href !== MAIL) problems.push(`${label(from)} mails an unexpected address: ${href}`);
       continue;
     }
     if (target.protocol === 'tel:') {

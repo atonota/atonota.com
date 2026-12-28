@@ -18,7 +18,7 @@ translations:
         text: Berichte, Finanzkalender, Präsentationen und alles, was Aktionärinnen und Aktionäre wissen sollten.
       group-press:
         title: Kontakt
-        text: Unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
+        text: Unsere E-Mail-Adresse, unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
       group-legal:
         title: Rechtliches
         text: Impressum, Datenschutz, Cookies, Nutzungsbedingungen und unsere Erklärung zur Barrierefreiheit.
@@ -38,7 +38,7 @@ translations:
         text: Reports, the financial calendar, presentations and everything shareholders should know.
       group-press:
         title: Contact
-        text: Our postal address and the public channels on GitHub.
+        text: Our e-mail address, our postal address and the public channels on GitHub.
       group-legal:
         title: Legal
         text: Legal notice, privacy, cookies, terms of use and our accessibility statement.
@@ -58,7 +58,7 @@ translations:
         text: Raporlar, finansal takvim, sunumlar ve pay sahiplerinin bilmesi gereken her şey.
       group-press:
         title: İletişim
-        text: Posta adresimiz ve GitHub'daki açık kanallar.
+        text: E-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar.
       group-legal:
         title: Yasal bilgiler
         text: Künye, gizlilik, çerezler, kullanım koşulları ve erişilebilirlik beyanımız.

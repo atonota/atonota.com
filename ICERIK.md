@@ -113,7 +113,7 @@ Yayın akışı her yayından sonra adresleri IndexNow ile Bing ve Yandex'e bild
 
 Şu bilgiler henüz eksiktir. Bu bilgiler gelince ilgili alanları doldurun:
 
-1. E-posta adresi ve telefon numarası. Alanlar `src/site.config.mjs` dosyasındaki `contact_channels` bölümündedir. Alan boşsa site o bilgiyi göstermez.
+1. Telefon numarası. Alan `src/site.config.mjs` dosyasındaki `contact_channels` bölümündedir. Alan boşsa site o bilgiyi göstermez. E-posta adresi de aynı bölümdedir ve doludur.
 2. Formların gönderileceği adres. Alanın adı `contact_channels.form_endpoint` olur. Adres boşsa hiçbir sayfada form görünmez.
 3. Ticaret sicili numarası, MERSİS numarası ve şirketi temsil eden kişiler.
 4. Kullanım koşullarında geçerli hukuk ve yetkili mahkeme. Bu bölüm bugün gizlidir.

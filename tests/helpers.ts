@@ -202,6 +202,14 @@ export async function focusIndicatorProblem(page: Page) {
       if (own.outlineStyle !== 'none' && parseFloat(own.outlineWidth) > 0) return `input: outline ${own.outline}`;
       el = el.closest(LABELS) as HTMLElement;
     }
+    // The main content is taller than the screen: its bar is drawn above it, at the top of the visible part.
+    if (el.localName === 'main') {
+      const own = getComputedStyle(el);
+      if (own.outlineStyle !== 'none' && parseFloat(own.outlineWidth) > 0) return `main: outline ${own.outline}`;
+      if (own.boxShadow !== 'none') return `main: second mark ${own.boxShadow}`;
+      const bar = getComputedStyle(el, '::before');
+      return bar.content !== 'none' && bar.position === 'sticky' && parseFloat(bar.height) >= 3 && !/, 0\)|transparent/.test(bar.backgroundColor) ? '' : 'main: no visible focus indicator';
+    }
     const style = getComputedStyle(el);
     const name = `${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(' ')[0]}` : ''} "${(el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24)}"`;
     if (style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0) return `${name}: outline ${style.outline}`;

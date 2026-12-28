@@ -360,6 +360,16 @@ const theme = {
             header.removeAttribute('data-compact');
             d.style.setProperty('--header-h', header.offsetHeight + 'px');
             if (getComputedStyle(row).getPropertyValue('--wide').trim() !== '1') return;
+            measure();
+            // The wide row has no menu to close, so a menu left open ends here (its scrim goes with it).
+            var menu = buttons.filter(isMenu)[0];
+            if (menu && !header.hasAttribute('data-compact') && menu.getAttribute('aria-expanded') === 'true') {
+              var lost = document.activeElement === menu;
+              setOpen(menu, false);
+              if (lost) header.querySelector('.brand').focus();
+            }
+          };
+          var measure = function () {
             if (row.scrollWidth > row.clientWidth + 1) return header.setAttribute('data-compact', '');
             // The navigation sits in a shrinking grid track: it does not fit when it reaches its neighbours.
             var parts = ['.brand', '.nav-main', '.lang-group', '.theme-toggle', '.header-cta']
@@ -370,6 +380,16 @@ const theme = {
               if (parts[i].left < parts[i - 1].right - 1) return header.setAttribute('data-compact', '');
             }
           };
+          // The menu lies over the page: when the focus moves on to the page, it closes and hides nothing.
+          header.addEventListener('focusout', function (e) {
+            if (!e.relatedTarget || header.contains(e.relatedTarget)) return;
+            buttons.forEach(function (b) { if (isMenu(b)) setOpen(b, false); });
+          });
+          // A press on the cookie banner, which lies over the scrim, closes the menu too.
+          document.addEventListener('click', function (e) {
+            if (header.contains(e.target) || e.target.closest('.scrim')) return;
+            buttons.forEach(function (b) { if (isMenu(b) && b.getAttribute('aria-expanded') === 'true') setOpen(b, false); });
+          }, true);
           var queued = false;
           new ResizeObserver(function () {
             if (queued) return;

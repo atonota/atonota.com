@@ -7,7 +7,7 @@ sections:
   - id: hero
     type: hero
     primary: "/~page/portfolio"
-    secondary: "/~page/about"
+    secondary: "/~page/contact"
   - { id: intro, type: statement }
   - { id: portfolio, type: portfolio }
   - id: open
@@ -24,7 +24,7 @@ translations:
     texts:
       hero:
         primary: Die Produkte ansehen
-        secondary: Über {{holding}}
+        secondary: Kontakt aufnehmen
       intro:
         title: Wer wir sind
         lead: "{{holding}} entwickelt zwei Produkte und veröffentlicht ihren Code."
@@ -34,6 +34,8 @@ translations:
           [{{corecore}}](/~portfolio/corecore) ist eine Grundlage für SaaS-Anwendungen. Jedes Unternehmen erhält dort eine eigene Site und eine eigene Datenbank. [{{idpass}}](/~portfolio/idp-pass) ist eine gemeinsame Anmeldung für Anwendungen.
 
           Beide Produkte sind in Entwicklung. Ihr Code liegt öffentlich auf GitHub und steht unter der MIT-Lizenz.
+
+          [Über {{holding}}](/~page/about)
       portfolio:
         title: Unsere Produkte
         text: Beide Produkte sind in Entwicklung. Jede Seite nennt den aktuellen Stand.
@@ -46,11 +48,11 @@ translations:
         cta: GitHub öffnen
       card-contact:
         title: Kontakt
-        text: Unsere Postanschrift und die Wege, auf denen Sie uns heute erreichen.
+        text: Unsere E-Mail-Adresse, unsere Postanschrift und weitere Wege zu uns.
         cta: Zum Kontakt
       cta:
         title: Fragen zu {{corecore}} oder {{idpass}}?
-        text: Auf der Kontaktseite finden Sie unsere Anschrift und die öffentlichen Kanäle auf GitHub.
+        text: Auf der Kontaktseite finden Sie unsere E-Mail-Adresse, unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
         button: Kontakt aufnehmen
   en-GB:
     status: published
@@ -59,7 +61,7 @@ translations:
     texts:
       hero:
         primary: See the products
-        secondary: About {{holding}}
+        secondary: Get in touch
       intro:
         title: Who we are
         lead: "{{holding}} builds two products and publishes their code."
@@ -69,6 +71,8 @@ translations:
           [{{corecore}}](/~portfolio/corecore) is a foundation for SaaS applications. Every company gets its own site and its own database there. [{{idpass}}](/~portfolio/idp-pass) is one shared sign-in for applications.
 
           Both products are in development. Their code is public on GitHub and licensed under the MIT licence.
+
+          [About {{holding}}](/~page/about)
       portfolio:
         title: Our products
         text: Both products are in development. Each page states the current status.
@@ -81,11 +85,11 @@ translations:
         cta: Open GitHub
       card-contact:
         title: Contact
-        text: Our postal address and the ways you can reach us today.
+        text: Our e-mail address, our postal address and other ways to reach us.
         cta: Go to contact
       cta:
         title: Questions about {{corecore}} or {{idpass}}?
-        text: The contact page gives our address and the public channels on GitHub.
+        text: The contact page gives our e-mail address, our postal address and the public channels on GitHub.
         button: Get in touch
   tr-TR:
     status: published
@@ -94,7 +98,7 @@ translations:
     texts:
       hero:
         primary: Ürünleri inceleyin
-        secondary: "{{holding}} hakkında"
+        secondary: Bize ulaşın
       intro:
         title: Biz kimiz?
         lead: "{{holding}} iki ürün geliştirir ve ürünlerin kodunu yayımlar."
@@ -104,6 +108,8 @@ translations:
           [{{corecore}}](/~portfolio/corecore), SaaS uygulamaları için bir temeldir. Burada her şirketin kendi sitesi ve kendi veritabanı olur. [{{idpass}}](/~portfolio/idp-pass), uygulamalar için ortak bir giriş ürünüdür.
 
           İki ürün de geliştiriliyor. Ürünlerin kodu GitHub'da herkese açıktır. Kod MIT lisanslıdır.
+
+          [{{holding}} hakkında](/~page/about)
       portfolio:
         title: Ürünlerimiz
         text: İki ürün de geliştiriliyor. Her ürünün sayfası güncel durumu gösterir.
@@ -116,9 +122,9 @@ translations:
         cta: GitHub'ı açın
       card-contact:
         title: İletişim
-        text: Posta adresimiz ve bize bugün ulaşabileceğiniz yollar.
+        text: E-posta adresimiz, posta adresimiz ve bize ulaşabileceğiniz diğer yollar.
         cta: İletişim sayfasına gidin
       cta:
         title: "{{corecore}} ya da {{idpass}} hakkında sorunuz mu var?"
-        text: İletişim sayfasında adresimiz ve GitHub'daki açık kanallar yazılıdır.
+        text: İletişim sayfasında e-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar yazılıdır.
         button: Bize ulaşın

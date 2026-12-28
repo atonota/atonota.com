@@ -2,6 +2,7 @@
 // A registry page: page head (the home page brings its own hero), the draft notice for legal
 // texts, the optional body, the sections and, on the sitemap page, the generated page list.
 import PageHead from '../components/PageHead.astro';
+import MailLink from '../components/MailLink.astro';
 import DraftNotice from '../components/DraftNotice.astro';
 import Sections from '../components/Sections.astro';
 import SiteMapList from '../components/SiteMapList.astro';
@@ -19,7 +20,7 @@ const hero = record.sections?.[0]?.type === 'hero';
 // Legal texts are long: their titled sections form the "On this page" list.
 const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.[s.id]?.title).map((s: any) => ({ id: `sec-${s.id}`, label: tr.texts[s.id].title })) : [];
 ---
-{!hero && <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where} />}
+{!hero && <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where}>{record.id === 'contact' && <MailLink slot="first" />}</PageHead>}
 {
   record.legal && (
     <section class="section section-tight" aria-label={ctx.t(record.legal_draft === false ? 'notice.legalDateTitle' : 'notice.draftLegalTitle')}>

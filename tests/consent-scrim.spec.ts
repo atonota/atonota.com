@@ -90,19 +90,29 @@ for (const [width, height] of [[320, 568], [1366, 768]] as const) {
       await expect.poll(() => scrim(page)).toEqual({ opacity: 1, events: 'auto' });
     });
 
-    test(`${width} x ${height}, ${way} by keyboard: the focus goes to the footer button and stays there`, async ({ page }) => {
+    test(`${width} x ${height}, ${way} by keyboard: the focus goes to the main content, or back to the footer button, and stays there`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await openSettings(page);
-      await action(page, way).focus();
-      await page.keyboard.press('Enter');
       const opener = page.locator('footer button[data-consent-open]');
-      await expect(opener).toBeFocused();
-      // Escape while the banner leaves must not pull the focus back into it.
-      await page.keyboard.press('Escape');
-      await expect(opener).toBeFocused();
-      await expect(page.locator('#consent')).toBeHidden();
-      await expect(opener).toBeFocused();
-      await expect.poll(() => scrim(page)).toEqual(OFF);
+      for (const goal of [page.locator('main#main'), opener]) {
+        if (goal === opener) {
+          await page.waitForTimeout(600);
+          await opener.focus();
+          await page.keyboard.press('Enter');
+          await expect(action(page, 'accept')).toBeFocused();
+          await page.waitForTimeout(600);
+          await action(page, 'settings').click();
+        }
+        await action(page, way).focus();
+        await page.keyboard.press('Enter');
+        await expect(goal).toBeFocused();
+        // Escape while the banner leaves must not pull the focus back into it.
+        await page.keyboard.press('Escape');
+        await expect(goal).toBeFocused();
+        await expect(page.locator('#consent')).toBeHidden();
+        await expect(goal).toBeFocused();
+        await expect.poll(() => scrim(page)).toEqual(OFF);
+      }
     });
   }
 }

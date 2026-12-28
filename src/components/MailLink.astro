@@ -1,0 +1,16 @@
+---
+// The company's e-mail address as a link (company.contact_channels.email in src/site.config.mjs).
+// With very large text the address may wrap after the @ sign and before a dot, never inside a word.
+import Icon from './Icon.astro';
+import { company } from '../site.config.mjs';
+interface Props {
+  class?: string;
+  /** Inside a sentence: the address alone, styled like every link in running text. */
+  inline?: boolean;
+}
+const { class: cls = 'mail-link', inline = false } = Astro.props;
+const email = company.contact_channels.email;
+const parts = email.split(/(?<=@)|(?=\.)/);
+---
+{email && inline && <a href={`mailto:${email}`}>{parts.map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</a>}
+{email && !inline && <a class={cls} href={`mailto:${email}`}><Icon name="mail" /><span class="mail-text">{parts.map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span></a>}

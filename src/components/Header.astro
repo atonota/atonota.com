@@ -120,9 +120,10 @@ const current = LOCALES.find((l) => l.code === locale)!;
           <Icon name="moon" class="icon-dark" />
           <span class="theme-label">{ctx.t('meta.themeToLight')}</span>
         </button>
-      </div>
 
-      {cta && <a class="btn btn-primary header-cta" href={cta}>{ctx.t(PRIMARY_ACTION.label)}</a>}
+        <!-- Compact header: the last row of the menu, always in view. Wide header: the end of the row. -->
+        {cta && <div class="header-action"><a class="btn btn-primary header-cta" href={cta}>{ctx.t(PRIMARY_ACTION.label)}</a></div>}
+      </div>
     </div>
   </div>
 </header>

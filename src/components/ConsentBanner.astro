@@ -14,17 +14,37 @@
 // - fit() publishes the height of everything except the text part, which gets what is left. When not even
 //   its least height is left, the whole banner scrolls instead (data-consent-whole). It also publishes
 //   the banner height: the page keeps that much room at its end and for its focused links.
-// - reveal() runs when the settings open or close. The focus stays on the button, so the scroll area
-//   moves: to the start of the settings when the first optional category then shows, else to that
-//   category. At the end of the scroll area the target may not reach the top edge; then cut() shows the
-//   lines of text that the edge cuts whole (it looks again, because the boxes of two lines may overlap).
-//   Closing the settings returns to the position the visitor came from.
+// - reveal() runs when the settings open or close. The focus stays on the button, so the text area moves:
+//   grow() gives it the height for all three categories, or for the two optional ones, where the screen has
+//   it; aim() then scrolls to the first of them. What an edge would still cut (a line of text, a switch, a
+//   category whose name is out of view) is held back whole with a clip, until the visitor scrolls or moves
+//   the focus into the area ("aimed" is the scroll position aim() chose, null after that). When the whole
+//   banner scrolls, 24 px stay free for the arrow. grow() shows everything where that fits below 45 % of
+//   the screen. Closing the settings returns to the position the visitor came from.
+// - fold() puts the settings away without moving the scroll position back: nobody is looking at them.
+// - "home" gets the focus after a decision: the footer button that opened the banner, or the main content.
+// - "last" is the latest real press, "press" the one that closed or opened the banner.
+// - mark() shows the arrow above the buttons while more of the settings follows below.
 // One press is one decision:
 // - The leaving banner takes no click and no focus, so a decision cannot change while it slides away.
 // - Enter held down does nothing more in the banner or on the footer button.
 // - A press that follows the one that closed or opened the banner within PAUSE is part of it (a double
 //   press): by keyboard in the banner or on the footer button, by pointer at the same place (NEAR), also
 //   on what lies there by then. A click elsewhere passes. Only real input counts; scripts may reopen.
+// Decisions and focus:
+// - show(): The next frame starts the slide-in transition from the closed position. A decision taken
+//   before that frame (a fast keyboard user) cancels it, so the banner does not come back.
+// - hide(): The scrim follows aria-expanded (motion.css), so it leaves together with the banner. The
+//   settings themselves are put away once the banner is out of sight; its button row does not jump on
+//   the way.
+// - save(): Safari does not focus a clicked button, so a banner opened from the footer always returns
+//   there. Otherwise the focus goes to the main content, unless the visitor is already somewhere on the
+//   page. The page stays where it is: without preventScroll the focus would drag it to the end or the
+//   start.
+// - Escape: Escape closes the settings panel only; the decision itself stays with the visitor. It
+//   listens on the document: Safari does not focus a button on click, so focus may be outside the
+//   banner.
+import Icon from './Icon.astro';
 import { GTM_ID } from '../site.config.mjs';
 interface Props {
   ctx: any;
@@ -72,6 +92,8 @@ const policy = ctx.page('cookies');
       </fieldset>
     </div>
     </div>
+    <!-- An arrow in the gap above the buttons: more of the settings follows below. -->
+    <div class="consent-more" aria-hidden="true" hidden><Icon name="chevron" /></div>
     <div class="consent-actions">
       <button class="btn btn-consent" type="button" data-consent-action="accept">{ctx.t('consent.accept')}</button>
       <button class="btn btn-consent" type="button" data-consent-action="reject">{ctx.t('consent.reject')}</button>
@@ -110,6 +132,61 @@ const policy = ctx.page('cookies');
     var inner = box.querySelector('.consent-inner');
     var body = box.querySelector('.consent-body');
     var shown = false;
+    var rows = box.querySelectorAll('.switch');
+    var more = box.querySelector('.consent-more');
+    var aimed = null;
+    var area = function () { return box.hasAttribute('data-consent-whole') ? box : body; };
+    var rect = function (el) { return el.getBoundingClientRect(); };
+    var release = function () { aimed = null; body.style.clipPath = ''; };
+    var mark = function () {
+      var a = area();
+      more.hidden = settings.hidden || a.scrollTop + a.clientHeight >= a.scrollHeight - 2;
+    };
+    var pad = function () { return parseFloat(getComputedStyle(body).scrollPaddingTop) || 0; };
+    var grow = function () {
+      var end = rect(rows[2]).bottom;
+      var all = rect(box.querySelector('.consent-text')).top;
+      var chrome = parseFloat(box.style.getPropertyValue('--consent-chrome'));
+      [all, rect(settings).top - pad(), rect(rows[1]).top].some(function (start) {
+        if (start === all && end - all + chrome > innerHeight * 0.45) return false;
+        var need = Math.ceil(end - start);
+        box.style.setProperty('--consent-settings-need', need + 'px');
+        return body.clientHeight >= need;
+      });
+    };
+    var aim = function () {
+      var a = area();
+      var whole = a === box;
+      var name = function (row) { return rect(row.querySelector('.switch-title')); };
+      var end = rect(rows[2]).bottom;
+      var starts = [rect(settings).top - pad(), rect(rows[1]).top].filter(function (y) { return end - y <= a.clientHeight; });
+      body.style.clipPath = '';
+      a.scrollTop += (starts.length ? starts[0] : name(rows[1]).top - 2) - rect(a).top;
+      aimed = a.scrollTop;
+      var view = rect(a), text = rect(body);
+      var high = view.top, low = view.bottom;
+      if (whole && text.bottom > low) low -= 24;
+      var parts = [], range = document.createRange(), walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) {
+        range.selectNodeContents(walk.currentNode);
+        Array.prototype.forEach.call(range.getClientRects(), function (r) { parts.push([r.top, r.bottom]); });
+      }
+      var cats = Array.prototype.map.call(rows, function (row) {
+        var n = name(row), t = rect(row.querySelector('.switch-track'));
+        parts.push([Math.min(n.top, t.top), Math.max(n.bottom, t.bottom)]);
+        return [n.top, Math.max(rect(row.querySelector('.switch-note')).bottom, t.bottom)];
+      });
+      for (var i = 0, was; i < 9 && was !== high + low; i++) {
+        was = high + low;
+        parts.forEach(function (p) {
+          if (a.scrollTop > 0 && p[0] < high - 0.5 && p[1] > high + 0.5) high = p[1];
+          if (p[0] < low - 0.5 && p[1] > low + 0.5) low = p[0];
+        });
+        cats.forEach(function (c) { if (a.scrollTop > 0 && c[0] < high - 0.5 && c[1] > high + 0.5) high = c[1]; });
+      }
+      var off = [high > view.top ? Math.max(0, high - text.top) : 0, low < view.bottom ? Math.max(0, text.bottom - low) : 0];
+      if (off[0] || off[1]) body.style.clipPath = 'inset(' + off[0] + 'px 0 ' + off[1] + 'px)';
+    };
     var fit = function () {
       if (!shown) return;
       var tops = [box.scrollTop, body.scrollTop];
@@ -117,9 +194,13 @@ const policy = ctx.page('cookies');
       box.style.setProperty('--consent-chrome', '0px');
       box.style.setProperty('--consent-chrome', (inner.offsetHeight - body.offsetHeight) + 'px');
       box.toggleAttribute('data-consent-whole', inner.offsetHeight > box.clientHeight + 1);
+      if (!settings.hidden && !box.hasAttribute('data-consent-whole')) grow();
       d.style.setProperty('--consent-height', box.offsetHeight + 'px');
       box.scrollTop = tops[0];
       body.scrollTop = tops[1];
+      if (!settings.hidden && aimed !== null) aim();
+      else body.style.clipPath = '';
+      mark();
     };
     if ('ResizeObserver' in window) {
       var watch = new ResizeObserver(fit);
@@ -129,44 +210,37 @@ const policy = ctx.page('cookies');
     var before = null;
     var reveal = function (open) {
       if (!open) {
+        aimed = null;
         fit();
         if (before) { box.scrollTop = before[0]; body.scrollTop = before[1]; }
         before = null;
         return;
       }
       before = [box.scrollTop, body.scrollTop];
+      aimed = 0;
       fit();
-      var area = box.hasAttribute('data-consent-whole') ? box : body;
-      var view = area.getBoundingClientRect();
-      var name = box.querySelector('.switch:has([data-category="analytics"]) .switch-title').getBoundingClientRect();
-      if (name.top >= view.top && name.bottom <= view.bottom) return;
-      var start = settings.getBoundingClientRect().top;
-      var pad = parseFloat(getComputedStyle(area).scrollPaddingTop) || 0;
-      area.scrollTop += (name.bottom - start + 2 * pad <= area.clientHeight ? start : name.top) - pad - view.top;
-      var cut = function () {
-        var most = 0, range = document.createRange(), walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
-        while (walk.nextNode()) {
-          range.selectNodeContents(walk.currentNode);
-          Array.prototype.forEach.call(range.getClientRects(), function (r) {
-            if (r.top < view.top - 1 && r.bottom > view.top + 1) most = Math.max(most, view.top - r.top);
-          });
-        }
-        return Math.ceil(most);
-      };
-      for (var i = 0, by; i < 3 && (by = cut()); i++) area.scrollTop -= by;
     };
-    // Puts the settings away without moving the scroll position back: nobody is looking at them.
+    [box, body].forEach(function (el) {
+      el.addEventListener('scroll', function () {
+        if (settings.hidden) return;
+        if (aimed !== null && Math.abs(area().scrollTop - aimed) > 1) release();
+        mark();
+      }, { passive: true });
+    });
+    body.addEventListener('focusin', function () { if (!settings.hidden) { release(); mark(); } });
     var fold = function () {
       settings.hidden = true;
       btn('save').hidden = true;
       btn('settings').setAttribute('aria-expanded', 'false');
+      release();
+      mark();
       before = null;
     };
     var PAUSE = 500;
     var NEAR = 24;
     var opener = null;
     var fromFooter = false;
-    // The latest real press, and the one that closed or opened the banner.
+    var home = null;
     var last = null;
     var press = null;
     document.addEventListener('click', function (e) {
@@ -188,7 +262,7 @@ const policy = ctx.page('cookies');
       if (e.repeat && e.key === 'Enter' && (e.target === opener || box.contains(e.target))) e.preventDefault();
     }, true);
     box.addEventListener('mousedown', function (e) { if (!shown) e.preventDefault(); });
-    box.addEventListener('focusin', function () { if (!shown && opener) opener.focus(); });
+    box.addEventListener('focusin', function () { if (!shown && home) home.focus({ preventScroll: true }); });
     var showToken = 0;
     var show = function () {
       fold();
@@ -200,8 +274,6 @@ const policy = ctx.page('cookies');
       body.scrollTop = 0;
       fit();
       if (skip) skip.hidden = false;
-      // The next frame starts the slide-in transition from the closed position. A decision taken
-      // before that frame (a fast keyboard user) cancels it, so the banner does not come back.
       var token = ++showToken;
       requestAnimationFrame(function () { requestAnimationFrame(function () { if (token === showToken) d.setAttribute('data-consent-shown', ''); }); });
     };
@@ -212,8 +284,6 @@ const policy = ctx.page('cookies');
       d.removeAttribute('data-consent-shown');
       shown = false;
       d.style.removeProperty('--consent-height');
-      // The scrim follows aria-expanded (motion.css), so it leaves together with the banner. The settings
-      // themselves are put away once the banner is out of sight; its button row does not jump on the way.
       btn('settings').setAttribute('aria-expanded', 'false');
       var done = function () {
         if (token !== showToken) return;
@@ -228,11 +298,12 @@ const policy = ctx.page('cookies');
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       publish(state);
       press = last;
-      // Safari does not focus a clicked button, so a banner opened from the footer always returns there.
-      var back = fromFooter || box.contains(document.activeElement);
+      var at = document.activeElement;
+      var back = fromFooter || !at || at === document.body || box.contains(at);
+      home = (fromFooter && opener) || document.getElementById('main');
       fromFooter = false;
       hide();
-      if (back && opener) opener.focus();
+      if (back) home.focus({ preventScroll: true });
     };
     btn('accept').addEventListener('click', function () { save(true, true); });
     btn('reject').addEventListener('click', function () { save(false, false); });
@@ -245,8 +316,6 @@ const policy = ctx.page('cookies');
       btn('save').hidden = !open;
       reveal(open);
     });
-    // Escape closes the settings panel only; the decision itself stays with the visitor. It listens
-    // on the document: Safari does not focus a button on click, so focus may be outside the banner.
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && shown && !settings.hidden) {
         settings.hidden = true;

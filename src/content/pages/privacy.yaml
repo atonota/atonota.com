@@ -3,7 +3,7 @@ type: page
 owner: legal
 legal: true
 legal_draft: false
-written: "2026-12-27"
+written: "2026-12-28"
 # Privacy notice, reviewed by a lawyer (owner, 27 December 2026). The controller's name, address and e-mail are placeholders (demo).
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
 sections:
@@ -41,7 +41,7 @@ translations:
         rows:
           - ["Name", "{{company}}"]
           - ["Anschrift", "{{address}}"]
-          - ["Kontakt", "per Post an die Anschrift oben"]
+          - ["Kontakt", "{{email}} oder per Post an die Anschrift oben"]
           - ["Rolle", "Verantwortlicher nach Art. 4 Nr. 7 DSGVO und Verantwortlicher (veri sorumlusu) nach Art. 3 KVKK"]
       hosting:
         title: Bereitstellung und Server-Protokolle
@@ -90,9 +90,11 @@ translations:
 
           Wir löschen die Angaben, wenn Ihr Anliegen erledigt ist, spätestens sechs Monate nach unserer letzten Nachricht. Gesetzliche Aufbewahrungspflichten gehen vor. Bevor ein Formular aktiv wird, ergänzen wir diesen Hinweis um den technischen Dienstleister, der die Nachrichten zustellt.
       email:
-        title: Kontakt per Post und über GitHub
+        title: Kontakt per E-Mail, per Post und über GitHub
         md: |
-          Wenn Sie uns per Post schreiben, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihres Schreibens, um Ihr Anliegen zu bearbeiten. Schreiben Sie uns über GitHub, verarbeiten wir Ihren Benutzernamen und Ihren Beitrag. Öffentliche Beiträge kann dort jeder lesen. Eine E-Mail-Adresse und eine Telefonnummer haben wir noch nicht veröffentlicht. Rechtsgrundlagen und Löschfristen entsprechen denen für die Kontaktformulare.
+          Wenn Sie uns eine E-Mail schreiben, erhalten wir Ihre Adresse und Ihre Nachricht. Wir nutzen diese Angaben nur, um Ihre Anfrage zu beantworten.
+
+          Wenn Sie uns per Post schreiben, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihres Schreibens, um Ihr Anliegen zu bearbeiten. Schreiben Sie uns über GitHub, verarbeiten wir Ihren Benutzernamen und Ihren Beitrag. Öffentliche Beiträge kann dort jeder lesen. Eine Telefonnummer haben wir noch nicht veröffentlicht. Rechtsgrundlagen und Löschfristen entsprechen denen für die Kontaktformulare.
 
           Geschäftliche Korrespondenz bewahren wir auf, soweit Handels- und Steuerrecht es verlangen. Nach Art. 82 des türkischen Handelsgesetzbuchs (Türk Ticaret Kanunu) sind das bis zu zehn Jahre.
       applications:
@@ -141,7 +143,7 @@ translations:
         md: |
           Wir passen diesen Hinweis an, wenn sich die Website, ihre Dienste oder die Rechtslage ändern. Es gilt die hier veröffentlichte Fassung.
 
-          Stand: 27. Dezember 2026.
+          Stand: 28. Dezember 2026.
   en-GB:
     status: published
     title: Privacy notice
@@ -162,7 +164,7 @@ translations:
         rows:
           - ["Name", "{{company}}"]
           - ["Address", "{{address}}"]
-          - ["Contact", "by post to the address above"]
+          - ["Contact", "{{email}} or by post to the address above"]
           - ["Role", "Controller under Art. 4(7) GDPR and data controller (veri sorumlusu) under Art. 3 KVKK"]
       hosting:
         title: Hosting and server logs
@@ -211,9 +213,11 @@ translations:
 
           We delete the details once your matter is settled, no later than six months after our last message. Statutory retention duties take precedence. Before a form goes live, we will add to this notice the technical service provider that delivers the messages.
       email:
-        title: Contact by post and through GitHub
+        title: Contact by email, by post and through GitHub
         md: |
-          When you write to us by post, we process your contact details and the content of your letter in order to deal with your matter. If you write to us through GitHub, we process your user name and your post. Anyone can read public posts there. We have not published an email address or a telephone number yet. The legal bases and deletion periods are the same as for the contact forms.
+          When you write to us by email, we receive your address and your message. We use this information only to answer your enquiry.
+
+          When you write to us by post, we process your contact details and the content of your letter in order to deal with your matter. If you write to us through GitHub, we process your user name and your post. Anyone can read public posts there. We have not published a telephone number yet. The legal bases and deletion periods are the same as for the contact forms.
 
           We keep business correspondence for as long as commercial and tax law require. Under Art. 82 of the Turkish Commercial Code (Türk Ticaret Kanunu) this is up to ten years.
       applications:
@@ -262,7 +266,7 @@ translations:
         md: |
           We update this notice when the website, its services or the law change. The version published here applies.
 
-          As at 27 December 2026.
+          As at 28 December 2026.
   tr-TR:
     status: published
     title: Gizlilik bildirimi
@@ -283,7 +287,7 @@ translations:
         rows:
           - ["Ad", "{{company}}"]
           - ["Adres", "{{address}}"]
-          - ["İletişim", "yukarıdaki adrese posta ile"]
+          - ["İletişim", "{{email}} ya da yukarıdaki adrese posta ile"]
           - ["Rol", "GDPR 4. madde 7. bent ve KVKK 3. madde anlamında veri sorumlusu"]
       hosting:
         title: Barındırma ve sunucu kayıtları
@@ -332,9 +336,11 @@ translations:
 
           Bilgileri talebiniz sonuçlanınca, en geç de son mesajımızdan altı ay sonra sileriz. Yasal saklama yükümlülükleri saklıdır. Bir form etkinleşmeden önce mesajları ileten teknik hizmet sağlayıcıyı bu bildirime ekleriz.
       email:
-        title: Posta ve GitHub ile iletişim
+        title: E-posta, posta ve GitHub ile iletişim
         md: |
-          Bize posta ile yazarsanız iletişim bilgilerinizi ve mektubunuzun içeriğini işleriz. Bunu talebinizi yürütmek için yaparız. GitHub üzerinden yazarsanız kullanıcı adınızı ve yazdıklarınızı işleriz. Oradaki açık kayıtları herkes okuyabilir. E-posta adresimizi ve telefon numaramızı henüz yayımlamadık. Hukuki dayanaklar ve silme süreleri iletişim formlarıyla aynıdır.
+          Bize e-posta yazarsanız adresinizi ve mesajınızı alırız. Bu bilgileri yalnız talebinizi yanıtlamak için kullanırız.
+
+          Bize posta ile yazarsanız iletişim bilgilerinizi ve mektubunuzun içeriğini işleriz. Bunu talebinizi yürütmek için yaparız. GitHub üzerinden yazarsanız kullanıcı adınızı ve yazdıklarınızı işleriz. Oradaki açık kayıtları herkes okuyabilir. Telefon numaramızı henüz yayımlamadık. Hukuki dayanaklar ve silme süreleri iletişim formlarıyla aynıdır.
 
           Ticari yazışmaları ticaret ve vergi hukukunun gerektirdiği süre boyunca saklarız. Türk Ticaret Kanunu 82. madde uyarınca bu süre on yıla kadar çıkabilir.
       applications:
@@ -383,4 +389,4 @@ translations:
         md: |
           Site, hizmetleri ya da hukuki durum değiştiğinde bu bildirimi güncelleriz. Burada yayımlanan sürüm geçerlidir.
 
-          Sürüm tarihi 27 Aralık 2026 Pazar günüdür.
+          Sürüm tarihi 28 Aralık 2026 Pazartesi günüdür.

@@ -52,11 +52,13 @@ test('the site sets no cookies and loads no third-party script', async ({ page, 
   expect(external).toEqual([]);
 });
 
+// The company's own address is real and stands only in the settings (tests/email-contact.spec.ts).
 test('demo contact data uses only example domains and placeholder names', async () => {
   const offenders: string[] = [];
   for (const file of [...walk('src/content'), 'src/site.config.mjs']) {
     const text = readFileSync(file, 'utf8');
     for (const m of text.matchAll(/[\w.+-]+@([\w-]+\.)+[a-z]{2,}/gi)) {
+      if (file === 'src/site.config.mjs' && m[0] === company.contact_channels.email) continue;
       if (!/@example\.(com|org|net)$/i.test(m[0]) && !/@users\.noreply\.github\.com$/.test(m[0])) offenders.push(`${file}: ${m[0]}`);
     }
   }
@@ -130,7 +132,7 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
   expect(problems).toEqual([]);
 });
 
-// No e-mail address or telephone number is given yet: the contact page shows the postal address and the
+// No telephone number is given yet; tests/email-contact.spec.ts covers the e-mail address. The contact page shows the postal address and the
 // public GitHub channels, and never an empty mail or phone link.
 test('the contact page shows the postal address and the GitHub channels, and no empty mail or phone link', async ({ page }) => {
   for (const path of ['de/kontakt', 'en-gb/contact', 'tr/iletisim']) {

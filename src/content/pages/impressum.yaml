@@ -2,9 +2,9 @@ id: impressum
 type: page
 owner: legal
 legal: true
-written: "2026-12-27"
-# Real provider data from the owner (26 December 2026). E-mail, telephone, trade register, MERSİS number
-# and representatives are not given yet: they stay out.
+written: "2026-12-28"
+# Real provider data from the owner (26 December 2026). Telephone, trade register, MERSİS number
+# and representatives are not given yet: they stay out. E-mail: owner's decision, 28 December 2026.
 sections:
   - { id: provider, type: facts }
   - { id: contact, type: prose }
@@ -31,7 +31,7 @@ translations:
         md: |
           Diese Website wird von der {{company}} mit Sitz in Istanbul angeboten.
 
-          Eine E-Mail-Adresse und eine Telefonnummer haben wir noch nicht veröffentlicht. Bis dahin erreichen Sie uns per Post unter der Anschrift oben. Fragen zur Website stellen Sie öffentlich auf GitHub: [{{issues}}]({{issues}}). Weitere Wege nennt die [Kontaktseite](/~page/contact).
+          Sie erreichen uns unter [{{email}}](mailto:{{email}}). Sie können uns auch per Post an die Anschrift oben schreiben. Eine Telefonnummer haben wir noch nicht veröffentlicht. Fragen zur Website stellen Sie öffentlich auf GitHub: [{{issues}}]({{issues}}). Weitere Wege nennt die [Kontaktseite](/~page/contact).
       disputes:
         title: Streitbeilegung
         md: |
@@ -86,7 +86,7 @@ translations:
         md: |
           This website is provided by {{company}}, based in Istanbul.
 
-          We have not published an e-mail address or a telephone number yet. Until then you can reach us by post at the address above. Questions about the website can be asked in public on GitHub: [{{issues}}]({{issues}}). The [contact page](/~page/contact) lists further ways.
+          You can reach us at [{{email}}](mailto:{{email}}). You can also write to us by post at the address above. We have not published a telephone number yet. Questions about the website can be asked in public on GitHub: [{{issues}}]({{issues}}). The [contact page](/~page/contact) lists further ways.
       disputes:
         title: Dispute resolution
         md: |
@@ -141,7 +141,7 @@ translations:
         md: |
           Bu siteyi {{company}} sunar. Şirketin merkezi İstanbul'dadır.
 
-          E-posta adresimizi ve telefon numaramızı henüz yayımlamadık. O zamana kadar bize yukarıdaki adrese posta ile ulaşabilirsiniz. Site hakkındaki soruları GitHub'da açık olarak sorabilirsiniz: [{{issues}}]({{issues}}). Diğer yollar [iletişim sayfasında](/~page/contact) yazılıdır.
+          Bize [{{email}}](mailto:{{email}}) adresinden ulaşabilirsiniz. Yukarıdaki adrese posta da gönderebilirsiniz. Telefon numaramızı henüz yayımlamadık. Site hakkındaki soruları GitHub'da açık olarak sorabilirsiniz: [{{issues}}]({{issues}}). Diğer yollar [iletişim sayfasında](/~page/contact) yazılıdır.
       disputes:
         title: Uyuşmazlık çözümü
         md: |

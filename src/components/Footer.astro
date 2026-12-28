@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import MailLink from './MailLink.astro';
 import DateText from './DateText.astro';
 import { site, company } from '../site.config.mjs';
 import { FOOTER_BOTTOM, FOOTER_COLUMNS, registryLabel } from '../lib/registry.mjs';
@@ -33,8 +34,8 @@ const portfolio = ctx.records.portfolio.filter((p: any) => p.translations[locale
         <address class="footer-company">
           {company.legal_company_name && <span>{company.legal_company_name}</span>}
           {company.registered_address && <span>{company.registered_address}</span>}
-          {channels.email && <a class="footer-link" href={`mailto:${channels.email}`}><Icon name="mail" /><span class="footer-link-text">{channels.email}</span></a>}
-          {channels.phone && <a class="footer-link" href={`tel:${channels.phone.replace(/\s+/g, '')}`}><Icon name="phone" /><span class="footer-link-text">{channels.phone}</span></a>}
+          {channels.email && <MailLink class="footer-link" />}
+          {channels.phone && <a class="footer-link" href={`tel:${channels.phone.replace(/\s+/g, '')}`}><Icon name="phone" /><span class="mail-text">{channels.phone}</span></a>}
         </address>
       </div>
       <nav class="footer-nav" aria-label={ctx.t('meta.footerNav')}>

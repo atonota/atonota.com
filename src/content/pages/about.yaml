@@ -48,7 +48,7 @@ translations:
         cta: "{{idpass}} ansehen"
       cta:
         title: Fragen an {{holding}}?
-        text: Auf der Kontaktseite finden Sie unsere Anschrift und die öffentlichen Kanäle auf GitHub.
+        text: Auf der Kontaktseite finden Sie unsere E-Mail-Adresse, unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
         button: Kontakt aufnehmen
   en-GB:
     status: published
@@ -85,7 +85,7 @@ translations:
         cta: See {{idpass}}
       cta:
         title: Questions for {{holding}}?
-        text: The contact page gives our address and the public channels on GitHub.
+        text: The contact page gives our e-mail address, our postal address and the public channels on GitHub.
         button: Get in touch
   tr-TR:
     status: published
@@ -122,5 +122,5 @@ translations:
         cta: "{{idpass}} sayfasını açın"
       cta:
         title: "{{holding}} için sorunuz mu var?"
-        text: İletişim sayfasında adresimiz ve GitHub'daki açık kanallar yazılıdır.
+        text: İletişim sayfasında e-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar yazılıdır.
         button: Bize ulaşın
