@@ -1,4 +1,5 @@
 ---
+import CompanyLab from './CompanyLab.astro';
 // Renders the `sections` list of a page record. Each section reads its text from the translation's
 // `texts` map in the page locale: texts[section.id] for the section, texts[item.id] for each item.
 // Section types and their fields are described in ICERIK.md (section "Bölüm türleri").
@@ -94,6 +95,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
         return (
           <>
             {record.id === 'home' && <HoldingOverview ctx={ctx} head={text('holding')} />}
+            {record.id === 'home' && <CompanyLab lang={ctx.locale.slice(0, 2)} path="" ctx={ctx} record={record} />}
             <ProductIndex ctx={ctx} head={head} headingId={hid} />
           </>
         );

@@ -1,4 +1,7 @@
 ---
+import { PAGE_REGISTRY, PAGE_PARENT } from '../lib/registry.mjs';
+import CompanyLab from '../components/CompanyLab.astro';
+import GuideLab from '../components/GuideLab.astro';
 // A registry page: page head (the home page brings its own hero), the draft notice for legal
 // texts, the optional body, the sections and, on the sitemap page, the generated page list.
 import PageHead from '../components/PageHead.astro';
@@ -20,6 +23,9 @@ interface Props {
 }
 const { ctx, record, trail } = Astro.props;
 const tr = ctx.tr(record);
+const lang = ctx.locale.slice(0, 2);
+const path = PAGE_REGISTRY[record.id]?.['tr-TR'][1].slice(1) ?? '';
+const guide = ['sectors', 'founder_library'].includes(PAGE_PARENT[record.id] ?? record.id);
 const where = `pages/${record.id}`;
 const hero = record.sections?.[0]?.type === 'hero';
 // Legal texts are long: their titled sections form the "On this page" list.
@@ -31,6 +37,9 @@ const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.
     {record.id === 'product_vision' && <a class="more" href={ctx.page('portfolio')}>{tr.texts.index.portfolio}</a>}
   </PageHead>
 )}
+{!hero && (guide
+  ? <GuideLab lang={lang} path={path} ctx={ctx} />
+  : <CompanyLab lang={lang} path={path} ctx={ctx} record={record} />)}
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
 {record.id === 'sectors' && <SectorPlans ctx={ctx} copy={tr.texts.content} />}
 {record.id === 'media' && <BrandKit copy={tr.texts.content} />}

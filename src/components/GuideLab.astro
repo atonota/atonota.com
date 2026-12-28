@@ -1,0 +1,156 @@
+---
+import { cases } from './GuideLabCases'
+import GuideLabIndex from './GuideLabIndex.astro'
+interface Props { lang:string; path:string; ctx:any }
+const {lang,path,ctx} = Astro.props
+const t = (tr:string,en:string,de:string) => lang==='de' ? de : lang==='en' ? en : tr
+const slug = path.split('/')[1]
+const example = cases(t,ctx.money)[slug]
+const pilot = slug==='pilot-proje'
+const metrics = slug==='erken-asama-olcumleri'
+const checklist = slug==='bilgi-dosyasi'
+const faq = slug==='sorular'
+const title = example?.title ?? (pilot ? t('Depoda deneme planı','Warehouse trial plan','Testplan im Lager')
+  : metrics ? t('İkinci hafta kaç ekip döndü?','How many teams returned in week two?','Wie viele Teams kamen in Woche zwei zurück?')
+  : checklist ? t('İlk görüşme dosyanız','Your first meeting pack','Unterlagen fürs Erstgespräch')
+  : t('Bir soru seçin','Choose a question','Frage auswählen'))
+const getPage = (id:string) => ctx.tr(ctx.records.pages.find((record:any)=>record.id===id))
+const questions = faq ? getPage('founder_faq').texts : {}
+const docs = [
+  t('Ekip ve roller','Team and roles','Team und Rollen'),
+  t('Çalışan özellikler','Working features','Verfügbare Funktionen'),
+  t('Ölçüm dönemi ve kaynak','Period and source','Zeitraum und Quelle'),
+  t('Destek talebi','Request for support','Unterstützungsbedarf')
+]
+const stop = [t('Hatalar artarsa durun.','Stop if errors rise.','Bei mehr Fehlern stoppen.'),t('Süre uzarsa durun.','Stop if processing takes longer.','Bei längerer Bearbeitung stoppen.')]
+const controls = example?.controls ?? (pilot ? [
+  [t('Hedef süre (dk)','Target (minutes)','Ziel (Minuten)'),['8','9','10']],
+  [t('Deneme süresi (hafta)','Trial length (weeks)','Testdauer (Wochen)'),['1','2','4']],
+  [t('Durdurma koşulu','Stop rule','Abbruchbedingung'),stop]
+] as [string,string[]][] : [])
+---
+{!slug ? <GuideLabIndex ctx={ctx} sectors={path==='sektorler'} t={t}/> :
+<section class="section section-tight band" aria-labelledby="guide-title" data-guide-lab={slug} hidden>
+  <div class="wrap bench">
+    <div>
+      {!faq && <p class="kicker">{t('Kurgusal örnek · Yalnızca bu sayfada','Fictional example · On this page only','Fiktives Beispiel · Nur auf dieser Seite')}</p>}
+      <h2 id="guide-title">{title}</h2>
+    </div>
+    <form class={example?.layout ?? (pilot ? 'timeline' : 'workspace')} autocomplete="off">
+      <div class="controls">
+        {controls.map(([label,choices],i)=>
+          <fieldset>
+            <legend>{label}</legend>
+            <div class="options">
+              {choices.map((item,j)=><label class="choice">
+                <input type="radio" name={'group'+i} value={j} checked={j===(pilot && i<2 ? 1 : 0)}/>
+                <span>{item}</span>
+              </label>)}
+            </div>
+          </fieldset>)}
+        {metrics && <>
+          <p>{t('Rapor paylaşan her ekibi haftada bir kez sayın.','Count each team sharing a report once per week.','Jedes Team mit geteiltem Bericht einmal pro Woche zählen.')}</p>
+          {[t('İlk hafta paylaşan ekipler','Teams sharing in week one','Teams mit Bericht in Woche eins'),
+            t('Aynı gruptan ikinci hafta paylaşanlar','Teams from that group sharing in week two','Davon erneut aktiv in Woche zwei')].map((label,i)=>
+            <label>{label}<input type="number" name={'count'+i} min="0" max="999999" step="1" required value={i?6:12} aria-describedby="rate"/></label>)}
+          <label class="choice"><input type="checkbox" name="lock"/>{t('İlk grubu sabitle','Lock the first group','Erste Gruppe fixieren')}</label>
+        </>}
+        {checklist && <fieldset>
+          <legend>{t('Güncel başlıkları işaretleyin','Mark up-to-date sections','Aktuelle Abschnitte markieren')}</legend>
+          {docs.map(doc=><label class="choice"><input type="checkbox" name="doc" value={doc}/>{doc}</label>)}
+        </fieldset>}
+        {faq && <fieldset>
+          <legend>{t('Başvuru','Application','Bewerbung')}</legend>
+          {['method','example','template'].map((key,i)=><label class="choice">
+            <input name="question" type="radio" value={key} checked={i===0}/>{questions[key].title}
+          </label>)}
+        </fieldset>}
+      </div>
+      <div class="outcome" role="status" aria-atomic="true">
+        {example && <>
+          {slug==='lojistik' && <h3 data-parcel></h3>}
+          {example.layout==='drawing' && <svg viewBox="0 0 220 130" aria-hidden="true" fill="none" stroke="currentColor">
+            <path d="M5 122H215M20 122V14H110V122M115 122V14H205V122M20 9V3M110 9V3M20 6H110" />
+            <path data-when="1" d="M110 14H115V122M205 14H210V122" stroke="var(--c-primary-ink)" stroke-width="3" />
+            <path d="M25 122V19H105V122M120 122V19H200V122M95 70h7M190 70h7" />
+          </svg>}
+          <dl>{example.rows.map(([heading,value,when])=><div data-when={when}><dt>{heading}</dt><dd>{value}</dd></div>)}</dl>
+        </>}
+        {pilot && <dl>
+          <div><dt>01 · {t('Başlangıç','Baseline','Start')}</dt><dd>{t('Depo · Tek ürünlü sipariş başına 12 dakika','Warehouse · 12 minutes per single-item order','Lager · 12 Minuten pro Einzelartikelauftrag')}</dd></div>
+          <div><dt>02 · {t('Ölçüm','Measure','Messung')}</dt><dd>{t('Yeni listeyle hedef','Target with new list','Ziel mit neuer Liste')} <strong data-selection="0"></strong> min</dd></div>
+          <div><dt>03 · {t('Karar haftası','Decision week','Entscheidungswoche')} <span data-selection="1"></span></dt>
+            <dd>{t('Depo sorumlusu sonuçları inceler.','The warehouse lead reviews results.','Die Lagerleitung prüft die Ergebnisse.')} <span data-selection="2"></span></dd></div>
+        </dl>}
+        {metrics && <div>
+          <p>{t('Tekrar paylaşım oranı','Repeat sharing rate','Anteil erneuter Freigaben')}</p>
+          <strong id="rate" data-zero={t('İlk hafta paylaşım yok. Oran hesaplanamaz.','No shares in week one. Rate unavailable.','Keine Freigaben in Woche eins. Quote nicht berechenbar.')}
+            data-invalid={t('0 ile 999999 arasında tam sayı girin.','Enter a whole number between 0 and 999999.','Ganze Zahl zwischen 0 und 999999 eingeben.')}
+            data-limit={t('İkinci sayı ilk grubu aşamaz.','The second number cannot exceed the first.','Die zweite Zahl darf die erste nicht übersteigen.')}></strong>
+        </div>}
+        {checklist && <dl>
+          <div><dt>{t('Eksik başlıklar','Missing sections','Fehlende Abschnitte')}</dt>
+            <dd data-docs data-done={t('Tüm başlıklar hazır.','All sections ready.','Alle Abschnitte bereit.')}></dd></div>
+          <div><dt>{t('İlk mesajdan çıkarın','Leave out of the first message','Im ersten Schreiben weglassen')}</dt>
+            <dd>{t('Müşteri adları, sözleşmeler ve özel dosya bağlantıları','Customer names, contracts and private links','Kundennamen, Verträge und private Links')}</dd></div>
+        </dl>}
+        {faq && ['method','example','template'].map((key,i)=>
+          <div id={'answer-'+key} data-answer>
+            <h3>{questions[key].title}</h3>
+            <p>{questions[key].md.split('\n')[0]}</p>
+            {['diligence','validation','pitch'].slice(i,i+1).map(id=><a class="more" href={ctx.page(id)}>{getPage(id).title}</a>)}
+            <a class="more" href={ctx.page('founders')}>{getPage('founders').title}</a>
+          </div>)}
+      </div>
+      <div class="actions">
+        {faq && <>
+          <button type="button" class="btn btn-primary" data-copy>{t('Yanıt adresini kopyala','Copy answer link','Antwortlink kopieren')}</button>
+          <p role="status" data-copied={t('Adres kopyalandı.','Link copied.','Link kopiert.')} data-error={t('Adresi elle kopyalayın','Copy the link manually','Link manuell kopieren')}></p>
+        </>}
+        <button type="reset" data-reset class="btn btn-secondary">{t('Sıfırla','Reset','Zurücksetzen')}</button>
+      </div>
+    </form>
+  </div>
+</section>}
+<script>
+  import './GuideLabClient'
+</script>
+<style>
+  .bench, .controls, form, dl, [data-answer]:not([hidden]) {display:grid; gap:var(--sp-4); align-content:start;}
+  form {gap:var(--sp-5); align-items:start;}
+  form > *, fieldset {min-width:0;}
+  fieldset {border:0; margin:0; padding:0;}
+  legend {padding:0; font-weight:var(--fw-strong);}
+  .options, .actions {display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-block-start:var(--sp-2); align-items:center;}
+  .actions {grid-column:1/-1;}
+  .choice {background:var(--c-surface); padding:var(--sp-3); margin-block:var(--sp-1);}
+  .choice:has(:checked) {background:var(--c-primary-soft); font-weight:var(--fw-strong);}
+  .choice input:checked {border-color:var(--c-primary-ink);}
+  .choice input[type=radio]:checked {background-image:radial-gradient(circle,var(--c-primary-ink) 0 42%,transparent 46%);}
+  input[type=number] {display:block; width:100%; min-height:var(--hit); background:var(--c-field); color:var(--c-ink); padding:var(--sp-2); font:inherit; border:var(--line-w) solid var(--c-field-border); border-radius:var(--r-sm);}
+  input[aria-invalid=true] {background:var(--c-field-invalid); border-color:var(--c-error);}
+  input:read-only[type=number] {background:var(--c-field-disabled);}
+  .outcome {padding:var(--sp-5); background:var(--c-surface); font-variant-numeric:tabular-nums;}
+  dt {font-weight:var(--fw-strong); color:var(--c-primary-ink);}
+  dd {font-size:var(--fs-text);}
+  .timeline dl, .stock dl, .comparison dl {grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--col-min-person)),1fr));}
+  .comparison dl {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .comparison dl > div:nth-child(n+7) {grid-column:2;}
+  .comparison dl > div:nth-child(-n+6) {grid-column:1;}
+  .comparison dl {grid-auto-flow:dense;}
+  .stock dd, #rate {font-size:var(--fs-quote);}
+  .drawing svg {width:100%; max-height:var(--hero-peak); margin-block-end:var(--sp-4);}
+  .notes dd {font-size:var(--fs-lead);}
+  [data-parcel] {margin-block-end:var(--sp-4);}
+  .slides .options, .plan .options {display:grid;}
+  .ledger dl > div:not([hidden]) {display:flex; gap:var(--sp-3); justify-content:space-between; flex-wrap:wrap;}
+  [data-when][hidden] {display:none;}
+  [data-error] {overflow-wrap:anywhere;}
+  @media(min-width:48rem) {
+    form:not(.timeline,.comparison,.stock) {grid-template-columns:minmax(0,2fr) minmax(0,3fr);}
+    :is(.timeline,.comparison,.stock) .controls {display:flex; gap:var(--sp-6); flex-wrap:wrap;}
+    .slides .outcome {aspect-ratio:16/9; display:grid; align-items:center; padding:var(--sp-6);}
+    .plan .options {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .plan .choice:first-child {grid-column:1/-1;}
+  }
+</style>
