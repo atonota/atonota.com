@@ -310,6 +310,18 @@ html[data-kbd] :is(.choice, .chip-option, .switch):has(input:focus) {
   }
 }
 
+@media (forced-colors: active) {
+  /* System colours replace the bar's colour and shadow, and the outline of the whole main content lies off the screen:
+     the bar carries the outline instead. */
+  :is(html[data-kbd], html:not(.js)) main:focus-visible {
+    outline: none;
+  }
+
+  :is(html[data-kbd], html:not(.js)) main:focus-visible::before {
+    outline: 2px solid CanvasText;
+  }
+}
+
 /* ---------- Layout ---------- */
 
 /* Every grid and flex child may shrink below its longest word (zero specificity, so explicit

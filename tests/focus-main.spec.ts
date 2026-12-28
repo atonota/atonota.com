@@ -135,3 +135,29 @@ for (const [width, height] of [[320, 640], [640, 320], [1280, 800]] as const) {
     expect(changed, 'pixels of the mark').toBeGreaterThan(100);
   });
 }
+
+// High contrast (forced colours): the system replaces the bar's colour and shadow. Chromium only: WebKit has no such mode.
+for (const [width, height] of [[320, 640], [1280, 800]] as const) {
+  test(`forced colours, ${width} x ${height}: a decision by keyboard shows a line across the screen`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'forced colours exist in Chromium only');
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+    for (const y of [0, 700]) {
+      await decide(page, HOME, y, 'keyboard', 'reject');
+      const shot = async () => sharp(await page.screenshot()).removeAlpha().raw().toBuffer();
+      const a = await shot();
+      await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+      await page.waitForTimeout(150);
+      const b = await shot();
+      let rows = 0;
+      for (let r = 0; r < height; r++) {
+        // One colour from edge to edge that was not there before; text under the line may have the same colour.
+        const start = r * width * 3;
+        const fresh = [0, 1, 2].reduce((sum, i) => sum + Math.abs(a[start + i] - b[start + i]), 0) > 60;
+        const one = Array.from({ length: width }, (_, x) => x).every((x) => [0, 1, 2].every((i) => Math.abs(a[start + x * 3 + i] - a[start + i]) <= 6));
+        if (fresh && one) rows++;
+      }
+      expect(rows, `${y}: rows of the line`).toBeGreaterThanOrEqual(2);
+    }
+  });
+}
