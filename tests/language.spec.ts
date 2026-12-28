@@ -648,11 +648,11 @@ test('privacy notice and cookie policy describe the language entry in every lang
   }
 });
 
-test('the draft notice of a legal page gives the date the text itself gives', async ({ page }) => {
+test('the notice of a legal page gives the date the text itself gives', async ({ page }) => {
   for (const path of ['de/rechtliches/datenschutz', 'de/rechtliches/cookies', 'de/rechtliches/nutzungsbedingungen']) {
     await page.goto(path);
     const text = (await page.locator('main').textContent())!.replace(/[\u00ad\u2060\u200b]/g, '').replace(/\s+/g, ' ');
-    const notice = text.match(/Entwurf vom\s+\S+ (\d+\. \S+ \d{4})/)?.[1];
+    const notice = text.match(/(?:Entwurf|Stand) vom\s+\S+ (\d+\. \S+ \d{4})/)?.[1];
     expect(notice, path).toBeTruthy();
     expect(text, path).toContain(`Stand: ${notice}`);
   }
