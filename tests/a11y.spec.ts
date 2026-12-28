@@ -75,6 +75,7 @@ test('form errors pass axe', async ({ page }) => {
 });
 
 test('landmarks, skip link and named SVGs on every page', async ({ page }) => {
+  test.setTimeout(90_000 + PAGES.length * 1_000); // Each route requires a browser navigation.
   for (const path of PAGES) {
     await open(page, path);
     await expect(page.locator('header.site-header')).toHaveCount(1);

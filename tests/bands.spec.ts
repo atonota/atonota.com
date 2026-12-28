@@ -55,6 +55,7 @@ const WITH_BAND = ROUTES.filter((r) => r.locale === 'en-GB' && (r.kind === 'deta
 test('every landing, listing and detail page has a photo band with its own photo', async ({ page }) => {
   // Demo pages never ship: home, about, portfolio and the two product pages remain.
   expect(WITH_BAND.length).toBeGreaterThanOrEqual(5);
+  test.setTimeout(90_000 + WITH_BAND.length * 1_000); // Each route requires a browser navigation.
   for (const path of WITH_BAND) {
     await open(page, path);
     const base = (src: string) => src.split('/').pop()!.split('.')[0];
