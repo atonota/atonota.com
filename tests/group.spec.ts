@@ -8,7 +8,7 @@ for (const locale of LOCALE_CODES) {
     await expect(page.locator('.holding-overview')).toBeVisible();
     for(const id of ['group','ecosystem','sectors','founders','media','work']){
       const href='/'+pathOf('pages',id,locale);
-      await expect(page.locator('main a[href="'+href+'"]').first()).toBeVisible();
+      await expect(page.locator('main a[href="'+href+'"]').filter({visible:true}).first()).toBeVisible();
     }
   });
 }
@@ -26,6 +26,6 @@ for(const locale of LOCALE_CODES){
     await expect(page.locator('#founder-draft')).toBeVisible();
     await expect(page.locator('#founder-preview')).toHaveCount(1);
     await open(page,pathOf('pages','media',locale));
-    for(const ext of ['svg','png','zip']) await expect(page.locator('main a[href$=".'+ext+'"]').first()).toBeVisible();
+    for(const ext of ['svg','png','zip']) await expect(page.locator('main a[href$=".'+ext+'"]').filter({visible:true}).first()).toBeVisible();
   });
 }

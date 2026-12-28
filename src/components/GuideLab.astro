@@ -62,7 +62,7 @@ const controls = example?.controls ?? (pilot ? [
         {faq && <fieldset>
           <legend>{t('Başvuru','Application','Bewerbung')}</legend>
           {['method','example','template'].map((key,i)=><label class="choice">
-            <input name="question" type="radio" value={key} checked={i===0}/>{questions[key].title}
+            <input name="question" type="radio" value={key} checked={i===0}/><span>{questions[key].title}</span>
           </label>)}
         </fieldset>}
       </div>
@@ -145,7 +145,18 @@ const controls = example?.controls ?? (pilot ? [
   .slides .options, .plan .options {display:grid;}
   .ledger dl > div:not([hidden]) {display:flex; gap:var(--sp-3); justify-content:space-between; flex-wrap:wrap;}
   [data-when][hidden] {display:none;}
-  [data-error] {overflow-wrap:anywhere;}
+  [data-guide-lab="sorular"] :is(.bench, form, .controls, [data-answer]) {
+    grid-template-columns:minmax(0,1fr);
+  }
+  [data-guide-lab="sorular"] :is(.choice span, [data-answer] > *, .actions > *, h2) {
+    min-inline-size:0;
+    max-inline-size:100%;
+    overflow-wrap:anywhere;
+  }
+  @media(max-width:30rem) {
+    [data-guide-lab="sorular"] :is(.choice, .outcome) {padding-inline:var(--sp-2);}
+    [data-guide-lab="sorular"] .choice {gap:var(--sp-2);}
+  }
   @media(min-width:48rem) {
     form:not(.timeline,.comparison,.stock) {grid-template-columns:minmax(0,2fr) minmax(0,3fr);}
     :is(.timeline,.comparison,.stock) .controls {display:flex; gap:var(--sp-6); flex-wrap:wrap;}

@@ -22,11 +22,15 @@ export function productExample(slug: string, lang: string): Example | undefined 
   const approved = 'Onaylandı|Approved|Genehmigt'
   switch (slug) {
     case 'accounts-payable':
-      return calc('Sipariş/Teslim/Fatura/Fark|Order/Delivery/Invoice/Discrepancy|Bestellung/Lieferung/Rechnung/Differenz', [8,9,10],
-        n => [n + ' × AX4', '10 × AX4', String(n), '10', n === 10 ? '0 · ' + t(ready) : String(10-n)], 'match')
+      return calc('Sipariş/Teslim/Fatura/Fark/Onay/İncelenecek belge|Order/Delivery/Invoice/Discrepancy/Approval/Document to review|Bestellung/Lieferung/Rechnung/Differenz/Freigabe/Zu prüfender Beleg', [8,9,10],
+        n => [n + ' × AX4', '10 × AX4', String(n), '10', String(10-n),
+          n === 10 ? ready : 'Eksik teslim nedeniyle bekliyor|On hold due to incomplete delivery|Gesperrt wegen unvollständiger Lieferung',
+          n === 10 ? '—' : 'İrsaliye #42|Delivery note #42|Lieferschein #42'], 'match')
     case 'construction':
-      return calc('Pencere genişliği/Yatay profil × 2/Dikey profil × 2/Toplam kesim|Window width/Horizontal × 2/Vertical × 2/Total cut length|Fensterbreite/Querprofil × 2/Längsprofil × 2/Zuschnitt gesamt', [90,120,150],
-        n => [n+' cm', n+' cm', n+' cm', '140 cm', (n+140)*2+' cm'], 'drawing')
+      return calc('Pencere genişliği/Yatay profil × 2/Dikey profil × 2/Toplam kesim/Etkilenen iş paketi/Açık saha sorusu|Window width/Horizontal × 2/Vertical × 2/Total cut length/Affected work package/Open site question|Fensterbreite/Querprofil × 2/Längsprofil × 2/Zuschnitt gesamt/Betroffenes Arbeitspaket/Offene Baustellenfrage', [90,120,150],
+        n => [n+' cm', n+' cm', n+' cm', '140 cm', (n+140)*2+' cm',
+          n === 90 ? '—' : 'P-04 · Doğrama kesimi|P-04 · Frame cutting|P-04 · Rahmenzuschnitt',
+          n === 90 ? '—' : `Açıklık ${n} cm için uygun mu?|Does the opening fit ${n} cm?|Passt die Öffnung für ${n} cm?`], 'drawing')
     case 'digital-advertising':
       return calc('Kanal/Bütçe/Başvuru/Başvuru maliyeti|Channel/Budget/Leads/Cost per lead|Kanal/Budget/Anfragen/Kosten pro Anfrage', [20,30,12],
         n => [n===20?'Arama|Search|Suche':n===30?'Sosyal medya|Social media|Soziale Medien':'Video', n===20?'Arama|Search|Suche':n===30?'Sosyal medya|Social media|Soziale Medien':'Video',euro(600),String(n),euro(600/n)], 'bars')
@@ -259,7 +263,8 @@ export function productExample(slug: string, lang: string): Example | undefined 
       return demo('calendar','İlan/Ziyaret/Sorumlu|Listing/Viewing/Agent|Inserat/Besichtigung/Makler',
         row(start,'#108','—','—'),row('11.05 · 14:00','#108','11.05 · 14:00','Ekin'),row('12.05 · 10:00','#108','12.05 · 10:00','Ada'))
     case 'non-profits':
-      return calc('Fon/Harcama/Kalan|Fund/Expense/Balance|Fonds/Ausgaben/Restbetrag',[0,200,650],
-        n=>[euro(n),euro(1000),euro(n),euro(1000-n)])
+      return calc('Fon/Harcama/Kalan/Atlas projesinin fondaki payı/Eksik belge|Fund/Expense/Balance/Atlas project share of fund/Missing document|Fonds/Ausgaben/Restbetrag/Anteil des Projekts Atlas am Fonds/Fehlender Beleg',[0,200,650],
+        n=>[euro(n),euro(1000),euro(n),euro(1000-n),num(n/10)+'%',
+          n===0 ? '—' : n===200 ? 'Ulaşım fişi|Travel receipt|Fahrtbeleg' : 'Malzeme faturası|Materials invoice|Materialrechnung'])
   }
 }

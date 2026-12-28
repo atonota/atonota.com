@@ -55,7 +55,7 @@ const founder = path==='girisim-basvurusu';
              {item.columns && <div class="side">{item.columns.map(([label,body])=><div><h4>{label}</h4><p>{body}</p></div>)}</div>}
              {item.links && <ol class="destinations" role="list">
                {item.links.map((link,index)=><li>
-                 <a href={link.href} class="more">{data.style==='route' && <span>{index+1}.</span>}{link.label}<span aria-hidden="true">→</span></a>
+                 <a href={link.href} class="more"><span class="destination-label">{data.style==='route' ? (index+1)+'. ' : ''}{link.label} <span aria-hidden="true">→</span></span></a>
                </li>)}
              </ol>}
              {item.copy && <button hidden type="button" class="btn btn-secondary" data-copy={item.copy}>{copy}</button>}
@@ -202,7 +202,7 @@ const founder = path==='girisim-basvurusu';
   .company .chip-option:has(input:checked) {--c-focus:var(--c-inverse-focus);}
   .workspace,.side {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);}
   .options,.destinations {display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;padding:0;}
-  .destinations li {max-width:100%;}
+  .destinations li,.destination-label {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;}
   .pick {background:var(--c-surface-2);color:var(--c-ink);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);transition:background-color var(--dur-fast) var(--ease);}
   .pick span {margin-inline-end:var(--sp-3);font-variant-numeric:tabular-nums;}
   .pick:hover {background:var(--c-surface-3);}

@@ -843,6 +843,19 @@ html.no-hyphenation .lang-group .lang-btn {
 /* Wide header: one row (brand, navigation, language, theme, action), only when it really fits. */
 @container site-header (60rem <= width < 72rem) {
   html.js .site-header:not([data-compact]) .site-nav {
+    --row-pad: var(--sp-1);
+  }
+
+  html.js .site-header:not([data-compact]) .site-nav .nav-group-btn {
+    column-gap: var(--sp-1);
+  }
+
+  html.js .site-header:not([data-compact]) .brand {
+    gap: var(--sp-2);
+    padding-inline-end: 0;
+  }
+
+  html.js .site-header:not([data-compact]) .nav-sub {
     --row-pad: var(--sp-2);
   }
 }
