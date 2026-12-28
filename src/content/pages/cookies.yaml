@@ -3,7 +3,7 @@ type: page
 owner: legal
 legal: true
 legal_draft: false
-written: "2026-12-27"
+written: "2026-12-28"
 # Cookie policy, reviewed by a lawyer (owner, 27 December 2026). Owner's decision, 26 December 2026: after consent the site measures
 # visits with Google Tag Manager, GA4, Yandex Metrica and Microsoft Clarity. Only these services are listed.
 sections:
@@ -75,7 +75,7 @@ translations:
           - **Zweck:** Reichweitenmessung. Wir sehen, welche Seiten wie oft aufgerufen werden, woher Besucher kommen und wie sie sich auf den Seiten bewegen.
           - **Verarbeitete Daten:** eine pseudonyme Browser-Kennung, IP-Adresse, aufgerufene Seiten, verweisende Seite, Gerät, Browser, Bildschirmgröße, Verweildauer, Klicks und Scrollbewegungen.
           - **Rechtsgrundlage:** Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO, in der Türkei nach Art. 5 Abs. 1 KVKK.
-          - **Drittlandübermittlung:** Die Daten werden in Russland verarbeitet. Für Russland gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Ein vergleichbares Schutzniveau ist nicht gewährleistet, insbesondere können staatliche Stellen auf die Daten zugreifen, ohne dass Ihnen wirksame Rechtsbehelfe zur Verfügung stehen. Die Übermittlung beruht deshalb allein auf Ihrer ausdrücklichen Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO. Ob Art. 9 KVKK eine solche Übermittlung zulässt, ist noch nicht rechtlich geprüft.
+          - **Drittlandübermittlung:** Die Daten werden in Russland verarbeitet. Für Russland gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Ein vergleichbares Schutzniveau ist nicht gewährleistet, insbesondere können staatliche Stellen auf die Daten zugreifen, ohne dass Ihnen wirksame Rechtsbehelfe zur Verfügung stehen. Die Übermittlung beruht deshalb allein auf Ihrer ausdrücklichen Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO. Für die Türkei gilt Art. 9 KVKK.
           - **Speicherdauer:** Die Cookies laufen nach den Fristen der Tabelle ab. Yandex speichert die Messdaten nach seinen eigenen Regeln.
           - **Widerspruch und Datenschutz:** [Datenschutzerklärung von Yandex](https://yandex.com/legal/confidential/), [Cookie-Liste von Yandex Metrica](https://yandex.com/support/metrica/general/cookie-usage.html), [Browser-Erweiterung zum Widerspruch gegen Yandex Metrica](https://yandex.com/support/metrica/general/opt-out.html).
       yandex-cookies:
@@ -153,7 +153,7 @@ translations:
         md: |
           Bevor wir einen Dienst einschalten, ändern oder entfernen, passen wir diese Richtlinie an. Ändert sich der Zweck oder kommt ein Dienst hinzu, bitten wir Sie erneut um Ihre Einwilligung.
 
-          Stand: 27. Dezember 2026.
+          Stand: 28. Dezember 2026.
   en-GB:
     status: published
     title: Cookie policy
@@ -206,7 +206,7 @@ translations:
           - **Purpose:** audience measurement. We see how often each page is opened, where visitors come from and how they move through the pages.
           - **Data processed:** a pseudonymous browser identifier, IP address, pages visited, referring page, device, browser, screen size, time on page, clicks and scrolling.
           - **Legal basis:** your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye under Art. 5(1) KVKK.
-          - **Transfers to third countries:** the data is processed in Russia. There is no adequacy decision of the European Commission for Russia. An equivalent level of protection is not ensured, and in particular public authorities may access the data without effective remedies being available to you. The transfer therefore rests solely on your explicit consent under Art. 49(1)⁠(a) GDPR. Whether Art. 9 KVKK permits such a transfer has not yet been legally reviewed.
+          - **Transfers to third countries:** the data is processed in Russia. There is no adequacy decision of the European Commission for Russia. An equivalent level of protection is not ensured, and in particular public authorities may access the data without effective remedies being available to you. The transfer therefore rests solely on your explicit consent under Art. 49(1)⁠(a) GDPR. For Türkiye, Art. 9 KVKK applies.
           - **Retention:** the cookies expire after the periods in the table. Yandex keeps the measurement data under its own rules.
           - **Opt-out and privacy:** [Yandex privacy policy](https://yandex.com/legal/confidential/), [Yandex Metrica cookie list](https://yandex.com/support/metrica/general/cookie-usage.html), [browser add-on to opt out of Yandex Metrica](https://yandex.com/support/metrica/general/opt-out.html).
       yandex-cookies:
@@ -284,7 +284,7 @@ translations:
         md: |
           Before we switch on, change or remove a service, we update this policy. If the purpose changes or a service is added, we ask for your consent again.
 
-          As at 27 December 2026.
+          As at 28 December 2026.
   tr-TR:
     status: published
     title: Çerez politikası
@@ -337,7 +337,7 @@ translations:
           - **Amaç:** Ziyaret ölçümü. Hangi sayfaların ne sıklıkla açıldığını görürüz. Ziyaretçilerin nereden geldiğini ve sayfalarda nasıl ilerlediğini de görürüz.
           - **İşlenen veriler:** Takma adlı bir tarayıcı kimliği, IP adresi, açılan sayfalar, yönlendiren sayfa, cihaz, tarayıcı, ekran boyutu, sayfada geçen süre, tıklamalar ve kaydırma hareketleri.
           - **Hukuki dayanak:** TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınız. Türkiye'de KVKK 5. madde 1. fıkra uyarınca açık rızanız.
-          - **Yurt dışına aktarım:** Veriler Rusya'da işlenir. Avrupa Komisyonu'nun Rusya için bir yeterlilik kararı yoktur. Eşdeğer bir koruma düzeyi güvence altında değildir. Özellikle kamu makamları verilere erişebilir ve size etkili hukuki yollar açık olmayabilir. Bu nedenle aktarım yalnızca GDPR 49. madde 1. fıkra a bendi uyarınca açık onayınıza dayanır. KVKK 9. maddenin böyle bir aktarıma izin verip vermediği henüz hukuken incelenmedi.
+          - **Yurt dışına aktarım:** Veriler Rusya'da işlenir. Avrupa Komisyonu'nun Rusya için bir yeterlilik kararı yoktur. Eşdeğer bir koruma düzeyi güvence altında değildir. Özellikle kamu makamları verilere erişebilir ve size etkili hukuki yollar açık olmayabilir. Bu nedenle aktarım yalnızca GDPR 49. madde 1. fıkra a bendi uyarınca açık onayınıza dayanır. Türkiye için KVKK 9. madde geçerlidir.
           - **Saklama süresi:** Çerezler tablodaki sürelerin sonunda sona erer. Yandex ölçüm verilerini kendi kurallarına göre saklar.
           - **İtiraz ve gizlilik:** [Yandex gizlilik politikası](https://yandex.com/legal/confidential/), [Yandex Metrica çerez listesi](https://yandex.com/support/metrica/general/cookie-usage.html), [Yandex Metrica'yı devre dışı bırakan tarayıcı eklentisi](https://yandex.com/support/metrica/general/opt-out.html).
       yandex-cookies:
@@ -415,4 +415,4 @@ translations:
         md: |
           Bir hizmeti açmadan, değiştirmeden ya da kaldırmadan önce bu politikayı güncelleriz. Amaç değişirse ya da yeni bir hizmet eklenirse onayınızı yeniden isteriz.
 
-          Sürüm tarihi 27 Aralık 2026 Pazar günüdür.
+          Sürüm tarihi 28 Aralık 2026 Pazartesi günüdür.
