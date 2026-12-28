@@ -1,3 +1,4 @@
+import { products } from '../src/lib/products.mjs';
 // Fast content check without a build: parses every YAML record, fills the brand tokens, runs the
 // same validation and routing as the site, and checks each section's fields and texts.
 // Usage: node scripts/check-content.mjs   (exit code 1 and a list of problems when something is wrong)
@@ -36,6 +37,7 @@ for (const name of COLLECTIONS) {
 
 const photos = new Set(loadRegistry(root).map((e) => e.id));
 const pageIds = new Set(Object.keys(PAGE_REGISTRY));
+records.products = products;
 const ids = (c) => new Set(records[c].map((r) => r.id));
 const ICONS = readFileSync(join(root, 'src/components/Icon.astro'), 'utf8').match(/^  '?([a-z-]+)'?: '</gm).map((m) => m.trim().replace(/[':<\s]/g, ''));
 

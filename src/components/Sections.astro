@@ -5,6 +5,7 @@
 import Icon from './Icon.astro';
 import Peak from './Peak.astro';
 import ProductIndex from './ProductIndex.astro';
+import ProductDirectory from './ProductDirectory.astro';
 import MailLink from './MailLink.astro';
 import Photo from './Photo.astro';
 import PhotoBand from './PhotoBand.astro';
@@ -98,6 +99,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
             <div class="statement-body">
               {head.lead && <p class="statement-lead">{withMail(head.lead).map((part, i) => <>{i > 0 && <MailLink inline />}{part}</>)}</p>}
               {head.html && <div class="prose" set:html={ctx.html(head.html, where)} />}
+              {record.id === 'portfolio' && s.id === 'roadmap' && <ProductDirectory ctx={ctx} />}
             </div>
           </div>
         </section>

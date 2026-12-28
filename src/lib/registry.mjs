@@ -52,6 +52,7 @@ export const SYSTEM_PAGES = new Set(['thank_you']);
 
 /** Detail templates: collection -> parent listing page id. Paths reuse the parent path. */
 export const DETAIL_TEMPLATES = {
+  products: { parent: 'portfolio', type: 'product' },
   portfolio: { parent: 'portfolio', type: 'portfolio_company' },
   news: { parent: 'news', type: 'news_item' },
   reports: { parent: 'reports', type: 'report' },

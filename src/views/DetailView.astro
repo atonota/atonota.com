@@ -5,6 +5,7 @@
 // Repeated building blocks (figures, bars, quote, milestones) reuse the section renderer
 // with a small section list built from the record.
 import PageHead from '../components/PageHead.astro';
+import ProductDetail from '../components/ProductDetail.astro';
 import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import Form from '../components/Form.astro';
@@ -77,6 +78,8 @@ const tocItems = [...String(tr.body_html ?? '').matchAll(/<h2 id="([^"]+)">([\s\
 const bandPhoto = BANDS[collection]?.photos.find((id) => id !== record.image);
 const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page('contact', { intent: BANDS[collection].intent }), key: `detail.band.${collection}` } : null;
 ---
+{collection === 'products' ? <ProductDetail ctx={ctx} record={record} trail={trail} /> : (
+<>
 <PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={record.image} where={where} titleLang={collection === 'portfolio' ? 'en' : undefined}>
   {collection === 'portfolio' && (
     <dl class="head-facts">
@@ -272,3 +275,5 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
     <PhotoBand ctx={ctx} headingId="detail-cta" title={ctx.t(`${band.key}.title`)} text={ctx.t(`${band.key}.text`)} button={ctx.t(`${band.key}.button`)} href={band.href} photo={bandPhoto} where={`${collection}/${record.id}`} />
   )
 }
+</>
+)}

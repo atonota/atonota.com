@@ -238,3 +238,9 @@ aynı kaydın dil alanını değiştirin. Alan kimlikleri doğrudan bağlantıla
 
 Portföydeki iş modülleri için `accordion` bölümünü kullanın.
 `faq` yalnızca kullanıcıya soru ve yanıt olarak gösterilen içerikler içindir.
+
+### Ürün ayrıntıları
+
+Her ürünün kalıcı adresi, `src/data/product-vision.json` içindeki `slug` değerinden gelir. Adres örneği `/tr/portfoy/crm`. Aynı anahtarla `src/data/product-stories.json` içinde üç dilde kısa özet, örnek kullanım senaryosu ve iki ilgili ürünün adres anahtarı tutulur. Başlığı değiştirirken yayımlanmış adresi koruyun. Ürün planında yer almak satışa veya kullanıma açıldığı anlamına gelmez.
+
+Portföy, ürün vizyonu, dil seçenekleri ve site haritaları aynı ürün kayıtlarını kullanır. İçerik değiştiğinde `npm run build`, `npm run test:scripts` ve `npx playwright test tests/product-directory.spec.ts tests/vision.spec.ts tests/seo.spec.ts` komutlarını çalıştırın.

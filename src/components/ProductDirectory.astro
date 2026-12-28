@@ -1,0 +1,59 @@
+---
+import { groups } from '../lib/products.mjs';
+import Icon from './Icon.astro';
+
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const locale = ctx.locale as keyof (typeof groups)[number]['title'];
+---
+<div class="faq product-directory">
+  {groups.map(group => (
+    <details>
+      <summary>
+        <span>{group.title[locale]} <span class="count">({ctx.number(group.items.length)})</span></span>
+        <Icon name="chevron" class="chevron" />
+      </summary>
+      <ul role="list">
+        {group.items.map(item => (
+          <li>
+            <a class="more" href={ctx.record('products', 'product-' + item.slug)}>
+              {item[locale]}<Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ))}
+</div>
+<style>
+  .product-directory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .count {
+    color: var(--c-ink-2);
+    font-size: var(--fs-body);
+  }
+
+  details:not([open]) > ul {
+    display: none;
+  }
+
+  ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2) var(--sp-5);
+    padding-block-end: var(--sp-5);
+  }
+
+  .more {
+    max-width: 100%;
+  }
+
+  @media (min-width: 56rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

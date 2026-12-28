@@ -27,7 +27,7 @@ const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.
     {record.id === 'product_vision' && <a class="more" href={ctx.page('portfolio')}>{tr.texts.index.portfolio}</a>}
   </PageHead>
 )}
-{record.id === 'product_vision' && <ProductVision locale={ctx.locale} texts={tr.texts} />}
+{record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
 {
   record.legal && (
     <section class="section section-tight" aria-label={ctx.t(record.legal_draft === false ? 'notice.legalDateTitle' : 'notice.draftLegalTitle')}>

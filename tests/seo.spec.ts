@@ -85,6 +85,7 @@ test('titles are unique within each language', () => {
 // openings; sample (demo) job ads carry none.
 const TYPE: Record<string, (r: any) => string | null> = {
   // A product of the company is a SoftwareApplication published by the company.
+  products: () => null, // A product concept has no application release yet.
   portfolio: () => 'SoftwareApplication',
   news: () => 'NewsArticle',
   reports: () => 'Report',
