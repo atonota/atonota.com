@@ -88,3 +88,26 @@ test('a press near the edge leaves the control in place',async({page})=>{
   await page.mouse.up();
   await expect(button).toHaveAttribute('aria-pressed','true');
 });
+test('the keyboard focus bar stays visible throughout a Space press',async({page})=>{
+  await page.setViewportSize({width:320,height:740});
+  await open(page,'tr/portfoy/crm');
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  const controls=page.locator('product-lab button[data-choice]');
+  await controls.first().focus();
+  await page.keyboard.press('Tab');
+  const next=controls.nth(1);
+  await expect(next).toBeFocused();
+  const bar=()=>next.evaluate(el=>getComputedStyle(el).boxShadow);
+  const marker=await bar();
+  expect(marker).toContain('0px -3px 0px 0px inset');
+  const bounds=await next.boundingBox();
+  await page.keyboard.down('Space');
+  await page.waitForTimeout(210);
+  expect(await bar()).toEqual(marker);
+  expect(await next.boundingBox()).toEqual(bounds);
+  await page.keyboard.up('Space');
+  await expect(next).toHaveAttribute('aria-pressed','true');
+  expect(await bar()).toContain('0px -3px 0px 0px inset');
+  await page.keyboard.press('Shift+Tab');
+  await expect(controls.first()).toBeFocused();
+});
