@@ -21,11 +21,14 @@ test('peaks, live branch selection and reduced motion',async({page})=>{
 test('product orbit scrolls with the page and stops on request',async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await open(page,'tr/portfoy/crm');
-  const ring=page.locator('.orbits [data-depth]').first();
+  const ring=page.locator('.orbits [data-depth]:not([data-depth="0"])').first();
   await expect.poll(()=>ring.evaluate(e=>e.style.getPropertyValue('--depth-y'))).not.toBe('');
+  const fixed=page.locator('.orbits [data-depth="0"]').first();
+  const initial=await fixed.evaluate(e=>getComputedStyle(e).translate);
   const before=await ring.evaluate(e=>getComputedStyle(e).translate);
   await page.evaluate(()=>window.scrollBy({top:200,behavior:'instant'}));
   await expect.poll(()=>ring.evaluate(e=>getComputedStyle(e).translate)).not.toBe(before);
+  await expect(fixed).toHaveCSS("translate",initial);
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(ring).toHaveCSS('translate','none');
 });
@@ -53,4 +56,35 @@ test('subject preview indicates truncation',async({page})=>{
   await expect(page.locator('[data-frame]:visible [data-cut]')).toBeVisible();
   await input.fill('Yeni takvim');
   await expect(page.locator('[data-frame]:visible [data-cut]')).toBeHidden();
+});
+for(const slug of ['web-content','email-marketing']){
+  test('missing editorial fields give visible feedback '+slug,async({page})=>{
+    await open(page,'tr/portfoy/'+slug);
+    const lab=page.locator('product-lab');
+    await lab.locator('[data-choice="1"]').click();
+    const frame=lab.locator('[data-frame]:visible');
+    await expect(frame).toContainText('Görsel açıklaması eksik.');
+    if(slug==='web-content')await expect(frame).toContainText('Bağlantı eksik.');
+    await lab.locator('[data-cell]').last().fill('Güncel ürün kataloğu');
+    await expect(frame).not.toContainText('Görsel açıklaması eksik.');
+  });
+}
+test('scene icons remain within their nodes',async({page})=>{
+  await page.setViewportSize({width:393,height:852});
+  await open(page,'tr/ekosistem');
+  const icons=page.locator('.scene .symbol');
+  await expect(icons.first()).toBeVisible();
+  expect(await icons.evaluateAll(list=>list.every(icon=>icon.getBoundingClientRect().width<32))).toBe(true);
+});
+test('a press near the edge leaves the control in place',async({page})=>{
+  await open(page,'tr/portfoy/crm');
+  const button=page.locator('product-lab button[data-choice="1"]');
+  await button.scrollIntoViewIfNeeded();
+  const box=(await button.boundingBox())!;
+  await page.mouse.move(box.x+1,box.y+box.height/2);
+  await page.mouse.down();
+  await page.waitForTimeout(320);
+  expect(await button.boundingBox()).toEqual(box);
+  await page.mouse.up();
+  await expect(button).toHaveAttribute('aria-pressed','true');
 });

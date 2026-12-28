@@ -80,7 +80,7 @@ const tileWidth=count>5?31:50;
     {grid(60).map(i=><path transform={'rotate('+i*6+')'} d={i%5?'M0 -98v-5':'M0 -98v-11'} opacity=".65"/>)}
     <circle r="80" stroke-width="14" opacity=".17"/>
     <circle data-gauge r="80" pathLength="100" stroke-width="14" stroke-dasharray="100" stroke-dashoffset="50" transform="rotate(-90)"/>
-    <g transform="translate(-23 -23)" stroke="none"><Icon name="chart" class="meter"/></g>
+    <g transform="translate(-23 -23)" stroke="none"><Icon name="chart" class="meter" size={46}/></g>
   </g> : <>
     {radial ? <>
       {points.map(({x,y},i)=><path data-wire={i} d={`M300 123L${x} ${y}`} stroke-dasharray="3 5"/>)}
@@ -113,7 +113,7 @@ const tileWidth=count>5?31:50;
             <circle r="32" class="orbit" stroke-dasharray="2 4"/>
             <g class="pointer"><circle cy="-33" r="4" fill="currentColor"/></g>
             <circle r="25" class="plate" stroke-width="1.6"/>
-            <g transform="translate(-13 -13)" stroke="none"><Icon name={name} class="symbol"/></g>
+            <g transform="translate(-13 -13)" stroke="none"><Icon name={name} class="symbol" size={26}/></g>
           </g>
         </g>
       </g>

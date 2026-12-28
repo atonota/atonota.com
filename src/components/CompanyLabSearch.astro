@@ -170,6 +170,8 @@ const synonyms=[
  .matches,.comparison {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4);margin-block:var(--sp-5);list-style:none;padding:0;}
  .matches li,.comparison article {background:var(--c-surface);padding:var(--sp-4);border-radius:var(--r-md);}
  .matches span {display:block;color:var(--c-ink-2);}
+ .matches a {min-width:var(--hit);overflow-wrap:anywhere;}
+ details:not([open]) > fieldset {display:none;}
  .matches :is(button,a),.chip-option {max-width:100%;text-align:start;white-space:normal;}
  .matches button[aria-pressed="true"],.chip-option:has(input:checked) {background:var(--c-inverse);color:var(--c-on-inverse);--c-focus:var(--c-inverse-focus);}
  .matches button[aria-pressed="true"]::before {content:"✓ ";}

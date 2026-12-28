@@ -50,7 +50,12 @@ for (const lang of ['tr','de','en']) {
       expect(new Set(example.frames.map(f=>JSON.stringify(f.cells))).size,slug).toBeGreaterThan(1);
       for(const {action,cells} of example.frames) {
         expect(cells,slug).toHaveLength(example.labels.length);
-        for(const value of [action,...cells,...example.labels]) expect(value.trim(),slug).not.toBe('');
+        for(const value of [action,...example.labels]) expect(value.trim(),slug).not.toBe('');
+        // The second editorial sample intentionally omits the link and image description.
+        const missing = cells.flatMap((v,i)=>v.trim()?[]:[i]);
+        const second = action === example.frames[1].action;
+        expect(missing,slug).toEqual(second && slug==='email-marketing' ? [3] :
+          second && slug==='web-content' ? [3,4] : []);
       }
     }
   });

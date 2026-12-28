@@ -39,12 +39,11 @@ for (const path of SAMPLE_PAGES) {
     await open(page, path);
     const problems: string[] = [];
     for (const row of await motion(page)) {
-      // Time-based animations follow the contract like transitions. The one named exception:
-      // scroll-driven animations (a view() or scroll() timeline) map position linearly.
+      // All animations use the shared easing, including scroll-linked ones.
       if (row.animEasing) {
         const scrollDriven = /view|scroll/.test(row.timeline);
         for (const easing of row.animEasing.split(/,(?![^(]*\))/)) {
-          if (scrollDriven ? !['linear', EASE].includes(easing.trim()) : easing.trim() !== EASE) problems.push(`${row.name}: animation easing ${easing.trim()}`);
+          if (easing.trim() !== EASE) problems.push(`${row.name}: animation easing ${easing.trim()}`);
         }
         if (!scrollDriven) for (const d of row.animation) if (d > 0 && !TOKENS.includes(d)) problems.push(`${row.name}: animation ${d}ms is not a token`);
       }
