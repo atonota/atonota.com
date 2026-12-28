@@ -1,4 +1,5 @@
 ---
+import CompanyLab from '../components/CompanyLab.astro';
 // A detail record: a portfolio company, a news item, a report or a job.
 // Every detail page links back to its listing page; relations are shown in both directions
 // (a portfolio company lists its news, a news item names its companies).
@@ -124,6 +125,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
     {listing && <a class="btn btn-secondary" href={listing}>{ctx.t(`detail.back.${collection}`)}</a>}
   </div>
 </PageHead>
+  {collection === 'portfolio' && <CompanyLab lang={locale.slice(0, 2)} path={'portfoy/' + record.id} ctx={ctx} record={record} />}
 
 {blocks?.before && <Sections ctx={ctx} record={blocks.before} where={where} />}
 

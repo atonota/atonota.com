@@ -1,0 +1,165 @@
+---
+import { productExample } from './ProductLabExamples'
+
+interface Props {
+  lang: string
+  slug: string
+  tr: { title: string; scenario: string }
+}
+const { lang, slug, tr } = Astro.props
+const example = productExample(slug, lang)
+const t = (tr: string, en: string, de: string) => lang === 'de' ? de : lang === 'en' ? en : tr
+const editable = slug === 'email-marketing' || slug === 'web-content' || slug === 'graphic-design'
+const slider = ['calendar','drawing','ledger','bars','stock'].includes(example?.layout ?? '') && (example?.frames.length ?? 0) === 3
+const amount = (value: string) => parseFloat(value.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.'))
+const reset = t('Sıfırla','Reset','Zurücksetzen')
+const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
+---
+{example && (
+  <section class="section" data-product-lab={slug} aria-labelledby="sample-title">
+    <div class="wrap">
+      <div class="lab-heading">
+        <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')} · {tr.title}</h2>
+        <span>{t('Örnek verilerle çalışır. Kayıt yapılmaz.','Uses sample data. Nothing is saved.','Mit Beispieldaten. Es wird nichts gespeichert.')}</span>
+      </div>
+      <product-lab data-layout={example.layout} data-empty={empty} data-reset={t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')}>
+        <div class="lab-tools">
+          <div class="lab-controls" role="group" aria-labelledby="sample-title">
+            {example.frames.map((frame, i) => (
+              <button type="button" data-choice={i} aria-pressed={i===0 ? 'true' : 'false'}>{frame.action}</button>
+            ))}
+          </div>
+          {slider && <input type="range" min="0" max={example.frames.length-1} step="1" value="0" aria-label={example.labels[0]} aria-valuetext={example.frames[0].action}/>}
+          {editable && example.labels.map((label,i)=> (i>0 && (slug !== 'graphic-design'||i===2)) && (
+            <label>{label}<input type="text" maxlength="70" data-cell={i} value={example.frames[0].cells[i]} /></label>
+          ))}
+          <button type="button" data-reset-example>{reset}</button>
+        </div>
+        <div class="lab-preview">
+          {example.frames.map((frame,index)=>(
+            <div class="lab-frame" hidden={index!==0} data-frame={index}>
+              {example.layout==='drawing' && (
+                <svg viewBox="0 0 220 166" aria-hidden="true">
+                  <rect x={110-parseInt(frame.cells[0])/2} y="14" width={parseInt(frame.cells[0])} height="140" fill="none" stroke="currentColor" stroke-width="4" />
+                  <path d="M110 14V154M25 5H195" stroke="currentColor" stroke-dasharray="4 2"/>
+                </svg>
+              )}
+              {example.layout==='strip' && <div class="lab-strip" aria-hidden="true">{Array.from({length:Number(frame.cells[1])}, (_,i)=><span>{i*3}–{i*3+3} s</span>)}</div>}
+              <dl>
+                {example.labels.map((label,i)=>(
+                  <div class="lab-item">
+                    <dt>{label}</dt>
+                    <dd data-original={frame.cells[i]}>{frame.cells[i]}</dd>
+                    {example.layout==='bars' && i===frame.cells.length-1 && (
+                      <meter min="0" max={Math.max(...example.frames.map(f=>amount(f.cells[i])))} value={amount(frame.cells[i])} aria-label={label} />
+                    )}
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+          <p role="status" aria-atomic="true">{example.frames[0].action} · {example.labels.at(-1)} {example.frames[0].cells.at(-1)}</p>
+        </div>
+      </product-lab>
+      <noscript>{t('Örneği değiştirmek için JavaScript’i açın.','Enable JavaScript to change the example.','Aktivieren Sie JavaScript, um das Beispiel zu ändern.')}</noscript>
+    </div>
+  </section>
+)}
+<script>
+  class ProductLab extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return
+      this.dataset.ready = 'true'
+      const frames = Array.from(this.querySelectorAll<HTMLElement>('[data-frame]'))
+      const choices = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-choice]'))
+      const range = this.querySelector<HTMLInputElement>('[type="range"]')
+      const inputs = this.querySelectorAll<HTMLInputElement>('[data-cell]')
+      const status = this.querySelector<HTMLElement>('[role="status"]')!
+      let selected = 0
+
+      const show = (index: number, reset = false) => {
+        selected = index
+        frames.forEach((frame,i) => { frame.hidden = i !== index })
+        choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+        const action = choices[index].textContent!.trim()
+        if (range) {
+          range.value = String(index)
+          range.setAttribute('aria-valuetext', action)
+        }
+        const cells = frames[index].querySelectorAll<HTMLElement>('dd')
+        inputs.forEach(input => {
+          const cell = cells[Number(input.dataset.cell)]
+          cell.textContent = input.value = cell.dataset.original!
+        })
+        const result = Array.from(frames[index].querySelectorAll('dt'), (dt,i)=>dt.textContent+' '+cells[i].textContent)
+        status.textContent = reset ? this.dataset.reset! : [action,...result.filter((_,i)=>cells[i].textContent!==frames[0].querySelectorAll('dd')[i].textContent || i===cells.length-1)].join(' · ')
+      }
+      choices.forEach((button,i)=>button.addEventListener('click',()=>show(i)))
+      range?.addEventListener('input',()=>show(range.valueAsNumber))
+      this.querySelector('[data-reset-example]')!.addEventListener('click',()=>show(0,true))
+      inputs.forEach(input=>input.addEventListener('input',()=>{
+        const i = Number(input.dataset.cell)
+        const value = input.value.trim()
+        frames[selected].querySelectorAll('dd')[i].textContent = value || '—'
+        status.textContent = value ? frames[selected].querySelectorAll('dt')[i].textContent+' · '+value : this.dataset.empty!
+      }))
+    }
+  }
+  if (!customElements.get('product-lab')) customElements.define('product-lab',ProductLab)
+</script>
+<style>
+  [data-product-lab] { overflow-wrap:anywhere; }
+  .lab-heading,.lab-controls,.lab-tools {display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+  .lab-heading {justify-content:space-between;margin-bottom:1rem}
+  .lab-heading h2 {margin:0;font-size:clamp(1.35rem,3vw,2rem)}
+  .lab-heading span,dt {color:var(--c-ink-2)}
+  product-lab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1rem,3vw,2rem);align-items:center;color:var(--c-ink);padding-block:1rem}
+  .lab-tools {align-content:center;flex-direction:column;align-items:stretch}
+  .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:44px;font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
+  .lab-tools button,.lab-tools input[type=text] {border:1px solid var(--c-line);background:var(--c-bg);padding:.55rem .9rem;border-radius:.5rem}
+  .lab-tools button {cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+  .lab-tools input {display:block;width:100%;margin:0}
+  .lab-tools button:hover {border-color:currentColor}
+  .lab-tools [aria-pressed=true] {background:var(--c-primary-ink);color:var(--c-bg);font-weight:600}
+  .lab-tools [data-reset-example] {align-self:flex-start;border:0;text-decoration:underline;text-underline-offset:.2em;color:var(--c-primary-ink)}
+  .lab-preview {min-width:0;background:var(--c-surface);border:1px solid var(--c-line);border-radius:1rem;padding:clamp(.75rem,2.4vw,2rem);font-variant-numeric:tabular-nums}
+  .lab-preview p {margin:1rem 0 0;color:var(--c-ink-2);font-size:.94rem;line-height:1.55}
+  .lab-frame[hidden] {display:none}
+  dl,dd {margin:0}
+  dl {display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+  .lab-item {min-width:0}
+  dd {font-size:1.1rem;font-weight:600;margin-top:.25rem}
+  dt {font-size:.94rem}
+  meter {width:100%;height:1.25rem}
+  [data-layout=board] .lab-item,[data-layout=stock] .lab-item,[data-layout=calendar] .lab-item,.lab-strip span {padding:1rem;background:var(--c-bg);border-radius:.5rem}
+  [data-layout=calendar] dd {font-size:1.35rem}
+  [data-layout=board] dd {padding:.6rem;border:1px solid var(--c-line);border-radius:.5rem}
+  [data-layout=stock] dd {font-size:1.5rem}
+  [data-layout=drawing] svg {display:block;width:min(100%,16rem);margin:0 auto 1rem;color:var(--c-primary-ink)}
+  [data-layout=ledger] dl,[data-layout=rank] dl,[data-layout=receipt] dl,[data-layout=chat] dl,[data-layout=paper] dl,[data-layout=mail] dl {grid-template-columns:minmax(0,1fr)}
+  :is([data-layout=rank],[data-layout=ledger],[data-layout=receipt],[data-layout=mail]) .lab-item {display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;justify-content:space-between}
+  [data-layout=receipt] dl {margin:auto;max-width:24rem;font-family:monospace;background:var(--c-bg);padding:1rem}
+  [data-layout=receipt] .lab-item:last-child {border-block-start:1px dashed var(--c-line);padding-block-start:.5rem}
+  :is([data-layout=ledger],[data-layout=match],[data-layout=diff]) .lab-item:last-child dd {color:var(--c-primary-ink);font-size:1.5rem}
+  [data-layout=chat] .lab-item {max-width:85%;justify-self:start}
+  [data-layout=chat] .lab-item:last-child {justify-self:end}
+  [data-layout=chat] dd {background:var(--c-bg);padding:.65rem 1rem;border-radius:.75rem .75rem .75rem 0}
+  [data-layout=chat] .lab-item:last-child dd {background:var(--c-primary-ink);color:var(--c-bg);border-radius:.75rem .75rem 0 .75rem}
+  [data-layout=diff] .lab-item:first-child dd {text-decoration:line-through}
+  [data-layout=paper] .lab-item:first-child dd {font:600 1.8rem/1.2 Georgia,serif;max-width:8ch}
+  [data-layout=poster] .lab-item:last-child {grid-column:1/-1;background:var(--c-bg);padding:1rem;display:grid;place-content:center;text-align:center;max-width:100%;width:14rem;margin:auto;aspect-ratio:1}
+  [data-layout=poster] [data-frame="1"] .lab-item:last-child {aspect-ratio:9/16}
+  [data-layout=poster] dd {font-size:1.4rem}
+  .lab-strip {display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+  .lab-strip span {flex:auto;text-align:center}
+  :is([data-layout=flow],[data-layout=links]) .lab-item:not(:last-child) dd::after {content:" →";color:var(--c-primary-ink)}
+  :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) {grid-template-columns:minmax(0,1fr)}
+  :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) .lab-tools {flex-direction:row;align-items:center}
+  [data-layout=calendar] input[type=range] {max-width:16rem}
+  @media(max-width:48rem) {
+    product-lab {grid-template-columns:minmax(0,1fr)}
+    .lab-tools {gap:.5rem}
+    .lab-controls {gap:.5rem}
+    .lab-preview {padding:1rem}
+  }
+</style>

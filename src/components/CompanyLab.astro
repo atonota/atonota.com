@@ -1,0 +1,229 @@
+---
+import { statSync } from 'node:fs';
+import { makeLab, type Translate } from './CompanyLabData';
+import CompanyLabSearch from './CompanyLabSearch.astro';
+import { site } from '../site.config.mjs';
+
+interface Props { lang:string, path:string, ctx:any, record:any }
+const {lang,path,ctx,record} = Astro.props;
+const t:Translate = (tr,en,de) => lang==='de'?de:lang==='en'?en:tr;
+const data = makeLab(path,ctx,record,t);
+const copy = t('Kopyala','Copy','Kopieren');
+const reset = t('Başa dön','Start over','Neu beginnen');
+const brand = path==='basin-ve-marka';
+const assets = brand ? ['svg','png'].map(ext=>{
+  const href = '/brand/atonota.'+ext;
+  return {href,ext:ext.toUpperCase(),size:ctx.number(Math.ceil(statSync('public'+href).size/1024))+' KB'};
+}):[];
+const cookies = path==='yasal/cerezler';
+const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
+const founder = path==='girisim-basvurusu';
+---
+{(data || brand || cookies || search || founder) &&
+<section class="section section-tight company" data-company-lab={path}
+ data-success={t('Kopyalandı.','Copied.','Kopiert.')}
+ data-error={t('Kopyalanamadı. Metni seçip kopyalayın.','Copy failed. Select and copy the text.','Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text.')}>
+ <div class="wrap">
+ {data && (
+   <div class:list={['activity',data.style]}>
+     <h2 id="lab-title">{data.title}</h2>
+     {data.note && <p>{data.note}</p>}
+     <div class="workspace">
+       <div class="pickers" data-pickers hidden>
+         {data.style==='archive' && <strong>{site.asOf.slice(0,4)}</strong>}
+         <div class="options" role="group" aria-labelledby="lab-title">
+           {data.choices.map(({label},i)=>
+             <button type="button" class="pick" data-choice={i} aria-pressed={i===0?'true':'false'} aria-controls="lab-result">
+               {['journal','flow','route','archive'].includes(data.style) && <span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}
+               {label}
+             </button>)}
+         </div>
+         {data.sub && <fieldset class="chips">
+           <legend class="chips-legend">{t('Yetki','Role','Rolle')}</legend>
+           {data.sub.map((s,i)=><label class="chip-option"><input type="radio" name="lab-role" value={i} checked={i===0}/>{s}</label>)}
+         </fieldset>}
+         {data.style==='compare' && <label class="choice"><input type="checkbox" data-difference/>{t('Yalnız farklar','Differences only','Nur Unterschiede')}</label>}
+         {['flow','compare','experiment','map'].includes(data.style) && <button class="more" type="button" data-reset>{reset}</button>}
+       </div>
+       <div id="lab-result" aria-live="polite" aria-atomic="true">
+         {data.choices.map((item,i)=>(
+           <article data-pane={i}>
+             <h3>{item.label}</h3>
+             {item.code && <code>{item.code}</code>}
+             {item.body && <p data-body>{item.body}</p>}
+             {item.detail && <p data-detail hidden={!!data.sub}>{item.detail}</p>}
+             {item.columns && <div class="side">{item.columns.map(([label,body])=><div><h4>{label}</h4><p>{body}</p></div>)}</div>}
+             {item.links && <ol class="destinations" role="list">
+               {item.links.map((link,index)=><li>
+                 <a href={link.href} class="more">{data.style==='route' && <span>{index+1}.</span>}{link.label}<span aria-hidden="true">→</span></a>
+               </li>)}
+             </ol>}
+             {item.copy && <button hidden type="button" class="btn btn-secondary" data-copy={item.copy}>{copy}</button>}
+           </article>
+         ))}
+       </div>
+     </div>
+   </div>
+ )}
+ {search && <CompanyLabSearch ctx={ctx} path={path} t={t} />}
+ {brand && <div class="side">
+   <div>
+     <h2>{t('Logoyu önizleyin','Preview the logo','Logo ansehen')}</h2>
+     <fieldset class="chips" data-brand hidden>
+       <legend class="chips-legend">{t('Zemin','Background','Hintergrund')}</legend>
+       {[t('Açık','Light','Hell'),t('Koyu','Dark','Dunkel')].map((label,i)=><label class="chip-option"><input type="radio" name="lab-bg" value={i} checked={!i}/>{label}</label>)}
+     </fieldset>
+     {assets.map(({href,ext,size},i)=><details name="lab-asset" open={!i}><summary>{ext} · {size}</summary>
+       <figure><img alt={site.productName} src={href} loading="lazy"/></figure>
+       <a class="more" href={href} download>{ext} · {t('İndir','Download','Herunterladen')}</a>
+     </details>)}
+   </div>
+   <div><p>{ctx.tr(record).texts.content.quote}</p><button class="btn btn-secondary" type="button" hidden data-copy={ctx.tr(record).texts.content.quote}>{t('Tanıtımı kopyala','Copy introduction','Kurzprofil kopieren')}</button></div>
+ </div>}
+ {cookies && <div data-cookie hidden data-on={t('Açık','On','An')} data-off={t('Kapalı','Off','Aus')} data-unset={t('Belirtilmedi','Unset','Nicht festgelegt')}>
+   <h2>{ctx.t('footer.cookieSettings')}</h2>
+   <p role="status">{t('Kayıtlı tercih','Saved choice','Gespeicherte Auswahl')} · {t('Analiz','Analytics','Analyse')} <b data-purpose="analytics"></b> · {t('Pazarlama','Marketing','Marketing')} <b data-purpose="marketing"></b></p>
+   <button class="btn btn-secondary" type="button" data-settings>{ctx.t('consent.settings')}</button>
+   <button class="btn btn-secondary" type="button" data-undo hidden>{t('Kaydedilmemiş değişiklikleri geri al','Undo unsaved changes','Ungespeicherte Änderungen zurücknehmen')}</button>
+ </div>}
+ {founder && <details>
+   <summary>{t('Taslağı hazırlamadan önce','Before drafting','Vor dem Entwurf')}</summary>
+   <p>{ctx.tr(record).texts.content.privacy}</p>
+   <a class="more" href={ctx.page('founder_library')}>{t('Kurucu rehberleri','Founder guides','Gründungsleitfäden')}</a>
+ </details>}
+ <p role="status" data-notice></p>
+ </div>
+</section>}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-company-lab]').forEach(root=>{
+    const notice=root.querySelector<HTMLElement>('[data-notice]')!;
+    const pickers=root.querySelector<HTMLElement>('[data-pickers]');
+    const roles=[...root.querySelectorAll<HTMLInputElement>('[name=lab-role]')];
+    const differences=root.querySelector<HTMLInputElement>('[data-difference]');
+    const controls=[...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+    const panels=[...root.querySelectorAll<HTMLElement>('[data-pane]')];
+    let choice=0;
+    let version=0;
+    function select(i:number) {
+      choice=i;
+      version++;
+      notice.textContent='';
+      controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+      panels.forEach((panel,j)=>{
+        panel.hidden=i!==j;
+        const body=panel.querySelector<HTMLElement>('[data-body]');
+        if(body) body.hidden=!!(roles[1]?.checked||differences?.checked);
+        const detail=panel.querySelector<HTMLElement>('[data-detail]');
+        if(roles.length && detail) detail.hidden=!roles[1].checked;
+      });
+    }
+    if(pickers){
+      const home=root.dataset.companyLab==='';
+      const previous=home?history.state?.companyChoice:0;
+      select(controls[previous]?previous:0);
+      pickers.hidden=false;
+      controls.forEach((button,i)=>button.addEventListener('click',()=>{
+        select(i);
+        if(home){
+          history.replaceState({...history.state,companyChoice:i},'');
+          const heading=panels[i].querySelector('h3')!;
+          heading.tabIndex=-1;
+          heading.focus();
+        }
+      }));
+      pickers.addEventListener('change',()=>select(choice));
+      pickers.querySelector('[data-reset]')?.addEventListener('click',()=>{
+        if(roles.length) roles[0].checked=true;
+        if(differences) differences.checked=false;
+        select(0);
+        controls[0].focus();
+      });
+    }
+    root.querySelectorAll<HTMLElement>('[data-copy]').forEach(button=>{
+      button.hidden=false;
+      button.addEventListener('click',async ()=>{
+        const id=++version;
+        notice.textContent='';
+        try{
+          await navigator.clipboard.writeText(button.dataset.copy!);
+          if(version===id) notice.textContent=root.dataset.success!;
+        }catch{
+          if(version===id) notice.textContent=root.dataset.error!;
+        }
+      });
+    });
+    const brand=root.querySelector<HTMLElement>('[data-brand]');
+    if(brand) brand.hidden=false;
+    const cookie=root.querySelector<HTMLElement>('[data-cookie]');
+    if(cookie){
+      const settings=cookie.querySelector<HTMLButtonElement>('[data-settings]')!;
+      const undo=cookie.querySelector<HTMLButtonElement>('[data-undo]')!;
+      const options=[...document.querySelectorAll<HTMLInputElement>('[data-consent] input[data-category]')];
+      let openedHere=false;
+      const show=()=>{
+        const state=(window as any).consent;
+        if(!state) return;
+        cookie.hidden=false;
+        cookie.querySelectorAll<HTMLElement>('[data-purpose]').forEach(target=>{
+          target.textContent=state.decided?(state[target.dataset.purpose!]?cookie.dataset.on!:cookie.dataset.off!):cookie.dataset.unset!;
+        });
+        undo.hidden=options.every(option=>option.checked===state[option.dataset.category!]);
+      };
+      options.forEach(option=>option.addEventListener('change',show));
+      undo.addEventListener('click',()=>{
+        for(const option of options) option.checked=(window as any).consent[option.dataset.category!];
+        show();
+        settings.focus();
+      });
+      document.addEventListener('consentchange',()=>{
+        show();
+        if(openedHere) queueMicrotask(()=>settings.focus());
+        openedHere=false;
+      });
+      show();
+      settings.addEventListener('click',()=>{
+        openedHere=true;
+        document.querySelector<HTMLButtonElement>('[data-consent-open]')?.click();
+        const button=document.querySelector<HTMLButtonElement>('[data-consent-action=settings]');
+        if(button?.getAttribute('aria-expanded')==='false') button.click();
+        button?.focus();
+      });
+    }
+  });
+</script>
+<style>
+  .company {overflow-wrap:anywhere;}
+  :global(html.js) .workspace:has([data-pickers][hidden]) article:not(:first-child) {display:none;}
+  .company h2 {font-size:var(--fs-quote);}
+  .company :is(h2,h3,summary,p,code,.options,.chips,.side) {margin-block-end:var(--sp-4);}
+  .company p {max-width:var(--measure);}
+  .company :is(summary,.pick,.more) {cursor:pointer;min-height:var(--hit);max-width:100%;text-align:start;}
+  .company summary {padding-block:var(--sp-3);font-weight:var(--fw-strong);}
+  .company .chip-option:has(input:checked) {--c-focus:var(--c-inverse-focus);}
+  .workspace,.side {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);}
+  .options,.destinations {display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;padding:0;}
+  .destinations li {max-width:100%;}
+  .pick {background:var(--c-surface-2);color:var(--c-ink);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);transition:background-color var(--dur-fast) var(--ease);}
+  .pick span {margin-inline-end:var(--sp-3);font-variant-numeric:tabular-nums;}
+  .pick:hover {background:var(--c-surface-3);}
+  .pick[aria-pressed=true] {background:var(--c-primary-soft);color:var(--c-primary-ink);font-weight:var(--fw-strong);}
+  .pick[aria-pressed=true]::before {content:"✓ "; }
+  .company article,.company figure {padding:var(--sp-5);background:var(--c-surface);border-radius:var(--r-lg);}
+  .reader article,.journal article {background:transparent;padding-inline:0;}
+  .route article,.experiment article {background:var(--c-surface-2);}
+  .route .destinations li,.flow .pick {flex:1 1 12rem;}
+  .map .pick {border-radius:var(--r-pill);}
+  .journal .options,.archive .options,.register .options {flex-direction:column;}
+  .journal .pick,.archive .pick {border-radius:0;}
+  .company figure {background:var(--c-on-scrim);}
+  .company:has([name=lab-bg][value="1"]:checked) figure {background:var(--hero-base);}
+  .company img {max-width:100%;height:auto;}
+  .company code {display:block;color:var(--c-primary-ink);}
+  .company [data-notice]:empty {margin:0;}
+  @media(min-width:48rem){
+    .side {grid-template-columns:repeat(2,minmax(0,1fr));}
+    :is(.register,.map,.archive,.journal,.experiment) .workspace {grid-template-columns:minmax(0,2fr) minmax(0,3fr);}
+    .map .options {display:grid;grid-template-columns:minmax(0,1fr);}
+    .route .pick {flex:1;}
+  }
+</style>

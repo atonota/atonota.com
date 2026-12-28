@@ -1,0 +1,74 @@
+---
+interface Props { ctx:any; sectors:boolean; t:(tr:string,en:string,de:string)=>string }
+const {ctx,sectors,t}=Astro.props
+const drawings = [
+  'M4 28V4H28V28ZM12 28V21H20V28M16 8V17M11 12.5H21M1 28H31',
+  'M2 12L16 4L30 12L16 20ZM7 15V23Q16 29 25 23V15M30 12V24',
+  'M2 15L16 3L30 15M6 12V28H26V12M13 28V18H19V28',
+  'M3 28H16M6 28V3L12 8V28M6 8H29V12H3V8ZM24 12V20H21V25H27V20H24',
+  'M16 27L4 15C-3 5 10 0 16 9C22 0 35 5 28 15ZM10 15H22M16 9V21',
+  'M3 13L6 5H26L29 13ZM5 13V27H27V13M10 27V18H16V27M19 18H24V22H19ZM11 5L10 13M21 5L22 13',
+  'M3 28V5H8L9 16L18 10V16L28 10V28ZM8 21H11M14 21H17M20 21H23',
+  'M2 23V7H19V23H10M2 23H5M19 12H25L30 18V23H27M22 23H19M10 23a3 3 0 1 1-6 0a3 3 0 1 1 6 0M28 23a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+]
+const items = sectors ? [
+  ['industry_health',t('Klinik · Randevu','Clinic · Appointment','Praxis · Termin'),'clinic-management'],
+  ['industry_education',t('Okul · Derslik','School · Classroom','Schule · Kursraum'),'education'],
+  ['industry_property',t('Emlak · Ziyaret','Property · Viewing','Immobilien · Besichtigung'),'real-estate'],
+  ['industry_construction',t('Şantiye · Onay','Site · Approval','Baustelle · Freigabe'),'construction'],
+  ['industry_nonprofit',t('Dernek · Bağış','Charity · Donation','Verein · Spende'),'non-profits'],
+  ['industry_retail',t('Mağaza · Stok','Shop · Stock','Geschäft · Bestand'),'ecommerce'],
+  ['industry_manufacturing',t('Atölye · Parça','Workshop · Part','Werkstatt · Bauteil'),'erp'],
+  ['industry_logistics',t('Depo · Koli','Depot · Parcel','Lager · Paket'),'supply-chain']
+] : [
+  ['validation',t('Sorunu anlamak','Understand the problem','Problem verstehen'),t('Görüşme notu','Interview notes','Gesprächsnotiz')],
+  ['pilot',t('Deneme yapmak','Run a trial','Test starten'),t('Deneme planı','Test plan','Testplan')],
+  ['metrics',t('Kullanımı ölçmek','Measure usage','Nutzung messen'),t('Haftalık oran','Weekly rate','Wochenquote')],
+  ['pitch',t('Yatırım aramak','Seek funding','Kapital suchen'),t('Sunum taslağı','Draft slides','Folienentwurf')],
+  ['diligence',t('Görüşmeye hazırlanmak','Prepare for a meeting','Gespräch vorbereiten'),t('Tek sayfalık dosya','One-page brief','Kurzprofil')],
+  ['founder_faq',t('Başvurmak','Apply','Bewerben'),t('İlk mesaj','First message','Erste Nachricht')]
+]
+const topics = sectors ? [t('Takvim','Calendar','Kalender'),t('Belge','Document','Dokument'),t('Malzeme','Inventory','Material')] : items.map(item=>item[1])
+---
+<section class="section section-tight band" aria-labelledby="guide-title" data-guide-lab="index" hidden>
+  <div class="wrap">
+    <h2 id="guide-title">{sectors?t('Çalışma ortamınızı bulun','Find your workplace','Arbeitsbereich finden'):t('Neye karar vereceksiniz?','What are you deciding?','Welche Entscheidung steht an?')}</h2>
+    <form>
+      {sectors && <label>{t('Ortam veya sorun arayın','Search by setting or problem','Nach Ort oder Problem suchen')}<input type="search" name="query"/></label>}
+      <fieldset>
+        <legend>{sectors?t('Ortak konu','Shared topic','Gemeinsames Thema'):t('Amacınız','Your goal','Ihr Ziel')}</legend>
+        <div class="filters">
+          {[t('Tümü','All','Alle'),...topics].map((topic,i)=><label class="choice"><input type="radio" name="filter" value={i} checked={i===0}/>{topic}</label>)}
+          <button type="reset" data-reset class="btn btn-secondary">{t('Sıfırla','Reset','Zurücksetzen')}</button>
+        </div>
+      </fieldset>
+      <p role="status" data-count={t('Rehber sayısı','Guides','Leitfäden')} data-empty={t('Eşleşme yok. Filtreleri sıfırlayın.','No matches. Reset the filters.','Keine Treffer. Setzen Sie die Filter zurück.')}></p>
+      <ul role="list">
+        {items.map(([id,label,output],i)=>{
+          const page = ctx.tr(ctx.records.pages.find((p:any)=>p.id===id))
+          const product = sectors && ctx.records.products.find((p:any)=>p.id==='product-'+output)
+          return <li data-topic={sectors?[1,1,1,2,2,3,3,3][i]:i+1} data-keywords={page.summary}>
+            <span>{sectors && <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d={drawings[i]}/></svg>}{label}</span>
+            <a class="more" href={ctx.page(id)}>{page.title}</a>
+            {product ? <div>{t('Ürün planı','Product plan','Produktplan')} · <a href={ctx.record('products',product.id)}>{ctx.tr(product).title}</a></div>
+              : !sectors && <div>{t('Hazırlayacağınız çıktı','What you’ll prepare','Ergebnis')} · {output}</div>}
+          </li>
+        })}
+      </ul>
+    </form>
+  </div>
+</section>
+<style>
+  form, ul {display:grid; gap:var(--sp-4); margin-block-start:var(--sp-4);}
+  ul {grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--col-min)),1fr)); list-style:none;}
+  li {padding-block:var(--sp-3); border-block-start:var(--line-w) solid var(--c-line-strong);}
+  span {display:flex; align-items:center; gap:var(--sp-3); color:var(--c-ink-2);}
+  svg {width:var(--sp-6); flex:none; color:var(--c-primary-ink);}
+  fieldset {border:0; margin:0; padding:0; min-width:0;}
+  legend {font-weight:var(--fw-strong);}
+  .filters {display:flex; gap:var(--sp-2); flex-wrap:wrap; margin-block-start:var(--sp-2);}
+  .choice {background:var(--c-surface);}
+  .choice:has(:checked) {background:var(--c-primary-soft); font-weight:var(--fw-strong);}
+  .choice input:checked {border-color:var(--c-primary-ink); background-image:radial-gradient(circle,var(--c-primary-ink) 0 42%,transparent 46%);}
+  input[type=search] {display:block; width:100%; max-width:var(--measure); font:inherit; min-height:var(--hit); background:var(--c-field); color:var(--c-ink); padding:var(--sp-2); border:var(--line-w) solid var(--c-field-border); border-radius:var(--r-sm);}
+</style>
