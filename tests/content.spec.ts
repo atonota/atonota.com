@@ -100,7 +100,8 @@ test('site and portfolio addresses live only in the config file', async () => {
 
 test('the Turkish theme button names change with each state', async ({ page }) => {
   const messages = JSON.parse(readFileSync('src/i18n/tr-TR.json', 'utf8'));
-  const names = [messages.meta.themeToLight, messages.meta.themeToDark, messages.meta.themeToAuto];
+  // On a light system the first press goes to dark, then light, then back to the system.
+  const names = [messages.meta.themeToDark, messages.meta.themeToLight, messages.meta.themeToAuto];
   expect(new Set(names).size).toBe(3);
   await page.emulateMedia({ colorScheme: 'light' });
   await open(page, 'tr');

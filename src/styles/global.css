@@ -306,7 +306,7 @@ html[data-kbd] :is(.choice, .chip-option, .switch):has(input:focus) {
 
 @media (forced-colors: active) {
   :where(html[data-kbd], html:not(.js)) :focus-visible {
-    outline: 2px solid CanvasText;
+    outline: var(--focus-outline) solid CanvasText;
   }
 }
 
@@ -318,7 +318,7 @@ html[data-kbd] :is(.choice, .chip-option, .switch):has(input:focus) {
   }
 
   :is(html[data-kbd], html:not(.js)) main:focus-visible::before {
-    outline: 2px solid CanvasText;
+    outline: var(--focus-outline) solid CanvasText;
   }
 }
 

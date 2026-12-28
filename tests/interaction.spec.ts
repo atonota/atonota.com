@@ -188,31 +188,69 @@ test.describe('dropdowns at 1366', () => {
 });
 
 test.describe('theme button', () => {
-  test('cycles auto, light and dark; its name says the next state; the choice is kept', async ({ page }) => {
+  // The first press on "system" turns the theme that shows around, so that press always changes something.
+  const NAMES = { light: 'Helles Design', dark: 'Dunkles Design' };
+  for (const [scheme, first, second] of [['light', 'dark', 'light'], ['dark', 'light', 'dark']] as const) {
+    test(`${scheme} system: cycles auto, ${first} and ${second}; its name says the next state; the choice is kept`, async ({ page }) => {
+      const ground = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      await page.emulateMedia({ colorScheme: scheme });
+      await open(page, 'de');
+      // When the navigation does not fit on one row, the theme button sits in the menu.
+      if (await page.locator('.nav-toggle').isVisible()) await page.locator('.nav-toggle').click();
+      const button = page.locator('.theme-toggle');
+      await expect(button).toBeVisible();
+      await expect(button).toHaveAccessibleName(NAMES[first]);
+      await button.click();
+      await expect(html(page)).toHaveAttribute('data-theme', first);
+      await expect(button).toHaveAccessibleName(NAMES[second]);
+      await page.waitForTimeout(400);
+      expect(await ground(), 'the first press changes what shows').toBe(rgb(site.themeColor[first]));
+      await button.click();
+      await expect(html(page)).toHaveAttribute('data-theme', second);
+      await expect(button).toHaveAccessibleName('Design wie im System');
+      await page.waitForTimeout(400);
+      expect(await ground()).toBe(rgb(site.themeColor[second]));
+      await page.reload();
+      await expect(html(page)).toHaveAttribute('data-theme', second);
+      if (await page.locator('.nav-toggle').isVisible()) await page.locator('.nav-toggle').click();
+      await expect(button).toHaveAccessibleName('Design wie im System');
+      await button.click();
+      await expect(html(page)).not.toHaveAttribute('data-theme', /.*/);
+      await expect(button).toHaveAccessibleName(NAMES[first]);
+      expect(await page.evaluate(() => localStorage.getItem('atonota-theme'))).toBeNull();
+    });
+  }
+
+  test('the name follows the system while the page is open', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await open(page, 'de');
-    // When the navigation does not fit on one row, the theme button sits in the menu.
-    if (await page.locator('.nav-toggle').isVisible()) await page.locator('.nav-toggle').click();
-    const button = page.locator('.theme-toggle');
-    await expect(button).toBeVisible();
-    await expect(button).toHaveAccessibleName('Helles Design');
-    await button.click();
-    await expect(html(page)).toHaveAttribute('data-theme', 'light');
-    await expect(button).toHaveAccessibleName('Dunkles Design');
-    await button.click();
-    await expect(html(page)).toHaveAttribute('data-theme', 'dark');
-    await expect(button).toHaveAccessibleName('Design wie im System');
-    await page.waitForTimeout(400);
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(rgb(site.themeColor.dark));
-    await page.reload();
-    await expect(html(page)).toHaveAttribute('data-theme', 'dark');
-    if (await page.locator('.nav-toggle').isVisible()) await page.locator('.nav-toggle').click();
-    await button.click();
-    await expect(html(page)).not.toHaveAttribute('data-theme', /.*/);
-    expect(await page.evaluate(() => localStorage.getItem('atonota-theme'))).toBeNull();
+    const text = page.locator('.theme-label');
+    await expect(text).toHaveText(NAMES.dark);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(text).toHaveText(NAMES.light);
   });
 
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`${scheme} system: the button never shows a name that changes afterwards`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.addInitScript(() => {
+        const seen: string[] = ((window as any).seen = []);
+        const look = () => {
+          const button = document.querySelector<HTMLElement>('.theme-toggle');
+          const name = button && !button.hidden ? button.textContent!.trim() : '';
+          if (name && seen[seen.length - 1] !== name) seen.push(name);
+          requestAnimationFrame(look);
+        };
+        look();
+      });
+      await open(page, 'de');
+      await page.waitForTimeout(200);
+      expect(await page.evaluate(() => (window as any).seen)).toEqual([NAMES[scheme === 'light' ? 'dark' : 'light']]);
+    });
+  }
+
   test('the page works when storage throws', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
     await page.addInitScript(() => {
       Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('blocked'); }, configurable: true });
       // Nothing can be stored, so the language window stays away only for a visitor who reads English.
@@ -222,7 +260,7 @@ test.describe('theme button', () => {
     page.on('pageerror', (e) => errors.push(e.message));
     await open(page, 'en-gb');
     await page.locator('.theme-toggle').click();
-    await expect(html(page)).toHaveAttribute('data-theme', 'light');
+    await expect(html(page)).toHaveAttribute('data-theme', 'dark');
     expect(errors).toEqual([]);
   });
 

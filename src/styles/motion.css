@@ -464,6 +464,14 @@ html:has(.language-dialog[open]) .scrim {
   .toc-layout > .toc {
     position: sticky;
     inset-block-start: calc(var(--header-h, 0px) + var(--sp-5));
+    /* A list taller than the screen scrolls inside itself, so every link can be seen. */
+    max-block-size: calc(100dvh - var(--header-h, 0px) - 2 * var(--sp-5));
+    overflow-y: auto;
+  }
+
+  /* The list cuts off what lies outside it, so the outline for high contrast is drawn inside the link. */
+  .toc-layout > .toc a {
+    outline-offset: calc(-1 * var(--focus-outline));
   }
 }
 
