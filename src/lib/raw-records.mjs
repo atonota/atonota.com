@@ -1,3 +1,4 @@
+import { products } from './products.mjs';
 // Reads every content record straight from the YAML files, with the brand tokens filled in and the
 // demo flags still in place. Node scripts and tests use it; the Astro build uses its own loader.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -14,5 +15,6 @@ export function readRawRecords(root = join(process.cwd(), 'src', 'content')) {
       .sort()
       .map((f) => parseRecord(readFileSync(join(dir, f), 'utf8'), name, `src/content/${name}/${f}`));
   }
+  records.products = products;
   return records;
 }

@@ -35,6 +35,7 @@ export const SAMPLE_PAGES: string[] = (() => {
   for (const id of ['home', 'about', 'approach', 'value_creation', 'leadership', 'governance', 'responsibility', 'portfolio']) pick(page(id));
   pick(detail('portfolio', 'corecore'));
   pick(detail('portfolio', 'idp-pass'));
+  pick(detail('products', 'product-crm'));
   for (const id of ['investors', 'reports']) pick(page(id));
   pick(detail('reports'));
   for (const id of ['calendar', 'shareholders', 'presentations', 'news']) pick(page(id));

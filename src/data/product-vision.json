@@ -15,52 +15,62 @@
           "tr-TR": "Müşteri ilişkilerini, görüşmeleri ve satış fırsatlarını yönetme.",
           "en-GB": "Manage customer relationships, conversations and sales opportunities.",
           "de-DE": "Kundenbeziehungen, Gespräche und Verkaufschancen verwalten."
-        }
+        },
+        "slug": "crm"
       },
       {
         "tr-TR": "Satış Zekâsı",
         "en-GB": "Sales intelligence",
-        "de-DE": "Vertriebsanalysen"
+        "de-DE": "Vertriebsanalysen",
+        "slug": "sales-intelligence"
       },
       {
         "tr-TR": "Satış Etkileşimi ve Satış Hızlandırma",
         "en-GB": "Sales engagement and acceleration",
-        "de-DE": "Kundenansprache und Vertriebsbeschleunigung"
+        "de-DE": "Kundenansprache und Vertriebsbeschleunigung",
+        "slug": "sales-engagement"
       },
       {
         "tr-TR": "Satış Etkinleştirme",
         "en-GB": "Sales enablement",
-        "de-DE": "Vertriebsunterstützung"
+        "de-DE": "Vertriebsunterstützung",
+        "slug": "sales-enablement"
       },
       {
         "tr-TR": "Gelir Operasyonları ve Zekâsı (RO&I)",
         "en-GB": "Revenue operations and intelligence (RO&I)",
-        "de-DE": "Umsatzsteuerung und Umsatzanalysen (RO&I)"
+        "de-DE": "Umsatzsteuerung und Umsatzanalysen (RO&I)",
+        "slug": "revenue-operations"
       },
       {
         "tr-TR": "Sözleşme Yaşam Döngüsü Yönetimi (CLM)",
         "en-GB": "Contract lifecycle management (CLM)",
-        "de-DE": "Vertragslebenszyklusmanagement (CLM)"
+        "de-DE": "Vertragslebenszyklusmanagement (CLM)",
+        "slug": "contract-management"
       },
       {
         "tr-TR": "Pazarlama Otomasyonu",
         "en-GB": "Marketing automation",
-        "de-DE": "Marketingautomatisierung"
+        "de-DE": "Marketingautomatisierung",
+        "slug": "marketing-automation"
       },
       {
         "tr-TR": "Dijital Reklamcılık",
         "en-GB": "Digital advertising",
-        "de-DE": "Digitale Werbung"
+        "de-DE": "Digitale Werbung",
+        "slug": "digital-advertising"
       },
       {
         "tr-TR": "E-posta Pazarlama",
         "en-GB": "Email marketing",
-        "de-DE": "E-Mail-Marketing"
+        "de-DE": "E-Mail-Marketing",
+        "slug": "email-marketing"
       },
       {
         "tr-TR": "Sosyal Medya Yönetimi ve Sosyal Medya Dinleme",
         "en-GB": "Social media management and listening",
-        "de-DE": "Social-Media-Management und Social Listening"
+        "de-DE": "Social-Media-Management und Social Listening",
+        "slug": "social-media"
       },
       {
         "tr-TR": "SEO ve Yerel SEO",
@@ -70,42 +80,50 @@
           "tr-TR": "Arama motorlarında ve yerel aramalarda bulunmayı kolaylaştırma.",
           "en-GB": "Make a business easier to find in search engines and local results.",
           "de-DE": "Unternehmen in Suchmaschinen und lokalen Ergebnissen leichter auffindbar machen."
-        }
+        },
+        "slug": "local-seo"
       },
       {
         "tr-TR": "Hesap Tabanlı Pazarlama ve Satış Ortaklığı",
         "en-GB": "Account-based marketing and affiliate marketing",
-        "de-DE": "Account-basiertes Marketing und Affiliate-Marketing"
+        "de-DE": "Account-basiertes Marketing und Affiliate-Marketing",
+        "slug": "partner-marketing"
       },
       {
         "tr-TR": "Müşteri Veri Platformları (CDP)",
         "en-GB": "Customer data platforms (CDP)",
-        "de-DE": "Kundendatenplattformen (CDP)"
+        "de-DE": "Kundendatenplattformen (CDP)",
+        "slug": "customer-data"
       },
       {
         "tr-TR": "Çevrim İçi İtibar Yönetimi",
         "en-GB": "Online reputation management",
-        "de-DE": "Online-Reputationsmanagement"
+        "de-DE": "Online-Reputationsmanagement",
+        "slug": "online-reputation"
       },
       {
         "tr-TR": "Müşteri Hizmetleri ve Yardım Masası",
         "en-GB": "Customer service and help desk",
-        "de-DE": "Kundenservice und Helpdesk"
+        "de-DE": "Kundenservice und Helpdesk",
+        "slug": "help-desk"
       },
       {
         "tr-TR": "Canlı Sohbet",
         "en-GB": "Live chat",
-        "de-DE": "Livechat"
+        "de-DE": "Livechat",
+        "slug": "live-chat"
       },
       {
         "tr-TR": "Müşteri Başarısı",
         "en-GB": "Customer success",
-        "de-DE": "Kundenerfolg"
+        "de-DE": "Kundenerfolg",
+        "slug": "customer-success"
       },
       {
         "tr-TR": "Müşteri Hizmetleri Otomasyonu",
         "en-GB": "Customer service automation",
-        "de-DE": "Automatisierung im Kundenservice"
+        "de-DE": "Automatisierung im Kundenservice",
+        "slug": "service-automation"
       }
     ]
   },
@@ -125,57 +143,68 @@
           "tr-TR": "Kurumsal kaynak planlamasıyla finans, stok ve üretimi birlikte yönetme.",
           "en-GB": "Use enterprise resource planning to connect finance, stock and production.",
           "de-DE": "Finanzen, Lager und Produktion durch gemeinsame Ressourcenplanung verbinden."
-        }
+        },
+        "slug": "erp"
       },
       {
         "tr-TR": "Muhasebe ve Finans",
         "en-GB": "Accounting and finance",
-        "de-DE": "Buchhaltung und Finanzen"
+        "de-DE": "Buchhaltung und Finanzen",
+        "slug": "accounting"
       },
       {
         "tr-TR": "Gider Yönetimi",
         "en-GB": "Expense management",
-        "de-DE": "Ausgabenverwaltung"
+        "de-DE": "Ausgabenverwaltung",
+        "slug": "expenses"
       },
       {
         "tr-TR": "Faturalandırma ve Tahsilat",
         "en-GB": "Billing and collections",
-        "de-DE": "Abrechnung und Forderungseinzug"
+        "de-DE": "Abrechnung und Forderungseinzug",
+        "slug": "billing"
       },
       {
         "tr-TR": "Abonelik Gelir Yönetimi",
         "en-GB": "Subscription revenue management",
-        "de-DE": "Verwaltung von Abonnementerlösen"
+        "de-DE": "Verwaltung von Abonnementerlösen",
+        "slug": "subscription-revenue"
       },
       {
         "tr-TR": "Ödeme Ağ Geçitleri",
         "en-GB": "Payment gateways",
-        "de-DE": "Zahlungsschnittstellen"
+        "de-DE": "Zahlungsschnittstellen",
+        "slug": "payment-gateways"
       },
       {
         "tr-TR": "Borç Hesapları Otomasyonu",
         "en-GB": "Accounts payable automation",
-        "de-DE": "Automatisierung der Kreditorenbuchhaltung"
+        "de-DE": "Automatisierung der Kreditorenbuchhaltung",
+        "slug": "accounts-payable"
       },
       {
         "tr-TR": "Satış Vergisi ve KDV Uyumu",
         "en-GB": "Sales tax and VAT compliance",
-        "de-DE": "Einhaltung von Verkaufs- und Umsatzsteuervorschriften"
+        "de-DE": "Einhaltung von Verkaufs- und Umsatzsteuervorschriften",
+        "slug": "sales-tax"
       },
       {
         "tr-TR": "Yönetişim, Risk ve Uyum",
         "en-GB": "Governance, risk and compliance",
-        "de-DE": "Governance, Risiko und Compliance"
+        "de-DE": "Governance, Risiko und Compliance",
+        "slug": "governance-risk-compliance"
       },
       {
         "tr-TR": "Kurumsal Risk Yönetimi (ERM) ve Denetim Yönetimi",
         "en-GB": "Enterprise risk management (ERM) and audit management",
-        "de-DE": "Unternehmensweites Risikomanagement (ERM) und Prüfungsmanagement"
+        "de-DE": "Unternehmensweites Risikomanagement (ERM) und Prüfungsmanagement",
+        "slug": "risk-audit"
       },
       {
         "tr-TR": "Hukuk Yazılımları",
         "en-GB": "Legal software",
-        "de-DE": "Rechtssoftware"
+        "de-DE": "Rechtssoftware",
+        "slug": "legal"
       }
     ]
   },
@@ -195,42 +224,50 @@
           "tr-TR": "İnsan kaynaklarını, çalışan kayıtlarını ve yetenek gelişimini yönetme.",
           "en-GB": "Manage employee records and development through human capital management.",
           "de-DE": "Personaldaten und die Entwicklung von Mitarbeitenden gemeinsam verwalten."
-        }
+        },
+        "slug": "core-hr"
       },
       {
         "tr-TR": "Bordro ve Küresel Bordro",
         "en-GB": "Payroll and global payroll",
-        "de-DE": "Lokale und internationale Lohnabrechnung"
+        "de-DE": "Lokale und internationale Lohnabrechnung",
+        "slug": "payroll"
       },
       {
         "tr-TR": "Zaman Takibi ve İş Gücü Yönetimi",
         "en-GB": "Time tracking and workforce management",
-        "de-DE": "Zeiterfassung und Personaleinsatzplanung"
+        "de-DE": "Zeiterfassung und Personaleinsatzplanung",
+        "slug": "workforce-management"
       },
       {
         "tr-TR": "İK Analitiği",
         "en-GB": "HR analytics",
-        "de-DE": "Personalanalysen"
+        "de-DE": "Personalanalysen",
+        "slug": "hr-analytics"
       },
       {
         "tr-TR": "E-Ticaret Platformları",
         "en-GB": "E-commerce platforms",
-        "de-DE": "E-Commerce-Plattformen"
+        "de-DE": "E-Commerce-Plattformen",
+        "slug": "ecommerce"
       },
       {
         "tr-TR": "Tedarik Zinciri ve Lojistik",
         "en-GB": "Supply chain and logistics",
-        "de-DE": "Lieferkette und Logistik"
+        "de-DE": "Lieferkette und Logistik",
+        "slug": "supply-chain"
       },
       {
         "tr-TR": "Elektronik Veri Değişimi (EDI)",
         "en-GB": "Electronic data interchange (EDI)",
-        "de-DE": "Elektronischer Datenaustausch (EDI)"
+        "de-DE": "Elektronischer Datenaustausch (EDI)",
+        "slug": "edi"
       },
       {
         "tr-TR": "Saha Hizmetleri Yönetimi",
         "en-GB": "Field service management",
-        "de-DE": "Außendienststeuerung"
+        "de-DE": "Außendienststeuerung",
+        "slug": "field-service"
       }
     ]
   },
@@ -245,22 +282,26 @@
       {
         "tr-TR": "Proje ve İş Yönetimi",
         "en-GB": "Project and work management",
-        "de-DE": "Projekt- und Arbeitsmanagement"
+        "de-DE": "Projekt- und Arbeitsmanagement",
+        "slug": "project-management"
       },
       {
         "tr-TR": "Ürün Yönetimi",
         "en-GB": "Product management",
-        "de-DE": "Produktmanagement"
+        "de-DE": "Produktmanagement",
+        "slug": "product-management"
       },
       {
         "tr-TR": "İletişim ve İş Birliği",
         "en-GB": "Communication and collaboration",
-        "de-DE": "Kommunikation und Zusammenarbeit"
+        "de-DE": "Kommunikation und Zusammenarbeit",
+        "slug": "collaboration"
       },
       {
         "tr-TR": "Video Konferans ve Web Semineri",
         "en-GB": "Video conferencing and webinars",
-        "de-DE": "Videokonferenzen und Webinare"
+        "de-DE": "Videokonferenzen und Webinare",
+        "slug": "webinars"
       },
       {
         "tr-TR": "VoIP ve Kurumsal Telefon",
@@ -270,32 +311,38 @@
           "tr-TR": "İnternet üzerinden telefon görüşmeleri yapma ve çağrıları yönlendirme.",
           "en-GB": "Make and route phone calls over the internet.",
           "de-DE": "Telefonate über das Internet führen und weiterleiten."
-        }
+        },
+        "slug": "business-telephony"
       },
       {
         "tr-TR": "Ofis Yönetimi ve Çalışan İntraneti",
         "en-GB": "Office management and employee intranet",
-        "de-DE": "Büroverwaltung und Intranet für Mitarbeitende"
+        "de-DE": "Büroverwaltung und Intranet für Mitarbeitende",
+        "slug": "employee-intranet"
       },
       {
         "tr-TR": "Bulut İçerik İş Birliği ve Doküman Oluşturma",
         "en-GB": "Cloud content collaboration and document creation",
-        "de-DE": "Gemeinsame Inhalte in der Cloud und Dokumentenerstellung"
+        "de-DE": "Gemeinsame Inhalte in der Cloud und Dokumentenerstellung",
+        "slug": "shared-documents"
       },
       {
         "tr-TR": "E-İmza",
         "en-GB": "Electronic signatures",
-        "de-DE": "Elektronische Signaturen"
+        "de-DE": "Elektronische Signaturen",
+        "slug": "electronic-signatures"
       },
       {
         "tr-TR": "Anket ve Deneyim Yönetimi",
         "en-GB": "Surveys and experience management",
-        "de-DE": "Umfragen und Erfahrungsmanagement"
+        "de-DE": "Umfragen und Erfahrungsmanagement",
+        "slug": "surveys"
       },
       {
         "tr-TR": "Dijital Adaptasyon Platformları",
         "en-GB": "Digital adoption platforms",
-        "de-DE": "Plattformen zur Einführung digitaler Anwendungen"
+        "de-DE": "Plattformen zur Einführung digitaler Anwendungen",
+        "slug": "digital-adoption"
       }
     ]
   },
@@ -310,27 +357,32 @@
       {
         "tr-TR": "Tasarım ve Grafik Düzenleme",
         "en-GB": "Design and graphics editing",
-        "de-DE": "Design und Grafikbearbeitung"
+        "de-DE": "Design und Grafikbearbeitung",
+        "slug": "graphic-design"
       },
       {
         "tr-TR": "Masaüstü Yayıncılık ve İçerik Üretimi",
         "en-GB": "Desktop publishing and content creation",
-        "de-DE": "Desktop-Publishing und Inhaltserstellung"
+        "de-DE": "Desktop-Publishing und Inhaltserstellung",
+        "slug": "desktop-publishing"
       },
       {
         "tr-TR": "Görsel İş Birliği ve Dijital Beyaz Tahta",
         "en-GB": "Visual collaboration and digital whiteboards",
-        "de-DE": "Visuelle Zusammenarbeit und digitale Whiteboards"
+        "de-DE": "Visuelle Zusammenarbeit und digitale Whiteboards",
+        "slug": "whiteboards"
       },
       {
         "tr-TR": "Web İçerik Yönetimi",
         "en-GB": "Web content management",
-        "de-DE": "Verwaltung von Webinhalten"
+        "de-DE": "Verwaltung von Webinhalten",
+        "slug": "web-content"
       },
       {
         "tr-TR": "Dijital Varlık Yönetimi",
         "en-GB": "Digital asset management",
-        "de-DE": "Verwaltung digitaler Medien"
+        "de-DE": "Verwaltung digitaler Medien",
+        "slug": "digital-assets"
       }
     ]
   },
@@ -345,32 +397,38 @@
       {
         "tr-TR": "İş Zekâsı (BI) ve Analitik",
         "en-GB": "Business intelligence (BI) and analytics",
-        "de-DE": "Business Intelligence (BI) und Analysen"
+        "de-DE": "Business Intelligence (BI) und Analysen",
+        "slug": "business-intelligence"
       },
       {
         "tr-TR": "Dijital Analitik ve Ürün Analitiği",
         "en-GB": "Digital and product analytics",
-        "de-DE": "Digitale Analysen und Produktanalysen"
+        "de-DE": "Digitale Analysen und Produktanalysen",
+        "slug": "product-analytics"
       },
       {
         "tr-TR": "Yapay Zekâ Sohbet Botları ve Diyaloğa Dayalı Yapay Zekâ",
         "en-GB": "AI chatbots and conversational AI",
-        "de-DE": "KI-Chatbots und dialogorientierte KI"
+        "de-DE": "KI-Chatbots und dialogorientierte KI",
+        "slug": "ai-chatbots"
       },
       {
         "tr-TR": "Büyük Dil Modelleri (LLM)",
         "en-GB": "Large language models (LLM)",
-        "de-DE": "Große Sprachmodelle (LLM)"
+        "de-DE": "Große Sprachmodelle (LLM)",
+        "slug": "language-models"
       },
       {
         "tr-TR": "Yapay Zekâ Ajanları ve Ajan Oluşturucular",
         "en-GB": "AI agents and agent builders",
-        "de-DE": "KI-Agenten und Werkzeuge zur Agentenerstellung"
+        "de-DE": "KI-Agenten und Werkzeuge zur Agentenerstellung",
+        "slug": "ai-agents"
       },
       {
         "tr-TR": "Yapay Zekâ Görsel Üreticileri ve Metinden Sese Dönüştürme",
         "en-GB": "AI image generation and text-to-speech",
-        "de-DE": "KI-Bildgenerierung und Sprachsynthese aus Text"
+        "de-DE": "KI-Bildgenerierung und Sprachsynthese aus Text",
+        "slug": "ai-media"
       },
       {
         "tr-TR": "MLOps ve Vektör Veritabanları",
@@ -380,17 +438,20 @@
           "tr-TR": "Makine öğrenimi modellerini kullanıma alma, izleme ve benzer verileri arama.",
           "en-GB": "Deploy and monitor machine learning models and search for similar data.",
           "de-DE": "Modelle für maschinelles Lernen bereitstellen, überwachen und ähnliche Daten finden."
-        }
+        },
+        "slug": "model-operations"
       },
       {
         "tr-TR": "İş Akışı Otomasyonu",
         "en-GB": "Workflow automation",
-        "de-DE": "Automatisierung von Arbeitsabläufen"
+        "de-DE": "Automatisierung von Arbeitsabläufen",
+        "slug": "workflow-automation"
       },
       {
         "tr-TR": "Optik Karakter Tanıma (OCR)",
         "en-GB": "Optical character recognition (OCR)",
-        "de-DE": "Optische Zeichenerkennung (OCR)"
+        "de-DE": "Optische Zeichenerkennung (OCR)",
+        "slug": "text-recognition"
       }
     ]
   },
@@ -405,17 +466,20 @@
       {
         "tr-TR": "Siber Güvenlik ve Güvenlik Uyumu",
         "en-GB": "Cybersecurity and security compliance",
-        "de-DE": "Cybersicherheit und Einhaltung von Sicherheitsvorgaben"
+        "de-DE": "Cybersicherheit und Einhaltung von Sicherheitsvorgaben",
+        "slug": "cybersecurity"
       },
       {
         "tr-TR": "Tekli Oturum Açma (SSO) ve Kimlik Yönetimi",
         "en-GB": "Single sign-on (SSO) and identity management",
-        "de-DE": "Single Sign-on (SSO) und Identitätsverwaltung"
+        "de-DE": "Single Sign-on (SSO) und Identitätsverwaltung",
+        "slug": "identity-management"
       },
       {
         "tr-TR": "BT Yönetimi ve BT Altyapısı",
         "en-GB": "IT management and infrastructure",
-        "de-DE": "IT-Verwaltung und IT-Infrastruktur"
+        "de-DE": "IT-Verwaltung und IT-Infrastruktur",
+        "slug": "it-infrastructure"
       },
       {
         "tr-TR": "Barındırma (Hosting) ve PaaS",
@@ -425,17 +489,20 @@
           "tr-TR": "Sunucu yönetmeden yazılım geliştirip çalıştırabileceğiniz bir bulut platformu.",
           "en-GB": "A cloud platform for building and running software without managing servers.",
           "de-DE": "Eine Cloud-Plattform, auf der Teams Anwendungen ohne eigene Serververwaltung entwickeln und betreiben."
-        }
+        },
+        "slug": "cloud-hosting"
       },
       {
         "tr-TR": "İlişkisel Veritabanları",
         "en-GB": "Relational databases",
-        "de-DE": "Relationale Datenbanken"
+        "de-DE": "Relationale Datenbanken",
+        "slug": "relational-databases"
       },
       {
         "tr-TR": "Sürekli Dağıtım ve Mobil Geliştirme Platformları",
         "en-GB": "Continuous deployment and mobile development platforms",
-        "de-DE": "Kontinuierliche Bereitstellung und mobile Entwicklungsplattformen"
+        "de-DE": "Kontinuierliche Bereitstellung und mobile Entwicklungsplattformen",
+        "slug": "mobile-deployment"
       },
       {
         "tr-TR": "SaaS Yedekleme ve Kurtarma",
@@ -445,7 +512,8 @@
           "tr-TR": "İnternet üzerinden kullanılan uygulamaların verilerini yedekleme ve geri yükleme.",
           "en-GB": "Back up and restore data from applications delivered over the internet.",
           "de-DE": "Daten aus online genutzten Anwendungen sichern und wiederherstellen."
-        }
+        },
+        "slug": "cloud-backup"
       }
     ]
   },
@@ -460,17 +528,20 @@
       {
         "tr-TR": "Sağlık, Klinik Yönetimi ve Teletıp",
         "en-GB": "Healthcare, clinic management and telemedicine",
-        "de-DE": "Gesundheit, Praxisverwaltung und Telemedizin"
+        "de-DE": "Gesundheit, Praxisverwaltung und Telemedizin",
+        "slug": "clinic-management"
       },
       {
         "tr-TR": "Eğitim",
         "en-GB": "Education",
-        "de-DE": "Bildung"
+        "de-DE": "Bildung",
+        "slug": "education"
       },
       {
         "tr-TR": "Gayrimenkul",
         "en-GB": "Real estate",
-        "de-DE": "Immobilien"
+        "de-DE": "Immobilien",
+        "slug": "real-estate"
       },
       {
         "tr-TR": "İnşaat Proje Yönetimi, CAD, BIM ve CAM",
@@ -480,12 +551,14 @@
           "tr-TR": "Bilgisayar destekli tasarım, yapı bilgi modellemesi ve bilgisayar destekli üretim.",
           "en-GB": "Computer-aided design, building information modelling and computer-aided manufacturing.",
           "de-DE": "Rechnergestütztes Entwerfen, digitale Gebäudemodellierung und rechnergestützte Fertigung."
-        }
+        },
+        "slug": "construction"
       },
       {
         "tr-TR": "Kâr Amacı Gütmeyen Kuruluşlar",
         "en-GB": "Non-profit organisations",
-        "de-DE": "Gemeinnützige Organisationen"
+        "de-DE": "Gemeinnützige Organisationen",
+        "slug": "non-profits"
       }
     ]
   }

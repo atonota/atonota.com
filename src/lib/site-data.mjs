@@ -13,8 +13,9 @@ import {
   registryPath,
 } from './registry.mjs';
 
-export const DETAIL_COLLECTIONS = ['portfolio', 'news', 'reports', 'jobs'];
-export const COLLECTIONS = ['pages', ...DETAIL_COLLECTIONS];
+export const DETAIL_COLLECTIONS = ['portfolio', 'news', 'reports', 'jobs', 'products'];
+// Products are built from the multilingual catalogue, not YAML files.
+export const COLLECTIONS = ['pages', ...DETAIL_COLLECTIONS.filter(c => c !== 'products')];
 
 export function isPublished(record, locale) {
   return record?.translations?.[locale]?.status === 'published';

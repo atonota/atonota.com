@@ -1,0 +1,1316 @@
+{
+  "crm": {
+    "related": [
+      "sales-intelligence",
+      "sales-engagement"
+    ],
+    "tr-TR": [
+      "Satış ekibi, müşteriyle yapılan görüşmelerden sonra kimin hangi adımı üstleneceğini belirlemek istiyor.",
+      "Bir alıcı tekliften önce numune ister. Satış temsilcisi talebi görüşme notuna ekler ve teslimden sonraki aramayı planlar."
+    ],
+    "de-DE": [
+      "Das Vertriebsteam möchte nach jedem Kundengespräch festlegen, wer den nächsten Schritt übernimmt.",
+      "Ein Einkäufer bittet vor dem Angebot um ein Muster. Die Kundenbetreuerin hält den Wunsch fest und plant einen Rückruf nach der Lieferung."
+    ],
+    "en-GB": [
+      "Sales teams want to agree who will follow up after each customer conversation.",
+      "A buyer asks for a sample before receiving a quote. The sales representative records the request and schedules a call for after delivery."
+    ]
+  },
+  "sales-intelligence": {
+    "related": [
+      "crm",
+      "revenue-operations"
+    ],
+    "tr-TR": [
+      "Satış yöneticileri, hangi fırsatlara öncelik vereceklerini geçmiş satışlara bakarak belirlemek istiyor.",
+      "Bir bölgede deneme sonrası siparişler azalır. Yönetici diğer bölgelerle karşılaştırma yapar ve önce yanıtsız kalan deneme taleplerini inceler."
+    ],
+    "de-DE": [
+      "Vertriebsleitungen möchten anhand früherer Abschlüsse entscheiden, welche Verkaufschancen Vorrang haben.",
+      "In einer Region sinken die Bestellungen nach der Testphase. Nach einem regionalen Vergleich prüft die Vertriebsleiterin zuerst unbeantwortete Testanfragen."
+    ],
+    "en-GB": [
+      "Sales managers want to use past sales to decide which opportunities to prioritise.",
+      "Fewer trials lead to orders in one region. After comparing regions, the manager starts by reviewing unanswered trial requests."
+    ]
+  },
+  "sales-engagement": {
+    "related": [
+      "crm",
+      "email-marketing"
+    ],
+    "tr-TR": [
+      "Satış temsilcileri, ilk temastan randevuya kadar arama ve yazışmaları sıraya koymak istiyor.",
+      "Fuarda tanıştığı bir alıcı sunum ister. Temsilci sunumu iletir ve alıcı randevu alınca hatırlatma mesajını iptal eder."
+    ],
+    "de-DE": [
+      "Vertriebsteams möchten Anrufe und Nachrichten vom Erstkontakt bis zum Termin aufeinander abstimmen.",
+      "Eine Messebesucherin bittet um eine Präsentation. Der Vertrieb schickt die Unterlagen und streicht die geplante Erinnerung, sobald sie einen Termin bucht."
+    ],
+    "en-GB": [
+      "Sales representatives want to coordinate calls and messages from first contact to booking.",
+      "A buyer asks for slides at a trade fair. The representative sends the slides and cancels the planned reminder once the buyer books a meeting."
+    ]
+  },
+  "sales-enablement": {
+    "related": [
+      "sales-engagement",
+      "shared-documents"
+    ],
+    "tr-TR": [
+      "Satış ekipleri, müşteri sorularına hazırlanırken güncel sunumları ve ürün bilgilerini bulmak istiyor.",
+      "Bir bayi iki model arasındaki farkı sorar. Yeni başlayan temsilci güncel karşılaştırma tablosunu seçer ve görüşmede kapasite farkını açıklar."
+    ],
+    "de-DE": [
+      "Vertriebsteams möchten zur Gesprächsvorbereitung aktuelle Präsentationen und Produktinformationen finden.",
+      "Ein Händler fragt nach dem Unterschied zwischen zwei Modellen. Eine neue Mitarbeiterin wählt die aktuelle Vergleichstabelle und erklärt damit die Kapazitätsunterschiede."
+    ],
+    "en-GB": [
+      "Sales teams want to find current presentations and product details when preparing for customer questions.",
+      "A dealer asks how two models differ. A new representative picks the latest comparison chart and uses it to explain the difference in capacity."
+    ]
+  },
+  "revenue-operations": {
+    "related": [
+      "sales-intelligence",
+      "business-intelligence"
+    ],
+    "tr-TR": [
+      "Satış ve finans ekipleri, gelir tahminlerindeki farkların hangi anlaşmalardan kaynaklandığını görmek istiyor.",
+      "Çeyrek sonu tahminleri uyuşmaz. Ekipler başlangıcı ertelenen sözleşmeyi bulur ve beklenen geliri sonraki çeyreğin planına taşır."
+    ],
+    "de-DE": [
+      "Vertrieb und Finanzteam möchten erkennen, welche Verträge zu abweichenden Umsatzprognosen führen.",
+      "Die Prognosen zum Quartalsende weichen voneinander ab. Beide Teams finden einen verschobenen Vertragsbeginn und planen den Umsatz für das nächste Quartal ein."
+    ],
+    "en-GB": [
+      "Sales and finance teams want to identify which deals explain differences in revenue forecasts.",
+      "Quarterly forecasts disagree. The teams trace the gap to a delayed contract start and move the expected revenue into next quarter’s plan."
+    ]
+  },
+  "contract-management": {
+    "related": [
+      "legal",
+      "electronic-signatures"
+    ],
+    "tr-TR": [
+      "Hukuk ve satın alma ekipleri, sözleşme değişikliklerini taslaktan yenilemeye kadar izlemek istiyor.",
+      "Tedarikçi yenileme öncesi teslim süresini değiştirir. Satın alma sorumlusu iki sürümü karşılaştırır ve yeni maddeyi onaydan önce hukuk ekibine iletir."
+    ],
+    "de-DE": [
+      "Rechtsabteilung und Einkauf möchten Vertragsänderungen vom Entwurf bis zur Verlängerung verfolgen.",
+      "Ein Lieferant ändert vor der Verlängerung die Lieferfrist. Der Einkauf vergleicht beide Fassungen und legt die neue Klausel vor der Freigabe der Rechtsabteilung vor."
+    ],
+    "en-GB": [
+      "Legal and purchasing teams want to track contract changes from draft to renewal.",
+      "A supplier changes delivery times before renewal. The buyer compares both versions and sends the revised clause for legal review before approval."
+    ]
+  },
+  "marketing-automation": {
+    "related": [
+      "email-marketing",
+      "customer-data"
+    ],
+    "tr-TR": [
+      "Pazarlama ekipleri, etkinlik sonrası mesajları katılım durumuna göre planlamak istiyor.",
+      "Çevrim içi seminere kayıt yaptıranların bir kısmı katılamaz. Ekip, katılanlara anket, diğerlerine kayıt bağlantısı gönderecek bir kural belirler."
+    ],
+    "de-DE": [
+      "Marketingteams möchten Nachrichten nach einer Veranstaltung auf die tatsächliche Teilnahme abstimmen.",
+      "Einige angemeldete Gäste verpassen das Webinar. Das Team legt eine Regel fest, die Anwesenden eine Umfrage und den übrigen Gästen die Aufzeichnung schickt."
+    ],
+    "en-GB": [
+      "Marketing teams want to tailor follow-up messages to event attendance.",
+      "Some registered guests miss a webinar. The team sets a rule to send attendees a survey and everyone else a recording link."
+    ]
+  },
+  "digital-advertising": {
+    "related": [
+      "local-seo",
+      "product-analytics"
+    ],
+    "tr-TR": [
+      "Reklam ekipleri, bütçeyi hangi kampanyalara ayıracaklarına başvuru maliyetlerini karşılaştırarak karar vermek istiyor.",
+      "İki ilan benzer sayıda tıklama alır. Ekip, tamamlanan başvuru başına maliyeti daha düşük olan ilana ek bütçe ayırır."
+    ],
+    "de-DE": [
+      "Werbeteams möchten die Kosten pro Anfrage vergleichen, um ihr Kampagnenbudget zu verteilen.",
+      "Zwei Anzeigen erzielen ähnlich viele Klicks. Das Team erhöht das Budget für die Anzeige mit den niedrigeren Kosten pro vollständiger Anfrage."
+    ],
+    "en-GB": [
+      "Advertising teams want to compare costs per enquiry to decide how to allocate campaign budgets.",
+      "Two adverts receive similar numbers of clicks. The team allocates extra funds to the advert with the lower cost per completed enquiry."
+    ]
+  },
+  "email-marketing": {
+    "related": [
+      "marketing-automation",
+      "customer-data"
+    ],
+    "tr-TR": [
+      "Bülten editörleri, abonelerin seçtiği konulara uygun e-postalar hazırlamak istiyor.",
+      "Yeni bir eğitim takvimi yayımlanır. Editör, eğitim haberlerini seçen aboneleri belirler ve bağlantıları denedikten sonra gönderimi planlar."
+    ],
+    "de-DE": [
+      "Redaktionen möchten Newsletter nach den Themenwünschen ihrer Abonnenten zusammenstellen.",
+      "Neue Kurstermine stehen fest. Die Redaktion wählt den Verteiler für Kursnachrichten, prüft die Links und plant den Versand."
+    ],
+    "en-GB": [
+      "Newsletter editors want to prepare emails that reflect subscribers’ chosen topics.",
+      "A new course calendar comes out. The editor selects subscribers who opted for training updates and schedules the email after checking the links."
+    ]
+  },
+  "social-media": {
+    "related": [
+      "online-reputation",
+      "digital-advertising"
+    ],
+    "tr-TR": [
+      "İletişim ekipleri, sosyal medyada tekrarlanan soruları yayın planına almak istiyor.",
+      "Bir etkinliğin giriş kapısı hakkında farklı kanallarda sorular gelir. Ekip, yanıtları karşılaştırır ve tüm kanallarda paylaşmak üzere bir kroki hazırlar."
+    ],
+    "de-DE": [
+      "Kommunikationsteams möchten häufige Fragen aus sozialen Netzwerken in die Redaktionsplanung aufnehmen.",
+      "Auf mehreren Kanälen fragen Gäste nach dem Eingang zum Veranstaltungsort. Das Team vergleicht die Antworten und bereitet für alle Kanäle einen Lageplan vor."
+    ],
+    "en-GB": [
+      "Communications teams want recurring questions on social media to guide their publishing plans.",
+      "Guests ask about the venue entrance across several channels. The team reviews the replies and prepares a map to share across those channels."
+    ]
+  },
+  "local-seo": {
+    "related": [
+      "web-content",
+      "product-analytics"
+    ],
+    "tr-TR": [
+      "Şube yöneticileri, yakındaki müşterilerin arama sonuçlarında doğru şube bilgilerine ulaşmasını istiyor.",
+      "Bir şube cumartesi günleri de açılmaya başlar. Yönetici, şube sayfasıyla yerel işletme kaydını karşılaştırır ve eski çalışma saatlerini günceller."
+    ],
+    "de-DE": [
+      "Filialleitungen möchten, dass Kunden in der Nähe über Suchmaschinen die richtigen Standortangaben finden.",
+      "Eine Filiale öffnet künftig auch samstags. Die Filialleiterin vergleicht die Standortseite mit dem lokalen Brancheneintrag und korrigiert veraltete Öffnungszeiten."
+    ],
+    "en-GB": [
+      "Branch managers want nearby customers to find accurate branch details in search results.",
+      "A branch starts opening on Saturdays. The manager compares the branch page with the local business listing and updates outdated opening hours."
+    ]
+  },
+  "partner-marketing": {
+    "related": [
+      "crm",
+      "marketing-automation"
+    ],
+    "tr-TR": [
+      "Pazarlama ekipleri, iş ortaklarının hangi hedef şirketlerden talep getirdiğini görmek istiyor.",
+      "İki iş ortağı aynı üreticiyi bir etkinliğe davet eder. Ekip, kayıt bağlantısını kontrol eder ve başvuruyu ilgili ortağın kampanyasıyla eşleştirir."
+    ],
+    "de-DE": [
+      "Marketingteams möchten erkennen, welche Partner Anfragen von ausgewählten Zielunternehmen vermitteln.",
+      "Zwei Partner laden denselben Hersteller zu einer Veranstaltung ein. Das Team prüft den Anmeldelink und ordnet die Anmeldung der passenden Partnerkampagne zu."
+    ],
+    "en-GB": [
+      "Marketing teams want to see which partners bring in enquiries from target companies.",
+      "Two partners invite the same manufacturer to an event. The team checks the registration link and attributes the booking to the relevant partner campaign."
+    ]
+  },
+  "customer-data": {
+    "related": [
+      "crm",
+      "product-analytics"
+    ],
+    "tr-TR": [
+      "Müşteri ekipleri, farklı kanallardaki kayıtların aynı kişiye ait olup olmadığını değerlendirmek istiyor.",
+      "Mağazada ve internet sitesinde aynı adla iki kayıt açılır. Ekip, müşteri numaraları farklı olduğu için kayıtları doğrulayana kadar ayrı tutar."
+    ],
+    "de-DE": [
+      "Kundenbetreuer möchten prüfen, ob Einträge aus verschiedenen Kanälen zur selben Person gehören.",
+      "Im Laden und im Onlineshop erscheint derselbe Name. Wegen unterschiedlicher Kundennummern hält das Team die Profile bis zur Klärung getrennt."
+    ],
+    "en-GB": [
+      "Customer teams want to check whether records from different channels belong to the same person.",
+      "Two records share a name across a shop and its website. Different customer numbers prompt the team to keep them separate until verified."
+    ]
+  },
+  "online-reputation": {
+    "related": [
+      "social-media",
+      "surveys"
+    ],
+    "tr-TR": [
+      "Şube sorumluları, çevrim içi yorumlarda sıkça dile getirilen sorunları belirlemek istiyor.",
+      "Birden fazla ziyaretçi uzun bekleme sürelerinden söz eder. Sorumlu, yorumları saatlere göre gruplar ve öğle yoğunluğunu şube toplantısının gündemine alır."
+    ],
+    "de-DE": [
+      "Filialleitungen möchten wiederkehrende Beschwerden in Onlinebewertungen erkennen.",
+      "Mehrere Gäste berichten von langen Wartezeiten. Der Filialleiter sortiert die Rückmeldungen nach Besuchszeit und setzt den Mittagsandrang auf die Tagesordnung."
+    ],
+    "en-GB": [
+      "Branch managers want to spot recurring customer concerns in online reviews across locations.",
+      "Several visitors mention long waits. The manager groups comments by visit time and adds lunchtime queues to the next branch meeting agenda."
+    ]
+  },
+  "help-desk": {
+    "related": [
+      "live-chat",
+      "service-automation"
+    ],
+    "tr-TR": [
+      "Destek ekipleri, her talebin sorumlusunu ve çözüm için beklenen bilgileri takip etmek istiyor.",
+      "Bir müşteri hasarlı teslimat bildirir. Temsilci fotoğrafları talebe ekler ve değişim kararını lojistik ekibine bırakır."
+    ],
+    "de-DE": [
+      "Serviceteams möchten für jede Anfrage die Zuständigkeit und noch fehlende Angaben festhalten.",
+      "Ein Kunde meldet einen Transportschaden. Die Mitarbeiterin ergänzt die Anfrage um Fotos und übergibt die Entscheidung über einen Ersatz an die Logistik."
+    ],
+    "en-GB": [
+      "Support teams want to track who owns each request and what information is still missing.",
+      "A customer reports a damaged delivery. The agent attaches photos to the case and asks logistics to decide on a replacement."
+    ]
+  },
+  "live-chat": {
+    "related": [
+      "help-desk",
+      "ai-chatbots"
+    ],
+    "tr-TR": [
+      "Destek temsilcileri, ziyaretçilerin alışveriş sırasında takıldıkları adımı yazışarak açıklığa kavuşturmak istiyor.",
+      "Bir ziyaretçi teslimat seçeneğini bulamaz. Temsilci, ziyaretçinin hangi ekranda olduğunu sorar ve adres seçiminden sonraki adımı tarif eder."
+    ],
+    "de-DE": [
+      "Servicemitarbeiter möchten im Chat klären, an welcher Stelle Besucher beim Einkauf Hilfe brauchen.",
+      "Eine Besucherin findet die Lieferoptionen nicht. Der Mitarbeiter fragt nach der aktuellen Ansicht und erklärt den Schritt nach der Adressauswahl."
+    ],
+    "en-GB": [
+      "Support agents want to use live chat to identify where shoppers need help during checkout.",
+      "A visitor cannot find the delivery options. The agent asks which screen is open and explains the step after address selection."
+    ]
+  },
+  "customer-success": {
+    "related": [
+      "crm",
+      "surveys"
+    ],
+    "tr-TR": [
+      "Müşteri yöneticileri, müşterilerin kurulum sonrasında kendi hedeflerine ne kadar yaklaştığını değerlendirmek istiyor.",
+      "Bir müşteri ilk aylık raporunu hazırlamakta zorlanır. Müşteri yöneticisi eksik veri adımını belirler ve sonraki eğitimi bu adıma ayırır."
+    ],
+    "de-DE": [
+      "Kundenbetreuer möchten nach der Einrichtung prüfen, wie weit Kunden ihre eigenen Ziele erreicht haben.",
+      "Ein Kunde hat Schwierigkeiten mit dem ersten Monatsbericht. Seine Betreuerin erkennt eine Lücke bei der Dateneingabe und richtet die nächste Schulung darauf aus."
+    ],
+    "en-GB": [
+      "Customer success teams want to assess progress towards each customer’s goals after setup.",
+      "A customer struggles with their first monthly report. The account manager identifies a missed data entry step and makes it the next training topic."
+    ]
+  },
+  "service-automation": {
+    "related": [
+      "help-desk",
+      "ai-agents"
+    ],
+    "tr-TR": [
+      "Destek yöneticileri, sık gelen talepleri içeriklerine göre ilgili ekibe yönlendirmek istiyor.",
+      "Fatura kopyası isteyen müşteriler genel destek adresine yazar. Yönetici, fatura kopyası taleplerini faturalandırma ekibine yönlendiren bir kural tanımlar. Belirsiz mesajlar ilk incelemede kalır."
+    ],
+    "de-DE": [
+      "Serviceleitungen möchten häufige Anfragen nach ihrem Inhalt an die zuständige Stelle weiterleiten.",
+      "Kunden bitten den allgemeinen Support um Rechnungskopien. Eine neue Regel leitet eindeutige Anfragen an die Abrechnung weiter. Unklare Nachrichten bleiben zur Prüfung im Posteingang."
+    ],
+    "en-GB": [
+      "Support managers want to route common enquiries to the right team based on their content.",
+      "Customers email general support for invoice copies. The manager sets a rule to route clear requests to billing. Ambiguous messages stay in the review queue."
+    ]
+  },
+  "erp": {
+    "related": [
+      "accounting",
+      "supply-chain"
+    ],
+    "tr-TR": [
+      "Operasyon ekipleri, siparişleri planlarken stok, satın alma ve üretim ihtiyaçlarını birlikte değerlendirmek istiyor.",
+      "Yeni sipariş için depodaki kumaş yetmez. Planlamacı, eksik miktarı satın alma ekibine bildirir ve üretim tarihini malzeme teslimine göre belirler."
+    ],
+    "de-DE": [
+      "Betriebsteams möchten bei der Auftragsplanung Lagerbestand, Einkauf und Produktion aufeinander abstimmen.",
+      "Der Stoff im Lager reicht für einen neuen Auftrag nicht aus. Die Planerin meldet dem Einkauf die Fehlmenge und richtet den Produktionsbeginn nach dem Liefertermin aus."
+    ],
+    "en-GB": [
+      "Operations teams want to coordinate stock, purchasing and production when planning orders.",
+      "A new order requires more fabric than the warehouse holds. The planner requests the shortfall from purchasing and schedules production around the delivery date."
+    ]
+  },
+  "accounting": {
+    "related": [
+      "expenses",
+      "billing"
+    ],
+    "tr-TR": [
+      "Muhasebe ekipleri, ay kapanışından önce banka hareketleriyle hesap kayıtları arasındaki farkları bulmak istiyor.",
+      "Banka ekstresinde kayıtlara geçmeyen bir kesinti görünür. Muhasebeci dekontu inceler ve işlem ücretini ilgili gider hesabına kaydeder."
+    ],
+    "de-DE": [
+      "Buchhaltungsteams möchten vor dem Monatsabschluss Abweichungen zwischen Kontoauszügen und Buchungen finden.",
+      "Auf dem Kontoauszug erscheint ein bislang nicht erfasster Abzug. Der Buchhalter prüft den Beleg und bucht die Gebühr auf das passende Aufwandskonto."
+    ],
+    "en-GB": [
+      "Accounting teams want to spot differences between bank statements and ledger entries before closing the month.",
+      "A bank statement shows an unrecorded charge. The accountant checks the receipt and posts the fee to the relevant expense account."
+    ]
+  },
+  "expenses": {
+    "related": [
+      "accounts-payable",
+      "text-recognition"
+    ],
+    "tr-TR": [
+      "Çalışanlar, iş seyahati harcamalarını belgeleriyle birlikte yöneticilerine sunmak istiyor.",
+      "Bir çalışan otel faturasındaki kişisel harcamayı fark eder. Bu tutarı ayırır ve yalnızca konaklama bedelini onaya gönderir."
+    ],
+    "de-DE": [
+      "Beschäftigte möchten Reisekosten mit den zugehörigen Belegen zur Freigabe einreichen.",
+      "Eine Mitarbeiterin entdeckt eine private Ausgabe auf der Hotelrechnung. Sie zieht diesen Betrag ab und reicht nur die Übernachtungskosten ein."
+    ],
+    "en-GB": [
+      "Staff want to submit business travel expenses with receipts for their manager’s review.",
+      "An employee notices a personal purchase on the hotel bill. They deduct that amount and submit only the accommodation cost for approval."
+    ]
+  },
+  "billing": {
+    "related": [
+      "payment-gateways",
+      "sales-tax"
+    ],
+    "tr-TR": [
+      "Tahsilat ekipleri, ödeme hatırlatması göndermeden önce her faturanın kalan tutarını görmek istiyor.",
+      "Müşteri faturanın bir kısmını öder. Tahsilat sorumlusu ödemeyi faturayla eşleştirir ve hatırlatmaya yalnızca kalan tutarı yazar."
+    ],
+    "de-DE": [
+      "Das Forderungsmanagement möchte vor einer Zahlungserinnerung den offenen Betrag jeder Rechnung prüfen.",
+      "Eine Kundin bezahlt einen Teil der Rechnung. Der Sachbearbeiter ordnet die Zahlung zu und nennt in der Erinnerung nur den Restbetrag."
+    ],
+    "en-GB": [
+      "Collections teams want to check each invoice balance before sending a payment reminder.",
+      "A customer pays part of an invoice. The team matches the payment to the invoice and includes only the outstanding amount in the reminder."
+    ]
+  },
+  "subscription-revenue": {
+    "related": [
+      "billing",
+      "customer-success"
+    ],
+    "tr-TR": [
+      "Finans ekipleri, paket değişikliklerinin beklenen abonelik gelirini nasıl etkilediğini izlemek istiyor.",
+      "Bir müşteri yenileme tarihinde daha küçük bir pakete geçer. Ekip, mevcut dönemi korur ve sonraki dönemin gelir tahminini yeni fiyatla günceller."
+    ],
+    "de-DE": [
+      "Finanzteams möchten die Auswirkungen von Tarifwechseln auf die erwarteten Abonnementerlöse verfolgen.",
+      "Ein Kunde wechselt zur Verlängerung in einen kleineren Tarif. Das Team lässt den laufenden Zeitraum unverändert und passt die Prognose für die Folgeperiode an."
+    ],
+    "en-GB": [
+      "Finance teams want to track how plan changes affect expected subscription revenue.",
+      "A customer chooses a smaller plan at renewal. The team keeps the current period unchanged and revises the next period’s forecast using the new price."
+    ]
+  },
+  "payment-gateways": {
+    "related": [
+      "ecommerce",
+      "billing"
+    ],
+    "tr-TR": [
+      "Ödeme ekipleri, mağazadaki siparişlerle ödeme sağlayıcısından gelen işlem yanıtlarını eşleştirmek istiyor.",
+      "Ödeme sırasında bağlantı kesilir. Ekip, işlem numarasını sağlayıcının kaydıyla karşılaştırır ve ödeme doğrulanana kadar siparişi bekletir."
+    ],
+    "de-DE": [
+      "Zahlungsteams möchten Bestellungen im Shop mit den Rückmeldungen des Zahlungsdienstleisters abgleichen.",
+      "Beim Bezahlen bricht die Verbindung ab. Das Team gleicht die Transaktionsnummer mit den Anbieterdaten ab und wartet vor der Auftragsfreigabe auf die Zahlungsbestätigung."
+    ],
+    "en-GB": [
+      "Payments teams want to match shop orders with responses from the payment provider.",
+      "The connection drops during checkout. The team checks the transaction reference against the provider’s records and holds the order pending payment confirmation."
+    ]
+  },
+  "accounts-payable": {
+    "related": [
+      "accounting",
+      "text-recognition"
+    ],
+    "tr-TR": [
+      "Muhasebe ekipleri, tedarikçi faturalarında elle incelenmesi gereken farkları belirlemek istiyor.",
+      "Faturada 50, teslim belgesinde 48 parça görünür. Ekip, miktarlar uyuşmadığında faturayı ödeme öncesi incelemeye ayıran bir kural tanımlar."
+    ],
+    "de-DE": [
+      "Die Buchhaltung möchte bei Lieferantenrechnungen gezielt Abweichungen zur manuellen Prüfung auswählen.",
+      "Die Rechnung nennt 50 Stück, der Lieferschein nur 48. Das Team legt eine Regel fest, die solche Mengenabweichungen vor der Zahlung zur Prüfung vorlegt."
+    ],
+    "en-GB": [
+      "Accounts payable teams want to flag supplier invoice discrepancies for manual review.",
+      "An invoice lists 50 items, while the delivery note lists 48. The team sets a rule to flag quantity differences for review before payment."
+    ]
+  },
+  "sales-tax": {
+    "related": [
+      "billing",
+      "accounting"
+    ],
+    "tr-TR": [
+      "Vergi ekipleri, satış vergisi ve KDV hesaplarına temel olan bilgileri incelemek istiyor.",
+      "Bir siparişte teslimat ülkesi eksik görünür. Uzman, vergi hesabını değerlendirmeden önce satış ekibinden adresi doğrulamasını ister."
+    ],
+    "de-DE": [
+      "Steuerteams möchten die Datengrundlage für Verkaufssteuer und Umsatzsteuer prüfen.",
+      "In einer Bestellung fehlt das Lieferland. Die Fachkraft bittet den Vertrieb um eine Adressbestätigung, bevor sie die Steuerberechnung prüft."
+    ],
+    "en-GB": [
+      "Tax teams want to review the information behind sales tax and VAT calculations.",
+      "An order is missing its destination country. The specialist asks sales to confirm the address before reviewing the tax calculation."
+    ]
+  },
+  "governance-risk-compliance": {
+    "related": [
+      "risk-audit",
+      "cybersecurity"
+    ],
+    "tr-TR": [
+      "Uyum ekipleri, şirket içi kuralların hangi kontrollerle izlendiğini ve sorumlularını belirlemek istiyor.",
+      "Şirket, erişim yetkilerini düzenli olarak gözden geçirmeye karar verir. Uyum ekibi her bölüm için bir sorumlu belirler ve inceleme kayıtlarını ilgili kuralla ilişkilendirir."
+    ],
+    "de-DE": [
+      "Compliance-Teams möchten interne Vorgaben den jeweiligen Kontrollen und Verantwortlichen zuordnen.",
+      "Ein Unternehmen beschließt, Zugriffsrechte regelmäßig zu prüfen. Das Team benennt je Abteilung eine zuständige Person und verknüpft die Prüfprotokolle mit der Vorgabe."
+    ],
+    "en-GB": [
+      "Compliance teams want to map internal policies to the checks and people responsible for them.",
+      "A company decides to review access rights regularly. The team names a reviewer in each department and links review records to the policy."
+    ]
+  },
+  "risk-audit": {
+    "related": [
+      "governance-risk-compliance",
+      "business-intelligence"
+    ],
+    "tr-TR": [
+      "İç denetçiler, denetim planını şirketin öncelikli risklerine göre hazırlamak istiyor.",
+      "Kritik bir parçayı yalnızca tek tedarikçi sağlıyor. Denetçiler, tedarik kesintisi riskini önceliklendirir ve alternatif tedarik planını inceleme kapsamına alır."
+    ],
+    "de-DE": [
+      "Die interne Revision möchte ihre Prüfungen an den wichtigsten Unternehmensrisiken ausrichten.",
+      "Nur ein Anbieter liefert ein wichtiges Bauteil. Die Revision priorisiert das Ausfallrisiko und nimmt die Prüfung alternativer Bezugsquellen in den Plan auf."
+    ],
+    "en-GB": [
+      "Internal auditors want to plan audits around the organisation’s most pressing risks.",
+      "A critical component comes from a single supplier. Auditors prioritise the risk of disruption and include the backup sourcing plan in their review."
+    ]
+  },
+  "legal": {
+    "related": [
+      "contract-management",
+      "electronic-signatures"
+    ],
+    "tr-TR": [
+      "Hukuk ekipleri, her dosyanın yazışmalarını, belgelerini ve yanıt tarihlerini birlikte takip etmek istiyor.",
+      "Bir tedarikçi teslimat koşullarına itiraz eder. Avukat, ilgili yazışmaları dosyaya ekler ve yanıt taslağını inceleyecek meslektaşını belirler."
+    ],
+    "de-DE": [
+      "Rechtsteams möchten Schriftverkehr, Unterlagen und Antwortfristen für jeden Vorgang zusammenführen.",
+      "Ein Lieferant beanstandet die Lieferbedingungen. Die Anwältin ergänzt die Akte um den Schriftwechsel und bestimmt, wer den Antwortentwurf prüft."
+    ],
+    "en-GB": [
+      "Legal teams want to keep correspondence, documents and response deadlines together for each matter.",
+      "A supplier disputes the delivery terms. The solicitor adds the correspondence to the file and assigns a colleague to review the draft response."
+    ]
+  },
+  "core-hr": {
+    "related": [
+      "payroll",
+      "workforce-management"
+    ],
+    "tr-TR": [
+      "İnsan kaynakları ekipleri, çalışanların görev ve bölüm değişikliklerini tarihleriyle birlikte izlemek istiyor.",
+      "Bir çalışan gelecek ay başka bir bölüme geçer. Uzman, yeni yöneticiyi geçiş tarihiyle kaydeder ve önceki görev bilgisini saklar."
+    ],
+    "de-DE": [
+      "Personalteams möchten nachvollziehen, wann Beschäftigte ihre Aufgabe oder Abteilung wechseln.",
+      "Ein Mitarbeiter wechselt nächsten Monat die Abteilung. Die Personalreferentin erfasst die neue Führungskraft mit Wechseltermin und bewahrt die bisherige Zuordnung auf."
+    ],
+    "en-GB": [
+      "HR teams want a dated history of changes to employees’ roles and departments.",
+      "An employee moves departments next month. The HR adviser records the new manager and transfer date while retaining the previous assignment."
+    ]
+  },
+  "payroll": {
+    "related": [
+      "core-hr",
+      "workforce-management"
+    ],
+    "tr-TR": [
+      "Bordro ekipleri, farklı ülkelerdeki ücret değişikliklerini ilgili ödeme dönemleriyle eşleştirmek istiyor.",
+      "İki ülkedeki ekipler prim bilgilerini farklı günlerde iletir. Bordro sorumlusu yerel takvimleri kontrol eder ve primleri ilgili dönemlere ayırır."
+    ],
+    "de-DE": [
+      "Lohnbuchhaltungsteams möchten Gehaltsänderungen in mehreren Ländern den richtigen Abrechnungszeiträumen zuordnen.",
+      "Teams aus zwei Ländern melden Prämien an verschiedenen Tagen. Die Sachbearbeiterin prüft die örtlichen Abrechnungstermine und ordnet die Prämien den jeweiligen Zeiträumen zu."
+    ],
+    "en-GB": [
+      "Payroll teams want to match pay changes across countries to the relevant pay periods.",
+      "Teams in two countries submit bonus details on different days. The payroll officer checks local calendars and assigns each bonus to the appropriate period."
+    ]
+  },
+  "workforce-management": {
+    "related": [
+      "core-hr",
+      "field-service"
+    ],
+    "tr-TR": [
+      "Vardiya sorumluları, çalışma saatlerini ekiplerin müsaitliğiyle birlikte değerlendirerek personel ihtiyacını planlamak istiyor.",
+      "Akşam vardiyasında bir kişi eksik kalır. Sorumlu, haftalık çalışma saatlerini karşılaştırır ve uygun bir çalışanın onayıyla vardiya planını günceller."
+    ],
+    "de-DE": [
+      "Schichtleitungen möchten den Personalbedarf anhand von Arbeitszeiten und Verfügbarkeit planen.",
+      "Für die Abendschicht fehlt eine Person. Die Schichtleiterin vergleicht die Wochenstunden und passt den Dienstplan mit Zustimmung einer verfügbaren Kollegin an."
+    ],
+    "en-GB": [
+      "Shift managers want to plan staffing around hours worked and team availability.",
+      "The evening shift is one person short. The manager compares weekly hours and updates the rota after an available colleague agrees to cover."
+    ]
+  },
+  "hr-analytics": {
+    "related": [
+      "core-hr",
+      "business-intelligence"
+    ],
+    "tr-TR": [
+      "İnsan kaynakları yöneticileri, işe alım süresinin hangi aşamada uzadığını anlamak istiyor.",
+      "Bir bölümde açık pozisyonlar daha geç dolmaya başlar. Yönetici, aşamaların sürelerini karşılaştırır ve görüşme sonrası beklemeyi incelemeye alır."
+    ],
+    "de-DE": [
+      "Personalverantwortliche möchten erkennen, in welcher Phase sich die Stellenbesetzung verzögert.",
+      "Eine Abteilung braucht länger, um offene Stellen zu besetzen. Die Personalleiterin vergleicht die Phasen und untersucht die Wartezeit nach den Gesprächen."
+    ],
+    "en-GB": [
+      "HR managers want to identify which stage of the hiring process is slowing down recruitment.",
+      "One department takes longer to fill vacancies. The manager compares time spent at each stage and investigates the wait after interviews."
+    ]
+  },
+  "ecommerce": {
+    "related": [
+      "payment-gateways",
+      "supply-chain"
+    ],
+    "tr-TR": [
+      "Mağaza ekipleri, çevrim içi satışa açılacak ürün seçeneklerini stok durumuna göre belirlemek istiyor.",
+      "Bir ceketin yalnızca iki bedeni depoya ulaşır. Ekip, bu bedenleri siparişe açar ve diğerleri için yeni teslimatı bekler."
+    ],
+    "de-DE": [
+      "Shopteams möchten je nach Lagerbestand entscheiden, welche Produktvarianten sie online anbieten.",
+      "Eine Jacke trifft nur in zwei Größen ein. Das Team gibt diese Größen zum Verkauf frei und wartet für die übrigen auf Nachschub."
+    ],
+    "en-GB": [
+      "Shop teams want to decide which product options to sell online based on available stock.",
+      "A jacket arrives in just two sizes. The team opens orders for those sizes and waits for the next delivery before offering the rest."
+    ]
+  },
+  "supply-chain": {
+    "related": [
+      "edi",
+      "erp"
+    ],
+    "tr-TR": [
+      "Lojistik ekipleri, sevkiyat gecikmelerinde hangi siparişlerin başka bir depodan karşılanabileceğini değerlendirmek istiyor.",
+      "Bir kamyonun varışı iki gün gecikir. Planlamacı, yakın depoların stoklarını karşılaştırır ve acil siparişi yeterli stoku olan depoya yönlendirir."
+    ],
+    "de-DE": [
+      "Logistikteams möchten bei Lieferverzögerungen prüfen, welche Aufträge ein anderes Lager übernehmen kann.",
+      "Ein Lastwagen verspätet sich um zwei Tage. Die Planerin vergleicht die Bestände benachbarter Lager und leitet den Eilauftrag an ein Lager mit ausreichendem Bestand weiter."
+    ],
+    "en-GB": [
+      "Logistics teams want to identify which orders another warehouse can fulfil when shipments run late.",
+      "A lorry is delayed by two days. The planner checks nearby warehouses and redirects an urgent order to one with enough stock."
+    ]
+  },
+  "edi": {
+    "related": [
+      "supply-chain",
+      "billing"
+    ],
+    "tr-TR": [
+      "Sipariş ekipleri, iş ortaklarıyla standart biçimde paylaşılan elektronik belgelerdeki ürün kodlarını eşleştirmek istiyor.",
+      "Bir bayinin sipariş dosyasında tanınmayan bir kod bulunur. Ekip, kodun karşılığını bayiye sorar ve siparişi aktarmadan önce kod eşlemesini günceller."
+    ],
+    "de-DE": [
+      "Auftragsteams möchten Artikelnummern in standardisierten elektronischen Dokumenten ihrer Geschäftspartner abgleichen.",
+      "Eine Händlerbestellung enthält eine unbekannte Nummer. Das Team klärt die Zuordnung mit dem Händler und aktualisiert sie vor dem Import."
+    ],
+    "en-GB": [
+      "Order teams want to match product codes in standard electronic documents exchanged with business partners.",
+      "A dealer’s order file contains an unfamiliar code. The team confirms the corresponding item with the dealer and updates the mapping before importing the order."
+    ]
+  },
+  "field-service": {
+    "related": [
+      "workforce-management",
+      "help-desk"
+    ],
+    "tr-TR": [
+      "Servis sorumluları, saha ziyaretlerini teknisyenlerin uzmanlığına ve yedek parça durumuna göre planlamak istiyor.",
+      "Bir müşterinin soğutma cihazı arızalanır. Sorumlu, gerekli parçayı aracında bulunduran yetkin bir teknisyeni seçer ve müşteriyle ziyaret saatini netleştirir."
+    ],
+    "de-DE": [
+      "Einsatzleitungen möchten Vor-Ort-Termine nach Fachkenntnissen und verfügbaren Ersatzteilen planen.",
+      "Bei einem Kunden fällt die Kühlung aus. Die Einsatzleiterin wählt einen qualifizierten Techniker mit passendem Ersatzteil im Fahrzeug und vereinbart einen Termin."
+    ],
+    "en-GB": [
+      "Service coordinators want to plan site visits around technicians’ skills and spare parts availability.",
+      "A customer’s cooling unit breaks down. The coordinator selects a qualified technician carrying the right part and agrees a visit time with the customer."
+    ]
+  },
+  "project-management": {
+    "related": [
+      "product-management",
+      "collaboration"
+    ],
+    "tr-TR": [
+      "Proje yöneticileri, bir iş geciktiğinde hangi teslim tarihlerinin etkileneceğini görmek ister.",
+      "Baskı onayı iki gün gecikir. Proje yöneticisi paketlemeyi erteler ve ekibi önce adres listesine yönlendirir."
+    ],
+    "de-DE": [
+      "Projektleitungen möchten erkennen, welche Termine sich bei einer Verzögerung verschieben.",
+      "Die Druckfreigabe kommt zwei Tage später. Die Projektleiterin verschiebt das Verpacken und lässt das Team zuerst die Adressliste prüfen."
+    ],
+    "en-GB": [
+      "Project managers need to know which deadlines depend on a delayed task.",
+      "Print approval arrives two days late. The project manager postpones packing so the team can check addresses first."
+    ]
+  },
+  "product-management": {
+    "related": [
+      "project-management",
+      "product-analytics"
+    ],
+    "tr-TR": [
+      "Ürün ekipleri, müşteri taleplerine göre bir sonraki sürümün önceliklerini belirlemek ister.",
+      "Birkaç mağaza toplu fiyat değişikliği ister. Ürün sorumlusu talepleri birleştirip ilk deneme için iki mağaza seçer."
+    ],
+    "de-DE": [
+      "Produktteams möchten die nächste Version anhand von Kundenwünschen planen.",
+      "Mehrere Filialen wollen viele Preise gleichzeitig ändern. Der Produktmanager bündelt die Anfragen und wählt zwei Filialen für den ersten Test aus."
+    ],
+    "en-GB": [
+      "Product teams want customer requests to guide priorities for the next release.",
+      "Several shops ask to update prices in bulk. The product manager groups the requests and selects two shops for a trial."
+    ]
+  },
+  "collaboration": {
+    "related": [
+      "webinars",
+      "shared-documents"
+    ],
+    "tr-TR": [
+      "Farklı vardiyalarda çalışan ekipler, açık konuları ilgili yazışmalarla birlikte devretmek ister.",
+      "Akşam ekibi hasarlı bir paketin fotoğrafını paylaşır. Sabah sorumlusu aynı konuşmada yeni gönderiyi kimin hazırlayacağını belirtir."
+    ],
+    "de-DE": [
+      "Schichtteams möchten offene Fragen mitsamt dem bisherigen Gespräch übergeben.",
+      "Die Spätschicht teilt ein Foto eines beschädigten Pakets. Die Frühschicht klärt im selben Gespräch, wer die Ersatzlieferung vorbereitet."
+    ],
+    "en-GB": [
+      "Shift teams need to hand over unresolved issues with the original discussion.",
+      "The evening team shares a photo of a damaged parcel. The morning supervisor names a colleague in the same thread to prepare a replacement."
+    ]
+  },
+  "webinars": {
+    "related": [
+      "collaboration",
+      "business-telephony"
+    ],
+    "tr-TR": [
+      "Eğitmenler, çevrim içi sunumlarda katılımcı sorularına zaman ayırmak ister.",
+      "Birkaç katılımcı aynı kurulum adımını sorar. Oturumu yöneten kişi soruları birleştirir ve eğitmen o adımı tekrar gösterir."
+    ],
+    "de-DE": [
+      "Kursleitungen möchten bei Onlinevorträgen Zeit für Fragen der Teilnehmenden einplanen.",
+      "Mehrere Teilnehmende fragen nach demselben Installationsschritt. Die Moderatorin bündelt die Fragen und der Kursleiter zeigt den Schritt erneut."
+    ],
+    "en-GB": [
+      "Trainers want to set aside time for participants to ask questions during live online presentations.",
+      "Several attendees ask about the same installation step. The host groups their questions so the trainer can demonstrate that step again."
+    ]
+  },
+  "business-telephony": {
+    "related": [
+      "help-desk",
+      "webinars"
+    ],
+    "tr-TR": [
+      "Çağrı merkezi yöneticileri, aramaları konuya ve vardiyaya göre doğru ekibe yönlendirmek ister.",
+      "Bir şube öğleden sonra kapanır. Yönetici o saatlerde gelen servis çağrılarını nöbetçi şubeye aktarır."
+    ],
+    "de-DE": [
+      "Callcenter-Leitungen möchten Anrufe nach Anliegen und Schicht verteilen.",
+      "Eine Filiale schließt am Nachmittag. Die Leiterin leitet Serviceanrufe ab diesem Zeitpunkt an die diensthabende Filiale weiter."
+    ],
+    "en-GB": [
+      "Contact centre managers want to route incoming calls by topic and by the staff on duty.",
+      "One branch closes for the afternoon. The manager diverts service calls to the branch on duty for those hours."
+    ]
+  },
+  "employee-intranet": {
+    "related": [
+      "core-hr",
+      "collaboration"
+    ],
+    "tr-TR": [
+      "Ofis ekipleri, çalışanların güncel duyurulara ve ortak alan bilgilerine tek yerden ulaşmasını hedefler.",
+      "Toplantı salonu tadilata girer. Ofis sorumlusu salon takvimini günceller ve duyuruda alternatif odaları listeler."
+    ],
+    "de-DE": [
+      "Büroteams möchten aktuelle Mitteilungen und Rauminformationen für Beschäftigte an einer Stelle bündeln.",
+      "Ein Konferenzraum wird renoviert. Die Büroleitung aktualisiert den Raumkalender und nennt in der Mitteilung verfügbare Alternativen."
+    ],
+    "en-GB": [
+      "Office teams want staff to find notices and shared room information in one place.",
+      "A meeting room closes for refurbishment. The office manager updates the room calendar and lists alternative rooms in the notice."
+    ]
+  },
+  "shared-documents": {
+    "related": [
+      "electronic-signatures",
+      "digital-assets"
+    ],
+    "tr-TR": [
+      "Belge hazırlayan ekipler, farklı kişilerin önerilerini aynı taslak üzerinde değerlendirmek ister.",
+      "İki editör teslim koşulları için farklı ifadeler önerir. Yazar önerileri karşılaştırır ve seçtiği metni taslağa işler."
+    ],
+    "de-DE": [
+      "Redaktionsteams möchten Vorschläge verschiedener Personen im selben Entwurf prüfen.",
+      "Zwei Redakteure schlagen unterschiedliche Formulierungen für die Lieferbedingungen vor. Die Autorin vergleicht beide und übernimmt eine Fassung in den Entwurf."
+    ],
+    "en-GB": [
+      "Writing teams want to review suggestions from several contributors in a shared draft.",
+      "Two editors propose different wording for the delivery terms. The author compares both versions and incorporates one into the draft."
+    ]
+  },
+  "electronic-signatures": {
+    "related": [
+      "shared-documents",
+      "contract-management"
+    ],
+    "tr-TR": [
+      "Sözleşme ekipleri, hangi belge sürümünün kimden imza beklediğini takip etmek ister.",
+      "Kiracı imzadan önce teslim tarihini değiştirir. Sorumlu eski imza talebini geri çeker ve yeni metni iki tarafa iletir."
+    ],
+    "de-DE": [
+      "Vertragsteams möchten sehen, wessen Unterschrift für welche Dokumentfassung noch fehlt.",
+      "Der Mieter ändert vor der Unterschrift den Übergabetermin. Die Sachbearbeiterin zieht die alte Anfrage zurück und schickt beiden Seiten die neue Fassung."
+    ],
+    "en-GB": [
+      "Contract teams need to track who still needs to sign each document version.",
+      "A tenant changes the handover date before signing. The coordinator withdraws the previous request and sends both parties the revised agreement."
+    ]
+  },
+  "surveys": {
+    "related": [
+      "customer-success",
+      "product-analytics"
+    ],
+    "tr-TR": [
+      "Hizmet ekipleri, anket yanıtlarından müşterilerin hangi aşamada zorlandığını öğrenmek ister.",
+      "Teslimat anketinde müşteriler teslim saatinin belirsiz olduğunu söyler. Ekip bir bölgede saat aralığı bildirmeyi dener ve sonraki yanıtları karşılaştırır."
+    ],
+    "de-DE": [
+      "Serviceteams möchten anhand von Umfragen herausfinden, wo Kunden Schwierigkeiten haben.",
+      "In einer Umfrage bemängeln Kunden unklare Lieferzeiten. Das Team testet in einem Bezirk feste Zeitfenster und vergleicht die nächsten Rückmeldungen."
+    ],
+    "en-GB": [
+      "Service teams want to use surveys to pinpoint where customers struggle.",
+      "Customers report uncertainty about delivery times. The team trials delivery windows in one district and compares subsequent feedback."
+    ]
+  },
+  "digital-adoption": {
+    "related": [
+      "product-management",
+      "surveys"
+    ],
+    "tr-TR": [
+      "Eğitim ekipleri, yeni çalışanlara yazılımı ilk görevleri sırasında tanıtmak ister.",
+      "Yeni bir çalışan ilk masraf formunu açar. Eğitim ekibinin hazırladığı kısa rehberi izleyerek fişi doğru alana ekler."
+    ],
+    "de-DE": [
+      "Schulungsteams möchten neue Beschäftigte bei ihren ersten Aufgaben in der Software begleiten.",
+      "Eine Mitarbeiterin öffnet ihre erste Spesenabrechnung. Eine kurze Anleitung des Teams zeigt ihr, wo sie den Beleg anhängen kann."
+    ],
+    "en-GB": [
+      "Training teams want to guide new staff through their first tasks in an application.",
+      "A new starter opens an expense form for the first time. They follow the team’s short guide to attach the receipt in the right place."
+    ]
+  },
+  "graphic-design": {
+    "related": [
+      "desktop-publishing",
+      "digital-assets"
+    ],
+    "tr-TR": [
+      "Tasarımcılar, bir kampanya görselini farklı ekran ve baskı boyutlarına uyarlamak ister.",
+      "Kare afiş telefonda ürün adını keser. Tasarımcı fotoğrafı yeniden kırpar ve başlığı dikey düzene taşır."
+    ],
+    "de-DE": [
+      "Designer möchten Kampagnenmotive für verschiedene Bildschirmgrößen und Druckformate anpassen.",
+      "Auf dem Handy fehlt ein Teil des Produktnamens im quadratischen Plakat. Die Designerin schneidet das Foto neu zu und setzt den Titel ins Hochformat."
+    ],
+    "en-GB": [
+      "Designers want to adapt campaign artwork for different screens and print sizes.",
+      "A square poster cuts off the product name on phones. The designer crops the photo again and repositions the title for portrait screens."
+    ]
+  },
+  "desktop-publishing": {
+    "related": [
+      "graphic-design",
+      "web-content"
+    ],
+    "tr-TR": [
+      "Yayın ekipleri, çok sayfalı belgelerde metin ve görsellerin sayfa düzenini planlamak ister.",
+      "Kataloğa son anda iki ürün eklenir. Editör sayfaları yeniden düzenler ve baskı öncesinde içindekiler bölümünü günceller."
+    ],
+    "de-DE": [
+      "Verlage möchten Texte und Bilder über mehrere Seiten einer Publikation hinweg anordnen.",
+      "Kurz vor Drucklegung kommen zwei Produkte in den Katalog. Die Redaktion verteilt die Inhalte neu und aktualisiert das Inhaltsverzeichnis."
+    ],
+    "en-GB": [
+      "Publishing teams need to lay out text and images across multiple pages.",
+      "Two products join the catalogue just before it goes to print. The editor rearranges the pages and updates the contents list."
+    ]
+  },
+  "whiteboards": {
+    "related": [
+      "project-management",
+      "graphic-design"
+    ],
+    "tr-TR": [
+      "Atölye katılımcıları, farklı fikirleri ortak bir çizim üzerinde tartışmak ister.",
+      "Ekip iade sürecini adım adım çizer. Katılımcılar tekrarlanan iki kontrolü işaretler ve daha kısa bir yol tasarlar."
+    ],
+    "de-DE": [
+      "Workshopgruppen möchten verschiedene Ideen anhand einer gemeinsamen Skizze besprechen.",
+      "Das Team zeichnet die einzelnen Schritte einer Rücksendung auf. Die Gruppe markiert zwei doppelte Prüfungen und entwirft einen kürzeren Ablauf."
+    ],
+    "en-GB": [
+      "Workshop participants want to sketch ideas together and discuss them on a shared digital whiteboard.",
+      "The team maps out each step in a return. Participants mark two duplicate checks and sketch a shorter process."
+    ]
+  },
+  "web-content": {
+    "related": [
+      "local-seo",
+      "digital-assets"
+    ],
+    "tr-TR": [
+      "Web editörleri, sayfa değişikliklerini yayımdan önce incelemek ve zamanlamak ister.",
+      "Bir serginin açılışı ertelenir. Editör etkinlik sayfasını önizlemede kontrol eder ve değişikliği duyuruyla aynı saate planlar."
+    ],
+    "de-DE": [
+      "Webredaktionen möchten Seitenänderungen vorab prüfen und den Veröffentlichungstermin festlegen.",
+      "Eine Ausstellung eröffnet später als geplant. Die Redakteurin prüft die Vorschau und plant die Änderung für den Zeitpunkt der Ankündigung."
+    ],
+    "en-GB": [
+      "Web editors want to review and schedule page changes before publication.",
+      "An exhibition opening moves to a later date. The editor previews the revised page and schedules it to coincide with the announcement."
+    ]
+  },
+  "digital-assets": {
+    "related": [
+      "graphic-design",
+      "shared-documents"
+    ],
+    "tr-TR": [
+      "Marka ekipleri, onaylı fotoğraf ve logoları kullanım alanına göre düzenlemek ister.",
+      "Bir mağaza vitrin baskısı için logo ister. Marka sorumlusu arşivden baskıya uygun güncel dosyayı seçip mağazayla paylaşır."
+    ],
+    "de-DE": [
+      "Markenteams möchten freigegebene Fotos und Logos nach Verwendungszweck ordnen.",
+      "Eine Filiale benötigt ein Logo für den Schaufensterdruck. Die Markenverantwortliche wählt im Archiv die aktuelle Druckdatei aus und gibt sie weiter."
+    ],
+    "en-GB": [
+      "Brand teams want to organise approved photographs and logos by intended use.",
+      "A shop requests a logo for a window display. The brand manager selects the latest print file from the archive and shares it."
+    ]
+  },
+  "business-intelligence": {
+    "related": [
+      "product-analytics",
+      "erp"
+    ],
+    "tr-TR": [
+      "Bölge yöneticileri, satış sonuçlarını mağaza ve dönem bazında karşılaştırmak ister.",
+      "Bir bölgede ciro artarken kâr düşer. Yönetici mağazaların indirim oranlarını karşılaştırır ve iki kampanyayı incelemeye alır."
+    ],
+    "de-DE": [
+      "Regionalleitungen möchten Verkaufsergebnisse nach Filiale und Zeitraum vergleichen.",
+      "In einer Region steigt der Umsatz, während der Gewinn sinkt. Die Leiterin vergleicht die Rabatte der Filialen und prüft zwei Aktionen genauer."
+    ],
+    "en-GB": [
+      "Regional managers want to compare sales results across shops and periods.",
+      "Revenue rises in one region while profit falls. The manager compares discount rates by shop and selects two promotions for review."
+    ]
+  },
+  "product-analytics": {
+    "related": [
+      "business-intelligence",
+      "product-management"
+    ],
+    "tr-TR": [
+      "Ürün ekipleri, kullanıcıların uygulamada hangi adımda işlemi bıraktığını anlamak ister.",
+      "Telefonda kayıt başlatanların bir kısmı adres ekranında ayrılır. Ekip daha kısa bir form dener ve tamamlanma oranlarını karşılaştırır."
+    ],
+    "de-DE": [
+      "Produktteams möchten verstehen, an welcher Stelle Nutzer einen Vorgang in der App abbrechen.",
+      "Einige Nutzer verlassen die mobile Anmeldung bei der Adresseingabe. Das Team testet ein kürzeres Formular und vergleicht die Abschlussquoten."
+    ],
+    "en-GB": [
+      "Product teams want to identify the step where people abandon a task in an application.",
+      "Some mobile users leave registration at the address screen. The team tests a shorter form and compares completion rates."
+    ]
+  },
+  "ai-chatbots": {
+    "related": [
+      "language-models",
+      "service-automation"
+    ],
+    "tr-TR": [
+      "Destek ekipleri, sık sorulan soruları onaylı kaynaklara dayanan bir sohbet asistanıyla yanıtlamayı hedefler.",
+      "Müşteri özel üretim bir ürünün iadesini sorar. Rehber bu durumu açıklamadığı için asistan müşteriye bir temsilciyle görüşmeyi önerir."
+    ],
+    "de-DE": [
+      "Serviceteams möchten häufige Fragen per Chat auf Grundlage freigegebener Quellen beantworten.",
+      "Eine Kundin fragt nach der Rückgabe einer Sonderanfertigung. Weil der Leitfaden diesen Fall offenlässt, schlägt der Assistent ein Gespräch mit dem Serviceteam vor."
+    ],
+    "en-GB": [
+      "Support teams want a chat assistant to answer common questions using approved sources.",
+      "A customer asks about returning a bespoke item. The guide leaves this case open, so the assistant suggests speaking to a representative."
+    ]
+  },
+  "language-models": {
+    "related": [
+      "model-operations",
+      "ai-agents"
+    ],
+    "tr-TR": [
+      "Editörler, uzun metinlerden özet taslakları hazırlamak için dil modellerinden yararlanmak ister.",
+      "Bir editör toplantı notlarından karar özeti ister. Taslağı notlarla karşılaştırır ve henüz tartışılan bir öneriyi kararlardan çıkarır."
+    ],
+    "de-DE": [
+      "Redaktionen möchten mit Sprachmodellen erste Zusammenfassungen längerer Texte erstellen.",
+      "Ein Redakteur bittet um eine Beschlussübersicht aus den Sitzungsnotizen. Er vergleicht den Entwurf mit den Notizen und streicht einen noch offenen Vorschlag."
+    ],
+    "en-GB": [
+      "Editors want to use language models to draft concise summaries of long documents for review.",
+      "An editor requests a list of decisions from meeting notes. She checks the draft against the notes and removes a proposal still under discussion."
+    ]
+  },
+  "ai-agents": {
+    "related": [
+      "language-models",
+      "workflow-automation"
+    ],
+    "tr-TR": [
+      "Operasyon ekipleri, birden fazla adımı yürüten yapay zekâ yardımcılarına görev sınırları tanımlamak ister.",
+      "Ekip yardımcıdan stokları inceleyip sipariş taslağı hazırlamasını ister. Satın alma sorumlusu miktarları düzeltir ve siparişi kendisi gönderir."
+    ],
+    "de-DE": [
+      "Betriebsteams möchten festlegen, welche Arbeitsschritte ein KI-Assistent übernehmen darf.",
+      "Das Team beauftragt ihn mit der Bestandsprüfung und einem Bestellentwurf. Die Einkäuferin korrigiert die Mengen und sendet die Bestellung selbst ab."
+    ],
+    "en-GB": [
+      "Operations teams want to set limits on the tasks an AI assistant can perform.",
+      "The team asks it to check stock and draft an order. The buyer revises the quantities and submits the order personally."
+    ]
+  },
+  "ai-media": {
+    "related": [
+      "graphic-design",
+      "digital-assets"
+    ],
+    "tr-TR": [
+      "İçerik ekipleri, bir metinden görsel taslaklar ve sesli anlatım üretmeyi hedefler.",
+      "Bir eğitmen ders için iki çizim ve bir seslendirme dener. Konuya uygun çizimi seçer ve yanlış okunan terimi düzelttikten sonra kaydı yeniler."
+    ],
+    "de-DE": [
+      "Redaktionsteams möchten aus einem Text Bildentwürfe und gesprochene Fassungen erstellen.",
+      "Eine Dozentin testet zwei Illustrationen und eine Tonspur für ihren Kurs. Sie wählt ein Bild und lässt einen falsch ausgesprochenen Begriff neu einsprechen."
+    ],
+    "en-GB": [
+      "Content teams want to turn scripts into draft illustrations and narration.",
+      "A tutor tries two illustrations and a voice track for a lesson. She selects one image and revises the narration to correct a mispronounced term."
+    ]
+  },
+  "model-operations": {
+    "related": [
+      "language-models",
+      "relational-databases"
+    ],
+    "tr-TR": [
+      "Veri ekipleri, benzer kayıtları bulan modellerin sonuçlarını sürümler arasında karşılaştırmak ister.",
+      "Yeni model aynı arızayı farklı terimlerle anlatan kayıtları gözden kaçırır. Ekip eski sürümü korur ve bu örnekleri deneme kümesine ekler."
+    ],
+    "de-DE": [
+      "Datenteams möchten vergleichen, wie gut verschiedene Modellversionen ähnliche Einträge finden.",
+      "Ein neues Modell übersieht unterschiedlich formulierte Meldungen zum gleichen Fehler. Das Team behält die bisherige Version und ergänzt die Testfälle."
+    ],
+    "en-GB": [
+      "Data teams want to compare how well different model versions find similar records.",
+      "A new model misses reports describing the same fault in different terms. The team retains the previous version and adds these examples to its tests."
+    ]
+  },
+  "workflow-automation": {
+    "related": [
+      "ai-agents",
+      "text-recognition"
+    ],
+    "tr-TR": [
+      "Süreç sorumluları, tekrarlanan talepleri belirli koşullara göre ilgili kişilere yönlendirmek ister.",
+      "Bir ekip bütçe sınırını aşan bir alım talebi açar. Önceden belirlenen kurala göre talep satın almadan önce bölüm yöneticisinin onayına gider."
+    ],
+    "de-DE": [
+      "Prozessverantwortliche möchten wiederkehrende Anfragen nach festen Regeln weiterleiten.",
+      "Ein Team beantragt einen Kauf über dem Budgetlimit. Nach der vereinbarten Regel erhält die Abteilungsleitung den Antrag vor dem Einkauf zur Freigabe."
+    ],
+    "en-GB": [
+      "Process owners want to route recurring requests according to agreed rules.",
+      "A team requests a purchase above its budget limit. Under the agreed rule, the department head reviews it before it reaches purchasing."
+    ]
+  },
+  "text-recognition": {
+    "related": [
+      "accounts-payable",
+      "workflow-automation"
+    ],
+    "tr-TR": [
+      "Arşiv ekipleri, taranmış belgelerdeki yazıları aranabilir metne dönüştürmek ister.",
+      "Eski bir teslim belgesinde sipariş numarası siliktir. Arşiv görevlisi taramayı kontrol eder ve yanlış okunan rakamı kayıttan önce düzeltir."
+    ],
+    "de-DE": [
+      "Archivteams möchten gescannte Dokumente in durchsuchbaren Text umwandeln.",
+      "Auf einem alten Lieferschein ist die Bestellnummer verblasst. Der Archivar prüft den Scan und korrigiert die falsch erkannte Ziffer vor dem Speichern."
+    ],
+    "en-GB": [
+      "Archive teams want to turn scanned documents into text they can search by name or reference number.",
+      "An old delivery note has a faded order number. The archivist checks the scan and corrects a misread digit before saving the record."
+    ]
+  },
+  "cybersecurity": {
+    "related": [
+      "identity-management",
+      "governance-risk-compliance"
+    ],
+    "tr-TR": [
+      "Güvenlik ekipleri, şirketin güvenlik kurallarına ilişkin kontrolleri ve açık işleri takip etmek ister.",
+      "Bir incelemede iki cihazın güncelleme kaydı eksik çıkar. Sorumlu cihazları kontrol ettirir ve sonuçları inceleme dosyasına ekler."
+    ],
+    "de-DE": [
+      "Sicherheitsteams möchten Prüfungen und offene Aufgaben zu internen Sicherheitsvorgaben nachverfolgen.",
+      "Bei einer Prüfung fehlen die Aktualisierungsnachweise für zwei Geräte. Die Verantwortliche lässt beide prüfen und ergänzt die Prüfakte um die Ergebnisse."
+    ],
+    "en-GB": [
+      "Security teams need to track checks and outstanding work against internal security rules.",
+      "A review finds missing update records for two devices. The lead arranges checks and adds the findings to the review file."
+    ]
+  },
+  "identity-management": {
+    "related": [
+      "cybersecurity",
+      "it-infrastructure"
+    ],
+    "tr-TR": [
+      "Sistem yöneticileri, çalışanların tek hesapla erişebileceği uygulamaları görevlerine göre belirlemek ister.",
+      "Bir çalışan satıştan eğitime geçer. Yönetici satış erişimini kaldırır ve aynı hesaba eğitim uygulamasını ekler."
+    ],
+    "de-DE": [
+      "Administratoren möchten den Zugang zu mehreren Anwendungen über ein Konto nach Aufgabenbereich regeln.",
+      "Ein Mitarbeiter wechselt vom Vertrieb in die Weiterbildung. Die Administratorin entzieht den Vertriebszugang und schaltet die Lernplattform für dasselbe Konto frei."
+    ],
+    "en-GB": [
+      "Administrators want to manage access to multiple applications through one account based on job responsibilities.",
+      "An employee moves from sales to training. The administrator removes sales access and adds the learning platform to the same account."
+    ]
+  },
+  "it-infrastructure": {
+    "related": [
+      "identity-management",
+      "cloud-backup"
+    ],
+    "tr-TR": [
+      "Bilgi işlem ekipleri, cihaz bakımını bağlı hizmetleri dikkate alarak planlamak ister.",
+      "Bir sunucunun bakımı depo sayımıyla çakışır. Ekip stok uygulamasının bu sunucuda çalıştığını görünce bakımı sayım sonrasına alır."
+    ],
+    "de-DE": [
+      "IT-Teams möchten bei der Gerätewartung berücksichtigen, welche Dienste davon abhängen.",
+      "Eine Serverwartung fällt mit der Inventur zusammen. Da die Lageranwendung auf diesem Server läuft, verschiebt das Team die Wartung bis nach der Inventur."
+    ],
+    "en-GB": [
+      "IT teams want to plan equipment maintenance around the services that depend on it.",
+      "Server maintenance coincides with a stocktake. The team finds the inventory application on that server and moves maintenance to a later slot."
+    ]
+  },
+  "cloud-hosting": {
+    "related": [
+      "it-infrastructure",
+      "mobile-deployment"
+    ],
+    "tr-TR": [
+      "Yazılım ekipleri, sunucu yönetimini üstlenmeden uygulamalarını bulutta denemek ve çalıştırmak ister.",
+      "Bir müşteri yeni randevu ekranını denemek ister. Geliştirici ayrı bir deneme ortamı açar ve örnek takvimi müşteriye gösterir."
+    ],
+    "de-DE": [
+      "Entwicklungsteams möchten Anwendungen ohne eigene Serververwaltung in der Cloud testen und betreiben.",
+      "Ein Kunde möchte die neue Terminansicht ausprobieren. Die Entwicklerin richtet eine separate Testumgebung ein und zeigt ihm einen Beispielkalender."
+    ],
+    "en-GB": [
+      "Developers want to test and run cloud applications without managing servers themselves.",
+      "A client wants to try a new booking screen. The developer sets up a separate test environment and shows the client a sample calendar."
+    ]
+  },
+  "relational-databases": {
+    "related": [
+      "cloud-hosting",
+      "cloud-backup"
+    ],
+    "tr-TR": [
+      "Geliştiriciler, birbiriyle ilişkili kayıtları ortak alanlar üzerinden bağlamak ister.",
+      "Bir sipariş iki ayrı paketle yola çıkar. Geliştirici iki gönderiyi aynı sipariş numarasına bağlar ve her paketin teslim tarihini ayrı tutar."
+    ],
+    "de-DE": [
+      "Entwickler möchten zusammengehörige Datensätze über gemeinsame Felder verknüpfen.",
+      "Eine Bestellung geht in zwei Paketen auf die Reise. Die Entwicklerin ordnet beide Sendungen derselben Bestellnummer zu und speichert die Liefertermine getrennt."
+    ],
+    "en-GB": [
+      "Developers want to link related records across database tables using fields they have in common.",
+      "An order ships in two parcels. The developer links both shipments to one order number and records a separate delivery date for each."
+    ]
+  },
+  "mobile-deployment": {
+    "related": [
+      "cloud-hosting",
+      "it-infrastructure"
+    ],
+    "tr-TR": [
+      "Mobil uygulama ekipleri, her değişikliği dağıtımdan önce aynı testlerden geçirmek ister.",
+      "Yeni sürümde çevrim dışı kayıt testi başarısız olur. Geliştirici dağıtımı durdurur ve düzeltmeyi deneme cihazlarında yeniden sınar."
+    ],
+    "de-DE": [
+      "Mobile Entwicklungsteams möchten jede Änderung vor der Verteilung denselben Tests unterziehen.",
+      "In der neuen Version schlägt der Test zum Speichern ohne Internetverbindung fehl. Der Entwickler stoppt die Verteilung und prüft die Korrektur erneut auf Testgeräten."
+    ],
+    "en-GB": [
+      "Mobile teams want to run the same tests on each change before distribution.",
+      "The new build fails a test for saving records offline. The developer pauses distribution and checks the fix on test devices."
+    ]
+  },
+  "cloud-backup": {
+    "related": [
+      "it-infrastructure",
+      "relational-databases"
+    ],
+    "tr-TR": [
+      "Uygulama yöneticileri, çevrim içi hizmetlerde kaybolan kayıtları yedeklerden geri almak ister.",
+      "Bir proje klasörü yanlışlıkla silinir. Yönetici silinmeden önceki yedeği ayrı bir alana yükler ve eksik dosyaları seçer."
+    ],
+    "de-DE": [
+      "Anwendungsverantwortliche möchten verlorene Daten aus Sicherungen ihrer Onlinedienste wiederherstellen.",
+      "Jemand löscht versehentlich einen Projektordner. Die Administratorin stellt die letzte Sicherung davor separat wieder her und wählt die fehlenden Dateien aus."
+    ],
+    "en-GB": [
+      "Application managers want to recover lost records from backups of online services.",
+      "Someone deletes a project folder by mistake. The administrator restores an earlier backup to a separate location and selects the missing files."
+    ]
+  },
+  "clinic-management": {
+    "related": [
+      "webinars",
+      "electronic-signatures"
+    ],
+    "tr-TR": [
+      "Klinik ekipleri, yüz yüze ve uzaktan görüşmeleri aynı takvimde planlamak ister.",
+      "Bir hasta kontrol randevusuna uzaktan katılmak ister. Hekim uygun bulursa görevli görüşme türünü değiştirir ve hastaya katılım bilgilerini iletir."
+    ],
+    "de-DE": [
+      "Praxisteams möchten Termine vor Ort und Videosprechstunden im selben Kalender planen.",
+      "Ein Patient bittet um einen Kontrolltermin per Video. Nach ärztlicher Zustimmung ändert das Team die Terminart und sendet dem Patienten die Zugangsdaten."
+    ],
+    "en-GB": [
+      "Clinic teams want to schedule in-person and video consultations in one calendar.",
+      "A patient requests a video appointment for a follow-up. If the clinician agrees, reception changes the appointment type and sends joining instructions."
+    ]
+  },
+  "education": {
+    "related": [
+      "webinars",
+      "whiteboards"
+    ],
+    "tr-TR": [
+      "Eğitim koordinatörleri, ders gruplarını katılımcı sayısına ve sınıf kapasitesine göre planlamak ister.",
+      "Bir dil kursunda kayıt sayısı sınıf kapasitesini aşar. Koordinatör ikinci bir grup açar ve katılımcılara iki saat seçeneği sunar."
+    ],
+    "de-DE": [
+      "Kursleitungen möchten Gruppen nach Teilnehmerzahl und Raumgröße planen.",
+      "Für einen Sprachkurs gehen mehr Anmeldungen ein, als Plätze im Raum vorhanden sind. Die Koordinatorin richtet eine zweite Gruppe ein und bietet zwei Termine zur Wahl an."
+    ],
+    "en-GB": [
+      "Course coordinators want to plan classes around enrolment and room capacity.",
+      "A language course attracts more learners than the classroom can hold. The coordinator opens a second group and offers learners a choice of two times."
+    ]
+  },
+  "real-estate": {
+    "related": [
+      "crm",
+      "contract-management"
+    ],
+    "tr-TR": [
+      "Emlak danışmanları, portföylerindeki mülkleri müşterilerin arama ölçütleriyle eşleştirmek ister.",
+      "Bir kiracı adayı bütçesine uygun, asansörlü bir daire arar. Danışman uygun iki daireyi seçer ve aynı gün için ziyaret planlar."
+    ],
+    "de-DE": [
+      "Immobilienmakler möchten passende Objekte anhand der Suchkriterien ihrer Kunden auswählen.",
+      "Eine Interessentin sucht eine Wohnung mit Aufzug innerhalb ihres Budgets. Der Makler wählt zwei Wohnungen aus und plant beide Besichtigungen für denselben Tag."
+    ],
+    "en-GB": [
+      "Estate agents want to match properties on their books to client requirements.",
+      "A prospective tenant needs a flat with a lift within budget. The agent shortlists two flats and arranges both viewings for the same day."
+    ]
+  },
+  "construction": {
+    "related": [
+      "project-management",
+      "whiteboards"
+    ],
+    "tr-TR": [
+      "İnşaat ekipleri, tasarım değişikliklerini yapı modeli ve üretim çizimleriyle birlikte takip etmek ister.",
+      "Mimar cephedeki bir pencerenin ölçüsünü değiştirir. Proje sorumlusu yapı modelini kontrol eder ve atölyeye güncel kesim çizimini iletir."
+    ],
+    "de-DE": [
+      "Bauteams möchten Entwurfsänderungen im Gebäudemodell und in den Fertigungszeichnungen nachverfolgen.",
+      "Die Architektin ändert die Maße eines Fassadenfensters. Der Projektleiter prüft das Gebäudemodell und schickt die aktuelle Zuschnittzeichnung an die Werkstatt."
+    ],
+    "en-GB": [
+      "Construction teams need to track design changes across building models and manufacturing drawings.",
+      "An architect resizes a window on the façade. The project lead checks the building model and sends the workshop a revised cutting drawing."
+    ]
+  },
+  "non-profits": {
+    "related": [
+      "surveys",
+      "accounting"
+    ],
+    "tr-TR": [
+      "Dernekler, bağışları destekledikleri projelerle ilişkilendirerek kaynak kullanımını izlemek ister.",
+      "Bir bağışçı iki okulun kitap ihtiyacına katkıda bulunur. Proje sorumlusu kitap alımlarını okul bazında kaydeder ve bağışçıya harcama özeti hazırlar."
+    ],
+    "de-DE": [
+      "Vereine möchten Spenden einzelnen Projekten zuordnen und die Verwendung der Mittel verfolgen.",
+      "Eine Spenderin unterstützt den Bücherkauf für zwei Schulen. Die Projektleitung erfasst die Einkäufe je Schule und erstellt eine Ausgabenübersicht für die Spenderin."
+    ],
+    "en-GB": [
+      "Charities want to link donations to projects and track how funds are spent.",
+      "A donor contributes towards books for two schools. The coordinator records purchases by school and prepares a spending summary for the donor."
+    ]
+  }
+}

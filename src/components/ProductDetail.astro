@@ -1,0 +1,227 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import Icon from './Icon.astro';
+import { groups } from '../lib/products.mjs';
+import { registryLabel } from '../lib/registry.mjs';
+
+interface Props {
+  ctx: any;
+  record: any;
+  trail: { label: string; href: string | null }[];
+}
+const { ctx, record, trail } = Astro.props;
+const copy = {
+  'tr-TR': {
+    stage: 'Ürün planı', example: 'Örnek iş akışı', related: 'İlgili ürünler',
+    platform: 'Bu ürünü corecore üzerinde geliştirmeyi planlıyoruz. Ekiplerin erişim yetkilerini tek yerden yönetmesini hedefliyoruz.',
+    learn: 'corecore platformunu inceleyin',
+  },
+  'en-GB': {
+    stage: 'Product roadmap', example: 'Example workflow', related: 'Related products',
+    platform: 'We plan to build this product on corecore so teams can manage access in one place.',
+    learn: 'Explore the corecore platform',
+  },
+  'de-DE': {
+    stage: 'Produktplanung', example: 'Beispielablauf', related: 'Verwandte Produkte',
+    platform: 'Wir wollen dieses Produkt auf corecore entwickeln. Teams sollen ihre Zugriffsrechte zentral verwalten können.',
+    learn: 'Die Plattform corecore kennenlernen',
+  },
+};
+const locale = ctx.locale as keyof typeof copy;
+const labels = copy[locale];
+const tr = ctx.tr(record);
+const { group, related, number } = record.topic;
+const area = groups.find(g => g.id === group)!;
+const item = area.items.find(i => i.slug === tr.slug);
+const description = item && 'description' in item && item.description?.[locale];
+const others = related.map((id: string) => ctx.records.products.find((p: any) => p.id === id))
+  .filter((p: any) => p?.translations[locale]?.status === 'published');
+const contact = ctx.page('contact');
+const corecore = ctx.record('portfolio', 'corecore');
+---
+<article class="product-detail">
+  <header class="band-ink">
+    <div class="wrap">
+      <Breadcrumbs ctx={ctx} trail={trail} />
+      <div class="product-intro">
+        <div class="product-copy">
+          <p class="kicker">{labels.stage} {ctx.number(number, { minimumIntegerDigits: 2 })}</p>
+          <h1 id="page-title">{tr.title}</h1>
+          {description && <p class="definition">{description}</p>}
+          <p class="section-lead">{tr.summary}</p>
+          <a class="more" href={ctx.page('product_vision') + '#' + group}>
+            <span>{area.title[locale]}</span><Icon name="arrow" />
+          </a>
+        </div>
+        <!-- Each ring represents a product area. Highlight the current concept on its ring. -->
+        <svg class="orbits" viewBox="-200 -200 400 400" fill="none" aria-hidden="true" focusable="false">
+          {groups.map((g, index) => {
+            const radius = 178 - index * 18;
+            return (
+              <g opacity={g.id === group ? 1 : .35}>
+                <circle r={radius} stroke="currentColor" stroke-width={g.id === group ? 2 : 1} />
+                {g.items.map((item, i) => {
+                  const angle = 2 * Math.PI * i / g.items.length + index * .6 - Math.PI / 3;
+                  const active = tr.slug === item.slug;
+                  return (
+                    <g transform={`translate(${Math.cos(angle) * radius} ${Math.sin(angle) * radius})`}>
+                      {active && <circle r="16" stroke="currentColor" />}
+                      <circle r={active ? 9 : 4} fill="currentColor" />
+                    </g>
+                  );
+                })}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </div>
+  </header>
+  <section class="section" aria-labelledby="example">
+    <div class="wrap example-layout">
+      <div>
+        <h2 id="example">{labels.example}</h2>
+        <p class="scenario">{tr.scenario}</p>
+      </div>
+      <div class="platform">
+        <p>{labels.platform}</p>
+        {corecore && <a class="more" href={corecore}><span>{labels.learn}</span><Icon name="arrow" /></a>}
+        {contact && <a class="btn btn-primary" href={contact}><span>{registryLabel('contact', locale)}</span><Icon name="arrow" /></a>}
+      </div>
+    </div>
+  </section>
+  {others.length > 0 && (
+    <section class="section band" aria-labelledby="related-products">
+      <div class="wrap">
+        <h2 id="related-products">{labels.related}</h2>
+        <ul class="link-list" role="list">
+          {others.map((other: any) => (
+            <li>
+              <a class="link-row" href={ctx.record('products', other.id)}>
+                <span class="link-row-title"><span>{ctx.tr(other).title}</span><Icon name="arrow" /></span>
+                <span class="link-row-text">{ctx.tr(other).summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</article>
+<style>
+  header {
+    padding-block: var(--sp-4) var(--sp-7);
+    --c-primary-ink-hover: var(--c-on-inverse);
+  }
+
+  .product-intro,
+  .example-layout,
+  .link-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6) var(--sp-8);
+  }
+
+  .product-intro {
+    align-items: center;
+    margin-block-start: var(--sp-6);
+  }
+
+  .product-copy,
+  .platform {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--sp-4);
+  }
+
+  .product-detail {
+    overflow-wrap: anywhere;
+  }
+
+  .product-copy > *,
+  .platform > *,
+  .link-row,
+  .link-row-title,
+  a span {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .link-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .definition {
+    font-size: var(--fs-lead);
+  }
+
+  .orbits {
+    width: 100%;
+    max-width: var(--sp-9);
+    color: var(--c-inverse-link);
+    justify-self: center;
+  }
+
+  .scenario,
+  .link-list {
+    margin-block-start: var(--sp-5);
+  }
+
+  .scenario {
+    font-size: var(--fs-lead);
+    max-width: var(--text-max);
+  }
+
+  .platform {
+    align-content: start;
+    color: var(--c-ink-2);
+    font-size: var(--fs-text);
+  }
+
+  .link-row-title {
+    justify-content: space-between;
+    color: var(--c-primary-ink);
+    font-size: var(--fs-h3);
+  }
+
+  .link-row-text {
+    font-size: var(--fs-body);
+  }
+
+  @media (width < 56rem) {
+    .product-intro {
+      grid-template-columns: minmax(0, 1fr) var(--sp-8);
+      gap: var(--sp-4);
+    }
+
+    .product-copy {
+      display: contents;
+    }
+
+    .product-copy > :not(.kicker) {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .orbits {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .product-intro,
+    .example-layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .link-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .orbits {
+      max-width: 100%;
+    }
+  }
+</style>
