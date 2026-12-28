@@ -79,8 +79,8 @@ const POSTAL_ADDRESS = {
 /**
  * Company settings. The footer and the pages show a field only when it has a value.
  * Real data from the owner (26 December 2026): legal name, address, tax office and tax number.
- * "Başakşehir/İstanbul" is written with a comma, as on corecore.dev. E-mail, telephone, trade register,
- * MERSİS number and representatives are not given yet: they stay empty and are not shown.
+ * "Başakşehir/İstanbul" is written with a comma, as on corecore.dev. Telephone, trade register, MERSİS
+ * number and representatives are not given yet: they stay empty and are not shown.
  */
 export const company = {
   legal_company_name: 'AtonotA Arge Teknolojileri A.Ş.',
@@ -97,7 +97,9 @@ export const company = {
   contact_channels: {
     // The contact form is shown only once this endpoint is set; until then no page carries a form.
     form_endpoint: '',
-    email: '',
+    // Shown at the top of the contact page, in the footer, in /.well-known/security.txt and wherever a
+    // text uses {{email}}. Owner's decision, 27 December 2026.
+    email: 'support@atonota.com',
     investor_email: '',
     press_email: '',
     phone: '',

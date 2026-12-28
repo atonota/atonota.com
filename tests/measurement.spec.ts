@@ -117,7 +117,7 @@ test('accept then reject: a denied update, no second load and the measurement co
     for (const name of ['_ga', '_ga_TEST123', '_gid', '_ym_uid', '_ym_d', '_clck', '_clsk']) document.cookie = `${name}=1; path=/; max-age=3600`;
     document.cookie = 'keep_me=1; path=/; max-age=3600';
   });
-  expect((await context.cookies()).length).toBe(8);
+  await expect.poll(async () => (await context.cookies()).length).toBe(8);
 
   await page.locator('footer').getByRole('button', { name: 'Cookie settings' }).click();
   await page.locator('#consent').getByRole('button', { name: 'Reject all' }).click();

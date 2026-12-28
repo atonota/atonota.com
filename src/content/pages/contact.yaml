@@ -2,8 +2,8 @@ id: contact
 type: page
 owner: company
 image: head-contact
-# Real content (26 December 2026). No e-mail address, telephone number or form endpoint is given yet,
-# so the page offers the postal address and the public channels on GitHub.
+# Real content (27 December 2026). The page starts with the e-mail address (contact_channels.email in
+# src/site.config.mjs, shown by PageView.astro). No telephone number or form endpoint is given yet.
 sections:
   - { id: intro, type: statement }
   - { id: address, type: facts }
@@ -18,13 +18,13 @@ translations:
   de-DE:
     status: published
     title: Kontakt
-    summary: So erreichen Sie {{company}} heute, per Post oder öffentlich auf GitHub.
+    summary: So erreichen Sie {{company}} heute, per E-Mail, per Post oder öffentlich auf GitHub.
     texts:
       intro:
         title: So erreichen Sie uns
-        lead: Eine E-Mail-Adresse und eine Telefonnummer haben wir noch nicht veröffentlicht.
+        lead: "Schreiben Sie uns eine E-Mail an {{email}}."
         md: |
-          Bis dahin erreichen Sie uns per Post unter der Anschrift unten. Fragen zu dieser Website und zu unseren Produkten stellen Sie öffentlich auf GitHub.
+          Sie erreichen uns auch per Post unter der Anschrift unten. Eine Telefonnummer haben wir noch nicht veröffentlicht. Fragen zu dieser Website und zu unseren Produkten können Sie auch öffentlich auf GitHub stellen.
 
           Eine Sicherheitslücke melden Sie bitte vertraulich über GitHub. Nur wir sehen diese Meldung.
       address:
@@ -54,13 +54,13 @@ translations:
   en-GB:
     status: published
     title: Contact
-    summary: How to reach {{company}} today, by post or in public on GitHub.
+    summary: How to reach {{company}} today, by e-mail, by post or in public on GitHub.
     texts:
       intro:
         title: How to reach us
-        lead: We have not published an e-mail address or a telephone number yet.
+        lead: "Write us an e-mail at {{email}}."
         md: |
-          Until then you can reach us by post at the address below. Questions about this website and our products can be asked in public on GitHub.
+          You can also reach us by post at the address below. We have not published a telephone number yet. Questions about this website and our products can also be asked in public on GitHub.
 
           Please report a security vulnerability in confidence through GitHub. Only we can see the report.
       address:
@@ -90,13 +90,13 @@ translations:
   tr-TR:
     status: published
     title: İletişim
-    summary: "{{company}} şirketine bugün posta ile ya da GitHub'da açık olarak ulaşabilirsiniz."
+    summary: "{{company}} şirketine bugün e-posta, posta ya da GitHub ile ulaşabilirsiniz."
     texts:
       intro:
         title: Bize nasıl ulaşırsınız?
-        lead: E-posta adresimizi ve telefon numaramızı henüz yayımlamadık.
+        lead: "Bize {{email}} adresine e-posta yazabilirsiniz."
         md: |
-          O zamana kadar bize aşağıdaki adrese posta ile ulaşabilirsiniz. Bu site ve ürünlerimiz hakkındaki soruları GitHub'da açık olarak sorabilirsiniz.
+          Bize aşağıdaki adresten posta ile de ulaşabilirsiniz. Telefon numaramızı henüz yayımlamadık. Bu site ve ürünlerimiz hakkındaki soruları GitHub'da açık olarak da sorabilirsiniz.
 
           Bir güvenlik açığı bulursanız açığı GitHub üzerinden gizli olarak bildirin. Bildirimi yalnız biz görürüz.
       address:

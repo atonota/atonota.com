@@ -89,13 +89,14 @@ test.describe('menu disclosure at 320', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(toggle).toHaveAttribute('aria-controls', 'site-nav');
     await expect(nav).toBeHidden();
-    // The primary action stays visible without opening the menu.
-    await expect(page.locator('.header-cta')).toBeVisible();
+    // The header is one row: the primary action waits in the menu (tests/phone-header.spec.ts).
+    await expect(page.locator('.header-cta')).toBeHidden();
 
     await toggle.focus();
     await page.keyboard.press('Enter');
     expect(await toggle.getAttribute('aria-expanded')).toBe('true');
     await expect(nav).toBeVisible();
+    await expect(page.locator('.header-cta')).toBeVisible();
 
     // Submenus are expandable lists inside the menu.
     const group = nav.locator('.nav-group-btn').first();

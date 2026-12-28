@@ -3,6 +3,7 @@
 // `texts` map in the page locale: texts[section.id] for the section, texts[item.id] for each item.
 // Section types and their fields are described in ICERIK.md (section "Bölüm türleri").
 import Icon from './Icon.astro';
+import MailLink from './MailLink.astro';
 import Photo from './Photo.astro';
 import PhotoBand from './PhotoBand.astro';
 import Form from './Form.astro';
@@ -24,6 +25,8 @@ const text = (id: string) => tr.texts?.[id] ?? {};
 const sections = (record.sections ?? []).filter(
   (s: any) => s.type !== 'collection' || collectionRecords(ctx.records, s.source, ctx.locale, { kinds: s.kinds }).length > 0,
 );
+// The company's e-mail address in a sentence becomes a link: the parts of the sentence around it.
+const withMail = (value: string): string[] => (company.contact_channels.email ? value.split(company.contact_channels.email) : [value]);
 const stat = (item: any) => formatStat(ctx.locale, item);
 const today = site.asOf;
 const monthShort = (iso: string) => new Intl.DateTimeFormat(ctx.locale, { month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
@@ -86,7 +89,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
           <div class="wrap statement">
             <h2 id={hid} class="statement-title">{head.title}</h2>
             <div class="statement-body">
-              {head.lead && <p class="statement-lead">{head.lead}</p>}
+              {head.lead && <p class="statement-lead">{withMail(head.lead).map((part, i) => <>{i > 0 && <MailLink inline />}{part}</>)}</p>}
               {head.html && <div class="prose" set:html={ctx.html(head.html, where)} />}
             </div>
           </div>

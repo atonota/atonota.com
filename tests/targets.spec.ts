@@ -8,6 +8,25 @@ async function smallTargets(page: Page, min: number) {
   return rows.filter((r) => r.w < min - 0.5 || r.h < min - 0.5).map((r) => `${r.name} ${r.w.toFixed(0)}x${r.h.toFixed(0)}`);
 }
 
+/**
+ * The open menu lies over the page, so a page control behind it cannot be hit. Such pairs are left out,
+ * but only when the menu really is on top at the place where the two boxes meet.
+ */
+async function overlapsOutsideOpenMenu(page: Page) {
+  const covered = await page.evaluate(() => {
+    const menu = document.querySelector('#site-nav[data-open]')?.getBoundingClientRect();
+    if (!menu) return [];
+    return Array.from(document.querySelectorAll<HTMLElement>('main a[href], main button, main summary')).filter((el) => {
+      const r = el.getBoundingClientRect();
+      const [left, right, top, bottom] = [Math.max(r.left, menu.left), Math.min(r.right, menu.right), Math.max(r.top, menu.top), Math.min(r.bottom, menu.bottom)];
+      if (right - left <= 1 || bottom - top <= 1) return false;
+      return !!document.elementFromPoint((left + right) / 2, (top + bottom) / 2)?.closest('#site-nav');
+    }).map((el) => `${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`);
+  });
+  const inMenu = await page.locator('#site-nav').evaluateAll((navs) => navs.flatMap((nav) => Array.from(nav.querySelectorAll('a[href], button')).map((el) => `${el.tagName.toLowerCase()} "${(el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`)));
+  return (await overlappingControls(page)).filter((pair) => !covered.some((c) => inMenu.some((m) => pair === `${m} / ${c}`)));
+}
+
 async function openMenuIfPresent(page: Page) {
   const toggle = page.locator('.nav-toggle');
   if (await toggle.isVisible()) {
@@ -21,9 +40,11 @@ for (const path of PAGES) {
     for (const width of [320, 1366]) {
       await page.setViewportSize({ width, height: 900 });
       await open(page, path);
+      expect(await smallTargets(page, 44), `small targets at ${width}, menu closed`).toEqual([]);
+      expect(await overlappingControls(page), `overlapping controls at ${width}, menu closed`).toEqual([]);
       await openMenuIfPresent(page);
       expect(await smallTargets(page, 44), `small targets at ${width}`).toEqual([]);
-      expect(await overlappingControls(page), `overlapping controls at ${width}`).toEqual([]);
+      expect(await overlapsOutsideOpenMenu(page), `overlapping controls at ${width}`).toEqual([]);
     }
   });
 }
@@ -34,9 +55,10 @@ test('touch profile: every standalone control is at least 48px @touch', async ({
   const problems: string[] = [];
   for (const path of SAMPLE_PAGES) {
     await open(page, path);
+    for (const pair of await overlappingControls(page)) problems.push(`${label(path)} menu closed: overlap ${pair}`);
     await openMenuIfPresent(page);
     for (const row of await smallTargets(page, 48)) problems.push(`${label(path)} ${row}`);
-    for (const pair of await overlappingControls(page)) problems.push(`${label(path)} overlap ${pair}`);
+    for (const pair of await overlapsOutsideOpenMenu(page)) problems.push(`${label(path)} overlap ${pair}`);
   }
   expect(problems).toEqual([]);
 });

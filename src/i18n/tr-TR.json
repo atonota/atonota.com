@@ -97,7 +97,7 @@
     "links": "Siteler ve kaynak kodu",
     "news": "{name} ile ilgili haberler",
     "ctaTitle": "{name} hakkında sorunuz mu var?",
-    "ctaText": "İletişim sayfasında adresimiz ve GitHub'daki açık kanallar yazılıdır.",
+    "ctaText": "İletişim sayfasında e-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar yazılıdır.",
     "ctaButton": "İletişim sayfasına gidin"
   },
   "report": {

@@ -147,7 +147,7 @@ translations:
       contact:
         title: Kontakt
         md: |
-          Verantwortlich ist {{company}}, {{address}}. Fragen zu Cookies und Einwilligungen richten Sie bitte per Post an diese Anschrift.
+          Verantwortlich ist {{company}}, {{address}}. Fragen zu Cookies und Einwilligungen richten Sie bitte an [{{email}}](mailto:{{email}}) oder per Post an diese Anschrift.
       changes:
         title: Änderungen dieser Richtlinie
         md: |
@@ -278,7 +278,7 @@ translations:
       contact:
         title: Contact
         md: |
-          The controller is {{company}}, {{address}}. Please send questions about cookies and consent by post to this address.
+          The controller is {{company}}, {{address}}. Please send questions about cookies and consent to [{{email}}](mailto:{{email}}) or by post to this address.
       changes:
         title: Changes to this policy
         md: |
@@ -409,7 +409,7 @@ translations:
       contact:
         title: İletişim
         md: |
-          Veri sorumlusu {{company}} şirketidir. Adresimiz şudur: {{address}}. Çerezler ve onaylarla ilgili sorularınızı bu adrese posta ile gönderebilirsiniz.
+          Veri sorumlusu {{company}} şirketidir. Adresimiz şudur: {{address}}. Çerezler ve onaylarla ilgili sorularınızı [{{email}}](mailto:{{email}}) adresine ya da bu adrese posta ile gönderebilirsiniz.
       changes:
         title: Bu politikadaki değişiklikler
         md: |

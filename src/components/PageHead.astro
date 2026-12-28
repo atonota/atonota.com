@@ -1,6 +1,7 @@
 ---
 // Page head: breadcrumb, optional kicker, title and lead, then a wide photo band.
-// The head photo is the page's one priority image. Detail views add facts and actions in the slot.
+// The head photo is the page's one priority image. Detail views add facts and actions in the slot; the
+// slot "first" stands right under the title (the e-mail address of the contact page).
 import Breadcrumbs from './Breadcrumbs.astro';
 import Photo from './Photo.astro';
 interface Props {
@@ -20,6 +21,7 @@ const { ctx, title, lead, eyebrow, trail, image, where = 'page head', titleLang 
     {trail && trail.length > 1 && <Breadcrumbs ctx={ctx} trail={trail} />}
     {eyebrow && <p class="kicker">{eyebrow}</p>}
     <h1 id="page-title" lang={titleLang}>{title}</h1>
+    <slot name="first" />
     {lead && <p class="lead">{lead}</p>}
     <slot />
   </div>

@@ -25,7 +25,7 @@ translations:
         text: Der Code beider Produkte steht unter der MIT-Lizenz.
       cta:
         title: Fragen zu den Produkten?
-        text: Auf der Kontaktseite finden Sie unsere Anschrift und die öffentlichen Kanäle auf GitHub.
+        text: Auf der Kontaktseite finden Sie unsere E-Mail-Adresse, unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
         button: Kontakt aufnehmen
   en-GB:
     status: published
@@ -44,7 +44,7 @@ translations:
         text: The code of both products is licensed under the MIT licence.
       cta:
         title: Questions about the products?
-        text: The contact page gives our address and the public channels on GitHub.
+        text: The contact page gives our e-mail address, our postal address and the public channels on GitHub.
         button: Get in touch
   tr-TR:
     status: published
@@ -63,5 +63,5 @@ translations:
         text: İki ürünün kodu da MIT lisanslıdır.
       cta:
         title: Ürünler hakkında sorunuz mu var?
-        text: İletişim sayfasında adresimiz ve GitHub'daki açık kanallar yazılıdır.
+        text: İletişim sayfasında e-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar yazılıdır.
         button: Bize ulaşın

@@ -142,7 +142,8 @@ test('Enter held down on the footer button opens the banner and decides nothing;
 });
 
 test('a new press after a pause opens the banner again, by keyboard and by mouse', async ({ page }) => {
-  await start(page, 'first visit', false, 'reject');
+  // Opened from the footer: only then the decision gives the focus back to the footer button.
+  await start(page, 'footer', false, 'reject');
   await action(page, 'reject').focus();
   await page.keyboard.press('Enter');
   await expect(opener(page)).toBeFocused();
