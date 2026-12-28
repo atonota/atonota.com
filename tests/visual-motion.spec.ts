@@ -99,6 +99,7 @@ test('the keyboard focus bar stays visible throughout a Space press',async({page
   await expect(next).toBeFocused();
   const bar=()=>next.evaluate(el=>getComputedStyle(el).boxShadow);
   const marker=await bar();
+  await expect(next).toHaveCSS('transition-property','none');
   expect(marker).toContain('0px -3px 0px 0px inset');
   const bounds=await next.boundingBox();
   await page.keyboard.down('Space');
