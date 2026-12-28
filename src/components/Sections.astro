@@ -94,8 +94,8 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       if (s.variant === 'product-index' && ctx.page('product_vision')) {
         return (
           <>
-            {record.id === 'home' && <HoldingOverview ctx={ctx} head={text('holding')} />}
             {record.id === 'home' && <CompanyLab lang={ctx.locale.slice(0, 2)} path="" ctx={ctx} record={record} />}
+            {record.id === 'home' && <HoldingOverview ctx={ctx} head={text('holding')} />}
             <ProductIndex ctx={ctx} head={head} headingId={hid} />
           </>
         );

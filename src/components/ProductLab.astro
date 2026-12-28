@@ -20,7 +20,9 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
     <div class="wrap">
       <div class="lab-heading">
         <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')} · {tr.title}</h2>
-        <span>{t('Örnek verilerle çalışır. Kayıt yapılmaz.','Uses sample data. Nothing is saved.','Mit Beispieldaten. Es wird nichts gespeichert.')}</span>
+        <span>{editable
+          ? t('Örnek metni düzenleyin. Önizleme salt okunur. Değişiklikler kaydedilmez.', 'Edit the sample text. The preview is read-only. Changes are not saved.', 'Bearbeiten Sie den Beispieltext. Die Vorschau ist schreibgeschützt. Änderungen werden nicht gespeichert.')
+          : t('Örnek seçin. Kayıtlar salt okunur. Seçiminiz kaydedilmez.', 'Choose an example. Records are read-only. Your selection is not saved.', 'Wählen Sie ein Beispiel. Die Daten sind schreibgeschützt. Ihre Auswahl wird nicht gespeichert.')}</span>
       </div>
       <product-lab data-layout={example.layout} data-empty={empty} data-reset={t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')}>
         <div class="lab-tools">
@@ -108,49 +110,49 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
   if (!customElements.get('product-lab')) customElements.define('product-lab',ProductLab)
 </script>
 <style>
-  [data-product-lab] { overflow-wrap:anywhere; }
-  .lab-heading,.lab-controls,.lab-tools {display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
-  .lab-heading {justify-content:space-between;margin-bottom:1rem}
-  .lab-heading h2 {margin:0;font-size:clamp(1.35rem,3vw,2rem)}
+  [data-product-lab] { overflow-wrap:anywhere;font-family:var(--font-sans);font-size:var(--fs-body); }
+  .lab-heading,.lab-controls,.lab-tools {display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+  .lab-heading {justify-content:space-between;margin-bottom:var(--sp-4)}
+  .lab-heading h2 {margin:0;font-size:var(--fs-text)}
   .lab-heading span,dt {color:var(--c-ink-2)}
-  product-lab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1rem,3vw,2rem);align-items:center;color:var(--c-ink);padding-block:1rem}
+  product-lab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(var(--sp-4),3vw,var(--sp-6));align-items:center;color:var(--c-ink);padding-block:var(--sp-4)}
   .lab-tools {align-content:center;flex-direction:column;align-items:stretch}
-  .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:44px;font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
-  .lab-tools button,.lab-tools input[type=text] {border:1px solid var(--c-line);background:var(--c-bg);padding:.55rem .9rem;border-radius:.5rem}
+  .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
+  .lab-tools button,.lab-tools input[type=text] {border:var(--line-w) solid var(--c-line);background:var(--c-bg);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm)}
   .lab-tools button {cursor:pointer;white-space:normal;overflow-wrap:anywhere}
   .lab-tools input {display:block;width:100%;margin:0}
   .lab-tools button:hover {border-color:currentColor}
-  .lab-tools [aria-pressed=true] {background:var(--c-primary-ink);color:var(--c-bg);font-weight:600}
+  .lab-tools [aria-pressed=true] {--c-focus:currentColor;background:var(--c-primary-ink);color:var(--c-bg);font-weight:600}
   .lab-tools [data-reset-example] {align-self:flex-start;border:0;text-decoration:underline;text-underline-offset:.2em;color:var(--c-primary-ink)}
-  .lab-preview {min-width:0;background:var(--c-surface);border:1px solid var(--c-line);border-radius:1rem;padding:clamp(.75rem,2.4vw,2rem);font-variant-numeric:tabular-nums}
-  .lab-preview p {margin:1rem 0 0;color:var(--c-ink-2);font-size:.94rem;line-height:1.55}
+  .lab-preview {min-width:0;background:var(--c-surface);border:var(--line-w) solid var(--c-line);border-radius:var(--r-lg);padding:clamp(var(--r-md),2.4vw,var(--sp-6));font-variant-numeric:tabular-nums}
+  .lab-preview p {margin:var(--sp-4) 0 0;color:var(--c-ink-2);font-size:var(--fs-body)}
   .lab-frame[hidden] {display:none}
   dl,dd {margin:0}
-  dl {display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+  dl {display:grid;gap:var(--sp-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
   .lab-item {min-width:0}
-  dd {font-size:1.1rem;font-weight:600;margin-top:.25rem}
-  dt {font-size:.94rem}
-  meter {width:100%;height:1.25rem}
-  [data-layout=board] .lab-item,[data-layout=stock] .lab-item,[data-layout=calendar] .lab-item,.lab-strip span {padding:1rem;background:var(--c-bg);border-radius:.5rem}
-  [data-layout=calendar] dd {font-size:1.35rem}
-  [data-layout=board] dd {padding:.6rem;border:1px solid var(--c-line);border-radius:.5rem}
-  [data-layout=stock] dd {font-size:1.5rem}
-  [data-layout=drawing] svg {display:block;width:min(100%,16rem);margin:0 auto 1rem;color:var(--c-primary-ink)}
+  dd {font-size:var(--fs-text);font-weight:600;margin-top:var(--sp-1)}
+  dt {font-size:var(--fs-body)}
+  meter {width:100%;height:var(--sp-5)}
+  [data-layout=board] .lab-item,[data-layout=stock] .lab-item,[data-layout=calendar] .lab-item,.lab-strip span {padding:var(--sp-4);background:var(--c-bg);border-radius:var(--r-sm)}
+  [data-layout=calendar] dd {font-size:var(--fs-text)}
+  [data-layout=board] dd {padding:var(--sp-2);border:var(--line-w) solid var(--c-line);border-radius:var(--r-sm)}
+  [data-layout=stock] dd {font-size:var(--fs-text)}
+  [data-layout=drawing] svg {display:block;width:min(100%,16rem);margin:0 auto var(--sp-4);color:var(--c-primary-ink)}
   [data-layout=ledger] dl,[data-layout=rank] dl,[data-layout=receipt] dl,[data-layout=chat] dl,[data-layout=paper] dl,[data-layout=mail] dl {grid-template-columns:minmax(0,1fr)}
-  :is([data-layout=rank],[data-layout=ledger],[data-layout=receipt],[data-layout=mail]) .lab-item {display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;justify-content:space-between}
-  [data-layout=receipt] dl {margin:auto;max-width:24rem;font-family:monospace;background:var(--c-bg);padding:1rem}
-  [data-layout=receipt] .lab-item:last-child {border-block-start:1px dashed var(--c-line);padding-block-start:.5rem}
-  :is([data-layout=ledger],[data-layout=match],[data-layout=diff]) .lab-item:last-child dd {color:var(--c-primary-ink);font-size:1.5rem}
+  :is([data-layout=rank],[data-layout=ledger],[data-layout=receipt],[data-layout=mail]) .lab-item {display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:baseline;justify-content:space-between}
+  [data-layout=receipt] dl {margin:auto;max-width:24rem;background:var(--c-bg);padding:var(--sp-4)}
+  [data-layout=receipt] .lab-item:last-child {border-block-start:var(--line-w) dashed var(--c-line);padding-block-start:var(--sp-2)}
+  :is([data-layout=ledger],[data-layout=match],[data-layout=diff]) .lab-item:last-child dd {color:var(--c-primary-ink);font-size:var(--fs-text)}
   [data-layout=chat] .lab-item {max-width:85%;justify-self:start}
   [data-layout=chat] .lab-item:last-child {justify-self:end}
-  [data-layout=chat] dd {background:var(--c-bg);padding:.65rem 1rem;border-radius:.75rem .75rem .75rem 0}
-  [data-layout=chat] .lab-item:last-child dd {background:var(--c-primary-ink);color:var(--c-bg);border-radius:.75rem .75rem 0 .75rem}
+  [data-layout=chat] dd {background:var(--c-bg);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md) var(--r-md) var(--r-md) 0}
+  [data-layout=chat] .lab-item:last-child dd {background:var(--c-primary-ink);color:var(--c-bg);border-radius:var(--r-md) var(--r-md) 0 var(--r-md)}
   [data-layout=diff] .lab-item:first-child dd {text-decoration:line-through}
-  [data-layout=paper] .lab-item:first-child dd {font:600 1.8rem/1.2 Georgia,serif;max-width:8ch}
-  [data-layout=poster] .lab-item:last-child {grid-column:1/-1;background:var(--c-bg);padding:1rem;display:grid;place-content:center;text-align:center;max-width:100%;width:14rem;margin:auto;aspect-ratio:1}
+  [data-layout=paper] .lab-item:first-child dd {font-size:var(--fs-text);max-width:8ch}
+  [data-layout=poster] .lab-item:last-child {grid-column:1/-1;background:var(--c-bg);padding:var(--sp-4);display:grid;place-content:center;text-align:center;max-width:100%;width:14rem;margin:auto;aspect-ratio:1}
   [data-layout=poster] [data-frame="1"] .lab-item:last-child {aspect-ratio:9/16}
-  [data-layout=poster] dd {font-size:1.4rem}
-  .lab-strip {display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+  [data-layout=poster] dd {font-size:var(--fs-text)}
+  .lab-strip {display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-4)}
   .lab-strip span {flex:auto;text-align:center}
   :is([data-layout=flow],[data-layout=links]) .lab-item:not(:last-child) dd::after {content:" →";color:var(--c-primary-ink)}
   :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) {grid-template-columns:minmax(0,1fr)}
@@ -158,8 +160,8 @@ const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
   [data-layout=calendar] input[type=range] {max-width:16rem}
   @media(max-width:48rem) {
     product-lab {grid-template-columns:minmax(0,1fr)}
-    .lab-tools {gap:.5rem}
-    .lab-controls {gap:.5rem}
-    .lab-preview {padding:1rem}
+    .lab-tools {gap:var(--sp-2)}
+    .lab-controls {gap:var(--sp-2)}
+    .lab-preview {padding:var(--sp-4)}
   }
 </style>

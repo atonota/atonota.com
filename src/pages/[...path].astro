@@ -62,7 +62,7 @@ const trail =
 ) : (
 <Base
   ctx={ctx}
-  title={tr.title}
+  title={route.id.startsWith('industry_') ? tr.title + ' · ' + ctx.tr(ctx.records.pages.find((page: any) => page.id === 'sectors')).title : tr.title}
   description={tr.summary}
   alternates={alternates}
   versions={versions}

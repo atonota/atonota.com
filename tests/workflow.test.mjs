@@ -113,7 +113,7 @@ test('the build targets the AtonotA domain at its root', () => {
   assert.doesNotMatch(readFileSync('.github/workflows/deploy.yml', 'utf8'), /corecore\.dev|idpass\.dev/, 'no sister-site address in the workflow');
 });
 
-test('the deploy job needs only the build job; the tests run in their own job after the build', () => {
+test('the deploy job needs only the build job; the main branch tests require successful publication', () => {
   assert.deepEqual([workflow.jobs.deploy.needs].flat(), ['build']);
   const testJobs = Object.entries(workflow.jobs).filter(([, job]) => (job.steps ?? []).some((s) => /playwright test/.test(String(s.run ?? ''))));
   assert.ok(testJobs.length >= 1, 'a Playwright job exists');
@@ -123,7 +123,10 @@ test('the deploy job needs only the build job; the tests run in their own job af
     assert.ok(!(job.steps ?? []).some((s) => String(s.uses ?? '').startsWith('actions/deploy-pages@')), `${name} does not deploy`);
   }
   assert.ok(!(workflow.jobs.build.steps ?? []).some((s) => /playwright test/.test(String(s.run ?? ''))), 'the build job runs no browser tests');
-  assert.deepEqual([workflow.jobs.test.needs].flat(), ['build']);
+  for (const name of ['test', 'scripts', 'pseudo']) {
+    assert.deepEqual(workflow.jobs[name].needs, ['build', 'deploy']);
+    assert.match(workflow.jobs[name].if, /needs\.deploy\.result == 'success'/);
+  }
 });
 
 test('every action is pinned to a full commit SHA with a version comment', () => {

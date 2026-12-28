@@ -34,8 +34,16 @@ const locale = ctx.locale as keyof (typeof groups)[number]['title'];
       ))}
     </ol>
     <div class="actions">
-      {ctx.page('product_status') && <a class="more" href={ctx.page('product_status')}>{head.status}<Icon name="arrow" /></a>}
-      {ctx.page('cases') && <a class="more" href={ctx.page('cases')}>{head.cases}<Icon name="arrow" /></a>}
+      {ctx.page('product_status') && <a class="more" href={ctx.page('product_status')}><span>{head.status}</span><Icon name="arrow" /></a>}
+      {ctx.page('cases') && <a class="more" href={ctx.page('cases')}><span>{head.cases}</span><Icon name="arrow" /></a>}
     </div>
   </div>
 </section>
+<style>
+  .actions .more,
+  .actions .more > span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+</style>

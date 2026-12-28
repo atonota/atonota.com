@@ -37,7 +37,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Welldone Izere (https://unsplash.com/@izere_visuals)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/approach.yaml` (sayfa görseli ve kart görseli), `src/content/pages/vision.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/approach.yaml` (sayfa görseli ve kart görseli), `src/content/pages/home.yaml` (bölüm görseli, intro/investment), `src/content/pages/vision.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 4. head-portfolio
@@ -47,7 +47,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: CoWomen (https://unsplash.com/@cowomen)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/portfolio.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/home.yaml` (bölüm görseli, intro/products), `src/content/pages/portfolio.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 5. head-value-creation
@@ -57,7 +57,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/research.yaml` (sayfa görseli ve kart görseli), `src/content/pages/value_creation.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/cases.yaml` (sayfa görseli ve kart görseli), `src/content/pages/home.yaml` (bölüm görseli, intro/research), `src/content/pages/research.yaml` (sayfa görseli ve kart görseli), `src/content/pages/value_creation.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 6. head-leadership
@@ -67,7 +67,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Centre for Ageing Better (https://unsplash.com/@ageing_better)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/governance.yaml` (bölüm görseli, more/card-leadership), `src/content/pages/leadership.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/governance.yaml` (bölüm görseli, more/card-leadership), `src/content/pages/group.yaml` (sayfa görseli ve kart görseli), `src/content/pages/leadership.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 7. head-governance
@@ -77,7 +77,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Benjamin Child (https://unsplash.com/@bchild311)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/governance.yaml` (sayfa görseli ve kart görseli), `src/content/pages/leadership.yaml` (bölüm görseli, more/card-governance), `src/content/pages/responsibility.yaml` (bölüm görseli, more/card-governance)
+- Kullanıldığı yerler: `src/content/pages/governance.yaml` (sayfa görseli ve kart görseli), `src/content/pages/leadership.yaml` (bölüm görseli, more/card-governance), `src/content/pages/responsibility.yaml` (bölüm görseli, more/card-governance), `src/content/pages/stewardship.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 8. head-responsibility
@@ -97,7 +97,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Sebastian Schuster (https://unsplash.com/@sschusterphotoart)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/investors.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/capital.yaml` (sayfa görseli ve kart görseli), `src/content/pages/diligence.yaml` (sayfa görseli ve kart görseli), `src/content/pages/founder_faq.yaml` (sayfa görseli ve kart görseli), `src/content/pages/founder_library.yaml` (sayfa görseli ve kart görseli), `src/content/pages/investors.yaml` (sayfa görseli ve kart görseli), `src/content/pages/metrics.yaml` (sayfa görseli ve kart görseli), `src/content/pages/pilot.yaml` (sayfa görseli ve kart görseli), `src/content/pages/pitch.yaml` (sayfa görseli ve kart görseli), `src/content/pages/validation.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 10. head-reports
@@ -147,7 +147,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Akshay Chauhan (https://unsplash.com/@akshayspaceship)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/news.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/developments.yaml` (sayfa görseli ve kart görseli), `src/content/pages/news.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 15. head-careers
@@ -157,7 +157,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/careers.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/careers.yaml` (sayfa görseli ve kart görseli), `src/content/pages/work.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 16. head-partners
@@ -167,7 +167,7 @@ Hazır bir kişi fotoğrafındaki kişi sitedeki adın sahibi değildir.
 - Fotoğrafçı: Vitaly Gariev (https://unsplash.com/@silverkblack)
 - Lisans: Unsplash Lisansı (https://unsplash.com/license)
 - İndirme tarihi: 1 Aralık 2026 Salı
-- Kullanıldığı yerler: `src/content/pages/partners.yaml` (sayfa görseli ve kart görseli)
+- Kullanıldığı yerler: `src/content/pages/ecosystem.yaml` (sayfa görseli ve kart görseli), `src/content/pages/partners.yaml` (sayfa görseli ve kart görseli)
 - Durum: örnek içerik (`demo: true`)
 
 ## 17. head-contact

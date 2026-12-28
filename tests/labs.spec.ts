@@ -28,7 +28,7 @@ test('homepage paths',async ({page})=>{
   await expect(page.locator('[data-company-lab]')).toBeVisible();
 });
 test('public design plan and downloadable edition',async ({page})=>{
-  await page.goto('plan/');
+  await page.goto('plan/index.html');
   await expect(page.locator('#list a')).toHaveCount(118);
   await page.locator('#query').fill('CRM');
   await expect(page.locator('#list a').filter({hasText:/CRM/i}).first()).toContainText(/CRM/i);
