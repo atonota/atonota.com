@@ -28,6 +28,21 @@ export const PAGE_REGISTRY = {
   media: { 'de-DE': ['Presse und Marke', '/medienzentrum'], 'en-GB': ['Press and brand', '/media-centre'], 'tr-TR': ['Basın ve marka', '/basin-ve-marka'] },
   founders: { 'de-DE': ['Für Gründer', '/gruendung'], 'en-GB': ['For founders', '/founders'], 'tr-TR': ['Girişim başvurusu', '/girisim-basvurusu'] },
   product_status: { 'de-DE': ['Produktstatus', '/produktstatus'], 'en-GB': ['Product status', '/product-status'], 'tr-TR': ['Ürün durumu', '/urun-durumu'] },
+  founder_library: { 'de-DE': ['Gründerleitfäden', '/gruenderleitfaeden'], 'en-GB': ['Founder guides', '/founder-guides'], 'tr-TR': ['Kurucu rehberleri', '/kurucu-rehberleri'] },
+  pitch: { 'de-DE': ['Präsentation', '/gruenderleitfaeden/praesentation'], 'en-GB': ['Pitch deck', '/founder-guides/pitch-deck'], 'tr-TR': ['Yatırım sunumu', '/kurucu-rehberleri/yatirim-sunumu'] },
+  pilot: { 'de-DE': ['Pilotprojekt', '/gruenderleitfaeden/pilotprojekt'], 'en-GB': ['Pilot project', '/founder-guides/pilot-project'], 'tr-TR': ['Pilot proje', '/kurucu-rehberleri/pilot-proje'] },
+  diligence: { 'de-DE': ['Unterlagen', '/gruenderleitfaeden/unterlagen'], 'en-GB': ['Information pack', '/founder-guides/information-pack'], 'tr-TR': ['Bilgi dosyası', '/kurucu-rehberleri/bilgi-dosyasi'] },
+  validation: { 'de-DE': ['Kundengespräche', '/gruenderleitfaeden/kundengespraeche'], 'en-GB': ['Customer interviews', '/founder-guides/customer-interviews'], 'tr-TR': ['Müşteri görüşmeleri', '/kurucu-rehberleri/musteri-gorusmeleri'] },
+  metrics: { 'de-DE': ['Kennzahlen', '/gruenderleitfaeden/kennzahlen'], 'en-GB': ['Early metrics', '/founder-guides/early-metrics'], 'tr-TR': ['Erken aşama ölçümleri', '/kurucu-rehberleri/erken-asama-olcumleri'] },
+  founder_faq: { 'de-DE': ['Häufige Fragen', '/gruenderleitfaeden/fragen'], 'en-GB': ['Founder FAQ', '/founder-guides/faq'], 'tr-TR': ['Kurucu soruları', '/kurucu-rehberleri/sorular'] },
+  industry_health: { 'de-DE': ['Gesundheit', '/branchen/gesundheit'], 'en-GB': ['Health', '/industries/health'], 'tr-TR': ['Sağlık', '/sektorler/saglik'] },
+  industry_education: { 'de-DE': ['Bildung', '/branchen/bildung'], 'en-GB': ['Education', '/industries/education'], 'tr-TR': ['Eğitim', '/sektorler/egitim'] },
+  industry_property: { 'de-DE': ['Immobilien', '/branchen/immobilien'], 'en-GB': ['Real estate', '/industries/real-estate'], 'tr-TR': ['Gayrimenkul', '/sektorler/gayrimenkul'] },
+  industry_construction: { 'de-DE': ['Bauwesen', '/branchen/bauwesen'], 'en-GB': ['Construction', '/industries/construction'], 'tr-TR': ['İnşaat', '/sektorler/insaat'] },
+  industry_nonprofit: { 'de-DE': ['Gemeinnützige Organisationen', '/branchen/gemeinnuetzig'], 'en-GB': ['Non-profits', '/industries/non-profits'], 'tr-TR': ['Sivil toplum', '/sektorler/sivil-toplum'] },
+  industry_retail: { 'de-DE': ['Einzelhandel', '/branchen/einzelhandel'], 'en-GB': ['Retail', '/industries/retail'], 'tr-TR': ['Perakende', '/sektorler/perakende'] },
+  industry_manufacturing: { 'de-DE': ['Fertigung', '/branchen/fertigung'], 'en-GB': ['Manufacturing', '/industries/manufacturing'], 'tr-TR': ['Üretim', '/sektorler/uretim'] },
+  industry_logistics: { 'de-DE': ['Logistik', '/branchen/logistik'], 'en-GB': ['Logistics', '/industries/logistics'], 'tr-TR': ['Lojistik', '/sektorler/lojistik'] },
   about: { 'de-DE': ['Über uns', '/ueber-uns'], 'en-GB': ['About us', '/about'], 'tr-TR': ['Hakkımızda', '/hakkimizda'] },
   vision: { 'de-DE': ['Unsere Vision', '/vision'], 'en-GB': ['Our vision', '/vision'], 'tr-TR': ['Vizyonumuz', '/vizyonumuz'] },
   research: { 'de-DE': ['Forschung', '/forschung'], 'en-GB': ['R&D', '/research'], 'tr-TR': ['Ar-Ge', '/ar-ge'] },
@@ -72,6 +87,20 @@ export const DETAIL_TEMPLATES = {
 
 /** Parent page of each registry page (for breadcrumbs); missing means the home page. */
 export const PAGE_PARENT = {
+  pitch: 'founder_library',
+  pilot: 'founder_library',
+  diligence: 'founder_library',
+  validation: 'founder_library',
+  metrics: 'founder_library',
+  founder_faq: 'founder_library',
+  industry_health: 'sectors',
+  industry_education: 'sectors',
+  industry_property: 'sectors',
+  industry_construction: 'sectors',
+  industry_nonprofit: 'sectors',
+  industry_retail: 'sectors',
+  industry_manufacturing: 'sectors',
+  industry_logistics: 'sectors',
   leadership: 'about',
   governance: 'about',
   reports: 'investors',
@@ -85,7 +114,7 @@ export const HEADER_NAV = [
   { id: 'about_menu', type: 'dropdown', label: 'nav.about', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'leadership', 'governance', 'responsibility', 'careers'] },
   { id: 'products_menu', type: 'dropdown', label: 'nav.products', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'cases'] },
   { id: 'technology_menu', type: 'dropdown', label: 'footer.technology', pages: ['research', 'open_source', 'trust'] },
-  { id: 'investors_menu', type: 'dropdown', label: 'footer.investment', pages: ['approach', 'founders', 'partners', 'capital', 'investors', 'value_creation', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'investors_menu', type: 'dropdown', label: 'footer.investment', pages: ['approach', 'founder_library', 'founders', 'partners', 'capital', 'investors', 'value_creation', 'reports', 'calendar', 'shareholders', 'presentations'] },
   { id: 'media_menu', type: 'dropdown', label: 'nav.media', pages: ['media', 'developments', 'news'] },
 ];
 export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', intent: 'general' };
@@ -94,15 +123,15 @@ export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', int
 export const FOOTER_COLUMNS = [
   { label: 'footer.holding', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'media', 'developments', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
   { label: 'footer.technology', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'cases', 'research', 'open_source', 'trust'] },
-  { label: 'footer.investment', pages: ['approach', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { label: 'footer.investment', pages: ['approach', 'founder_library', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
 ];
 export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'];
 
 /** Sitemap page groups (human sitemap): heading key -> page ids. Detail records follow their parent. */
 export const SITEMAP_GROUPS = [
   { id: 'holding', pages: ['home', 'group', 'about', 'vision', 'stewardship', 'work', 'leadership', 'governance', 'responsibility'] },
-  { id: 'portfolio', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'cases', 'research', 'open_source', 'trust'] },
-  { id: 'investors', pages: ['approach', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'portfolio', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'industry_health', 'industry_education', 'industry_property', 'industry_construction', 'industry_nonprofit', 'industry_retail', 'industry_manufacturing', 'industry_logistics', 'cases', 'research', 'open_source', 'trust'] },
+  { id: 'investors', pages: ['approach', 'founder_library', 'pitch', 'pilot', 'diligence', 'validation', 'metrics', 'founder_faq', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
   { id: 'press', pages: ['media', 'developments', 'news', 'careers', 'contact'] },
   { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },
 ];

@@ -1,0 +1,88 @@
+id: founder_library
+type: page
+owner: company
+image: head-investors
+sections:
+  - id: method
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: template
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Kurucu rehberleri"
+    summary: "İlk müşteri görüşmesinden yatırım sunumuna kadar altı rehberden ihtiyacınıza uygun olanı seçin."
+    texts:
+      method:
+        title: "Müşteriyi tanıyın"
+        md: |
+          [Müşteri görüşmesinde](/~page/validation) en son yaşanan sorunu sorun. Örneğin bir depoda son sayım hatasının nasıl bulunduğunu öğrenin.
+
+          Çözümünüzü tek depoda denemek için [pilot proje planını](/~page/pilot) kullanın.
+      example:
+        title: "Sonuçları anlatın"
+        md: |
+          [Erken aşama ölçümleriyle](/~page/metrics) kaç ekibin ürünü tekrar kullandığını hesaplayın.
+
+          Bulgularınızı [yatırım sunumuna](/~page/pitch) ekleyin. Henüz ölçmediğiniz sonuçları ayrıca belirtin.
+      template:
+        title: "İlk mesajı hazırlayın"
+        md: |
+          [Tanışma dosyanızı](/~page/diligence) düzenleyin. Göndermeden önce [kurucu sorularına](/~page/founder_faq) göz atın.
+
+          Kısa taslak için boşlukları doldurun. “[Girişim] olarak [müşteri] için [sorunu] çözüyoruz. [Sonucu] gözlemledik. [Destek] arıyoruz.”
+
+          [Girişim başvurusunu hazırlayın](/~page/founders)
+  en-GB:
+    status: published
+    title: "Founder guides"
+    summary: "Choose from six practical guides covering customer interviews, product trials and your first investor pitch."
+    texts:
+      method:
+        title: "Get to know your customers"
+        md: |
+          In a [customer interview](/~page/validation), ask about the last time the problem occurred. For example, how did a warehouse team spot its last stock count error?
+
+          Use the [pilot plan](/~page/pilot) to try your solution in one warehouse.
+      example:
+        title: "Explain the results"
+        md: |
+          Use [early-stage metrics](/~page/metrics) to count the teams that came back.
+
+          Include the findings in your [investor pitch](/~page/pitch). Identify what you have yet to measure.
+      template:
+        title: "Draft your first message"
+        md: |
+          Prepare a [briefing pack](/~page/diligence) and check the [founder questions](/~page/founder_faq) before sending.
+
+          Try this outline. “At [venture], we solve [problem] for [customer]. We observed [result]. We are looking for [support].”
+
+          [Prepare your application](/~page/founders)
+  de-DE:
+    status: published
+    title: "Leitfäden für Gründerinnen und Gründer"
+    summary: "Sechs Leitfäden helfen Ihnen vom ersten Kundengespräch bis zur Vorstellung Ihres Vorhabens bei Investoren."
+    texts:
+      method:
+        title: "Kunden verstehen"
+        md: |
+          Fragen Sie im [Kundengespräch](/~page/validation) nach dem letzten Vorfall. Wie hat ein Lagerteam beispielsweise den letzten Zählfehler entdeckt?
+
+          Nutzen Sie den [Pilotplan](/~page/pilot) für einen Versuch in einem Lager.
+      example:
+        title: "Ergebnisse erklären"
+        md: |
+          Berechnen Sie mit [Kennzahlen für die Frühphase](/~page/metrics), wie viele Teams zurückkehren.
+
+          Zeigen Sie die Ergebnisse in Ihrer [Präsentation für Investoren](/~page/pitch). Benennen Sie noch offene Fragen.
+      template:
+        title: "Erste Nachricht schreiben"
+        md: |
+          Erstellen Sie Ihre [Unterlagen zum Kennenlernen](/~page/diligence). Lesen Sie vor dem Versand die [häufigen Fragen](/~page/founder_faq).
+
+          Ein möglicher Einstieg lautet „Mit [Start-up] lösen wir [Problem] für [Kundengruppe]. Wir beobachteten [Ergebnis]. Wir suchen [Unterstützung].“
+
+          [Anfrage vorbereiten](/~page/founders)

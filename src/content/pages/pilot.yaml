@@ -1,0 +1,82 @@
+id: pilot
+type: page
+owner: company
+image: head-investors
+sections:
+  - id: method
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: template
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Pilot proje planı"
+    summary: "Pilot projede çözümünüzü küçük ölçekte deneyin. Kapsamı, süreyi ve devam kararını müşteriyle birlikte belirleyin."
+    texts:
+      method:
+        title: "Tek bir iş seçin"
+        md: |
+          İşi bugün nasıl yaptığınızı ölçün. Deneme boyunca aynı tür işleri karşılaştırın. Sonuçları kimin kaydedeceğini ve denemeyi kimin durdurabileceğini yazın.
+      example:
+        title: "Örnek deneme"
+        md: |
+          Bir depo ekibi sipariş başına ortalama 12 dakika harcıyor. İki hafta boyunca tek ürünlü siparişlerde yeni listeyi deniyor. Hedef, hata oranını artırmadan süreyi 9 dakikaya indirmek. Hatalar artarsa ekip eski listeye dönüyor.
+      template:
+        title: "Plan taslağı"
+        md: |
+          [Ekip], [süre] boyunca [işi] deneyecek. Başlangıç değeri [değer], hedef [hedef]. [Koşul] gerçekleşirse [sorumlu] denemeyi durduracak.
+
+          Süre sonunda [karar sahibi] sonuçları inceleyecek. Veri azsa hangi ek ölçüme ihtiyaç olduğunu yazın.
+
+          [Tüm kurucu rehberleri](/~page/founder_library)
+
+          [Girişim başvurusunu hazırlayın](/~page/founders)
+  en-GB:
+    status: published
+    title: "Pilot project plan"
+    summary: "Run a small trial with a customer. Agree on the scope, duration and criteria for continuing before you start."
+    texts:
+      method:
+        title: "Choose one task"
+        md: |
+          Measure how the team works today. Compare similar tasks during the trial. Name the people who will record results and who can stop the trial.
+      example:
+        title: "Example trial"
+        md: |
+          A warehouse team averages 12 minutes per order. It tries a new checklist on single-item orders for two weeks. The aim is nine minutes without a higher error rate. If errors increase, the team restores the previous checklist.
+      template:
+        title: "Plan outline"
+        md: |
+          [Team] will try [task] for [duration]. The starting value is [value]. The target is [target]. If [condition] occurs, [owner] will stop the trial.
+
+          [Decision maker] will review the results at the end. If evidence is limited, specify what else to measure.
+
+          [All founder guides](/~page/founder_library)
+
+          [Prepare your application](/~page/founders)
+  de-DE:
+    status: published
+    title: "Pilotprojekt planen"
+    summary: "Erproben Sie Ihre Lösung im kleinen Rahmen. Vereinbaren Sie mit dem Kunden Umfang, Dauer und Kriterien für die Fortsetzung."
+    texts:
+      method:
+        title: "Eine Aufgabe auswählen"
+        md: |
+          Messen Sie den bisherigen Ablauf. Vergleichen Sie im Versuch gleichartige Aufgaben. Legen Sie fest, wer Ergebnisse erfasst und wer den Versuch stoppen darf.
+      example:
+        title: "Beispiel aus dem Lager"
+        md: |
+          Ein Lagerteam braucht im Schnitt zwölf Minuten pro Bestellung. Zwei Wochen lang testet es eine neue Liste für Bestellungen mit einem Artikel. Das Ziel sind neun Minuten bei höchstens gleicher Fehlerquote. Steigt die Quote, nutzt das Team wieder die alte Liste.
+      template:
+        title: "Planvorlage"
+        md: |
+          [Team] erprobt [Aufgabe] für [Dauer]. Der Ausgangswert ist [Wert], das Ziel [Zielwert]. Bei [Bedingung] beendet [Person] den Versuch.
+
+          [Verantwortliche Person] prüft zum Schluss die Ergebnisse. Bei zu wenigen Daten halten Sie die fehlenden Messungen fest.
+
+          [Alle Gründungsleitfäden](/~page/founder_library)
+
+          [Anfrage vorbereiten](/~page/founders)

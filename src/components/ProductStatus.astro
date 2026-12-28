@@ -21,7 +21,7 @@ const counts = { all: active.length + planned, development: active.length, plann
   </fieldset>
   <section id="development" class="form-intro">
     <h2>{copy.development}</h2>
-    <p>{copy.checked} · <time datetime={status.checkedAt}>{ctx.date(status.checkedAt)}</time></p>
+    <p>{copy.checked} <time datetime={status.checkedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(status.checkedAt))}{locale === 'tr-TR' && ' günü'}</time></p>
     <div class="pair">
       {active.map(([id, product]) => (
         <article>

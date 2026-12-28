@@ -1,0 +1,82 @@
+id: pitch
+type: page
+owner: company
+image: head-investors
+sections:
+  - id: method
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: template
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Yatırım sunumu hazırlama"
+    summary: "Girişiminizi müşteri sorunuyla tanıtın. Ürününüzün nasıl çalıştığını gösterin ve aradığınız desteği somut bir hedefe bağlayın."
+    texts:
+      method:
+        title: "Sunumu üç bölüme ayırın"
+        md: |
+          Önce müşteriyi ve bugün kullandığı yöntemi anlatın. Ardından ürününüzle aynı işi gösterin. Son bölümde ekibinizin deneyimini ve bir sonraki hedefini açıklayın.
+      example:
+        title: "Örnek sunum"
+        md: |
+          “Servis ekipleri randevuları telefonla teyit ediyor. Aracımız müşteriye saat seçme bağlantısı gönderiyor. Denemede 30 müşteriden 18’i saat seçti. Şimdi iki yeni servisle çalışmak istiyoruz.”
+
+          Bu örnekte kaç telefon görüşmesinin önlendiği henüz bilinmiyor. Bunu ölçmek için arama kayıtlarını karşılaştırın.
+      template:
+        title: "Kısa sunum taslağı"
+        md: |
+          [Müşteri] bugün [işi] böyle yapıyor. [Ürün] ile [adım] değişiyor. [Dönem] içinde [sonucu] ölçtük. Ekibimiz [deneyime] sahip. [Hedef] için [destek] arıyoruz.
+
+          [Tüm kurucu rehberleri](/~page/founder_library)
+
+          [Girişim başvurusunu hazırlayın](/~page/founders)
+  en-GB:
+    status: published
+    title: "Preparing an investor pitch"
+    summary: "Introduce the customer problem, show your product in use and connect your request for support to a specific goal."
+    texts:
+      method:
+        title: "Use three sections"
+        md: |
+          Describe the customer and their current approach. Show the same task with your product. Close with the team’s experience and next goal.
+      example:
+        title: "Sample pitch"
+        md: |
+          “Service teams confirm appointments by phone. Our tool sends a link to choose a time. In a trial, 18 of 30 customers chose a slot. We want to work with two more service teams.”
+
+          The number of calls avoided is still unknown. Compare call logs to measure it.
+      template:
+        title: "Short pitch outline"
+        md: |
+          [Customer] currently handles [task] this way. [Product] changes [step]. We measured [result] during [period]. Our team has experience in [field]. We seek [support] to reach [goal].
+
+          [All founder guides](/~page/founder_library)
+
+          [Prepare your application](/~page/founders)
+  de-DE:
+    status: published
+    title: "Präsentation für Investoren"
+    summary: "Beschreiben Sie das Kundenproblem und zeigen Sie Ihr Produkt im Einsatz. Verbinden Sie die gewünschte Unterstützung mit einem konkreten Ziel."
+    texts:
+      method:
+        title: "Drei Abschnitte vorbereiten"
+        md: |
+          Beschreiben Sie die Kundengruppe und den heutigen Ablauf. Zeigen Sie dieselbe Aufgabe mit Ihrem Produkt. Erläutern Sie die Erfahrung des Teams und das nächste Ziel.
+      example:
+        title: "Beispiel für einen Einstieg"
+        md: |
+          „Serviceteams bestätigen Termine telefonisch. Unser Werkzeug verschickt einen Link zur Terminwahl. Im Versuch wählten 18 von 30 Kunden einen Termin. Wir suchen zwei weitere Serviceteams.“
+
+          Wie viele Anrufe entfielen, ist noch offen. Vergleichen Sie dazu die Anruflisten.
+      template:
+        title: "Kurzvorlage"
+        md: |
+          [Kundengruppe] erledigt [Aufgabe] bisher so. [Produkt] verändert [Schritt]. Im Zeitraum [Zeitraum] haben wir [Ergebnis] gemessen. Unser Team kennt sich mit [Gebiet] aus. Für [Ziel] suchen wir [Unterstützung].
+
+          [Alle Gründungsleitfäden](/~page/founder_library)
+
+          [Anfrage vorbereiten](/~page/founders)

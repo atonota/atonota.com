@@ -1,0 +1,82 @@
+id: diligence
+type: page
+owner: company
+image: head-investors
+sections:
+  - id: method
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: template
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Tanışma için bilgi dosyası"
+    summary: "İlk görüşmeye hazırlanırken ekibinizi, ürününüzü ve ölçümlerinizi tek sayfada anlatın. Gizli belgeleri ilk mesajınızın dışında tutun."
+    texts:
+      method:
+        title: "Her iddiayı bir kaynağa bağlayın"
+        md: |
+          Ekipte kimin hangi işi yaptığını yazın. Ürünün çalışan ve planlanan bölümlerini ayırın. Her sonuç için ölçüm dönemini ve kaynağını kaydedin. Kaynakları kendi dosyanızda saklayın.
+      example:
+        title: "Örnek kayıt"
+        md: |
+          “Kasım ayında sekiz mağaza denemeye başladı. Beşi ilk siparişi tamamladı.” Bu sayıları sipariş kayıtlarından kontrol edin. Ekip içi denemeleri çıkarın. İlk mesajda mağaza adlarını ve müşteri kayıtlarını paylaşmayın.
+      template:
+        title: "Tek sayfalık taslak"
+        md: |
+          [Girişim] ekibinde [roller] bulunuyor. [İşlev] çalışıyor. [İşlev] planlanıyor. [Dönem] içinde [sonucu] gözlemledik. [Açık soru] için [destek] arıyoruz.
+
+          Göndermeden önce eski rakamları güncelleyin. İzin gerektiren ekleri ve özel dosya bağlantılarını çıkarın.
+
+          [Tüm kurucu rehberleri](/~page/founder_library)
+
+          [Girişim başvurusunu hazırlayın](/~page/founders)
+  en-GB:
+    status: published
+    title: "Briefing pack for a first meeting"
+    summary: "Summarise the team, product and evidence on one page. Leave confidential documents out of the introductory message."
+    texts:
+      method:
+        title: "Keep a source for each claim"
+        md: |
+          Explain who does what. Separate working features from planned ones. Note the measurement period and source for each result. Keep the underlying records in your own files.
+      example:
+        title: "Sample entry"
+        md: |
+          “Eight shops began a trial in November. Five completed their first order.” Check these figures against order records. Exclude internal tests. Leave shop names and customer records out of the first message.
+      template:
+        title: "One-page outline"
+        md: |
+          The team at [venture] covers [roles]. [Feature] works today. We plan to add [feature]. We observed [result] during [period]. We seek [support] to answer [question].
+
+          Update stale figures before sending. Remove restricted attachments and links to private files.
+
+          [All founder guides](/~page/founder_library)
+
+          [Prepare your application](/~page/founders)
+  de-DE:
+    status: published
+    title: "Unterlagen zum Kennenlernen"
+    summary: "Beschreiben Sie Team, Produkt und Ergebnisse auf einer Seite. Lassen Sie vertrauliche Unterlagen aus der ersten Nachricht heraus."
+    texts:
+      method:
+        title: "Quellen festhalten"
+        md: |
+          Erläutern Sie, wer welche Aufgabe übernimmt. Trennen Sie verfügbare und geplante Funktionen. Notieren Sie für jedes Ergebnis Zeitraum und Quelle. Bewahren Sie die Belege intern auf.
+      example:
+        title: "Beispieleintrag"
+        md: |
+          „Im November starteten acht Geschäfte einen Versuch. Fünf schlossen ihre erste Bestellung ab.“ Prüfen Sie die Zahlen anhand der Bestellungen. Ziehen Sie interne Tests ab. Lassen Sie Geschäftsnamen und Kundendaten in der ersten Nachricht weg.
+      template:
+        title: "Vorlage für eine Seite"
+        md: |
+          Das Team von [Start-up] übernimmt [Rollen]. [Funktion] ist verfügbar. Wir planen [Funktion]. Im Zeitraum [Zeitraum] beobachteten wir [Ergebnis]. Für [Frage] suchen wir [Unterstützung].
+
+          Aktualisieren Sie veraltete Zahlen. Entfernen Sie geschützte Anhänge und Links zu privaten Dateien.
+
+          [Alle Gründungsleitfäden](/~page/founder_library)
+
+          [Anfrage vorbereiten](/~page/founders)

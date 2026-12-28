@@ -4,9 +4,26 @@ interface Props { ctx: any; copy: Record<string, string> }
 const { ctx, copy } = Astro.props;
 const products = new Map<string, any>(ctx.records.products.map((item: any) => [item.id, item]));
 const sectors = [...products.values()].filter(item => item.topic.group === 'industries');
+const guides = ctx.records.pages.filter((page: any) => page.id.startsWith('industry_') && ctx.page(page.id))
+  .sort((a: any, b: any) => ctx.tr(a).title.localeCompare(ctx.tr(b).title, ctx.locale));
 ---
+<nav class="section section-tight" aria-labelledby="guides">
+  <div class="wrap">
+    <h2 id="guides">{copy.guides}</h2>
+    <ol class="product-index-list" role="list">
+      {guides.map((guide: any, i: number) => <li>
+        <a href={ctx.page(guide.id)}>
+          <span aria-hidden="true">{ctx.number(i+1, {minimumIntegerDigits: 2})}</span>
+          <span>{ctx.tr(guide).title}</span>
+          <Icon name="arrow" />
+        </a>
+      </li>)}
+    </ol>
+  </div>
+</nav>
 <nav class="section section-tight band" aria-label={copy.related}>
   <div class="wrap">
+    <h2>{copy.related}</h2>
     <ol class="product-index-list" role="list">
       {sectors.map((sector, i) => <li>
         <a href={'#' + sector.id}>
@@ -42,6 +59,7 @@ const sectors = [...products.values()].filter(item => item.topic.group === 'indu
   <div class="wrap"><a class="btn btn-primary" href={ctx.page('product_status')}>{copy.status}<Icon name="arrow" /></a></div>
 </div>
 <style>
+  nav h2 {margin-block-end: var(--sp-4);}
   h2 {scroll-margin-block-start: calc(var(--header-h, var(--hit)) + var(--sp-4));}
   ul {list-style: none;}
   li {border-block-start: var(--line-w) solid var(--c-line);}

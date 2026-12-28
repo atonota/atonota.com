@@ -10,7 +10,7 @@ translations:
       content:
         title: "Başvuru nasıl yapılır?"
         steps: "Girişiminizin adını, çözdüğünüz sorunu, bugüne kadarki çalışmalarınızı ve beklentinizi yazın. Özetinizi aşağıdaki adrese gönderin."
-        privacy: "Özet tarayıcınızda hazırlanır. Site bilgilerinizi göndermez. Gizli bilgi eklemeyin."
+        privacy: "Özet tarayıcınızda hazırlanır. Site bilgilerinizi göndermez. İlk görüşme için kısa bir örnek yeterlidir. Ürününüzü kimin kullanacağını ve hangi işi kolaylaştıracağını anlatın. Bir deneme yaptıysanız ne öğrendiğinizi birkaç cümleyle paylaşın. Müşteri adlarını, kişisel verileri ve ticari sırları paylaşmayın. Örneğin bir müşteri sözleşmesi eklemek yerine denemenin sonucunu anlatabilirsiniz. Göndermeden önce e-posta uygulamanızda alıcı adresini ve metni kontrol edin."
         fields: ["Girişiminizin adı","Kimin hangi sorununu çözüyorsunuz?","Bugüne kadar ne yaptınız?","Nasıl bir destek arıyorsunuz?"]
         required: "Özet için tüm alanları doldurun."
         error: "Bu alana yanıtınızı yazın."
@@ -30,7 +30,7 @@ translations:
       content:
         title: "How to apply"
         steps: "Include the venture name, the problem you solve, your progress and the support you seek. Email the summary to the address below."
-        privacy: "Your browser prepares the summary. This site sends no application data. Leave out confidential information."
+        privacy: "Your browser prepares the summary. This site sends no application data. A short example is enough for an initial conversation. Tell us who would use your product and which task it would simplify. If you have run a trial, describe what you learned. Leave out client names, personal data and trade secrets. Summarise the outcome instead of attaching contracts. Check the recipient and text before sending."
         fields: ["Venture name","Whose problem are you solving and how?","What progress have you made?","What support are you looking for?"]
         required: "Complete all fields to prepare the summary."
         error: "Enter your answer here."
@@ -50,7 +50,7 @@ translations:
       content:
         title: "So stellen Sie Ihre Anfrage"
         steps: "Beschreiben Sie Ihr Start-up, das Problem, Ihre Fortschritte und die gewünschte Unterstützung. Senden Sie die Zusammenfassung an die folgende Adresse."
-        privacy: "Die Zusammenfassung entsteht in Ihrem Browser. Die Website versendet keine Angaben. Lassen Sie vertrauliche Informationen weg."
+        privacy: "Die Zusammenfassung entsteht in Ihrem Browser. Die Website versendet keine Angaben. Für ein erstes Gespräch genügt ein kurzes Beispiel. Beschreiben Sie, wer Ihr Produkt nutzen würde und welche Aufgabe es erleichtert. Was haben Sie bei einem ersten Versuch gelernt? Lassen Sie Kundennamen, persönliche Daten und Geschäftsgeheimnisse weg. Beschreiben Sie das Ergebnis, ohne Verträge anzuhängen. Prüfen Sie vor dem Versand die Empfängeradresse und den Text."
         fields: ["Name Ihres Start-ups","Welches Problem lösen Sie für wen?","Was haben Sie bisher erreicht?","Welche Unterstützung suchen Sie?"]
         required: "Füllen Sie alle Felder für die Zusammenfassung aus."
         error: "Tragen Sie hier Ihre Antwort ein."
