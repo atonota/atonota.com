@@ -229,13 +229,20 @@ const summaries = example?.frames.map(({action,cells}) => {
 </script>
 <style>
   [data-product-lab] { overflow-wrap:anywhere;font-family:var(--font-sans);font-size:var(--fs-body); }
-  .lab-heading,.lab-controls,.lab-tools {display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
-  .lab-heading {justify-content:space-between;margin-bottom:var(--sp-4)}
+  .lab-heading {display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;justify-content:space-between}
   .lab-heading h2 {margin:0;font-size:var(--fs-text)}
   .lab-heading p {margin:0;font-size:var(--fs-body)}
   .lab-heading p,dt {color:var(--c-ink-2)}
   product-lab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(var(--sp-4),3vw,var(--sp-6));align-items:start;color:var(--c-ink);padding-block:var(--sp-4)}
-  .lab-tools {align-content:center;flex-direction:column;align-items:stretch}
+  .lab-tools,.lab-controls {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+  .lab-tools {container-type:inline-size}
+  .lab-controls {grid-auto-rows:1fr}
+  @container (min-width:24rem) {
+    .lab-controls:has(> :last-child:nth-child(2)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @container (min-width:36rem) {
+    .lab-controls {grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  }
   .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
   .lab-tools button,.lab-tools input[type=text] {border:var(--line-w) solid var(--c-line);background:var(--c-bg);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm)}
   .lab-tools button {cursor:pointer;white-space:normal;overflow-wrap:anywhere;transition:none}
@@ -247,7 +254,7 @@ const summaries = example?.frames.map(({action,cells}) => {
   .lab-tools [aria-pressed] {font-weight:var(--fw-medium)}
   .lab-tools [aria-pressed=true] {--c-focus:currentColor;background:var(--c-primary-ink);color:var(--c-bg)}
   .lab-tools [aria-pressed=true],.lab-tools [data-reset-example] {text-decoration:underline;text-decoration-thickness:var(--underline);text-underline-offset:var(--underline-offset)}
-  .lab-tools [data-reset-example] {align-self:flex-start;border:0;color:var(--c-primary-ink)}
+  .lab-tools [data-reset-example] {border:0;color:var(--c-primary-ink)}
   .lab-preview {min-width:0;background:var(--c-surface);border:var(--line-w) solid var(--c-line);border-radius:var(--r-lg);padding:clamp(var(--r-md),2.4vw,var(--sp-6));font-variant-numeric:tabular-nums}
   .lab-preview p {margin:var(--sp-4) 0 0;color:var(--c-ink-2);font-size:var(--fs-body)}
   /* Inactive examples still size the shared row at every viewport and text scale. */
@@ -284,8 +291,10 @@ const summaries = example?.frames.map(({action,cells}) => {
   .lab-strip span {flex:auto;text-align:center}
   :is([data-layout=flow],[data-layout=links]) .lab-item:not(:last-child) dd::after {content:" →";color:var(--c-primary-ink)}
   :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) {grid-template-columns:minmax(0,1fr)}
-  :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) .lab-tools {flex-direction:row;align-items:center}
-  [data-layout=calendar] input[type=range] {max-width:16rem}
+  @media(min-width:56rem) {
+    :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) .lab-tools {grid-template-columns:minmax(0,1fr) auto}
+    [data-layout=calendar] .lab-controls:has(+ input[type=range]) {grid-column:1/-1}
+  }
   @media(max-width:48rem) {
     product-lab {grid-template-columns:minmax(0,1fr)}
     .lab-tools {gap:var(--sp-2)}

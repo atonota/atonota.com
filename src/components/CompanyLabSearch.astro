@@ -57,7 +57,7 @@ const synonyms=[
  </div>}
  {!sitemap && <ul role="list" class="matches">
    {stages.map((s,i)=><li data-match data-phase={s.stage} data-group={s.group} data-label={s.title} data-summary={s.summary} hidden={i>=6}>
-     {compare?<button type="button" class="btn btn-secondary" aria-pressed="false"><span aria-hidden="true">✓</span>{s.title}</button>:<a class="more" href={s.href}>{s.title}</a>}
+     {compare?<button type="button" class="btn btn-secondary" aria-pressed="false"><span aria-hidden="true">✓</span><span>{s.title}</span></button>:<a class="more" href={s.href}>{s.title}</a>}
      <span>{filters[s.stage]}</span>
      {compare && <template>
        <article>
@@ -172,23 +172,23 @@ const synonyms=[
 </script>
 <style>
  h2 {font-size:var(--fs-quote);margin-block-end:var(--sp-5);}
- .matches,.comparison {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4);margin-block:var(--sp-5);list-style:none;padding:0;}
- .matches li,.comparison article {background:var(--c-surface);padding:var(--sp-4);border-radius:var(--r-md);}
+ .matches,.comparison {display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-block:var(--sp-5);list-style:none;padding:0;}
+ .matches li {flex:1 1 max(18rem,calc((100% - 2 * var(--sp-4)) / 3));display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);}
+ .comparison article {flex:1 1 21rem;}
+ .matches li,.comparison article {min-width:0;background:var(--c-surface);padding:var(--sp-4);border-radius:var(--r-md);}
  .matches li > span {display:block;color:var(--c-ink-2);}
  .matches a {min-width:var(--hit);overflow-wrap:anywhere;}
  details:not([open]) > fieldset {display:none;}
- .matches :is(button,a),.chip-option {max-width:100%;text-align:start;white-space:normal;}
+ .matches :is(button,a) {max-width:100%;text-align:start;white-space:normal;}
  .matches button[aria-pressed="true"],.chip-option:has(input:checked) {background:var(--c-inverse);color:var(--c-on-inverse);--c-focus:var(--c-inverse-focus);}
- .matches button[aria-pressed="false"] span {visibility:hidden;}
- .matches button[aria-pressed] {grid-template-columns:max-content minmax(0,1fr);}
- [data-more],.comparison button {background:transparent;}
- .actions {align-items:flex-start;}
+ .matches button[aria-pressed="false"] [aria-hidden] {visibility:hidden;}
+ .matches button[aria-pressed] {display:grid;grid-template-columns:var(--sp-4) minmax(0,1fr);width:100%;padding:var(--sp-3);overflow-wrap:anywhere;}
+ .matches button [aria-hidden] {text-align:center;line-height:1;font-size:var(--fs-body);}
+ [data-more],.comparison button {background:transparent;border:0;padding:0;cursor:pointer;}
+ .actions {align-items:center;}
+ .actions [role="status"] {margin:0;}
  .matches button:disabled {background:var(--c-field-disabled);color:var(--c-ink-2);cursor:not-allowed;}
  .comparison dl div {display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;}
  .comparison dt {font-weight:var(--fw-strong);}
  summary {min-height:var(--hit);cursor:pointer;}
- @media(min-width:48rem){
-  .matches {grid-template-columns:repeat(3,minmax(0,1fr));}
-  .comparison {grid-template-columns:repeat(2,minmax(0,1fr));}
- }
 </style>
