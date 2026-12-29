@@ -1,7 +1,7 @@
 id: home
 type: page
 owner: company
-image: report-interim
+image: glass-facade
 sections:
   - id: hero
     type: hero

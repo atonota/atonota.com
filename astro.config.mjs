@@ -7,6 +7,7 @@ import bulunabilirlik from 'bulunabilirlik';
 import findability from './bulunabilirlik.config.mjs';
 import denyGuard from './src/integrations/deny-guard.mjs';
 import demoGuard from './src/integrations/demo-guard.mjs';
+import minifyInline from './src/integrations/minify-inline.mjs';
 import pruneImages from './src/integrations/prune-images.mjs';
 import { assetFileNames } from './src/lib/asset-names.mjs';
 
@@ -24,12 +25,13 @@ export default defineConfig({
     format: 'file',
     inlineStylesheets: 'auto',
   },
+  // The inline scripts are shortened first, so the folder copies get the short pages.
   // Order matters: the sitemap is written from the built pages, and llms-full.txt reads the sitemap.
   // bulunabilirlik reads the finished pages (after the folder copies) and writes robots.txt, ai.txt,
   // llms.txt, llms-full.txt, the Markdown twins, the sitemap, tdmrep.json and the IndexNow key file
   // (settings: bulunabilirlik.config.mjs). The white label guard and the demo guard then scan those
   // files too. Unused photo files are removed first, so no later step and no visitor sees them.
-  integrations: [pruneImages(), folderIndex(), bulunabilirlik(findability), denyGuard(), demoGuard()],
+  integrations: [minifyInline(), pruneImages(), folderIndex(), bulunabilirlik(findability), denyGuard(), demoGuard()],
   // Photographs: AVIF and WebP with a JPEG fallback (src/components/Photo.astro picks the widths).
   // Qualities are set per format, because the same number means different things in each encoder.
   image: {

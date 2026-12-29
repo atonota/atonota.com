@@ -322,7 +322,7 @@ html:has(.language-dialog[open]) .scrim {
   }
 
   .split-media,
-  .form-intro,
+  .form-layout > .form-intro:first-child,
   .article-aside {
     position: sticky;
     inset-block-start: calc(var(--header-h, 0px) + var(--sp-5));

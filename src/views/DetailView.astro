@@ -72,7 +72,6 @@ const BANDS: Record<string, { intent: string; photos: string[] }> = {
   news: { intent: 'press', photos: ['office-frankfurt', 'office-london'] },
   jobs: { intent: 'careers', photos: ['resp-people', 'office-istanbul'] },
   reports: { intent: 'investor', photos: ['office-london', 'office-frankfurt'] },
-  portfolio: { intent: 'general', photos: ['head-approach', 'resp-community'] },
 };
 // The headings of the article body form the "On this page" list in the side column.
 const tocItems = [...String(tr.body_html ?? '').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], label: m[2].replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') }));

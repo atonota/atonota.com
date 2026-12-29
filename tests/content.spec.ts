@@ -135,16 +135,17 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
   expect(problems).toEqual([]);
 });
 
-// No telephone number is given yet; tests/email-contact.spec.ts covers the e-mail address. The contact page shows the postal address and the
-// public GitHub channels, and never an empty mail or phone link.
-test('the contact page shows the postal address and the GitHub channels, and no empty mail or phone link', async ({ page }) => {
+// No telephone number is given yet; tests/email-contact.spec.ts covers the e-mail address. The contact page shows the postal address, leads
+// security reports to the trust centre, and never shows a public GitHub channel or an empty mail or phone link (owner's decision, 29 December 2026).
+test('the contact page shows the postal address and the way to the trust centre, and no GitHub channel or empty mail or phone link', async ({ page }) => {
   for (const path of ['de/kontakt', 'en-gb/contact', 'tr/iletisim']) {
     await open(page, path);
     const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
     expect(text, path).toContain(company.legal_company_name);
     expect(text, path).toContain(company.registered_address.split(',')[0]);
-    expect(await page.locator('main a[href$="/atonota.com/issues"]').count(), path).toBe(1);
-    expect(await page.locator('main a[href$="/security/advisories/new"]').count(), path).toBe(1);
+    await expect(page.locator('main a[href*="github.com"]'), path).toHaveCount(0);
+    const trust = ROUTES.find((r) => r.kind === 'page' && r.id === 'trust' && rel(r.path).split('/')[0] === path.split('/')[0])!;
+    await expect(page.locator(`main a[href="/${rel(trust.path)}"]`).filter({ visible: true }).first(), path).toBeVisible();
     if (!company.contact_channels.email) await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
     if (!company.contact_channels.phone) await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   }

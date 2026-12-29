@@ -56,7 +56,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
 <section class="section section-tight band" aria-labelledby="guide-title" data-guide-lab={slug} hidden>
   <div class="wrap bench">
     <div>
-      {!faq && <p class="kicker">{t('Kurgusal örnek · Yalnızca bu sayfada','Fictional example · On this page only','Fiktives Beispiel · Nur auf dieser Seite')}</p>}
+      {!faq && <p class="kicker">{t('Bu örnek kurgudur. Yalnızca bu sayfada çalışır.','This example is fictional. It works on this page only.','Dieses Beispiel ist fiktiv. Es funktioniert nur auf dieser Seite.')}</p>}
       <h2 id="guide-title">{title}</h2>
     </div>
     <form class={example?.layout ?? (pilot ? 'timeline' : 'workspace')} autocomplete="off">
@@ -106,9 +106,9 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
           </div>)}</div>
         </>}
         {pilot && <dl>
-          <div><dt>01 · {t('Başlangıç','Baseline','Start')}</dt><dd>{t('Depo · Tek ürünlü sipariş başına 12 dakika','Warehouse · 12 minutes per single-item order','Lager · 12 Minuten pro Einzelartikelauftrag')}</dd></div>
-          <div><dt>02 · {t('Ölçüm','Measure','Messung')}</dt><dd>{t('Yeni listeyle hedef','Target with new list','Ziel mit neuer Liste')} <strong class="target" data-selection="0"></strong> min</dd></div>
-          <div><dt>03 · {t('Karar haftası','Decision week','Entscheidungswoche')} <span data-selection="1"></span></dt>
+          <div><dt>1. {t('Başlangıç','Baseline','Start')}</dt><dd>{t('Depoda tek ürünlü sipariş başına 12 dakika','Warehouse: 12 minutes per single-item order','Lager: 12 Minuten pro Einzelartikelauftrag')}</dd></div>
+          <div><dt>2. {t('Ölçüm','Measure','Messung')}</dt><dd>{t('Yeni listeyle hedef','Target with new list','Ziel mit neuer Liste')} <strong class="target" data-selection="0"></strong> min</dd></div>
+          <div><dt>3. {t('Karar haftası','Decision week','Entscheidungswoche')} <span data-selection="1"></span></dt>
             <dd class="alternatives">{stop.map((rule,i)=><span data-when={'..'+i}>{review} {rule}</span>)}</dd></div>
         </dl>}
         {metrics && <div>
@@ -120,7 +120,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
         </div>}
         {checklist && <dl>
           <div><dt>{t('Eksik başlıklar','Missing sections','Fehlende Abschnitte')}</dt>
-            <dd class="alternatives"><span data-docs data-done={t('Tüm başlıklar hazır.','All sections ready.','Alle Abschnitte bereit.')}></span><span aria-hidden="true">{docs.join(' · ')}</span></dd></div>
+            <dd class="alternatives"><span data-docs data-done={t('Tüm başlıklar hazır.','All sections ready.','Alle Abschnitte bereit.')}></span><span aria-hidden="true">{docs.join(', ')}</span></dd></div>
           <div><dt>{t('İlk mesajdan çıkarın','Leave out of the first message','Im ersten Schreiben weglassen')}</dt>
             <dd>{t('Müşteri adları, sözleşmeler ve özel dosya bağlantıları','Customer names, contracts and private links','Kundennamen, Verträge und private Links')}</dd></div>
         </dl>}
@@ -145,7 +145,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
 </script>
 <style>
   .bench, .controls, form, .results, .outcome > dl, [data-answer] {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-4); align-content:start;}
-  .bench {overflow-wrap:anywhere;}
+  .bench {overflow-wrap:break-word;}
   .alternatives {display:grid; grid-template-columns:minmax(0,1fr);}
   .alternatives > * {grid-area:1/1; min-inline-size:0;}
   .alternatives > [aria-hidden=true], path[data-when][aria-hidden=true] {visibility:hidden;}
@@ -194,7 +194,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
   [data-guide-lab="sorular"] :is(.choice span, [data-answer] > *, .actions > *, h2) {
     min-inline-size:0;
     max-inline-size:100%;
-    overflow-wrap:anywhere;
+    overflow-wrap:break-word;
   }
   @media(max-width:30rem) {
     :is(.choice, .outcome) {padding-inline:var(--sp-2);}

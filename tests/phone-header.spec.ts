@@ -143,11 +143,14 @@ test('the language row starts at the left: its name follows the icon, the arrow 
   }
 });
 
-test('the first section of the home page leads to the contact page', async ({ page }) => {
+test('the hero leads to products and investment, with contact available on the home page', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   for (const locale of LOCALE_CODES) {
     await open(page, home(locale));
-    await expect(page.locator(`.hero a.btn[href*="/${pathOf('pages', 'contact', locale)}"]`)).toBeVisible();
+    for (const id of ['portfolio','approach']) {
+      await expect(page.locator(`.hero a.btn[href="/${pathOf('pages', id, locale)}"]`)).toBeVisible();
+    }
+    await expect(page.locator(`main a.btn[href^="/${pathOf('pages', 'contact', locale)}"]`).first()).toBeVisible();
     // The page about the company keeps its own link on the home page.
     await expect(page.locator(`main a[href$="/${pathOf('pages', 'about', locale)}"]`).first()).toBeVisible();
   }

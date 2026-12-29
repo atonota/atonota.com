@@ -660,6 +660,8 @@ test('the notice of a legal page gives the date the text itself gives', async ({
     const text = (await page.locator('main').textContent())!.replace(/[\u00ad\u2060\u200b]/g, '').replace(/\s+/g, ' ');
     const notice = text.match(/(?:Entwurf|Stand) vom\s+\S+ (\d+\. \S+ \d{4})/)?.[1];
     expect(notice, path).toBeTruthy();
-    expect(text, path).toContain(`Stand: ${notice}`);
+    // The notice is the one place that must date the text. A date in the text itself has to be the same one.
+    for (const own of text.matchAll(/Stand: (\d+\. \S+ \d{4})/g)) expect(own[1], path).toBe(notice);
+    if (path.endsWith('cookies')) expect(text, path).toContain(`Stand: ${notice}`);
   }
 });

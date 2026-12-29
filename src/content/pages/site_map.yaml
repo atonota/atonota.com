@@ -5,7 +5,7 @@ translations:
   de-DE:
     status: published
     title: Sitemap
-    summary: "Finden Sie die Seiten von {{holding}} nach Thema."
+    summary: "Finden Sie die Seiten von {{holding}} nach Thema: Unternehmen, Portfolio, Branchen und Leitfäden."
     texts:
       group-holding:
         title: "Unternehmen"
@@ -25,7 +25,7 @@ translations:
   en-GB:
     status: published
     title: Sitemap
-    summary: "Find {{holding}} pages by topic."
+    summary: "Find {{holding}} pages by topic: company, portfolio, industries and founder guides."
     texts:
       group-holding:
         title: "Company"
@@ -45,7 +45,7 @@ translations:
   tr-TR:
     status: published
     title: Site haritası
-    summary: "{{holding}} sayfalarını konuya göre bulun."
+    summary: "{{holding}} sayfalarını konuya göre bulun: şirket, portföy, sektörler ve kurucu rehberleri."
     texts:
       group-holding:
         title: "Kurumsal"

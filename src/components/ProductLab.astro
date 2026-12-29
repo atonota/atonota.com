@@ -34,21 +34,23 @@ const chartMax = Math.max(1,...chartValues)
 const resetMessage = t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')
 const previewValue = (value:string,i:number) =>
   email && i === 1 && value.length > 24 ? value.slice(0,23)+'…' : value || fallback(i)
+const sentence = (part: string) => /[.!?…:]\s*$/.test(part) ? part : part+'.'
 const summaries = example?.frames.map(({action,cells}) => {
   const changes = cells.flatMap((value,i) => {
     if (i !== cells.length - 1 && value === example.frames[0].cells[i]) return []
     const text = graphic && i === 2 ? '' : previewValue(value,i)
-    return [example.labels[i]+' '+text]
+    return [example.labels[i]+': '+text]
   })
-  const prefix = [action,...changes].join(' · ')
-  return {prefix, message: graphic ? prefix + previewValue(cells[2],2) : prefix}
+  // One sentence for each value: values hold commas of their own. The poster's title is added behind its label.
+  const prefix = [action,...changes].map(sentence).join(' ')
+  return {prefix, message: graphic ? prefix + sentence(previewValue(cells[2],2)) : prefix}
 }) ?? []
 ---
 {example && (
   <section class="section" data-product-lab={slug} aria-labelledby="sample-title">
     <div class="wrap">
       <div class="lab-heading">
-        <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')} · {tr.title}</h2>
+        <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')}: {tr.title}</h2>
         <p>{t('Örnek veriler. Değişiklikler kaydedilmez.', 'Sample data. Changes are not saved.', 'Beispieldaten. Änderungen werden nicht gespeichert.')}</p>
       </div>
       <product-lab data-layout={example.layout} data-empty={empty} data-reset={resetMessage} data-short={shortSubject}>
@@ -66,7 +68,7 @@ const summaries = example?.frames.map(({action,cells}) => {
         </div>
         <div class="lab-preview">
           {(email || web) && <div class="lab-browser" aria-hidden="true">
-            <svg viewBox="0 0 300 94" fill="none" stroke="currentColor">
+            <svg viewBox="0 0 300 94" aria-hidden="true" fill="none" stroke="currentColor">
               <rect x="1" y="1" width="298" height="92" rx="8"/>
               <path d="M1 18H299M10 10h3m5 0h3m5 0h3M97 37h176M97 50h150M97 63h160M97 76h83"/>
               {email ? <g class="lab-symbol"><rect x="19" y="34" width="58" height="42" rx="4"/><path d="M19 36l29 23 29-23M19 76l22-22m36 22L55 54"/></g>
@@ -124,24 +126,26 @@ const summaries = example?.frames.map(({action,cells}) => {
                 </svg>
               )}
               {example.layout==='strip' && <div class="lab-strip" aria-hidden="true">{Array.from({length:Number(frame.cells[1])}, (_,i)=><span>
-                <svg viewBox="0 0 72 42" stroke="currentColor" fill="none"><rect x="1" y="1" width="70" height="40" rx="4"/><circle cx={15+i*12} cy="14" r="6"/><path d="M1 38l23-18 17 12 13-9 17 12"/></svg>
-                {i*3}–{i*3+3} s</span>)}</div>}
+                <svg viewBox="0 0 72 42" aria-hidden="true" stroke="currentColor" fill="none"><rect x="1" y="1" width="70" height="40" rx="4"/><circle cx={15+i*12} cy="14" r="6"/><path d="M1 38l23-18 17 12 13-9 17 12"/></svg>
+                {t(`${i*3} ile ${i*3+3} saniye arası`,`${i*3} to ${i*3+3} s`,`${i*3} bis ${i*3+3} s`)}</span>)}</div>}
               <dl>
-                {example.labels.map((label,i)=>(
-                  <div class="lab-item">
+                {example.labels.map((label,i)=>{
+                  // A page address such as "/luma" is code, not two joined words.
+                  const Value = frame.cells[i].startsWith('/') ? 'code' : 'span'
+                  return <div class="lab-item">
                     <dt>{label}</dt>
                     <dd data-original={frame.cells[i]}>
                       {graphic && i===2 && <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                         <rect x="8" y="12" width="84" height="76" stroke="currentColor" fill="none" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
                         <path d="M8 23V12H19M81 88H92V77" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/>
                       </svg>}
-                      <span data-value>{previewValue(frame.cells[i],i)}</span>
+                      <Value data-value>{previewValue(frame.cells[i],i)}</Value>
                       {example.layout==='bars' && i===frame.cells.length-1 && (
                         <meter min="0" max={Math.max(...example.frames.map(f=>amount(f.cells[i])))} value={amount(frame.cells[i])} aria-label={label} />
                       )}
                     </dd>
                   </div>
-                ))}
+                })}
               </dl>
               {graphic && <small>{t('Kesikli çizgi başlığın güvenli alanını gösterir.','The dashed line shows the safe area for the title.','Die gestrichelte Linie zeigt den sicheren Titelbereich.')}</small>}
               {email && <small data-cut hidden={frame.cells[1].length<=24}>{shortSubject}</small>}
@@ -185,7 +189,7 @@ const summaries = example?.frames.map(({action,cells}) => {
           frames.forEach((frame,index) => {
             frame.querySelectorAll('[data-value]')[i].textContent = display
             const summary = summaries[index]
-            summary.textContent = summary.dataset.summary + display
+            summary.textContent = summary.dataset.summary + display + (/[.!?…]$/.test(display) ? '' : '.')
           })
         } else {
           cell.querySelector('[data-value]')!.textContent = display
@@ -219,14 +223,14 @@ const summaries = example?.frames.map(({action,cells}) => {
       inputs.forEach(input=>input.addEventListener('input',()=>{
         const i = Number(input.dataset.cell)
         if (graphic) title = input.value
-        status.textContent = frames[selected].querySelectorAll('dt')[i].textContent+' · '+renderInput(input)
+        status.textContent = frames[selected].querySelectorAll('dt')[i].textContent+': '+renderInput(input)
       }))
     }
   }
   if (!customElements.get('product-lab')) customElements.define('product-lab',ProductLab)
 </script>
 <style>
-  [data-product-lab] { overflow-wrap:anywhere;font-family:var(--font-sans);font-size:var(--fs-body); }
+  [data-product-lab] { overflow-wrap:break-word;font-family:var(--font-sans);font-size:var(--fs-body); }
   .lab-heading {display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;justify-content:space-between}
   .lab-heading h2 {margin:0;font-size:var(--fs-text)}
   .lab-heading p {margin:0;font-size:var(--fs-body)}
@@ -244,7 +248,7 @@ const summaries = example?.frames.map(({action,cells}) => {
   .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
   .lab-tools button,.lab-tools input[type=text] {border:var(--line-w) solid var(--c-line);background:var(--c-bg);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm)}
   .lab-tools button {
-    cursor:pointer;white-space:normal;overflow-wrap:anywhere;
+    cursor:pointer;white-space:normal;overflow-wrap:break-word;
     transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);
   }
   .lab-tools input {display:block;width:100%;margin:0}
@@ -264,6 +268,7 @@ const summaries = example?.frames.map(({action,cells}) => {
   .lab-frame[hidden],.lab-stack p[aria-hidden=true] {visibility:hidden}
   .lab-frame[hidden] {display:block !important}
   dl,dd {margin:0}
+  dd code {font-size:inherit;font-weight:inherit}
   dl {display:grid;gap:var(--sp-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
   .lab-item {min-width:0}
   dd {font-size:var(--fs-text);font-weight:var(--fw-strong);margin-top:var(--sp-1)}

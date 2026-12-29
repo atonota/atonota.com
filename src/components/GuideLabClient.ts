@@ -28,7 +28,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
         item.hidden = (key !== '0' && key !== item.dataset.topic) || !normalize(item.textContent+' '+item.dataset.keywords).includes(term)
         if (!item.hidden) count++
       })
-      filter.textContent=count ? filter.dataset.count+' · '+count : filter.dataset.empty!
+      filter.textContent=count ? filter.dataset.count+': '+count : filter.dataset.empty!
     }
     if (rate) {
       const a = field('count0'), b = field('count1')
@@ -44,7 +44,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
     }
     if (docs) {
       const remaining = [...form.querySelectorAll<HTMLInputElement>('[name=doc]:not(:checked)')].map(item=>item.value)
-      docs.textContent=remaining.length ? remaining.join(' · ') : docs.dataset.done!
+      docs.textContent=remaining.length ? remaining.join(', ') : docs.dataset.done!
     }
     if (note) {
       note.textContent=''
@@ -71,7 +71,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
       await navigator.clipboard.writeText(address.href)
       if (address.hash==='#answer-'+selected()[0].value) note!.textContent=note!.dataset.copied!
     } catch {
-      if (address.hash==='#answer-'+selected()[0].value) note!.textContent=note!.dataset.error+' · '+address.href
+      if (address.hash==='#answer-'+selected()[0].value) note!.textContent=note!.dataset.error+': '+address.href
     }
   })
   form.addEventListener('submit',event=>event.preventDefault())

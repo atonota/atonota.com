@@ -41,11 +41,11 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
       <p>{tr.texts.content.checked} <time datetime={status.checkedAt}>{new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(status.checkedAt))}{lang === 'tr' && ' günü'}</time></p>
       <div class="actions">
         {ctx.records.portfolio.filter((p: any) => Object.hasOwn(status.products, p.id) && ctx.record('portfolio', p.id)).map((p: any) =>
-          <p><a class="more" href={ctx.record('portfolio', p.id)}>{ctx.tr(p).title}</a> · {ctx.tr(p).stage_label}</p>
+          <p><a class="more" href={ctx.record('portfolio', p.id)}>{ctx.tr(p).title}</a>: {ctx.tr(p).stage_label}</p>
         )}
       </div>
     </>}
-    {record.id.startsWith('industry_') && <p>{tr.texts.example.title} · {productStatus.texts.content.planned}</p>}
+    {record.id.startsWith('industry_') && <p>{tr.texts.example.title}. {{ tr: 'Ürün planlanıyor.', de: 'Das Produkt ist geplant.' }[lang as string] ?? 'The product is planned.'}</p>}
     {(record.id.startsWith('industry_') || record.id === 'product_vision' || record.id === 'portfolio') &&
       <a class="more" href={ctx.page('product_status')}>{record.id === 'product_vision' ? tr.texts.index.portfolio : productStatus.title}</a>}
   </PageHead>

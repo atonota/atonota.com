@@ -102,7 +102,7 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
     ]};
     case 'iletisim': return {style:'register',title:t('E-posta konusunu seçin','Choose an email subject','E-Mail-Betreff wählen'),choices:[
       [t('Basın','Press','Presse'),'media'],[t('Yatırım','Investment','Investition'),'approach'],[t('Teknik soru','Technical question','Technische Frage'),'open_source'],[security,'trust']
-    ].map(([label,id])=>({label,body:label+' · '+site.productName,copy:company.contact_channels.email,links:[mail(label+' · '+site.productName),page(id)]}))};
+    ].map(([label,id])=>({label,body:label+': '+site.productName,copy:company.contact_channels.email,links:[mail(label+': '+site.productName),page(id)]}))};
     case 'portfoy/corecore': return {style:'map',title:t('Uygulama ve yetki','Application and permission','Anwendung und Berechtigung'),note:example,sub:[team,manager],choices:[
       {label:order,body:t('corecore şirket üyeliğini denetler. Ekip siparişi hazırlar.','corecore checks membership. The team prepares the order.','corecore prüft die Mitgliedschaft. Das Team erfasst die Bestellung.'),detail:t('corecore şirket yetkisini denetler. Yönetici siparişi onaylayabilir.','corecore checks company permissions. The manager can approve the order.','corecore prüft Rechte im Unternehmen. Die Leitung kann die Bestellung freigeben.'),links:[product('erp')]},
       {label:leave,body:t('Şirket üyeliği doğrulanınca kendi talebinizi yazabilirsiniz.','Verified company membership lets you draft your own request.','Nach Prüfung der Mitgliedschaft können Sie einen eigenen Antrag stellen.'),detail:t('corecore şirket yetkisini denetler. Yönetici ekip taleplerini görebilir.','corecore checks company permissions. The manager can view team requests.','corecore prüft die Berechtigung. Die Leitung sieht Anträge des Teams.'),links:[product('core-hr')]}
@@ -120,7 +120,7 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       const related = groups.filter(g=>g.id!==group.id).flatMap(g=>{
         const other=g.items.find(item=>neighbours.has('product-'+item.slug));
         if(!other) return [];
-        return [link(g.title[locale]+' · '+other[locale],ctx.record('products','product-'+other.slug))];
+        return [link(g.title[locale]+': '+other[locale],ctx.record('products','product-'+other.slug))];
       });
       return {label:group.title[locale],body:ctx.tr(topic).summary,links:[product(group.items[0].slug),...related.slice(0,2),link(group.title[locale]+' ('+group.items.length+')','#'+group.id)]};
     })};

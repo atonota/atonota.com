@@ -4,7 +4,7 @@ owner: investor-relations
 demo: true
 kind: interim
 date: 2026-08-28
-image: report-interim
+image: glass-facade
 pages: 56
 highlights:
   - { id: hl-nav, value: 57.9, unit: eur_m }

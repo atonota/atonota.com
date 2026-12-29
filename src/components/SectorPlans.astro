@@ -14,7 +14,7 @@ const guides = ctx.records.pages.filter((page: any) => page.id.startsWith('indus
       {guides.map((guide: any, i: number) => <li>
         <a href={ctx.page(guide.id)}>
           <span aria-hidden="true">{ctx.number(i+1, {minimumIntegerDigits: 2})}</span>
-          <span>{ctx.tr(guide).title} · {ctx.tr(guide).texts.flow.title}</span>
+          <span>{ctx.tr(guide).title}: {ctx.tr(guide).texts.flow.title}</span>
           <Icon name="arrow" />
         </a>
       </li>)}

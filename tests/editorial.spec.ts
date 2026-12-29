@@ -11,7 +11,11 @@ for (const locale of LOCALE_CODES) {
     await expect(main).not.toContainText(/unsplash|humans\.txt|github|ai\.txt|MIT licen|MIT lisans/i);
     await expect(main).toContainText('Başakşehir');
     expect((await main.innerText()).split('5050332467')).toHaveLength(2);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    for (const scale of ['100%', '200%']) {
+      await page.evaluate(value=>document.documentElement.style.fontSize=value, scale);
+      await page.evaluate(()=>document.fonts.ready);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    }
     await expect(page.locator('footer a[href="/'+pathOf('pages','terms',locale)+'"]').first()).toBeVisible();
   });
   test('draft is editable and addressed but never submitted by the site in '+locale,async({page})=>{
