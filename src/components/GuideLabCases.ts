@@ -33,14 +33,14 @@ export function cases(t: Translate, money: (n:number) => string): Record<string,
       ]
     },
     egitim:{
-      layout:'timeline', title:t('Seramik dersini taşıyın','Move the pottery class','Keramikkurs verschieben'),
-      controls:[[t('A grubu · Eğitmen Duru','Group A · Tutor Duru','Gruppe A · Kursleitung Duru'),
-        [t('Pazartesi','Monday','Montag')+' 10:00 · A1',t('Salı','Tuesday','Dienstag')+' 10:00 · B2',t('Salı','Tuesday','Dienstag')+' 14:00 · B2']]],
+      layout:'timeline', title:t('Seramik kursunda bir yer boşaldı','One place opens in a pottery course','Ein Platz im Keramikkurs ist frei'),
+      controls:[[t('Bekleme listesindeki ilk yanıt','First reply on the waiting list','Erste Rückmeldung auf der Warteliste'),
+        [t('Yanıt bekleniyor','Awaiting reply','Antwort ausstehend'),t('Katılamıyor','Cannot attend','Teilnahme abgesagt'),t('Katılacak','Will attend','Teilnahme zugesagt')]]],
       rows:[
-        ['A1 · 10:00',t('İlk program. Değişiklik yok.','Original slot. No changes.','Ursprünglicher Termin. Keine Änderung.'),'0'],
-        ['B2 · 10:00',t('B grubu burada. Çakışmayı gidermek için başka saat seçin.','Group B is here. Choose another time to avoid a clash.','Gruppe B belegt den Raum. Wählen Sie eine andere Uhrzeit.'),'1'],
-        ['B2 · 14:00',t('Derslik ve eğitmen uygun.','The room and tutor are available.','Raum und Kursleitung sind verfügbar.'),'2'],
-        [t('Bildirim','Notice','Mitteilung'),t('A grubuna ve eğitmene yeni saati bildirin. B grubu değişmedi.','Notify group A and the tutor. Group B is unchanged.','Gruppe A und Kursleitung informieren. Gruppe B bleibt unverändert.'),'2']
+        [t('Açık yer','Vacancy','Freier Platz'),t('Kurs sorumlusu ilk adaya yanıt süresini bildirir.','The coordinator gives the first applicant a deadline to reply.','Die Kursleitung nennt der ersten Person die Antwortfrist.'),'0'],
+        [t('Sıradaki aday','Next applicant','Nächste Person'),t('Kurs sorumlusu sıradaki adaya yer önerir.','The coordinator offers the place to the next applicant.','Die Kursleitung bietet der nächsten Person den Platz an.'),'1'],
+        [t('Kayıt','Enrolment','Anmeldung'),t('Sorumlu katılımı doğrular ve grup listesini günceller.','The coordinator confirms attendance and updates the class list.','Die Kursleitung bestätigt die Teilnahme und aktualisiert die Gruppenliste.'),'2'],
+        [t('Kontenjan','Capacity','Kapazität'),t('Boş yer kalmadı.','No places left.','Keine Plätze mehr frei.'),'2']
       ]
     },
     gayrimenkul:{

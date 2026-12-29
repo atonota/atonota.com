@@ -1,7 +1,6 @@
 id: ecosystem
 type: page
 owner: company
-image: head-partners
 sections:
   - id: example
     type: steps

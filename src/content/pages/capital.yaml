@@ -1,20 +1,19 @@
 id: capital
 type: page
 owner: company
-image: head-investors
 sections:
+  - id: contact
+    type: statement
   - id: profile
     type: facts
-  - id: scope
-    type: statement
     band: true
-  - id: contact
+  - id: scope
     type: statement
 translations:
   tr-TR:
     status: published
     title: "Yatırımcılar için"
-    summary: "{{holding}} olarak kendi teknolojimizi geliştiriyor, bağımsız girişimlere de yatırım yapıyoruz."
+    summary: "{{holding}} kendi yazılımlarını geliştirir ve bağımsız girişimlere yatırım yapar. Şirket belgeleri için yatırımcı ilişkilerine yazabilirsiniz."
     texts:
       profile:
         title: "Şirket profili"
@@ -27,12 +26,12 @@ translations:
         title: "Ürün planı ve yatırımlar"
         md: "[Ürün durumu](/~page/product_status) sayfasında planladığımız ve geliştirdiğimiz yazılımları ayırıyoruz. [Yatırım yaklaşımımız](/~page/approach) bağımsız girişimleri kapsıyor. Bu sayfada yatırım tutarlarını veya ortaklık oranlarını paylaşmıyoruz."
       contact:
-        title: "Yatırımcı soruları"
-        md: "[{{email}}](mailto:{{email}}) adresine “Yatırımcı ilişkileri” konusuyla yazın. Kurumunuzu ve görüşmek istediğiniz konuyu belirtin. Girişiminiz için yatırım arıyorsanız [kurucular bölümünü](/~page/founders) inceleyin."
+        title: "Şirket belgesi isteyin"
+        md: "[{{email}}](mailto:{{email}}?subject=Yat%C4%B1r%C4%B1mc%C4%B1%20ili%C5%9Fkileri) adresine kurumunuzu, belge adını ve ilgili dönemi yazın. Ticaret unvanı ve adres için [künyeyi](/~page/impressum) inceleyin."
   en-GB:
     status: published
     title: "For investors"
-    summary: "At {{holding}} we develop our own technology and invest in independent ventures."
+    summary: "{{holding}} builds software and invests in independent ventures. Contact investor relations to request company documents."
     texts:
       profile:
         title: "Company profile"
@@ -45,12 +44,12 @@ translations:
         title: "Product plans and investments"
         md: "[Product status](/~page/product_status) distinguishes planned software from projects in development. Our [investment approach](/~page/approach) covers independent ventures. We do not disclose investment amounts or ownership percentages here."
       contact:
-        title: "Investor enquiries"
-        md: "Email [{{email}}](mailto:{{email}}) with “Investor relations” in the subject line. Tell us about your organisation and the topic you wish to discuss. If you seek funding, see [information for founders](/~page/founders)."
+        title: "Request a company document"
+        md: "Email [{{email}}](mailto:{{email}}?subject=Investor%20relations) with your organisation, the document name and the relevant period. See our [legal notice](/~page/impressum) for our registered name and address."
   de-DE:
     status: published
     title: "Für Investoren"
-    summary: "Bei {{holding}} entwickeln wir eigene Technologien und investieren in unabhängige Unternehmen."
+    summary: "{{holding}} entwickelt Software und investiert in unabhängige Start-ups. Unternehmensunterlagen können Sie bei der Investorenbetreuung anfragen."
     texts:
       profile:
         title: "Unternehmensprofil"
@@ -63,5 +62,5 @@ translations:
         title: "Produktpläne und Beteiligungen"
         md: "Der [Produktstatus](/~page/product_status) unterscheidet geplante Software von laufenden Entwicklungsprojekten. Unser [Investitionsansatz](/~page/approach) betrifft unabhängige Unternehmen. Investitionssummen und Beteiligungsquoten veröffentlichen wir hier nicht."
       contact:
-        title: "Anfragen von Investoren"
-        md: "Schreiben Sie an [{{email}}](mailto:{{email}}) mit dem Betreff „Investorenanfrage“. Nennen Sie Ihre Organisation und Ihr Anliegen. Sie suchen Kapital für Ihr Unternehmen? Lesen Sie die [Hinweise für Gründungsteams](/~page/founders)."
+        title: "Unterlagen anfordern"
+        md: "Nennen Sie in Ihrer E-Mail an [{{email}}](mailto:{{email}}?subject=Investorenanfrage) Ihre Organisation, das Dokument und den Zeitraum. Firma und Anschrift stehen im [Impressum](/~page/impressum)."

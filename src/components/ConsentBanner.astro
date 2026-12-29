@@ -333,13 +333,20 @@ const policy = ctx.page('cookies');
     var wire = function () {
       opener = document.querySelector('button[data-consent-open]');
       if (!opener) return;
-      opener.hidden = false;
-      opener.addEventListener('click', function () {
-        press = last;
-        fromFooter = true;
-        // An open banner keeps the switches the visitor has not saved yet; only the focus moves there.
-        if (!shown) show();
-        btn('accept').focus();
+      document.querySelectorAll('button[data-consent-open], button[data-consent-policy]').forEach(function (trigger) {
+        trigger.hidden = false;
+        trigger.addEventListener('click', function () {
+          opener = trigger;
+          press = last;
+          fromFooter = true;
+          if (!shown) show();
+          if (trigger.hasAttribute('data-consent-policy')) {
+            if (settings.hidden) btn('settings').click();
+            toggles.analytics.focus();
+          } else {
+            btn('accept').focus();
+          }
+        });
       });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);

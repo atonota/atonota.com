@@ -2,9 +2,9 @@ id: privacy
 type: page
 owner: legal
 legal: true
-legal_draft: false
-written: "2026-12-28"
-# Privacy notice, reviewed by a lawyer (owner, 27 December 2026). The controller's name, address and e-mail are placeholders (demo).
+legal_draft: true
+written: "2026-12-29"
+# Earlier version reviewed on 27 December. The new draft describes the local email workflow.
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
 sections:
   - { id: overview, type: prose }
@@ -24,14 +24,14 @@ translations:
   de-DE:
     status: published
     title: Datenschutzhinweis
-    summary: Welche Daten beim Besuch dieser Website anfallen, wer sie verarbeitet und welche Rechte Sie nach DSGVO und KVKK haben. Besuche messen wir nur mit Ihrer Einwilligung.
+    summary: Wir messen Besuche nur mit Ihrer Einwilligung zur Analyse. Auskunft über Ihre Daten können Sie per Post anfordern.
     texts:
       overview:
         title: Das Wichtigste vorab
         md: |
           Diese Website ist statisch. Sie wird bei GitHub Pages bereitgestellt und besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
 
-          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur drei Einstellungen ab, die Ihr Gerät nicht verlassen. Zwei davon sind Ihre Design-Wahl und Ihre Entscheidung im Cookie-Hinweis. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen. Formulare gibt es auf dieser Website derzeit nicht.
+          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur drei Einstellungen ab, die Ihr Gerät nicht verlassen. Zwei davon sind Ihre Design-Wahl und Ihre Entscheidung im Cookie-Hinweis. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen.
 
           Mit Ihrer Einwilligung messen wir Besuche mit Google Analytics 4, Yandex Metrica und Microsoft Clarity. Wir laden diese Dienste über den Google Tag Manager. Einzelheiten stehen im Abschnitt zur Reichweitenmessung und in der [Cookie-Richtlinie](/~page/cookies).
 
@@ -76,31 +76,27 @@ translations:
 
           Welche Cookies die Dienste setzen und wie lange sie gelten, erklärt unsere [Cookie-Richtlinie](/~page/cookies).
       forms:
-        title: Kontaktformulare
+        title: E-Mail-Entwürfe und Anfragen
         md: |
-          ### Derzeit gibt es keine Formulare
+          Für eine [Gründungsanfrage](/~page/founders) erstellt Ihr Browser einen E-Mail-Entwurf. Prüfen Sie ihn, bevor Sie ihn über Ihr E-Mail-Programm senden. Das Erstellen oder Öffnen des Entwurfs verschickt keine Nachricht. Geben Sie keine vertraulichen Daten ein.
 
-          Diese Website enthält derzeit kein Formular. Wir erhalten und speichern auf diesem Weg nichts.
-
-          ### Sobald es ein Kontaktformular gibt
-
-          Wir verarbeiten dann die Angaben, die Sie eintragen. Das sind Ihr Name, Ihre E-Mail-Adresse, Ihre Nachricht und freiwillig Ihre Organisation. Wir nutzen sie ausschließlich, um Ihre Anfrage zu beantworten.
+          Wir verwenden Ihre Kontaktdaten und Ihre Nachricht, um Ihre Anfrage zu beantworten.
 
           Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage auf einen Vertrag zielt, sonst unser berechtigtes Interesse an der Beantwortung nach Art. 6 Abs. 1 lit. f DSGVO. Nach dem KVKK stützen wir uns auf Art. 5 Abs. 2 lit. c und lit. f.
 
-          Wir löschen die Angaben, wenn Ihr Anliegen erledigt ist, spätestens sechs Monate nach unserer letzten Nachricht. Gesetzliche Aufbewahrungspflichten gehen vor. Bevor ein Formular aktiv wird, ergänzen wir diesen Hinweis um den technischen Dienstleister, der die Nachrichten zustellt.
+          Wir löschen die Angaben, wenn Ihr Anliegen erledigt ist, spätestens sechs Monate nach unserer letzten Nachricht. Gesetzliche Aufbewahrungspflichten gehen vor.
       email:
         title: Kontakt per E-Mail, per Post und über GitHub
         md: |
           Wenn Sie uns eine E-Mail schreiben, erhalten wir Ihre Adresse und Ihre Nachricht. Wir nutzen diese Angaben nur, um Ihre Anfrage zu beantworten.
 
-          Wenn Sie uns per Post schreiben, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihres Schreibens, um Ihr Anliegen zu bearbeiten. Schreiben Sie uns über GitHub, verarbeiten wir Ihren Benutzernamen und Ihren Beitrag. Öffentliche Beiträge kann dort jeder lesen. Eine Telefonnummer haben wir noch nicht veröffentlicht. Rechtsgrundlagen und Löschfristen entsprechen denen für die Kontaktformulare.
+          Wenn Sie uns per Post schreiben, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihres Schreibens, um Ihr Anliegen zu bearbeiten. Schreiben Sie uns über GitHub, verarbeiten wir Ihren Benutzernamen und Ihren Beitrag. Öffentliche Beiträge kann dort jeder lesen. Rechtsgrundlagen und Löschfristen entsprechen denen für Anfragen.
 
           Geschäftliche Korrespondenz bewahren wir auf, soweit Handels- und Steuerrecht es verlangen. Nach Art. 82 des türkischen Handelsgesetzbuchs (Türk Ticaret Kanunu) sind das bis zu zehn Jahre.
       applications:
         title: Bewerbungen
         md: |
-          Bewerbungen per E-Mail oder über das Bewerbungsformular nutzen wir nur für das Auswahlverfahren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil die Verarbeitung der Anbahnung eines Arbeitsverhältnisses dient. Nach dem KVKK stützen wir uns auf Art. 5 Abs. 2 lit. c.
+          Bewerbungen per E-Mail nutzen wir nur für das Auswahlverfahren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil die Verarbeitung der Anbahnung eines Arbeitsverhältnisses dient. Nach dem KVKK stützen wir uns auf Art. 5 Abs. 2 lit. c.
 
           Zugriff haben nur die Personen, die an der Auswahl beteiligt sind. Sagen wir ab, löschen wir Ihre Unterlagen sechs Monate nach der Absage. Diese Frist erlaubt uns, auf mögliche Ansprüche nach dem Allgemeinen Gleichbehandlungsgesetz zu reagieren. Möchten Sie in unseren Talentpool aufgenommen werden, fragen wir Sie gesondert um Ihre Einwilligung.
       rights:
@@ -142,19 +138,17 @@ translations:
         title: Änderungen
         md: |
           Wir passen diesen Hinweis an, wenn sich die Website, ihre Dienste oder die Rechtslage ändern. Es gilt die hier veröffentlichte Fassung.
-
-          Stand: 28. Dezember 2026.
   en-GB:
     status: published
     title: Privacy notice
-    summary: What data is processed when you visit this website, who processes it and what rights you have under the GDPR and the KVKK. We measure visits only with your consent.
+    summary: We measure visits only if you agree to analytics. You can request information about your data by post.
     texts:
       overview:
         title: The essentials first
         md: |
           This is a static website. It is served by GitHub Pages and consists of finished pages that are simply delivered when you visit.
 
-          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only three settings, and they never leave your device. Two of them are your theme choice and your decision in the cookie notice. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it. This website has no forms at present.
+          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only three settings, and they never leave your device. Two of them are your theme choice and your decision in the cookie notice. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it.
 
           With your consent we measure visits with Google Analytics 4, Yandex Metrica and Microsoft Clarity. We load these services through Google Tag Manager. The section on audience measurement and our [cookie policy](/~page/cookies) give the details.
 
@@ -199,31 +193,27 @@ translations:
 
           Our [cookie policy](/~page/cookies) explains which cookies the services set and how long they last.
       forms:
-        title: Contact forms
+        title: Email drafts and enquiries
         md: |
-          ### There are no forms at present
+          For a [startup application](/~page/founders), your browser prepares an email draft. Review it before sending it from your email app. Creating or opening the draft does not send us a message. Leave out confidential information.
 
-          This website has no form at present. We receive and store nothing in this way.
-
-          ### Once there is a contact form
-
-          We will then process the details you enter. These are your name, your email address, your message and, if you wish, your organisation. We use them only to answer your enquiry.
+          We use your contact details and message to answer your enquiry.
 
           The legal basis is Art. 6(1)⁠(b) GDPR where your enquiry concerns a contract, and otherwise our legitimate interest in replying under Art. 6(1)⁠(f) GDPR. Under the KVKK we rely on Art. 5(2)⁠(c) and (f).
 
-          We delete the details once your matter is settled, no later than six months after our last message. Statutory retention duties take precedence. Before a form goes live, we will add to this notice the technical service provider that delivers the messages.
+          We delete the details once your matter is settled, no later than six months after our last message. Statutory retention duties take precedence.
       email:
         title: Contact by email, by post and through GitHub
         md: |
           When you write to us by email, we receive your address and your message. We use this information only to answer your enquiry.
 
-          When you write to us by post, we process your contact details and the content of your letter in order to deal with your matter. If you write to us through GitHub, we process your user name and your post. Anyone can read public posts there. We have not published a telephone number yet. The legal bases and deletion periods are the same as for the contact forms.
+          When you write to us by post, we process your contact details and the content of your letter in order to deal with your matter. If you write to us through GitHub, we process your user name and your post. Anyone can read public posts there. The legal bases and deletion periods are the same as for enquiries.
 
           We keep business correspondence for as long as commercial and tax law require. Under Art. 82 of the Turkish Commercial Code (Türk Ticaret Kanunu) this is up to ten years.
       applications:
         title: Applications
         md: |
-          We use applications sent by email or through the application form only for the selection process. The legal basis is Art. 6(1)⁠(b) GDPR, because the processing serves steps prior to an employment relationship. Under the KVKK we rely on Art. 5(2)⁠(c).
+          We use applications sent by email only for the selection process. The legal basis is Art. 6(1)⁠(b) GDPR, because the processing serves steps prior to an employment relationship. Under the KVKK we rely on Art. 5(2)⁠(c).
 
           Only the people involved in the selection have access. If we decline your application, we delete your documents six months after our decision. This period allows us to respond to possible claims under the German General Equal Treatment Act (AGG). If you would like to join our talent pool, we will ask for your consent separately.
       rights:
@@ -265,19 +255,17 @@ translations:
         title: Changes
         md: |
           We update this notice when the website, its services or the law change. The version published here applies.
-
-          As at 28 December 2026.
   tr-TR:
     status: published
     title: Gizlilik bildirimi
-    summary: Bu siteyi ziyaret ettiğinizde hangi verilerin oluştuğu, bunları kimin işlediği ve GDPR ile KVKK kapsamındaki haklarınız. Ziyaretleri yalnızca onayınızla ölçeriz.
+    summary: Ziyaretleri yalnızca analize onay verirseniz ölçeriz. Verilerinizle ilgili bilgi almak için bize posta yoluyla başvurabilirsiniz.
     texts:
       overview:
-        title: Önce en önemlisi
+        title: Ziyaret sırasında işlenen veriler
         md: |
           Bu site statik bir sitedir. GitHub Pages üzerinden sunulur. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
-          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca üç ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır. Bu sitede şu anda form yoktur.
+          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca üç ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır.
 
           Onay verirseniz ziyaretleri Google Analytics 4, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetleri Google Tag Manager ile yükleriz. Ayrıntılar ziyaret ölçümü bölümünde ve [çerez politikamızda](/~page/cookies) yer alır.
 
@@ -322,31 +310,27 @@ translations:
 
           Hizmetlerin hangi çerezleri koyduğunu ve bu çerezlerin ne kadar kaldığını [çerez politikamız](/~page/cookies) açıklar.
       forms:
-        title: İletişim formları
+        title: E-posta taslakları ve talepler
         md: |
-          ### Şu anda form yoktur
+          [Girişim başvurusunda](/~page/founders) tarayıcınız bir e-posta taslağı hazırlar. Taslağı oluşturduğunuzda veya açtığınızda bize mesaj gitmez. Mesajı kontrol edip e-posta uygulamanızdan gönderin. Gizli bilgi eklemeyin.
 
-          Bu sitede şu anda form yoktur. Bu yolla hiçbir veri almayız ve saklamayız.
-
-          ### İletişim formu açıldığında
-
-          O zaman girdiğiniz bilgileri işleriz. Bunlar adınız, e-posta adresiniz, mesajınız ve isterseniz kurumunuzdur. Bu bilgileri yalnızca talebinizi yanıtlamak için kullanırız.
+          Talebinizi yanıtlamak için iletişim bilgilerinizi ve mesajınızı kullanırız.
 
           Talebiniz bir sözleşmeyle ilgiliyse hukuki dayanak GDPR 6. madde 1. fıkra b bendidir. Diğer durumlarda dayanak, yanıt vermedeki meşru menfaatimizdir (GDPR 6. madde 1. fıkra f bendi). KVKK kapsamında 5. madde 2. fıkra c ve f bentlerine dayanırız.
 
-          Bilgileri talebiniz sonuçlanınca, en geç de son mesajımızdan altı ay sonra sileriz. Yasal saklama yükümlülükleri saklıdır. Bir form etkinleşmeden önce mesajları ileten teknik hizmet sağlayıcıyı bu bildirime ekleriz.
+          Bilgileri talebiniz sonuçlanınca, en geç de son mesajımızdan altı ay sonra sileriz. Yasal saklama yükümlülükleri saklıdır.
       email:
         title: E-posta, posta ve GitHub ile iletişim
         md: |
           Bize e-posta yazarsanız adresinizi ve mesajınızı alırız. Bu bilgileri yalnız talebinizi yanıtlamak için kullanırız.
 
-          Bize posta ile yazarsanız iletişim bilgilerinizi ve mektubunuzun içeriğini işleriz. Bunu talebinizi yürütmek için yaparız. GitHub üzerinden yazarsanız kullanıcı adınızı ve yazdıklarınızı işleriz. Oradaki açık kayıtları herkes okuyabilir. Telefon numaramızı henüz yayımlamadık. Hukuki dayanaklar ve silme süreleri iletişim formlarıyla aynıdır.
+          Bize posta ile yazarsanız iletişim bilgilerinizi ve mektubunuzun içeriğini işleriz. Bunu talebinizi yürütmek için yaparız. GitHub üzerinden yazarsanız kullanıcı adınızı ve yazdıklarınızı işleriz. Oradaki açık kayıtları herkes okuyabilir. Hukuki dayanaklar ve silme süreleri diğer taleplerle aynıdır.
 
           Ticari yazışmaları ticaret ve vergi hukukunun gerektirdiği süre boyunca saklarız. Türk Ticaret Kanunu 82. madde uyarınca bu süre on yıla kadar çıkabilir.
       applications:
         title: İş başvuruları
         md: |
-          E-postayla ya da başvuru formuyla gelen başvuruları yalnızca seçme süreci için kullanırız. Hukuki dayanak GDPR 6. madde 1. fıkra b bendidir. Çünkü işleme, bir iş ilişkisinin kurulmasından önceki adımlara hizmet eder. KVKK kapsamında 5. madde 2. fıkra c bendine dayanırız.
+          E-postayla gelen başvuruları yalnızca seçme süreci için kullanırız. Hukuki dayanak GDPR 6. madde 1. fıkra b bendidir. Çünkü işleme, bir iş ilişkisinin kurulmasından önceki adımlara hizmet eder. KVKK kapsamında 5. madde 2. fıkra c bendine dayanırız.
 
           Başvurunuza yalnızca seçme sürecindeki kişiler erişir. Başvurunuzu olumsuz yanıtlarsak belgelerinizi kararımızdan altı ay sonra sileriz. Bu süre, Alman Genel Eşit Muamele Kanunu (AGG) kapsamındaki olası taleplere yanıt vermemizi sağlar. Aday havuzumuza katılmak isterseniz onayınızı ayrıca isteriz.
       rights:
@@ -388,5 +372,3 @@ translations:
         title: Değişiklikler
         md: |
           Site, hizmetleri ya da hukuki durum değiştiğinde bu bildirimi güncelleriz. Burada yayımlanan sürüm geçerlidir.
-
-          Sürüm tarihi 28 Aralık 2026 Pazartesi günüdür.

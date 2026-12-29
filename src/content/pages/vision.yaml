@@ -1,7 +1,6 @@
 id: vision
 type: page
 owner: company
-image: head-approach
 sections:
   - id: intro
     type: statement
@@ -40,7 +39,7 @@ translations:
         text: "Ekiplerin kullandıkları yazılımın nasıl çalıştığını görebilmeleri için kodu yayımlıyoruz."
       capital:
         title: "Ürünlerin ötesinde"
-        md: "[Araştırma ve geliştirme çalışmalarımız](/~page/research) bu tercihleri somutlaştırıyor. Kendi ekibimizin dışında ürün geliştiren girişimlere de [yatırım yapıyoruz](/~page/approach)."
+        md: "[Araştırmalarımızda](/~page/research) ekiplerin hangi bilgilere ihtiyacı olduğunu inceliyoruz. [Yatırım görüşmelerinde](/~page/approach) kuruculara aynı soruyu soruyoruz. Geliştirdiğiniz çözüm kimin hangi işini kolaylaştırıyor?"
   en-GB:
     status: published
     title: "Our vision"
@@ -66,7 +65,7 @@ translations:
         text: "We publish our code so teams can see how the software they use works."
       capital:
         title: "Beyond our products"
-        md: "Our [research and development](/~page/research) puts these choices into practice. We also [invest in independent ventures](/~page/approach) building products of their own."
+        md: "Our [research](/~page/research) explores the information each team needs. In [investment discussions](/~page/approach), we ask founders whose work their product simplifies and how."
   de-DE:
     status: published
     title: "Unsere Vision"
@@ -92,4 +91,4 @@ translations:
         text: "Wir veröffentlichen den Code, damit Teams die Funktionsweise ihrer Software nachvollziehen können."
       capital:
         title: "Über unsere Produkte hinaus"
-        md: "Unsere [Forschung und Entwicklung](/~page/research) setzt diese Ideen um. Wir [investieren auch in unabhängige Unternehmen](/~page/approach), die eigene Produkte entwickeln."
+        md: "Unsere [Forschung](/~page/research) untersucht, welche Informationen Teams benötigen. Bei [Investitionsgesprächen](/~page/approach) fragen wir, wessen Arbeit das Produkt wie erleichtert."

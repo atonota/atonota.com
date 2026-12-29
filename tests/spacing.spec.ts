@@ -4,7 +4,7 @@ import {open} from './helpers';
 for (const width of [320,393,768,1440]) {
   test('company choices align with equal clear space at '+width,async({page})=>{
     await page.setViewportSize({width,height:852});
-    await open(page,'tr/kunye');
+    await open(page,'tr/grup-yapisi');
     await page.evaluate(()=>document.fonts.ready);
     const list=page.locator('.company .options').first();
     const boxes=await list.evaluate(el=>{
@@ -14,7 +14,7 @@ for (const width of [320,393,768,1440]) {
         return [r.left-parent.left,parent.right-r.right,r.top,r.width,r.height].map(Math.round);
       });
     });
-    expect(boxes).toHaveLength(5);
+    expect(boxes).toHaveLength(3);
     for(const y of new Set(boxes.map(b=>b[2]))){
       const row=boxes.filter(b=>b[2]===y);
       expect(row[0][0]).toBe(0);

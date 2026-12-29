@@ -1,19 +1,19 @@
 id: home
 type: page
 owner: company
-image: hero-home
+image: report-interim
 sections:
   - id: hero
     type: hero
-    primary: "/~page/product_vision"
-    secondary: "/~page/contact"
+    primary: "/~page/portfolio"
+    secondary: "/~page/approach"
   - { id: directory, type: statement, variant: product-index }
   - id: intro
     type: paths
     items:
-      - { id: products, target: "/~page/portfolio", photo: head-portfolio }
-      - { id: research, target: "/~page/research", photo: head-value-creation }
-      - { id: investment, target: "/~page/approach", photo: head-approach }
+      - { id: products, target: "/~page/portfolio" }
+      - { id: research, target: "/~page/research" }
+      - { id: investment, target: "/~page/approach" }
   - { id: portfolio, type: portfolio, band: true }
   - { id: modules, type: statement }
   - id: open
@@ -21,7 +21,7 @@ sections:
     items:
       - { id: lab, target: "/~page/research", icon: compass }
       - { id: source, target: "/~page/open_source", icon: github }
-  - { id: founders, type: split, photo: head-partners, band: true }
+  - { id: founders, type: statement, band: true }
   - id: corporate
     type: cards
     items:
@@ -36,8 +36,8 @@ translations:
     summary: "Bei {{holding}} verbinden wir Forschung und Produktentwicklung. Mit {{corecore}} schaffen wir die Basis für Unternehmenssoftware. Wir investieren auch in unabhängige Start-ups."
     texts:
       hero:
-        primary: Produktvision ansehen
-        secondary: Kontakt aufnehmen
+        primary: "Produkte ansehen"
+        secondary: "Investitionsansatz"
         about: "Über {{holding}}"
       holding:
         label: "Die {{holding}} Gruppe"
@@ -46,7 +46,7 @@ translations:
         group: Gruppenstruktur
         ecosystem: Unser Ökosystem
         sectors: Branchen
-        capital: Kapital und Investitionen
+        capital: "Informationen für Investoren"
         caption: Bereiche unserer Produktvision
       directory:
         status: Entwicklungsstand der Produkte
@@ -75,7 +75,7 @@ translations:
         screen: "{{corecore}} auf Englisch mit Beispieldaten"
       modules:
         title: "Module auf Basis von {{corecore}}"
-        lead: Wir entwickeln HRMS TR für die Personalverwaltung. Den Anfang machen Urlaubsanträge.
+        lead: "Wir entwickeln HRMS TR für die Personalverwaltung. Den Anfang machen Urlaubsanträge."
         md: |
           - **CRM** ist für die Verwaltung von Kunden und Verkaufschancen geplant.
           - **Webshop** ist für den Produktkatalog, den Warenkorb und Bestellungen geplant.
@@ -123,8 +123,8 @@ translations:
     summary: "At {{holding}}, we bring research and product development together. We’re building {{corecore}} as a foundation for business software and investing in independent startups."
     texts:
       hero:
-        primary: Explore our product vision
-        secondary: Get in touch
+        primary: "Explore products"
+        secondary: "Investment approach"
         about: "About {{holding}}"
       holding:
         label: "The {{holding}} group"
@@ -133,7 +133,7 @@ translations:
         group: Group structure
         ecosystem: Our ecosystem
         sectors: Sectors
-        capital: Capital and investment
+        capital: "Investor information"
         caption: areas in our product vision
       directory:
         status: Product development status
@@ -162,7 +162,7 @@ translations:
         screen: "{{corecore}} dashboard with sample data"
       modules:
         title: "Modules for {{corecore}}"
-        lead: We’re developing HRMS TR for human resources teams, starting with leave requests.
+        lead: "We’re developing HRMS TR for human resources teams, starting with leave requests."
         md: |
           - **CRM** is planned for managing customers and sales opportunities.
           - **Webshop** is planned for managing the product catalogue, shopping basket and orders.
@@ -210,8 +210,8 @@ translations:
     summary: "{{holding}} çatısı altında araştırma ve ürün geliştirmeyi bir araya getiriyoruz. Kurumsal yazılımlarımızı {{corecore}} üzerine kuruyor, bağımsız girişimlere de yatırım yapıyoruz."
     texts:
       hero:
-        primary: Ürün vizyonunu keşfedin
-        secondary: Bize ulaşın
+        primary: "Ürünleri inceleyin"
+        secondary: "Yatırım yaklaşımımız"
         about: "{{holding}} hakkında"
       holding:
         label: "{{holding}} Grubu"
@@ -220,7 +220,7 @@ translations:
         group: Grup yapısı
         ecosystem: Ekosistemimiz
         sectors: Sektörler
-        capital: Sermaye ve yatırımlar
+        capital: "Yatırımcılar için"
         caption: çalışma alanını kapsayan ürün vizyonumuz
       directory:
         status: Ürünlerin geliştirme durumu
@@ -249,7 +249,7 @@ translations:
         screen: "Örnek verilerle {{corecore}} yönetim paneli"
       modules:
         title: "{{corecore}} modülleri"
-        lead: İnsan kaynakları için HRMS TR’yi geliştiriyoruz. İlk adımda izin taleplerine odaklanıyoruz.
+        lead: "İnsan kaynakları için HRMS TR’yi geliştiriyoruz. İlk adımda izin taleplerine odaklanıyoruz."
         md: |
           - **CRM**, müşterileri ve satış fırsatlarını takip etmek için planlandı.
           - **Webshop**, ürün kataloğunu, alışveriş sepetini ve siparişleri yönetmek için planlandı.

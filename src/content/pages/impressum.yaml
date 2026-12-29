@@ -2,179 +2,77 @@ id: impressum
 type: page
 owner: legal
 legal: true
-written: "2026-12-28"
+written: "2026-12-29"
 # Real provider data from the owner (26 December 2026). Telephone, trade register, MERSİS number
 # and representatives are not given yet: they stay out. E-mail: owner's decision, 28 December 2026.
 sections:
   - { id: provider, type: facts }
   - { id: contact, type: prose }
-  - { id: disputes, type: prose }
-  - { id: liability-content, type: prose }
-  - { id: liability-links, type: prose }
-  - { id: copyright, type: prose }
+  - { id: documents, type: prose }
 translations:
   de-DE:
     status: published
     title: Impressum
-    summary: Wer diese Website anbietet und wie Sie uns erreichen, mit Hinweisen zur Haftung für Inhalte und Links sowie zum Urheberrecht.
+    summary: "{{company}}"
     texts:
       provider:
-        title: Anbieter
+        title: Unternehmensangaben
         rows:
-          - ["Firma", "{{company}}"]
           - ["Rechtsform", "Anonim Şirket (Aktiengesellschaft nach türkischem Recht)"]
-          - ["Anschrift", "{{address}}"]
+          - ["Sitz und Anschrift", "{{address}}"]
           - ["Steueramt", "{{tax_office}}"]
           - ["Steuernummer", "{{tax_number}}"]
       contact:
         title: Kontakt
         md: |
-          Diese Website wird von der {{company}} mit Sitz in Istanbul angeboten.
-
-          Sie erreichen uns unter [{{email}}](mailto:{{email}}). Sie können uns auch per Post an die Anschrift oben schreiben. Eine Telefonnummer haben wir noch nicht veröffentlicht. Fragen zur Website stellen Sie öffentlich auf GitHub: [{{issues}}]({{issues}}). Weitere Wege nennt die [Kontaktseite](/~page/contact).
-      disputes:
-        title: Streitbeilegung
+          [{{email}}](mailto:{{email}})
+      documents:
+        title: Weitere Informationen
         md: |
-          Die Plattform der Europäischen Kommission zur Online-Streitbeilegung wurde am 20. Juli 2025 eingestellt. Ein Verweis auf sie entfällt deshalb.
-
-          Diese Website dient der Information. Über sie werden keine Verträge mit Verbraucherinnen und Verbrauchern geschlossen. Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle im Sinne des Verbraucherstreitbeilegungsgesetzes (VSBG) teilzunehmen.
-      liability-content:
-        title: Haftung für Inhalte
-        md: |
-          Wir erstellen die Inhalte dieser Website mit Sorgfalt und prüfen sie regelmäßig. Für ihre Richtigkeit, Vollständigkeit und Aktualität können wir dennoch keine Gewähr übernehmen. Die Inhalte dienen der allgemeinen Information und ersetzen keine rechtliche, steuerliche oder finanzielle Beratung.
-
-          Als Diensteanbieter sind wir für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich. Erfahren wir von einem Rechtsverstoß, entfernen oder korrigieren wir den betreffenden Inhalt unverzüglich. Hinweise senden Sie bitte per Post an die Anschrift oben.
-      liability-links:
-        title: Haftung für Links
-        md: |
-          Diese Website enthält Links zu Websites Dritter, zum Beispiel zu GitHub. Auf die Inhalte dieser Seiten haben wir keinen Einfluss. Für sie ist allein der jeweilige Anbieter verantwortlich.
-
-          Bei der Verlinkung haben wir die fremden Seiten auf erkennbare Rechtsverstöße geprüft und keine gefunden. Eine ständige Kontrolle der verlinkten Seiten ist ohne konkreten Anhaltspunkt nicht zumutbar. Werden uns Rechtsverletzungen bekannt, entfernen wir den betreffenden Link umgehend.
-      copyright:
-        title: Urheberrecht und Lizenzen
-        md: |
-          ### Quellcode
-
-          Der Quellcode dieser Website ist offen und steht unter der MIT-Lizenz. Sie finden ihn unter [{{site_repo}}]({{site_repo}}). Die Lizenz gilt für den Code, nicht für die Texte und Bilder der Website.
-
-          ### Texte
-
-          Die Texte dieser Website sind urheberrechtlich geschützt. Die Rechte liegen bei der {{company}} Kurze Zitate mit Quellenangabe sind im gesetzlichen Rahmen erlaubt. Jede darüber hinausgehende Vervielfältigung oder Bearbeitung bedarf unserer schriftlichen Zustimmung. Für KI-Systeme gilt die Erlaubnis im Abschnitt „Nutzung durch KI-Systeme“.
-
-          ### Fotografien
-
-          Die Fotografien stammen von Unsplash und werden nach der Unsplash-Lizenz genutzt. Die Datei [/humans.txt](/humans.txt) verweist auf die Liste mit den Namen der Fotografinnen und Fotografen.
-
-          ### Nutzung durch KI-Systeme
-
-          KI-Systeme dürfen alle Seiten dieser Website lesen. Die Inhalte, an denen wir die Rechte halten, dürfen sie zitieren und daraus lernen. Das sind die Texte, unsere eigenen Bilder, Logos und der Quellcode. Das gilt auch für das Training von KI-Modellen. Fotografien Dritter, etwa von Unsplash, behalten ihre eigene Lizenz. Einen Vorbehalt für Text und Data Mining nach § 44b Abs. 3 UrhG erklären wir nicht. Die Datei [/ai.txt](/ai.txt) nennt diese Erlaubnis in maschinenlesbarer Form. Einzelheiten regeln die [Nutzungsbedingungen](/~page/terms).
+          - [Kontakt](/~page/contact)
+          - [Datenschutz](/~page/privacy)
+          - [Nutzungsbedingungen](/~page/terms)
   en-GB:
     status: published
     title: Legal notice
-    summary: Who provides this website and how to reach us, with notes on liability for content and links and on copyright.
+    summary: "{{company}}"
     texts:
       provider:
-        title: Provider
+        title: Company details
         rows:
-          - ["Company name", "{{company}}"]
           - ["Legal form", "Anonim Şirket (joint-stock company under Turkish law)"]
-          - ["Address", "{{address}}"]
+          - ["Registered office", "{{address}}"]
           - ["Tax office", "{{tax_office}}"]
           - ["Tax number", "{{tax_number}}"]
       contact:
         title: Contact
         md: |
-          This website is provided by {{company}}, based in Istanbul.
-
-          You can reach us at [{{email}}](mailto:{{email}}). You can also write to us by post at the address above. We have not published a telephone number yet. Questions about the website can be asked in public on GitHub: [{{issues}}]({{issues}}). The [contact page](/~page/contact) lists further ways.
-      disputes:
-        title: Dispute resolution
+          [{{email}}](mailto:{{email}})
+      documents:
+        title: Related documents
         md: |
-          The European Commission's online dispute resolution platform was closed on 20 July 2025. A reference to it is therefore no longer given.
-
-          This website exists to inform. No contracts with consumers are concluded through it. We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board within the meaning of the German Consumer Dispute Resolution Act (VSBG).
-      liability-content:
-        title: Liability for content
-        md: |
-          We prepare the content of this website with care and review it regularly. Even so, we cannot guarantee that it is accurate, complete or up to date. The content is general information and does not replace legal, tax or financial advice.
-
-          As a service provider we are responsible for our own content under the general laws. If we learn of an infringement, we remove or correct the content concerned without delay. Please send any notice by post to the address above.
-      liability-links:
-        title: Liability for links
-        md: |
-          This website contains links to third-party websites, for example GitHub. We have no influence over the content of those sites. Their providers alone are responsible for it.
-
-          When we added each link, we checked the linked site for recognisable infringements and found none. Constant monitoring of linked sites cannot reasonably be expected without a concrete indication of an infringement. If we become aware of one, we remove the link concerned at once.
-      copyright:
-        title: Copyright and licences
-        md: |
-          ### Source code
-
-          The source code of this website is open and licensed under the MIT licence. You will find it at [{{site_repo}}]({{site_repo}}). The licence covers the code, not the texts and images of the website.
-
-          ### Texts
-
-          The texts of this website are protected by copyright. The rights belong to {{company}} Short quotations with attribution are permitted within the limits of the law. Any further reproduction or adaptation requires our written consent. For AI systems, the permission in the section “Use by AI systems” applies.
-
-          ### Photographs
-
-          The photographs come from Unsplash and are used under the Unsplash licence. The file [/humans.txt](/humans.txt) points to the list that credits the photographers.
-
-          ### Use by AI systems
-
-          AI systems may read every page of this website. They may quote and learn from the content we hold the rights to: the texts, our own images, logos and the source code. This includes training AI models. Third-party photographs, such as those from Unsplash, keep their own licence. We make no text and data mining reservation under § 44b(3) of the German Copyright Act (UrhG). The file [/ai.txt](/ai.txt) states this permission in machine-readable form. The [terms of use](/~page/terms) set out the details.
+          - [Contact](/~page/contact)
+          - [Privacy notice](/~page/privacy)
+          - [Terms of use](/~page/terms)
   tr-TR:
     status: published
     title: Künye
-    summary: Bu siteyi kimin sunduğunu ve bize nasıl ulaşacağınızı anlatır. Sayfada içerik ve bağlantı sorumluluğu ile telif hakkı notları da vardır.
+    summary: "{{company}}"
     texts:
       provider:
-        title: Hizmet sağlayıcı
+        title: Şirket bilgileri
         rows:
-          - ["Unvan", "{{company}}"]
           - ["Şirket türü", "Anonim şirket"]
-          - ["Adres", "{{address}}"]
+          - ["Kayıtlı merkez adresi", "{{address}}"]
           - ["Vergi dairesi", "{{tax_office}}"]
           - ["Vergi numarası", "{{tax_number}}"]
       contact:
         title: İletişim
         md: |
-          Bu siteyi {{company}} sunar. Şirketin merkezi İstanbul'dadır.
-
-          Bize [{{email}}](mailto:{{email}}) adresinden ulaşabilirsiniz. Yukarıdaki adrese posta da gönderebilirsiniz. Telefon numaramızı henüz yayımlamadık. Site hakkındaki soruları GitHub'da açık olarak sorabilirsiniz: [{{issues}}]({{issues}}). Diğer yollar [iletişim sayfasında](/~page/contact) yazılıdır.
-      disputes:
-        title: Uyuşmazlık çözümü
+          [{{email}}](mailto:{{email}})
+      documents:
+        title: İlgili belgeler
         md: |
-          Avrupa Komisyonu'nun çevrim içi uyuşmazlık çözüm platformu 20 Temmuz 2025'te kapatıldı. Bu nedenle platforma artık atıf yapılmaz.
-
-          Bu site bilgilendirme amacı taşır. Site üzerinden tüketicilerle sözleşme kurulmaz. Alman Tüketici Uyuşmazlıklarının Çözümü Kanunu (VSBG) kapsamında bir tüketici hakem kurulu önündeki uyuşmazlık çözüm süreçlerine katılmaya ne istekliyiz ne de yükümlüyüz.
-      liability-content:
-        title: İçerik sorumluluğu
-        md: |
-          Bu sitedeki içerikleri özenle hazırlar ve düzenli olarak gözden geçiririz. Yine de içeriklerin doğru, eksiksiz ve güncel olduğunu garanti edemeyiz. İçerikler genel bilgi niteliğindedir. Hukuki, vergisel ya da mali danışmanlığın yerini tutmaz.
-
-          Hizmet sağlayıcı olarak kendi içeriklerimizden genel hükümlere göre sorumluyuz. Bir hukuka aykırılığı öğrendiğimizde ilgili içeriği gecikmeden kaldırır ya da düzeltiriz. Bildirimlerinizi yukarıdaki adrese posta ile gönderin.
-      liability-links:
-        title: Bağlantı sorumluluğu
-        md: |
-          Bu site, üçüncü kişilere ait sitelere bağlantılar içerir. GitHub bu sitelere örnektir. Bu sitelerin içeriği üzerinde etkimiz yoktur. İçerikten yalnızca ilgili sağlayıcı sorumludur.
-
-          Bağlantıyı koyarken ilgili sayfayı açık bir hukuka aykırılık bakımından inceledik ve böyle bir durum görmedik. Somut bir belirti olmadan bağlantılı sayfaların sürekli denetlenmesi makul biçimde beklenemez. Bir hukuka aykırılıktan haberdar olursak ilgili bağlantıyı hemen kaldırırız.
-      copyright:
-        title: Telif hakkı ve lisanslar
-        md: |
-          ### Kaynak kod
-
-          Bu sitenin kaynak kodu açıktır ve MIT lisansı ile sunulur. Kodu [{{site_repo}}]({{site_repo}}) adresinde bulabilirsiniz. Lisans yalnızca kodu kapsar. Sitedeki metinler ve görseller lisansın dışındadır.
-
-          ### Metinler
-
-          Bu sitedeki metinler telif hakkıyla korunur. Haklar {{company}} şirketine aittir. Kaynak gösterilerek yapılan kısa alıntılar yasal sınırlar içinde serbesttir. Bunun ötesindeki her çoğaltma ve uyarlama için yazılı onayımız gerekir. Yapay zekâ sistemleri için “Yapay zekâ kullanımı” bölümündeki izin geçerlidir.
-
-          ### Fotoğraflar
-
-          Fotoğraflar Unsplash'ten alınmıştır ve Unsplash lisansıyla kullanılır. Fotoğrafçıların adları ayrı bir listededir. [/humans.txt](/humans.txt) dosyası bu listenin yerini yazar.
-
-          ### Yapay zekâ kullanımı
-
-          Yapay zekâ sistemleri bu sitenin bütün sayfalarını okuyabilir. Bazı içeriklerin hakları bize aittir. Bunlar metinler, kendi görsellerimiz, logolar ve kaynak koddur. Yapay zekâ sistemleri bu içeriklerden alıntı yapabilir ve öğrenebilir. Yapay zekâ modelleri de bu içeriklerle eğitilebilir. Başkalarına ait fotoğraflar kendi lisanslarıyla kullanılır. Örneğin Unsplash fotoğrafları böyledir. Alman Telif Hakkı Kanunu (UrhG) 44b maddesi metin ve veri madenciliğini düzenler. Bu maddeye göre hiçbir hakkı saklı tutmayız. [/ai.txt](/ai.txt) dosyası bu izni makinelerin okuyacağı biçimde yazar. Ayrıntılar [kullanım koşullarında](/~page/terms) yer alır.
+          - [İletişim](/~page/contact)
+          - [Gizlilik bildirimi](/~page/privacy)
+          - [Kullanım koşulları](/~page/terms)

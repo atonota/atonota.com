@@ -2,64 +2,32 @@ id: corecore
 type: portfolio_company
 owner: product-team
 order: 1
-image: portfolio-corecore
 website: "{{corecore_dev}}"
-licence: MIT
 links:
   - { id: link-dev, url: "{{corecore_dev}}" }
   - { id: link-app, url: "{{corecore_app}}" }
-  - { id: link-repo, url: "{{corecore_repo}}" }
 translations:
   de-DE:
     status: published
     title: corecore
     slug: corecore
-    summary: "{{holding}} entwickelt {{corecore}} für Teams, die eine Anwendung für mehrere Firmen betreiben. Jede Firma erhält eine eigene Website und Datenbank."
+    summary: "Wir entwickeln {{corecore}} für Teams, die mehrere Unternehmen mit einer Anwendung betreuen. Jedes Unternehmen soll eine eigene Website und Datenbank erhalten."
     tagline: "Eigene Datenbank für jede Firma"
     sector: "Anwendungsplattform"
     body: |
-      ## Eine Anwendung für mehrere Firmen
+      ## Eine Anwendung für mehrere Unternehmen
 
-      Bei Software als Dienst (SaaS) nutzen Firmen eine Anwendung über das Internet. Jede Firma bildet einen eigenen Bereich, einen sogenannten Mandanten. {{corecore}} trennt diese Bereiche bereits bei der Einrichtung.
+      Ein Team möchte mehreren Unternehmen dieselbe Anwendung anbieten. Für jedes Unternehmen planen wir eine eigene Website und Datenbank. Jedes Unternehmen soll seine Mitglieder und Berechtigungen selbst verwalten.
 
-      ## Ein Urlaubsantrag in HRMS TR
+      ## Beispielentscheidung
 
-      Wir entwickeln HRMS TR für Personalteams in der Türkei. Ein Beispiel für den geplanten Ablauf zeigt die Aufgabenverteilung. Eine Mitarbeiterin meldet sich an und beantragt Urlaub. Die Anwendung leitet den Antrag zur Entscheidung an eine berechtigte Person der Firma weiter.
+      Wir entwickeln HRMS TR für Personalabteilungen in der Türkei. Der Urlaubsantrag in diesem Beispiel stammt aus HRMS TR.
 
-      [Anwendungen und geplante Module ansehen](/~page/portfolio)
+      Eine Beraterin arbeitet für zwei Unternehmen. Beim ersten darf sie Urlaubsanträge genehmigen. Beim zweiten darf sie nur ihren eigenen Antrag sehen. Im Beispiel bestätigt [{{idpass}}](/~portfolio/idp-pass) ihre Identität. {{corecore}} prüft ihre Rechte für das gewählte Unternehmen.
 
-      ## Was wir mit {{corecore}} vorhaben
+      [Produktpläne ansehen](/~page/product_vision)
 
-      Unsere Produktvision umfasst 73 Produktideen aus acht Bereichen. Wir wollen gemeinsame Berechtigungen für Vertrieb, Finanzen und weitere Anwendungen nutzen. HRMS TR ist in Entwicklung. CRM und Webshop sind geplant. Diese drei Anwendungen sind noch nicht verfügbar.
-
-      [Produktvision ansehen](/~page/product_vision)
-
-      ## Werkzeuge für Entwicklung und Verwaltung
-
-      Mit dem Entwicklungspaket (SDK) können Teams ihre Anwendungen an {{corecore}} anbinden. Im Verwaltungsbereich sollen Verantwortliche die Mitglieder und Rechte ihrer Firma verwalten.
-
-      ## Was Teams gemeinsam nutzen
-
-      {{corecore}} bündelt Mitgliedschaften, Berechtigungen, Abonnements und Datensicherung. Ein Assistent mit künstlicher Intelligenz schlägt Aktionen vor. Er führt sie erst nach menschlicher Zustimmung aus.
-
-      ## Anmeldung und Rechte
-
-      [{{idpass}}](/~portfolio/idp-pass) bestätigt die Identität über den offenen Standard OpenID Connect. {{corecore}} prüft danach die Rechte in der jeweiligen Firma. [Ein Beispiel aus der Entwicklung](/~page/research) zeigt, wie das bei einer Einladung funktioniert.
-
-      ## Stand und Dokumentation
-
-      Für {{corecore}} Cloud sind die Betriebsumgebungen noch nicht eingerichtet. Registrierung und Zahlung sind noch geschlossen. [{{corecore_dev}}]({{corecore_dev}}) zeigt den Entwicklungsstand. [{{corecore_app}}]({{corecore_app}}) richtet sich an Unternehmen.
-
-      ## Quellcode
-
-      Der [Hauptcode auf GitHub]({{corecore_repo}}) steht unter der MIT-Lizenz. Für eine Erweiterung des Hosting-Panels gilt AGPL-3.0.
-    thesis:
-      - title: Eine Datenbank je Unternehmen
-        text: Jeder Mandant erhält eine eigene Site und eine eigene Datenbank.
-      - title: Offener Code
-        text: Der Code ist öffentlich auf GitHub und steht unter der MIT-Lizenz.
-      - title: Der Mensch entscheidet
-        text: Der KI-Assistent schlägt vor. Er handelt erst, wenn ein Mensch zustimmt.
+      [Produktstatus prüfen](/~page/product_status)
     texts:
       link-dev:
         title: corecore.dev
@@ -67,59 +35,27 @@ translations:
       link-app:
         title: corecore.app
         text: Die Seite für Unternehmen, die mit {{corecore}} arbeiten wollen.
-      link-repo:
-        title: GitHub
-        text: Der offene Quellcode unter der MIT-Lizenz.
   en-GB:
     status: published
     title: corecore
     slug: corecore
-    summary: "{{holding}} builds {{corecore}} for teams running one application for many companies. Each company gets its own site and database."
+    summary: "We are developing {{corecore}} for teams serving multiple companies with one application. Each company would have a separate site and database."
     tagline: "A separate database for each company"
     sector: "Application platform"
     body: |
-      ## One application for many companies
+      ## One application, separate companies
 
-      With software as a service (SaaS), companies use an application over the internet. Each company has a separate workspace, called a tenant. {{corecore}} separates these workspaces from the moment they are created.
+      A team wants to offer one application to several companies. We plan a separate site and database for each company. Each company would manage its own members and permissions.
 
-      ## A leave request in HRMS TR
+      ## Example decision
 
-      We are developing HRMS TR for human resources teams in Türkiye. Here is an example of the intended workflow. An employee signs in and requests leave. The application routes the request to someone authorised to review it at that company.
+      We are developing HRMS TR for human resources teams in Türkiye. The leave request in this example comes from HRMS TR.
 
-      [Explore applications and planned modules](/~page/portfolio)
+      A manager advises two companies. At the first she can approve leave requests. At the second she can only view her own request. In this example, [{{idpass}}](/~portfolio/idp-pass) verifies her identity. {{corecore}} checks her permissions for the selected company.
 
-      ## What we plan to build with {{corecore}}
+      [Explore the product plans](/~page/product_vision)
 
-      Our product vision covers 73 product concepts across eight areas. We aim to share permissions across sales, finance and other applications. HRMS TR is in development. CRM and Webshop are planned. None of these three applications is available yet.
-
-      [Explore the product vision](/~page/product_vision)
-
-      ## Development and administration tools
-
-      Teams can use the software development kit (SDK) to connect applications to {{corecore}}. The administration panel is designed to let companies manage their own members and permissions.
-
-      ## What teams can reuse
-
-      {{corecore}} brings together memberships, permissions, subscriptions and backups. An artificial intelligence assistant suggests actions and waits for human approval before acting.
-
-      ## Sign-in and permissions
-
-      [{{idpass}}](/~portfolio/idp-pass) confirms identity through OpenID Connect, an open standard. {{corecore}} then checks permissions in the relevant company. [Our research example](/~page/research) follows an invitation from sign-in to the permission check.
-
-      ## Status and documentation
-
-      We have yet to set up the environments for {{corecore}} Cloud. Sign-up and payment are closed. [{{corecore_dev}}]({{corecore_dev}}) shows development progress. Business users can explore [{{corecore_app}}]({{corecore_app}}).
-
-      ## Source code
-
-      The [main code on GitHub]({{corecore_repo}}) uses the MIT licence. One hosting panel extension uses AGPL-3.0.
-    thesis:
-      - title: One database per company
-        text: Every tenant gets its own site and its own database.
-      - title: Open code
-        text: The code is public on GitHub and licensed under the MIT licence.
-      - title: A person decides
-        text: The AI assistant suggests. It acts only when a person agrees.
+      [Check product status](/~page/product_status)
     texts:
       link-dev:
         title: corecore.dev
@@ -127,59 +63,27 @@ translations:
       link-app:
         title: corecore.app
         text: The site for businesses that want to work with {{corecore}}.
-      link-repo:
-        title: GitHub
-        text: The open source code under the MIT licence.
   tr-TR:
     status: published
     title: corecore
     slug: corecore
-    summary: "{{holding}} olarak {{corecore}} altyapısını tek uygulamayla birçok şirkete hizmet veren ekipler için geliştiriyoruz. Her şirketin ayrı bir sitesi ve veritabanı olur."
+    summary: "Tek uygulamayla birçok şirkete hizmet veren ekipler için {{corecore}} altyapısını geliştiriyoruz. Her şirketin ayrı bir sitesi ve veritabanı olmasını planlıyoruz."
     tagline: "Her şirket için ayrı veritabanı"
     sector: "Uygulama altyapısı"
     body: |
-      ## Tek uygulama, birden çok şirket
+      ## Uygulama ile şirket arasındaki fark
 
-      Hizmet olarak yazılım (SaaS) modelinde şirketler aynı uygulamayı internet üzerinden kullanır. Her şirketin ayrı çalışma alanına kiracı denir. {{corecore}} bu alanları kurulum sırasında ayırır.
+      Bir ekip aynı uygulamayı farklı şirketlere sunmak istiyor. Her şirket için ayrı bir site ve veritabanı planlıyoruz. Uygulama ortak olsa da her şirket üyelerini ve izinlerini ayrı yönetecek.
 
-      ## HRMS TR ile izin talebi
+      ## Örnek karar
 
-      HRMS TR uygulamasını Türkiye’deki insan kaynakları ekipleri için geliştiriyoruz. Planladığımız akışta çalışan, hesabına giriş yapar ve izin ister. Uygulama, talebi aynı şirkette izinleri değerlendirme yetkisi olan kişiye iletir.
+      Türkiye’deki insan kaynakları ekipleri için HRMS TR uygulamasını geliştiriyoruz. Örnekteki izin talebi bu uygulamadan geliyor.
 
-      [Uygulamaları ve planlanan modülleri inceleyin](/~page/portfolio)
+      Bir yönetici iki şirkete danışmanlık veriyor. İlk şirkette izin taleplerini onaylayabiliyor. İkinci şirkette yalnızca kendi talebini görebiliyor. Bu örnekte [{{idpass}}](/~portfolio/idp-pass) kişinin kimliğini doğruluyor. {{corecore}} seçilen şirketteki yetkiyi kontrol ediyor.
 
-      ## {{corecore}} ile neler planlıyoruz?
+      [Ürün planlarını inceleyin](/~page/product_vision)
 
-      Ürün vizyonumuz sekiz alanda 73 ürün başlığını kapsıyor. Satış, finans ve diğer uygulamalarda yetkileri aynı altyapı üzerinden yönetmeyi hedefliyoruz. HRMS TR geliştiriliyor. CRM ve Webshop planlandı. Bu üç uygulama henüz kullanıma açılmadı.
-
-      [Ürün vizyonunu inceleyin](/~page/product_vision)
-
-      ## Geliştirme ve yönetim araçları
-
-      Ekipler, yazılım geliştirme kiti (SDK) ile uygulamalarını {{corecore}} altyapısına bağlayabilir. Yönetim panelini, şirketlerin kendi üyelerini ve erişim izinlerini yönetebilmesi için tasarlıyoruz.
-
-      ## Ekipler hangi özellikleri kullanabilir?
-
-      {{corecore}} üyelikleri, izinleri, abonelikleri ve yedeklemeyi bir araya getirir. Yapay zekâ yardımcısı yapılacak işlemi önerir. Yalnızca bir kişi onay verirse işlemi gerçekleştirir.
-
-      ## Giriş ve yetkiler
-
-      [{{idpass}}](/~portfolio/idp-pass), OpenID Connect adlı açık standart üzerinden kimliği doğrular. {{corecore}} ardından ilgili şirketteki yetkileri denetler. [Araştırma ve geliştirme sayfasında](/~page/research) ekip arkadaşı davet etme örneğini inceleyin.
-
-      ## Güncel durum ve belgeler
-
-      {{corecore}} Cloud için çalışma ortamlarını henüz kurmadık. Kayıt ve ödeme henüz açık değil. Geliştirme durumunu [{{corecore_dev}}]({{corecore_dev}}) sitesinden takip edebilirsiniz. Şirketler için hazırladığımız tanıtım [{{corecore_app}}]({{corecore_app}}) sitesinde.
-
-      ## Kaynak kodu
-
-      [GitHub’daki ana kod]({{corecore_repo}}) MIT lisanslıdır. Barındırma paneli eklentilerinden biri AGPL-3.0 lisansını kullanır.
-    thesis:
-      - title: Her şirkete bir veritabanı
-        text: Her kiracının kendi sitesi ve kendi veritabanı olur.
-      - title: Açık kod
-        text: Kod GitHub'da herkese açıktır ve MIT lisanslıdır.
-      - title: Son kararı kişi verir
-        text: Yapay zekâ yardımcısı öneri yapar. Yardımcı yalnız bir kişi onay verince işlem yapar.
+      [Ürünlerin durumunu inceleyin](/~page/product_status)
     texts:
       link-dev:
         title: corecore.dev
@@ -187,6 +91,3 @@ translations:
       link-app:
         title: corecore.app
         text: "{{corecore}} ile çalışmak isteyen şirketler için site."
-      link-repo:
-        title: GitHub
-        text: MIT lisanslı açık kaynak kod.

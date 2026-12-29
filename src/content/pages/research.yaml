@@ -1,7 +1,6 @@
 id: research
 type: page
 owner: company
-image: head-value-creation
 sections:
   - id: case
     type: steps

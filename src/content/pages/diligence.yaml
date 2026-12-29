@@ -26,14 +26,7 @@ translations:
           “Kasım ayında sekiz mağaza denemeye başladı. Beşi ilk siparişi tamamladı.” Bu sayıları sipariş kayıtlarından kontrol edin. Ekip içi denemeleri çıkarın. İlk mesajda mağaza adlarını ve müşteri kayıtlarını paylaşmayın.
       template:
         title: "Tek sayfalık taslak"
-        md: |
-          [Girişim] ekibinde [roller] bulunuyor. [İşlev] çalışıyor. [İşlev] planlanıyor. [Dönem] içinde [sonucu] gözlemledik. [Açık soru] için [destek] arıyoruz.
-
-          Göndermeden önce eski rakamları güncelleyin. İzin gerektiren ekleri ve özel dosya bağlantılarını çıkarın.
-
-          [Tüm kurucu rehberleri](/~page/founder_library)
-
-          [Girişim başvurusunu hazırlayın](/~page/founders)
+        md: "İlk dosyaya ekip rollerini, çalışan özellikleri ve ölçüm dönemini ekleyin. Müşteri adlarını ve kimlik bilgilerini silin. Sözleşmeleri ve özel bağlantıları dosyanın dışında tutun. Paylaşmadan önce dosyayı kimin açabildiğini kontrol edin.\n\n[Tüm kurucu rehberleri](/~page/founder_library)\n\n[Girişim başvurunuzu hazırlayın](/~page/founders)"
   en-GB:
     status: published
     title: "Briefing pack for a first meeting"
@@ -49,14 +42,7 @@ translations:
           “Eight shops began a trial in November. Five completed their first order.” Check these figures against order records. Exclude internal tests. Leave shop names and customer records out of the first message.
       template:
         title: "One-page outline"
-        md: |
-          The team at [venture] covers [roles]. [Feature] works today. We plan to add [feature]. We observed [result] during [period]. We seek [support] to answer [question].
-
-          Update stale figures before sending. Remove restricted attachments and links to private files.
-
-          [All founder guides](/~page/founder_library)
-
-          [Prepare your application](/~page/founders)
+        md: "Include team roles, working features and measurement dates. Remove customer names and identifiers. Keep contracts and private links out of the file. Check who can open the file before sharing.\n\n[All founder guides](/~page/founder_library)\n\n[Prepare your application](/~page/founders)"
   de-DE:
     status: published
     title: "Unterlagen zum Kennenlernen"
@@ -72,11 +58,4 @@ translations:
           „Im November starteten acht Geschäfte einen Versuch. Fünf schlossen ihre erste Bestellung ab.“ Prüfen Sie die Zahlen anhand der Bestellungen. Ziehen Sie interne Tests ab. Lassen Sie Geschäftsnamen und Kundendaten in der ersten Nachricht weg.
       template:
         title: "Vorlage für eine Seite"
-        md: |
-          Das Team von [Start-up] übernimmt [Rollen]. [Funktion] ist verfügbar. Wir planen [Funktion]. Im Zeitraum [Zeitraum] beobachteten wir [Ergebnis]. Für [Frage] suchen wir [Unterstützung].
-
-          Aktualisieren Sie veraltete Zahlen. Entfernen Sie geschützte Anhänge und Links zu privaten Dateien.
-
-          [Alle Gründungsleitfäden](/~page/founder_library)
-
-          [Anfrage vorbereiten](/~page/founders)
+        md: "Nennen Sie Rollen, verfügbare Funktionen und den Messzeitraum. Entfernen Sie Kundennamen und Identifikationsdaten. Lassen Sie Verträge und private Links weg. Prüfen Sie vor der Weitergabe, wer die Datei öffnen kann.\n\n[Alle Gründungsleitfäden](/~page/founder_library)\n\n[Anfrage vorbereiten](/~page/founders)"

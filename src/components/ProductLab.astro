@@ -49,9 +49,7 @@ const summaries = example?.frames.map(({action,cells}) => {
     <div class="wrap">
       <div class="lab-heading">
         <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')} · {tr.title}</h2>
-        <p>{editable
-          ? t('Örnek metni düzenleyin. Önizleme salt okunur. Değişiklikler kaydedilmez.', 'Edit the sample text. The preview is read-only. Changes are not saved.', 'Bearbeiten Sie den Beispieltext. Die Vorschau ist schreibgeschützt. Änderungen werden nicht gespeichert.')
-          : t('Örnek seçin. Kayıtlar salt okunur. Seçiminiz kaydedilmez.', 'Choose an example. Records are read-only. Your selection is not saved.', 'Wählen Sie ein Beispiel. Die Daten sind schreibgeschützt. Ihre Auswahl wird nicht gespeichert.')}</p>
+        <p>{t('Örnek veriler. Değişiklikler kaydedilmez.', 'Sample data. Changes are not saved.', 'Beispieldaten. Änderungen werden nicht gespeichert.')}</p>
       </div>
       <product-lab data-layout={example.layout} data-empty={empty} data-reset={resetMessage} data-short={shortSubject}>
         <div class="lab-tools">

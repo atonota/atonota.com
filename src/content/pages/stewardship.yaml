@@ -1,7 +1,6 @@
 id: stewardship
 type: page
 owner: company
-image: head-governance
 sections:
   - id: company
     type: statement
@@ -18,11 +17,11 @@ translations:
   tr-TR:
     status: published
     title: "Kurumsal yönetim ve sorumluluk"
-    summary: "Şirket bilgilerimizi, ürün ekiplerimizin çalışma alanlarını ve sorun bildirme yollarını burada bulabilirsiniz."
+    summary: "{{company}} siteyi işletir. Ürün ekipleri giriş ve erişim kontrollerini geliştirir."
     texts:
       company:
         title: "Şirketin sorumluluğu"
-        lead: "{{company}} bu siteyi işletir. Site üzerinden işlediğimiz kişisel verilerden biz sorumluyuz."
+        lead: "Bu sitede işlediğimiz kişisel verilerden biz sorumluyuz."
         md: "[Şirket künyesinde](/~page/impressum) resmi bilgilerimizi bulabilirsiniz. [Gizlilik bildiriminde](/~page/privacy) hangi verileri neden işlediğimizi açıklıyoruz."
       teams:
         title: "Ürün ekiplerinin sorumlulukları"
@@ -38,15 +37,15 @@ translations:
         text: "{{corecore}} ekibi her şirketin kayıtlarını ayrı bir veritabanında tutacak altyapıyı geliştiriyor."
       report:
         title: "Hangi kanalı kullanmalısınız?"
-        md: "Kod ve belgeler için [açık kaynak sayfasına](/~page/open_source) bakın. Genel hataları [ürünün herkese açık kanalında](/~page/contact) bildirebilirsiniz. Güvenlik açığı bulduysanız [gizli bildirim yolunu](/~page/trust) kullanın."
+        md: "Ürün sorunları için [bize ulaşın](/~page/contact). Güvenlik açıkları için [özel bildirim yolunu](/~page/trust) kullanın."
   en-GB:
     status: published
     title: "Governance and responsibility"
-    summary: "Find company disclosures, product team responsibilities and ways to report concerns."
+    summary: "{{company}} operates the site. Product teams develop sign-in and access controls."
     texts:
       company:
         title: "Company responsibilities"
-        lead: "{{company}} operates this website. We are responsible for the personal data we process through it."
+        lead: "We are responsible for the personal data we process on this site."
         md: "Our [legal notice](/~page/impressum) contains our company details. Our [privacy notice](/~page/privacy) explains what data we process and why."
       teams:
         title: "Product team responsibilities"
@@ -62,15 +61,15 @@ translations:
         text: "The {{corecore}} team develops the infrastructure that gives each company its own database."
       report:
         title: "Where to raise a concern"
-        md: "Find code and documentation on our [open source page](/~page/open_source). Report general bugs through the [public product channels](/~page/contact). For security issues, use our [private reporting guidance](/~page/trust)."
+        md: "[Contact us](/~page/contact) about product issues. For vulnerabilities, use our [private reporting channel](/~page/trust)."
   de-DE:
     status: published
     title: "Unternehmensführung und Verantwortung"
-    summary: "Hier finden Sie Unternehmensangaben, die Aufgaben der Produktteams und Meldewege für Probleme."
+    summary: "{{company}} betreibt die Website. Die Produktteams entwickeln die Anmeldung und die Zugriffskontrollen."
     texts:
       company:
         title: "Verantwortung des Unternehmens"
-        lead: "{{company}} betreibt diese Website. Wir sind für die personenbezogenen Daten verantwortlich, die wir hier verarbeiten."
+        lead: "Wir sind für die Verarbeitung personenbezogener Daten auf dieser Website verantwortlich."
         md: "Im [Impressum](/~page/impressum) finden Sie unsere Firmendaten. Die [Datenschutzhinweise](/~page/privacy) erläutern, welche Daten wir zu welchem Zweck verarbeiten."
       teams:
         title: "Aufgaben der Produktteams"
@@ -86,4 +85,4 @@ translations:
         text: "Das Team von {{corecore}} entwickelt die Infrastruktur für eine eigene Datenbank je Unternehmen."
       report:
         title: "Wo melden Sie Probleme?"
-        md: "Code und Dokumentation finden Sie auf der [Open-Source-Seite](/~page/open_source). Melden Sie allgemeine Fehler über die [öffentlichen Produktkanäle](/~page/contact). Bei Sicherheitslücken nutzen Sie die [vertraulichen Meldewege](/~page/trust)."
+        md: "Bei Produktproblemen [kontaktieren Sie uns](/~page/contact). Nutzen Sie bei Sicherheitslücken den [vertraulichen Meldeweg](/~page/trust)."

@@ -1,7 +1,6 @@
 id: group
 type: page
 owner: company
-image: head-leadership
 sections:
   - id: company
     type: statement
@@ -23,7 +22,7 @@ translations:
       company:
         title: "Çatı şirketimiz"
         lead: "{{company}} kendi ürünlerini geliştiriyor ve bağımsız girişimlere yatırım yapıyor."
-        md: "{{corecore}} ve {{idpass}} ürünlerimizin adlarıdır. Şirketimizin ticari unvanını ve adresini [şirket bilgilerinde](/~page/about) bulabilirsiniz."
+        md: "{{corecore}} ve {{idpass}} ürünlerimizin adlarıdır. Şirketimizin ticari unvanını ve adresini [şirket bilgilerinde](/~page/impressum) bulabilirsiniz."
       activities:
         title: "Faaliyet alanlarımız"
       products:
@@ -49,7 +48,7 @@ translations:
       company:
         title: "Our parent company"
         lead: "{{company}} develops its own products and invests in independent ventures."
-        md: "{{corecore}} and {{idpass}} are product names. See our [company details](/~page/about) for our registered name and address."
+        md: "{{corecore}} and {{idpass}} are product names. See our [company details](/~page/impressum) for our registered name and address."
       activities:
         title: "Our activities"
       products:
@@ -75,7 +74,7 @@ translations:
       company:
         title: "Unsere Dachgesellschaft"
         lead: "{{company}} entwickelt eigene Produkte und investiert in unabhängige Unternehmen."
-        md: "{{corecore}} und {{idpass}} sind Produktnamen. Den Firmennamen und die Anschrift finden Sie in unseren [Unternehmensangaben](/~page/about)."
+        md: "{{corecore}} und {{idpass}} sind Produktnamen. Den Firmennamen und die Anschrift finden Sie in unseren [Unternehmensangaben](/~page/impressum)."
       activities:
         title: "Unsere Tätigkeitsfelder"
       products:

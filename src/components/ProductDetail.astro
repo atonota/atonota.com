@@ -15,21 +15,21 @@ const { ctx, record, trail } = Astro.props;
 const tr = ctx.tr(record);
 const copy = {
   'tr-TR': {
-    stage: 'Ürün planı', example: 'Örnek iş akışı', related: 'İlgili ürünler',
+    example: 'Örnek iş akışı', related: 'İlgili ürünler',
     platform: 'Bu ürünü corecore üzerinde geliştirmeyi planlıyoruz. Ekiplerin erişim yetkilerini tek yerden yönetmesini hedefliyoruz.',
     learn: 'corecore platformunu inceleyin',
     contactTitle: 'Ekibiniz hangi işi kolaylaştırmak istiyor?',
     contactText: `E-postanızın konusuna “${tr.title}” yazın. Bugün nasıl çalıştığınızı ve nerede zorlandığınızı anlatın.`,
   },
   'en-GB': {
-    stage: 'Product roadmap', example: 'Example workflow', related: 'Related products',
+    example: 'Example workflow', related: 'Related products',
     platform: 'We plan to build this product on corecore so teams can manage access in one place.',
     learn: 'Explore the corecore platform',
     contactTitle: 'What would your team like to simplify?',
     contactText: `Use “${tr.title}” as your email subject. Tell us how you work today and what gets in the way.`,
   },
   'de-DE': {
-    stage: 'Produktplanung', example: 'Beispielablauf', related: 'Verwandte Produkte',
+    example: 'Beispielablauf', related: 'Verwandte Produkte',
     platform: 'Wir wollen dieses Produkt auf corecore entwickeln. Teams sollen ihre Zugriffsrechte zentral verwalten können.',
     learn: 'Die Plattform corecore kennenlernen',
     contactTitle: 'Was möchte Ihr Team vereinfachen?',
@@ -38,7 +38,8 @@ const copy = {
 };
 const locale = ctx.locale as keyof typeof copy;
 const labels = copy[locale];
-const { group, related, number } = record.topic;
+const status = ctx.tr(ctx.records.pages.find((page: any) => page.id === 'product_status'));
+const { group, related } = record.topic;
 const area = groups.find(g => g.id === group)!;
 const item = area.items.find(i => i.slug === tr.slug);
 const description = item && 'description' in item && item.description?.[locale];
@@ -53,10 +54,13 @@ const corecore = ctx.record('portfolio', 'corecore');
       <Breadcrumbs ctx={ctx} trail={trail} />
       <div class="product-intro">
         <div class="product-copy">
-          <p class="kicker">{labels.stage} {ctx.number(number, { minimumIntegerDigits: 2 })}</p>
+          <p class="kicker">{status.texts.content.planned} · {status.texts.content.access}</p>
           <h1 id="page-title">{tr.title}</h1>
           {description && <p class="definition">{description}</p>}
           <p class="section-lead">{tr.summary}</p>
+          <a class="more" href={ctx.page('product_status')}>
+            <span>{status.title}</span><Icon name="arrow" />
+          </a>
           <a class="more" href={ctx.page('product_vision') + '#' + group}>
             <span>{area.title[locale]}</span><Icon name="arrow" />
           </a>
@@ -85,8 +89,7 @@ const corecore = ctx.record('portfolio', 'corecore');
       </div>
     </div>
   </header>
-  <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} tr={tr} />
-  <section class="section" aria-labelledby="example">
+    <section class="section" aria-labelledby="example">
     <div class="wrap example-layout">
       <div>
         <h2 id="example">{labels.example}</h2>
@@ -98,6 +101,7 @@ const corecore = ctx.record('portfolio', 'corecore');
       </div>
     </div>
   </section>
+  <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} tr={tr} />
   {others.length > 0 && (
     <section class="section band" aria-labelledby="related-products">
       <div class="wrap">
@@ -117,7 +121,7 @@ const corecore = ctx.record('portfolio', 'corecore');
   )}
   {contact && (
     <PhotoBand ctx={ctx} headingId="product-contact" title={labels.contactTitle} text={labels.contactText}
-      button={registryLabel('contact', locale)} href={contact} photo="head-approach" where={`products/${record.id}`} />
+      button={registryLabel('contact', locale)} href={contact} where={`products/${record.id}`} />
   )}
 </article>
 <style>

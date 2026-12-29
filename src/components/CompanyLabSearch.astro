@@ -9,8 +9,7 @@ const sitemap=path==='site-haritasi';
 const compare=path==='urun-durumu';
 const locale=ctx.locale as keyof typeof groups[number]['title'];
 const all=t('Tümü','All','Alle');
-const development=t('Geliştiriliyor','In development','In Entwicklung');
-const planned=t('Planlanıyor','Planned','Geplant');
+const { development, planned, access } = ctx.tr(ctx.records.pages.find((page:any)=>page.id==='product_status')).texts.content;
 const words=t('müşteri takibi müşteri yönetimi','customer tracking customer management','kundenverfolgung kundenverwaltung');
 const filters=[all,development,planned];
 const stages=[...Object.entries(status.products).map(([id,p])=>({
@@ -20,11 +19,13 @@ const stages=[...Object.entries(status.products).map(([id,p])=>({
   id:item.slug,title:item[locale],href:ctx.record('products','product-'+item.slug),stage:2,group:group.id,
   summary:ctx.tr(ctx.records.products.find((r:any)=>r.id==='product-'+item.slug)).summary
 })))];
-const labels=[t('Erişim','Access','Zugang'),t('Kayıt','Registration','Registrierung'),t('Ödeme','Payment','Zahlung')];
 const synonyms=[
+ [ctx.page('impressum'),t('şirket bilgileri ticaret sicili vergi numarası mersis künye','company details commercial register tax number legal notice','firmendaten handelsregister steuernummer impressum')],
+ [ctx.page('capital'),t('yatırımcı ilişkileri şirket belgeleri','investor relations company documents','investorenbeziehungen unternehmensunterlagen')],
+ [ctx.page('terms'),t('kullanım koşulları kullanım şartları','terms of use conditions','nutzungsbedingungen konditionen')],
  [ctx.page('work'),t('iş kariyer ilan','vacancies jobs careers','stellen jobs karriere')],
- [ctx.page('contact'),t('e-posta adres destek','email address support','kontakt adresse hilfe')],
- [ctx.page('founders'),t('sermaye yatırım','funding investment','kapital finanzierung')],
+ [ctx.page('contact'),t('iletişim e-posta adres destek','contact email address support','kontakt adresse hilfe')],
+ [ctx.page('founders'),t('girişim başvurusu yatırım talebi sermaye','startup application investment request funding','gründung bewerbung investitionsanfrage finanzierung')],
  [ctx.record('products','product-crm'),words]
 ];
 ---
@@ -51,7 +52,6 @@ const synonyms=[
    </div>
  </form>
  {compare && <div>
-   <p>{t('Son kontrol','Last checked','Zuletzt geprüft')} · {new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:'UTC'}).format(new Date(status.checkedAt))}{t(' günü','','')}</p>
    <p>{t('Seçimi değiştirmek için önce bir ürünü kaldırın.','To replace a selection, remove a product first.','Entfernen Sie zuerst ein Produkt, um die Auswahl zu ändern.')}</p>
    <a class="more" href="#lab-comparison">{t('Karşılaştırmaya git','Go to comparison','Zum Vergleich')}</a>
  </div>}
@@ -62,8 +62,8 @@ const synonyms=[
      {compare && <template>
        <article>
          <h3><a href={s.href}>{s.title}</a></h3>
-         <p>{s.stage===1?s.summary:planned}</p>
-         <dl>{labels.map((label,index)=><div><dt>{label}</dt><dd>{(s.id==='corecore'&&index>0)||(s.id==='idp-pass'&&index===0)?t('Henüz açık değil','Not yet open','Noch nicht verfügbar'):t('Açıklanmadı','Not disclosed','Keine Angabe')}</dd></div>)}</dl>
+         <p>{s.stage===1?s.summary:planned+' · '+access}</p>
+         {s.stage===2 && <p>{s.summary}</p>}
          <button class="more" type="button" aria-label={s.title+' · '+t('Kaldır','Remove','Entfernen')}>{t('Kaldır','Remove','Entfernen')}</button>
        </article>
      </template>}
@@ -188,7 +188,6 @@ const synonyms=[
  .actions {align-items:center;}
  .actions [role="status"] {margin:0;}
  .matches button:disabled {background:var(--c-field-disabled);color:var(--c-ink-2);cursor:not-allowed;}
- .comparison dl div {display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;}
  .comparison dt {font-weight:var(--fw-strong);}
  summary {min-height:var(--hit);cursor:pointer;}
 </style>

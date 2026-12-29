@@ -18,9 +18,8 @@ const assets = brand ? ['svg','png'].map(ext=>{
 }):[];
 const cookies = path==='yasal/cerezler';
 const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
-const founder = path==='girisim-basvurusu';
 ---
-{(data || brand || cookies || search || founder) &&
+{(data || brand || cookies || search) &&
 <section class="section section-tight company" data-company-lab={path}
  data-success={t('Kopyalandı.','Copied.','Kopiert.')}
  data-error={t('Kopyalanamadı. Metni seçip kopyalayın.','Copy failed. Select and copy the text.','Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text.')}>
@@ -50,7 +49,7 @@ const founder = path==='girisim-basvurusu';
          {['flow','compare','experiment','map'].includes(data.style) && <button class="more" type="button" data-reset>{reset}</button>}
        </div>
        <div class="visual-result">
-       {data.style!=='reader' && <LabScene topic={path} layout={data.style} count={data.choices.length}/>}
+       <LabScene topic={path} layout={data.style} count={data.choices.length}/>
        <div id="lab-result" aria-live="polite" aria-atomic="true">
          {data.choices.map((item,i)=>(
            <article data-pane={i}>
@@ -85,10 +84,9 @@ const founder = path==='girisim-basvurusu';
      </fieldset>
      {assets.map(({href,ext,size},i)=><details name="lab-asset" open={!i}><summary>{ext} · {size}</summary>
        <figure><img alt={site.productName} src={href} loading="lazy"/></figure>
-       <a class="more" href={href} download>{ext} · {t('İndir','Download','Herunterladen')}</a>
      </details>)}
    </div>
-   <div><p>{ctx.tr(record).texts.content.quote}</p><button class="btn btn-secondary" type="button" hidden data-copy={ctx.tr(record).texts.content.quote}>{t('Tanıtımı kopyala','Copy introduction','Kurzprofil kopieren')}</button></div>
+   <div><h2>{ctx.tr(record).texts.content.title}</h2><p>{ctx.tr(record).texts.content.quote}</p><button class="btn btn-secondary" type="button" hidden data-copy={ctx.tr(record).texts.content.quote}>{t('Tanıtımı kopyala','Copy introduction','Kurzprofil kopieren')}</button></div>
  </div>}
  {cookies && <div data-cookie hidden data-on={t('Açık','On','An')} data-off={t('Kapalı','Off','Aus')} data-unset={t('Belirtilmedi','Unset','Nicht festgelegt')}>
    <h2>{ctx.t('footer.cookieSettings')}</h2>
@@ -96,12 +94,6 @@ const founder = path==='girisim-basvurusu';
    <button class="btn btn-secondary" type="button" data-settings>{ctx.t('consent.settings')}</button>
    <button class="btn btn-secondary" type="button" data-undo hidden>{t('Kaydedilmemiş değişiklikleri geri al','Undo unsaved changes','Ungespeicherte Änderungen zurücknehmen')}</button>
  </div>}
- {founder && <LabScene topic={path} layout="journal" count={4}/>}
- {founder && <details>
-   <summary>{t('Taslağı hazırlamadan önce','Before drafting','Vor dem Entwurf')}</summary>
-   <p>{ctx.tr(record).texts.content.privacy}</p>
-   <a class="more" href={ctx.page('founder_library')}>{t('Kurucu rehberleri','Founder guides','Gründungsleitfäden')}</a>
- </details>}
  <p role="status" data-notice></p>
  </div>
 </section>}
@@ -240,17 +232,8 @@ const founder = path==='girisim-basvurusu';
   .pick:is(:hover,:active) {background:var(--c-surface-3);}
   .pick[aria-pressed=true] {background:var(--c-primary-soft);color:var(--c-primary-ink);}
   [data-reset] {border:0;background:transparent;padding:0;}
-  [data-company-lab="kunye"] .options {display:grid;grid-template-columns:minmax(0,1fr);}
-  @container (min-width:21rem) {
-    [data-company-lab="kunye"] .options {grid-template-columns:repeat(2,minmax(0,1fr));}
-    [data-company-lab="kunye"] .pick:last-child:nth-child(odd) {grid-column:1 / -1;}
-  }
-  @container (min-width:56rem) {
-    [data-company-lab="kunye"] .options {grid-template-columns:repeat(5,minmax(0,1fr));}
-    [data-company-lab="kunye"] .pick:last-child:nth-child(odd) {grid-column:auto;}
-  }
   .company article,.company figure {padding:var(--sp-5);background:var(--c-surface);border-radius:var(--r-lg);}
-  .reader article,.journal article {background:transparent;padding-inline:0;}
+  .journal article {background:transparent;padding-inline:0;}
   .route article,.experiment article {background:var(--c-surface-2);}
   .route .destinations li {flex:1 1 var(--action-min);}
   .journal .pick,.archive .pick {border-radius:0;}

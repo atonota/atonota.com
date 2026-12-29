@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 interface Props { ctx: any; copy: Record<string, string> }
 const { ctx, copy } = Astro.props;
 const locale = ctx.locale as keyof (typeof groups)[number]['title'];
-const active = Object.entries(status.products);
+const active = Object.keys(status.products);
 const planned = groups.reduce((count, group) => count + group.items.length, 0);
 const counts = { all: active.length + planned, development: active.length, planned };
 ---
@@ -21,18 +21,21 @@ const counts = { all: active.length + planned, development: active.length, plann
   </fieldset>
   <section id="development" class="form-intro">
     <h2>{copy.development}</h2>
-    <p>{copy.checked} <time datetime={status.checkedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(status.checkedAt))}{locale === 'tr-TR' && ' günü'}</time></p>
     <div class="pair">
-      {active.map(([id, product]) => (
+      {active.map(id => {
+        const product = ctx.tr(ctx.records.portfolio.find((item: any) => item.id === id));
+        return (
         <article>
-          <h3><a class="more" href={ctx.record('portfolio', id)}>{ctx.tr(ctx.records.portfolio.find((item: any) => item.id === id)).title}<Icon name="arrow" /></a></h3>
-          <p>{product.labels[locale]}</p>
+          <h3><a class="more" href={ctx.record('portfolio', id)}>{product.title}<Icon name="arrow" /></a></h3>
+          <p>{product.summary}</p>
         </article>
-      ))}
+        );
+      })}
     </div>
   </section>
   <section id="planned" class="form-intro">
     <h2>{copy.planned}</h2>
+    <p>{copy.definition}</p>
     <a class="more" href={ctx.page('product_vision')}>{copy.roadmap}<Icon name="arrow" /></a>
     {groups.map(group => (
       <div class="area">
