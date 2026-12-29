@@ -219,7 +219,7 @@ const founder = path==='girisim-basvurusu';
   .destinations li,.destination-label {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;}
   .destinations a {min-width:var(--hit);}
   .pick {
-    flex:1 1 16rem;
+    flex:1 1 var(--lab-choice-min);
     display:grid;
     grid-template-columns:var(--sp-4) minmax(0,1fr);
     align-items:center;
@@ -234,7 +234,7 @@ const founder = path==='girisim-basvurusu';
     overflow-wrap:anywhere;
     transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
   }
-  .pick-check {text-align:center;line-height:1;font-size:var(--fs-body);}
+  .pick-check {text-align:center;line-height:var(--lh-check);font-size:var(--fs-body);}
   .pick .step {margin-inline-end:var(--sp-2);font-variant-numeric:tabular-nums;}
   .pick[aria-pressed=false] .pick-check {visibility:hidden;}
   .pick:is(:hover,:active) {background:var(--c-surface-3);}
@@ -252,7 +252,7 @@ const founder = path==='girisim-basvurusu';
   .company article,.company figure {padding:var(--sp-5);background:var(--c-surface);border-radius:var(--r-lg);}
   .reader article,.journal article {background:transparent;padding-inline:0;}
   .route article,.experiment article {background:var(--c-surface-2);}
-  .route .destinations li {flex:1 1 12rem;}
+  .route .destinations li {flex:1 1 var(--action-min);}
   .journal .pick,.archive .pick {border-radius:0;}
   .company figure {background:var(--c-on-scrim);}
   .company:has([name=lab-bg][value="1"]:checked) figure {background:var(--hero-base);}
