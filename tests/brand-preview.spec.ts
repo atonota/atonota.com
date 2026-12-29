@@ -19,3 +19,24 @@ for (const locale of LOCALE_CODES) {
     }
   });
 }
+
+for(const locale of LOCALE_CODES){
+  test('the complete kit and localised press documents are available in '+locale,async({page})=>{
+    await open(page,pathOf('pages','media',locale));
+    const lang=locale.slice(0,2);
+    for(const file of ['atonota-kit.zip','guide-'+lang+'.pdf','profile-'+lang+'.pdf']){
+      const href='/brand/'+file;
+      const link=page.locator('main a[href="'+href+'"]').first();
+      await expect(link).toBeVisible();
+      const response=await page.request.get(href);
+      expect(response.status()).toBe(200);
+      const bytes=await response.body();
+      expect(bytes.subarray(0,2).toString()).toBe(file.endsWith('zip')?'PK':'%P');
+      if(file.endsWith('zip')){
+        for(const format of ['.pptx','.docx','MANIFEST.csv','colors.json','guide-'+lang+'.pdf']){
+          expect(bytes.includes(format)).toBe(true);
+        }
+      }
+    }
+  });
+}
