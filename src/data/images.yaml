@@ -3,58 +3,6 @@
 # To keep a stock photo, remove demo: true and write approved: true. For the owner's own photo, write licence: Own photo.
 # crop: where the cover crop keeps the subject (sharp position: centre, north, south, east, west, attention).
 images:
-  - id: hero-home
-    file: scenes/hero-home.jpg
-    demo: true
-    crop: east
-    page: https://unsplash.com/photos/a-tall-blue-building-with-a-sky-in-the-background-MNkJpgjDfHo
-    author: "Jayanth Muppaneni"
-    author_page: https://unsplash.com/@jay_5
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Die gläserne Ecke eines modernen Bürogebäudes ragt in einen hellen, klaren Morgenhimmel."
-      en-GB: "The glass corner of a modern office building rises into a bright, clear morning sky."
-      tr-TR: "Modern bir ofis binasının cam köşesi açık ve aydınlık gökyüzüne yükseliyor."
-  - id: head-about
-    file: scenes/head-about.jpg
-    demo: true
-    crop: west
-    page: https://unsplash.com/photos/three-men-in-office-meeting-TcXssK5bchg
-    author: "GB The Green Brand"
-    author_page: https://unsplash.com/@gb_the_green_brand
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Drei Männer sprechen an einem langen Besprechungstisch in einem hellen Büro mit Holzwand."
-      en-GB: "Three men talk at a long meeting table in a bright office with a wooden wall."
-      tr-TR: "Üç adam aydınlık bir ofiste uzun bir toplantı masasında konuşuyor."
-  - id: head-approach
-    file: scenes/head-approach.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/city-skyline-through-office-window-BDpWA6jDx-k
-    author: "Welldone Izere"
-    author_page: https://unsplash.com/@izere_visuals
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Blick aus einem großen Bürofenster auf eine grüne Stadtlandschaft unter blauem Himmel."
-      en-GB: "View from a large office window over a green cityscape under a blue sky."
-      tr-TR: "Büyük bir ofis penceresinden yeşil bir şehir ve mavi gökyüzü görünüyor."
-  - id: head-portfolio
-    file: scenes/head-portfolio.jpg
-    demo: true
-    crop: centre
-    page: https://unsplash.com/photos/three-women-sitting-around-table-using-laptops-7Zy2KV76Mts
-    author: "CoWomen"
-    author_page: https://unsplash.com/@cowomen
-    licence: Unsplash License
-    downloaded: 2026-12-01
-    alt:
-      de-DE: "Drei Frauen arbeiten von oben gesehen mit Laptops an einem Holztisch."
-      en-GB: "Seen from above, three women work on laptops at a wooden table."
-      tr-TR: "Üç kadın tahta bir masada dizüstü bilgisayarla çalışıyor. Fotoğraf yukarıdan çekilmiş."
   - id: head-value-creation
     file: scenes/head-value-creation.jpg
     demo: true
@@ -536,8 +484,8 @@ images:
       de-DE: "Eine geschwungene, silbrig geflochtene Fassade vor blauem Himmel."
       en-GB: "A curved, silvery woven facade against a blue sky."
       tr-TR: "Mavi gökyüzünün önünde kıvrımlı ve gümüş renkli bir bina cephesi."
-  - id: report-interim
-    file: reports/report-interim.jpg
+  - id: glass-facade
+    file: scenes/glass-facade.jpg
     demo: true
     crop: centre
     page: https://unsplash.com/photos/architectural-photography-of-glass-building-T0iFfJw-rB0
