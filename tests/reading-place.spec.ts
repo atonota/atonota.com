@@ -177,6 +177,7 @@ for (const [name, path] of LONG) for (const height of [800, 640]) {
     });
     const { stops } = await survey(page);
     expect(stops.some((s) => s.stuck && s.top > 0 && s.bottom < height), 'the page has such a list on the screen').toBe(true);
+    const padding = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
     let y = await page.evaluate(() => scrollY);
     for (let i = 1; i <= 12; i += 1) {
       await page.keyboard.press(key(browserName, false));
@@ -185,7 +186,9 @@ for (const [name, path] of LONG) for (const height of [800, 640]) {
       if (i === 1) expect(await stuck(), 'the first stop is in the text').toBe(false);
       // The footer has columns: from the end of one to the top of the next the browser may take a small step up.
       const footer = await page.evaluate(() => !!document.activeElement?.closest('footer'));
-      expect(now.y, `press ${i}: ${stops[now.index]?.name}`).toBeGreaterThanOrEqual(y - (footer ? 40 : 1));
+      // A first stop that is half under the header: the browser brings it out, by exactly the part inside the scroll padding.
+      const reveal = i === 1 ? Math.max(0, padding - stops[now.index].top) : 0;
+      expect(now.y, `press ${i}: ${stops[now.index]?.name}`).toBeGreaterThanOrEqual(y - reveal - (footer ? 40 : 1));
       y = now.y;
     }
     // Backwards the list is still there, and its last link is on the screen even when the list is long.
@@ -459,7 +462,10 @@ for (const id of ['corecore', 'idp-pass']) {
       await start(page, pathOf('portfolio', id, 'en-GB'), false);
       const at = await page.evaluate(() => {
         const aside = document.querySelector('.article-aside')!;
-        const text = Array.from(document.querySelectorAll<HTMLElement>('main p')).filter((p) => p.compareDocumentPosition(aside) & Node.DOCUMENT_POSITION_FOLLOWING && !aside.contains(p)).pop()!;
+        // The article may end with links of its own, which would be the next stops. So it gets plain closing words here.
+        const text = document.createElement('p');
+        text.textContent = 'Closing words without a link.';
+        document.querySelector('.article')!.append(text);
         text.scrollIntoView({ block: 'center', behavior: 'instant' });
         text.setAttribute('data-pressed', '');
         const range = document.createRange();
