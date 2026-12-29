@@ -123,6 +123,12 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
     await open(page, path);
     const text = await page.evaluate(() => {
       const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
+      // With scripting on, a noscript element holds its markup as text. Read it as the elements a visitor without scripts gets.
+      main.querySelectorAll('noscript').forEach((n) => {
+        const box = document.createElement('div');
+        box.innerHTML = n.textContent || '';
+        n.replaceWith(box);
+      });
       main.querySelectorAll('code, pre, a, script, style, [lang]:not([lang="tr-TR"])').forEach((n) => n.remove());
       return main.textContent || '';
     });

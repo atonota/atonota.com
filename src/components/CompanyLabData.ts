@@ -90,9 +90,15 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       const internal=t('Kendi ürünlerimiz','Our products','Unsere Produkte');
       const external=t('Bağımsız girişim','Independent startup','Unabhängiges Start-up');
       return {style:'compare',title:t('Görüşmeye hazırlık','Prepare for a meeting','Gespräch vorbereiten'),choices:[
-        {label:founder,columns:[[internal,t('Ürün önerisi için kullanım örneği hazırlayın.','Prepare a use case for your product suggestion.','Bereiten Sie ein Anwendungsbeispiel vor.')],[external,pitch]],links:[page('founders'),contact]},
-        {label:investor,columns:[[internal,t('Ürün durumunu kontrol edin.','Check product status.','Produktstatus prüfen.')],[external,scope]],links:pages('product_status','capital','contact')},
-        {label:partner,columns:[[internal,integration],[external,t('Ortak çalışmanın kapsamını yazın.','Outline the collaboration.','Umfang der Zusammenarbeit beschreiben.')]],links:pages('partners','contact')}
+        {label:founder,
+          body:t('Her iki görüşmede de kimin hangi sorununu çözdüğünüzü anlatın.','In either meeting, explain whose problem you solve and how.','Erklären Sie in beiden Gesprächen, wessen Problem Sie lösen und wie.'),
+          columns:[[internal,t('Ürün önerisi için kullanım örneği hazırlayın.','Prepare a use case for your product suggestion.','Bereiten Sie ein Anwendungsbeispiel vor.')],[external,pitch]],links:[page('founders'),contact]},
+        {label:investor,
+          body:t('Her iki görüşme için de yatırım kararınızı etkileyecek soruları listeleyin.','For either meeting, list the questions that will guide your investment decision.','Notieren Sie für beide Gespräche die Fragen, die Ihre Investitionsentscheidung beeinflussen.'),
+          columns:[[internal,t('Ürün durumunu kontrol edin.','Check product status.','Produktstatus prüfen.')],[external,scope]],links:pages('product_status','capital','contact')},
+        {label:partner,
+          body:t('Her iki görüşmede de iş birliğinden ne beklediğinizi açıklayın.','In either meeting, explain what you expect from the partnership.','Erklären Sie in beiden Gesprächen, was Sie von der Zusammenarbeit erwarten.'),
+          columns:[[internal,integration],[external,t('Ortak çalışmanın kapsamını yazın.','Outline the collaboration.','Umfang der Zusammenarbeit beschreiben.')]],links:pages('partners','contact')}
       ]};
     }
     case 'is-ortaklari': return {style:'flow',title:t('Birlikte çalışma biçimi','Ways to work together','Formen der Zusammenarbeit'),choices:[

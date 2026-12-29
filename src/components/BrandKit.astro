@@ -1,26 +1,211 @@
 ---
-import { company } from '../site.config.mjs';
+import { statSync } from 'node:fs';
+import { company, site } from '../site.config.mjs';
 import MailLink from './MailLink.astro';
 import Icon from './Icon.astro';
-interface Props { copy: Record<string, string> }
-const { copy } = Astro.props;
+
+interface Props { copy: Record<string, string>; ctx: any; lang: string }
+const { copy, ctx, lang } = Astro.props;
+const format = new Intl.NumberFormat(ctx.locale, { maximumFractionDigits: 1 });
+function file(name: string) {
+  const href = '/brand/' + name;
+  const entry = statSync('public' + href, { throwIfNoEntry: false });
+  if (!entry?.isFile() || !entry.size) return;
+  const size = entry.size >= 1_000_000
+    ? format.format(entry.size / 1_000_000) + ' MB'
+    : format.format(entry.size / 1000) + ' KB';
+  return { href, size };
+}
+// The type and the size stay on one line while they fit: a narrow button breaks before the bracket.
+const note = (type: string, size: string) => `(${type}, ${size.replace(' ', '\u00a0')})`;
+const assets = ['svg','png'].flatMap(ext => {
+  const light = file('atonota.' + ext);
+  const dark = file('atonota-on-dark.' + ext);
+  return light && dark ? [{ ext, light, dark }] : [];
+});
+const kit = file('atonota-kit.zip');
+const guide = file('guide-' + lang + '.pdf');
+const profile = file('profile-' + lang + '.pdf');
+const updated = '2026-12-29';
+const kitIdLabel = lang === 'de' ? 'Paket-ID' : lang === 'en' ? 'Kit ID' : 'Paket kimliği';
+const date = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(updated));
+const colours = [
+  [copy.ink, '#0F2620'], [copy.accent, '#1DB992'], [copy.ground, '#F5F7F6'],
+  [copy.inverse, '#061C1A'], [copy.logoText, '#E6EFEB']
+];
 ---
-<section class="section band">
-  <div class="wrap statement">
-    <div class="form-intro">
-      <h2>{copy.legal}</h2>
-      <p>{company.legal_company_name}</p>
+<div class="brand-kit">
+  <div>
+    <div class="shortcuts">
+      {assets.length > 0 && <a class="btn btn-primary" href="#logos">{copy.logo}<Icon name="arrow-down" /></a>}
+      <button class="btn btn-secondary" type="button" hidden data-copy={copy.quote}>{copy.copyProfile}</button>
+      {guide && <a class="more" href={guide.href}><span>{copy.guide} <span class="note">{note('PDF', guide.size)}</span></span></a>}
+      {kit && <div class="kit-links">
+        <a class="more" href="#package">{copy.contents}</a>
+        <a class="more" href={kit.href} download><span>{copy.kit} <span class="note">{note('ZIP', kit.size)}</span></span><Icon name="download" /></a>
+      </div>}
+      <span role="status" data-copy-status></span>
+      <p data-copy-fallback hidden>{copy.quote}</p>
     </div>
-    <div class="form-intro">
-      <h2>{copy.assets}</h2>
-      <div class="actions">
-        <a class="btn btn-primary" href="/brand/atonota-kit.zip" download>{copy.kit}<Icon name="arrow-down" /></a>
-        {['svg','png'].map(ext => (
-          <a class="more" href={'/brand/atonota.' + ext} download>{copy.logo} ({ext.toUpperCase()})<Icon name="arrow-down" /></a>
-        ))}
-      </div>
-      <p>{copy.contact}</p>
-      <MailLink />
-    </div>
+    <noscript><a class="more" href="#press">{copy.press}</a></noscript>
   </div>
-</section>
+
+  <div class="columns">
+    {assets.length > 0 && <section id="logos" class="stack">
+      <h2>{copy.assets}</h2>
+      <fieldset class="chips" data-brand hidden>
+        <legend class="chips-legend">{copy.background}</legend>
+        {[copy.light,copy.dark].map((label,i)=>
+          <label class="chip-option"><input type="radio" name="lab-bg" value={i} checked={!i}/><span aria-hidden="true">✓</span>{label}</label>
+        )}
+      </fieldset>
+      {assets.map(({ext, light, dark},i) => (
+        <div class="asset">
+          <details name="lab-asset" open={!i} data-format={ext}>
+            <summary>{ext.toUpperCase()} (<span data-light={light.size} data-dark={dark.size}>{light.size}</span>)
+              <small>{copy.transparent}, {ext==='svg' ? copy.vector.charAt(0).toLocaleLowerCase(ctx.locale) + copy.vector.slice(1) : '1920 × 445 px'}</small>
+            </summary>
+            <figure><img alt={site.productName} src={light.href} data-light={light.href} data-dark={dark.href} width={ext==='svg' ? 1104 : 1920} height={ext==='svg' ? 256 : 445} loading="lazy" decoding="async" /></figure>
+          </details>
+          <a class="more" data-logo-download={ext} href={light.href} download>{copy.logo} ({ext.toUpperCase()})<Icon name="download" /></a>
+          <noscript><a class="more" href={dark.href} download><span>{copy.dark} <span class="note">{note(ext.toUpperCase(), dark.size)}</span></span></a></noscript>
+        </div>
+      ))}
+    </section>}
+    {kit && <section id="package" class="stack package">
+      <h2>{copy.packageTitle}</h2>
+      <p>{copy.languages}<br/>{copy.updated}: <time datetime={updated}>{date}{lang==='tr' && ' günü'}</time>
+        <br/>{kitIdLabel}: <code>{updated}</code>
+      </p>
+      <ul>
+        <li>{copy.logos} (SVG, PNG, PDF)</li>
+        <li>{copy.guidance} (PDF, HTML)</li>
+        <li>{copy.palette} (HTML, CSS, JSON)</li>
+        <li>{copy.materials} (TXT, DOCX, PDF)</li>
+        <li>{copy.templates}</li>
+        <li>{copy.additional}</li>
+        <li>{copy.archive}</li>
+      </ul>
+      <a class="btn btn-primary" href={kit.href} download><span>{copy.kit} <span class="note">{note('ZIP', kit.size)}</span></span><Icon name="download" /></a>
+    </section>}
+  </div>
+
+  <section id="press" class="stack">
+    <h2>{copy.press}</h2>
+    <div class="columns">
+      <div class="stack">
+        <h3>{copy.inBrief}</h3>
+        <p>{copy.sentence}</p>
+        <div class="copy-row">
+          <button type="button" hidden class="btn btn-secondary" data-copy={copy.sentence}>{copy.copySentence}</button>
+          <span role="status" data-copy-status></span>
+        </div>
+        <h3>{copy.title}</h3>
+        <p>{copy.quote}</p>
+        <div class="copy-row">
+          <button type="button" hidden class="btn btn-secondary" data-copy={copy.quote}>{copy.copyProfile}</button>
+          <span role="status" data-copy-status></span>
+        </div>
+      </div>
+      <div class="stack">
+        <h3>{copy.legal}</h3>
+        <p>{company.legal_company_name}</p>
+        <a class="more" href={ctx.page('impressum')}>{copy.imprint}<Icon name="arrow" /></a>
+        {profile && <a class="btn btn-secondary" href={profile.href}><span>{copy.profile} <span class="note">{note('PDF', profile.size)}</span></span></a>}
+        {company.contact_channels.email && <>
+          <h3 id="press-contact">{copy.contactTitle}</h3>
+          <p>{copy.contact}</p>
+          <MailLink />
+        </>}
+      </div>
+    </div>
+  </section>
+
+  <div class="columns">
+    <section class="stack">
+      <h2>{copy.permission}</h2>
+      <p>{copy.scope}</p>
+      <p>{copy.products}</p>
+      {company.contact_channels.email && <><p>{copy.requests}</p><MailLink /></>}
+    </section>
+    <section class="stack">
+      <h2>{copy.tips}</h2>
+      <p>{copy.space}</p>
+      <p>{copy.check}</p>
+      {guide && <a class="more" href={guide.href}><span>{copy.guide} <span class="note">{note('PDF', guide.size)}</span></span><Icon name="arrow" /></a>}
+    </section>
+  </div>
+
+  <section class="stack">
+    <h2>{copy.palette}</h2>
+    <p>{copy.type}</p>
+    <ul class="palette">
+      {colours.map(([label,hex])=>(
+        <li>
+          <svg width="100%" height="44" aria-hidden="true"><rect width="100%" height="100%" fill={hex}/></svg>
+          <strong>{label}</strong>
+          <div class="copy-row">
+            <code>{hex}</code>
+            <button type="button" hidden class="btn btn-secondary" data-copy={hex} aria-label={copy.copy + ' ' + hex}>{copy.copy}</button>
+            <span role="status" data-copy-status></span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
+
+<style>
+  .brand-kit, .columns, .stack, .palette {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--sp-6);
+    align-items:start;
+  }
+  .brand-kit {gap:var(--sp-7); overflow-wrap:break-word;}
+  .brand-kit :is(.btn,.more) {max-inline-size:100%; min-width:0; flex-wrap:nowrap;}
+  .brand-kit :is(.btn,.more) :global(svg) {flex:none;}
+  .note {display:inline-block;}
+  .stack {gap:var(--sp-3);}
+  .stack > :is(.btn,.more) {justify-self:start;}
+  .stack h2 {font-size:var(--fs-quote);margin-block-end:var(--sp-2);}
+  .stack h3:not(:first-child) {margin-block-start:var(--sp-4);}
+  .stack p {max-inline-size:var(--measure);}
+  .shortcuts,.copy-row,.kit-links {display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-3);}
+  .kit-links {min-width:0;gap:0 var(--sp-4);}
+  .shortcuts {gap:var(--sp-3) var(--sp-5);}
+  [data-copy-status]:empty {position:absolute;}
+  [data-copy-status] {flex-basis:100%;color:var(--c-primary-ink);}
+  [data-copy-fallback] {max-width:var(--measure);user-select:all;}
+  .chips {justify-content:start;min-width:0;margin:0;}
+  .chip-option {flex:0 1 auto;gap:var(--sp-2);}
+  .chip-option:not(:has(input:checked)) span {visibility:hidden;}
+  .asset {display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:flex-start;}
+  .asset details {flex:1 1 var(--lab-choice-min);min-width:0;}
+  .asset summary {cursor:pointer;font-weight:var(--fw-strong);min-height:var(--hit);}
+  .asset small {display:block;font-size:var(--fs-small);font-weight:var(--fw-regular);color:var(--c-ink-2);}
+  .asset figure {
+    background:var(--c-on-scrim);
+    padding:var(--sp-4);
+    margin-block-start:var(--sp-3);
+    border-radius:var(--r-md);
+  }
+  #logos:has([name=lab-bg][value="1"]:checked) figure {background:var(--hero-base);}
+  .asset img {display:block;width:100%;height:auto;}
+  .package {padding:var(--sp-5);background:var(--c-surface-2);border-radius:var(--r-lg);}
+  .package ul {padding-inline-start:var(--sp-5);margin:0;}
+  .package li + li {margin-block-start:var(--sp-1);}
+  .package .btn {margin-block-start:var(--sp-2);}
+  .palette {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--action-min)),1fr));
+    list-style:none;
+    padding:0;
+    margin:0;
+    gap:var(--sp-4);
+  }
+  .palette svg {display:block;border-radius:var(--r-sm);margin-block-end:var(--sp-2);}
+  .palette .copy-row {margin-block-start:var(--sp-2);}
+  @media(min-width:48rem) {
+    .columns {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-7);}
+  }
+</style>

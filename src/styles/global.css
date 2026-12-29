@@ -3417,8 +3417,32 @@ html:has(.consent[data-consent-whole]) {
   background: var(--c-primary);
 }
 
+.switch[role="switch"] .switch-track {
+  margin-block-start: 0;
+  background: var(--c-field-border);
+}
+
+.switch[role="switch"] .switch-track::after {
+  background: var(--c-surface);
+}
+
+.switch[aria-checked="true"] .switch-track {
+  background: var(--c-primary-ink);
+}
+
+.switch[aria-checked="true"] .switch-track::after,
 .switch input:checked + .switch-track::after {
   transform: translateX(calc(var(--switch-w) - var(--switch-h)));
+}
+
+@media (forced-colors: active) {
+  .switch[role="switch"] .switch-track {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  .switch[role="switch"] .switch-track::after {
+    background: ButtonFace;
+  }
 }
 
 .switch input:disabled + .switch-track {
