@@ -2,7 +2,7 @@
 
 Bu liste `npm run demo:report` komutuyla üretilir. Listeyi elle düzenlemeyin.
 
-Listede 115 örnek içerik var. Her içerik `demo: true` işaretini taşır.
+Listede 111 örnek içerik var. Her içerik `demo: true` işaretini taşır.
 
 Her içeriği gerçek bilgiyle değiştirin. Sonra `demo: true` satırını silin.
 
@@ -223,7 +223,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 
 ## Fotoğraflar (bütün diller)
 
-Sitede 47 örnek fotoğraf var. Kaynakları `GORSEL-KAYNAKLARI.md` dosyasında yazılı.
+Sitede 43 örnek fotoğraf var. Kaynakları `GORSEL-KAYNAKLARI.md` dosyasında yazılı.
 
 Kişi fotoğraflarını gerçek kişilerin izin verdiği fotoğraflarla değiştirin.
 
@@ -231,10 +231,6 @@ Hazır bir fotoğrafı bırakmak isterseniz `src/data/images.yaml` dosyasında `
 
 Fotoğraf sizinse `licence` satırına `Own photo` yazın. Sonra `demo: true` satırını silin.
 
-- `src/assets/images/scenes/hero-home.jpg` (kimlik: `hero-home`). Dosya: `src/data/images.yaml`
-- `src/assets/images/scenes/head-about.jpg` (kimlik: `head-about`). Dosya: `src/data/images.yaml`
-- `src/assets/images/scenes/head-approach.jpg` (kimlik: `head-approach`). Dosya: `src/data/images.yaml`
-- `src/assets/images/scenes/head-portfolio.jpg` (kimlik: `head-portfolio`). Dosya: `src/data/images.yaml`
 - `src/assets/images/scenes/head-value-creation.jpg` (kimlik: `head-value-creation`). Dosya: `src/data/images.yaml`
 - `src/assets/images/scenes/head-leadership.jpg` (kimlik: `head-leadership`). Dosya: `src/data/images.yaml`
 - `src/assets/images/scenes/head-governance.jpg` (kimlik: `head-governance`). Dosya: `src/data/images.yaml`
@@ -272,7 +268,7 @@ Fotoğraf sizinse `licence` satırına `Own photo` yazın. Sonra `demo: true` sa
 - `src/assets/images/offices/office-istanbul.jpg` (kimlik: `office-istanbul`). Dosya: `src/data/images.yaml`
 - `src/assets/images/offices/office-london.jpg` (kimlik: `office-london`). Dosya: `src/data/images.yaml`
 - `src/assets/images/reports/report-annual.jpg` (kimlik: `report-annual`). Dosya: `src/data/images.yaml`
-- `src/assets/images/reports/report-interim.jpg` (kimlik: `report-interim`). Dosya: `src/data/images.yaml`
+- `src/assets/images/scenes/glass-facade.jpg` (kimlik: `glass-facade`). Dosya: `src/data/images.yaml`
 - `src/assets/images/reports/report-esg.jpg` (kimlik: `report-esg`). Dosya: `src/data/images.yaml`
 - `src/assets/images/reports/report-presentation.jpg` (kimlik: `report-presentation`). Dosya: `src/data/images.yaml`
 - `src/assets/images/responsibility/resp-climate.jpg` (kimlik: `resp-climate`). Dosya: `src/data/images.yaml`

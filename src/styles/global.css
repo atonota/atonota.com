@@ -557,6 +557,13 @@ html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:f
   text-decoration: none;
 }
 
+.prose a.more[href^="mailto:"] {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
 .more:hover {
   color: var(--c-primary-ink-hover);
 }
