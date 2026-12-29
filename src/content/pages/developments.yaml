@@ -16,11 +16,11 @@ translations:
     texts:
       details:
         title: "Her ürün fikri için bir kullanım örneği"
-        lead: "Örnekler, bir çalışanın hangi kararı vereceğini ve sonucunu gösteriyor."
-        md: "[Ürün planlarını inceleyin](/~page/portfolio). [Örneklerin yayın kaydı]({{site_repo}}/pull/17)."
+        lead: "Örnekler, bir çalışanın hangi kararı vereceğini ve sonucunu gösteriyor. Her plandan ilgili ürün fikirlerine geçebilirsiniz. Örneğin siparişin satıştan depoya nasıl aktarıldığını inceleyin. Ardından iki ekibin aynı sipariş için hangi bilgilere ihtiyaç duyduğunu karşılaştırın."
+        md: "[Perakendede mağazadan teslim örneğini okuyun](/~page/industry_retail). [Diğer ürün planlarını inceleyin](/~page/portfolio)."
       vision:
         title: "Planlar ve geliştirme aşamasındaki ürünler"
-        md: "[Ürün vizyonumuzda](/~page/product_vision) her alana doğrudan ulaşabilirsiniz. Hangi çalışmaların geliştirme aşamasında olduğunu [ürün durumundan](/~page/product_status) kontrol edebilirsiniz. [GitHub değişiklik kaydı 16]({{site_repo}}/pull/16)."
+        md: "[Ürün vizyonumuzda](/~page/product_vision) her alana doğrudan ulaşabilirsiniz. [Ürün durumundan](/~page/product_status) hangi çalışmaların geliştirme aşamasında olduğunu kontrol edin. [{{corecore}} ürününü inceleyin](/~portfolio/corecore)."
   en-GB:
     status: published
     title: "Company updates"
@@ -28,11 +28,11 @@ translations:
     texts:
       details:
         title: "A use case for each product concept"
-        lead: "Examples show the decision a person needs to make and its outcome."
-        md: "[Explore the product plans](/~page/portfolio). [Publication record for the examples]({{site_repo}}/pull/17)."
+        lead: "Examples show the decision a person needs to make and its outcome. Each plan links to related product ideas. For example, follow an order from sales to the warehouse. Compare the information each team needs for the same order."
+        md: "[Read the retail collection example](/~page/industry_retail). [Explore other product plans](/~page/portfolio)."
       vision:
         title: "Plans and products in development"
-        md: "Go directly to any area in our [product vision](/~page/product_vision). Check [product status](/~page/product_status) to see which projects are in development. [GitHub change 16]({{site_repo}}/pull/16)."
+        md: "Explore each area in our [product vision](/~page/product_vision). Check [product status](/~page/product_status) to see which projects are in development. [Explore {{corecore}}](/~portfolio/corecore)."
   de-DE:
     status: published
     title: "Aktuelles"
@@ -40,8 +40,8 @@ translations:
     texts:
       details:
         title: "Ein Anwendungsbeispiel für jede Produktidee"
-        lead: "Die Beispiele zeigen, welche Entscheidung ansteht und welches Ergebnis sie hat."
-        md: "[Produktpläne ansehen](/~page/portfolio). [Veröffentlichung der Beispiele]({{site_repo}}/pull/17)."
+        lead: "Die Beispiele zeigen, welche Entscheidung ansteht und welches Ergebnis sie hat. Jeder Plan führt zu verwandten Produktideen. Verfolgen Sie etwa eine Bestellung vom Vertrieb bis zum Lager. Vergleichen Sie, welche Informationen beide Teams für dieselbe Bestellung benötigen."
+        md: "[Beispiel zur Abholung im Geschäft lesen](/~page/industry_retail). [Weitere Produktpläne ansehen](/~page/portfolio)."
       vision:
         title: "Pläne und Produkte in Entwicklung"
-        md: "In unserer [Produktvision](/~page/product_vision) erreichen Sie jeden Bereich direkt. Der [Produktstatus](/~page/product_status) zeigt, welche Projekte wir bereits entwickeln. [Änderung 16 auf GitHub]({{site_repo}}/pull/16)."
+        md: "In unserer [Produktvision](/~page/product_vision) finden Sie alle Bereiche. Der [Produktstatus](/~page/product_status) zeigt, welche Projekte wir bereits entwickeln. [Mehr zu {{corecore}}](/~portfolio/corecore)."
