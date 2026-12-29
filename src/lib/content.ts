@@ -1,3 +1,4 @@
+import { products } from './products.mjs';
 // Loads every content collection once and returns the plain record shape used by site-data.mjs.
 import { getCollection } from 'astro:content';
 import { allRoutes, validate, COLLECTIONS } from './site-data.mjs';
@@ -12,6 +13,7 @@ export async function loadSite() {
   for (const name of COLLECTIONS) {
     records[name] = (await getCollection(name as any)).map((entry: any) => entry.data);
   }
+  records.products = products;
   validate(records);
   cache = { records, routes: allRoutes(records) };
   return cache;

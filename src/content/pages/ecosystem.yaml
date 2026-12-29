@@ -1,0 +1,85 @@
+id: ecosystem
+type: page
+owner: company
+sections:
+  - id: example
+    type: steps
+    items:
+      - { id: signin }
+      - { id: company }
+      - { id: permission }
+  - id: boundary
+    type: statement
+    band: true
+  - id: docs
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Ürünler birlikte nasıl çalışıyor?"
+    summary: "{{idpass}} kimliği doğrular. {{corecore}} seçilen şirkette hangi işlemlere izin verildiğini denetler. İki ürün de geliştirme aşamasında."
+    texts:
+      example:
+        title: "İki şirkette çalışan bir muhasebeci"
+        text: "Bu örnekte muhasebecinin ilk şirkette ekip üyesi davet etme yetkisi var."
+      signin:
+        title: "Hesaba giriş"
+        text: "Muhasebeci {{idpass}} ile giriş yapar. Uygulama, doğrulanan kimlik bilgisini alır."
+      company:
+        title: "Şirket değişikliği"
+        text: "Muhasebeci ikinci şirketi seçer. {{corecore}} kişinin bu şirkete üyeliğini kontrol eder."
+      permission:
+        title: "Davet yetkisi"
+        text: "İkinci şirkette davet izni yoksa muhasebeci üye davet edemez. İlk şirketteki izin burada geçmez."
+      boundary:
+        title: "Şirket kayıtları nerede tutulur?"
+        md: "{{corecore}} her şirket için ayrı bir site ve veritabanı kullanır. Böylece bir şirketin yedeği yalnızca o şirketin kayıtlarını içerir. [Araştırma çalışmalarımızı inceleyin](/~page/research)."
+      docs:
+        title: "Teknik belgeler"
+        md: "[{{idpass}} ile giriş]({{idpass_url}}) ve [{{corecore}} mimarisi]({{corecore_dev}}) hakkında bilgi alın. İş uygulamaları için [ürün durumunu](/~page/product_status) kontrol edin."
+  en-GB:
+    status: published
+    title: "How our products work together"
+    summary: "{{idpass}} verifies identity. {{corecore}} checks permissions in the selected company. Both products are in development."
+    texts:
+      example:
+        title: "An accountant working for two companies"
+        text: "In this example, the accountant can invite colleagues at the first company."
+      signin:
+        title: "Sign in"
+        text: "The accountant signs in with {{idpass}}. The application receives the verified identity."
+      company:
+        title: "Switch companies"
+        text: "The accountant selects the second company. {{corecore}} checks membership there."
+      permission:
+        title: "Check invitation rights"
+        text: "Without invitation rights at the second company, the accountant cannot invite colleagues there. Permissions from the first company do not carry over."
+      boundary:
+        title: "Where do company records live?"
+        md: "{{corecore}} uses a separate site and database for each company. A backup therefore contains only that company’s records. [Explore our research](/~page/research)."
+      docs:
+        title: "Technical documentation"
+        md: "Read about [signing in with {{idpass}}]({{idpass_url}}) and [{{corecore}} architecture]({{corecore_dev}}). Check [product status](/~page/product_status) for business applications."
+  de-DE:
+    status: published
+    title: "So arbeiten die Produkte zusammen"
+    summary: "{{idpass}} prüft die Identität. {{corecore}} prüft die Rechte im gewählten Unternehmen. Beide Produkte sind in Entwicklung."
+    texts:
+      example:
+        title: "Eine Buchhalterin betreut zwei Unternehmen"
+        text: "Im Beispiel darf die Buchhalterin im ersten Unternehmen Teammitglieder einladen."
+      signin:
+        title: "Anmelden"
+        text: "Die Buchhalterin meldet sich mit {{idpass}} an. Die Anwendung erhält die bestätigte Identität."
+      company:
+        title: "Unternehmen wechseln"
+        text: "Die Buchhalterin wählt das zweite Unternehmen. {{corecore}} prüft ihre Mitgliedschaft dort."
+      permission:
+        title: "Einladungsrecht prüfen"
+        text: "Ohne entsprechende Berechtigung darf sie im zweiten Unternehmen niemanden einladen. Die Rechte des ersten Unternehmens gelten dort nicht."
+      boundary:
+        title: "Wo liegen die Firmendaten?"
+        md: "{{corecore}} verwendet für jede Firma eine eigene Website und Datenbank. Eine Sicherung enthält daher nur die Daten dieser Firma. [Forschung ansehen](/~page/research)."
+      docs:
+        title: "Technische Dokumentation"
+        md: "Lesen Sie mehr über die [Anmeldung mit {{idpass}}]({{idpass_url}}) und die [Architektur von {{corecore}}]({{corecore_dev}}). Im [Produktstatus](/~page/product_status) finden Sie den Stand der Geschäftsanwendungen."

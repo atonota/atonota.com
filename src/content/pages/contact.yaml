@@ -1,18 +1,9 @@
 id: contact
 type: page
 owner: company
-image: head-contact
-# Real content (27 December 2026). The page starts with the e-mail address (contact_channels.email in
-# src/site.config.mjs, shown by PageView.astro). No telephone number or form endpoint is given yet.
 sections:
   - { id: intro, type: statement }
   - { id: address, type: facts }
-  - id: channels
-    type: cards
-    items:
-      - { id: channel-issues, target: "{{issues}}", icon: github }
-      - { id: channel-corecore, target: "{{corecore_repo}}/issues", icon: code }
-      - { id: channel-idpass, target: "{{idpass_repo}}/issues", icon: key }
 translations:
   de-DE:
     status: published
@@ -21,31 +12,13 @@ translations:
     texts:
       intro:
         title: "Welches Anliegen haben Sie?"
-        lead: "Melden Sie Sicherheitslücken direkt an {{email}}."
-        md: |
-          Lesen Sie vorab unsere [Hinweise zur vertraulichen Meldung](/~page/trust). Für diese Website können Sie auch [eine vertrauliche Meldung auf GitHub erstellen]({{site_repo}}/security/advisories/new).
-
-          Für [Investitionen](/~page/approach) oder [Partnerschaften](/~page/partners) beschreiben Sie Ihr Vorhaben in wenigen Sätzen. Bei Produktfragen nennen Sie bitte {{corecore}} oder {{idpass}} im Betreff.
+        lead: "Übermitteln Sie bei Sicherheitsmeldungen keine Passwörter oder personenbezogenen Daten."
+        md: "Nutzen Sie für vertrauliche Meldungen das [Vertrauenszentrum](/~page/trust). [Stellen Sie Ihr Start-up vor](/~page/founders) oder [fragen Sie Unternehmensunterlagen an](/~page/capital). Für gemeinsame Projekte siehe [Partnerschaften](/~page/partners)."
       address:
         title: Postanschrift
         rows:
           - ["Firma", "{{company}}"]
           - ["Anschrift", "{{address}}"]
-      channels:
-        title: Öffentliche Kanäle auf GitHub
-        text: Jede Person kann ein GitHub-Konto anlegen. Beiträge in Issues sind für alle sichtbar.
-      channel-issues:
-        title: Fragen zu dieser Website
-        text: Melden Sie Fehler oder stellen Sie Fragen zur Website atonota.com.
-        cta: Issue öffnen
-      channel-corecore:
-        title: Fragen zu {{corecore}}
-        text: Stellen Sie Fragen oder melden Sie Fehler im Repository von {{corecore}}.
-        cta: Issue öffnen
-      channel-idpass:
-        title: Fragen zu {{idpass}}
-        text: Stellen Sie Fragen oder melden Sie Fehler im Repository von {{idpass}}.
-        cta: Issue öffnen
   en-GB:
     status: published
     title: Contact
@@ -53,31 +26,13 @@ translations:
     texts:
       intro:
         title: "What do you need help with?"
-        lead: "Send vulnerability reports directly to {{email}}."
-        md: |
-          Read our [private reporting guidance](/~page/trust) before sharing details. For this website, you can also [report privately on GitHub]({{site_repo}}/security/advisories/new).
-
-          For [investment](/~page/approach) or [partnership](/~page/partners) enquiries, briefly describe your project. For product support, include {{corecore}} or {{idpass}} in the subject line.
+        lead: "Leave passwords and personal data out of security reports."
+        md: "Use the [Trust centre](/~page/trust) for sensitive reports. [Introduce your venture](/~page/founders) or [request company documents](/~page/capital). For joint development, see [partnerships](/~page/partners)."
       address:
         title: Postal address
         rows:
           - ["Company name", "{{company}}"]
           - ["Address", "{{address}}"]
-      channels:
-        title: Public channels on GitHub
-        text: Anyone can open a GitHub account. Posts in issues are visible to everyone.
-      channel-issues:
-        title: Questions about this website
-        text: Report a mistake or ask a question about the website atonota.com.
-        cta: Open an issue
-      channel-corecore:
-        title: Questions about {{corecore}}
-        text: Ask a question or report a bug in the {{corecore}} repository.
-        cta: Open an issue
-      channel-idpass:
-        title: Questions about {{idpass}}
-        text: Ask a question or report a bug in the {{idpass}} repository.
-        cta: Open an issue
   tr-TR:
     status: published
     title: İletişim
@@ -85,28 +40,10 @@ translations:
     texts:
       intro:
         title: "Hangi konuda yazıyorsunuz?"
-        lead: "Güvenlik açıklarını doğrudan {{email}} adresine bildirin."
-        md: |
-          Ayrıntıları paylaşmadan önce [güvenli bildirim adımlarını](/~page/trust) okuyun. Bu site için [GitHub’da gizli bildirim de oluşturabilirsiniz]({{site_repo}}/security/advisories/new).
-
-          [Yatırım](/~page/approach) veya [iş birliği](/~page/partners) için projenizi kısaca anlatın. Ürün desteği için konu satırına {{corecore}} veya {{idpass}} yazın.
+        lead: "Güvenlik açığı bildirirken parola veya kişisel veri göndermeyin."
+        md: "Hassas konular için [Güven merkezini](/~page/trust) kullanın. Girişiminizi [başvuru özetiyle](/~page/founders) tanıtın. Şirket belgesi için [yatırımcı ilişkilerine](/~page/capital) yazın. Birlikte geliştirme önerileri için [iş ortaklığı adımlarına](/~page/partners) bakın."
       address:
         title: Posta adresi
         rows:
           - ["Unvan", "{{company}}"]
           - ["Adres", "{{address}}"]
-      channels:
-        title: GitHub'daki açık kanallar
-        text: Herkes GitHub hesabı açabilir. Konu kayıtlarına yazılanları herkes görür.
-      channel-issues:
-        title: Bu site hakkında sorular
-        text: atonota.com sitesindeki bir hatayı bildirin ya da site hakkında soru sorun.
-        cta: Konu kaydı açın
-      channel-corecore:
-        title: "{{corecore}} hakkında sorular"
-        text: "{{corecore}} deposunda soru sorun ya da hata bildirin."
-        cta: Konu kaydı açın
-      channel-idpass:
-        title: "{{idpass}} hakkında sorular"
-        text: "{{idpass}} deposunda soru sorun ya da hata bildirin."
-        cta: Konu kaydı açın

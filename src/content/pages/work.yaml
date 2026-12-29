@@ -1,0 +1,79 @@
+id: work
+type: page
+owner: company
+sections:
+  - id: contact
+    type: statement
+    band: true
+  - id: code
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Ekip ve kariyer"
+    summary: "Kimlik, şirket verileri ve iş uygulamaları üzerine çalışıyoruz. Bu sayfada şu anda açık pozisyon ilanı bulunmuyor."
+    texts:
+      focus:
+        title: "Ekibimizle tanışmak isterseniz"
+        text: "Bir çalışmanızı şu üç soruyla anlatabilirsiniz."
+      problem:
+        title: "Kimin işini kolaylaştırdınız?"
+        text: "Örneğin iki şirketin kayıtlarını tutan bir muhasebecinin şirketler arasında nasıl geçiş yaptığını anlatın."
+      decision:
+        title: "Hangi kararı verdiniz?"
+        text: "Yanlış şirket adına işlem yapma riskini nasıl ele aldınız? Kendi katkınızı belirtin."
+      evidence:
+        title: "Sonucu nasıl sınadınız?"
+        text: "Bir kullanım denemesini veya yazılım testini paylaşın. Örnekte gerçek müşteri verisi kullanmayın."
+      contact:
+        title: "Kariyer hakkında yazın"
+        md: "[{{email}}](mailto:{{email}}) adresine “Kariyer” konusuyla yazabilirsiniz. İlgi alanınızı belirtin. İsterseniz herkese açık bir çalışma bağlantısı ekleyin. İlk mesajda kimlik belgesi göndermeyin."
+      code:
+        title: "Çalışmalarımızı yakından tanıyın"
+        md: "[Araştırma örneğimizi](/~page/research) okuyun veya [açık kaynak projelerimizin](/~page/open_source) kodunu inceleyin."
+  en-GB:
+    status: published
+    title: "Team and careers"
+    summary: "We work on identity, company data and business applications. This page currently lists no vacancies."
+    texts:
+      focus:
+        title: "Introduce your work"
+        text: "Three questions can help you describe a project."
+      problem:
+        title: "Who benefited?"
+        text: "For example, describe how an accountant switches between two companies while keeping their books."
+      decision:
+        title: "What did you decide?"
+        text: "How did you address the risk of acting for the wrong company? Describe your own contribution."
+      evidence:
+        title: "How did you check the result?"
+        text: "Describe a usability session or software test. Leave out real customer data."
+      contact:
+        title: "Career enquiries"
+        md: "Email [{{email}}](mailto:{{email}}) with “Careers” in the subject line. Tell us what interests you. You can include a public link to your work. Please leave identity documents out of your first message."
+      code:
+        title: "Get to know our work"
+        md: "Read a [research example](/~page/research) or explore the code in our [open source projects](/~page/open_source)."
+  de-DE:
+    status: published
+    title: "Team und Karriere"
+    summary: "Wir arbeiten an Identität, Unternehmensdaten und Geschäftsanwendungen. Auf dieser Seite sind derzeit keine Stellen ausgeschrieben."
+    texts:
+      focus:
+        title: "Stellen Sie uns Ihre Arbeit vor"
+        text: "Drei Fragen helfen Ihnen dabei, ein Projekt zu beschreiben."
+      problem:
+        title: "Wem haben Sie geholfen?"
+        text: "Beschreiben Sie etwa, wie eine Buchhalterin bei der Arbeit zwischen zwei Firmen wechselt."
+      decision:
+        title: "Was haben Sie entschieden?"
+        text: "Wie haben Sie verhindert, dass eine Buchung die falsche Firma betrifft? Erläutern Sie Ihren Beitrag."
+      evidence:
+        title: "Wie haben Sie das Ergebnis geprüft?"
+        text: "Beschreiben Sie einen Nutzungsversuch oder Softwaretest. Lassen Sie echte Kundendaten weg."
+      contact:
+        title: "Fragen zur Karriere"
+        md: "Schreiben Sie an [{{email}}](mailto:{{email}}) mit dem Betreff „Karriere“. Nennen Sie Ihr Interessengebiet. Gerne können Sie eine öffentliche Arbeitsprobe verlinken. Schicken Sie bitte keine Ausweisdokumente mit."
+      code:
+        title: "Lernen Sie unsere Arbeit kennen"
+        md: "Lesen Sie ein [Forschungsbeispiel](/~page/research) oder erkunden Sie den Code unserer [Open-Source-Projekte](/~page/open_source)."

@@ -1,0 +1,72 @@
+---
+import status from '../product-status.json';
+import { groups } from '../lib/products.mjs';
+import Icon from './Icon.astro';
+interface Props { ctx: any; copy: Record<string, string> }
+const { ctx, copy } = Astro.props;
+const locale = ctx.locale as keyof (typeof groups)[number]['title'];
+const active = Object.keys(status.products);
+const planned = groups.reduce((count, group) => count + group.items.length, 0);
+const counts = { all: active.length + planned, development: active.length, planned };
+---
+<div class="wrap section section-tight stages">
+  <fieldset class="chips">
+    <legend class="chips-legend">{copy.filter}</legend>
+    {Object.entries(counts).map(([stage, count]) => (
+      <label class="chip-option">
+        <input type="radio" name="stage" value={stage} checked={stage === 'all'} />
+        <span>{copy[stage]} ({ctx.number(count)})</span>
+      </label>
+    ))}
+  </fieldset>
+  <section id="development" class="form-intro">
+    <h2>{copy.development}</h2>
+    <div class="pair">
+      {active.map(id => {
+        const product = ctx.tr(ctx.records.portfolio.find((item: any) => item.id === id));
+        return (
+        <article>
+          <h3><a class="more" href={ctx.record('portfolio', id)}>{product.title}<Icon name="arrow" /></a></h3>
+          <p>{product.summary}</p>
+        </article>
+        );
+      })}
+    </div>
+  </section>
+  <section id="planned" class="form-intro">
+    <h2>{copy.planned}</h2>
+    <p>{copy.definition}</p>
+    <a class="more" href={ctx.page('product_vision')}>{copy.roadmap}<Icon name="arrow" /></a>
+    {groups.map(group => (
+      <div class="area">
+        <h3>{group.title[locale]} ({ctx.number(group.items.length)})</h3>
+        <ul role="list">
+          {group.items.map(item => (
+            <li><a class="more" href={ctx.record('products', 'product-' + item.slug)}>{item[locale]}<Icon name="arrow" /></a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</div>
+<style>
+  .stages:has([value="planned"]:checked) #development,
+  .stages:has([value="development"]:checked) #planned {display: none;}
+  .chip-option {font-weight: var(--fw-medium);}
+  .chip-option:has(input:checked) {--c-focus: var(--c-inverse-focus);}
+  .chip-option input:checked + span {
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline);
+    text-underline-offset: var(--underline-offset);
+  }
+  #development {margin-block-end: var(--sp-7);}
+  .pair, .area {display: grid; gap: var(--sp-5); grid-template-columns: minmax(0,1fr);}
+  article {background: var(--c-surface-2); padding: var(--sp-5);}
+  .area {border-block-start: var(--line-w) solid var(--c-line); padding-block-start: var(--sp-4);}
+  ul {list-style: none;}
+  .more {justify-self: start; max-width: 100%;}
+  @media (min-width: 56rem) {
+    .pair {grid-template-columns: repeat(2, minmax(0,1fr));}
+    .area {grid-template-columns: minmax(0,1fr) minmax(0,2fr);}
+  }
+</style>

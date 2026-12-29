@@ -1,0 +1,96 @@
+---
+import MailLink from './MailLink.astro';
+import { company } from '../site.config.mjs';
+interface Props { copy: any; title: string; guides: string }
+const { copy, title, guides } = Astro.props;
+const mail = 'mailto:' + company.contact_channels.email + '?subject=' + encodeURIComponent(title);
+---
+<section class="section band">
+  <div class="wrap form-layout">
+    <div class="form-intro">
+      <h2>{copy.title}</h2>
+      <p>{copy.steps}</p>
+      <MailLink />
+      <p>{copy.privacy}</p>
+      <a class="more" href={guides}>{copy.guides}</a>
+    </div>
+    <div>
+      <form class="form" id="founder-draft" hidden novalidate autocomplete="off">
+        <p>{copy.required}</p>
+        {copy.fields.map((label: string, i: number) => (
+          <div class="field">
+            <label for={'answer-' + i}>{label}</label>
+            {i === 0
+              ? <input id={'answer-' + i} placeholder=" " required maxlength="90" aria-describedby={'error-' + i} />
+              : <textarea id={'answer-' + i} rows="3" placeholder=" " required maxlength="300" aria-describedby={'error-' + i}></textarea>}
+            <p class="field-error" id={'error-' + i} hidden>{copy.error}</p>
+          </div>
+        ))}
+        <button type="submit" class="btn btn-primary">{copy.build}</button>
+      </form>
+      <div id="founder-preview" class="form" hidden>
+        <div class="field">
+          <label for="draft-body">{copy.preview}</label>
+          <textarea id="draft-body" rows="12" readonly aria-describedby="draft-check"></textarea>
+        </div>
+        <p id="draft-check">{copy.check}</p>
+        <div class="actions">
+          <a class="btn btn-primary" data-mail={mail}>{copy.open}</a>
+          <button type="button" class="btn btn-secondary" data-copied={copy.copied} data-failed={copy.failed}>{copy.copy}</button>
+          <button type="button" class="btn btn-secondary" data-edit>{copy.edit}</button>
+        </div>
+        <p role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#founder-draft');
+  const preview = document.querySelector<HTMLElement>('#founder-preview');
+  if (form && preview) {
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+    const body = preview.querySelector('textarea')!;
+    const mail = preview.querySelector<HTMLAnchorElement>('[data-mail]')!;
+    const copy = preview.querySelector<HTMLButtonElement>('[data-copied]')!;
+    const message = preview.querySelector('[role=status]')!;
+    function validate(field: HTMLInputElement | HTMLTextAreaElement) {
+      const valid = Boolean(field.value.trim());
+      field.setAttribute('aria-invalid', String(!valid));
+      document.getElementById(field.getAttribute('aria-describedby')!)!.hidden = valid;
+      return valid;
+    }
+    fields.forEach(field => field.addEventListener('input', () => {
+      if (field.hasAttribute('aria-invalid')) validate(field);
+    }));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const invalid = fields.filter(field => !validate(field));
+      if (invalid.length) return invalid[0].focus();
+      body.value = fields.map(field => field.labels![0].textContent + '\n' + field.value.trim()).join('\n\n');
+      mail.href = mail.dataset.mail + '&body=' + encodeURIComponent(body.value.replaceAll('\n', '\r\n'));
+      message.textContent = '';
+      form.hidden = true;
+      preview.hidden = false;
+      body.focus();
+    });
+    preview.querySelector('[data-edit]')!.addEventListener('click', () => {
+      preview.hidden = true;
+      mail.removeAttribute('href');
+      form.hidden = false;
+      fields[0].focus();
+    });
+    copy.addEventListener('click', async () => {
+      message.textContent = '';
+      try {
+        await navigator.clipboard.writeText(body.value);
+        message.textContent = copy.dataset.copied!;
+      } catch {
+        if (preview.hidden) return;
+        body.focus();
+        body.select();
+        message.textContent = copy.dataset.failed!;
+      }
+    });
+    form.hidden = false;
+  }
+</script>

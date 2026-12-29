@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readRawRecords} from '../src/lib/raw-records.mjs';
+import {allRoutes, alternatesOf} from '../src/lib/site-data.mjs';
+import {LOCALE_CODES} from '../src/lib/registry.mjs';
+import vision from '../src/data/product-vision.json' with {type:'json'};
+
+test('Each product has a distinct portfolio page, scenario and two related products in all languages', () => {
+  const records = readRawRecords();
+  const routes = allRoutes(records);
+  const items = vision.flatMap(group => group.items);
+  assert.equal(records.products?.length, 73);
+  for (const locale of LOCALE_CODES) {
+    const pages = routes.filter(r => r.collection === 'products' && r.locale === locale);
+    assert.deepEqual(pages.map(r => r.record.translations[locale].title), items.map(item => item[locale]));
+    assert.equal(new Set(pages.map(r => r.record.translations[locale].scenario)).size, 73);
+    for (const page of pages) {
+      const tr = page.record.translations[locale];
+      assert.ok(tr.scenario.length > 40 && tr.summary.length > 20);
+      assert.equal(alternatesOf(routes, 'products', page.id).length, 3);
+      assert.equal(new Set(page.record.topic.related).size, 2);
+      for (const id of page.record.topic.related) assert.ok(id !== page.id && pages.some(p => p.id === id));
+    }
+  }
+});

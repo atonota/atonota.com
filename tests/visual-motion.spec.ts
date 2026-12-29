@@ -1,0 +1,114 @@
+import {test, expect} from '@playwright/test';
+import {open} from './helpers';
+
+test('peaks, live branch selection and reduced motion',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await open(page,'tr');
+  await expect(page.locator('.peak a')).toHaveCount(3);
+  const map=page.locator('.holding-overview .map');
+  const buttons=map.locator('button[data-branch]');
+  await expect(buttons).toHaveCount(8);
+  const count=map.locator('strong').first();
+  await expect(count).toHaveText('73');
+  await buttons.first().focus();
+  await page.keyboard.press('Enter');
+  await expect(count).toHaveText('18');
+  await page.keyboard.press('Enter');
+  await expect(count).toHaveText('73');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('main [data-depth]').first()).toHaveCSS('translate','none');
+});
+test('product orbit scrolls with the page and stops on request',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await open(page,'tr/portfoy/crm');
+  const ring=page.locator('.orbits [data-depth]:not([data-depth="0"])').first();
+  await expect.poll(()=>ring.evaluate(e=>e.style.getPropertyValue('--depth-y'))).not.toBe('');
+  const fixed=page.locator('.orbits [data-depth="0"]').first();
+  const initial=await fixed.evaluate(e=>getComputedStyle(e).translate);
+  const before=await ring.evaluate(e=>getComputedStyle(e).translate);
+  await page.evaluate(()=>window.scrollBy({top:200,behavior:'instant'}));
+  await expect.poll(()=>ring.evaluate(e=>getComputedStyle(e).translate)).not.toBe(before);
+  await expect(fixed).toHaveCSS("translate",initial);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(ring).toHaveCSS('translate','none');
+});
+test('graphic title persists across aspect ratios until reset',async({page})=>{
+  await page.setViewportSize({width:320,height:740});
+  await open(page,'tr/portfoy/graphic-design');
+  const input=page.locator('product-lab input[data-cell]').first();
+  const original=await input.inputValue();
+  const title='Kurumsal teknoloji ve yatırımlar';
+  await input.fill(title);
+  for(const n of [1,0]){
+    const choice=page.locator('product-lab [data-choice="'+n+'"]');
+    await choice.focus();
+    await page.keyboard.press('Enter');
+    await expect(input).toHaveValue(title);
+    await expect(page.locator('product-lab [data-frame]:visible')).toContainText(title);
+  }
+  await page.locator('[data-reset-example]').click();
+  await expect(input).toHaveValue(original);
+});
+test('subject preview indicates truncation',async({page})=>{
+  await open(page,'tr/portfoy/email-marketing');
+  const input=page.locator('product-lab input[data-cell="1"]');
+  await input.fill('Yeni eğitim takvimi ve ayrıntılı kayıt bilgileri');
+  await expect(page.locator('[data-frame]:visible [data-cut]')).toBeVisible();
+  await input.fill('Yeni takvim');
+  await expect(page.locator('[data-frame]:visible [data-cut]')).toBeHidden();
+});
+for(const slug of ['web-content','email-marketing']){
+  test('missing editorial fields give visible feedback '+slug,async({page})=>{
+    await open(page,'tr/portfoy/'+slug);
+    const lab=page.locator('product-lab');
+    await lab.locator('[data-choice="1"]').click();
+    const frame=lab.locator('[data-frame]:visible');
+    await expect(frame).toContainText('Görsel açıklaması eksik.');
+    if(slug==='web-content')await expect(frame).toContainText('Bağlantı eksik.');
+    await lab.locator('[data-cell]').last().fill('Güncel ürün kataloğu');
+    await expect(frame).not.toContainText('Görsel açıklaması eksik.');
+  });
+}
+test('scene icons remain within their nodes',async({page})=>{
+  await page.setViewportSize({width:393,height:852});
+  await open(page,'tr/ekosistem');
+  const icons=page.locator('.scene .symbol');
+  await expect(icons.first()).toBeVisible();
+  expect(await icons.evaluateAll(list=>list.every(icon=>icon.getBoundingClientRect().width<32))).toBe(true);
+});
+test('a press near the edge leaves the control in place',async({page})=>{
+  await open(page,'tr/portfoy/crm');
+  const button=page.locator('product-lab button[data-choice="1"]');
+  await button.scrollIntoViewIfNeeded();
+  const box=(await button.boundingBox())!;
+  await page.mouse.move(box.x+1,box.y+box.height/2);
+  await page.mouse.down();
+  await page.waitForTimeout(320);
+  expect(await button.boundingBox()).toEqual(box);
+  await page.mouse.up();
+  await expect(button).toHaveAttribute('aria-pressed','true');
+});
+test('the keyboard focus bar stays visible throughout a Space press',async({page})=>{
+  await page.setViewportSize({width:320,height:740});
+  await open(page,'tr/portfoy/crm');
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  const controls=page.locator('product-lab button[data-choice]');
+  await controls.first().focus();
+  await page.keyboard.press('Tab');
+  const next=controls.nth(1);
+  await expect(next).toBeFocused();
+  const bar=()=>next.evaluate(el=>getComputedStyle(el).boxShadow);
+  const marker=await bar();
+  await expect(next).toHaveCSS('transition-property','none');
+  expect(marker).toContain('0px -3px 0px 0px inset');
+  const bounds=await next.boundingBox();
+  await page.keyboard.down('Space');
+  await page.waitForTimeout(210);
+  expect(await bar()).toEqual(marker);
+  expect(await next.boundingBox()).toEqual(bounds);
+  await page.keyboard.up('Space');
+  await expect(next).toHaveAttribute('aria-pressed','true');
+  expect(await bar()).toContain('0px -3px 0px 0px inset');
+  await page.keyboard.press('Shift+Tab');
+  await expect(controls.first()).toBeFocused();
+});

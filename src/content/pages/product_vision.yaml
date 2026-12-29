@@ -1,16 +1,16 @@
 id: product_vision
 type: page
-owner: company
+owner: product-team
 translations:
   tr-TR:
     status: published
     title: "{{corecore}} ile geliştirme vizyonu"
-    summary: "{{corecore}} ile geliştirmeyi planladığımız yazılımları 8 alanda ve 73 başlıkta topladık. Bugün geliştirdiğimiz ve planladığımız ürünlerle modülleri portföyümüzde bulabilirsiniz."
+    summary: "73 ürün planını, aynı işte birlikte kullanılan araçlara göre sekiz alana ayırdık. Örneğin satış ve destek ekipleri aynı müşteri görüşmesine ihtiyaç duyabilir."
     texts:
       index:
         title: Ürün alanları
         back: Alan dizinine dönün
-        portfolio: Ürün ve modüllerin güncel durumunu inceleyin
+        portfolio: Ürünlerin durumunu inceleyin
       sales:
         text: Bir kampanyayla başlayan müşteri ilişkisini satış görüşmesinden destek talebine kadar takip etmek.
       finance:
@@ -30,12 +30,12 @@ translations:
   en-GB:
     status: published
     title: "Our vision for building with {{corecore}}"
-    summary: "Our product vision for {{corecore}} covers 73 product topics across 8 areas. The portfolio shows which products and modules we are building or planning."
+    summary: "We grouped 73 plans into eight areas by the tools teams need together. Sales and support teams, for example, may need the same conversation history."
     texts:
       index:
         title: Product areas
         back: Back to product areas
-        portfolio: Check the status of products and modules
+        portfolio: Check product status
       sales:
         text: Follow a customer relationship from the first campaign through sales conversations and support requests.
       finance:
@@ -55,12 +55,12 @@ translations:
   de-DE:
     status: published
     title: "Unsere Produktvision für {{corecore}}"
-    summary: "Unsere Produktvision für {{corecore}} umfasst 73 Produktthemen in 8 Bereichen. Im Portfolio zeigen wir, welche Produkte und Module wir entwickeln oder planen."
+    summary: "Unsere 73 Pläne sind nach gemeinsam benötigten Werkzeugen in acht Bereiche gegliedert. Vertrieb und Support brauchen etwa denselben Gesprächsverlauf."
     texts:
       index:
         title: Produktbereiche
         back: Zurück zur Übersicht
-        portfolio: Stand der Produkte und Module ansehen
+        portfolio: Produktstatus prüfen
       sales:
         text: Kundenbeziehungen von der ersten Kampagne über Verkaufsgespräche bis zur Supportanfrage verfolgen.
       finance:

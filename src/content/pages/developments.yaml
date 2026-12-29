@@ -1,0 +1,47 @@
+id: developments
+type: page
+owner: company
+image: head-news
+sections:
+  - id: details
+    type: statement
+  - id: vision
+    type: statement
+    band: true
+translations:
+  tr-TR:
+    status: published
+    title: "Gelişmeler"
+    summary: "28 Aralık 2026 Pazartesi günü 73 ürün fikrini sekiz başlık altında yayımladık."
+    texts:
+      details:
+        title: "Her ürün fikri için bir kullanım örneği"
+        lead: "Örnekler, bir çalışanın hangi kararı vereceğini ve sonucunu gösteriyor."
+        md: "[Ürün planlarını inceleyin](/~page/portfolio). [Örneklerin yayın kaydı]({{site_repo}}/pull/17)."
+      vision:
+        title: "Planlar ve geliştirme aşamasındaki ürünler"
+        md: "[Ürün vizyonumuzda](/~page/product_vision) her alana doğrudan ulaşabilirsiniz. Hangi çalışmaların geliştirme aşamasında olduğunu [ürün durumundan](/~page/product_status) kontrol edebilirsiniz. [GitHub değişiklik kaydı 16]({{site_repo}}/pull/16)."
+  en-GB:
+    status: published
+    title: "Company updates"
+    summary: "On Monday 28 December 2026, we published 73 product ideas in eight groups."
+    texts:
+      details:
+        title: "A use case for each product concept"
+        lead: "Examples show the decision a person needs to make and its outcome."
+        md: "[Explore the product plans](/~page/portfolio). [Publication record for the examples]({{site_repo}}/pull/17)."
+      vision:
+        title: "Plans and products in development"
+        md: "Go directly to any area in our [product vision](/~page/product_vision). Check [product status](/~page/product_status) to see which projects are in development. [GitHub change 16]({{site_repo}}/pull/16)."
+  de-DE:
+    status: published
+    title: "Aktuelles"
+    summary: "Am Montag, 28. Dezember 2026, haben wir 73 Produktideen in acht Gruppen veröffentlicht."
+    texts:
+      details:
+        title: "Ein Anwendungsbeispiel für jede Produktidee"
+        lead: "Die Beispiele zeigen, welche Entscheidung ansteht und welches Ergebnis sie hat."
+        md: "[Produktpläne ansehen](/~page/portfolio). [Veröffentlichung der Beispiele]({{site_repo}}/pull/17)."
+      vision:
+        title: "Pläne und Produkte in Entwicklung"
+        md: "In unserer [Produktvision](/~page/product_vision) erreichen Sie jeden Bereich direkt. Der [Produktstatus](/~page/product_status) zeigt, welche Projekte wir bereits entwickeln. [Änderung 16 auf GitHub]({{site_repo}}/pull/16)."

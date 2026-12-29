@@ -2,8 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import MailLink from './MailLink.astro';
-import DateText from './DateText.astro';
-import { site, company } from '../site.config.mjs';
+import { company } from '../site.config.mjs';
 import { FOOTER_BOTTOM, FOOTER_COLUMNS, registryLabel } from '../lib/registry.mjs';
 
 interface Props {
@@ -31,12 +30,12 @@ const portfolio = ctx.records.portfolio.filter((p: any) => p.translations[locale
           <Logo play="view" />
         </p>
         <p>{ctx.t('footer.summary')}</p>
-        <address class="footer-company">
+        {ctx.route?.record?.id !== 'impressum' && <address class="footer-company">
           {company.legal_company_name && <span>{company.legal_company_name}</span>}
           {company.registered_address && <span>{company.registered_address}</span>}
           {channels.email && <MailLink class="footer-link" />}
           {channels.phone && <a class="footer-link" href={`tel:${channels.phone.replace(/\s+/g, '')}`}><Icon name="phone" /><span class="mail-text">{channels.phone}</span></a>}
-        </address>
+        </address>}
       </div>
       <nav class="footer-nav" aria-label={ctx.t('meta.footerNav')}>
         {
@@ -87,8 +86,6 @@ const portfolio = ctx.records.portfolio.filter((p: any) => p.translations[locale
         </nav>
       )}
       <div class="footer-notes">
-        <p>{ctx.t('footer.licence')} {ctx.t('footer.aiUse')}</p>
-        <p><DateText ctx={ctx} key="footer.checked" iso={site.asOf} /></p>
         {company.legal_company_name && <p>{ctx.t('footer.copyright', { year, company: company.legal_company_name })}</p>}
       </div>
     </div>

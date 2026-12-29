@@ -7,7 +7,7 @@ const cache = new Map();
 
 /** "YYYY-MM-DD" for a record of a collection ("pages", "products", ...). */
 export function recordDate(collection, id) {
-  const file = `src/content/${collection}/${id}.yaml`;
+  const file = collection === 'products' ? 'src/data/product-stories.json' : `src/content/${collection}/${id}.yaml`;
   if (!cache.has(file)) {
     let date = '';
     try {

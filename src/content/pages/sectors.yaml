@@ -1,0 +1,34 @@
+id: sectors
+type: page
+owner: company
+translations:
+  tr-TR:
+    status: published
+    title: "Sektörler"
+    summary: "Sekiz sektörde ekiplerin günlük işlerini kurgusal örneklerle inceleyin. Beş sektöre özel yazılım planlarını karşılaştırın."
+    texts:
+      content:
+        guides: "Sektörlere göre iş akışları"
+        related: "İlgili ürün planları"
+        detail: "Sektör planını inceleyin"
+        status: "Tüm ürünlerin durumunu görün"
+  en-GB:
+    status: published
+    title: "Industries"
+    summary: "Explore fictional examples of everyday work in eight industries. Compare our software plans for five of these industries."
+    texts:
+      content:
+        guides: "Workflows by industry"
+        related: "Related product plans"
+        detail: "Explore the industry plan"
+        status: "Check all product stages"
+  de-DE:
+    status: published
+    title: "Branchen"
+    summary: "Entdecken Sie fiktive Alltagsbeispiele aus acht Branchen. Vergleichen Sie unsere Softwarepläne für fünf dieser Branchen."
+    texts:
+      content:
+        guides: "Abläufe nach Branche"
+        related: "Verwandte Produktpläne"
+        detail: "Branchenplan ansehen"
+        status: "Alle Produktstände ansehen"

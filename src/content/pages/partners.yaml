@@ -1,7 +1,6 @@
 id: partners
 type: page
 owner: company
-image: head-partners
 sections:
   - id: topics
     type: cards

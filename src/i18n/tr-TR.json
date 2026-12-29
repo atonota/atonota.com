@@ -18,6 +18,7 @@
     "externalLink": "(dış site)"
   },
   "nav": {
+    "media": "Medya",
     "products": "Ürünler",
     "about": "Kurumsal",
     "investors": "Yatırımcı ilişkileri",
@@ -39,9 +40,9 @@
   },
   "notice": {
     "draftLegalTitle": "Taslak: hukukçu onayı bekliyor",
-    "draftLegalText": "Bu metin {date} tarihli bir taslaktır. Hukukçular bu metni henüz incelemedi.",
+    "draftLegalText": "Bu taslak {date} günü hazırlandı. Hukukçular bu metni henüz incelemedi.",
     "legalDateTitle": "Metnin tarihi",
-    "legalDateText": "Bu metin {date} günkü durumu anlatır."
+    "legalDateText": "Bu metin {date} günü geçerli olan bilgileri içerir."
   },
   "listing": {
     "count": {

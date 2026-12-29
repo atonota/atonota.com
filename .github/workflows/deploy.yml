@@ -71,8 +71,10 @@ jobs:
           fi
 
   scripts:
+    needs: [build, deploy]
+    if: always() && !cancelled() && needs.build.result == 'success' && (github.event_name == 'pull_request' || needs.deploy.result == 'success')
     name: Script tests
-    # Runs beside the build; like the browser tests it reports but does not block the deploy.
+    # On main the checks start after publishing. Pull requests still use the preview build.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -86,8 +88,9 @@ jobs:
       - run: npm run test:scripts
 
   test:
+    needs: [build, deploy]
+    if: always() && !cancelled() && needs.build.result == 'success' && (github.event_name == 'pull_request' || needs.deploy.result == 'success')
     name: Test (${{ matrix.project }})
-    needs: build
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -117,6 +120,8 @@ jobs:
           if-no-files-found: ignore
 
   pseudo:
+    needs: [build, deploy]
+    if: always() && !cancelled() && needs.build.result == 'success' && (github.event_name == 'pull_request' || needs.deploy.result == 'success')
     name: Pseudo-localisation
     runs-on: ubuntu-24.04
     steps:

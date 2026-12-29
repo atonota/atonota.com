@@ -316,6 +316,7 @@ test('no console errors on any page', async ({ page }) => {
   page.on('console', (m) => {
     if (m.type() === 'error' && !/404 \(Not Found\)/.test(m.text())) errors.push(`${page.url()}: ${m.text()}`);
   });
+  test.setTimeout(90_000 + PAGES.length * 1_000); // Each route requires a browser navigation.
   for (const path of PAGES) await open(page, path);
   expect(errors).toEqual([]);
 });

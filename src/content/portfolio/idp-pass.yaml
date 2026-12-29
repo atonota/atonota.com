@@ -2,13 +2,9 @@ id: idp-pass
 type: portfolio_company
 owner: product-team
 order: 2
-# Real product facts, checked on 26 December 2026 against the public repository and idpass.dev.
-image: portfolio-idpass
 website: "{{idpass_url}}"
-licence: MIT
 links:
   - { id: link-site, url: "{{idpass_url}}" }
-  - { id: link-repo, url: "{{idpass_repo}}" }
 translations:
   de-DE:
     status: published
@@ -18,39 +14,21 @@ translations:
     tagline: "Ein Konto für mehrere Anwendungen"
     sector: "Anmeldung und Identität"
     body: |
-      ## Was übernimmt {{idpass}}?
+      ## So soll die Anmeldung funktionieren
 
-      Zum Projekt gehören Registrierung, Anmeldung, Kontowiederherstellung und Abmeldung. Für Administratoren ist ein zusätzlicher Bestätigungsschritt vorgesehen.
+      Ein Teammitglied möchte sich bei einer Anwendung anmelden. Im geplanten Ablauf prüft {{idpass}} die Identität und übermittelt das Ergebnis an die Anwendung. Dafür planen wir OpenID Connect, einen Standard für den Austausch von Identitätsinformationen.
 
-      ## Wie verbinden sich Anwendungen?
+      ## Darf jedes angemeldete Mitglied andere einladen?
 
-      Die Anwendung leitet zur Anmeldung bei {{idpass}} weiter. Über den offenen Standard OpenID Connect erhält sie die bestätigte Identität. So muss sie das Passwort nicht selbst abfragen.
+      Nein. Im Beispiel prüft [{{corecore}}](/~portfolio/corecore) die Einladungsrechte für das gewählte Unternehmen gesondert. Wer diese Berechtigung nicht hat, kann sich anmelden, aber niemanden einladen.
 
-      ## Wer darf Mitglieder einladen?
+      [Einladungsbeispiel ansehen](/~page/research)
 
-      In [{{corecore}}](/~portfolio/corecore) prüft die Anwendung nach der Anmeldung die Mitgliedschaft und die Berechtigungen. Eine Person kann sich also anmelden, ohne andere einladen zu dürfen. [Den Ablauf ansehen](/~page/research).
-
-      ## Entwicklungsstand
-
-      {{idpass}} ist noch nicht für den produktiven Einsatz verfügbar. Auf [{{idpass_url}}]({{idpass_url}}) finden Sie den aktuellen Stand und die Dokumentation.
-
-      ## Quellcode
-
-      Der [Quellcode auf GitHub]({{idpass_repo}}) steht unter der MIT-Lizenz. Für Sicherheitslücken nutzen Sie bitte unseren [vertraulichen Meldeweg](/~page/trust).
-    thesis:
-      - title: Anmeldung und Erlaubnis getrennt
-        text: "{{idpass}} prüft, wer jemand ist. Die Anwendung prüft, was diese Person tun darf."
-      - title: Offener Standard
-        text: Anwendungen verbinden sich über OpenID Connect (OIDC).
-      - title: Offener Code
-        text: Der Code ist öffentlich auf GitHub und steht unter der MIT-Lizenz.
+      [Produktstatus prüfen](/~page/product_status)
     texts:
       link-site:
         title: idpass.dev
         text: Produkt, Funktionen und Dokumentation von {{idpass}}.
-      link-repo:
-        title: GitHub
-        text: Der offene Quellcode unter der MIT-Lizenz.
   en-GB:
     status: published
     title: idp pass
@@ -59,39 +37,21 @@ translations:
     tagline: "One account across applications"
     sector: "Sign-in and identity"
     body: |
-      ## What does {{idpass}} handle?
+      ## How sign-in would work
 
-      The project covers registration, sign-in, account recovery and sign-out. It includes an extra verification step for administrators.
+      A team member wants to sign in to an application. In the proposed flow, {{idpass}} verifies their identity and returns the result to the application. We plan to use OpenID Connect, a standard for sharing identity information between applications.
 
-      ## How do applications connect?
+      ## Can everyone who signs in invite members?
 
-      The application redirects users to {{idpass}} for sign-in. It receives a verified identity through OpenID Connect, an open standard. The application can then avoid collecting passwords itself.
+      No. In this example [{{corecore}}](/~portfolio/corecore) checks invitation permissions separately for the selected company. Someone without that permission can sign in but cannot invite new members.
 
-      ## Who can invite members?
+      [Explore the invitation example](/~page/research)
 
-      After sign-in, [{{corecore}}](/~portfolio/corecore) checks company membership and permissions. Someone who can sign in may still lack permission to invite others. [Explore the steps](/~page/research).
-
-      ## Development status
-
-      {{idpass}} is not yet available for production use. Find the current status and documentation at [{{idpass_url}}]({{idpass_url}}).
-
-      ## Source code
-
-      The [source code on GitHub]({{idpass_repo}}) uses the MIT licence. Please report vulnerabilities through our [private channel](/~page/trust).
-    thesis:
-      - title: Sign-in and permission kept apart
-        text: "{{idpass}} checks who someone is. The application checks what that person may do."
-      - title: Open standard
-        text: Applications connect through OpenID Connect (OIDC).
-      - title: Open code
-        text: The code is public on GitHub and licensed under the MIT licence.
+      [Check product status](/~page/product_status)
     texts:
       link-site:
         title: idpass.dev
         text: Product, features and documentation of {{idpass}}.
-      link-repo:
-        title: GitHub
-        text: The open source code under the MIT licence.
   tr-TR:
     status: published
     title: idp pass
@@ -100,36 +60,18 @@ translations:
     tagline: "Birden çok uygulama için tek hesap"
     sector: "Giriş ve kimlik"
     body: |
-      ## {{idpass}} hangi işlemleri kapsar?
+      ## Oturum açma nasıl işleyecek?
 
-      Kayıt, giriş, hesap kurtarma ve çıkış işlemleri üzerinde çalışıyoruz. Yöneticiler için ek bir doğrulama adımı da geliştiriyoruz.
+      Bir ekip üyesi uygulamada oturum açmak ister. Planlanan akışta {{idpass}} kimliği doğrular ve sonucu uygulamaya iletir. Bunun için uygulamalar arasında kimlik bilgisi paylaşmaya yarayan OpenID Connect standardını kullanmayı planlıyoruz.
 
-      ## Uygulamalar nasıl bağlanır?
+      ## Oturum açan herkes üye davet edebilir mi?
 
-      Uygulama, giriş yapmak isteyen kişiyi {{idpass}} sayfasına yönlendirir. Doğrulanan kimlik bilgisini OpenID Connect adlı açık standart üzerinden alır. Böylece uygulamanın ayrıca parola istemesi gerekmez.
+      Hayır. Örneğin [{{corecore}}](/~portfolio/corecore) seçilen şirketteki davet yetkisini ayrıca kontrol eder. Yetkisi olmayan kişi oturum açabilir. Yeni üye davet edemez.
 
-      ## Kimler üye davet edebilir?
+      [Davet örneğini inceleyin](/~page/research)
 
-      Girişten sonra [{{corecore}}](/~portfolio/corecore) şirket üyeliğini ve izinleri denetler. Bir çalışan hesabına giriş yapabilse de başkalarını davet etme yetkisi olmayabilir. [İşlemin adımlarını inceleyin](/~page/research).
-
-      ## Geliştirme durumu
-
-      {{idpass}} henüz canlı kullanıma açık değil. Güncel durumu ve belgeleri [{{idpass_url}}]({{idpass_url}}) sitesinde bulabilirsiniz.
-
-      ## Kaynak kodu
-
-      [GitHub’daki kaynak kodu]({{idpass_repo}}) MIT lisanslıdır. Güvenlik açıklarını [özel bildirim yoluyla](/~page/trust) iletin.
-    thesis:
-      - title: Giriş ve izin ayrıdır
-        text: "{{idpass}} kişinin kim olduğunu doğrular. Uygulama, kişinin neler yapabileceğini denetler."
-      - title: Açık standart
-        text: Uygulamalar OpenID Connect (OIDC) ile bağlanır.
-      - title: Açık kod
-        text: Kod GitHub'da herkese açıktır ve MIT lisanslıdır.
+      [Ürünlerin durumunu inceleyin](/~page/product_status)
     texts:
       link-site:
         title: idpass.dev
         text: "{{idpass}} ürününün özellikleri ve belgeleri."
-      link-repo:
-        title: GitHub
-        text: MIT lisanslı açık kaynak kod.

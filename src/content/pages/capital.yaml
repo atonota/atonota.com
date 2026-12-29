@@ -1,0 +1,66 @@
+id: capital
+type: page
+owner: company
+sections:
+  - id: contact
+    type: statement
+  - id: profile
+    type: facts
+    band: true
+  - id: scope
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Yatırımcılar için"
+    summary: "{{holding}} kendi yazılımlarını geliştirir ve bağımsız girişimlere yatırım yapar. Şirket belgeleri için yatırımcı ilişkilerine yazabilirsiniz."
+    texts:
+      profile:
+        title: "Şirket profili"
+        rows:
+          - ["Ticari unvan","{{company}}"]
+          - ["Merkez","İstanbul, Türkiye"]
+          - ["Ürünler","{{idpass}} ve {{corecore}}"]
+          - ["Araştırma alanları","Kimlik doğrulama, erişim yetkileri ve şirket verilerinin ayrılması"]
+      scope:
+        title: "Ürün planı ve yatırımlar"
+        md: "[Ürün durumu](/~page/product_status) sayfasında planladığımız ve geliştirdiğimiz yazılımları ayırıyoruz. [Yatırım yaklaşımımız](/~page/approach) bağımsız girişimleri kapsıyor. Bu sayfada yatırım tutarlarını veya ortaklık oranlarını paylaşmıyoruz."
+      contact:
+        title: "Şirket belgesi isteyin"
+        md: "[{{email}}](mailto:{{email}}?subject=Yat%C4%B1r%C4%B1mc%C4%B1%20ili%C5%9Fkileri) adresine kurumunuzu, belge adını ve ilgili dönemi yazın. Ticaret unvanı ve adres için [künyeyi](/~page/impressum) inceleyin."
+  en-GB:
+    status: published
+    title: "For investors"
+    summary: "{{holding}} builds software and invests in independent ventures. Contact investor relations to request company documents."
+    texts:
+      profile:
+        title: "Company profile"
+        rows:
+          - ["Registered name","{{company}}"]
+          - ["Headquarters","Istanbul, Türkiye"]
+          - ["Products","{{idpass}} and {{corecore}}"]
+          - ["Research areas","Identity verification, permissions and separation of company data"]
+      scope:
+        title: "Product plans and investments"
+        md: "[Product status](/~page/product_status) distinguishes planned software from projects in development. Our [investment approach](/~page/approach) covers independent ventures. We do not disclose investment amounts or ownership percentages here."
+      contact:
+        title: "Request a company document"
+        md: "Email [{{email}}](mailto:{{email}}?subject=Investor%20relations) with your organisation, the document name and the relevant period. See our [legal notice](/~page/impressum) for our registered name and address."
+  de-DE:
+    status: published
+    title: "Für Investoren"
+    summary: "{{holding}} entwickelt Software und investiert in unabhängige Start-ups. Unternehmensunterlagen können Sie bei der Investorenbetreuung anfragen."
+    texts:
+      profile:
+        title: "Unternehmensprofil"
+        rows:
+          - ["Firma","{{company}}"]
+          - ["Sitz","Istanbul, Türkei"]
+          - ["Produkte","{{idpass}} und {{corecore}}"]
+          - ["Forschung","Identitätsprüfung, Zugriffsrechte und Trennung von Unternehmensdaten"]
+      scope:
+        title: "Produktpläne und Beteiligungen"
+        md: "Der [Produktstatus](/~page/product_status) unterscheidet geplante Software von laufenden Entwicklungsprojekten. Unser [Investitionsansatz](/~page/approach) betrifft unabhängige Unternehmen. Investitionssummen und Beteiligungsquoten veröffentlichen wir hier nicht."
+      contact:
+        title: "Unterlagen anfordern"
+        md: "Nennen Sie in Ihrer E-Mail an [{{email}}](mailto:{{email}}?subject=Investorenanfrage) Ihre Organisation, das Dokument und den Zeitraum. Firma und Anschrift stehen im [Impressum](/~page/impressum)."

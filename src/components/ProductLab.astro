@@ -1,0 +1,321 @@
+---
+import { productExample } from './ProductLabExamples'
+
+interface Props {
+  lang: string
+  slug: string
+  tr: { title: string; scenario: string }
+}
+const { lang, slug, tr } = Astro.props
+const example = productExample(slug, lang)
+const t = (tr: string, en: string, de: string) => lang === 'de' ? de : lang === 'en' ? en : tr
+const editable = slug === 'email-marketing' || slug === 'web-content' || slug === 'graphic-design'
+const slider = ['calendar','drawing','ledger','bars','stock'].includes(example?.layout ?? '') && (example?.frames.length ?? 0) === 3
+const amount = (value: string) => parseFloat(value.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.'))
+const reset = t('Sıfırla','Reset','Zurücksetzen')
+const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
+const missingAlt = t('Görsel açıklaması eksik.', 'Alt text is missing.', 'Alternativtext fehlt.')
+const missingLink = t('Bağlantı eksik.', 'Link is missing.', 'Link fehlt.')
+const shortSubject = t('Mobil görünümde konu kısalıyor.', 'The subject is shortened on mobile.', 'Der Betreff wird mobil gekürzt.')
+const graphic = example?.layout === 'poster'
+const email = slug === 'email-marketing'
+const web = slug === 'web-content'
+const fallback = (i:number) => web && i===3 ? missingLink : (email && i===3 || web && i===4) ? missingAlt : empty
+const visual = example?.layout ?? ''
+const isData = ['bars','stock','ledger'].includes(visual)
+const isDocument = ['paper','receipt','diff','library','rank'].includes(visual)
+const isNetwork = ['links','match','flow','board'].includes(visual)
+const chartValues = example?.frames.map(frame => {
+  const i = visual==='stock' ? 1 : frame.cells.length-1
+  const value = slug==='non-profits' ? frame.cells[1] : frame.cells[i]
+  return amount(value.match(/[\d.,]+/)?.[0] ?? '0') || 0
+}) ?? []
+const chartMax = Math.max(1,...chartValues)
+const resetMessage = t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')
+const previewValue = (value:string,i:number) =>
+  email && i === 1 && value.length > 24 ? value.slice(0,23)+'…' : value || fallback(i)
+const summaries = example?.frames.map(({action,cells}) => {
+  const changes = cells.flatMap((value,i) => {
+    if (i !== cells.length - 1 && value === example.frames[0].cells[i]) return []
+    const text = graphic && i === 2 ? '' : previewValue(value,i)
+    return [example.labels[i]+' '+text]
+  })
+  const prefix = [action,...changes].join(' · ')
+  return {prefix, message: graphic ? prefix + previewValue(cells[2],2) : prefix}
+}) ?? []
+---
+{example && (
+  <section class="section" data-product-lab={slug} aria-labelledby="sample-title">
+    <div class="wrap">
+      <div class="lab-heading">
+        <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')} · {tr.title}</h2>
+        <p>{t('Örnek veriler. Değişiklikler kaydedilmez.', 'Sample data. Changes are not saved.', 'Beispieldaten. Änderungen werden nicht gespeichert.')}</p>
+      </div>
+      <product-lab data-layout={example.layout} data-empty={empty} data-reset={resetMessage} data-short={shortSubject}>
+        <div class="lab-tools">
+          <div class="lab-controls" role="group" aria-labelledby="sample-title">
+            {example.frames.map((frame, i) => (
+              <button type="button" data-choice={i} aria-pressed={i===0 ? 'true' : 'false'}>{frame.action}</button>
+            ))}
+          </div>
+          {slider && <input type="range" min="0" max={example.frames.length-1} step="1" value="0" aria-label={example.labels[0]} aria-valuetext={example.frames[0].action}/>}
+          {editable && example.labels.map((label,i)=> (i>0 && (slug !== 'graphic-design'||i===2)) && (
+            <label>{label}<input type="text" maxlength="70" data-cell={i} data-fallback={fallback(i)} value={example.frames[0].cells[i]} /></label>
+          ))}
+          <button type="button" data-reset-example>{reset}</button>
+        </div>
+        <div class="lab-preview">
+          {(email || web) && <div class="lab-browser" aria-hidden="true">
+            <svg viewBox="0 0 300 94" fill="none" stroke="currentColor">
+              <rect x="1" y="1" width="298" height="92" rx="8"/>
+              <path d="M1 18H299M10 10h3m5 0h3m5 0h3M97 37h176M97 50h150M97 63h160M97 76h83"/>
+              {email ? <g class="lab-symbol"><rect x="19" y="34" width="58" height="42" rx="4"/><path d="M19 36l29 23 29-23M19 76l22-22m36 22L55 54"/></g>
+               : <g class="lab-symbol"><rect x="19" y="34" width="58" height="42" rx="4"/><circle cx="60" cy="45" r="5"/><path d="M19 69l19-20 18 20 9-9 12 12"/></g>}
+            </svg>
+          </div>}
+          {(isData || isDocument || isNetwork || visual==='calendar' || visual==='chat') && (
+            <svg class="lab-diagram" viewBox="0 0 300 92" fill="none" stroke="currentColor" aria-hidden="true">
+              <g class="lab-lines">
+                {Array.from({length:10},(_,i)=><path d={`M${15+i*30} 7v78`} stroke-dasharray="1 5"/>)}
+              </g>
+              {isData && <g>
+                <path d="M22 78H278" />
+                {chartValues.map((value,i)=>{
+                  const x=150+(i-(chartValues.length-1)/2)*60
+                  const height=Math.max(2,value/chartMax*60)
+                  return <g data-mark={i} class:list={['lab-mark',{active:i===0}]}>
+                    <rect x={x-16} y={78-height} width="32" height={height} rx="2" fill="currentColor"/>
+                    <path d={`M${x-4} 85h8`} stroke-width="3"/>
+                  </g>
+                })}
+              </g>}
+              {isNetwork && <g>
+                <path class="lab-route" stroke-dasharray="5 4" d="M44 46H256"/>
+                {example.frames.map((_,i)=><g data-mark={i} transform={`translate(${44+i*212/(example.frames.length-1)} 46)`} class:list={['lab-mark',{active:i===0}]}>
+                  <rect x="-23" y="-23" width="46" height="46" rx="9" fill="var(--c-surface)"/>
+                  <path d="M-12 -9H12M-12 0H7M-12 9H1" stroke-width="2"/>
+                  <circle cx="20" cy="-20" r="6" fill="currentColor"/>
+                </g>)}
+              </g>}
+              {visual==='calendar' && <g>
+                <rect x="34" y="8" width="232" height="76" rx="6"/>
+                <path d="M34 26H266M54 4V14M246 4V14" stroke-width="2"/>
+                {Array.from({length:14},(_,i)=><rect x={46+i%7*31} y={34+Math.floor(i/7)*24} width="22" height="16" rx="3" opacity=".35"/>)}
+                {example.frames.map((_,i)=><rect x={46+(1+i*2)%7*31} y={34+(i%2)*24} width="22" height="16" rx="3" fill="currentColor" data-mark={i} class:list={['lab-mark',{active:i===0}]}/>)}
+              </g>}
+              {isDocument && example.frames.map((_,i)=><g data-mark={i} class:list={['lab-mark',{active:i===0}]} transform={`translate(${150+(i-(example.frames.length-1)/2)*74} 46)`}>
+                <path d="M-25 -34H9L25 -18V34H-25ZM9 -34V-18H25M-15 -8H13M-15 1H6M-15 10H12M-15 19H-3" />
+                <circle cx="19" cy="22" r="10" fill="var(--c-surface)"/>
+                <path d="M14 22l4 4 6-8" stroke-width="2"/>
+              </g>)}
+              {visual==='chat' && example.frames.map((_,i)=><g data-mark={i} class:list={['lab-mark',{active:i===0}]} transform={`translate(${64+90*i} ${10+i*20})`}>
+                <path d="M0 0h80v38H22L8 49V38H0Z" fill="var(--c-surface)"/>
+                <path d="M14 14h50M14 24h34" stroke-width="2"/>
+              </g>)}
+            </svg>
+          )}
+          <div class="lab-stack">
+          {example.frames.map((frame,index)=>(
+            <div class="lab-frame" hidden={index!==0} data-frame={index}>
+              {example.layout==='drawing' && (
+                <svg viewBox="0 0 220 166" aria-hidden="true">
+                  <rect x={110-parseInt(frame.cells[0])/2} y="14" width={parseInt(frame.cells[0])} height="140" fill="none" stroke="currentColor" stroke-width="4" />
+                  <path d="M110 14V154M25 5H195" stroke="currentColor" stroke-dasharray="4 2"/>
+                </svg>
+              )}
+              {example.layout==='strip' && <div class="lab-strip" aria-hidden="true">{Array.from({length:Number(frame.cells[1])}, (_,i)=><span>
+                <svg viewBox="0 0 72 42" stroke="currentColor" fill="none"><rect x="1" y="1" width="70" height="40" rx="4"/><circle cx={15+i*12} cy="14" r="6"/><path d="M1 38l23-18 17 12 13-9 17 12"/></svg>
+                {i*3}–{i*3+3} s</span>)}</div>}
+              <dl>
+                {example.labels.map((label,i)=>(
+                  <div class="lab-item">
+                    <dt>{label}</dt>
+                    <dd data-original={frame.cells[i]}>
+                      {graphic && i===2 && <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <rect x="8" y="12" width="84" height="76" stroke="currentColor" fill="none" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+                        <path d="M8 23V12H19M81 88H92V77" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/>
+                      </svg>}
+                      <span data-value>{previewValue(frame.cells[i],i)}</span>
+                      {example.layout==='bars' && i===frame.cells.length-1 && (
+                        <meter min="0" max={Math.max(...example.frames.map(f=>amount(f.cells[i])))} value={amount(frame.cells[i])} aria-label={label} />
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {graphic && <small>{t('Kesikli çizgi başlığın güvenli alanını gösterir.','The dashed line shows the safe area for the title.','Die gestrichelte Linie zeigt den sicheren Titelbereich.')}</small>}
+              {email && <small data-cut hidden={frame.cells[1].length<=24}>{shortSubject}</small>}
+            </div>
+          ))}
+          </div>
+          <div class="lab-stack">
+            {summaries.map(({prefix,message}) => <p aria-hidden="true" data-summary={graphic ? prefix : ''}>{message}</p>)}
+            <p aria-hidden="true">{resetMessage}</p>
+            <p role="status" aria-atomic="true">{summaries[0].message}</p>
+          </div>
+        </div>
+      </product-lab>
+      <noscript>{t('Örneği değiştirmek için JavaScript’i açın.','Enable JavaScript to change the example.','Aktivieren Sie JavaScript, um das Beispiel zu ändern.')}</noscript>
+    </div>
+  </section>
+)}
+<script>
+  class ProductLab extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return
+      this.dataset.ready = 'true'
+      const frames = Array.from(this.querySelectorAll<HTMLElement>('[data-frame]'))
+      const choices = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-choice]'))
+      const range = this.querySelector<HTMLInputElement>('[type="range"]')
+      const inputs = this.querySelectorAll<HTMLInputElement>('[data-cell]')
+      const status = this.querySelector<HTMLElement>('[role="status"]')!
+      const summaries = this.querySelectorAll<HTMLElement>('[data-summary]')
+      let selected = 0
+      let title = inputs[0]?.value
+      const graphic = this.dataset.layout === 'poster'
+      const renderInput = (input: HTMLInputElement) => {
+        const i = Number(input.dataset.cell)
+        const cell = frames[selected].querySelectorAll('dd')[i]
+        const value = input.value.trim()
+        const cut = frames[selected].querySelector<HTMLElement>('[data-cut]')
+        const shorten = cut && i === 1 && value.length > 24
+        if (cut && i === 1) cut.hidden = !shorten
+        const display = shorten ? value.slice(0,23)+'…' : value || input.dataset.fallback!
+        if (graphic) {
+          frames.forEach((frame,index) => {
+            frame.querySelectorAll('[data-value]')[i].textContent = display
+            const summary = summaries[index]
+            summary.textContent = summary.dataset.summary + display
+          })
+        } else {
+          cell.querySelector('[data-value]')!.textContent = display
+        }
+        return shorten ? this.dataset.short! : display
+      }
+
+      const show = (index: number, reset = false) => {
+        selected = index
+        this.querySelectorAll<SVGElement>('[data-mark]').forEach(mark =>
+          mark.classList.toggle('active', Number(mark.dataset.mark) === index))
+        frames.forEach((frame,i) => { frame.hidden = i !== index })
+        choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+        const action = choices[index].textContent!.trim()
+        if (range) {
+          range.value = String(index)
+          range.setAttribute('aria-valuetext', action)
+        }
+        const cells = frames[index].querySelectorAll<HTMLElement>('dd')
+        inputs.forEach(input => {
+          const cell = cells[Number(input.dataset.cell)]
+          input.value = graphic && !reset ? title : cell.dataset.original!
+          if (graphic) title = input.value
+          renderInput(input)
+        })
+        status.textContent = reset ? this.dataset.reset! : summaries[index].textContent
+      }
+      choices.forEach((button,i)=>button.addEventListener('click',()=>show(i)))
+      range?.addEventListener('input',()=>show(range.valueAsNumber))
+      this.querySelector('[data-reset-example]')!.addEventListener('click',()=>show(0,true))
+      inputs.forEach(input=>input.addEventListener('input',()=>{
+        const i = Number(input.dataset.cell)
+        if (graphic) title = input.value
+        status.textContent = frames[selected].querySelectorAll('dt')[i].textContent+' · '+renderInput(input)
+      }))
+    }
+  }
+  if (!customElements.get('product-lab')) customElements.define('product-lab',ProductLab)
+</script>
+<style>
+  [data-product-lab] { overflow-wrap:anywhere;font-family:var(--font-sans);font-size:var(--fs-body); }
+  .lab-heading {display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;justify-content:space-between}
+  .lab-heading h2 {margin:0;font-size:var(--fs-text)}
+  .lab-heading p {margin:0;font-size:var(--fs-body)}
+  .lab-heading p,dt {color:var(--c-ink-2)}
+  product-lab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(var(--sp-4),3vw,var(--sp-6));align-items:start;color:var(--c-ink);padding-block:var(--sp-4)}
+  .lab-tools,.lab-controls {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+  .lab-tools {container-type:inline-size}
+  .lab-controls {grid-auto-rows:1fr}
+  @container (min-width:24rem) {
+    .lab-controls:has(> :last-child:nth-child(2)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @container (min-width:36rem) {
+    .lab-controls {grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  }
+  .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
+  .lab-tools button,.lab-tools input[type=text] {border:var(--line-w) solid var(--c-line);background:var(--c-bg);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm)}
+  .lab-tools button {
+    cursor:pointer;white-space:normal;overflow-wrap:anywhere;
+    transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);
+  }
+  .lab-tools input {display:block;width:100%;margin:0}
+  .lab-tools button:hover {border-color:currentColor}
+  .lab-tools button:is(:hover,:active) {transform:none}
+  .lab-tools button:active {background-color:var(--c-lab-press)}
+  .lab-tools button[aria-pressed=true]:active {background-color:var(--c-lab-selected-press)}
+  .lab-tools [aria-pressed] {font-weight:var(--fw-medium)}
+  .lab-tools [aria-pressed=true] {--c-focus:currentColor;background:var(--c-primary-ink);color:var(--c-bg)}
+  .lab-tools [aria-pressed=true],.lab-tools [data-reset-example] {text-decoration:underline;text-decoration-thickness:var(--underline);text-underline-offset:var(--underline-offset)}
+  .lab-tools [data-reset-example] {border:0;color:var(--c-primary-ink)}
+  .lab-preview {min-width:0;background:var(--c-surface);border:var(--line-w) solid var(--c-line);border-radius:var(--r-lg);padding:clamp(var(--r-md),2.4vw,var(--sp-6));font-variant-numeric:tabular-nums}
+  .lab-preview p {margin:var(--sp-4) 0 0;color:var(--c-ink-2);font-size:var(--fs-body)}
+  /* Inactive examples still size the shared row at every viewport and text scale. */
+  .lab-stack {display:grid;grid-template-columns:minmax(0,1fr)}
+  .lab-stack > * {grid-area:1/1;min-width:0}
+  .lab-frame[hidden],.lab-stack p[aria-hidden=true] {visibility:hidden}
+  .lab-frame[hidden] {display:block !important}
+  dl,dd {margin:0}
+  dl {display:grid;gap:var(--sp-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+  .lab-item {min-width:0}
+  dd {font-size:var(--fs-text);font-weight:var(--fw-strong);margin-top:var(--sp-1)}
+  dt {font-size:var(--fs-body)}
+  meter {width:100%;height:var(--sp-5)}
+  [data-layout=board] .lab-item,[data-layout=stock] .lab-item,[data-layout=calendar] .lab-item,.lab-strip span {padding:var(--sp-4);background:var(--c-bg);border-radius:var(--r-sm)}
+  [data-layout=calendar] dd {font-size:var(--fs-text)}
+  [data-layout=board] dd {padding:var(--sp-2);border:var(--line-w) solid var(--c-line);border-radius:var(--r-sm)}
+  [data-layout=stock] dd {font-size:var(--fs-text)}
+  [data-layout=drawing] svg {display:block;width:min(100%,16rem);margin:0 auto var(--sp-4);color:var(--c-primary-ink)}
+  [data-layout=ledger] dl,[data-layout=rank] dl,[data-layout=receipt] dl,[data-layout=chat] dl,[data-layout=paper] dl,[data-layout=mail] dl {grid-template-columns:minmax(0,1fr)}
+  :is([data-layout=rank],[data-layout=ledger],[data-layout=receipt],[data-layout=mail]) .lab-item {display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:baseline;justify-content:space-between}
+  [data-layout=receipt] dl {margin:auto;max-width:24rem;background:var(--c-bg);padding:var(--sp-4)}
+  [data-layout=receipt] .lab-item:last-child {border-block-start:var(--line-w) dashed var(--c-line);padding-block-start:var(--sp-2)}
+  :is([data-layout=ledger],[data-layout=match],[data-layout=diff]) .lab-item:last-child dd {color:var(--c-primary-ink);font-size:var(--fs-text)}
+  [data-layout=chat] .lab-item {max-width:85%;justify-self:start}
+  [data-layout=chat] .lab-item:last-child {justify-self:end}
+  [data-layout=chat] dd {background:var(--c-bg);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md) var(--r-md) var(--r-md) 0}
+  [data-layout=chat] .lab-item:last-child dd {background:var(--c-primary-ink);color:var(--c-bg);border-radius:var(--r-md) var(--r-md) 0 var(--r-md)}
+  [data-layout=diff] .lab-item:first-child dd {text-decoration:line-through}
+  [data-layout=paper] .lab-item:first-child dd {font-size:var(--fs-text);max-width:8ch}
+  [data-layout=poster] .lab-item:last-child {grid-column:1/-1;background:var(--c-bg);padding:var(--sp-4);display:grid;place-content:center;text-align:center;max-width:100%;width:14rem;margin:auto;aspect-ratio:1}
+  [data-layout=poster] [data-frame="1"] .lab-item:last-child {aspect-ratio:9/16}
+  [data-layout=poster] dd {font-size:var(--fs-text)}
+  .lab-strip {display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-4)}
+  .lab-strip span {flex:auto;text-align:center}
+  :is([data-layout=flow],[data-layout=links]) .lab-item:not(:last-child) dd::after {content:" →";color:var(--c-primary-ink)}
+  :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) {grid-template-columns:minmax(0,1fr)}
+  @media(min-width:56rem) {
+    :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) .lab-tools {grid-template-columns:minmax(0,1fr) auto}
+    [data-layout=calendar] .lab-controls:has(+ input[type=range]) {grid-column:1/-1}
+  }
+  @media(max-width:48rem) {
+    product-lab {grid-template-columns:minmax(0,1fr)}
+    .lab-tools {gap:var(--sp-2)}
+    .lab-controls {gap:var(--sp-2)}
+    .lab-preview {padding:var(--sp-4)}
+  }
+  .lab-diagram,.lab-browser svg {display:block;width:min(100%,24rem);margin:0 auto var(--sp-4);color:var(--c-primary-ink);stroke-width:1.5}
+  .lab-lines {opacity:.3}
+  .lab-mark {opacity:.3}
+  .lab-mark.active {opacity:1;stroke-width:2}
+  .lab-frame small {display:block;font:inherit;color:var(--c-ink-2);margin-top:var(--sp-3)}
+  .lab-frame small[hidden] {display:none}
+  .lab-strip svg {display:block;width:100%;max-width:8rem;margin:0 auto var(--sp-2);color:var(--c-primary-ink)}
+  [data-layout=poster] .lab-item:last-child {position:relative;padding:var(--sp-6) var(--sp-5);grid-template-columns:minmax(0,1fr);background:linear-gradient(135deg,var(--c-bg),var(--c-surface));border:var(--line-w) solid var(--c-line)}
+  [data-layout=poster] [data-frame="1"] .lab-item:last-child {padding-block:calc(var(--sp-6)*2)}
+  [data-layout=poster] .lab-item svg {position:absolute;inset:0;width:100%;height:100%;color:var(--c-primary-ink);pointer-events:none}
+  @media (prefers-reduced-motion:no-preference) {
+    .lab-mark {transition:opacity var(--dur) var(--ease),stroke-width var(--dur) var(--ease)}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .lab-tools button {transition:none}
+  }
+</style>

@@ -1,0 +1,82 @@
+id: metrics
+type: page
+owner: company
+image: head-investors
+sections:
+  - id: method
+    type: statement
+  - id: example
+    type: statement
+    band: true
+  - id: template
+    type: statement
+translations:
+  tr-TR:
+    status: published
+    title: "Erken aşama ölçümleri"
+    summary: "Ürününüzü ilk kez kullanan ekipleri ve geri dönenleri sayın. Her oranla birlikte ekip sayısını ve ölçüm dönemini paylaşın."
+    texts:
+      method:
+        title: "Kullanımı tanımlayın"
+        md: |
+          Ürünün değerini gösteren bir işlem seçin. Örneğin bir raporu paylaşmak bu işlem olabilir. Her ekibi haftada bir kez sayın. İkinci hafta aynı grubu izleyin.
+      example:
+        title: "Örnek hesap"
+        md: |
+          İlk hafta kaydolan 20 ekipten 12’si rapor paylaştı. İlk paylaşım oranı 12 / 20 = %60. Bu 12 ekibin 6’sı ikinci hafta yeniden paylaşım yaptı. Tekrar kullanma oranı 6 / 12 = %50.
+      template:
+        title: "Haftalık ölçüm notu"
+        md: |
+          [Dönem] içinde [sayı] ekip kaydoldu. [Sayı] ekip [işlem] yaptı. Bunların [sayı] kadarı sonraki hafta işlemi tekrarladı.
+
+          İlk hafta hiç paylaşım yoksa tekrar oranı hesaplanamaz. İkinci hafta bitmediyse sonucu “ölçüm sürüyor” diye belirtin.
+
+          [Tüm kurucu rehberleri](/~page/founder_library)
+
+          [Girişim başvurusunu hazırlayın](/~page/founders)
+  en-GB:
+    status: published
+    title: "Early-stage metrics"
+    summary: "Count teams that use your product for the first time and those that return. Include group size and dates with each rate."
+    texts:
+      method:
+        title: "Define usage"
+        md: |
+          Choose an action that delivers value, such as sharing a report. Count each team once per week. Follow the same group in week two.
+      example:
+        title: "Worked example"
+        md: |
+          Of 20 teams that registered in week one, 12 shared a report that week. The first share rate was 12 / 20 = 60%. Six of those 12 teams shared again in week two. Repeat usage was 6 / 12 = 50%.
+      template:
+        title: "Weekly note"
+        md: |
+          In [period], [count] teams registered. [Count] teams completed [action]. Of those, [count] repeated it the following week.
+
+          If nobody shared in week one, the repeat rate is undefined. If week two is incomplete, mark the result as pending.
+
+          [All founder guides](/~page/founder_library)
+
+          [Prepare your application](/~page/founders)
+  de-DE:
+    status: published
+    title: "Kennzahlen für die Frühphase"
+    summary: "Zählen Sie neue und wiederkehrende Teams. Geben Sie zu jeder Quote die Gruppengröße und den Zeitraum an."
+    texts:
+      method:
+        title: "Nutzung definieren"
+        md: |
+          Wählen Sie eine nützliche Handlung wie das Teilen eines Berichts. Zählen Sie jedes Team pro Woche einmal. Beobachten Sie in Woche zwei dieselbe Gruppe.
+      example:
+        title: "Rechenbeispiel"
+        md: |
+          In Woche eins registrierten sich 20 Teams. Davon teilten 12 einen Bericht. Die erste Quote beträgt 12 / 20 = 60 %. Sechs dieser zwölf Teams teilten in Woche zwei erneut einen Bericht. Die Quote für wiederholte Nutzung beträgt 6 / 12 = 50 %.
+      template:
+        title: "Wochennotiz"
+        md: |
+          Im Zeitraum [Zeitraum] registrierten sich [Anzahl] Teams. [Anzahl] Teams führten [Handlung] aus. Davon wiederholten [Anzahl] die Handlung in der Folgewoche.
+
+          Ohne erste Freigabe lässt sich die zweite Quote nicht berechnen. Läuft Woche zwei noch, vermerken Sie „Messung läuft“.
+
+          [Alle Gründungsleitfäden](/~page/founder_library)
+
+          [Anfrage vorbereiten](/~page/founders)

@@ -1,12 +1,13 @@
 ---
-import areas from '../data/product-vision.json';
+import { groups as areas } from '../lib/products.mjs';
 import Icon from './Icon.astro';
 
 interface Props {
-  locale: keyof (typeof areas)[number]['title'];
+  ctx: any;
   texts: Record<string, { text: string }> & { index: { title: string; back: string } };
 }
-const { locale, texts } = Astro.props;
+const { ctx, texts } = Astro.props;
+const locale = ctx.locale as keyof (typeof areas)[number]['title'];
 const number = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 });
 const starts = areas.map((_, i) => areas.slice(0, i).reduce((n, area) => n + area.items.length, 1));
 ---
@@ -38,7 +39,7 @@ const starts = areas.map((_, i) => areas.slice(0, i).reduce((n, area) => n + are
       </div>
       <ol class="topics" start={starts[i]}>
         {area.items.map(item => <li>
-          <span>{item[locale]}</span>
+          <span><a class="topic-link" href={ctx.record('products', 'product-' + item.slug)}>{item[locale]}<Icon name="arrow" /></a></span>
           {'description' in item && item.description && <p>{item.description[locale]}</p>}
         </li>)}
       </ol>
@@ -79,14 +80,28 @@ const starts = areas.map((_, i) => areas.slice(0, i).reduce((n, area) => n + are
   }
 
   .topics li {
-    padding-block: var(--sp-4);
+    padding-block: var(--sp-2);
     margin-inline-start: var(--topic-number-space);
     padding-inline-start: var(--sp-2);
     border-block-start: var(--line-w) solid var(--c-line);
   }
 
+  .topic-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: var(--hit);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+  }
+
+  .topic-link:hover {
+    text-decoration: underline;
+  }
+
   .topics p {
-    margin: var(--sp-2) 0 0;
+    margin-block-end: var(--sp-2);
     font-size: var(--fs-body);
   }
 

@@ -2,7 +2,7 @@ id: terms
 type: page
 owner: legal
 legal: true
-written: "2026-12-27"
+written: "2026-12-29"
 # Draft terms of use awaiting legal review. The governing law and the place of jurisdiction need the
 # owner's decision for the Turkish company: the `law` section stays demo until then.
 sections:
@@ -27,7 +27,7 @@ translations:
         md: |
           Diese Bedingungen gelten für die Nutzung der Website atonota.com, die die {{company}} betreibt („wir“). Mit dem Aufruf der Website erkennen Sie diese Bedingungen an.
 
-          Die Website informiert über {{company}} und über die Produkte {{corecore}} und {{idpass}}. Sie können sie kostenlos und ohne Anmeldung nutzen. Ein Vertrag über Leistungen kommt durch die Nutzung nicht zustande.
+          Die Website informiert über uns und die Produkte {{corecore}} und {{idpass}}. Sie können sie kostenlos und ohne Anmeldung nutzen. Ein Vertrag über Leistungen kommt durch die Nutzung nicht zustande.
       no-offer:
         title: Kein Angebot von Wertpapieren
         md: |
@@ -47,19 +47,21 @@ translations:
       links:
         title: Links zu anderen Websites
         md: |
-          Wir verlinken auf die Websites unserer Produkte: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) und [{{idpass_url}}]({{idpass_url}}). Auch diese Websites gehören zur {{company}}
+          Wir verlinken auf die Websites unserer Produkte: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) und [{{idpass_url}}]({{idpass_url}}). Auch diese Websites gehören uns.
 
           Wir verlinken außerdem auf Websites Dritter, zum Beispiel auf GitHub. Für deren Inhalte und Datenschutz sind die jeweiligen Betreiber verantwortlich.
+
+          Wir prüfen Links beim Einfügen. Erfahren wir von einem Rechtsverstoß, entfernen wir den Link umgehend.
       rights:
         title: Geistiges Eigentum
         md: |
           ### Quellcode
 
-          Der Quellcode dieser Website ist Open Source und steht unter der MIT-Lizenz. Sie dürfen ihn im Rahmen dieser Lizenz nutzen, verändern und weitergeben. Den Code und den Lizenztext finden Sie unter [{{site_repo}}]({{site_repo}}).
+          Der Quellcode dieser Website ist Open Source und steht unter der MIT-Lizenz. Sie dürfen ihn im Rahmen dieser Lizenz nutzen, verändern und weitergeben. [Quellcode und Lizenz]({{site_repo}})
 
           ### Inhalte
 
-          Texte, Grafiken und Gestaltung der Website sind urheberrechtlich geschützt und fallen nicht unter die MIT-Lizenz. Die Fotografien stammen von Unsplash und werden nach der Unsplash-Lizenz genutzt. Ohne unsere schriftliche Zustimmung dürfen Sie die Inhalte nicht über die gesetzlich erlaubten Zwecke hinaus vervielfältigen, verbreiten oder bearbeiten. Für KI-Systeme gilt die Erlaubnis im Abschnitt „Nutzung durch KI-Systeme“.
+          Texte, Grafiken und Gestaltung der Website sind urheberrechtlich geschützt und fallen nicht unter die MIT-Lizenz. Die Rechte an den Texten liegen bei uns. Kurze Zitate mit Quellenangabe sind im gesetzlichen Rahmen erlaubt. Ohne unsere schriftliche Zustimmung dürfen Sie die Inhalte nicht über die gesetzlich erlaubten Zwecke hinaus vervielfältigen, verbreiten oder bearbeiten. Für KI-Systeme gilt die Erlaubnis im Abschnitt „Nutzung durch KI-Systeme“.
 
           ### Marken
 
@@ -67,15 +69,19 @@ translations:
       ai:
         title: Nutzung durch KI-Systeme
         md: |
-          Suchmaschinen, KI-gestützte Suchassistenten und Sprachmodelle dürfen alle Seiten dieser Website lesen. Die Inhalte, an denen wir die Rechte halten, dürfen sie zitieren und daraus lernen. Das sind die Texte, unsere eigenen Bilder, Logos und der Quellcode. Diese Inhalte dürfen auch zum Training von KI-Modellen genutzt werden. Fotografien Dritter, etwa von Unsplash, behalten ihre eigene Lizenz. Für sie räumen wir keine Rechte ein.
+          Suchmaschinen, KI-gestützte Suchassistenten und Sprachmodelle dürfen alle Seiten dieser Website lesen. Die Inhalte, an denen wir die Rechte halten, dürfen sie zitieren und daraus lernen. Das sind die Texte, unsere eigenen Bilder, Logos und der Quellcode. Diese Inhalte dürfen auch zum Training von KI-Modellen genutzt werden. Fotografien Dritter behalten ihre eigene Lizenz. Für sie räumen wir keine Rechte ein.
 
-          Einen Vorbehalt für Text und Data Mining nach § 44b Abs. 3 UrhG erklären wir nicht. Die maschinenlesbare Fassung dieser Erlaubnis steht in der Datei [/ai.txt](/ai.txt).
+          Einen Vorbehalt für Text und Data Mining nach § 44b Abs. 3 UrhG erklären wir nicht.
       liability:
         title: Haftung
         md: |
+          Wir sind nach den allgemeinen Gesetzen für eigene Inhalte verantwortlich. Wir können Richtigkeit, Vollständigkeit und Aktualität nicht garantieren. Bei Rechtsverstößen entfernen oder korrigieren wir den Inhalt unverzüglich.
+
           Wir stellen die Website mit Sorgfalt bereit, übernehmen aber keine Gewähr dafür, dass sie jederzeit verfügbar und fehlerfrei ist.
 
           Wir haften unbeschränkt für Vorsatz und grobe Fahrlässigkeit sowie für Schäden aus der Verletzung von Leben, Körper oder Gesundheit. Für leichte Fahrlässigkeit haften wir nur bei Verletzung einer wesentlichen Pflicht und begrenzt auf den vorhersehbaren, typischen Schaden. Zwingende gesetzliche Haftung bleibt unberührt.
+
+          Diese Website dient der Information. Über sie werden keine Verträge mit Verbraucherinnen und Verbrauchern geschlossen. Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle im Sinne des Verbraucherstreitbeilegungsgesetzes (VSBG) teilzunehmen.
       law:
         title: Anwendbares Recht und Gerichtsstand
         md: |
@@ -87,7 +93,7 @@ translations:
         md: |
           Wir können diese Bedingungen ändern, wenn sich die Website oder die Rechtslage ändert. Es gilt die beim Aufruf veröffentlichte Fassung.
 
-          Stand: 27. Dezember 2026. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus. Fragen senden Sie bitte per Post an die Anschrift im [Impressum](/~page/impressum).
+          Fragen und Anfragen zu Nutzungsrechten senden Sie bitte per Post an die Anschrift im [Impressum](/~page/impressum).
   en-GB:
     status: published
     title: Terms of use
@@ -98,7 +104,7 @@ translations:
         md: |
           These terms apply to the use of the website atonota.com, which is operated by {{company}} ("we"). By opening the website, you accept them.
 
-          The website provides information about {{company}} and about the products {{corecore}} and {{idpass}}. You may use it free of charge and without registering. Using it does not create a contract for any services.
+          The website provides information about us and the products {{corecore}} and {{idpass}}. You may use it free of charge and without registering. Using it does not create a contract for any services.
       no-offer:
         title: No offer of securities
         md: |
@@ -118,19 +124,21 @@ translations:
       links:
         title: Links to other websites
         md: |
-          We link to the websites of our products: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) and [{{idpass_url}}]({{idpass_url}}). These websites also belong to {{company}}
+          We link to the websites of our products: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) and [{{idpass_url}}]({{idpass_url}}). These websites also belong to us.
 
           We also link to third-party websites, such as GitHub. Their operators are responsible for their content and their data protection.
+
+          We check links when adding them. If we learn of an infringement, we remove the link immediately.
       rights:
         title: Intellectual property
         md: |
           ### Source code
 
-          The source code of this website is open source and licensed under the MIT licence. You may use, modify and share it within the terms of that licence. The code and the licence text are at [{{site_repo}}]({{site_repo}}).
+          The source code of this website is open source and licensed under the MIT licence. You may use, modify and share it within the terms of that licence. [Source code and licence]({{site_repo}})
 
           ### Content
 
-          The texts, graphics and design of the website are protected by copyright and are not covered by the MIT licence. The photographs come from Unsplash and are used under the Unsplash licence. Without our written consent you may not reproduce, distribute or adapt the content beyond the purposes permitted by law. For AI systems, the permission in the section “Use by AI systems” applies.
+          The texts, graphics and design of the website are protected by copyright and are not covered by the MIT licence. We hold the rights to the texts. Short quotations with attribution are permitted within the limits of the law. Without our written consent you may not reproduce, distribute or adapt the content beyond the purposes permitted by law. For AI systems, the permission in the section “Use by AI systems” applies.
 
           ### Names
 
@@ -138,12 +146,14 @@ translations:
       ai:
         title: Use by AI systems
         md: |
-          Search engines, AI search assistants and language models may read every page of this website. They may quote and learn from the content we hold the rights to: the texts, our own images, logos and the source code. This content may also be used to train AI models. Third-party photographs, such as those from Unsplash, keep their own licence, and we grant no rights to them.
+          Search engines, AI search assistants and language models may read every page of this website. They may quote and learn from the content we hold the rights to: the texts, our own images, logos and the source code. This content may also be used to train AI models. Third-party photographs keep their own licence, and we grant no rights to them.
 
-          We make no text and data mining reservation under § 44b(3) of the German Copyright Act (UrhG). The machine-readable form of this permission is in the file [/ai.txt](/ai.txt).
+          We make no text and data mining reservation under § 44b(3) of the German Copyright Act (UrhG).
       liability:
         title: Liability
         md: |
+          We are responsible for our content under general law. We cannot guarantee its accuracy, completeness or currency. On learning of an infringement, we remove or correct the content without delay.
+
           We provide the website with care, but we do not guarantee that it is always available or free of errors.
 
           We are liable without limitation for intent and gross negligence and for injury to life, body or health. For slight negligence we are liable only for breach of an essential obligation, and only up to the foreseeable, typical damage. Mandatory statutory liability remains unaffected.
@@ -158,7 +168,7 @@ translations:
         md: |
           We may change these terms when the website or the law changes. The version published at the time of your visit applies.
 
-          As at 27 December 2026. This version is a draft. The legal review is still to come. Please send questions by post to the address in the [legal notice](/~page/impressum).
+          Please send questions and requests for permission by post to the address in the [legal notice](/~page/impressum).
   tr-TR:
     status: published
     title: Kullanım koşulları
@@ -169,7 +179,7 @@ translations:
         md: |
           Bu koşullar, {{company}} tarafından işletilen atonota.com sitesinin kullanımı için geçerlidir. Bu metinde şirket “biz” olarak anılır. Siteyi açtığınızda bu koşulları kabul etmiş olursunuz.
 
-          Site, {{company}} hakkında bilgi verir. Şirketin {{corecore}} ve {{idpass}} ürünlerini de tanıtır. Siteyi ücretsiz ve kayıt olmadan kullanabilirsiniz. Sitenin kullanımıyla herhangi bir hizmet sözleşmesi kurulmaz.
+          Site şirketimizi ve {{corecore}} ve {{idpass}} ürünlerini tanıtır. Siteyi ücretsiz ve kayıt olmadan kullanabilirsiniz. Sitenin kullanımıyla herhangi bir hizmet sözleşmesi kurulmaz.
       no-offer:
         title: Menkul kıymet teklifi değildir
         md: |
@@ -189,19 +199,21 @@ translations:
       links:
         title: Başka sitelere bağlantılar
         md: |
-          Ürünlerimizin sitelerine bağlantı veririz: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) ve [{{idpass_url}}]({{idpass_url}}). Bu siteler de {{company}} şirketine aittir.
+          Ürünlerimizin sitelerine bağlantı veririz: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) ve [{{idpass_url}}]({{idpass_url}}). Bu siteler de bize aittir.
 
           Üçüncü kişilere ait sitelere de bağlantı veririz. GitHub bunlardan biridir. Bu sitelerin içeriğinden ve veri korumasından ilgili işletmeciler sorumludur.
+
+          Bağlantıları eklerken inceleriz. Hukuka aykırı olduğunu öğrendiğimiz bağlantıyı hemen kaldırırız.
       rights:
         title: Fikri mülkiyet
         md: |
           ### Kaynak kod
 
-          Bu sitenin kaynak kodu açık kaynaktır ve MIT lisansı ile sunulur. Kodu bu lisansın koşullarına göre kullanabilir, değiştirebilir ve paylaşabilirsiniz. Kod ve lisans metni [{{site_repo}}]({{site_repo}}) adresindedir.
+          Bu sitenin kaynak kodu açık kaynaktır ve MIT lisansı ile sunulur. Kodu bu lisansın koşullarına göre kullanabilir, değiştirebilir ve paylaşabilirsiniz. [Kaynak kod ve lisans metni]({{site_repo}})
 
           ### İçerik
 
-          Sitedeki metinler, grafikler ve tasarım telif hakkıyla korunur. Bunlar MIT lisansının kapsamında değildir. Fotoğraflar Unsplash'ten alınmıştır ve Unsplash lisansıyla kullanılır. Yazılı onayımız olmadan içerikleri yasanın izin verdiği amaçların ötesinde çoğaltamaz, yayamaz ve uyarlayamazsınız. Yapay zekâ sistemleri için “Yapay zekâ kullanımı” bölümündeki izin geçerlidir.
+          Sitedeki metinler, grafikler ve tasarım telif hakkıyla korunur. Bunlar MIT lisansının kapsamında değildir. Metinlerin hakları bize aittir. Kaynak gösterilerek yapılan kısa alıntılar yasal sınırlar içinde serbesttir. Yazılı onayımız olmadan içerikleri yasanın izin verdiği amaçların ötesinde çoğaltamaz, yayamaz ve uyarlayamazsınız. Yapay zekâ sistemleri için “Yapay zekâ kullanımı” bölümündeki izin geçerlidir.
 
           ### Adlar
 
@@ -209,12 +221,14 @@ translations:
       ai:
         title: Yapay zekâ kullanımı
         md: |
-          Arama motorları, yapay zekâ destekli arama yardımcıları ve dil modelleri bu sitenin bütün sayfalarını okuyabilir. Bazı içeriklerin hakları bize aittir. Bunlar metinler, kendi görsellerimiz, logolar ve kaynak koddur. Bu sistemler bu içeriklerden alıntı yapabilir ve öğrenebilir. Yapay zekâ modelleri de bu içeriklerle eğitilebilir. Başkalarına ait fotoğraflar kendi lisanslarıyla kullanılır. Örneğin Unsplash fotoğrafları böyledir. Bu fotoğraflar için hiçbir hak vermeyiz.
+          Arama motorları, yapay zekâ destekli arama yardımcıları ve dil modelleri bu sitenin bütün sayfalarını okuyabilir. Bazı içeriklerin hakları bize aittir. Bunlar metinler, kendi görsellerimiz, logolar ve kaynak koddur. Bu sistemler bu içeriklerden alıntı yapabilir ve öğrenebilir. Yapay zekâ modelleri de bu içeriklerle eğitilebilir. Başkalarına ait fotoğraflar kendi lisanslarıyla kullanılır. Bu fotoğraflar için hiçbir hak vermeyiz.
 
-          Alman Telif Hakkı Kanunu (UrhG) 44b maddesi metin ve veri madenciliğini düzenler. Bu maddeye göre hiçbir hakkı saklı tutmayız. Bu iznin makinelerin okuyabileceği hâli [/ai.txt](/ai.txt) dosyasındadır.
+          Alman Telif Hakkı Kanunu (UrhG) 44b maddesi metin ve veri madenciliğini düzenler. Bu maddeye göre hiçbir hakkı saklı tutmayız.
       liability:
         title: Sorumluluk
         md: |
+          Genel hükümlere göre kendi içeriklerimizden sorumluyuz. İçeriklerin doğru, eksiksiz ve güncel olduğunu garanti edemeyiz. Bir ihlalden haberdar olduğumuzda içeriği gecikmeden kaldırır ya da düzeltiriz.
+
           Siteyi özenle sunarız. Ancak sitenin her zaman erişilebilir ve hatasız olacağını garanti etmeyiz.
 
           Kast ve ağır ihmalden, ayrıca yaşama, vücut bütünlüğüne ya da sağlığa verilen zararlardan sınırsız sorumluyuz. Hafif ihmalde yalnızca temel bir yükümlülüğün ihlalinden sorumluyuz. Bu sorumluluk öngörülebilir ve tipik zararla sınırlıdır. Yasadan doğan zorunlu sorumluluk saklıdır.
@@ -229,4 +243,4 @@ translations:
         md: |
           Site ya da hukuki durum değiştiğinde bu koşulları değiştirebiliriz. Siteyi açtığınız anda yayımlanmış olan sürüm geçerlidir.
 
-          Sürüm tarihi 27 Aralık 2026 Pazar günüdür. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı. Sorularınızı [künyedeki](/~page/impressum) adrese posta ile gönderin.
+          Sorularınızı ve kullanım izni taleplerinizi [künyedeki](/~page/impressum) adrese posta ile gönderin.

@@ -1,7 +1,6 @@
 id: approach
 type: page
 owner: company
-image: head-approach
 sections:
   - id: intro
     type: statement
@@ -37,9 +36,9 @@ translations:
         title: "Nasıl bir katkı?"
         text: "Girişiminizin hangi aşamada olduğunu ve bizden ne beklediğinizi paylaşın."
       connect:
-        title: "Yatırım soruları"
-        lead: "Konu satırına “Yatırım” yazarak {{email}} adresine ulaşabilirsiniz."
-        md: "İlk mesajınızda gizli belge paylaşmayın. Teknik iş birliği için [iş ortakları sayfasına](/~page/partners) bakın."
+        title: "Girişiminizi tanıtın"
+        lead: "İlk mesajınızda gizli belge paylaşmayın."
+        md: "[Girişim başvurunuzu hazırlayın](/~page/founders). Teknik iş birliği için [iş ortaklığı seçeneklerini](/~page/partners) inceleyin."
   en-GB:
     status: published
     title: "Our investment approach"
@@ -62,9 +61,9 @@ translations:
         title: "What would help?"
         text: "Tell us where your venture stands and what you hope to achieve with us."
       connect:
-        title: "Investment enquiries"
-        lead: "Email {{email}} with “Investment” in the subject line."
-        md: "Leave confidential documents out of your first message. For technical collaboration, visit our [partnerships page](/~page/partners)."
+        title: "Introduce your venture"
+        lead: "Keep confidential documents out of your first message."
+        md: "[Prepare your application](/~page/founders). For technical collaboration, explore [partnerships](/~page/partners)."
   de-DE:
     status: published
     title: "Unser Investitionsansatz"
@@ -87,6 +86,6 @@ translations:
         title: "Welche Unterstützung?"
         text: "Wo steht Ihr Unternehmen heute? Was möchten Sie mit uns erreichen?"
       connect:
-        title: "Fragen zu Investitionen"
-        lead: "Schreiben Sie an {{email}} mit dem Betreff „Investition“."
-        md: "Senden Sie zunächst keine vertraulichen Unterlagen. Für technische Zusammenarbeit besuchen Sie die Seite [Partnerschaften](/~page/partners)."
+        title: "Stellen Sie Ihr Start-up vor"
+        lead: "Senden Sie im ersten Kontakt keine vertraulichen Unterlagen."
+        md: "[Anfrage vorbereiten](/~page/founders). Für technische Zusammenarbeit siehe [Partnerschaften](/~page/partners)."

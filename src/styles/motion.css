@@ -198,9 +198,7 @@ html:has(.language-dialog[open]) .scrim {
 
 /* ---------- 1. Scroll-driven image parallax ---------- */
 /* The image moves upward inside its fixed mask while the mask passes through the viewport. The
-   mask does not move. Scroll-linked progress is a position mapping, not a time-based change, so
-   it maps linearly to the scroll position: the one documented exception to the contract curve
-   (motion gate in tests/motion.spec.ts allows "linear" only on scroll-driven animations). */
+   mask does not move. The common easing curve softens entry and exit. */
 .page-head-media {
   overflow: hidden;
   border-radius: var(--r-lg);
@@ -213,7 +211,7 @@ html:has(.language-dialog[open]) .scrim {
       scale: var(--parallax-scale);
       /* Longhands on purpose: the build must not fold the timeline into the shorthand. */
       animation-name: media-drift;
-      animation-timing-function: linear;
+      animation-timing-function: var(--ease);
       animation-fill-mode: both;
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
@@ -290,19 +288,6 @@ html:has(.language-dialog[open]) .scrim {
   scale: calc(var(--parallax-scale-rest) * 1.04);
 }
 
-/* Buttons give way a little when pressed and come back when released. */
-.btn {
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    scale var(--dur-fast) var(--ease);
-}
-
-.btn:active {
-  scale: 0.97;
-}
-
 /* Dropdown panels fade and slide in when they open. They close at once: a transition on
    display kept closed panels focusable in WebKit (hidden links in the Tab order). */
 @media (prefers-reduced-motion: no-preference) {
@@ -362,7 +347,7 @@ html:has(.language-dialog[open]) .scrim {
       transform-origin: 0 50%;
       /* Longhands on purpose: the build must not fold the timeline into the shorthand. */
       animation-name: reading;
-      animation-timing-function: linear;
+      animation-timing-function: var(--ease);
       animation-fill-mode: both;
       animation-timeline: scroll(root);
     }
@@ -527,7 +512,7 @@ html:has(.language-dialog[open]) .scrim {
 }
 
 /* Sticky header compacts smoothly once the page scrolls: it moves up a little and the logo
-   becomes a little smaller. Scroll-linked (linear, the named exception), transform only, and only
+   becomes a little smaller. Scroll-linked, transform only, and only
    where the header is sticky. With reduced motion or without support it stays as it is. */
 @supports (animation-timeline: scroll()) {
   @media (min-width: 64rem) and (min-height: 34rem) and (prefers-reduced-motion: no-preference) {
@@ -538,7 +523,7 @@ html:has(.language-dialog[open]) .scrim {
     html.js .site-header {
       /* Longhands on purpose: the build must not fold the timeline into the shorthand. */
       animation-name: header-compact;
-      animation-timing-function: linear;
+      animation-timing-function: var(--ease);
       animation-fill-mode: both;
       animation-timeline: scroll(root);
       animation-range: 0 var(--header-compact-range);
@@ -548,7 +533,7 @@ html:has(.language-dialog[open]) .scrim {
       transform-origin: 0 50%;
       /* Longhands on purpose: the build must not fold the timeline into the shorthand. */
       animation-name: logo-compact;
-      animation-timing-function: linear;
+      animation-timing-function: var(--ease);
       animation-fill-mode: both;
       animation-timeline: scroll(root);
       animation-range: 0 var(--header-compact-range);
@@ -565,5 +550,25 @@ html:has(.language-dialog[open]) .scrim {
 @keyframes logo-compact {
   to {
     scale: 0.9;
+  }
+}
+
+/* Depth only on graphic planes. The individual translate property preserves SVG transforms. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  main [data-depth] { translate: 0 var(--depth-y, 0px); }
+  .orbits > g { transform-origin: center; animation: orbit-settle var(--dur-logo) var(--ease) backwards; }
+  .orbits > g:nth-child(even) { animation-delay: var(--dur-fast); }
+}
+@keyframes orbit-settle {
+  from { transform: rotate(-12deg) scale(.92); opacity: .15; }
+}
+@supports not (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .hero-media,.split-media { overflow: hidden; }
+    .split-media { border-radius: var(--r-lg); }
+    main :is(.hero-media,.page-head-media,.split-media) img.photo {
+      scale: var(--parallax-scale);
+      translate: 0 var(--depth-y, 0%);
+    }
   }
 }

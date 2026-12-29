@@ -1,19 +1,19 @@
 id: home
 type: page
 owner: company
-image: hero-home
+image: report-interim
 sections:
   - id: hero
     type: hero
-    primary: "/~page/product_vision"
-    secondary: "/~page/contact"
+    primary: "/~page/portfolio"
+    secondary: "/~page/approach"
   - { id: directory, type: statement, variant: product-index }
   - id: intro
     type: paths
     items:
-      - { id: products, target: "/~page/portfolio", icon: layers }
-      - { id: research, target: "/~page/research", icon: code }
-      - { id: investment, target: "/~page/approach", icon: growth }
+      - { id: products, target: "/~page/portfolio" }
+      - { id: research, target: "/~page/research" }
+      - { id: investment, target: "/~page/approach" }
   - { id: portfolio, type: portfolio, band: true }
   - { id: modules, type: statement }
   - id: open
@@ -22,18 +22,35 @@ sections:
       - { id: lab, target: "/~page/research", icon: compass }
       - { id: source, target: "/~page/open_source", icon: github }
   - { id: founders, type: statement, band: true }
+  - id: corporate
+    type: cards
+    items:
+      - { id: developments, target: "/~page/developments", icon: layers }
+      - { id: media, target: "/~page/media", icon: compass }
+      - { id: work, target: "/~page/work", icon: growth }
   - { id: cta, type: cta, target: contact, intent: general, photo: resp-climate, align: center }
 translations:
   de-DE:
     status: published
     title: Wir entwickeln Technologie. Wir investieren in die Zukunft.
-    summary: "Bei {{holding}} entwickeln wir {{corecore}} als gemeinsame Basis für Unternehmenssoftware von Vertrieb bis Personal. Wir investieren auch in unabhängige Start-ups."
+    summary: "Bei {{holding}} verbinden wir Forschung und Produktentwicklung. Mit {{corecore}} schaffen wir die Basis für Unternehmenssoftware. Wir investieren auch in unabhängige Start-ups."
     texts:
       hero:
-        primary: Produktvision ansehen
-        secondary: Kontakt aufnehmen
+        primary: "Produkte ansehen"
+        secondary: "Investitionsansatz"
         about: "Über {{holding}}"
+      holding:
+        label: "Die {{holding}} Gruppe"
+        title: Eine Technologiegruppe aus Istanbul
+        lead: "Vom Vertrieb bis zur Buchhaltung arbeiten mehrere Teams an einem Auftrag. Wir erforschen, wer dabei welche Daten braucht. Die Erkenntnisse fließen in unsere Software ein. Daneben finanzieren wir unabhängige Start-ups."
+        group: Gruppenstruktur
+        ecosystem: Unser Ökosystem
+        sectors: Branchen
+        capital: "Informationen für Investoren"
+        caption: Bereiche unserer Produktvision
       directory:
+        status: Entwicklungsstand der Produkte
+        cases: Anwendungsbeispiele
         title: "Eine gemeinsame Basis mit {{corecore}}"
         groups: Themen
         areas: Arbeitsbereiche
@@ -58,7 +75,7 @@ translations:
         screen: "{{corecore}} auf Englisch mit Beispieldaten"
       modules:
         title: "Module auf Basis von {{corecore}}"
-        lead: Wir entwickeln HRMS TR für die Personalverwaltung. Den Anfang machen Urlaubsanträge.
+        lead: "Wir entwickeln HRMS TR für die Personalverwaltung. Den Anfang machen Urlaubsanträge."
         md: |
           - **CRM** ist für die Verwaltung von Kunden und Verkaufschancen geplant.
           - **Webshop** ist für den Produktkatalog, den Warenkorb und Bestellungen geplant.
@@ -75,14 +92,27 @@ translations:
         text: "Der Code von {{corecore}} und {{idpass}} ist öffentlich. Lesen Sie den Code und die Lizenzbedingungen auf GitHub."
         cta: Zu den Projekten und Lizenzen
       founders:
-        title: Investitionen und Partnerschaften
-        lead: Wir investieren auch in Start-ups, die unabhängig von {{holding}} entstehen.
+        title: Stellen Sie uns Ihr Start-up vor
         md: |
-          Unsere eigenen Produkte sind {{corecore}} und {{idpass}}. Bei technischen Partnerschaften geht es zum Beispiel darum, andere Anwendungen mit diesen Produkten zu verbinden.
+          Welches Problem lösen Sie für Ihre Kunden? Zeigen Sie uns, was Ihr Team bereits entwickelt hat und wofür Sie Kapital suchen.
 
-          [Unser Investmentansatz](/~page/approach)
+          [Anfrage vorbereiten](/~page/founders)
 
-          [Mit uns zusammenarbeiten](/~page/partners)
+          [Technische Partnerschaften](/~page/partners)
+      corporate:
+        title: "Einblicke in die {{holding}} Gruppe"
+      developments:
+        title: Aktuelle Entwicklungen
+        text: Verfolgen Sie die Arbeit an unseren Produkten und Forschungsfragen.
+        cta: Entwicklungen ansehen
+      media:
+        title: Presse
+        text: Hier finden Sie unser Firmenprofil und das Logo zum Herunterladen.
+        cta: Zum Pressebereich
+      work:
+        title: Karriere
+        text: Erfahren Sie, wie wir arbeiten und wie Sie uns erreichen.
+        cta: Arbeiten bei uns
       cta:
         title: Sprechen wir über Ihr Vorhaben
         text: Schreiben Sie uns zu einem Produkt, einer Partnerschaft oder Ihrem Start-up.
@@ -90,13 +120,24 @@ translations:
   en-GB:
     status: published
     title: We build technology. We invest in the future.
-    summary: "At {{holding}}, we’re building {{corecore}} as a shared foundation for business software, from sales to HR. We also invest in independent startups."
+    summary: "At {{holding}}, we bring research and product development together. We’re building {{corecore}} as a foundation for business software and investing in independent startups."
     texts:
       hero:
-        primary: Explore our product vision
-        secondary: Get in touch
+        primary: "Explore products"
+        secondary: "Investment approach"
         about: "About {{holding}}"
+      holding:
+        label: "The {{holding}} group"
+        title: A technology group based in Istanbul
+        lead: "From sales to accounting, several teams work on a single order. We study which data each team needs and use our findings to design business software. We also provide capital to independent founders."
+        group: Group structure
+        ecosystem: Our ecosystem
+        sectors: Sectors
+        capital: "Investor information"
+        caption: areas in our product vision
       directory:
+        status: Product development status
+        cases: Use cases
         title: "One shared foundation with {{corecore}}"
         groups: categories
         areas: areas of work
@@ -121,7 +162,7 @@ translations:
         screen: "{{corecore}} dashboard with sample data"
       modules:
         title: "Modules for {{corecore}}"
-        lead: We’re developing HRMS TR for human resources teams, starting with leave requests.
+        lead: "We’re developing HRMS TR for human resources teams, starting with leave requests."
         md: |
           - **CRM** is planned for managing customers and sales opportunities.
           - **Webshop** is planned for managing the product catalogue, shopping basket and orders.
@@ -138,14 +179,27 @@ translations:
         text: "We publish the source code of {{corecore}} and {{idpass}} on GitHub. You can inspect the code and licence terms there."
         cta: See projects and licences
       founders:
-        title: Investment and partnerships
-        lead: We invest in startups founded independently of {{holding}}.
+        title: Introduce your startup
         md: |
-          We build {{corecore}} and {{idpass}} ourselves. Technical partnerships can involve connecting other applications to these products.
+          What problem are you solving for your customers? Tell us what your team has built and how you would use the investment.
 
-          [Our investment approach](/~page/approach)
+          [Prepare your application](/~page/founders)
 
-          [Partner with us](/~page/partners)
+          [Technical partnerships](/~page/partners)
+      corporate:
+        title: "Inside the {{holding}} group"
+      developments:
+        title: Group updates
+        text: Follow developments in our products and research.
+        cta: Explore updates
+      media:
+        title: Press
+        text: Find our company profile and download the group logo.
+        cta: Visit the press office
+      work:
+        title: Careers
+        text: Learn how we work and how to get in touch with the team.
+        cta: Working with us
       cta:
         title: Tell us about your plans
         text: Get in touch about a product, a partnership or your startup.
@@ -153,13 +207,24 @@ translations:
   tr-TR:
     status: published
     title: Teknoloji geliştiriyor, geleceğe yatırım yapıyoruz.
-    summary: "{{holding}} olarak şirketlerin satıştan insan kaynaklarına kadar kullanacağı yazılımları {{corecore}} üzerine kuruyoruz. Bağımsız girişimlere de yatırım yapıyoruz."
+    summary: "{{holding}} çatısı altında araştırma ve ürün geliştirmeyi bir araya getiriyoruz. Kurumsal yazılımlarımızı {{corecore}} üzerine kuruyor, bağımsız girişimlere de yatırım yapıyoruz."
     texts:
       hero:
-        primary: Ürün vizyonunu keşfedin
-        secondary: Bize ulaşın
+        primary: "Ürünleri inceleyin"
+        secondary: "Yatırım yaklaşımımız"
         about: "{{holding}} hakkında"
+      holding:
+        label: "{{holding}} Grubu"
+        title: İstanbul merkezli bir teknoloji grubuyuz
+        lead: "Satıştan muhasebeye birçok ekip aynı sipariş üzerinde çalışır. Her ekibin hangi bilgilere ihtiyaç duyduğunu araştırıyor, yazılımlarımızı buna göre tasarlıyoruz. Kendi çözümlerini geliştiren bağımsız ekiplere de sermaye sağlıyoruz."
+        group: Grup yapısı
+        ecosystem: Ekosistemimiz
+        sectors: Sektörler
+        capital: "Yatırımcılar için"
+        caption: çalışma alanını kapsayan ürün vizyonumuz
       directory:
+        status: Ürünlerin geliştirme durumu
+        cases: Kullanım örnekleri
         title: "{{corecore}} ile ortak bir altyapı"
         groups: ana başlık
         areas: çalışma alanı
@@ -184,7 +249,7 @@ translations:
         screen: "Örnek verilerle {{corecore}} yönetim paneli"
       modules:
         title: "{{corecore}} modülleri"
-        lead: İnsan kaynakları için HRMS TR’yi geliştiriyoruz. İlk adımda izin taleplerine odaklanıyoruz.
+        lead: "İnsan kaynakları için HRMS TR’yi geliştiriyoruz. İlk adımda izin taleplerine odaklanıyoruz."
         md: |
           - **CRM**, müşterileri ve satış fırsatlarını takip etmek için planlandı.
           - **Webshop**, ürün kataloğunu, alışveriş sepetini ve siparişleri yönetmek için planlandı.
@@ -201,14 +266,27 @@ translations:
         text: "{{corecore}} ve {{idpass}} ürünlerinin kaynak kodunu GitHub’da yayımlıyoruz. Kodu ve lisans koşullarını inceleyebilirsiniz."
         cta: Projeleri ve lisansları görün
       founders:
-        title: Yatırım ve iş ortaklığı
-        lead: "{{holding}} dışında kurulan girişimlere de yatırım yapıyoruz."
+        title: Girişiminizi bize tanıtın
         md: |
-          {{corecore}} ve {{idpass}} kendi ürünlerimiz. Teknik iş birliği kapsamında başka uygulamaları bu ürünlere bağlamak için birlikte çalışabiliriz.
+          Müşterilerinizin hangi sorununu çözüyorsunuz? Ekibinizin bugüne kadar neler geliştirdiğini ve yatırımı nasıl kullanacağınızı anlatın.
 
-          [Yatırım yaklaşımımız](/~page/approach)
+          [Girişim başvurunuzu hazırlayın](/~page/founders)
 
-          [İş ortaklığı fırsatları](/~page/partners)
+          [Teknik iş ortaklıkları](/~page/partners)
+      corporate:
+        title: "Grubumuzdan"
+      developments:
+        title: Gruptaki gelişmeler
+        text: Ürünlerimizle ve araştırmalarımızla ilgili gelişmeleri takip edin.
+        cta: Gelişmeleri inceleyin
+      media:
+        title: Basın
+        text: Şirket tanıtımına ulaşın ve grup logosunu indirin.
+        cta: Basın merkezine gidin
+      work:
+        title: Kariyer
+        text: Nasıl çalıştığımızı ve ekibimize nasıl ulaşabileceğinizi öğrenin.
+        cta: Çalışma biçimimizi inceleyin
       cta:
         title: Projenizi konuşalım
         text: Ürünlerimiz, iş ortaklığı veya girişiminiz hakkında bize yazın.

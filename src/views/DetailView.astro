@@ -1,10 +1,12 @@
 ---
+import CompanyLab from '../components/CompanyLab.astro';
 // A detail record: a portfolio company, a news item, a report or a job.
 // Every detail page links back to its listing page; relations are shown in both directions
 // (a portfolio company lists its news, a news item names its companies).
 // Repeated building blocks (figures, bars, quote, milestones) reuse the section renderer
 // with a small section list built from the record.
 import PageHead from '../components/PageHead.astro';
+import ProductDetail from '../components/ProductDetail.astro';
 import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import Form from '../components/Form.astro';
@@ -77,6 +79,8 @@ const tocItems = [...String(tr.body_html ?? '').matchAll(/<h2 id="([^"]+)">([\s\
 const bandPhoto = BANDS[collection]?.photos.find((id) => id !== record.image);
 const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page('contact', { intent: BANDS[collection].intent }), key: `detail.band.${collection}` } : null;
 ---
+{collection === 'products' ? <ProductDetail ctx={ctx} record={record} trail={trail} /> : (
+<>
 <PageHead ctx={ctx} title={tr.title} lead={tr.summary} eyebrow={eyebrow} trail={trail} image={record.image} where={where} titleLang={collection === 'portfolio' ? 'en' : undefined}>
   {collection === 'portfolio' && (
     <dl class="head-facts">
@@ -121,6 +125,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
     {listing && <a class="btn btn-secondary" href={listing}>{ctx.t(`detail.back.${collection}`)}</a>}
   </div>
 </PageHead>
+  {collection === 'portfolio' && <CompanyLab lang={locale.slice(0, 2)} path={'portfoy/' + record.id} ctx={ctx} record={record} />}
 
 {blocks?.before && <Sections ctx={ctx} record={blocks.before} where={where} />}
 
@@ -263,7 +268,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
 
 {
   companyContact && (
-    <PhotoBand ctx={ctx} headingId="company-cta" title={ctx.t('portfolio.ctaTitle', { name: tr.title })} text={ctx.t('portfolio.ctaText')} button={ctx.t('portfolio.ctaButton')} href={companyContact} photo={bandPhoto} where={`${collection}/${record.id}`} />
+    <PhotoBand ctx={ctx} headingId="company-cta" title={ctx.t('portfolio.ctaTitle', { name: tr.title })} text={ctx.t('portfolio.ctaText')} button={ctx.t('portfolio.ctaButton')} href={companyContact} where={`${collection}/${record.id}`} />
   )
 }
 
@@ -272,3 +277,5 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
     <PhotoBand ctx={ctx} headingId="detail-cta" title={ctx.t(`${band.key}.title`)} text={ctx.t(`${band.key}.text`)} button={ctx.t(`${band.key}.button`)} href={band.href} photo={bandPhoto} where={`${collection}/${record.id}`} />
   )
 }
+</>
+)}

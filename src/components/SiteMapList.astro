@@ -13,15 +13,15 @@ const { ctx, record } = Astro.props;
 const { locale, routes } = ctx;
 const texts = ctx.tr(record).texts ?? {};
 const mine = routes.filter((r: any) => r.locale === locale && r.indexable);
-const childTemplate = (id: string) => Object.entries(DETAIL_TEMPLATES).find(([, t]: any) => t.parent === id)?.[0];
+const childTemplates = (id: string) => Object.entries(DETAIL_TEMPLATES).filter(([, t]) => t.parent === id).map(([name]) => name);
 const groups = SITEMAP_GROUPS.map((g) => {
   const pages = g.pages
     .map((id) => {
       const page = mine.find((r: any) => r.kind === 'page' && r.id === id);
       if (!page) return null;
-      const tpl = childTemplate(id);
-      const children = tpl
-        ? sortByText(locale, mine.filter((r: any) => r.kind === 'detail' && r.collection === tpl), (r: any) => r.record.translations[locale].title)
+      const tpl = childTemplates(id);
+      const children = tpl.length
+        ? sortByText(locale, mine.filter((r: any) => r.kind === 'detail' && tpl.includes(r.collection)), (r: any) => r.record.translations[locale].title)
         : [];
       return {
         label: registryLabel(id, locale),

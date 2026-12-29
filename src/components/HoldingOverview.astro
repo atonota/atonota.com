@@ -1,0 +1,213 @@
+---
+import groups from '../data/product-vision.json';
+import Icon from './Icon.astro';
+
+interface Props {
+  ctx: any;
+  head: Record<string, string>;
+}
+const { ctx, head } = Astro.props;
+const locale = ctx.locale as keyof (typeof groups)[number]['title'];
+const copy = {
+  'tr-TR': { hint: 'Örnekleri görmek için bir sayı seçin.', areas: 'çalışma alanı' },
+  'en-GB': { hint: 'Choose a number to see examples.', areas: 'areas of work' },
+  'de-DE': { hint: 'Wählen Sie eine Zahl für Beispiele.', areas: 'Arbeitsbereiche' },
+}[locale];
+const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+const links = ['group', 'ecosystem', 'sectors', 'capital'].filter(id => ctx.page(id));
+// One branch per category. Each dot stands for one entry in the product vision.
+const angle = 360 / groups.length;
+const branches = groups.map((group, i) => ({
+  angle: i * angle,
+  points: group.items.map((_, j) => {
+    const theta = angle * ((j + .5) / group.items.length - .5) * .86 * Math.PI / 180;
+    return { x: 224 * Math.sin(theta), y: -224 * Math.cos(theta) };
+  }),
+}));
+---
+<section class="section band holding-overview" aria-labelledby="holding-heading">
+  <div class="wrap overview-layout">
+    <div>
+      <p class="kicker">{head.label}</p>
+      <h2 id="holding-heading">{head.title}</h2>
+      <p class="section-lead">{head.lead}</p>
+      <ul role="list">
+        {links.map(id => (
+          <li><a class="more" href={ctx.page(id)}>{head[id]}<Icon name="arrow" /></a></li>
+        ))}
+      </ul>
+    </div>
+    <figure data-vision-map>
+      <div class="map">
+        <svg viewBox="-250 -250 500 500" fill="none" focusable="false" aria-hidden="true">
+          <circle data-depth="12" r="244" stroke="currentColor" stroke-dasharray="1 6" />
+          <circle r="152" stroke="currentColor" opacity=".3" />
+          <circle r="105" fill="var(--c-surface)" stroke="currentColor" />
+          {branches.map(branch => (
+            <g class="branch" transform={`rotate(${branch.angle})`}>
+              <path d="M0 -105V-152" stroke="currentColor" stroke-width="2" />
+              {branch.points.map(({ x, y }) => (
+                <g>
+                  <path d={`M0 -152 Q0 -192 ${x} ${y}`} opacity=".45" stroke="currentColor" />
+                  <circle class="tip" cx={x} cy={y} r="4" fill="currentColor" />
+                </g>
+              ))}
+              <circle cy="-152" r="12" fill="var(--c-surface)" stroke="currentColor" stroke-width="2" />
+              <circle cy="-152" r="6" fill="currentColor" />
+            </g>
+          ))}
+        </svg>
+        <strong aria-hidden="true">{ctx.number(total)}</strong>
+        {groups.map((group, i) => {
+          const theta = branches[i].angle * Math.PI / 180;
+          return (
+            <button type="button" hidden data-branch={group.id} data-count={ctx.number(group.items.length)}
+              style={`left:${50 + 30.4 * Math.sin(theta)}%;top:${50 - 30.4 * Math.cos(theta)}%`}
+              aria-pressed="false" aria-controls="vision-details">
+              {ctx.number(i + 1)}<span class="sr-only"> {group.title[locale]}</span>
+            </button>
+          );
+        })}
+      </div>
+      <figcaption id="vision-details" aria-live="polite" aria-atomic="true">
+        <div data-total>
+          {ctx.number(total)} {head.caption}
+          <p hidden data-hint>{copy.hint}</p>
+        </div>
+        {groups.map(group => (
+          <div data-detail inert>
+            <a class="more" href={`${ctx.page('product_vision')}#${group.id}`}>
+              <span>{group.title[locale]}</span><Icon name="arrow" />
+            </a>
+            <p>{ctx.number(group.items.length)} {copy.areas} · {group.items.slice(0, 2).map(item => item[locale]).join(' · ')}</p>
+          </div>
+        ))}
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vision-map]').forEach(figure => {
+    const buttons = figure.querySelectorAll<HTMLButtonElement>('[data-branch]');
+    const branches = figure.querySelectorAll<SVGGElement>('.branch');
+    const details = figure.querySelectorAll<HTMLElement>('[data-detail]');
+    const number = figure.querySelector('strong')!;
+    const total = number.textContent;
+    const summary = figure.querySelector<HTMLElement>('[data-total]')!;
+    figure.querySelector<HTMLElement>('[data-hint]')!.hidden = false;
+    function select(index: number) {
+      summary.inert = index !== -1;
+      number.textContent = buttons[index]?.dataset.count ?? total;
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        details[i].inert = i !== index;
+        branches[i].classList.toggle('selected', i === index);
+        branches[i].classList.toggle('muted', index !== -1 && i !== index);
+      });
+    }
+    buttons.forEach((button, i) => {
+      button.hidden = false;
+      button.addEventListener('click', () => select(button.getAttribute('aria-pressed') === 'true' ? -1 : i));
+      button.addEventListener('keydown', event => {
+        if (event.key === 'Escape') select(-1);
+      });
+    });
+  });
+</script>
+<style>
+  .overview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: center;
+  }
+  h2 { margin-block: var(--sp-3) var(--sp-5); text-wrap: balance; }
+  ul {
+    list-style: none;
+    margin-block-start: var(--sp-5);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    column-gap: var(--sp-6);
+  }
+  li { border-block-start: var(--line-w) solid var(--c-line); }
+  .more {
+    width: 100%;
+    justify-content: space-between;
+    padding-block: var(--sp-3);
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .more:hover { background-color: var(--c-primary-soft); }
+  .more:active { background-color: var(--c-surface-3); }
+  figure { text-align: center; min-width: 0; }
+  .map {
+    position: relative;
+    margin-inline: auto;
+    max-width: calc(var(--hero-peak) * 1.4);
+    color: var(--c-primary-ink);
+    container-type: inline-size;
+  }
+  svg { width: 100%; display: block; }
+  button {
+    position: absolute;
+    translate: -50% -50%;
+    width: var(--hit);
+    height: var(--hit);
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    isolation: isolate;
+    font-weight: var(--fw-strong);
+    transition: color var(--dur-fast) var(--ease);
+  }
+  button::before {
+    content: "";
+    position: absolute;
+    inset: var(--sp-1);
+    background: var(--c-surface);
+    border: var(--line-w) solid var(--c-primary-ink);
+    border-radius: var(--r-pill);
+    z-index: -1;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  button:hover::before { background: var(--c-primary-soft); }
+  button[aria-pressed="true"] { color: var(--c-surface); }
+  button[aria-pressed="true"]::before { background: var(--c-primary-ink); }
+  .branch { transition: opacity var(--dur) var(--ease); }
+  .branch.muted { opacity: .25; }
+  .tip {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--dur) var(--ease);
+  }
+  .selected .tip { transform: scale(1.55); }
+  .selected path { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .branch, .tip, button::before { transition: none; }
+  }
+  strong {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-weight: var(--fw-medium);
+    font-size: min(var(--fs-hero), 22cqi);
+    letter-spacing: var(--ls-tight);
+  }
+  figcaption {
+    margin-top: var(--sp-3);
+    color: var(--c-ink-2);
+    overflow-wrap: anywhere;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  figcaption > div { grid-area: 1 / 1; }
+  figcaption > [inert] { visibility: hidden; }
+  figcaption .more { justify-content: center; }
+  figcaption .more span { min-width: 0; }
+  [data-hint] { margin-block-start: var(--sp-2); color: var(--c-primary-ink); }
+  @media (min-width: 56rem) {
+    .overview-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--sp-8); }
+  }
+</style>

@@ -2,21 +2,21 @@ id: accessibility
 type: page
 owner: legal
 legal: true
-written: "2026-12-27"
-# Draft accessibility statement awaiting legal review. Prepared on 1 December 2026, last changed on 27 December 2026.
+written: "2026-12-29"
+# Draft accessibility statement awaiting legal review. Prepared on 1 December 2026, last changed on 29 December 2026.
 sections:
+  - { id: feedback, type: prose }
   - { id: commitment, type: prose }
   - { id: status, type: prose }
   - { id: testing, type: table }
   - { id: limits, type: prose }
-  - { id: feedback, type: prose }
   - { id: enforcement, type: prose }
   - { id: date, type: prose }
 translations:
   de-DE:
     status: published
     title: Erklärung zur Barrierefreiheit
-    summary: Wie zugänglich diese Website ist, wie wir das prüfen, wo wir noch Grenzen kennen und wie Sie uns eine Barriere melden. Unser Ziel ist WCAG 2.2 AA.
+    summary: Wenn Sie auf eine Barriere stoßen, schreiben Sie uns. Sie können Inhalte auch in einem anderen Format anfordern.
     texts:
       commitment:
         title: Unser Anspruch
@@ -28,11 +28,8 @@ translations:
         title: Stand der Vereinbarkeit
         md: |
           Diese Website ist nach unserer eigenen Prüfung **teilweise mit WCAG 2.2 AA vereinbar**. Eine unabhängige Prüfung durch Dritte hat noch nicht stattgefunden.
-
-          Die Seiten sind ohne JavaScript lesbar und vollständig mit der Tastatur bedienbar. Der Tastaturfokus ist sichtbar, ein Sprunglink führt direkt zum Inhalt. Die Darstellung passt sich ab einer Breite von 320 CSS-Pixeln an, Texte bleiben bei 200 % Schriftgröße lesbar. Wer in seinem System reduzierte Bewegung eingestellt hat, sieht keine Animationen.
       testing:
         title: Wie wir prüfen
-        text: Die Prüfungen laufen automatisch bei jeder Veröffentlichung der Website.
         caption: Prüfverfahren für diese Website
         head: ["Prüfung", "Was sie abdeckt", "Umgebung"]
         rows:
@@ -53,10 +50,9 @@ translations:
       feedback:
         title: Barrieren melden
         md: |
-          Ist Ihnen eine Barriere aufgefallen, oder brauchen Sie einen Inhalt in einer anderen Form? Wir freuen uns über jeden Hinweis.
+          [Melden Sie eine Barriere per E-Mail](mailto:{{email}}). Nennen Sie die Seitenadresse und den Schritt, bei dem Sie nicht weiterkommen. Wenn Sie den Inhalt in einem anderen Format benötigen, nennen Sie bitte das gewünschte Format.
 
-          - **Öffentlich.** Beschreiben Sie das Problem in einem [Issue im Repository dieser Website]({{issues}}). Bitte geben Sie dort keine personenbezogenen Daten an.
-          - **Vertraulich.** Schreiben Sie per Post an die Anschrift im [Impressum](/~page/impressum).
+          Alternativ schreiben Sie per Post an die Anschrift im [Impressum](/~page/impressum).
 
           Wir bestätigen den Eingang und melden uns innerhalb von zwei Wochen mit einer Antwort oder einem Zeitplan.
       enforcement:
@@ -68,11 +64,11 @@ translations:
       date:
         title: Erstellung dieser Erklärung
         md: |
-          Diese Erklärung wurde am 1. Dezember 2026 erstellt und zuletzt am 27. Dezember 2026 geändert. Sie beruht auf einer Selbstbewertung und den oben beschriebenen automatischen Prüfungen. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
+          Diese Erklärung wurde am 1. Dezember 2026 erstellt und zuletzt am 29. Dezember 2026 geändert. Sie beruht auf einer Selbstbewertung und den oben beschriebenen automatischen Prüfungen. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Accessibility statement
-    summary: How accessible this website is, how we test it, the limits we know of and how to report a barrier to us. Our goal is WCAG 2.2 at level AA.
+    summary: Tell us if you encounter a barrier. You can also ask for content in another format.
     texts:
       commitment:
         title: Our commitment
@@ -84,11 +80,8 @@ translations:
         title: Compliance status
         md: |
           Based on our own assessment, this website is **partially compliant with WCAG 2.2 AA**. No independent third-party audit has yet taken place.
-
-          The pages can be read without JavaScript and used entirely with the keyboard. Keyboard focus is visible, and a skip link leads straight to the content. The layout adapts from a width of 320 CSS pixels, and text remains readable at 200% text size. If you have set reduced motion in your system, you see no animations.
       testing:
         title: How we test
-        text: The checks run automatically with every release of the website.
         caption: Test procedures for this website
         head: ["Check", "What it covers", "Environment"]
         rows:
@@ -109,10 +102,9 @@ translations:
       feedback:
         title: Reporting a barrier
         md: |
-          Have you come across a barrier, or do you need content in a different format? We welcome every report.
+          [Report an accessibility issue by email](mailto:{{email}}). Include the page address and the step where you got stuck. If you need the content in another format, tell us which format works for you.
 
-          - In public: describe the problem in an [issue in this website's repository]({{issues}}). Please do not share personal details there.
-          - In confidence: write by post to the address in the [legal notice](/~page/impressum).
+          You can also write by post to the address in the [legal notice](/~page/impressum).
 
           We acknowledge receipt and reply within two weeks with an answer or a timetable.
       enforcement:
@@ -124,11 +116,11 @@ translations:
       date:
         title: Preparation of this statement
         md: |
-          This statement was prepared on 1 December 2026 and last changed on 27 December 2026. It is based on a self-assessment and the automated checks described above. This version is a draft. The legal review is still to come.
+          This statement was prepared on 1 December 2026 and last changed on 29 December 2026. It is based on a self-assessment and the automated checks described above. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Erişilebilirlik beyanı
-    summary: Bu sitenin ne kadar erişilebilir olduğu, bunu nasıl denetlediğimiz, bilinen sınırlar ve bize bir engeli nasıl bildireceğiniz. Hedefimiz WCAG 2.2 AA.
+    summary: Erişim sorunlarını bize bildirebilirsiniz. İhtiyacınız olan içeriği farklı bir biçimde de isteyebilirsiniz.
     texts:
       commitment:
         title: Hedefimiz
@@ -140,11 +132,8 @@ translations:
         title: Uyum durumu
         md: |
           Kendi değerlendirmemize göre bu site **WCAG 2.2 AA ile kısmen uyumludur**. Bağımsız bir kuruluş henüz denetim yapmadı.
-
-          Sayfalar JavaScript olmadan okunabilir ve tamamen klavyeyle kullanılabilir. Klavye odağı görünür. Bir atlama bağlantısı doğrudan içeriğe götürür. Görünüm 320 CSS pikselden itibaren ekrana uyum sağlar. Metinler yüzde 200 yazı boyutunda da okunur kalır. Sisteminizde hareketi azaltma ayarı açıksa animasyon görmezsiniz.
       testing:
         title: Nasıl denetliyoruz?
-        text: Denetimler sitenin her yayınında kendiliğinden çalışır.
         caption: Bu sitenin denetim yöntemleri
         head: ["Denetim", "Kapsamı", "Ortam"]
         rows:
@@ -165,10 +154,9 @@ translations:
       feedback:
         title: Engel bildirme
         md: |
-          Bir engelle mi karşılaştınız ya da bir içeriğe başka bir biçimde mi ihtiyacınız var? Her bildirimi memnuniyetle karşılarız.
+          [Erişim sorununu e-postayla bildirin](mailto:{{email}}). Sayfa adresini ve takıldığınız adımı yazın. İçeriğe başka bir biçimde ihtiyacınız varsa istediğiniz biçimi belirtin.
 
-          - Herkese açık bildirim için sorunu [bu sitenin deposunda bir kayıt (issue) açarak]({{issues}}) anlatın. Lütfen orada kişisel bilgi paylaşmayın.
-          - Gizli bildirim için [künyedeki](/~page/impressum) adrese posta ile yazın.
+          Dilerseniz [künyedeki](/~page/impressum) adrese posta ile yazabilirsiniz.
 
           Bildiriminizin geldiğini onaylarız. İki hafta içinde size bir yanıt ya da bir zaman planı göndeririz.
       enforcement:
@@ -180,4 +168,4 @@ translations:
       date:
         title: Bu beyanın hazırlanması
         md: |
-          Bu beyan 1 Aralık 2026 Salı günü hazırlandı. Beyan en son 27 Aralık 2026 Pazar günü değişti. Beyan, kendi değerlendirmemize ve yukarıda anlatılan otomatik denetimlere dayanır. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
+          Bu beyan 1 Aralık 2026 Salı günü hazırlandı. Beyan en son 29 Aralık 2026 Salı günü değişti. Beyan, kendi değerlendirmemize ve yukarıda anlatılan otomatik denetimlere dayanır. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
