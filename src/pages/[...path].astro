@@ -62,7 +62,7 @@ const trail =
 ) : (
 <Base
   ctx={ctx}
-  title={route.id.startsWith('industry_') ? tr.title + ' · ' + ctx.tr(ctx.records.pages.find((page: any) => page.id === 'sectors')).title : tr.title}
+  title={route.id.startsWith('industry_') ? ctx.tr(ctx.records.pages.find((page: any) => page.id === 'sectors')).title + ': ' + tr.title : tr.title}
   description={route.id === 'impressum' ? `${tr.title}: ${company.legal_company_name}, ${company.postal_address.postal_code} ${company.postal_address.locality}, ${company.postal_address.region}, Türkiye` : tr.summary}
   alternates={alternates}
   versions={versions}
