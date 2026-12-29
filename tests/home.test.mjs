@@ -21,7 +21,8 @@ test('Home directory has eight distinct destinations covering 73 areas', () => {
 for (const locale of LOCALE_CODES) {
   test(`Product vision opens the home page in ${locale}`, () => {
     const [hero, directory] = home.sections;
-    assert.equal(hero.primary, '/~page/product_vision');
+    assert.equal(hero.primary, '/~page/portfolio');
+    assert.equal(hero.secondary, '/~page/approach');
     assert.equal(directory.variant, 'product-index');
     const { summary, texts } = home.translations[locale];
     assert.match(summary, /{{corecore}}/);
