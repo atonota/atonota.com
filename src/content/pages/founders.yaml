@@ -10,8 +10,8 @@ translations:
       content:
         title: "Başvuru nasıl yapılır?"
         guides: "Kurucu rehberlerine bakın"
-        steps: "Girişiminizin adını, sorunu, ilerlemenizi ve destek talebinizi yazın. Özeti şu adrese gönderin."
-        privacy: "Taslak tarayıcınızda hazırlanır. Müşteri adlarını, kişisel verileri ve ticari sırları paylaşmayın."
+        steps: "Girişiminizin adını, sorunu, ilerlemenizi ve destek talebinizi yazın. Örneğin şöyle anlatabilirsiniz. “Mağaza çalışanları iadelerde fişi bulmakta zorlanıyor. Sipariş numarasıyla arama yapan bir ekran tasarladık. Ekranı mağazada denemek için bir iş ortağı arıyoruz.” Özeti şu adrese gönderin."
+        privacy: "Taslak tarayıcınızda hazırlanır. Müşteri adlarını, kişisel verileri ve ticari sırları paylaşmayın. E-postanızı tarayıcıdan kullanıyorsanız özeti kopyalayın. Posta kutunuzda yeni bir ileti açın. Yukarıdaki adresi alıcı alanına yazın. Özeti iletiye yapıştırın ve içeriği kontrol edip gönderin."
         fields: ["Girişiminizin adı","Kimin hangi sorununu çözüyorsunuz?","Bugüne kadar ne yaptınız?","Nasıl bir destek arıyorsunuz?"]
         required: "Özet için tüm alanları doldurun."
         error: "Bu alana yanıtınızı yazın."
@@ -31,8 +31,8 @@ translations:
       content:
         title: "How to apply"
         guides: "See founder guides"
-        steps: "Include your venture name, the problem, your progress and the support you seek. Email your summary to this address."
-        privacy: "Your browser prepares the draft. Leave out client names, personal data and trade secrets."
+        steps: "Include your venture name, the problem, your progress and the support you seek. For example, “Shop staff struggle to find receipts for returns. We designed a screen that looks up receipts by order number. We need a partner to test it in a shop.” Email the summary to this address."
+        privacy: "Your browser prepares the draft. Leave out client names, personal data and trade secrets. If you use webmail, copy the summary. Compose a new message in your inbox. Enter the address above as the recipient. Paste the summary, review it and send the message."
         fields: ["Venture name","Whose problem are you solving and how?","What progress have you made?","What support are you looking for?"]
         required: "Complete all fields to prepare the summary."
         error: "Enter your answer here."
@@ -52,8 +52,8 @@ translations:
       content:
         title: "So stellen Sie Ihre Anfrage"
         guides: "Gründungsleitfäden ansehen"
-        steps: "Nennen Sie Ihr Start-up, das Problem, Ihre Fortschritte und die gewünschte Unterstützung. Senden Sie die Zusammenfassung an diese Adresse."
-        privacy: "Der Entwurf entsteht im Browser. Lassen Sie Kundennamen, personenbezogene Daten und Geschäftsgeheimnisse weg."
+        steps: "Nennen Sie Ihr Start-up, das Problem, Ihre Fortschritte und die gewünschte Unterstützung. Ein Beispiel für Ihre Anfrage wäre „Bei Rückgaben finden Mitarbeitende den Kassenbon nur schwer. Wir haben eine Suche nach Bestellnummer entworfen. Für einen Test im Geschäft suchen wir einen Partner.“ Senden Sie die Zusammenfassung an diese Adresse."
+        privacy: "Der Entwurf entsteht im Browser. Lassen Sie Kundennamen, personenbezogene Daten und Geschäftsgeheimnisse weg. Nutzen Sie Webmail, kopieren Sie die Zusammenfassung. Öffnen Sie in Ihrem Postfach eine neue Nachricht. Tragen Sie die obige Adresse als Empfänger ein. Fügen Sie den Text ein, prüfen und versenden Sie ihn."
         fields: ["Name Ihres Start-ups","Welches Problem lösen Sie für wen?","Was haben Sie bisher erreicht?","Welche Unterstützung suchen Sie?"]
         required: "Füllen Sie alle Felder für die Zusammenfassung aus."
         error: "Tragen Sie hier Ihre Antwort ein."
