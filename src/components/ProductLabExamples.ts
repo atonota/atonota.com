@@ -18,6 +18,10 @@ export function productExample(slug: string, lang: string): Example | undefined 
   })
   const calc = (labels: string, values: number[], render: (n:number) => string[], layout = 'ledger') =>
     demo(layout, labels, ...values.map(n => { const [action, ...cells] = render(n); return row(action, ...cells) }))
+  // "9 am to 5 pm" in words: the plain-language rules allow no dash between two times.
+  const clock = (h: number) => `${(h + 11) % 12 + 1} ${h < 12 ? 'am' : 'pm'}`
+  const hours = (from: number, to: number) =>
+    `${String(from).padStart(2, '0')}.00 ile ${to}.00 arası|${clock(from)} to ${clock(to)}|${from} bis ${to} Uhr`
   const start = 'Başlangıç|Start|Start'
   const done = 'Tamamlandı|Complete|Erledigt'
   const waiting = 'Bekliyor|Pending|Ausstehend'
@@ -32,7 +36,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
     case 'construction':
       return calc('Pencere genişliği/Yatay profil × 2/Dikey profil × 2/Toplam kesim/Etkilenen iş paketi/Açık saha sorusu|Window width/Horizontal × 2/Vertical × 2/Total cut length/Affected work package/Open site question|Fensterbreite/Querprofil × 2/Längsprofil × 2/Zuschnitt gesamt/Betroffenes Arbeitspaket/Offene Baustellenfrage', [90,120,150],
         n => [n+' cm', n+' cm', n+' cm', '140 cm', (n+140)*2+' cm',
-          n === 90 ? '—' : 'P-04 · Doğrama kesimi|P-04 · Frame cutting|P-04 · Rahmenzuschnitt',
+          n === 90 ? '—' : 'P-04: Doğrama kesimi|P-04: Frame cutting|P-04: Rahmenzuschnitt',
           n === 90 ? '—' : `Açıklık ${n} cm için uygun mu?|Does the opening fit ${n} cm?|Passt die Öffnung für ${n} cm?`], 'drawing')
     case 'digital-advertising':
       return calc('Kanal/Bütçe/Başvuru/Başvuru maliyeti|Channel/Budget/Leads/Cost per lead|Kanal/Budget/Anfragen/Kosten pro Anfrage', [20,30,12],
@@ -65,8 +69,8 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Takip görüşmesine taşı|Move to follow-up|Zum Folgegespräch verschieben','Takip görüşmesi|Follow-up|Folgegespräch','Ada','12.06','15.06'))
     case 'sales-intelligence':
       return demo('rank','Ölçüt/1/2/3|Metric/1/2/3|Kriterium/1/2/3',
-        row('Son temas|Last contact|Letzter Kontakt','Tarih|Date|Datum','Ada · 15.07','Ekin · 12.07','Can · 10.07'),
-        row('Yanıt oranı|Reply rate|Antwortquote','%','Can · 80%','Ada · 60%','Ekin · 15%'))
+        row('Son temas|Last contact|Letzter Kontakt','Tarih|Date|Datum','Ada: 15.07','Ekin: 12.07','Can: 10.07'),
+        row('Yanıt oranı|Reply rate|Antwortquote','%','Can: 80%','Ada: 60%','Ekin: 15%'))
     case 'sales-engagement':
       return demo('flow','Ada/İkinci e-posta/Görev|Ada/Second email/Task|Ada/Zweite E-Mail/Aufgabe',
         row(start,waiting,'14.06','Yanıt bekle|Wait for reply|Antwort abwarten'),
@@ -86,12 +90,12 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Hatırlatma|Reminder|Erinnerung','Luma','Yarın tasarım atölyemizde görüşürüz|See you tomorrow at our design workshop|Bis morgen in unserem Designworkshop','Başlangıç 10.00|Starts at 10 am|Beginn um 10 Uhr',''))
     case 'social-media':
       return demo('board','İletiler/Kayıtlar/Ekip|Messages/Tickets/Team|Nachrichten/Tickets/Team',
-        row(start,'#41 · #42 · #50','3',waiting),
-        row('Kargo şikâyetlerini birleştir|Merge shipping complaints|Versandbeschwerden bündeln','#41 + #42 · #50','2','Lojistik · Destek|Logistics · Support|Logistik · Support'))
+        row(start,'#41, #42, #50','3',waiting),
+        row('Kargo şikâyetlerini birleştir|Merge shipping complaints|Versandbeschwerden bündeln','#41 + #42, #50','2','Lojistik, Destek|Logistics, Support|Logistik, Support'))
     case 'local-seo':
       return demo('match','Şube/Site/Harita/Fark|Branch/Site/Map/Difference|Filiale/Website/Karte/Abweichung',
-        row('Merkez|Central|Zentrale','A','09–18','09–18','0'),
-        row('Liman|Harbour|Hafen','B','09–19','09–17','2 h'))
+        row('Merkez|Central|Zentrale','A',hours(9,18),hours(9,18),'0'),
+        row('Liman|Harbour|Hafen','B',hours(9,19),hours(9,17),'2 h'))
     case 'partner-marketing':
       return demo('links','Yönlendirme/Fırsat/Kaynak|Referral/Deal/Source|Empfehlung/Chance/Quelle',
         row(start,'R-41','—','—'),row('F-18 ile bağla|Link to F-18|Mit F-18 verbinden','R-41','F-18','Luma'))
@@ -100,7 +104,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Ad|Name|Name','Ada','Ada S.','Ada'),row('Mağaza adını kullan|Use store record|Shopdaten übernehmen','Ada','Ada S.','Ada S.'))
     case 'online-reputation':
       return calc('Puan sınırı/Yorum sayısı/Görünen puanlar|Rating limit/Review count/Visible ratings|Bewertungsgrenze/Rezensionen/Sichtbare Bewertungen',[5,3,2],
-        n=>['≤ '+n+' ★','≤ '+n,String(n),[1,2,3,4,5].filter(x=>x<=n).join(' · ')], 'library')
+        n=>['≤ '+n+' ★','≤ '+n,String(n),[1,2,3,4,5].filter(x=>x<=n).join(', ')], 'library')
     case 'help-desk':
       return demo('board','Talep/Kategori/Ekip|Ticket/Category/Team|Ticket/Kategorie/Team',
         row(start,'#25','—',waiting),row('Teslimat|Delivery|Lieferung','#25','Kargo|Shipping|Versand','Lojistik|Logistics|Logistik'),
@@ -115,17 +119,17 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Belirsiz talep|Unclear request|Unklare Anfrage','Çalışmıyor|It won’t work|Es geht nicht','—','Temsilci|Agent|Kundenservice'))
     case 'accounting':
       return calc('Tahsilat/F-21/F-22/Dağıtılmamış|Receipt/F-21/F-22/Unallocated|Eingang/F-21/F-22/Nicht zugeordnet',[0,200,400],
-        n=>[n===0?start:'F-21 · '+euro(n),euro(600),euro(n),euro(n?600-n:0),euro(n?0:600)])
+        n=>[n===0?start:'F-21, '+euro(n),euro(600),euro(n),euro(n?600-n:0),euro(n?0:600)])
     case 'expenses':
       return demo('receipt','Taksi/Fiş/İnceleme|Taxi/Receipt/Review|Taxi/Beleg/Prüfung',
-        row(start,euro(32),'—',waiting),row('Fiş ekle|Attach receipt|Beleg hinzufügen',euro(32),'T-165 · '+euro(32),ready))
+        row(start,euro(32),'—',waiting),row('Fiş ekle|Attach receipt|Beleg hinzufügen',euro(32),'T-165: '+euro(32),ready))
     case 'subscription-revenue':
       return calc('Paket/Aylık/Yıllık|Plan/Monthly/Annual|Tarif/Monat/Jahr',[20,45,75],
         n=>[n===20?'Solo':n===45?'Plus':'Pro',n===20?'Solo':n===45?'Plus':'Pro',euro(n),euro(n*12)])
     case 'payment-gateways':
       return demo('flow','TX-91/Yanıt/Tahsilat|TX-91/Response/Charge|TX-91/Antwort/Abbuchung',
         row(start,waiting,'—',euro(0)),row('Gecikmiş yanıt|Delayed response|Späte Antwort',approved,'1',euro(45)),
-        row('Yinelenen yanıt|Duplicate response|Doppelte Antwort',approved,'2 · '+t('Atlandı|Skipped|Ignoriert'),euro(45)))
+        row('Yinelenen yanıt|Duplicate response|Doppelte Antwort',approved,'2, '+t('Atlandı|Skipped|Ignoriert'),euro(45)))
     case 'sales-tax':
       return demo('receipt','Belge/Ülke/Durum|Document/Country/Status|Beleg/Land/Status',
         row(start,'S-82','—',waiting),row('Ülke ekle|Add country|Land ergänzen','S-82','TR',ready))
@@ -146,7 +150,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row(start,'P-85','—',waiting),row('Mesai ekle|Add overtime|Überstunden ergänzen','P-85','4 h',ready))
     case 'workforce-management':
       return demo('calendar','Ada/Ekin/Çakışma|Ada/Ekin/Overlap|Ada/Ekin/Überschneidung',
-        row(start,'08–16 · 12–20','—','4 h'),row('İkinci nöbeti Ekin’e ver|Assign second shift to Ekin|Zweite Schicht an Ekin geben','08–16','12–20','0 h'))
+        row(start,`${t(hours(8,16))}, ${t(hours(12,20))}`,'—','4 h'),row('İkinci nöbeti Ekin’e ver|Assign second shift to Ekin|Zweite Schicht an Ekin geben',hours(8,16),hours(12,20),'0 h'))
     case 'hr-analytics':
       return calc('Ön eleme/Görüşme/Toplam bekleme|Screening/Interview/Total wait|Vorauswahl/Gespräch/Wartezeit',[8,4,2],
         n=>[days(n),days(3),days(n),days(n+3)],'bars')
@@ -167,13 +171,13 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row(start,'#17','—','8'),row('Öneriye bağla|Link to idea|Mit Idee verknüpfen','#17','Koyu tema|Dark mode|Dunkler Modus','9'))
     case 'collaboration':
       return demo('board','Karar/Görev/Sorumlu|Decision/Task/Owner|Beschluss/Aufgabe/Zuständig',
-        row(start,'Pilot','—','—'),row('Görev oluştur|Create task|Aufgabe erstellen','Pilot','Katılımcıları çağır|Invite participants|Teilnehmer einladen','Can · 12.06'))
+        row(start,'Pilot','—','—'),row('Görev oluştur|Create task|Aufgabe erstellen','Pilot','Katılımcıları çağır|Invite participants|Teilnehmer einladen','Can: 12.06'))
     case 'webinars':
       return demo('calendar','Soru/Gündem/Saat|Question/Agenda/Time|Frage/Programm/Uhrzeit',
         row(start,'#17','Sunum|Talk|Vortrag','11:20'),row('Kapanışa taşı|Move to closing|Zum Abschluss verschieben','#17','Kapanış|Closing|Abschluss','11:45'))
     case 'business-telephony':
       return demo('flow','Çağrı/Mesai/Hedef|Call/Hours/Destination|Anruf/Öffnungszeit/Ziel',
-        row('15:00','15:00','09–17','Destek|Support|Support'),row('18:30','18:30','09–17','Sesli mesaj|Voicemail|Mailbox'))
+        row('15:00','15:00',hours(9,17),'Destek|Support|Support'),row('18:30','18:30',hours(9,17),'Sesli mesaj|Voicemail|Mailbox'))
     case 'employee-intranet':
       return demo('calendar','Şube/Salon/Boş saat|Branch/Room/Free slot|Filiale/Raum/Freier Termin',
         row('A','A','Atlas','11:00'),row('B','B','Luna','13:30'))
@@ -200,7 +204,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row(start,'Kent|City|Stadt','1','24 mm'),row('Başlığı uzat|Extend title|Titel verlängern','Kentin yeni yüzü|A new face for the city|Das neue Gesicht der Stadt','2','36 mm'))
     case 'whiteboards':
       return demo('board','Arama/Ödeme/Diğer|Search/Payment/Other|Suche/Zahlung/Sonstiges',
-        row(start,'—','—','A1 · A2 · B1'),row('Fikirleri grupla|Group ideas|Ideen gruppieren','A1 · A2','B1','—'))
+        row(start,'—','—','A1, A2, B1'),row('Fikirleri grupla|Group ideas|Ideen gruppieren','A1, A2','B1','—'))
     case 'web-content':
       return demo('mail','Site/Menü/Başlık/Bağlantı/Görsel açıklaması|Site/Menu/Title/Link/Alt text|Website/Menü/Titel/Link/Alternativtext',
         row(start,'Luma','Ürünler|Products|Produkte','Katalog|Catalogue|Katalog','/luma','Ürün kataloğu|Product catalogue|Produktkatalog'),
@@ -210,18 +214,18 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Web','Web','atlas.webp','1280 × 720'),row('Baskı|Print|Druck','A4','atlas.pdf','210 × 297 mm'))
     case 'business-intelligence':
       return demo('bars','Ay/Şube/Satış|Month/Branch/Sales|Monat/Filiale/Umsatz',
-        row('01 · A','01','A',euro(1200)),row('01 · B','01','B',euro(900)),row('02 · A','02','A',euro(1700)),row('02 · B','02','B',euro(1350)))
+        row('01, A','01','A',euro(1200)),row('01, B','01','B',euro(900)),row('02, A','02','A',euro(1700)),row('02, B','02','B',euro(1350)))
     case 'product-analytics':
       return calc('Giriş/Çıkış/Kayıp|Started/Finished/Drop-off|Beginn/Abschluss/Abbruch',[100,80,40],
         n=>[n===100?'Ürün|Product|Produkt':n===80?'Sepet|Cart|Warenkorb':'Ödeme|Checkout|Kasse',String(n),String(n===100?80:n===80?40:32),n===80?'50%':'20%'],'bars')
     case 'ai-chatbots':
       return demo('chat','Soru/Kaynak/Yanıt|Question/Source/Reply|Frage/Quelle/Antwort',
-        row('Mesai|Hours|Öffnungszeiten','Ne zaman açık?|When are you open?|Wann ist geöffnet?','Kılavuz|Guide|Handbuch','09–17'),
+        row('Mesai|Hours|Öffnungszeiten','Ne zaman açık?|When are you open?|Wann ist geöffnet?','Kılavuz|Guide|Handbuch',hours(9,17)),
         row('Stok|Stock|Bestand','Stok var mı?|In stock?|Auf Lager?','—','Ekibe sorun.|Ask the team.|Bitte das Team fragen.'))
     case 'language-models':
       return demo('library','Kaynak/Alıntı/Taslak|Source/Excerpt/Draft|Quelle/Auszug/Entwurf',
-        row('A','A · 2025','09–17','17.00’de kapanır.|Closes at 5 pm.|Schließt um 17 Uhr.'),
-        row('B','B · 2026','09–19','19.00’da kapanır.|Closes at 7 pm.|Schließt um 19 Uhr.'))
+        row('A','A, 2025',hours(9,17),'17.00’de kapanır.|Closes at 5 pm.|Schließt um 17 Uhr.'),
+        row('B','B, 2026',hours(9,19),'19.00’da kapanır.|Closes at 7 pm.|Schließt um 19 Uhr.'))
     case 'ai-agents':
       return demo('flow','Yetki/Görev/Sonuç|Scope/Task/Result|Berechtigung/Aufgabe/Ergebnis',
         row('Taslak|Draft|Entwurf','Yazma|Write|Schreiben','Taslak|Draft|Entwurf',ready),
@@ -246,7 +250,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Okur|Reader|Leser','Okur|Reader|Leser','✓','—'),row('Editör|Editor|Redaktion','Editör|Editor|Redaktion','✓','✓'))
     case 'it-infrastructure':
       return demo('stock','Cihaz/Bakım/Aktif cihaz|Device/Maintenance/Online devices|Gerät/Wartung/Aktive Geräte',
-        row(start,'N-21','—','4/4'),row('Bakıma al|Start maintenance|Wartung starten','N-21','14–16','3/4'))
+        row(start,'N-21','—','4/4'),row('Bakıma al|Start maintenance|Wartung starten','N-21',hours(14,16),'3/4'))
     case 'cloud-hosting':
       return calc('İstek (sn.)/Sunucu/Kullanım|Requests per second/Servers/Utilisation|Anfragen pro Sekunde/Server/Auslastung',[60,120,280],
         n=>[String(n),String(n),String(Math.ceil(n/100)),num(n/Math.ceil(n/100))+'%'],'bars')
@@ -264,7 +268,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row(start,'Atlas','—','0'),row('5A','Atlas','5A','24'),row('5B','Atlas','5B','21'))
     case 'real-estate':
       return demo('calendar','İlan/Ziyaret/Sorumlu|Listing/Viewing/Agent|Inserat/Besichtigung/Makler',
-        row(start,'#108','—','—'),row('11.05 · 14:00','#108','11.05 · 14:00','Ekin'),row('12.05 · 10:00','#108','12.05 · 10:00','Ada'))
+        row(start,'#108','—','—'),row('11.05, 14:00','#108','11.05, 14:00','Ekin'),row('12.05, 10:00','#108','12.05, 10:00','Ada'))
     case 'non-profits':
       return calc('Fon/Harcama/Kalan/Atlas projesinin fondaki payı/Eksik belge|Fund/Expense/Balance/Atlas project share of fund/Missing document|Fonds/Ausgaben/Restbetrag/Anteil des Projekts Atlas am Fonds/Fehlender Beleg',[0,200,650],
         n=>[euro(n),euro(1000),euro(n),euro(1000-n),num(n/10)+'%',

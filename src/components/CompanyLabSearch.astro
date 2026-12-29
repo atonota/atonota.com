@@ -34,7 +34,7 @@ const synonyms=[
  <form class="form">
    <div class="field">
      <label for="lab-query">{sitemap?t('Başlık veya konu','Title or topic','Titel oder Thema'):t('Ürün adı veya ihtiyaç','Product or need','Produkt oder Bedarf')}</label>
-     <input type="search" id="lab-query" autocomplete="off" placeholder={sitemap?t('Örnek: iş','Try jobs','Beispiel Jobs'):'CRM · '+words.split(' ').slice(0,2).join(' ')}/>
+     <input type="search" id="lab-query" autocomplete="off" placeholder={sitemap?t('Örnek: iş','Try jobs','Beispiel Jobs'):'CRM, '+words.split(' ').slice(0,2).join(' ')}/>
    </div>
    {!sitemap && <fieldset class="chips">
      <legend class="chips-legend">{t('Aşama','Stage','Phase')}</legend>
@@ -62,9 +62,9 @@ const synonyms=[
      {compare && <template>
        <article>
          <h3><a href={s.href}>{s.title}</a></h3>
-         <p>{s.stage===1?s.summary:planned+' · '+access}</p>
+         <p>{s.stage===1?s.summary:planned+'. '+access}</p>
          {s.stage===2 && <p>{s.summary}</p>}
-         <button class="more" type="button" aria-label={s.title+' · '+t('Kaldır','Remove','Entfernen')}>{t('Kaldır','Remove','Entfernen')}</button>
+         <button class="more" type="button" aria-label={s.title+': '+t('Kaldır','Remove','Entfernen')}>{t('Kaldır','Remove','Entfernen')}</button>
        </article>
      </template>}
    </li>)}

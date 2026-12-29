@@ -12,14 +12,14 @@ const drawings = [
   'M2 23V7H19V23H10M2 23H5M19 12H25L30 18V23H27M22 23H19M10 23a3 3 0 1 1-6 0a3 3 0 1 1 6 0M28 23a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
 ]
 const items = sectors ? [
-  ['industry_health',t('Klinik · Randevu','Clinic · Appointment','Praxis · Termin'),'clinic-management'],
-  ['industry_education',t('Kurs · Kontenjan','Course · Vacancy','Kurs · Freier Platz'),'education'],
-  ['industry_property',t('Emlak · Ziyaret','Property · Viewing','Immobilien · Besichtigung'),'real-estate'],
-  ['industry_construction',t('Şantiye · Onay','Site · Approval','Baustelle · Freigabe'),'construction'],
-  ['industry_nonprofit',t('Dernek · Bağış','Charity · Donation','Verein · Spende'),'non-profits'],
-  ['industry_retail',t('Mağaza · Stok','Shop · Stock','Geschäft · Bestand'),'ecommerce'],
-  ['industry_manufacturing',t('Atölye · Parça','Workshop · Part','Werkstatt · Bauteil'),'erp'],
-  ['industry_logistics',t('Depo · Koli','Depot · Parcel','Lager · Paket'),'supply-chain']
+  ['industry_health',t('Klinik randevusu','Clinic appointments','Praxistermine'),'clinic-management'],
+  ['industry_education',t('Kurs kontenjanı','Course vacancies','Freie Kursplätze'),'education'],
+  ['industry_property',t('Emlak ziyareti','Property viewings','Wohnungsbesichtigung'),'real-estate'],
+  ['industry_construction',t('Şantiye onayı','Site approval','Freigabe auf der Baustelle'),'construction'],
+  ['industry_nonprofit',t('Dernek bağışı','Charity donations','Vereinsspenden'),'non-profits'],
+  ['industry_retail',t('Mağaza stoku','Shop stock','Bestand im Geschäft'),'ecommerce'],
+  ['industry_manufacturing',t('Atölye parçaları','Workshop parts','Bauteile in der Werkstatt'),'erp'],
+  ['industry_logistics',t('Depodaki koliler','Depot parcels','Pakete im Lager'),'supply-chain']
 ] : [
   ['validation',t('Sorunu anlamak','Understand the problem','Problem verstehen'),t('Görüşme notu','Interview notes','Gesprächsnotiz')],
   ['pilot',t('Deneme yapmak','Run a trial','Test starten'),t('Deneme planı','Test plan','Testplan')],
@@ -50,8 +50,8 @@ const topics = sectors ? [t('Takvim','Calendar','Kalender'),t('Belge','Document'
           return <li data-topic={sectors?[1,1,1,2,2,3,3,3][i]:i+1} data-keywords={page.summary}>
             <span>{sectors && <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d={drawings[i]}/></svg>}{label}</span>
             <a class="more" href={ctx.page(id)}>{page.title}</a>
-            {product ? <div>{t('Ürün planı','Product plan','Produktplan')} · <a href={ctx.record('products',product.id)}>{ctx.tr(product).title}</a></div>
-              : !sectors && <div>{t('Hazırlayacağınız çıktı','What you’ll prepare','Ergebnis')} · {output}</div>}
+            {product ? <div>{t('Ürün planı','Product plan','Produktplan')}: <a href={ctx.record('products',product.id)}>{ctx.tr(product).title}</a></div>
+              : !sectors && <div>{t('Hazırlayacağınız çıktı','What you’ll prepare','Ergebnis')}: {output}</div>}
           </li>
         })}
       </ul>

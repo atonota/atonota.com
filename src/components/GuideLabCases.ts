@@ -24,11 +24,11 @@ export function cases(t: Translate, money: (n:number) => string): Record<string,
     saglik: {
       layout:'plan', title:t('Klinikte bakım saati','Clinic maintenance','Wartung in der Praxis'),
       controls:[[t('Bakıma alınacak odayı seçin','Select a room to close','Wählen Sie den Raum für die Wartung'),
-        [t('Tümü açık','All open','Alle offen'),room+' 1 · 14:00',room+' 2 · 13:00, 14:00, 15:00']]],
+        [t('Tümü açık','All open','Alle offen'),room+' 1: 14:00',room+' 2: 13:00, 14:00, 15:00']]],
       rows:[
         [t('Dört randevu','Four appointments','Vier Termine'),t('Tüm odalar hazır.','All rooms are ready.','Alle Räume sind bereit.'),'0'],
         ['14:00', t('Oda 2 dolu. Danışma yeni saat önersin.','Room 2 is full. Reception should offer a new time.','Raum 2 ist belegt. Empfang schlägt einen neuen Termin vor.'),'1'],
-        ['13:00 · 15:00', t('Danışma ve bakım ekibine bildirin. Oda 1 uygun.','Notify reception and maintenance. Room 1 is free.','Empfang und Haustechnik informieren. Raum 1 ist frei.'),'2'],
+        ['13:00, 15:00', t('Danışma ve bakım ekibine bildirin. Oda 1 uygun.','Notify reception and maintenance. Room 1 is free.','Empfang und Haustechnik informieren. Raum 1 ist frei.'),'2'],
         ['14:00',t('Oda 1 dolu. Danışma ertesi sabahı teyit etsin.','Room 1 is booked. Reception should confirm tomorrow morning.','Raum 1 ist belegt. Empfang bestätigt morgen Vormittag als Ersatz.'),'2']
       ]
     },
@@ -54,19 +54,19 @@ export function cases(t: Translate, money: (n:number) => string): Record<string,
         const area = i ? t('Park','Park','Park') : t('İstasyon','Station','Bahnhof')
         const time = i ? '16:00' : '10:00'
         const rent = money(i ? 800 : 920)
-        return [[name+' · '+area,yes,String(i)],[name+' · '+area,no,String(1-i)],
-          [name+' · '+rent,i ? yes : no,'.0'],[name+' · '+rent,yes,'.1'],
-          [name+' · '+time,i ? ask : yes,'..'+i],[name+' · '+time,no,'..'+(1-i)]]
+        return [[name+': '+area,yes,String(i)],[name+': '+area,no,String(1-i)],
+          [name+': '+rent,i ? yes : no,'.0'],[name+': '+rent,yes,'.1'],
+          [name+': '+time,i ? ask : yes,'..'+i],[name+': '+time,no,'..'+(1-i)]]
       })
     },
     insaat:{
-      layout:'drawing',title:t('Otel kapıları · K01 / K02','Hotel doors · K01 / K02','Hoteltüren · K01 / K02'),
-      controls:[[t('Çizim sürümü','Drawing revision','Planversion'),['R1 · 90 cm','R2 · 95 cm']]],
+      layout:'drawing',title:t('Otel kapıları: K01 ve K02','Hotel doors: K01 and K02','Hoteltüren: K01 und K02'),
+      controls:[[t('Çizim sürümü','Drawing revision','Planversion'),['R1: 90 cm','R2: 95 cm']]],
       rows:[
-        ['K01 · R1',t('Atölye ilk kasayı 90 cm kesti.','The workshop cut the first frame at 90 cm.','Die Werkstatt hat den ersten Rahmen auf 90 cm zugeschnitten.'),'0'],
-        ['K02 · R1',t('Sahadaki açıklık hâlâ 90 cm mi? Ölçüyü teyit edin.','Is the opening still 90 cm? Confirm on site.','Ist die Öffnung noch 90 cm breit? Vor Ort prüfen.'),'0'],
-        ['K01 · +5 cm',t('Kesilmiş kasa kullanılabilir mi? Usta kontrol edecek.','Can the cut frame be reused? The foreman will check.','Ist der Rahmen noch verwendbar? Die Werkstatt prüft ihn.'),'1'],
-        ['K02 · R2',t('95 cm için proje sorumlusunun onayını bekleyin. Atölyede hâlâ R1 var.','Await project approval for 95 cm. The workshop still has R1.','Freigabe für 95 cm abwarten. Die Werkstatt hat noch R1.'),'1']
+        ['K01, R1',t('Atölye ilk kasayı 90 cm kesti.','The workshop cut the first frame at 90 cm.','Die Werkstatt hat den ersten Rahmen auf 90 cm zugeschnitten.'),'0'],
+        ['K02, R1',t('Sahadaki açıklık hâlâ 90 cm mi? Ölçüyü teyit edin.','Is the opening still 90 cm? Confirm on site.','Ist die Öffnung noch 90 cm breit? Vor Ort prüfen.'),'0'],
+        ['K01, +5 cm',t('Kesilmiş kasa kullanılabilir mi? Usta kontrol edecek.','Can the cut frame be reused? The foreman will check.','Ist der Rahmen noch verwendbar? Die Werkstatt prüft ihn.'),'1'],
+        ['K02, R2',t('95 cm için proje sorumlusunun onayını bekleyin. Atölyede hâlâ R1 var.','Await project approval for 95 cm. The workshop still has R1.','Freigabe für 95 cm abwarten. Die Werkstatt hat noch R1.'),'1']
       ]
     },
     'sivil-toplum':{
@@ -74,10 +74,10 @@ export function cases(t: Translate, money: (n:number) => string): Record<string,
       controls:[[t('410 avroluk alımı eşleştirin','Assign the €410 purchase','Ordnen Sie den Einkauf über 410 Euro zu'),
         [t('Bekliyor','Unassigned','Offen'),library+' A', library+' B']]],
       rows:[
-        [library+' A · 450 €','450 € − 0 € = 450 €','0'],
-        [library+' A · 450 €','450 € − 410 € = 40 €','1'],
-        [library+' B · 450 €','450 € − 380 € = 70 €','[01]'],
-        [library+' B · 450 €','450 € − 380 € − 410 € = −340 €','2'],
+        [library+' A: 450 €','450 € − 0 € = 450 €','0'],
+        [library+' A: 450 €','450 € − 410 € = 40 €','1'],
+        [library+' B: 450 €','450 € − 380 € = 70 €','[01]'],
+        [library+' B: 450 €','450 € − 380 € − 410 € = −340 €','2'],
         [t('Bütçe aşıldı','Over budget','Budget überschritten'),t('A projesinde 450 avro var. Faturanın ait olduğu projeyi kontrol edin.','Project A has €450. Check the project on the invoice.','Projekt A hat 450 Euro. Prüfen Sie die Zuordnung auf der Rechnung.'),'2'],
         [t('Muhasebe','Accounts','Buchhaltung'),t('410 avroluk alımın teslim belgesi eksik.','The €410 purchase needs a delivery note.','Der Lieferschein für 410 Euro fehlt.')]
       ]
@@ -99,30 +99,30 @@ export function cases(t: Translate, money: (n:number) => string): Record<string,
       controls:[[t('Eksik parçayı işaretleyin','Mark the missing part','Fehlendes Teil markieren'),
         [t('Eksik yok','Complete','Vollständig'),t('40 ayak eksik','40 legs missing','40 Beine fehlen'),t('5 tabla eksik','5 tops missing','5 Platten fehlen')]]],
       rows:[
-        ['01 · '+t('Malzeme','Materials','Material'),t('200 ayak · 50 tabla','200 legs · 50 tops','200 Beine · 50 Platten'),'0'],
-        ['01 · '+t('Ayak','Legs','Beine'),'160 / 200','1'],
-        ['01 · '+t('Tabla','Tops','Platten'),'45 / 50','2'],
-        ['02 · '+t('Montaj','Assembly','Montage'),t('50 masa hazır.','50 tables ready.','50 Tische fertig.'),'0'],
-        ['02 · '+t('Montaj','Assembly','Montage'),t('40 masa hazır. 10 masa ayak bekliyor.','40 ready. 10 await legs.','40 fertig. 10 warten auf Beine.'),'1'],
-        ['02 · '+t('Montaj','Assembly','Montage'),t('45 masa hazır. 5 masa tabla bekliyor.','45 ready. 5 await tops.','45 fertig. 5 warten auf Platten.'),'2'],
-        ['03 · '+t('Sevkiyat','Dispatch','Versand'),t('Sandalye siparişi zamanında çıkabilir.','The chair order can ship on time.','Die Stühle können pünktlich versendet werden.')]
+        ['1. '+t('Malzeme','Materials','Material'),t('200 ayak, 50 tabla','200 legs, 50 tops','200 Beine, 50 Platten'),'0'],
+        ['1. '+t('Ayak','Legs','Beine'),'160 / 200','1'],
+        ['1. '+t('Tabla','Tops','Platten'),'45 / 50','2'],
+        ['2. '+t('Montaj','Assembly','Montage'),t('50 masa hazır.','50 tables ready.','50 Tische fertig.'),'0'],
+        ['2. '+t('Montaj','Assembly','Montage'),t('40 masa hazır. 10 masa ayak bekliyor.','40 ready. 10 await legs.','40 fertig. 10 warten auf Beine.'),'1'],
+        ['2. '+t('Montaj','Assembly','Montage'),t('45 masa hazır. 5 masa tabla bekliyor.','45 ready. 5 await tops.','45 fertig. 5 warten auf Platten.'),'2'],
+        ['3. '+t('Sevkiyat','Dispatch','Versand'),t('Sandalye siparişi zamanında çıkabilir.','The chair order can ship on time.','Die Stühle können pünktlich versendet werden.')]
       ]
     },
     lojistik:{
-      layout:'timeline',title:t('Kısmi teslim · 7 / 8','Partial delivery · 7 / 8','Teillieferung · 7 / 8'),
+      layout:'timeline',title:t('Kısmi teslim: 8 kolinin 7’si','Partial delivery: 7 of 8','Teillieferung: 7 von 8'),
       controls:[[t('Kolinin son kaydını açın','Open a parcel record','Letzten Paketeintrag öffnen'),
-        Array.from({length:8},(_,i)=>t('Koli ','Parcel ','Paket ')+(i+1)+(i===7?t(' · Eksik',' · Missing',' · Fehlt'):''))]],
+        Array.from({length:8},(_,i)=>t('Koli ','Parcel ','Paket ')+(i+1)+(i===7?t(' (eksik)',' (missing)',' (fehlt)'):''))]],
       rows:[
-        ['08:10 · '+depot,t('Araç 4 yola çıktı.','Van 4 departed.','Fahrzeug 4 ist abgefahren.'),'[0-6]'],
+        ['08:10, '+depot,t('Araç 4 yola çıktı.','Van 4 departed.','Fahrzeug 4 ist abgefahren.'),'[0-6]'],
         ['11:20',t('Mağaza teslim aldı.','Shop confirmed receipt.','Geschäft hat den Empfang bestätigt.'),'[0-6]'],
-        ['08:05 · '+depot,t('Son kayıt araç 3 alanında. Sevkiyat ekibi bu alanı kontrol etsin.','Last scan at bay 3. Dispatch should check that bay.','Letzter Scan an Rampe 3. Versand prüft die Rampe.'),'7'],
+        ['08:05, '+depot,t('Son kayıt araç 3 alanında. Sevkiyat ekibi bu alanı kontrol etsin.','Last scan at bay 3. Dispatch should check that bay.','Letzter Scan an Rampe 3. Versand prüft die Rampe.'),'7'],
         [t('Ertesi gün','Next day','Folgetag'),t('Yeni saati mağazayla teyit edin.','Confirm a new time with the shop.','Neue Uhrzeit mit dem Geschäft vereinbaren.'),'7'],
         [t('Kapanış','Closure','Abschluss'),t('Mağaza sekizinci koliyi teyit edince teslimi kapatın.','Close once the shop confirms parcel eight.','Erst nach Bestätigung von Paket acht abschließen.')]
       ]
     },
     'yatirim-sunumu':{
       layout:'slides',title:t('İddianızı ne destekliyor?','What supports your claim?','Was belegt Ihre Aussage?'),
-      controls:[[t('Slayt','Slide','Folie'),['01 · '+t('Sorun','Problem','Problem'),'02 · '+t('Sonuç','Outcome','Ergebnis'),'03 · '+t('Hedef','Goal','Ziel')]],
+      controls:[[t('Slayt','Slide','Folie'),['1. '+t('Sorun','Problem','Problem'),'2. '+t('Sonuç','Outcome','Ergebnis'),'3. '+t('Hedef','Goal','Ziel')]],
         [evidence,[t('Kaynak yok','No source','Keine Quelle'),t('Görüşme notu','Interview note','Gesprächsnotiz'),t('Seçim kayıtları','Booking log','Terminprotokoll')]]],
       rows:[
         [claim,t('Servis randevuları telefonla teyit ediyor.','The workshop confirms bookings by phone.','Die Werkstatt bestätigt Termine telefonisch.'),'0'],

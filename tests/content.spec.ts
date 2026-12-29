@@ -123,9 +123,12 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
     const text = await page.evaluate(() => {
       const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
       main.querySelectorAll('code, pre, a, script, style, [lang]:not([lang="tr-TR"])').forEach((n) => n.remove());
+      // A label and its value are two texts on the screen, not one word.
+      main.querySelectorAll('dt, dd').forEach((n) => n.append(' '));
       return main.textContent || '';
     });
-    const cleaned = text.replace(/\b[A-Z]{2,}\/[A-Z]{2,}\b/g, '');
+    // A page address such as "/luma" stands alone: a space before it and none behind the slash.
+    const cleaned = text.replace(/\b[A-Z]{2,}\/[A-Z]{2,}\b/g, '').replace(/(^|\s)\/[a-z][a-z0-9-]*(?=\s|$)/g, '$1');
     if (cleaned.includes('·')) problems.push(`/${path}: middle dot`);
     if (cleaned.includes('→')) problems.push(`/${path}: arrow`);
     const slash = cleaned.match(/\p{L}\s*\/\s*\p{L}/u);
@@ -134,16 +137,17 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
   expect(problems).toEqual([]);
 });
 
-// No telephone number is given yet; tests/email-contact.spec.ts covers the e-mail address. The contact page shows the postal address and the
-// public GitHub channels, and never an empty mail or phone link.
-test('the contact page shows the postal address and the GitHub channels, and no empty mail or phone link', async ({ page }) => {
+// No telephone number is given yet; tests/email-contact.spec.ts covers the e-mail address. The contact page shows the postal address, leads
+// security reports to the trust centre, and never shows a public GitHub channel or an empty mail or phone link (owner's decision, 29 December 2026).
+test('the contact page shows the postal address and the way to the trust centre, and no GitHub channel or empty mail or phone link', async ({ page }) => {
   for (const path of ['de/kontakt', 'en-gb/contact', 'tr/iletisim']) {
     await open(page, path);
     const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
     expect(text, path).toContain(company.legal_company_name);
     expect(text, path).toContain(company.registered_address.split(',')[0]);
-    expect(await page.locator('main a[href$="/atonota.com/issues"]').count(), path).toBe(1);
-    expect(await page.locator('main a[href$="/security/advisories/new"]').count(), path).toBe(1);
+    await expect(page.locator('main a[href*="github.com"]'), path).toHaveCount(0);
+    const trust = ROUTES.find((r) => r.kind === 'page' && r.id === 'trust' && rel(r.path).split('/')[0] === path.split('/')[0])!;
+    await expect(page.locator(`main a[href="/${rel(trust.path)}"]`).filter({ visible: true }).first(), path).toBeVisible();
     if (!company.contact_channels.email) await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
     if (!company.contact_channels.phone) await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   }

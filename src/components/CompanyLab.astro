@@ -82,7 +82,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
        <legend class="chips-legend">{t('Zemin','Background','Hintergrund')}</legend>
        {[t('Açık','Light','Hell'),t('Koyu','Dark','Dunkel')].map((label,i)=><label class="chip-option"><input type="radio" name="lab-bg" value={i} checked={!i}/>{label}</label>)}
      </fieldset>
-     {assets.map(({href,ext,size},i)=><details name="lab-asset" open={!i}><summary>{ext} · {size}</summary>
+     {assets.map(({href,ext,size},i)=><details name="lab-asset" open={!i}><summary>{ext} ({size})</summary>
        <figure><img alt={site.productName} src={href} loading="lazy"/></figure>
      </details>)}
    </div>
@@ -90,7 +90,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
  </div>}
  {cookies && <div data-cookie hidden data-on={t('Açık','On','An')} data-off={t('Kapalı','Off','Aus')} data-unset={t('Belirtilmedi','Unset','Nicht festgelegt')}>
    <h2>{ctx.t('footer.cookieSettings')}</h2>
-   <p role="status">{t('Kayıtlı tercih','Saved choice','Gespeicherte Auswahl')} · {t('Analiz','Analytics','Analyse')} <b data-purpose="analytics"></b> · {t('Pazarlama','Marketing','Marketing')} <b data-purpose="marketing"></b></p>
+   <p role="status">{t('Kayıtlı tercih','Saved choice','Gespeicherte Auswahl')}: {t('Analiz','Analytics','Analyse')} <b data-purpose="analytics"></b>, {t('Pazarlama','Marketing','Marketing')} <b data-purpose="marketing"></b></p>
    <button class="btn btn-secondary" type="button" data-settings>{ctx.t('consent.settings')}</button>
    <button class="btn btn-secondary" type="button" data-undo hidden>{t('Kaydedilmemiş değişiklikleri geri al','Undo unsaved changes','Ungespeicherte Änderungen zurücknehmen')}</button>
  </div>}

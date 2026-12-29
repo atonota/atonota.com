@@ -9,9 +9,9 @@ interface Props {
 const { ctx, head } = Astro.props;
 const locale = ctx.locale as keyof (typeof groups)[number]['title'];
 const copy = {
-  'tr-TR': { hint: 'Örnekleri görmek için bir sayı seçin.', areas: 'çalışma alanı' },
-  'en-GB': { hint: 'Choose a number to see examples.', areas: 'areas of work' },
-  'de-DE': { hint: 'Wählen Sie eine Zahl für Beispiele.', areas: 'Arbeitsbereiche' },
+  'tr-TR': { hint: 'Örnekleri görmek için bir sayı seçin.', areas: 'çalışma alanı', example: 'Örneğin' },
+  'en-GB': { hint: 'Choose a number to see examples.', areas: 'areas of work', example: 'For example:' },
+  'de-DE': { hint: 'Wählen Sie eine Zahl für Beispiele.', areas: 'Arbeitsbereiche', example: 'Zum Beispiel:' },
 }[locale];
 const total = groups.reduce((sum, group) => sum + group.items.length, 0);
 const links = ['group', 'ecosystem', 'sectors', 'capital'].filter(id => ctx.page(id));
@@ -79,7 +79,7 @@ const branches = groups.map((group, i) => ({
             <a class="more" href={`${ctx.page('product_vision')}#${group.id}`}>
               <span>{group.title[locale]}</span><Icon name="arrow" />
             </a>
-            <p>{ctx.number(group.items.length)} {copy.areas} · {group.items.slice(0, 2).map(item => item[locale]).join(' · ')}</p>
+            <p>{ctx.number(group.items.length)} {copy.areas}. {copy.example} {group.items.slice(0, 2).map(item => item[locale]).join(', ')}.</p>
           </div>
         ))}
       </figcaption>

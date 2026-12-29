@@ -40,7 +40,7 @@ const summaries = example?.frames.map(({action,cells}) => {
     const text = graphic && i === 2 ? '' : previewValue(value,i)
     return [example.labels[i]+' '+text]
   })
-  const prefix = [action,...changes].join(' · ')
+  const prefix = action + (changes.length ? ': ' + changes.join(', ') : '')
   return {prefix, message: graphic ? prefix + previewValue(cells[2],2) : prefix}
 }) ?? []
 ---
@@ -48,7 +48,7 @@ const summaries = example?.frames.map(({action,cells}) => {
   <section class="section" data-product-lab={slug} aria-labelledby="sample-title">
     <div class="wrap">
       <div class="lab-heading">
-        <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')} · {tr.title}</h2>
+        <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')}: {tr.title}</h2>
         <p>{t('Örnek veriler. Değişiklikler kaydedilmez.', 'Sample data. Changes are not saved.', 'Beispieldaten. Änderungen werden nicht gespeichert.')}</p>
       </div>
       <product-lab data-layout={example.layout} data-empty={empty} data-reset={resetMessage} data-short={shortSubject}>
@@ -66,7 +66,7 @@ const summaries = example?.frames.map(({action,cells}) => {
         </div>
         <div class="lab-preview">
           {(email || web) && <div class="lab-browser" aria-hidden="true">
-            <svg viewBox="0 0 300 94" fill="none" stroke="currentColor">
+            <svg viewBox="0 0 300 94" aria-hidden="true" fill="none" stroke="currentColor">
               <rect x="1" y="1" width="298" height="92" rx="8"/>
               <path d="M1 18H299M10 10h3m5 0h3m5 0h3M97 37h176M97 50h150M97 63h160M97 76h83"/>
               {email ? <g class="lab-symbol"><rect x="19" y="34" width="58" height="42" rx="4"/><path d="M19 36l29 23 29-23M19 76l22-22m36 22L55 54"/></g>
@@ -124,8 +124,8 @@ const summaries = example?.frames.map(({action,cells}) => {
                 </svg>
               )}
               {example.layout==='strip' && <div class="lab-strip" aria-hidden="true">{Array.from({length:Number(frame.cells[1])}, (_,i)=><span>
-                <svg viewBox="0 0 72 42" stroke="currentColor" fill="none"><rect x="1" y="1" width="70" height="40" rx="4"/><circle cx={15+i*12} cy="14" r="6"/><path d="M1 38l23-18 17 12 13-9 17 12"/></svg>
-                {i*3}–{i*3+3} s</span>)}</div>}
+                <svg viewBox="0 0 72 42" aria-hidden="true" stroke="currentColor" fill="none"><rect x="1" y="1" width="70" height="40" rx="4"/><circle cx={15+i*12} cy="14" r="6"/><path d="M1 38l23-18 17 12 13-9 17 12"/></svg>
+                {i*3} {t('ile','to','bis')} {i*3+3} s</span>)}</div>}
               <dl>
                 {example.labels.map((label,i)=>(
                   <div class="lab-item">
@@ -219,7 +219,7 @@ const summaries = example?.frames.map(({action,cells}) => {
       inputs.forEach(input=>input.addEventListener('input',()=>{
         const i = Number(input.dataset.cell)
         if (graphic) title = input.value
-        status.textContent = frames[selected].querySelectorAll('dt')[i].textContent+' · '+renderInput(input)
+        status.textContent = frames[selected].querySelectorAll('dt')[i].textContent+': '+renderInput(input)
       }))
     }
   }
