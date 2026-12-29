@@ -21,3 +21,29 @@ for (const path of live(['tr/urun-durumu', 'en-gb/product-status', 'de/produktst
     await expect(page.locator('[data-match]:visible').filter({ hasText: 'CRM' }).first()).toBeVisible();
   });
 }
+
+test('200 % text at 320 px: the draft notice keeps its words whole and the list marker stays at the first line', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await open(page, 'de/impressum');
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  const rows = await page.evaluate(() => {
+    const word = document.querySelector('.notice-title')!.firstChild as Text;
+    const range = document.createRange();
+    range.setStart(word, 0);
+    range.setEnd(word, 7);
+    const link = [...document.querySelectorAll('[aria-labelledby="sec-documents"] .prose li > a')].pop() as HTMLElement;
+    const item = link.parentElement!;
+    // A mark at the start of the item sits on the line of the marker.
+    const mark = document.createElement('span');
+    mark.textContent = 'x';
+    mark.style.cssText = 'display:inline-block;inline-size:0';
+    item.prepend(mark);
+    const text = document.createRange();
+    text.selectNodeContents(link);
+    const top = Math.abs(mark.getBoundingClientRect().top - text.getClientRects()[0].top);
+    mark.remove();
+    return { lines: new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size, top };
+  });
+  expect(rows.lines).toBe(1);
+  expect(rows.top).toBeLessThan(12);
+});
