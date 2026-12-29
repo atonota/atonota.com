@@ -509,3 +509,26 @@ test('high contrast: the outline of every link in the list "On this page" stays 
   }
   await context.close();
 });
+
+// The line begins with a link, and the press lands on the room left of it: that link is the next one to read.
+test('a press left of a line that begins with a link: Tab goes to that link', async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const back of [false, true]) {
+    await start(page, pathOf('pages', 'cookies', 'tr-TR'), false);
+    const at = await page.evaluate(() => {
+      const box = document.createElement('div');
+      box.style.cssText = 'padding:300px 80px 900px';
+      box.innerHTML = '<p><a id="one" href="#a">one</a></p><p><a id="first" href="#b"><span>two</span></a> and more words</p><p><a id="three" href="#c">three</a></p>';
+      document.getElementById('main')!.append(box);
+      const link = document.getElementById('first')!;
+      link.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const r = link.getBoundingClientRect();
+      return { x: r.left - 20, y: r.top + r.height / 2 };
+    });
+    await page.mouse.click(at.x, at.y);
+    await page.waitForFunction(() => performance.getEntriesByType('resource').some((r) => r.name.includes('reading-place')));
+    await page.waitForTimeout(100);
+    await page.keyboard.press(key(browserName, back));
+    await expect(page.locator(':focus')).toHaveAttribute('id', back ? 'one' : 'first');
+  }
+});

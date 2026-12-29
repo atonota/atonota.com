@@ -49,7 +49,10 @@ export function setupReadingPlace(first) {
       // element counts.
       const { anchorNode, anchorOffset } = getSelection() ?? {};
       exact = pressed.contains(anchorNode ?? null);
-      if (exact) from.setStart(anchorNode, anchorOffset);
+      // The first letter of a link stands for the place before that link: it is still to be read.
+      const link = anchorOffset === 0 && anchorNode?.parentElement?.closest('a[href]');
+      if (exact && link && link !== pressed && link.textContent?.startsWith(anchorNode.textContent)) from.setStartBefore(link);
+      else if (exact) from.setStart(anchorNode, anchorOffset);
       else from.setStart(pressed, 0);
       from.collapse(true);
       const { top, bottom } = from.getClientRects()[0] ?? pressed.getBoundingClientRect();
