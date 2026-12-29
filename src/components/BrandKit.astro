@@ -25,6 +25,7 @@ const kit = file('atonota-kit.zip');
 const guide = file('guide-' + lang + '.pdf');
 const profile = file('profile-' + lang + '.pdf');
 const updated = '2026-12-29';
+const kitIdLabel = lang === 'de' ? 'Paket-ID' : lang === 'en' ? 'Kit ID' : 'Paket kimliği';
 const date = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(updated));
 const colours = [
   [copy.ink, '#0F2620'], [copy.accent, '#1DB992'], [copy.ground, '#F5F7F6'],
@@ -37,7 +38,10 @@ const colours = [
       {assets.length > 0 && <a class="btn btn-primary" href="#logos">{copy.logo}<Icon name="arrow-down" /></a>}
       <button class="btn btn-secondary" type="button" hidden data-copy={copy.quote}>{copy.copyProfile}</button>
       {guide && <a class="more" href={guide.href}>{copy.guide} (PDF · {guide.size})</a>}
-      {kit && <a class="more" href="#package">{copy.contents} (ZIP · {kit.size})<Icon name="arrow-down" /></a>}
+      {kit && <div class="kit-links">
+        <a class="more" href="#package">{copy.contents}</a>
+        <a class="more" href={kit.href} download>{copy.kit} (ZIP · {kit.size})<Icon name="download" /></a>
+      </div>}
       <span role="status" data-copy-status></span>
       <p data-copy-fallback hidden>{copy.quote}</p>
     </div>
@@ -68,7 +72,9 @@ const colours = [
     </section>}
     {kit && <section id="package" class="stack package">
       <h2>{copy.packageTitle}</h2>
-      <p>{copy.languages}<br/>{copy.updated} · <time datetime={updated}>{date}{lang==='tr' && ' günü'}</time></p>
+      <p>{copy.languages}<br/>{copy.updated} · <time datetime={updated}>{date}{lang==='tr' && ' günü'}</time>
+        <br/>{kitIdLabel} · <code>{updated}</code>
+      </p>
       <ul>
         <li>{copy.logos} (SVG, PNG, PDF)</li>
         <li>{copy.guidance} (PDF, HTML)</li>
@@ -161,7 +167,8 @@ const colours = [
   .stack h2 {font-size:var(--fs-quote);margin-block-end:var(--sp-2);}
   .stack h3:not(:first-child) {margin-block-start:var(--sp-4);}
   .stack p {max-inline-size:var(--measure);}
-  .shortcuts,.copy-row {display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-3);}
+  .shortcuts,.copy-row,.kit-links {display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-3);}
+  .kit-links {min-width:0;gap:0 var(--sp-4);}
   .shortcuts {gap:var(--sp-3) var(--sp-5);}
   [data-copy-status]:empty {position:absolute;}
   [data-copy-status] {flex-basis:100%;color:var(--c-primary-ink);}
