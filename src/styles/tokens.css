@@ -122,6 +122,9 @@
 
   /* Interaction: visible size and real hit area are separate tokens. */
   --hit: 44px;
+  --menu-gutter-limit: 5vw;
+  --notice-padding: min(var(--sp-5), 8vw);
+  --notice-text-basis: 10rem;
   --control-h: 3rem;
   --focus-bar: 3px;
   --focus-outline: 2px; /* high contrast only */
