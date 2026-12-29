@@ -31,17 +31,29 @@ const chartValues = example?.frames.map(frame => {
   return amount(value.match(/[\d.,]+/)?.[0] ?? '0') || 0
 }) ?? []
 const chartMax = Math.max(1,...chartValues)
+const resetMessage = t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')
+const previewValue = (value:string,i:number) =>
+  email && i === 1 && value.length > 24 ? value.slice(0,23)+'…' : value || fallback(i)
+const summaries = example?.frames.map(({action,cells}) => {
+  const changes = cells.flatMap((value,i) => {
+    if (i !== cells.length - 1 && value === example.frames[0].cells[i]) return []
+    const text = graphic && i === 2 ? '' : previewValue(value,i)
+    return [example.labels[i]+' '+text]
+  })
+  const prefix = [action,...changes].join(' · ')
+  return {prefix, message: graphic ? prefix + previewValue(cells[2],2) : prefix}
+}) ?? []
 ---
 {example && (
   <section class="section" data-product-lab={slug} aria-labelledby="sample-title">
     <div class="wrap">
       <div class="lab-heading">
         <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')} · {tr.title}</h2>
-        <span>{editable
+        <p>{editable
           ? t('Örnek metni düzenleyin. Önizleme salt okunur. Değişiklikler kaydedilmez.', 'Edit the sample text. The preview is read-only. Changes are not saved.', 'Bearbeiten Sie den Beispieltext. Die Vorschau ist schreibgeschützt. Änderungen werden nicht gespeichert.')
-          : t('Örnek seçin. Kayıtlar salt okunur. Seçiminiz kaydedilmez.', 'Choose an example. Records are read-only. Your selection is not saved.', 'Wählen Sie ein Beispiel. Die Daten sind schreibgeschützt. Ihre Auswahl wird nicht gespeichert.')}</span>
+          : t('Örnek seçin. Kayıtlar salt okunur. Seçiminiz kaydedilmez.', 'Choose an example. Records are read-only. Your selection is not saved.', 'Wählen Sie ein Beispiel. Die Daten sind schreibgeschützt. Ihre Auswahl wird nicht gespeichert.')}</p>
       </div>
-      <product-lab data-layout={example.layout} data-empty={empty} data-reset={t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')} data-short={shortSubject}>
+      <product-lab data-layout={example.layout} data-empty={empty} data-reset={resetMessage} data-short={shortSubject}>
         <div class="lab-tools">
           <div class="lab-controls" role="group" aria-labelledby="sample-title">
             {example.frames.map((frame, i) => (
@@ -104,6 +116,7 @@ const chartMax = Math.max(1,...chartValues)
               </g>)}
             </svg>
           )}
+          <div class="lab-stack">
           {example.frames.map((frame,index)=>(
             <div class="lab-frame" hidden={index!==0} data-frame={index}>
               {example.layout==='drawing' && (
@@ -124,11 +137,11 @@ const chartMax = Math.max(1,...chartValues)
                         <rect x="8" y="12" width="84" height="76" stroke="currentColor" fill="none" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
                         <path d="M8 23V12H19M81 88H92V77" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/>
                       </svg>}
-                      <span data-value>{frame.cells[i] || fallback(i)}</span>
+                      <span data-value>{previewValue(frame.cells[i],i)}</span>
+                      {example.layout==='bars' && i===frame.cells.length-1 && (
+                        <meter min="0" max={Math.max(...example.frames.map(f=>amount(f.cells[i])))} value={amount(frame.cells[i])} aria-label={label} />
+                      )}
                     </dd>
-                    {example.layout==='bars' && i===frame.cells.length-1 && (
-                      <meter min="0" max={Math.max(...example.frames.map(f=>amount(f.cells[i])))} value={amount(frame.cells[i])} aria-label={label} />
-                    )}
                   </div>
                 ))}
               </dl>
@@ -136,7 +149,12 @@ const chartMax = Math.max(1,...chartValues)
               {email && <small data-cut hidden={frame.cells[1].length<=24}>{shortSubject}</small>}
             </div>
           ))}
-          <p role="status" aria-atomic="true">{example.frames[0].action} · {example.labels.at(-1)} {example.frames[0].cells.at(-1)}</p>
+          </div>
+          <div class="lab-stack">
+            {summaries.map(({prefix,message}) => <p aria-hidden="true" data-summary={graphic ? prefix : ''}>{message}</p>)}
+            <p aria-hidden="true">{resetMessage}</p>
+            <p role="status" aria-atomic="true">{summaries[0].message}</p>
+          </div>
         </div>
       </product-lab>
       <noscript>{t('Örneği değiştirmek için JavaScript’i açın.','Enable JavaScript to change the example.','Aktivieren Sie JavaScript, um das Beispiel zu ändern.')}</noscript>
@@ -153,6 +171,7 @@ const chartMax = Math.max(1,...chartValues)
       const range = this.querySelector<HTMLInputElement>('[type="range"]')
       const inputs = this.querySelectorAll<HTMLInputElement>('[data-cell]')
       const status = this.querySelector<HTMLElement>('[role="status"]')!
+      const summaries = this.querySelectorAll<HTMLElement>('[data-summary]')
       let selected = 0
       let title = inputs[0]?.value
       const graphic = this.dataset.layout === 'poster'
@@ -164,21 +183,17 @@ const chartMax = Math.max(1,...chartValues)
         const shorten = cut && i === 1 && value.length > 24
         if (cut && i === 1) cut.hidden = !shorten
         const display = shorten ? value.slice(0,23)+'…' : value || input.dataset.fallback!
-        cell.querySelector('[data-value]')!.textContent = display
+        if (graphic) {
+          frames.forEach((frame,index) => {
+            frame.querySelectorAll('[data-value]')[i].textContent = display
+            const summary = summaries[index]
+            summary.textContent = summary.dataset.summary + display
+          })
+        } else {
+          cell.querySelector('[data-value]')!.textContent = display
+        }
         return shorten ? this.dataset.short! : display
       }
-      const preview = this.querySelector<HTMLElement>('.lab-preview')!
-      const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover)')
-      preview.addEventListener('pointermove', event => {
-        if (!motion.matches) return
-        const rect = preview.getBoundingClientRect()
-        preview.style.setProperty('--shift-x', ((event.clientX - rect.left)/rect.width-.5)*8+'px')
-        preview.style.setProperty('--shift-y', ((event.clientY - rect.top)/rect.height-.5)*6+'px')
-      })
-      preview.addEventListener('pointerleave', () => {
-        preview.style.removeProperty('--shift-x')
-        preview.style.removeProperty('--shift-y')
-      })
 
       const show = (index: number, reset = false) => {
         selected = index
@@ -198,8 +213,7 @@ const chartMax = Math.max(1,...chartValues)
           if (graphic) title = input.value
           renderInput(input)
         })
-        const result = Array.from(frames[index].querySelectorAll('dt'), (dt,i)=>dt.textContent+' '+cells[i].textContent)
-        status.textContent = reset ? this.dataset.reset! : [action,...result.filter((_,i)=>cells[i].textContent!==frames[0].querySelectorAll('dd')[i].textContent || i===cells.length-1)].join(' · ')
+        status.textContent = reset ? this.dataset.reset! : summaries[index].textContent
       }
       choices.forEach((button,i)=>button.addEventListener('click',()=>show(i)))
       range?.addEventListener('input',()=>show(range.valueAsNumber))
@@ -218,8 +232,9 @@ const chartMax = Math.max(1,...chartValues)
   .lab-heading,.lab-controls,.lab-tools {display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
   .lab-heading {justify-content:space-between;margin-bottom:var(--sp-4)}
   .lab-heading h2 {margin:0;font-size:var(--fs-text)}
-  .lab-heading span,dt {color:var(--c-ink-2)}
-  product-lab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(var(--sp-4),3vw,var(--sp-6));align-items:center;color:var(--c-ink);padding-block:var(--sp-4)}
+  .lab-heading p {margin:0;font-size:var(--fs-body)}
+  .lab-heading p,dt {color:var(--c-ink-2)}
+  product-lab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(var(--sp-4),3vw,var(--sp-6));align-items:start;color:var(--c-ink);padding-block:var(--sp-4)}
   .lab-tools {align-content:center;flex-direction:column;align-items:stretch}
   .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
   .lab-tools button,.lab-tools input[type=text] {border:var(--line-w) solid var(--c-line);background:var(--c-bg);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm)}
@@ -229,15 +244,21 @@ const chartMax = Math.max(1,...chartValues)
   .lab-tools button:is(:hover,:active) {transform:none}
   .lab-tools button:active {background-color:color-mix(in srgb,var(--c-bg) 88%,var(--c-primary-ink))}
   .lab-tools button[aria-pressed=true]:active {background-color:color-mix(in srgb,var(--c-primary-ink) 88%,var(--c-ink))}
-  .lab-tools [aria-pressed=true] {--c-focus:currentColor;background:var(--c-primary-ink);color:var(--c-bg);font-weight:600}
-  .lab-tools [data-reset-example] {align-self:flex-start;border:0;text-decoration:underline;text-underline-offset:.2em;color:var(--c-primary-ink)}
+  .lab-tools [aria-pressed] {font-weight:var(--fw-medium)}
+  .lab-tools [aria-pressed=true] {--c-focus:currentColor;background:var(--c-primary-ink);color:var(--c-bg)}
+  .lab-tools [aria-pressed=true],.lab-tools [data-reset-example] {text-decoration:underline;text-decoration-thickness:var(--underline);text-underline-offset:var(--underline-offset)}
+  .lab-tools [data-reset-example] {align-self:flex-start;border:0;color:var(--c-primary-ink)}
   .lab-preview {min-width:0;background:var(--c-surface);border:var(--line-w) solid var(--c-line);border-radius:var(--r-lg);padding:clamp(var(--r-md),2.4vw,var(--sp-6));font-variant-numeric:tabular-nums}
   .lab-preview p {margin:var(--sp-4) 0 0;color:var(--c-ink-2);font-size:var(--fs-body)}
-  .lab-frame[hidden] {display:none}
+  /* Inactive examples still size the shared row at every viewport and text scale. */
+  .lab-stack {display:grid;grid-template-columns:minmax(0,1fr)}
+  .lab-stack > * {grid-area:1/1;min-width:0}
+  .lab-frame[hidden],.lab-stack p[aria-hidden=true] {visibility:hidden}
+  .lab-frame[hidden] {display:block !important}
   dl,dd {margin:0}
   dl {display:grid;gap:var(--sp-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
   .lab-item {min-width:0}
-  dd {font-size:var(--fs-text);font-weight:600;margin-top:var(--sp-1)}
+  dd {font-size:var(--fs-text);font-weight:var(--fw-strong);margin-top:var(--sp-1)}
   dt {font-size:var(--fs-body)}
   meter {width:100%;height:var(--sp-5)}
   [data-layout=board] .lab-item,[data-layout=stock] .lab-item,[data-layout=calendar] .lab-item,.lab-strip span {padding:var(--sp-4);background:var(--c-bg);border-radius:var(--r-sm)}
@@ -282,14 +303,6 @@ const chartMax = Math.max(1,...chartValues)
   [data-layout=poster] [data-frame="1"] .lab-item:last-child {padding-block:calc(var(--sp-6)*2)}
   [data-layout=poster] .lab-item svg {position:absolute;inset:0;width:100%;height:100%;color:var(--c-primary-ink);pointer-events:none}
   @media (prefers-reduced-motion:no-preference) {
-    .lab-diagram,.lab-browser svg,.lab-frame>svg,.lab-strip svg {transform:translate(var(--shift-x,0),var(--shift-y,0));transition:transform var(--dur) var(--ease)}
-    .lab-lines {transform:translate(calc(-1 * var(--shift-x,0)),calc(-1 * var(--shift-y,0)));transition:transform var(--dur-slow) var(--ease)}
     .lab-mark {transition:opacity var(--dur) var(--ease),stroke-width var(--dur) var(--ease)}
-    .lab-frame:not([hidden]) {animation:lab-enter var(--dur) var(--ease)}
-    .lab-frame:not([hidden]) .lab-strip span {animation:lab-enter var(--dur-slow) var(--ease) backwards}
-    .lab-strip span:nth-child(even) {animation-delay:var(--dur-fast)}
-    .lab-tools:focus-within + .lab-preview .lab-symbol {transform:translateY(-2px)}
-    .lab-symbol {transition:transform var(--dur) var(--ease)}
-    @keyframes lab-enter {from{opacity:.55;transform:translateY(var(--sp-1))}to{opacity:1;transform:translateY(0)}}
   }
 </style>

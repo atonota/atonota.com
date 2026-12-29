@@ -59,16 +59,16 @@ const topics = sectors ? [t('Takvim','Calendar','Kalender'),t('Belge','Document'
   </div>
 </section>
 <style>
-  form, ul {display:grid; gap:var(--sp-4); margin-block-start:var(--sp-4);}
-  ul {grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--col-min)),1fr)); list-style:none;}
+  form, ul {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-4); margin-block-start:var(--sp-4); overflow-wrap:anywhere;}
+  ul {grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--col-min)),1fr)); list-style:none;}
   li {padding-block:var(--sp-3); border-block-start:var(--line-w) solid var(--c-line-strong);}
   span {display:flex; align-items:center; gap:var(--sp-3); color:var(--c-ink-2);}
   svg {width:var(--sp-6); flex:none; color:var(--c-primary-ink);}
   fieldset {border:0; margin:0; padding:0; min-width:0;}
   legend {font-weight:var(--fw-strong);}
   .filters {display:flex; gap:var(--sp-2); flex-wrap:wrap; margin-block-start:var(--sp-2);}
-  .choice {background:var(--c-surface);}
-  .choice:has(:checked) {background:var(--c-primary-soft); font-weight:var(--fw-strong);}
+  .choice {background:var(--c-surface); font-weight:var(--fw-medium); min-inline-size:0; max-inline-size:100%;}
+  .choice:has(:checked) {background:var(--c-primary-soft);}
   .choice input:checked {border-color:var(--c-primary-ink); background-image:radial-gradient(circle,var(--c-primary-ink) 0 42%,transparent 46%);}
   input[type=search] {display:block; width:100%; max-width:var(--measure); font:inherit; min-height:var(--hit); background:var(--c-field); color:var(--c-ink); padding:var(--sp-2); border:var(--line-w) solid var(--c-field-border); border-radius:var(--r-sm);}
 </style>

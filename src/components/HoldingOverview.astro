@@ -75,7 +75,7 @@ const branches = groups.map((group, i) => ({
           <p hidden data-hint>{copy.hint}</p>
         </div>
         {groups.map(group => (
-          <div data-detail hidden>
+          <div data-detail inert>
             <a class="more" href={`${ctx.page('product_vision')}#${group.id}`}>
               <span>{group.title[locale]}</span><Icon name="arrow" />
             </a>
@@ -96,11 +96,11 @@ const branches = groups.map((group, i) => ({
     const summary = figure.querySelector<HTMLElement>('[data-total]')!;
     figure.querySelector<HTMLElement>('[data-hint]')!.hidden = false;
     function select(index: number) {
-      summary.hidden = index !== -1;
+      summary.inert = index !== -1;
       number.textContent = buttons[index]?.dataset.count ?? total;
       buttons.forEach((button, i) => {
         button.setAttribute('aria-pressed', String(i === index));
-        details[i].hidden = i !== index;
+        details[i].inert = i !== index;
         branches[i].classList.toggle('selected', i === index);
         branches[i].classList.toggle('muted', index !== -1 && i !== index);
       });
@@ -158,7 +158,7 @@ const branches = groups.map((group, i) => ({
     border: none;
     cursor: pointer;
     isolation: isolate;
-    font-weight: var(--fw-medium);
+    font-weight: var(--fw-strong);
     transition: color var(--dur-fast) var(--ease);
   }
   button::before {
@@ -169,12 +169,11 @@ const branches = groups.map((group, i) => ({
     border: var(--line-w) solid var(--c-primary-ink);
     border-radius: var(--r-pill);
     z-index: -1;
-    transition: background-color var(--dur-fast) var(--ease), transform var(--dur) var(--ease);
+    transition: background-color var(--dur-fast) var(--ease);
   }
-  button:hover::before { background: var(--c-primary-soft); transform: scale(1.1); }
-  button[aria-pressed="true"] { color: var(--c-surface); font-weight: var(--fw-strong); }
-  button[aria-pressed="true"]::before { background: var(--c-primary-ink); transform: scale(1.08); }
-  button:is(:active, :focus-visible)::before { transform: scale(.94); }
+  button:hover::before { background: var(--c-primary-soft); }
+  button[aria-pressed="true"] { color: var(--c-surface); }
+  button[aria-pressed="true"]::before { background: var(--c-primary-ink); }
   .branch { transition: opacity var(--dur) var(--ease); }
   .branch.muted { opacity: .25; }
   .tip {
@@ -186,7 +185,6 @@ const branches = groups.map((group, i) => ({
   .selected path { opacity: 1; }
   @media (prefers-reduced-motion: reduce) {
     .branch, .tip, button::before { transition: none; }
-    button:is(:hover, :active, [aria-pressed])::before { transform: none; }
   }
   strong {
     position: absolute;
@@ -201,8 +199,11 @@ const branches = groups.map((group, i) => ({
     margin-top: var(--sp-3);
     color: var(--c-ink-2);
     overflow-wrap: anywhere;
-    min-height: 5lh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
+  figcaption > div { grid-area: 1 / 1; }
+  figcaption > [inert] { visibility: hidden; }
   figcaption .more { justify-content: center; }
   figcaption .more span { min-width: 0; }
   [data-hint] { margin-block-start: var(--sp-2); color: var(--c-primary-ink); }
