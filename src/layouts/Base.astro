@@ -125,7 +125,7 @@ const theme = {
         let pressed;
         let loading;
         const load = (e) => {
-          pressed = e.type === 'mousedown' ? e.target : null;
+          pressed = e.type === 'mousedown' ? e : null;
           loading ??= import(readingPlace).then((m) => {
             removeEventListener('mousedown', load, true);
             removeEventListener('keydown', load, true);

@@ -244,7 +244,10 @@ test.describe('theme button', () => {
         look();
       });
       await open(page, 'de');
+      // On a busy machine WebKit draws the first frame late: wait for the first name, then watch on.
+      await expect.poll(() => page.evaluate(() => (window as any).seen.length)).toBeGreaterThan(0);
       await page.waitForTimeout(200);
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       expect(await page.evaluate(() => (window as any).seen)).toEqual([NAMES[scheme === 'light' ? 'dark' : 'light']]);
     });
   }

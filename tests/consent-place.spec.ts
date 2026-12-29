@@ -30,6 +30,9 @@ for (const [width, height] of [[320, 640], [640, 320], [768, 1024], [1280, 800]]
           if (by === 'pointer') await action(page, way).click();
           else {
             await action(page, way).focus();
+            // WebKit scrolls to a focused button a moment later. A decision in the same moment would
+            // send that scroll to the main content; no visitor presses Tab and Enter that fast.
+            await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done, 60))));
             await page.keyboard.press('Enter');
           }
           await expect(page.locator('#consent')).toBeHidden();
