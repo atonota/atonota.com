@@ -34,7 +34,7 @@ const synonyms=[
  <form class="form">
    <div class="field">
      <label for="lab-query">{sitemap?t('Başlık veya konu','Title or topic','Titel oder Thema'):t('Ürün adı veya ihtiyaç','Product or need','Produkt oder Bedarf')}</label>
-     <input type="search" id="lab-query" autocomplete="off" placeholder={sitemap?t('Örnek: iş','Try jobs','Beispiel Jobs'):'CRM, '+words.split(' ').slice(0,2).join(' ')}/>
+     <input type="search" id="lab-query" autocomplete="off" placeholder={sitemap?t('Örnek: iş','Try jobs','Beispiel Jobs'):words.split(' ').slice(0,2).join(' ')}/>
    </div>
    {!sitemap && <fieldset class="chips">
      <legend class="chips-legend">{t('Aşama','Stage','Phase')}</legend>
@@ -177,12 +177,12 @@ const synonyms=[
  .comparison article {flex:1 1 var(--lab-comparison-min);}
  .matches li,.comparison article {min-width:0;background:var(--c-surface);padding:var(--sp-4);border-radius:var(--r-md);}
  .matches li > span {display:block;color:var(--c-ink-2);}
- .matches a {min-width:var(--hit);overflow-wrap:anywhere;}
+ .matches a {min-width:var(--hit);overflow-wrap:break-word;}
  details:not([open]) > fieldset {display:none;}
  .matches :is(button,a) {max-width:100%;text-align:start;white-space:normal;}
  .matches button[aria-pressed="true"],.chip-option:has(input:checked) {background:var(--c-inverse);color:var(--c-on-inverse);--c-focus:var(--c-inverse-focus);}
  .matches button[aria-pressed="false"] [aria-hidden] {visibility:hidden;}
- .matches button[aria-pressed] {display:grid;grid-template-columns:var(--sp-4) minmax(0,1fr);width:100%;padding:var(--sp-3);overflow-wrap:anywhere;}
+ .matches button[aria-pressed] {display:grid;grid-template-columns:var(--sp-4) minmax(0,1fr);width:100%;padding:var(--sp-3);overflow-wrap:break-word;}
  .matches button [aria-hidden] {text-align:center;line-height:var(--lh-check);font-size:var(--fs-body);}
  [data-more],.comparison button {background:transparent;border:0;padding:0;cursor:pointer;}
  .actions {align-items:center;}

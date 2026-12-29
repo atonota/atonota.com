@@ -12,9 +12,10 @@ const data = makeLab(path,ctx,record,t);
 const copy = t('Kopyala','Copy','Kopieren');
 const reset = t('Başa dön','Start over','Neu beginnen');
 const brand = path==='basin-ve-marka';
-const assets = brand ? ['svg','png'].map(ext=>{
+// The drawing scales freely: its size keeps the 138 to 32 shape of its view box.
+const assets = brand ? [['svg',1104,256],['png',1920,445]].map(([ext,width,height])=>{
   const href = '/brand/atonota.'+ext;
-  return {href,ext:ext.toUpperCase(),size:ctx.number(Math.ceil(statSync('public'+href).size/1024))+' KB'};
+  return {href,width,height,ext:String(ext).toUpperCase(),size:ctx.number(Math.ceil(statSync('public'+href).size/1024))+' KB'};
 }):[];
 const cookies = path==='yasal/cerezler';
 const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
@@ -82,8 +83,8 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
        <legend class="chips-legend">{t('Zemin','Background','Hintergrund')}</legend>
        {[t('Açık','Light','Hell'),t('Koyu','Dark','Dunkel')].map((label,i)=><label class="chip-option"><input type="radio" name="lab-bg" value={i} checked={!i}/>{label}</label>)}
      </fieldset>
-     {assets.map(({href,ext,size},i)=><details name="lab-asset" open={!i}><summary>{ext} ({size})</summary>
-       <figure><img alt={site.productName} src={href} loading="lazy"/></figure>
+     {assets.map(({href,width,height,ext,size},i)=><details name="lab-asset" open={!i}><summary>{ext} ({size})</summary>
+       <figure><img alt={site.productName} src={href} width={width} height={height} loading="lazy" decoding="async"/></figure>
      </details>)}
    </div>
    <div><h2>{ctx.tr(record).texts.content.title}</h2><p>{ctx.tr(record).texts.content.quote}</p><button class="btn btn-secondary" type="button" hidden data-copy={ctx.tr(record).texts.content.quote}>{t('Tanıtımı kopyala','Copy introduction','Kurzprofil kopieren')}</button></div>
@@ -191,7 +192,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
   });
 </script>
 <style>
-  .company {overflow-wrap:anywhere;}
+  .company {overflow-wrap:break-word;}
   .company [data-reset] {background:transparent;}
   .visual-result {min-width:0;}
   :global(html.js) #lab-result,.alternatives {display:grid;grid-template-columns:minmax(0,1fr);}
@@ -208,7 +209,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
   .pickers {container-type:inline-size;min-inline-size:0;}
   .options {display:flex;flex-wrap:wrap;gap:var(--sp-3);}
   .destinations {display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;padding:0;}
-  .destinations li,.destination-label {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;}
+  .destinations li,.destination-label {min-width:0;max-width:100%;overflow-wrap:break-word;white-space:normal;}
   .destinations a {min-width:var(--hit);}
   .pick {
     flex:1 1 var(--lab-choice-min);
@@ -223,7 +224,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
     background:var(--c-surface-2);
     color:var(--c-ink);
     font-weight:var(--fw-strong);
-    overflow-wrap:anywhere;
+    overflow-wrap:break-word;
     transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
   }
   .pick-check {text-align:center;line-height:var(--lh-check);font-size:var(--fs-body);}

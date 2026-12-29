@@ -45,7 +45,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
         )}
       </div>
     </>}
-    {record.id.startsWith('industry_') && <p>{tr.texts.example.title} ({productStatus.texts.content.planned})</p>}
+    {record.id.startsWith('industry_') && <p>{tr.texts.example.title}. {{ tr: 'Ürün planlanıyor.', de: 'Das Produkt ist geplant.' }[lang as string] ?? 'The product is planned.'}</p>}
     {(record.id.startsWith('industry_') || record.id === 'product_vision' || record.id === 'portfolio') &&
       <a class="more" href={ctx.page('product_status')}>{record.id === 'product_vision' ? tr.texts.index.portfolio : productStatus.title}</a>}
   </PageHead>

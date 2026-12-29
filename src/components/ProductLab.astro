@@ -38,9 +38,10 @@ const summaries = example?.frames.map(({action,cells}) => {
   const changes = cells.flatMap((value,i) => {
     if (i !== cells.length - 1 && value === example.frames[0].cells[i]) return []
     const text = graphic && i === 2 ? '' : previewValue(value,i)
-    return [example.labels[i]+' '+text]
+    return [example.labels[i]+': '+text]
   })
-  const prefix = action + (changes.length ? ': ' + changes.join(', ') : '')
+  // One sentence for each value: values hold commas of their own. The poster's title is added behind its label.
+  const prefix = [action,...changes].map(part => /[.!?…:]\s*$/.test(part) ? part : part+'.').join(' ')
   return {prefix, message: graphic ? prefix + previewValue(cells[2],2) : prefix}
 }) ?? []
 ---
@@ -125,23 +126,25 @@ const summaries = example?.frames.map(({action,cells}) => {
               )}
               {example.layout==='strip' && <div class="lab-strip" aria-hidden="true">{Array.from({length:Number(frame.cells[1])}, (_,i)=><span>
                 <svg viewBox="0 0 72 42" aria-hidden="true" stroke="currentColor" fill="none"><rect x="1" y="1" width="70" height="40" rx="4"/><circle cx={15+i*12} cy="14" r="6"/><path d="M1 38l23-18 17 12 13-9 17 12"/></svg>
-                {i*3} {t('ile','to','bis')} {i*3+3} s</span>)}</div>}
+                {t(`${i*3} ile ${i*3+3} saniye arası`,`${i*3} to ${i*3+3} s`,`${i*3} bis ${i*3+3} s`)}</span>)}</div>}
               <dl>
-                {example.labels.map((label,i)=>(
-                  <div class="lab-item">
+                {example.labels.map((label,i)=>{
+                  // A page address such as "/luma" is code, not two joined words.
+                  const Value = frame.cells[i].startsWith('/') ? 'code' : 'span'
+                  return <div class="lab-item">
                     <dt>{label}</dt>
                     <dd data-original={frame.cells[i]}>
                       {graphic && i===2 && <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                         <rect x="8" y="12" width="84" height="76" stroke="currentColor" fill="none" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
                         <path d="M8 23V12H19M81 88H92V77" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/>
                       </svg>}
-                      <span data-value>{previewValue(frame.cells[i],i)}</span>
+                      <Value data-value>{previewValue(frame.cells[i],i)}</Value>
                       {example.layout==='bars' && i===frame.cells.length-1 && (
                         <meter min="0" max={Math.max(...example.frames.map(f=>amount(f.cells[i])))} value={amount(frame.cells[i])} aria-label={label} />
                       )}
                     </dd>
                   </div>
-                ))}
+                })}
               </dl>
               {graphic && <small>{t('Kesikli çizgi başlığın güvenli alanını gösterir.','The dashed line shows the safe area for the title.','Die gestrichelte Linie zeigt den sicheren Titelbereich.')}</small>}
               {email && <small data-cut hidden={frame.cells[1].length<=24}>{shortSubject}</small>}

@@ -36,7 +36,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
     case 'construction':
       return calc('Pencere genişliği/Yatay profil × 2/Dikey profil × 2/Toplam kesim/Etkilenen iş paketi/Açık saha sorusu|Window width/Horizontal × 2/Vertical × 2/Total cut length/Affected work package/Open site question|Fensterbreite/Querprofil × 2/Längsprofil × 2/Zuschnitt gesamt/Betroffenes Arbeitspaket/Offene Baustellenfrage', [90,120,150],
         n => [n+' cm', n+' cm', n+' cm', '140 cm', (n+140)*2+' cm',
-          n === 90 ? '—' : 'P-04: Doğrama kesimi|P-04: Frame cutting|P-04: Rahmenzuschnitt',
+          n === 90 ? '—' : 'P-04 (doğrama kesimi)|P-04 (frame cutting)|P-04 (Rahmenzuschnitt)',
           n === 90 ? '—' : `Açıklık ${n} cm için uygun mu?|Does the opening fit ${n} cm?|Passt die Öffnung für ${n} cm?`], 'drawing')
     case 'digital-advertising':
       return calc('Kanal/Bütçe/Başvuru/Başvuru maliyeti|Channel/Budget/Leads/Cost per lead|Kanal/Budget/Anfragen/Kosten pro Anfrage', [20,30,12],
@@ -69,8 +69,8 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Takip görüşmesine taşı|Move to follow-up|Zum Folgegespräch verschieben','Takip görüşmesi|Follow-up|Folgegespräch','Ada','12.06','15.06'))
     case 'sales-intelligence':
       return demo('rank','Ölçüt/1/2/3|Metric/1/2/3|Kriterium/1/2/3',
-        row('Son temas|Last contact|Letzter Kontakt','Tarih|Date|Datum','Ada: 15.07','Ekin: 12.07','Can: 10.07'),
-        row('Yanıt oranı|Reply rate|Antwortquote','%','Can: 80%','Ada: 60%','Ekin: 15%'))
+        row('Son temas|Last contact|Letzter Kontakt','Tarih|Date|Datum','Ada (15.07)','Ekin (12.07)','Can (10.07)'),
+        row('Yanıt oranı|Reply rate|Antwortquote','%','Can (80%)','Ada (60%)','Ekin (15%)'))
     case 'sales-engagement':
       return demo('flow','Ada/İkinci e-posta/Görev|Ada/Second email/Task|Ada/Zweite E-Mail/Aufgabe',
         row(start,waiting,'14.06','Yanıt bekle|Wait for reply|Antwort abwarten'),
@@ -122,14 +122,14 @@ export function productExample(slug: string, lang: string): Example | undefined 
         n=>[n===0?start:'F-21, '+euro(n),euro(600),euro(n),euro(n?600-n:0),euro(n?0:600)])
     case 'expenses':
       return demo('receipt','Taksi/Fiş/İnceleme|Taxi/Receipt/Review|Taxi/Beleg/Prüfung',
-        row(start,euro(32),'—',waiting),row('Fiş ekle|Attach receipt|Beleg hinzufügen',euro(32),'T-165: '+euro(32),ready))
+        row(start,euro(32),'—',waiting),row('Fiş ekle|Attach receipt|Beleg hinzufügen',euro(32),'T-165 ('+euro(32)+')',ready))
     case 'subscription-revenue':
       return calc('Paket/Aylık/Yıllık|Plan/Monthly/Annual|Tarif/Monat/Jahr',[20,45,75],
         n=>[n===20?'Solo':n===45?'Plus':'Pro',n===20?'Solo':n===45?'Plus':'Pro',euro(n),euro(n*12)])
     case 'payment-gateways':
       return demo('flow','TX-91/Yanıt/Tahsilat|TX-91/Response/Charge|TX-91/Antwort/Abbuchung',
         row(start,waiting,'—',euro(0)),row('Gecikmiş yanıt|Delayed response|Späte Antwort',approved,'1',euro(45)),
-        row('Yinelenen yanıt|Duplicate response|Doppelte Antwort',approved,'2, '+t('Atlandı|Skipped|Ignoriert'),euro(45)))
+        row('Yinelenen yanıt|Duplicate response|Doppelte Antwort',approved,'2 (atlandı)|2 (skipped)|2 (ignoriert)',euro(45)))
     case 'sales-tax':
       return demo('receipt','Belge/Ülke/Durum|Document/Country/Status|Beleg/Land/Status',
         row(start,'S-82','—',waiting),row('Ülke ekle|Add country|Land ergänzen','S-82','TR',ready))
@@ -171,7 +171,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row(start,'#17','—','8'),row('Öneriye bağla|Link to idea|Mit Idee verknüpfen','#17','Koyu tema|Dark mode|Dunkler Modus','9'))
     case 'collaboration':
       return demo('board','Karar/Görev/Sorumlu|Decision/Task/Owner|Beschluss/Aufgabe/Zuständig',
-        row(start,'Pilot','—','—'),row('Görev oluştur|Create task|Aufgabe erstellen','Pilot','Katılımcıları çağır|Invite participants|Teilnehmer einladen','Can: 12.06'))
+        row(start,'Pilot','—','—'),row('Görev oluştur|Create task|Aufgabe erstellen','Pilot','Katılımcıları çağır|Invite participants|Teilnehmer einladen','Can (12.06)'))
     case 'webinars':
       return demo('calendar','Soru/Gündem/Saat|Question/Agenda/Time|Frage/Programm/Uhrzeit',
         row(start,'#17','Sunum|Talk|Vortrag','11:20'),row('Kapanışa taşı|Move to closing|Zum Abschluss verschieben','#17','Kapanış|Closing|Abschluss','11:45'))
@@ -214,7 +214,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Web','Web','atlas.webp','1280 × 720'),row('Baskı|Print|Druck','A4','atlas.pdf','210 × 297 mm'))
     case 'business-intelligence':
       return demo('bars','Ay/Şube/Satış|Month/Branch/Sales|Monat/Filiale/Umsatz',
-        row('01, A','01','A',euro(1200)),row('01, B','01','B',euro(900)),row('02, A','02','A',euro(1700)),row('02, B','02','B',euro(1350)))
+        row('Ocak, A şubesi|January, branch A|Januar, Filiale A','01','A',euro(1200)),row('Ocak, B şubesi|January, branch B|Januar, Filiale B','01','B',euro(900)),row('Şubat, A şubesi|February, branch A|Februar, Filiale A','02','A',euro(1700)),row('Şubat, B şubesi|February, branch B|Februar, Filiale B','02','B',euro(1350)))
     case 'product-analytics':
       return calc('Giriş/Çıkış/Kayıp|Started/Finished/Drop-off|Beginn/Abschluss/Abbruch',[100,80,40],
         n=>[n===100?'Ürün|Product|Produkt':n===80?'Sepet|Cart|Warenkorb':'Ödeme|Checkout|Kasse',String(n),String(n===100?80:n===80?40:32),n===80?'50%':'20%'],'bars')

@@ -123,12 +123,9 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
     const text = await page.evaluate(() => {
       const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
       main.querySelectorAll('code, pre, a, script, style, [lang]:not([lang="tr-TR"])').forEach((n) => n.remove());
-      // A label and its value are two texts on the screen, not one word.
-      main.querySelectorAll('dt, dd').forEach((n) => n.append(' '));
       return main.textContent || '';
     });
-    // A page address such as "/luma" stands alone: a space before it and none behind the slash.
-    const cleaned = text.replace(/\b[A-Z]{2,}\/[A-Z]{2,}\b/g, '').replace(/(^|\s)\/[a-z][a-z0-9-]*(?=\s|$)/g, '$1');
+    const cleaned = text.replace(/\b[A-Z]{2,}\/[A-Z]{2,}\b/g, '');
     if (cleaned.includes('·')) problems.push(`/${path}: middle dot`);
     if (cleaned.includes('→')) problems.push(`/${path}: arrow`);
     const slash = cleaned.match(/\p{L}\s*\/\s*\p{L}/u);

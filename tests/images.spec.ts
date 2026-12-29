@@ -90,18 +90,19 @@ test('leadership cards and quotes show portraits; the decorative ones are hidden
 // Every meaningful photo (not decorative) has alt text in the page language.
 test('meaningful photos carry alt text that differs per language', async ({ page }) => {
   const alts: Record<string, string[]> = {};
-  for (const path of ['de/ueber-uns', 'en-gb/about', 'tr/hakkimizda']) {
+  for (const path of ['de', 'en-gb', 'tr']) {
     await open(page, path);
     alts[path] = await page.locator('main img:not([alt=""])').evaluateAll((els) => els.map((e) => e.getAttribute('alt') ?? ''));
     expect(alts[path].length, path).toBeGreaterThan(0);
     for (const alt of alts[path]) expect(alt.trim().length, `${path}: "${alt}"`).toBeGreaterThan(10);
   }
-  expect(alts['de/ueber-uns'][0]).not.toBe(alts['en-gb/about'][0]);
-  expect(alts['en-gb/about'][0]).not.toBe(alts['tr/hakkimizda'][0]);
+  expect(alts['de'][0]).not.toBe(alts['en-gb'][0]);
+  expect(alts['en-gb'][0]).not.toBe(alts['tr'][0]);
 });
 
 // The head photo keeps its space before it loads (no layout shift) and fits the column at 320 px.
-const SAMPLE = live(['de', 'de/portfolio', 'en-gb/about', 'tr/haberler', 'de/presse/atonota-beteiligt-sich-an-idp-pass', 'en-gb/investor-relations/reports/annual-report-2025', 'en-gb/portfolio/idp-pass', 'tr/iletisim']);
+// The home, updates and founder guide pages keep a head photo; company and portfolio pages are designed without one.
+const SAMPLE = live(['de', 'en-gb', 'tr', 'tr/gelismeler', 'en-gb/updates', 'de/gruenderleitfaeden', 'en-gb/founder-guides/pilot-project', 'tr/kurucu-rehberleri/bilgi-dosyasi']);
 for (const width of [320, 1366]) {
   test(`head photos at ${width}: sized boxes, inside the page, meaningful alt text`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

@@ -558,8 +558,9 @@ html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:f
 }
 
 .prose a.more[href^="mailto:"] {
+  min-inline-size: 0;
   max-inline-size: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   -webkit-hyphens: none;
   hyphens: none;
 }
