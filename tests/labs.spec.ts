@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { test, expect } from '@playwright/test';
 import { open } from './helpers';
 
@@ -28,13 +29,21 @@ test('homepage paths',async ({page})=>{
   await expect(page.locator('[data-company-lab]')).toBeVisible();
 });
 test('public design plan and downloadable edition',async ({page})=>{
+  const plan=await page.request.get('plan/index.html');
   await page.goto('plan/index.html');
   await expect(page.locator('#list a')).toHaveCount(118);
   await page.locator('#query').fill('CRM');
   await expect(page.locator('#list a').filter({hasText:/CRM/i}).first()).toContainText(/CRM/i);
   const pdf=await page.request.get('plan/atonota.pdf');
   expect(pdf.ok()).toBeTruthy();
-  expect((await pdf.body()).subarray(0,4).toString()).toBe('%PDF');
+  const file=(await pdf.body()).toString('latin1');
+  expect(file.slice(0,4)).toBe('%PDF');
+  // Built by scripts/plan-pdf.mjs, which refuses joining marks in the texts. One page for each plan.
+  expect(file.match(/\/Type\s*\/Page\b/g)).toHaveLength(118);
+  // The page has changed since? Build the PDF again: node scripts/plan-pdf.mjs
+  expect(file.match(/% plan ([0-9a-f]{64})/)?.[1]).toBe(createHash('sha256').update(await plan.body()).digest('hex'));
+  const title=file.match(/\/Title\s*<FEFF([0-9A-F]+)>/)?.[1]??'';
+  expect(String.fromCharCode(...(title.match(/.{4}/g)??[]).map(code=>parseInt(code,16)))).toBe('AtonotA sayfa bileşenleri planı');
 });
 
 import { productExample } from '../src/components/ProductLabExamples';

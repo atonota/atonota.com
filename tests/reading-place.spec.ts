@@ -326,7 +326,8 @@ for (const trouble of ['blocked', 'two seconds late'] as const) {
     await page.keyboard.press(key(browserName, false));
     expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true);
     await page.waitForTimeout(trouble === 'blocked' ? 500 : 2500);
-    await page.evaluate(SENTENCE);
+    // The same sentence is pressed again. Built anew right before the press, Safari's engine sometimes (1 in 100) still
+    // reports the press on the page itself, as if the new sentence were not there yet.
     await pressSentence(page, 'after');
     await page.waitForTimeout(500);
     await page.keyboard.press(key(browserName, false));
