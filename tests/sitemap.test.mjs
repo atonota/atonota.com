@@ -59,10 +59,12 @@ test('no content, interface text or rule document forbids AI training', () => {
   const hits = files.filter((f) => FORBIDS_TRAINING.test(readFileSync(f, 'utf8')));
   assert.deepEqual(hits, []);
   // The permission covers only what the company owns. Third-party photographs keep their own licence.
-  const THIRD_PARTY = { 'de-DE': /Fotografien Dritter, etwa von Unsplash, behalten ihre eigene Lizenz/, 'en-GB': /Third-party photographs, such as those from Unsplash, keep their own licence/, 'tr-TR': /Başkalarına ait fotoğraflar kendi lisanslarıyla kullanılır/ };
-  for (const id of ['terms', 'impressum']) {
-    const page = parse(readFileSync(`src/content/pages/${id}.yaml`, 'utf8'));
-    for (const [l, re] of Object.entries(THIRD_PARTY)) assert.match(JSON.stringify(page.translations[l].texts), re, `${id} ${l}`);
+  const THIRD_PARTY = { 'de-DE': /Fotografien Dritter behalten ihre eigene Lizenz/, 'en-GB': /Third-party photographs keep their own licence/, 'tr-TR': /Başkalarına ait fotoğraflar kendi lisanslarıyla kullanılır/ };
+  const terms = parse(readFileSync('src/content/pages/terms.yaml', 'utf8'));
+  const notice = parse(readFileSync('src/content/pages/impressum.yaml', 'utf8'));
+  for (const [locale, rights] of Object.entries(THIRD_PARTY)) {
+    assert.match(JSON.stringify(terms.translations[locale].texts), rights, locale);
+    assert.doesNotMatch(JSON.stringify(notice.translations[locale]), /Unsplash|humans\.txt|ai\.txt|GitHub/i, locale);
   }
   for (const l of ['de-DE', 'en-GB', 'tr-TR']) {
     const footer = JSON.parse(readFileSync(`src/i18n/${l}.json`, 'utf8')).footer;

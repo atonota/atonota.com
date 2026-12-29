@@ -268,7 +268,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
 
 {
   companyContact && (
-    <PhotoBand ctx={ctx} headingId="company-cta" title={ctx.t('portfolio.ctaTitle', { name: tr.title })} text={ctx.t('portfolio.ctaText')} button={ctx.t('portfolio.ctaButton')} href={companyContact} photo={bandPhoto} where={`${collection}/${record.id}`} />
+    <PhotoBand ctx={ctx} headingId="company-cta" title={ctx.t('portfolio.ctaTitle', { name: tr.title })} text={ctx.t('portfolio.ctaText')} button={ctx.t('portfolio.ctaButton')} href={companyContact} where={`${collection}/${record.id}`} />
   )
 }
 

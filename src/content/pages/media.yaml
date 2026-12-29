@@ -5,7 +5,7 @@ translations:
   tr-TR:
     status: published
     title: "Basın ve marka"
-    summary: "Haberlerinizde kullanabileceğiniz şirket tanıtımını ve {{holding}} logosunu burada bulabilirsiniz. Örneğin bir ürün haberinin sonunda kısa tanıtıma yer verebilirsiniz. Baskıda boyutu değişse de net kalan SVG dosyasını, sunumlarda PNG dosyasını kullanabilirsiniz."
+    summary: "{{holding}} tanıtımını kopyalayabilir ve logoyu indirebilirsiniz. Yayınınızda kullanmadan önce izin kapsamını basın iletişiminden teyit edin."
     texts:
       content:
         title: "Kısa şirket tanıtımı"
@@ -18,7 +18,7 @@ translations:
   en-GB:
     status: published
     title: "Press and brand"
-    summary: "Find a company description for publication and download the {{holding}} logo."
+    summary: "Copy the {{holding}} profile and download the logo. Confirm permitted uses with our press contact before publication."
     texts:
       content:
         title: "About {{holding}}"
@@ -31,7 +31,7 @@ translations:
   de-DE:
     status: published
     title: "Presse und Marke"
-    summary: "Hier finden Sie einen Kurztext für Ihre Berichterstattung und das Logo von {{holding}} zum Herunterladen."
+    summary: "Kopieren Sie das Kurzprofil von {{holding}} und laden Sie das Logo herunter. Klären Sie die Nutzungsrechte vor Veröffentlichung mit unserem Pressekontakt."
     texts:
       content:
         title: "Kurzprofil"

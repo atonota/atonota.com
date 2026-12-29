@@ -93,4 +93,6 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
   if (copy) window.addEventListener('hashchange',restore)
   restore()
   lab.hidden=false
+  const fallback = document.querySelector<HTMLElement>('[data-faq-fallback]')
+  if (copy && fallback) fallback.hidden = true
 }

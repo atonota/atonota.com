@@ -8,20 +8,9 @@ const { copy } = Astro.props;
 <section class="section band">
   <div class="wrap statement">
     <div class="form-intro">
-      <h2>{copy.title}</h2>
-      <dl>
-        <dt class="statement-title">{copy.legal}</dt>
-        <dd>{company.legal_company_name}</dd>
-      </dl>
+      <h2>{copy.legal}</h2>
+      <p>{company.legal_company_name}</p>
     </div>
-    <p class="statement-lead">{copy.quote}</p>
-  </div>
-</section>
-<section class="section">
-  <div class="wrap form-layout">
-    <figure>
-      <img src="/brand/atonota.svg" alt="AtonotA" loading="lazy" />
-    </figure>
     <div class="form-intro">
       <h2>{copy.assets}</h2>
       <div class="actions">
@@ -35,13 +24,3 @@ const { copy } = Astro.props;
     </div>
   </div>
 </section>
-<style>
-  figure {
-    display: grid;
-    place-items: center;
-    background: var(--c-on-scrim);
-    padding: var(--sp-6);
-    min-height: var(--hero-peak);
-  }
-  img {width: 100%; height: auto;}
-</style>

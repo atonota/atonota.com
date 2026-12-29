@@ -1,17 +1,14 @@
 id: about
 type: page
 owner: company
-image: head-about
 # Real content (26 December 2026). Team, history, figures and offices are not given yet: they stay out.
 sections:
   - { id: intro, type: statement }
-  - { id: company-facts, type: facts }
   - id: products
     type: cards
     items:
-      - { id: card-corecore, target: "/~portfolio/corecore", photo: portfolio-corecore }
-      - { id: card-idpass, target: "/~portfolio/idp-pass", photo: portfolio-idpass }
-  - { id: cta, type: cta, target: contact, intent: general, photo: resp-community, align: split }
+      - { id: card-corecore, target: "/~portfolio/corecore" }
+      - { id: card-idpass, target: "/~portfolio/idp-pass" }
 translations:
   de-DE:
     status: published
@@ -21,20 +18,7 @@ translations:
       intro:
         title: "Wie wir arbeiten"
         lead: "Zwei Aufgaben begegnen uns in vielen Anwendungen. Wer meldet sich an? Wer darf was tun?"
-        md: |
-          Mit {{idpass}} und {{corecore}} entwickeln wir dafür wiederverwendbare Software. Unsere [Forschung und Entwicklung](/~page/research) verbindet Identität und Zugriffsrechte. Den [Quellcode](/~page/open_source) veröffentlichen wir auf GitHub.
-
-          In unserer [Produktvision für {{corecore}}](/~page/product_vision) verbinden wir 73 Produktideen aus acht Bereichen.
-
-          Lesen Sie, [was uns antreibt](/~page/vision) und [wie wir investieren](/~page/approach).
-      company-facts:
-        title: Angaben zum Unternehmen
-        rows:
-          - ["Firma", "{{company}}"]
-          - ["Rechtsform", "Anonim Şirket (Aktiengesellschaft nach türkischem Recht)"]
-          - ["Anschrift", "{{address}}"]
-          - ["Steueramt", "{{tax_office}}"]
-          - ["Steuernummer", "{{tax_number}}"]
+        md: "Mit {{idpass}} und {{corecore}} wollen wir Anmeldung und Rechteprüfung in verschiedenen Anwendungen wiederverwenden. Entdecken Sie unsere [Produktvision](/~page/product_vision) und [Gruppenstruktur](/~page/group). Firma und Anschrift stehen im [Impressum](/~page/impressum)."
       products:
         title: Unsere Produkte
         text: Jede Produktseite nennt den aktuellen Stand und verlinkt den offenen Code.
@@ -46,10 +30,6 @@ translations:
         title: "{{idpass}}"
         text: Eine gemeinsame Anmeldung für mehrere Anwendungen.
         cta: "{{idpass}} ansehen"
-      cta:
-        title: Fragen an {{holding}}?
-        text: Auf der Kontaktseite finden Sie unsere E-Mail-Adresse, unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
-        button: Kontakt aufnehmen
   en-GB:
     status: published
     title: About {{holding}}
@@ -58,20 +38,7 @@ translations:
       intro:
         title: "How we work"
         lead: "Two questions recur across applications. Who is signing in? What are they allowed to do?"
-        md: |
-          We build reusable software for both tasks with {{idpass}} and {{corecore}}. Our [research and development](/~page/research) connects identity and access control. We publish the [source code](/~page/open_source) on GitHub.
-
-          Our [product vision for {{corecore}}](/~page/product_vision) brings together 73 product concepts across eight areas.
-
-          Explore [our vision](/~page/vision) and [how we invest](/~page/approach).
-      company-facts:
-        title: Company details
-        rows:
-          - ["Company name", "{{company}}"]
-          - ["Legal form", "Anonim Şirket (joint-stock company under Turkish law)"]
-          - ["Address", "{{address}}"]
-          - ["Tax office", "{{tax_office}}"]
-          - ["Tax number", "{{tax_number}}"]
+        md: "With {{idpass}} and {{corecore}}, we aim to make sign-in and permission checks reusable across applications. Explore our [product vision](/~page/product_vision) and [group structure](/~page/group). Our [legal notice](/~page/impressum) lists our registered name and address."
       products:
         title: Our products
         text: Each product page states the current status and links to the open code.
@@ -83,10 +50,6 @@ translations:
         title: "{{idpass}}"
         text: One account to sign in across applications.
         cta: See {{idpass}}
-      cta:
-        title: Questions for {{holding}}?
-        text: The contact page gives our e-mail address, our postal address and the public channels on GitHub.
-        button: Get in touch
   tr-TR:
     status: published
     title: "{{holding}} hakkında"
@@ -95,20 +58,7 @@ translations:
       intro:
         title: "Nasıl çalışıyoruz?"
         lead: "Birçok uygulamada karşımıza iki soru çıkıyor. Kim giriş yapıyor? Hangi işlemleri yapabilir?"
-        md: |
-          {{idpass}} ve {{corecore}} ile ekiplerin farklı uygulamalarda kullanabileceği çözümler geliştiriyoruz. [Araştırma ve geliştirme çalışmalarımızda](/~page/research) kimlik ve erişim yetkilerini birlikte ele alıyoruz. [Kaynak kodumuzu](/~page/open_source) GitHub’da yayımlıyoruz.
-
-          [{{corecore}} ile geliştirme vizyonumuz](/~page/product_vision) sekiz alanda 73 ürün başlığını kapsıyor.
-
-          [Vizyonumuzu](/~page/vision) ve [yatırım yaklaşımımızı](/~page/approach) inceleyin.
-      company-facts:
-        title: Şirket bilgileri
-        rows:
-          - ["Unvan", "{{company}}"]
-          - ["Şirket türü", "Anonim şirket"]
-          - ["Adres", "{{address}}"]
-          - ["Vergi dairesi", "{{tax_office}}"]
-          - ["Vergi numarası", "{{tax_number}}"]
+        md: "{{idpass}} ve {{corecore}} ile giriş ve yetki kontrollerini farklı uygulamalarda yeniden kullanmayı amaçlıyoruz. [Ürün vizyonumuzu](/~page/product_vision) ve [grup yapımızı](/~page/group) inceleyin. Ticaret unvanı ve adres için [künyeye](/~page/impressum) bakın."
       products:
         title: Ürünlerimiz
         text: Ürün sayfalarında güncel durumu ve kaynak kodunu bulabilirsiniz.
@@ -120,7 +70,3 @@ translations:
         title: "{{idpass}}"
         text: Birden çok uygulamaya aynı hesapla giriş yapmayı sağlar.
         cta: "{{idpass}} sayfasını açın"
-      cta:
-        title: "{{holding}} için sorunuz mu var?"
-        text: İletişim sayfasında e-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar yazılıdır.
-        button: Bize ulaşın

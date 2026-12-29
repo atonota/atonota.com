@@ -15,7 +15,7 @@ export interface Option {
 }
 export interface Lab {
   title:string;
-  style:'route'|'map'|'register'|'journal'|'flow'|'compare'|'reader'|'experiment'|'archive';
+  style:'route'|'map'|'register'|'journal'|'flow'|'compare'|'experiment'|'archive';
   choices:Option[];
   note?:string;
   sub?:string[];
@@ -30,15 +30,12 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
   const contact = page('contact');
   const example = t('Kurgusal örnek. Gerçek kayıtlar değişmez.','Fictional example. No records are changed.','Fiktives Beispiel. Tatsächliche Daten bleiben unverändert.');
   const texts = ctx.tr(record).texts;
-  const section = (id:string) => link(texts[id].title,'#sec-'+id);
-  const stamp = new Intl.DateTimeFormat(ctx.locale,{dateStyle:'full',timeZone:'UTC'}).format(new Date(site.asOf)) + t(' günü','','');
   const founder = t('Kurucu','Founder','Gründerteam');
   const investor = t('Yatırımcı','Investor','Investor');
   const partner = t('Teknoloji ortağı','Technology partner','Technologiepartner');
   const pitch = t('Müşterinin sorununu, denemenizi ve aradığınız desteği anlatın.','Describe the customer problem, your trial and the support you need.','Beschreiben Sie das Kundenproblem, Ihren Versuch und den gewünschten Beitrag.');
   const scope = t('İncelediğiniz şirketi ve hangi belgeyi aradığınızı belirtin.','Name the company and the document you need.','Nennen Sie das Unternehmen und die gesuchte Unterlage.');
   const integration = t('Bağlanacak uygulamaları ve aktarılacak alanları listeleyin.','List the applications and fields you want to connect.','Listen Sie die Anwendungen und die zu übertragenden Felder auf.');
-  const safe = t('Parola, anahtar veya kişisel veri paylaşmayın.','Leave out passwords, keys and personal data.','Lassen Sie Passwörter, Schlüssel und personenbezogene Daten weg.');
   const security = t('Güvenlik açığı','Security vulnerability','Sicherheitslücke');
   const privacy = page('privacy');
   const sales = t('Satış','Sales','Vertrieb');
@@ -47,7 +44,6 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
   const manager = t('Yönetici','Manager','Leitung');
   const order = t('Sipariş','Order','Bestellung');
   const leave = t('İzin talebi','Leave request','Urlaubsantrag');
-  const license = t('Ana kod MIT. Her eklentinin lisansını ayrıca kontrol edin.','Main code under MIT. Check each extension’s licence separately.','Hauptcode unter MIT. Prüfen Sie die Lizenz jeder Erweiterung einzeln.');
   const repo = (id:string, suffix='') => id === 'core' ? link('corecore',site.corecore.repoUrl+suffix) : link('idp pass',site.idpass.repoUrl+suffix);
   const product = (slug:string) => {
     const item = ctx.records.products.find((r:any)=>r.id==='product-'+slug);
@@ -70,24 +66,13 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       {label:founder,body:pitch,links:pages('founders')},
       {label:t('Yazışma','Correspondence','Schriftverkehr'),body:scope,links:[contact]}
     ]};
-    case 'ekip-ve-kariyer': return {style:'journal',title:t('Bir çalışma örneği seçin','Explore our work','Arbeitsbeispiel auswählen'),note:ctx.tr(record).summary,choices:[
+    case 'ekip-ve-kariyer': return {style:'journal',title:t('Bir çalışma örneği seçin','Explore our work','Arbeitsbeispiel auswählen'),choices:[
       {label:t('Araştırma','Research','Forschung'),body:texts.problem.text,links:pages('research','open_source','contact')},
       {label:t('Tasarım','Design','Design'),body:texts.decision.text,links:pages('cases','open_source','contact')},
       {label:t('Mühendislik','Engineering','Entwicklung'),body:texts.evidence.text,links:[repo('core'),page('open_source'),contact]}
     ]};
-    case 'yatirimci-profili': return {style:'register',title:t('Hangi bilgiye ihtiyacınız var?','What do you need?','Was benötigen Sie?'),choices:[
-      {label:investor,body:scope,links:pages('impressum','developments','contact')},
-      {label:founder,body:pitch,links:pages('approach','founders')}
-    ]};
-    case 'gelismeler': {
-      const topics = ['details','vision','company'];
-      return {style:'archive',title:t('Yayın arşivi','Release archive','Veröffentlichungen'),note:ctx.tr(record).summary,choices:topics.map((id,i)=>({
-        label:texts[id].title,body:stamp,
-        links:[page(['portfolio','product_vision','research'][i]),link('GitHub #'+[17,16,14][i],site.siteRepoUrl+'/pull/'+[17,16,14][i]),...(i<2?[link(t('Önceki duyuru','Previous update','Vorherige Meldung')+' · '+texts[topics[i+1]].title,'#sec-'+topics[i+1])]:[])]
-      }))};
-    }
     case 'ekosistem': return {style:'flow',title:order+' 1042',note:example,choices:[
-      {label:sales,body:t('Müşteri Ada Otel. Altı sandalye için iki gönderi önerildi. Müşteri onayı bekleniyor.','Customer Ada Hotel. Two shipments proposed for six chairs. Awaiting customer approval.','Kunde Hotel Ada. Zwei Lieferungen für sechs Stühle vorgeschlagen. Kundenfreigabe steht aus.'),links:[product('crm')]},
+      {label:sales,body:t('Altı sandalye için iki gönderi önerildi. Müşteri onayı bekleniyor.','Two shipments proposed for six chairs. Awaiting customer approval.','Zwei Lieferungen für sechs Stühle vorgeschlagen. Kundenfreigabe steht aus.'),links:[product('crm')]},
       {label:stock,body:t('Altı sandalye istendi. Dördü ayrıldı. İlk gönderi için satış onayı bekleniyor.','Six chairs requested. Four reserved. The first shipment needs sales approval.','Sechs Stühle bestellt. Vier reserviert. Der Vertrieb muss die erste Lieferung freigeben.'),links:[product('supply-chain')]},
       {label:t('Muhasebe','Accounting','Buchhaltung'),body:t('İlk dört sandalye için teslim kaydı bekleniyor. Fatura henüz kesilmedi.','Awaiting delivery confirmation for four chairs. Invoice pending.','Lieferbeleg für vier Stühle steht aus. Rechnung noch offen.'),links:[product('billing')]}
     ]};
@@ -96,28 +81,10 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       {label:leave,body:t('İki kişi aynı gün izin istedi.','Two people requested the same day off.','Zwei Personen möchten am selben Tag frei nehmen.'),columns:[[team,t('Alternatif gün önerin.','Suggest another day.','Anderen Tag vorschlagen.')],[manager,t('Vardiyayı kontrol edin.','Check shift coverage.','Schichtplanung prüfen.')]],links:[product('core-hr'),product('workforce-management')]},
       {label:texts.production.title,body:texts.production.lead,columns:[[sales,t('Oda listesini doğrulayın.','Confirm the room list.','Zimmerliste prüfen.')],[t('Atölye','Workshop','Werkstatt'),t('Kesim için ölçüleri bekleyin.','Wait for dimensions before cutting.','Vor dem Zuschnitt Maße abwarten.')]],links:[product('erp'),product('supply-chain')]}
     ]};
-    case 'hakkimizda': return {style:'journal',title:company.legal_company_name,note:stamp,choices:[
-      {label:texts['company-facts'].title,body:company.registered_address,links:pages('impressum')},
-      {label:texts.intro.title,body:ctx.tr(record).summary,links:pages('group','developments')}
-    ]};
     case 'vizyonumuz': return {style:'route',title:t('Bugünden hedefe','From today to our goal','Vom heutigen Stand zum Ziel'),choices:[
-      {label:t('Kimlik','Identity','Identität'),body:t('idp pass kodu açık. Hedefimiz uygulamalara ortak giriş.','The idp pass code is public. Our goal is a shared sign-in across applications.','Der Code von idp pass ist öffentlich. Ziel ist eine gemeinsame Anmeldung.'),links:[identity,repo('identity')]},
+      {label:t('Kimlik','Identity','Identität'),body:t('idp pass kodu açık. Hedefimiz uygulamalara ortak giriş.','The idp pass code is public. Our goal is a shared sign-in across applications.','Der Code von idp pass ist öffentlich. Ziel ist eine gemeinsame Anmeldung.'),links:[identity,link(t('idp pass kaynak kodu','idp pass source code','Quellcode von idp pass'),site.idpass.repoUrl)]},
       {label:t('İş uygulamaları','Business apps','Geschäftsanwendungen'),body:t('corecore geliştiriliyor. Sipariş ve faturayı birbirine bağlamayı planlıyoruz.','corecore is in development. We plan to connect orders to invoices.','corecore ist in Entwicklung. Wir planen, Bestellungen mit Rechnungen zu verknüpfen.'),links:[core,page('ecosystem')]},
       {label:t('Sektörler','Industries','Branchen'),body:t('Örnek akışlar yayımlandı. Hedefimiz bunları sektöre özel uygulamalara taşımak.','Sample workflows are published. We aim to adapt them into industry applications.','Beispielabläufe sind veröffentlicht. Daraus sollen Branchenanwendungen entstehen.'),links:pages('cases','sectors')}
-    ]};
-    case 'ar-ge': return {style:'experiment',title:texts.case.title,note:t('Örnek kod mantığı. Depoda çalışan kodu inceleyebilirsiniz.','Illustrative pseudocode. See the repository for implementation.','Beispielhafter Pseudocode. Den tatsächlichen Code finden Sie im Repository.'),choices:[
-      {label:texts.login.title,code:'verify(identity)',body:texts.login.text,detail:texts.membership.title,links:[repo('identity'),identity]},
-      {label:texts.data.title,code:'database(company)',body:texts.data.lead,detail:texts.membership.text,links:[repo('core'),core]},
-      {label:t('İnsan onayı','Human approval','Freigabe durch Personen'),code:'canInvite(member) && approved',body:texts.action.text,detail:t('İkinci onay bu örneğe özgüdür.','A second approval is specific to this example.','Die zweite Freigabe gehört nur zu diesem Beispiel.'),links:[repo('core'),core]}
-    ]};
-    case 'acik-kaynak': return {style:'register',title:t('Kodla ne yapmak istiyorsunuz?','What would you like to do with the code?','Was möchten Sie mit dem Code tun?'),note:license,choices:[
-      {label:t('Kullanmak','Use','Verwenden'),body:texts.licences.lead,links:[repo('core'),repo('identity'),section('licences'),section('contribute')]},
-      {label:t('İncelemek','Review','Prüfen'),body:texts.core.text+' '+texts.identity.text,links:[repo('core'),repo('identity'),section('contribute')]},
-      {label:texts.contribute.title,body:safe,links:[repo('core','/issues'),repo('identity','/issues'),section('contribute'),page('trust')]}
-    ]};
-    case 'guven-merkezi': return {style:'flow',title:t('Özel bildirim','Private report','Vertrauliche Meldung'),note:safe,choices:[
-      {label:security,body:texts.scope.text,links:[mail(security),link('GitHub · '+site.productName,site.siteRepoUrl+'/security/advisories/new')]},
-      {label:privacy.label,body:t('İlgili sayfayı ve veri türünü belirtin.','Specify the page and type of data.','Geben Sie die Seite und die Art der Daten an.'),links:[mail(privacy.label),privacy]}
     ]};
     case 'yatirim-yaklasimi': {
       const internal=t('Kendi ürünlerimiz','Our products','Unsere Produkte');
@@ -136,13 +103,6 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
     case 'iletisim': return {style:'register',title:t('E-posta konusunu seçin','Choose an email subject','E-Mail-Betreff wählen'),choices:[
       [t('Basın','Press','Presse'),'media'],[t('Yatırım','Investment','Investition'),'approach'],[t('Teknik soru','Technical question','Technische Frage'),'open_source'],[security,'trust']
     ].map(([label,id])=>({label,body:label+' · '+site.productName,copy:company.contact_channels.email,links:[mail(label+' · '+site.productName),page(id)]}))};
-    case 'kunye': return {style:'reader',title:company.legal_company_name,choices:texts.provider.rows.map(([label,body]:string[])=>({label,body,copy:body,links:[section('provider')]}))};
-    case 'yasal/gizlilik': return {style:'reader',title:t('Veri kullanımını bulun','Find data use by activity','Datennutzung nach Vorgang'),choices:['email','tracking','storage','hosting'].map(id=>({label:texts[id].title,links:[section(id),section('rights'),section('exercise')]}))};
-    case 'yasal/kullanim-kosullari': return {style:'reader',title:t('Madde bağlantısı','Link to a clause','Link zum Abschnitt'),choices:record.sections.filter((s:any)=>!s.demo&&texts[s.id]?.title).map(({id}:{id:string})=>({label:texts[id].title,links:[section(id),contact],copy:site.siteUrl+ctx.route.path+'#sec-'+id,body:site.siteUrl+ctx.route.path+'#sec-'+id}))};
-    case 'erisilebilirlik': return {style:'reader',title:texts.feedback.title,note:t('Sayfa adresini, takıldığınız adımı ve kullandığınız aracı belirtin.','Include the page address, the step that failed and your device or tool.','Nennen Sie Seitenadresse, betroffenen Schritt und verwendetes Hilfsmittel.'),choices:[
-      {label:'GitHub',body:safe,links:[link('GitHub',site.siteIssuesUrl)]},
-      {label:t('Posta','Post','Briefpost'),body:company.registered_address,links:pages('impressum')}
-    ]};
     case 'portfoy/corecore': return {style:'map',title:t('Uygulama ve yetki','Application and permission','Anwendung und Berechtigung'),note:example,sub:[team,manager],choices:[
       {label:order,body:t('corecore şirket üyeliğini denetler. Ekip siparişi hazırlar.','corecore checks membership. The team prepares the order.','corecore prüft die Mitgliedschaft. Das Team erfasst die Bestellung.'),detail:t('corecore şirket yetkisini denetler. Yönetici siparişi onaylayabilir.','corecore checks company permissions. The manager can approve the order.','corecore prüft Rechte im Unternehmen. Die Leitung kann die Bestellung freigeben.'),links:[product('erp')]},
       {label:leave,body:t('Şirket üyeliği doğrulanınca kendi talebinizi yazabilirsiniz.','Verified company membership lets you draft your own request.','Nach Prüfung der Mitgliedschaft können Sie einen eigenen Antrag stellen.'),detail:t('corecore şirket yetkisini denetler. Yönetici ekip taleplerini görebilir.','corecore checks company permissions. The manager can view team requests.','corecore prüft die Berechtigung. Die Leitung sieht Anträge des Teams.'),links:[product('core-hr')]}

@@ -33,8 +33,6 @@ translations:
         md: |
           [Tanışma dosyanızı](/~page/diligence) düzenleyin. Göndermeden önce [kurucu sorularına](/~page/founder_faq) göz atın.
 
-          Kısa taslak için boşlukları doldurun. “[Girişim] olarak [müşteri] için [sorunu] çözüyoruz. [Sonucu] gözlemledik. [Destek] arıyoruz.”
-
           [Girişim başvurusunu hazırlayın](/~page/founders)
   en-GB:
     status: published
@@ -58,8 +56,6 @@ translations:
         md: |
           Prepare a [briefing pack](/~page/diligence) and check the [founder questions](/~page/founder_faq) before sending.
 
-          Try this outline. “At [venture], we solve [problem] for [customer]. We observed [result]. We are looking for [support].”
-
           [Prepare your application](/~page/founders)
   de-DE:
     status: published
@@ -82,7 +78,5 @@ translations:
         title: "Erste Nachricht schreiben"
         md: |
           Erstellen Sie Ihre [Unterlagen zum Kennenlernen](/~page/diligence). Lesen Sie vor dem Versand die [häufigen Fragen](/~page/founder_faq).
-
-          Ein möglicher Einstieg lautet „Mit [Start-up] lösen wir [Problem] für [Kundengruppe]. Wir beobachteten [Ergebnis]. Wir suchen [Unterstützung].“
 
           [Anfrage vorbereiten](/~page/founders)

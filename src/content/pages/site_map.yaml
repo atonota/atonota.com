@@ -5,60 +5,60 @@ translations:
   de-DE:
     status: published
     title: Sitemap
-    summary: Alle Seiten von {{holding}} auf einen Blick. Für alle, die lieber direkt ans Ziel wollen. Jede Seite gibt es auf Deutsch, Englisch und Türkisch.
+    summary: "Finden Sie die Seiten von {{holding}} nach Thema."
     texts:
       group-holding:
-        title: Das Unternehmen
-        text: Wer wir sind und welche Angaben zum Unternehmen wir veröffentlichen.
+        title: "Unternehmen"
+        text: "Unternehmensprofil, Gruppenstruktur, Unternehmensführung und Karriere."
       group-portfolio:
-        title: Technologie
-        text: Unsere Produkte, unsere Forschung und unser offener Quellcode.
+        title: "Produkte und Technologie"
+        text: "Produktstatus, Branchenbeispiele, Forschung und Sicherheit."
       group-investors:
         title: Investitionen und Partnerschaften
-        text: Wie wir in Start-ups investieren und mit Partnern zusammenarbeiten.
+        text: "Gründungsleitfäden, Anfragen, Partnerschaften und Informationen für Investoren."
       group-press:
-        title: Kontakt
-        text: Unsere E-Mail-Adresse, unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
+        title: "Presse und Kontakt"
+        text: "Markendateien, Neuigkeiten und Kontaktadressen."
       group-legal:
         title: Rechtliches
         text: Impressum, Datenschutz, Cookies, Nutzungsbedingungen und unsere Erklärung zur Barrierefreiheit.
   en-GB:
     status: published
     title: Sitemap
-    summary: Every page of the {{holding}} website at a glance. For those who prefer to go straight there. Every page is available in German, English and Turkish.
+    summary: "Find {{holding}} pages by topic."
     texts:
       group-holding:
-        title: The company
-        text: Who we are and the company details we publish.
+        title: "Company"
+        text: "Company profile, group structure, governance and careers."
       group-portfolio:
-        title: Technology
-        text: Our products, research and open-source software.
+        title: "Products and technology"
+        text: "Product status, industry examples, research and security."
       group-investors:
         title: Investment and partnerships
-        text: How we invest in startups and work with partners.
+        text: "Founder guides, applications, partnerships and investor information."
       group-press:
-        title: Contact
-        text: Our e-mail address, our postal address and the public channels on GitHub.
+        title: "Press and contact"
+        text: "Brand assets, updates and contact details."
       group-legal:
         title: Legal
         text: Legal notice, privacy, cookies, terms of use and our accessibility statement.
   tr-TR:
     status: published
     title: Site haritası
-    summary: "{{holding}} sitesindeki bütün sayfalar tek bakışta görünür. Doğrudan gitmek isteyenler için hazırlandı. Her sayfanın Almanca, İngilizce ve Türkçe sürümü vardır."
+    summary: "{{holding}} sayfalarını konuya göre bulun."
     texts:
       group-holding:
-        title: Şirket
-        text: Kim olduğumuzu ve yayımladığımız şirket bilgilerini anlatır.
+        title: "Kurumsal"
+        text: "Şirket, grup yapısı, yönetim ve kariyer."
       group-portfolio:
-        title: Teknoloji
-        text: Ürünlerimiz, araştırmalarımız ve açık kaynaklı yazılımlarımız.
+        title: "Ürünler ve teknoloji"
+        text: "Ürünlerin durumu, sektör örnekleri, araştırma ve güvenlik."
       group-investors:
         title: Yatırım ve iş ortaklığı
-        text: Girişimlere nasıl yatırım yaptığımızı ve ortaklarımızla nasıl çalıştığımızı keşfedin.
+        text: "Kurucu rehberleri, girişim başvurusu, iş ortaklığı ve yatırımcı bilgileri."
       group-press:
-        title: İletişim
-        text: E-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar.
+        title: "Basın ve iletişim"
+        text: "Marka dosyaları, gelişmeler ve iletişim adresleri."
       group-legal:
         title: Yasal bilgiler
         text: Künye, gizlilik, çerezler, kullanım koşulları ve erişilebilirlik beyanımız.

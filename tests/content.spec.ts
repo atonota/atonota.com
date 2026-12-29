@@ -21,10 +21,11 @@ test('home pages present both products with links to their own sites', async ({ 
 });
 
 // The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026. The other legal texts are still drafts.
-const REVIEWED = ['privacy', 'cookies'];
+// The revised privacy text now describes the founder draft and awaits review.
+const REVIEWED = ['cookies'];
 const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme|hukuken incelen|rechtlich geprüft|legally reviewed/i;
 
-test('legal pages start with the draft notice, reviewed ones with the date of their text', async ({ page }) => {
+test('legal texts show their review status, with company details first on the legal notice', async ({ page }) => {
   const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft: awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
   const dated: Record<string, string> = { 'de-DE': 'Stand dieses Textes', 'en-GB': 'Date of this text', 'tr-TR': 'Metnin tarihi' };
   const legal = ROUTES.filter((x) => x.kind === 'page' && x.record.legal);
@@ -41,7 +42,7 @@ test('legal pages start with the draft notice, reviewed ones with the date of th
       const h2 = Array.from(document.querySelectorAll('main h2')).find((h) => !h.closest('.sr-only'));
       return !!n && (!h2 || !!(n.compareDocumentPosition(h2) & Node.DOCUMENT_POSITION_FOLLOWING));
     });
-    expect(order, `draft notice first on ${r.path}`).toBe(true);
+    expect(order, `notice placement on ${r.path}`).toBe(r.id !== 'impressum');
   }
 });
 

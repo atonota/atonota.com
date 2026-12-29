@@ -1,317 +1,69 @@
 id: portfolio
 type: page
-owner: company
-image: head-portfolio
+owner: product-team
 sections:
-  - { id: roadmap, type: statement }
-  - id: applications
-    type: cards
-    items:
-      - { id: hrms-tr, icon: users, target: "{{corecore_app}}/tr/urunler/hrms-tr" }
-      - { id: crm, icon: growth, target: "{{corecore_app}}/tr/urunler/crm" }
-      - { id: webshop, icon: globe, target: "{{corecore_app}}/tr/urunler/webshop" }
-  - id: suite
-    type: pillars
-    band: true
-    items:
-      - { id: suite-mail }
-      - { id: suite-drive }
-      - { id: suite-calendar }
-      - { id: suite-meet }
-      - { id: suite-writer }
-      - { id: suite-sheets }
-      - { id: suite-slides }
-      - { id: suite-draw }
-  - id: modules
-    type: accordion
-    items:
-      - { id: orders }
-      - { id: inventory }
-      - { id: finance }
-      - { id: service }
-      - { id: projects }
-      - { id: portal }
-      - { id: marketing }
-  - { id: intro, type: statement }
   - { id: showcase, type: portfolio }
-  - { id: cta, type: cta, target: contact, intent: general, photo: head-approach, align: split }
+  - { id: roadmap, type: statement, band: true }
+  - { id: external, type: statement }
+  - { id: cta, type: cta, target: contact, intent: general }
 translations:
   de-DE:
     status: published
     title: Unsere Produkte
-    summary: "Wir entwickeln mit {{corecore}} eine gemeinsame Grundlage für Geschäftsanwendungen. Hier sehen Sie, was wir planen und woran wir arbeiten."
+    summary: "{{corecore}} und {{idpass}} sind in Entwicklung. Unsere 73 Produktpläne in acht Bereichen sind noch nicht nutzbar."
     texts:
-      roadmap:
-        title: "8 Bereiche, 73 Produktideen"
-        md: |
-          [Produktvision ansehen](/~page/product_vision)
-
-          Unsere Produktplanung reicht vom Vertrieb über Finanzen und Personal bis zu Branchenlösungen. Die folgenden Beispiele zeigen den jeweiligen Entwicklungsstand.
-      applications:
-        title: "Erste Anwendungen auf {{corecore}}"
-      hrms-tr:
-        title: "HRMS TR"
-        text: "In Entwicklung. Bei unserer Personalsoftware für die Türkei beginnen wir mit Urlaubsanträgen."
-        cta: "HRMS TR ansehen"
-        target: "{{corecore_app}}/de/produkte/hrms-tr"
-      crm:
-        title: "CRM"
-        text: "Geplant. Vertriebsteams sollen Kundenkontakte und Verkaufschancen bis zum nächsten Gespräch verfolgen können."
-        cta: "CRM ansehen"
-        target: "{{corecore_app}}/de/produkte/crm"
-      webshop:
-        title: "Webshop"
-        text: "Geplant. Kunden sollen Produkte im Katalog auswählen, in den Warenkorb legen und bestellen."
-        cta: "Webshop ansehen"
-        target: "{{corecore_app}}/de/produkte/webshop"
-      suite:
-        title: "CORECORE SUITE"
-        text: "Geplant. Acht Anbindungen für die Zusammenarbeit im Team, vom ersten Kontakt bis zur Präsentation."
-      suite-mail:
-        title: "Mail"
-        text: "Kundenanfragen per E-Mail beantworten."
-      suite-drive:
-        title: "Drive"
-        text: "Dateien für das Team ablegen und teilen."
-      suite-calendar:
-        title: "Calendar"
-        text: "Termine abstimmen und Einladungen verschicken."
-      suite-meet:
-        title: "Meet"
-        text: "Kundengespräche per Video führen."
-      suite-writer:
-        title: "Writer"
-        text: "Angebote gemeinsam bearbeiten."
-      suite-sheets:
-        title: "Sheets"
-        text: "Kosten in Tabellen kalkulieren."
-      suite-slides:
-        title: "Slides"
-        text: "Ein Konzept als Präsentation vorstellen."
-      suite-draw:
-        title: "Draw"
-        text: "Einen Arbeitsablauf als Diagramm zeichnen."
-      modules:
-        title: "Geschäftsmodule"
-        text: "Geplant. Diese Beispiele zeigen, wie die Module im Arbeitsalltag zusammenspielen könnten."
-      orders:
-        title: "Vertrieb und Einkauf"
-        text: "Ein Kundenauftrag löst eine Bestellung der benötigten Teile beim Lieferanten aus."
-      inventory:
-        title: "Produktion, Lager und Versand"
-        text: "Die Werkstatt plant die Fertigung. Das Lager prüft die Bestände und bereitet den Versand vor."
-      finance:
-        title: "Finanzen und Buchhaltung"
-        text: "Das Team erstellt eine elektronische Rechnung und ordnet ihr den Zahlungseingang zu."
-      service:
-        title: "Kundendienst und Außendienst"
-        text: "Aus einer Supportanfrage entsteht ein Vor-Ort-Termin. Die Lösung kommt in die Wissensdatenbank."
-      projects:
-        title: "Projekte und Teamchat"
-        text: "Das Projektteam verteilt Aufgaben und bespricht offene Punkte im Chat."
-      portal:
-        title: "Website und Kundenportal"
-        text: "Interessenten informieren sich auf der Website. Kunden prüfen ihre Anfragen im Portal."
-      marketing:
-        title: "Marketing und Analyse"
-        text: "Das Team vergleicht, welche Kampagnen zu Anfragen führen."
-      intro:
-        title: "Ein Konto für mehrere Firmen"
-        lead: "{{idpass}} prüft die Identität. {{corecore}} prüft Mitgliedschaft und Rechte für jede Firma getrennt."
-        md: |
-          Beide Produkte entwickeln wir selbst. Für {{corecore}} sind Registrierung und Zahlung noch geschlossen. {{idpass}} ist noch nicht für den produktiven Einsatz verfügbar.
-
-          Lesen Sie, wie wir [in unabhängige Unternehmen investieren](/~page/approach).
       showcase:
-        title: Unsere technische Grundlage
-        text: Den Hauptcode beider Produkte veröffentlichen wir unter der MIT-Lizenz.
+        title: "Produkte in Entwicklung"
+      roadmap:
+        title: "Geplante Produkte"
+        md: |
+          Wählen Sie eine Aufgabe Ihres Teams. Jeder Plan zeigt eine Beispielentscheidung und das angestrebte Ergebnis.
+
+          [Alle acht Produktbereiche ansehen](/~page/product_vision)
+      external:
+        title: "Investitionen in unabhängige Start-ups"
+        md: "[Unseren Investitionsansatz ansehen](/~page/approach)"
       cta:
-        title: Fragen zu den Produkten?
-        text: Auf der Kontaktseite finden Sie unsere E-Mail-Adresse, unsere Postanschrift und die öffentlichen Kanäle auf GitHub.
-        button: Kontakt aufnehmen
+        title: "Fragen zu unseren Produkten?"
+        text: "Nennen Sie das Produkt und beschreiben Sie den Bedarf Ihres Teams."
+        button: "Kontakt aufnehmen"
   en-GB:
     status: published
     title: Our products
-    summary: "We are developing {{corecore}} as a shared foundation for business applications. See what we are building and what we have planned."
+    summary: "{{corecore}} and {{idpass}} are in development. Our 73 product plans in eight areas are not yet available for use."
     texts:
-      roadmap:
-        title: "8 areas, 73 product concepts"
-        md: |
-          [Explore the product vision](/~page/product_vision)
-
-          Our product plans span sales, finance, human resources and industry-specific software. The examples below show the current stage of each application.
-      applications:
-        title: "First applications on {{corecore}}"
-      hrms-tr:
-        title: "HRMS TR"
-        text: "In development. Our human resources application for Türkiye starts with employee leave requests."
-        cta: "Explore HRMS TR"
-        target: "{{corecore_app}}/en-gb/products/hrms-tr"
-      crm:
-        title: "CRM"
-        text: "Planned. Sales teams will be able to track customer relationships, sales opportunities and follow-up conversations."
-        cta: "Explore CRM"
-        target: "{{corecore_app}}/en-gb/products/crm"
-      webshop:
-        title: "Webshop"
-        text: "Planned. Customers will be able to browse a catalogue, add items to a basket and place orders."
-        cta: "Explore Webshop"
-        target: "{{corecore_app}}/en-gb/products/webshop"
-      suite:
-        title: "CORECORE SUITE"
-        text: "Planned. Eight integrations for working together, from the first customer enquiry to the final presentation."
-      suite-mail:
-        title: "Mail"
-        text: "Reply to customer enquiries by email."
-      suite-drive:
-        title: "Drive"
-        text: "Store and share team files."
-      suite-calendar:
-        title: "Calendar"
-        text: "Schedule appointments and send invitations."
-      suite-meet:
-        title: "Meet"
-        text: "Meet customers by video."
-      suite-writer:
-        title: "Writer"
-        text: "Draft proposals together."
-      suite-sheets:
-        title: "Sheets"
-        text: "Calculate costs in spreadsheets."
-      suite-slides:
-        title: "Slides"
-        text: "Present a proposal to a customer."
-      suite-draw:
-        title: "Draw"
-        text: "Sketch a workflow as a diagram."
-      modules:
-        title: "Business modules"
-        text: "Planned. These examples show how teams could use the modules together."
-      orders:
-        title: "Sales and purchasing"
-        text: "A sales order prompts a buyer to order the required parts from a supplier."
-      inventory:
-        title: "Manufacturing, inventory and shipping"
-        text: "The workshop schedules production. Warehouse staff check stock and prepare the shipment."
-      finance:
-        title: "Finance and accounting"
-        text: "The team issues an electronic invoice and matches the incoming payment to it."
-      service:
-        title: "Support and field service"
-        text: "A support request leads to a site visit. The team adds the solution to its knowledge base."
-      projects:
-        title: "Projects and team chat"
-        text: "A project team assigns tasks and discusses outstanding work in chat."
-      portal:
-        title: "Website and customer portal"
-        text: "Visitors explore services on the website. Customers check their requests in the portal."
-      marketing:
-        title: "Marketing and analytics"
-        text: "The team compares campaigns to see which ones generate enquiries."
-      intro:
-        title: "One account across companies"
-        lead: "{{idpass}} verifies identity. {{corecore}} checks membership and permissions for each company separately."
-        md: |
-          We develop both products in-house. Sign-up and payment are closed for {{corecore}}. {{idpass}} is not yet available for production use.
-
-          Learn how we [invest in independent ventures](/~page/approach).
       showcase:
-        title: Our shared infrastructure
-        text: We publish the main code of both products under the MIT licence.
+        title: "Products in development"
+      roadmap:
+        title: "Planned products"
+        md: |
+          Choose a task your team handles. Each plan illustrates a decision and its intended outcome.
+
+          [Explore all eight product areas](/~page/product_vision)
+      external:
+        title: "Investment in independent ventures"
+        md: "[Explore our investment approach](/~page/approach)"
       cta:
-        title: Questions about the products?
-        text: The contact page gives our e-mail address, our postal address and the public channels on GitHub.
-        button: Get in touch
+        title: "Questions about our products?"
+        text: "Tell us the product name and what your team needs."
+        button: "Contact us"
   tr-TR:
     status: published
     title: Ürünlerimiz
-    summary: "İş uygulamalarını ortak bir altyapıda buluşturmak için {{corecore}} üzerinde çalışıyoruz. Geliştirdiğimiz uygulamaları ve uzun vadeli planlarımızı inceleyin."
+    summary: "{{corecore}} ve {{idpass}} geliştiriliyor. Sekiz alandaki 73 ürün planı henüz kullanıma açık değil."
     texts:
-      roadmap:
-        title: "8 alan, 73 ürün başlığı"
-        md: |
-          [Ürün vizyonunu inceleyin](/~page/product_vision)
-
-          Ürün planımız satıştan finansa, insan kaynaklarından sektöre özel yazılımlara kadar uzanıyor. Aşağıdaki örneklerde her uygulamanın bugünkü durumunu görebilirsiniz.
-      applications:
-        title: "{{corecore}} üzerinde ilk uygulamalar"
-      hrms-tr:
-        title: "HRMS TR"
-        text: "Geliştiriliyor. Türkiye için hazırladığımız insan kaynakları uygulamasında çalışanların izin talepleriyle başlıyoruz."
-        cta: "HRMS TR’yi inceleyin"
-        target: "{{corecore_app}}/tr/urunler/hrms-tr"
-      crm:
-        title: "CRM"
-        text: "Planlandı. Satış ekiplerinin müşteri ilişkilerini, satış fırsatlarını ve sonraki görüşmeleri takip etmesini hedefliyoruz."
-        cta: "CRM’i inceleyin"
-        target: "{{corecore_app}}/tr/urunler/crm"
-      webshop:
-        title: "Webshop"
-        text: "Planlandı. Müşterilerin katalogdan ürün seçip sepete eklemesini ve sipariş vermesini hedefliyoruz."
-        cta: "Webshop’u inceleyin"
-        target: "{{corecore_app}}/tr/urunler/webshop"
-      suite:
-        title: "CORECORE SUITE"
-        text: "Planlandı. İlk müşteri görüşmesinden teklif sunumuna kadar birlikte çalışmak için sekiz aracı bağlamayı hedefliyoruz."
-      suite-mail:
-        title: "Mail"
-        text: "Müşteri sorularını e-postayla yanıtlama."
-      suite-drive:
-        title: "Drive"
-        text: "Ekip dosyalarını saklama ve paylaşma."
-      suite-calendar:
-        title: "Calendar"
-        text: "Görüşme planlama ve davet gönderme."
-      suite-meet:
-        title: "Meet"
-        text: "Müşteriyle görüntülü toplantı yapma."
-      suite-writer:
-        title: "Writer"
-        text: "Teklif metnini birlikte hazırlama."
-      suite-sheets:
-        title: "Sheets"
-        text: "Tabloda maliyet hesabı yapma."
-      suite-slides:
-        title: "Slides"
-        text: "Müşteri için teklif sunumu hazırlama."
-      suite-draw:
-        title: "Draw"
-        text: "İş akışını şema olarak çizme."
-      modules:
-        title: "İş modülleri"
-        text: "Planlandı. Aşağıdaki örnekler, ekiplerin bu modülleri birlikte nasıl kullanabileceğini gösteriyor."
-      orders:
-        title: "Satış ve satın alma"
-        text: "Satış ekibi siparişi kaydeder. Satın alma ekibi gereken parçaları tedarikçiden ister."
-      inventory:
-        title: "Üretim, stok ve sevkiyat"
-        text: "Atölye üretimi planlar. Depo ekibi stokları kontrol edip sevkiyatı hazırlar."
-      finance:
-        title: "Finans ve muhasebe"
-        text: "Muhasebe ekibi e-Fatura düzenler ve gelen ödemeyi faturayla eşleştirir."
-      service:
-        title: "Destek ve saha hizmeti"
-        text: "Destek talebi üzerine ekip yerinde servis planlar. Çözümü bilgi bankasına ekler."
-      projects:
-        title: "Proje ve ekip sohbeti"
-        text: "Proje ekibi görevleri paylaşır ve açık konuları sohbette görüşür."
-      portal:
-        title: "Web sitesi ve müşteri portalı"
-        text: "Ziyaretçiler hizmetleri web sitesinde inceler. Müşteriler taleplerini portal üzerinden takip eder."
-      marketing:
-        title: "Pazarlama ve analitik"
-        text: "Ekip, hangi kampanyanın kaç müşteri talebi getirdiğini karşılaştırır."
-      intro:
-        title: "Tek hesapla farklı şirketlerde çalışmak"
-        lead: "{{idpass}} kimliği doğrular. {{corecore}} her şirket için üyeliği ve yetkileri ayrı ayrı denetler."
-        md: |
-          İki ürünümüz de geliştirme aşamasında. {{corecore}} için kayıt ve ödeme henüz açılmadı. {{idpass}} henüz canlı kullanıma açık değil.
-
-          Bağımsız girişimlere de yatırım yapıyoruz. [Yatırım yaklaşımımızı inceleyin](/~page/approach).
       showcase:
-        title: Ortak altyapımız
-        text: İki ürünün ana kodunu da MIT lisansıyla yayımlıyoruz.
+        title: "Geliştirdiğimiz ürünler"
+      roadmap:
+        title: "Planlanan ürünler"
+        md: |
+          Ekibinizin yaptığı işi seçin. Her planda bir örnek karar ve beklenen sonucu bulabilirsiniz.
+
+          [Sekiz ürün alanını inceleyin](/~page/product_vision)
+      external:
+        title: "Bağımsız girişimlere yatırım"
+        md: "[Yatırım yaklaşımımızı inceleyin](/~page/approach)"
       cta:
-        title: Ürünler hakkında sorunuz mu var?
-        text: İletişim sayfasında e-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar yazılıdır.
-        button: Bize ulaşın
+        title: "Ürünler hakkında sorunuz mu var?"
+        text: "Ürünün adını ve ekibinizin ihtiyacını yazın."
+        button: "Bize ulaşın"

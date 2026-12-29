@@ -22,7 +22,7 @@ translations:
       intro:
         title: "Güvenlik açığı bildirimi"
         lead: "Bildiriminizi {{email}} adresine gönderin."
-        md: "Konu satırına “Güvenlik açığı” ve ürün adını yazın. GitHub’da herkese açık kayıt oluşturmayın. Parola, erişim anahtarı veya kişisel veri göndermeyin. Bu site için [GitHub’da gizli bildirim de oluşturabilirsiniz]({{site_repo}}/security/advisories/new)."
+        md: "Konu satırına “Güvenlik açığı” ve ürün adını yazın. GitHub’da herkese açık kayıt oluşturmayın. Parola, erişim anahtarı veya kişisel veri göndermeyin. Siteyle ilgili sorunlar için [GitHub üzerinden özel bildirim gönderin]({{site_repo}}/security/advisories/new)."
       report:
         title: "Bildiriminize neler ekleyebilirsiniz?"
       scope:
@@ -45,7 +45,7 @@ translations:
       intro:
         title: "Report a vulnerability"
         lead: "Email your report to {{email}}."
-        md: "Include “Security vulnerability” and the product name in the subject. Avoid public GitHub issues. Leave out passwords, access keys and personal data. For this website, you can also [report privately on GitHub]({{site_repo}}/security/advisories/new)."
+        md: "Include “Security vulnerability” and the product name in the subject. Avoid public GitHub issues. Leave out passwords, access keys and personal data. For website issues, [report privately on GitHub]({{site_repo}}/security/advisories/new)."
       report:
         title: "What to include"
       scope:
@@ -68,7 +68,7 @@ translations:
       intro:
         title: "Sicherheitslücke melden"
         lead: "Senden Sie Ihren Bericht an {{email}}."
-        md: "Nennen Sie im Betreff „Sicherheitslücke“ und den Produktnamen. Verzichten Sie auf öffentliche GitHub-Einträge. Senden Sie keine Passwörter, Zugriffsschlüssel oder personenbezogenen Daten. Für diese Website können Sie auch [eine vertrauliche Meldung auf GitHub erstellen]({{site_repo}}/security/advisories/new)."
+        md: "Nennen Sie im Betreff „Sicherheitslücke“ und den Produktnamen. Verzichten Sie auf öffentliche GitHub-Einträge. Senden Sie keine Passwörter, Zugriffsschlüssel oder personenbezogenen Daten. Für diese Website können Sie [eine vertrauliche Meldung auf GitHub erstellen]({{site_repo}}/security/advisories/new)."
       report:
         title: "Was gehört in den Bericht?"
       scope:

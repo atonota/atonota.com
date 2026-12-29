@@ -5,60 +5,63 @@ translations:
   tr-TR:
     status: published
     title: "Girişim başvurusu"
-    summary: "Yatırım veya ortak geliştirme için girişiminizi tanıtın. Bu sayfada başvuru özetinizi hazırlayabilir ve e-posta uygulamanızdan gönderebilirsiniz."
+    summary: "Yatırım veya ortak geliştirme için girişiminizi tanıtın. Site yalnızca taslak hazırlar. Başvurunuzu e-posta uygulamanızdan gönderin."
     texts:
       content:
         title: "Başvuru nasıl yapılır?"
-        steps: "Girişiminizin adını, çözdüğünüz sorunu, bugüne kadarki çalışmalarınızı ve beklentinizi yazın. Özetinizi aşağıdaki adrese gönderin."
-        privacy: "Özet tarayıcınızda hazırlanır. Site bilgilerinizi göndermez. İlk görüşme için kısa bir örnek yeterlidir. Ürününüzü kimin kullanacağını ve hangi işi kolaylaştıracağını anlatın. Bir deneme yaptıysanız ne öğrendiğinizi birkaç cümleyle paylaşın. Müşteri adlarını, kişisel verileri ve ticari sırları paylaşmayın. Örneğin bir müşteri sözleşmesi eklemek yerine denemenin sonucunu anlatabilirsiniz. Göndermeden önce e-posta uygulamanızda alıcı adresini ve metni kontrol edin."
+        guides: "Kurucu rehberlerine bakın"
+        steps: "Girişiminizin adını, sorunu, ilerlemenizi ve destek talebinizi yazın. Özeti şu adrese gönderin."
+        privacy: "Taslak tarayıcınızda hazırlanır. Müşteri adlarını, kişisel verileri ve ticari sırları paylaşmayın."
         fields: ["Girişiminizin adı","Kimin hangi sorununu çözüyorsunuz?","Bugüne kadar ne yaptınız?","Nasıl bir destek arıyorsunuz?"]
         required: "Özet için tüm alanları doldurun."
         error: "Bu alana yanıtınızı yazın."
         build: "Özeti hazırlayın"
         preview: "Başvuru özeti"
         copy: "Özeti kopyalayın"
-        open: "E-posta uygulamasında açın"
+        open: "E-posta taslağını açın"
         copied: "Özet kopyalandı."
         failed: "Kopyalanamadı. Özeti seçip elle kopyalayın."
         edit: "Yanıtları düzenleyin"
-        check: "Henüz göndermediniz. E-posta uygulamanızda metnin tamamını kontrol edip gönderin."
+        check: "Henüz göndermediniz. E-posta uygulamanızda alıcıyı ve metni kontrol edip gönderin. Uygulama açılmazsa özeti kopyalayıp e-postanıza yapıştırın."
   en-GB:
     status: published
     title: "Founder applications"
-    summary: "Introduce your venture for investment or joint development. Prepare a summary here and send it from your email app."
+    summary: "Introduce your venture for investment or joint development. This site prepares a draft only. Send your application from your email app."
     texts:
       content:
         title: "How to apply"
-        steps: "Include the venture name, the problem you solve, your progress and the support you seek. Email the summary to the address below."
-        privacy: "Your browser prepares the summary. This site sends no application data. A short example is enough for an initial conversation. Tell us who would use your product and which task it would simplify. If you have run a trial, describe what you learned. Leave out client names, personal data and trade secrets. Summarise the outcome instead of attaching contracts. Check the recipient and text before sending."
+        guides: "See founder guides"
+        steps: "Include your venture name, the problem, your progress and the support you seek. Email your summary to this address."
+        privacy: "Your browser prepares the draft. Leave out client names, personal data and trade secrets."
         fields: ["Venture name","Whose problem are you solving and how?","What progress have you made?","What support are you looking for?"]
         required: "Complete all fields to prepare the summary."
         error: "Enter your answer here."
         build: "Prepare summary"
         preview: "Application summary"
         copy: "Copy summary"
-        open: "Open in email app"
+        open: "Open email draft"
         copied: "Summary copied."
         failed: "Copy failed. Select the summary and copy it manually."
         edit: "Edit answers"
-        check: "Nothing has been sent yet. Check the full text in your email app before sending."
+        check: "Nothing has been sent yet. Check the recipient and text in your email app before sending. If the app does not open, copy the summary into an email."
   de-DE:
     status: published
     title: "Anfrage für Start-ups"
-    summary: "Stellen Sie Ihr Vorhaben für eine Beteiligung oder gemeinsame Entwicklung vor. Erstellen Sie hier eine Zusammenfassung und senden Sie diese über Ihr E-Mail-Programm."
+    summary: "Stellen Sie Ihr Start-up für eine Beteiligung oder gemeinsame Entwicklung vor. Hier entsteht nur ein Entwurf. Senden Sie die Anfrage über Ihr E-Mail-Programm."
     texts:
       content:
         title: "So stellen Sie Ihre Anfrage"
-        steps: "Beschreiben Sie Ihr Start-up, das Problem, Ihre Fortschritte und die gewünschte Unterstützung. Senden Sie die Zusammenfassung an die folgende Adresse."
-        privacy: "Die Zusammenfassung entsteht in Ihrem Browser. Die Website versendet keine Angaben. Für ein erstes Gespräch genügt ein kurzes Beispiel. Beschreiben Sie, wer Ihr Produkt nutzen würde und welche Aufgabe es erleichtert. Was haben Sie bei einem ersten Versuch gelernt? Lassen Sie Kundennamen, persönliche Daten und Geschäftsgeheimnisse weg. Beschreiben Sie das Ergebnis, ohne Verträge anzuhängen. Prüfen Sie vor dem Versand die Empfängeradresse und den Text."
+        guides: "Gründungsleitfäden ansehen"
+        steps: "Nennen Sie Ihr Start-up, das Problem, Ihre Fortschritte und die gewünschte Unterstützung. Senden Sie die Zusammenfassung an diese Adresse."
+        privacy: "Der Entwurf entsteht im Browser. Lassen Sie Kundennamen, personenbezogene Daten und Geschäftsgeheimnisse weg."
         fields: ["Name Ihres Start-ups","Welches Problem lösen Sie für wen?","Was haben Sie bisher erreicht?","Welche Unterstützung suchen Sie?"]
         required: "Füllen Sie alle Felder für die Zusammenfassung aus."
         error: "Tragen Sie hier Ihre Antwort ein."
         build: "Zusammenfassung erstellen"
         preview: "Ihre Zusammenfassung"
         copy: "Text kopieren"
-        open: "Im E-Mail-Programm öffnen"
+        open: "E-Mail-Entwurf öffnen"
         copied: "Text kopiert."
         failed: "Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text von Hand."
         edit: "Antworten bearbeiten"
-        check: "Es wurde noch nichts gesendet. Prüfen Sie vor dem Versand den vollständigen Text im E-Mail-Programm."
+        check: "Es wurde noch nichts gesendet. Prüfen Sie Empfänger und Text vor dem Versand. Öffnet sich das E-Mail-Programm nicht, kopieren Sie den Text in eine E-Mail."

@@ -14,6 +14,7 @@ import ProductVision from '../components/ProductVision.astro';
 import SectorPlans from '../components/SectorPlans.astro';
 import BrandKit from '../components/BrandKit.astro';
 import FounderDraft from '../components/FounderDraft.astro';
+import status from '../product-status.json';
 import ProductStatus from '../components/ProductStatus.astro';
 
 interface Props {
@@ -26,27 +27,39 @@ const tr = ctx.tr(record);
 const lang = ctx.locale.slice(0, 2);
 const path = PAGE_REGISTRY[record.id]?.['tr-TR'][1].slice(1) ?? '';
 const guide = ['sectors', 'founder_library'].includes(PAGE_PARENT[record.id] ?? record.id);
+const productStatus = ctx.tr(ctx.records.pages.find((page: any) => page.id === 'product_status'));
 const where = `pages/${record.id}`;
 const hero = record.sections?.[0]?.type === 'hero';
 // Legal texts are long: their titled sections form the "On this page" list.
-const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.[s.id]?.title).map((s: any) => ({ id: `sec-${s.id}`, label: tr.texts[s.id].title })) : [];
+const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).filter((s: any) => tr.texts?.[s.id]?.title).map((s: any) => ({ id: `sec-${s.id}`, label: tr.texts[s.id].title })) : [];
 ---
 {!hero && (
   <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where}>
+    {record.id === 'cookies' && <button class="btn btn-secondary" type="button" data-consent-policy hidden>{ctx.t('footer.cookieSettings')}</button>}
     {record.id === 'contact' && <MailLink slot="first" />}
-    {record.id === 'product_vision' && <a class="more" href={ctx.page('portfolio')}>{tr.texts.index.portfolio}</a>}
+    {record.id === 'product_status' && <>
+      <p>{tr.texts.content.checked} <time datetime={status.checkedAt}>{new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(status.checkedAt))}{lang === 'tr' && ' günü'}</time></p>
+      <div class="actions">
+        {ctx.records.portfolio.filter((p: any) => Object.hasOwn(status.products, p.id) && ctx.record('portfolio', p.id)).map((p: any) =>
+          <p><a class="more" href={ctx.record('portfolio', p.id)}>{ctx.tr(p).title}</a> · {ctx.tr(p).stage_label}</p>
+        )}
+      </div>
+    </>}
+    {record.id.startsWith('industry_') && <p>{tr.texts.example.title} · {productStatus.texts.content.planned}</p>}
+    {(record.id.startsWith('industry_') || record.id === 'product_vision' || record.id === 'portfolio') &&
+      <a class="more" href={ctx.page('product_status')}>{record.id === 'product_vision' ? tr.texts.index.portfolio : productStatus.title}</a>}
   </PageHead>
 )}
-{!hero && (guide
+{!hero && !record.legal && record.id !== 'trust' && (guide
   ? <GuideLab lang={lang} path={path} ctx={ctx} />
   : <CompanyLab lang={lang} path={path} ctx={ctx} record={record} />)}
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
 {record.id === 'sectors' && <SectorPlans ctx={ctx} copy={tr.texts.content} />}
 {record.id === 'media' && <BrandKit copy={tr.texts.content} />}
-{record.id === 'founders' && <FounderDraft copy={tr.texts.content} title={tr.title} />}
+{record.id === 'founders' && <FounderDraft guides={ctx.page('founder_library')} copy={tr.texts.content} title={tr.title} />}
 {record.id === 'product_status' && <ProductStatus ctx={ctx} copy={tr.texts.content} />}
 {
-  record.legal && (
+  record.legal && record.id !== 'impressum' && (
     <section class="section section-tight" aria-label={ctx.t(record.legal_draft === false ? 'notice.legalDateTitle' : 'notice.draftLegalTitle')}>
       <div class="wrap"><DraftNotice ctx={ctx} record={record} /></div>
     </section>
@@ -65,8 +78,15 @@ const toc = record.legal ? (record.sections ?? []).filter((s: any) => tr.texts?.
       <Toc ctx={ctx} items={toc} />
       <div class="toc-body"><Sections ctx={ctx} record={record} where={where} /></div>
     </div>
+  ) : record.id === 'founder_faq' ? (
+    <div data-faq-fallback><Sections ctx={ctx} record={record} where={where} /></div>
   ) : (
     <Sections ctx={ctx} record={record} where={where} />
   )
 }
+{record.id === 'impressum' && (
+  <div class="section section-tight">
+    <div class="wrap"><DraftNotice ctx={ctx} record={record} /></div>
+  </div>
+)}
 {record.id === 'site_map' && <SiteMapList ctx={ctx} record={record} />}

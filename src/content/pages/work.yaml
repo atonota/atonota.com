@@ -1,14 +1,7 @@
 id: work
 type: page
 owner: company
-image: head-careers
 sections:
-  - id: focus
-    type: steps
-    items:
-      - { id: problem }
-      - { id: decision }
-      - { id: evidence }
   - id: contact
     type: statement
     band: true

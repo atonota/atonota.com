@@ -425,7 +425,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
             {Head()}
-            <dl class="facts">
+            <dl class:list={['facts', { 'company-register': record.id === 'impressum' }]}>
               {head.rows.map((row: string[]) => (
                 <div>
                   <dt>{row[0]}</dt>
@@ -584,3 +584,18 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
     throw new Error(`${where}: unknown section type "${s.type}"`);
   })
 }
+
+<style>
+  .company-register {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .company-register > div {
+    break-inside: avoid;
+  }
+  @media (min-width: 40rem) {
+    .company-register > div {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--sp-4);
+    }
+  }
+</style>

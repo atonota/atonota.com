@@ -28,7 +28,7 @@ const founderHref = ctx.page('contact', { intent: 'founder' });
       const href = ctx.record('portfolio', r.id);
       return (
         <li class={`venture${i % 2 ? ' venture-reverse' : ''}`}>
-          <div class="venture-media">
+          {(r.image || (r.id === 'corecore' && head.screen)) && <div class="venture-media">
             {r.id === 'corecore' && head.screen ? (
               <figure class="product-screen">
                 <Picture src={ctx.locale === 'tr-TR' ? panelTR : panel} alt=""
@@ -37,7 +37,7 @@ const founderHref = ctx.page('contact', { intent: 'founder' });
                 <figcaption>{head.screen}</figcaption>
               </figure>
             ) : <Photo ctx={ctx} id={r.image} preset="wide" where={`portfolio/${r.id}`} />}
-          </div>
+          </div>}
           <div class="venture-text">
             <p class="venture-sector">{tr.sector}</p>
             <h3 class="venture-name" lang="en">{tr.title}</h3>
@@ -111,3 +111,6 @@ const founderHref = ctx.page('contact', { intent: 'founder' });
     )
   }
 </ul>
+<style>
+  .venture-text:only-child { grid-column: 1 / -1; }
+</style>

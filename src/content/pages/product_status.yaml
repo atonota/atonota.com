@@ -5,7 +5,7 @@ translations:
   tr-TR:
     status: published
     title: "Ürünlerin durumu"
-    summary: "Geliştirdiğimiz ürünlerin kullanım koşullarını ve ürün planlarını ayrı ayrı inceleyin. Planlar için henüz bir çıkış tarihi açıklamadık."
+    summary: "corecore ve idp pass üzerinde çalışıyoruz. Geliştirme aşaması, ürüne erişebileceğiniz anlamına gelmez."
     texts:
       content:
         checked: "Son kontrol"
@@ -13,11 +13,13 @@ translations:
         all: "Tümü"
         development: "Geliştiriliyor"
         planned: "Planlanıyor"
+        access: "Bu ürün henüz kullanıma açık değil."
+        definition: "Bu alanlarda ekiplerin ihtiyaçlarını inceliyoruz. Henüz kullanım veya kayıt imkânı yok."
         roadmap: "Ürün alanlarını inceleyin"
   en-GB:
     status: published
     title: "Product status"
-    summary: "Check availability for products in development and explore our plans. We have not announced release dates for planned products."
+    summary: "We are developing corecore and idp pass. Development does not imply public access."
     texts:
       content:
         checked: "Last checked"
@@ -25,11 +27,13 @@ translations:
         all: "All"
         development: "In development"
         planned: "Planned"
+        access: "This product is not yet available."
+        definition: "We are exploring team needs in these areas. These plans are not open for use or registration."
         roadmap: "Explore product areas"
   de-DE:
     status: published
     title: "Produktstatus"
-    summary: "Prüfen Sie die Verfügbarkeit der Produkte in Entwicklung und entdecken Sie unsere Pläne. Für geplante Produkte haben wir noch keine Veröffentlichungstermine bekannt gegeben."
+    summary: "Wir entwickeln corecore und idp pass. Produkte in Entwicklung sind nicht automatisch öffentlich zugänglich."
     texts:
       content:
         checked: "Zuletzt geprüft"
@@ -37,4 +41,6 @@ translations:
         all: "Alle"
         development: "In Entwicklung"
         planned: "Geplant"
+        access: "Dieses Produkt ist noch nicht verfügbar."
+        definition: "Wir untersuchen den Bedarf von Teams in diesen Bereichen. Nutzung und Registrierung sind noch nicht möglich."
         roadmap: "Produktbereiche ansehen"

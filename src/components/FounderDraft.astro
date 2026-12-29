@@ -1,8 +1,8 @@
 ---
 import MailLink from './MailLink.astro';
 import { company } from '../site.config.mjs';
-interface Props { copy: any; title: string }
-const { copy, title } = Astro.props;
+interface Props { copy: any; title: string; guides: string }
+const { copy, title, guides } = Astro.props;
 const mail = 'mailto:' + company.contact_channels.email + '?subject=' + encodeURIComponent(title);
 ---
 <section class="section band">
@@ -12,6 +12,7 @@ const mail = 'mailto:' + company.contact_channels.email + '?subject=' + encodeUR
       <p>{copy.steps}</p>
       <MailLink />
       <p>{copy.privacy}</p>
+      <a class="more" href={guides}>{copy.guides}</a>
     </div>
     <div>
       <form class="form" id="founder-draft" hidden novalidate autocomplete="off">
