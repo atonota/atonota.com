@@ -136,6 +136,8 @@ test('schema.org: every published page has a valid graph with the type of what i
     const desc = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '';
     const length = [...desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")].length;
     if (length < 70 || length > 160) problems.push(`${r.path}: description ${length} characters`);
+    // A company name ends in "A.Ş.", which is no end of a sentence: the legal notice must not stop there.
+    if (r.id === 'impressum' && !/^[^:]+: AtonotA .+, \d{5} Başakşehir, İstanbul, Türkiye$/.test(desc)) problems.push(`${r.path}: description "${desc}"`);
     if (r.kind === 'detail') {
       const want = TYPE[r.collection](r);
       const node = want ? graph.find((n) => n['@type'] === want && n['@id'] !== `${ORIGIN}/#organization`) : null;

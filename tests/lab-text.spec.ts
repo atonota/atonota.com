@@ -47,3 +47,25 @@ test('200 % text at 320 px: the draft notice keeps its words whole and the list 
   expect(rows.lines).toBe(1);
   expect(rows.top).toBeLessThan(12);
 });
+
+test('200 % text at 320 px: no word of a draft notice is broken, in any language', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  for (const path of ['de/impressum', 'en-gb/legal-notice', 'tr/kunye', 'de/barrierefreiheit', 'tr/yasal/gizlilik']) {
+    await open(page, path);
+    const broken = await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+      const out: string[] = [];
+      const walk = document.createTreeWalker(document.querySelector('.notice')!, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        for (const m of n.textContent!.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(n, m.index);
+          range.setEnd(n, m.index + m[0].length);
+          if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) out.push(m[0]);
+        }
+      }
+      return out;
+    });
+    expect(broken, path).toEqual([]);
+  }
+});

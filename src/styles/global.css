@@ -2804,7 +2804,7 @@ tbody th {
   flex-wrap: wrap;
   gap: var(--sp-4);
   max-width: var(--measure);
-  padding: var(--sp-5);
+  padding: min(var(--sp-5), 8vw);
   border-radius: var(--r-md);
   background: var(--c-primary-soft);
 }
