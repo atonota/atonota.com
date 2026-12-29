@@ -16,7 +16,7 @@ const { copy } = Astro.props;
       <div class="actions">
         <a class="btn btn-primary" href="/brand/atonota-kit.zip" download>{copy.kit}<Icon name="arrow-down" /></a>
         {['svg','png'].map(ext => (
-          <a class="more" href={'/brand/atonota.' + ext} download>{copy.logo} ({ext.toUpperCase()})<Icon name="arrow-down" /></a>
+          <a class="more" data-logo-download={ext} href={'/brand/atonota.' + ext} download>{copy.logo} ({ext.toUpperCase()})<Icon name="arrow-down" /></a>
         ))}
       </div>
       <p>{copy.contact}</p>
