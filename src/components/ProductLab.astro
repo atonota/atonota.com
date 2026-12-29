@@ -245,12 +245,15 @@ const summaries = example?.frames.map(({action,cells}) => {
   }
   .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
   .lab-tools button,.lab-tools input[type=text] {border:var(--line-w) solid var(--c-line);background:var(--c-bg);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm)}
-  .lab-tools button {cursor:pointer;white-space:normal;overflow-wrap:anywhere;transition:none}
+  .lab-tools button {
+    cursor:pointer;white-space:normal;overflow-wrap:anywhere;
+    transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);
+  }
   .lab-tools input {display:block;width:100%;margin:0}
   .lab-tools button:hover {border-color:currentColor}
   .lab-tools button:is(:hover,:active) {transform:none}
-  .lab-tools button:active {background-color:color-mix(in srgb,var(--c-bg) 88%,var(--c-primary-ink))}
-  .lab-tools button[aria-pressed=true]:active {background-color:color-mix(in srgb,var(--c-primary-ink) 88%,var(--c-ink))}
+  .lab-tools button:active {background-color:var(--c-lab-press)}
+  .lab-tools button[aria-pressed=true]:active {background-color:var(--c-lab-selected-press)}
   .lab-tools [aria-pressed] {font-weight:var(--fw-medium)}
   .lab-tools [aria-pressed=true] {--c-focus:currentColor;background:var(--c-primary-ink);color:var(--c-bg)}
   .lab-tools [aria-pressed=true],.lab-tools [data-reset-example] {text-decoration:underline;text-decoration-thickness:var(--underline);text-underline-offset:var(--underline-offset)}
@@ -313,5 +316,8 @@ const summaries = example?.frames.map(({action,cells}) => {
   [data-layout=poster] .lab-item svg {position:absolute;inset:0;width:100%;height:100%;color:var(--c-primary-ink);pointer-events:none}
   @media (prefers-reduced-motion:no-preference) {
     .lab-mark {transition:opacity var(--dur) var(--ease),stroke-width var(--dur) var(--ease)}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .lab-tools button {transition:none}
   }
 </style>

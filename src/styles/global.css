@@ -2072,7 +2072,7 @@ html.no-hyphenation .lang-group .lang-btn {
   text-align: center;
   min-height: var(--hit);
   padding: var(--sp-2) var(--sp-4);
-  line-height: 1.3;
+  line-height: var(--lh-chip);
   border-radius: var(--r-pill);
   background: var(--c-surface-2);
   cursor: pointer;
