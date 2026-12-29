@@ -102,7 +102,8 @@ test('site and portfolio addresses live only in the config file', async () => {
 
 test('the Turkish theme button names change with each state', async ({ page }) => {
   const messages = JSON.parse(readFileSync('src/i18n/tr-TR.json', 'utf8'));
-  const names = [messages.meta.themeToLight, messages.meta.themeToDark, messages.meta.themeToAuto];
+  // On a light system the first press goes to dark, then light, then back to the system.
+  const names = [messages.meta.themeToDark, messages.meta.themeToLight, messages.meta.themeToAuto];
   expect(new Set(names).size).toBe(3);
   await page.emulateMedia({ colorScheme: 'light' });
   await open(page, 'tr');
@@ -122,6 +123,12 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
     await open(page, path);
     const text = await page.evaluate(() => {
       const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
+      // With scripting on, a noscript element holds its markup as text. Read it as the elements a visitor without scripts gets.
+      main.querySelectorAll('noscript').forEach((n) => {
+        const box = document.createElement('div');
+        box.innerHTML = n.textContent || '';
+        n.replaceWith(box);
+      });
       main.querySelectorAll('code, pre, a, script, style, [lang]:not([lang="tr-TR"])').forEach((n) => n.remove());
       return main.textContent || '';
     });
@@ -134,16 +141,17 @@ test('Turkish main text joins no ideas with a middle dot, slash or arrow', async
   expect(problems).toEqual([]);
 });
 
-// No telephone number is given yet; tests/email-contact.spec.ts covers the e-mail address. The contact page shows the postal address and the
-// public GitHub channels, and never an empty mail or phone link.
-test('the contact page shows the postal address and the GitHub channels, and no empty mail or phone link', async ({ page }) => {
+// No telephone number is given yet; tests/email-contact.spec.ts covers the e-mail address. The contact page shows the postal address, leads
+// security reports to the trust centre, and never shows a public GitHub channel or an empty mail or phone link (owner's decision, 29 December 2026).
+test('the contact page shows the postal address and the way to the trust centre, and no GitHub channel or empty mail or phone link', async ({ page }) => {
   for (const path of ['de/kontakt', 'en-gb/contact', 'tr/iletisim']) {
     await open(page, path);
     const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
     expect(text, path).toContain(company.legal_company_name);
     expect(text, path).toContain(company.registered_address.split(',')[0]);
-    expect(await page.locator('main a[href$="/atonota.com/issues"]').count(), path).toBe(1);
-    expect(await page.locator('main a[href$="/security/advisories/new"]').count(), path).toBe(1);
+    await expect(page.locator('main a[href*="github.com"]'), path).toHaveCount(0);
+    const trust = ROUTES.find((r) => r.kind === 'page' && r.id === 'trust' && rel(r.path).split('/')[0] === path.split('/')[0])!;
+    await expect(page.locator(`main a[href="/${rel(trust.path)}"]`).filter({ visible: true }).first(), path).toBeVisible();
     if (!company.contact_channels.email) await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
     if (!company.contact_channels.phone) await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   }

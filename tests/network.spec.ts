@@ -69,8 +69,9 @@ for (const width of [320, 1366]) {
 // The same budget also holds on high-density screens: a phone at 3x and a laptop at 2x.
 const IMAGE_BUDGET: Record<number, number> = { 390: 200 * 1024, 1366: 400 * 1024 };
 const IMAGE_FILE_MAX = 250 * 1024;
+// The pages that show a photo at the top; company and portfolio pages have none in the present layout.
 for (const [width, dpr] of [[390, 1], [1366, 1], [390, 3], [1366, 2]] as const) {
-  for (const path of live(['de', 'de/portfolio', 'de/ueber-uns', 'en-gb/portfolio/idp-pass', 'en-gb/news', 'tr/kariyer', 'tr/iletisim'])) {
+  for (const path of live(['de', 'tr/gelismeler', 'en-gb/updates', 'de/gruenderleitfaeden', 'en-gb/founder-guides/pilot-project', 'tr/kurucu-rehberleri/bilgi-dosyasi'])) {
     test(`images /${path} at ${width} (${dpr}x): first view within the image budget`, async ({ browser }, testInfo) => {
       const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: dpr, serviceWorkers: 'block' });
       const page = await context.newPage();

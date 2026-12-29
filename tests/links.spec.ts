@@ -40,7 +40,9 @@ test('internal links and in-page anchors resolve on every page; addresses have n
   for (const { from, href } of collected) {
     const target = new URL(href);
     if (target.protocol === 'mailto:') {
-      if (href !== MAIL) problems.push(`${label(from)} mails an unexpected address: ${href}`);
+      // The contact choices fill in a subject line. The address stays the same, and nothing else may be filled in.
+      const extra = [...target.searchParams.keys()].filter((key) => key !== 'subject');
+      if (`mailto:${target.pathname}` !== MAIL || extra.length) problems.push(`${label(from)} mails an unexpected address: ${href}`);
       continue;
     }
     if (target.protocol === 'tel:') {
@@ -101,11 +103,14 @@ test('external links are recorded @external', async ({ page, request }, testInfo
   }
 });
 
-test('business applications link to the corresponding language of the product site', async ({ page }) => {
-  for (const [portfolio, products] of [['de/portfolio', 'de/produkte'], ['en-gb/portfolio', 'en-gb/products'], ['tr/portfoy', 'tr/urunler']]) {
+// The portfolio leads to the page of each product; the platform page leads to the product site in the same language.
+test('the portfolio links to its product pages, and corecore to the product site, in the same language', async ({ page }) => {
+  for (const [portfolio, lang] of [['de/portfolio', 'de'], ['en-gb/portfolio', 'en-gb'], ['tr/portfoy', 'tr']]) {
     await page.goto(portfolio);
-    for (const slug of ['hrms-tr', 'crm', 'webshop']) {
-      await expect(page.locator(`main a[href="https://corecore.app/${products}/${slug}"]`)).toHaveCount(1);
+    for (const slug of ['core-hr', 'crm', 'ecommerce', 'corecore']) {
+      expect(await page.locator(`main a[href="${SITE_BASE}/${portfolio}/${slug}"]`).count(), `${portfolio} to ${slug}`).toBeGreaterThan(0);
     }
+    await page.goto(`${portfolio}/corecore`);
+    await expect(page.locator(`main a[href="https://corecore.app/${lang}"]`), portfolio).toHaveCount(1);
   }
 });

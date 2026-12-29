@@ -13,7 +13,7 @@ for (const path of DETAILS) {
       await open(page, path);
       const rows = await page.evaluate(() => {
         // Text inside a boxed component (card, notice, call to action ...) is measured by its box.
-        const BOX = '.card, .quote, .notice, .link-row, .faq details, .cta, .stat, .table-wrap, .form, .timeline > li, .venture, .event, .person, .allocation > li, .feature-story, .split, .fact, .facts > div, .office, .pillars > li, .bento > li, .steps > li, .icon-list > li, .people-group, .tabs, .detail-aside, aside';
+        const BOX = '.lab-heading, .card, .quote, .notice, .link-row, .faq details, .cta, .stat, .table-wrap, .form, .timeline > li, .venture, .event, .person, .allocation > li, .feature-story, .split, .fact, .facts > div, .office, .pillars > li, .bento > li, .steps > li, .icon-list > li, .people-group, .tabs, .detail-aside, aside';
         const edge = (el: Element) => (el.closest(BOX) ?? el).getBoundingClientRect().left;
         // The side column (aside) of a detail page is a column of its own and keeps its own start edge.
         const visible = (el: Element) => !el.closest('.sr-only, aside') && el.getBoundingClientRect().width > 0;

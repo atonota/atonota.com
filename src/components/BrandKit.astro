@@ -16,6 +16,8 @@ function file(name: string) {
     : format.format(entry.size / 1000) + ' KB';
   return { href, size };
 }
+// The type and the size stay on one line while they fit: a narrow button breaks before the bracket.
+const note = (type: string, size: string) => `(${type}, ${size.replace(' ', '\u00a0')})`;
 const assets = ['svg','png'].flatMap(ext => {
   const light = file('atonota.' + ext);
   const dark = file('atonota-on-dark.' + ext);
@@ -37,10 +39,10 @@ const colours = [
     <div class="shortcuts">
       {assets.length > 0 && <a class="btn btn-primary" href="#logos">{copy.logo}<Icon name="arrow-down" /></a>}
       <button class="btn btn-secondary" type="button" hidden data-copy={copy.quote}>{copy.copyProfile}</button>
-      {guide && <a class="more" href={guide.href}>{copy.guide} (PDF · {guide.size})</a>}
+      {guide && <a class="more" href={guide.href}><span>{copy.guide} <span class="note">{note('PDF', guide.size)}</span></span></a>}
       {kit && <div class="kit-links">
         <a class="more" href="#package">{copy.contents}</a>
-        <a class="more" href={kit.href} download>{copy.kit} (ZIP · {kit.size})<Icon name="download" /></a>
+        <a class="more" href={kit.href} download><span>{copy.kit} <span class="note">{note('ZIP', kit.size)}</span></span><Icon name="download" /></a>
       </div>}
       <span role="status" data-copy-status></span>
       <p data-copy-fallback hidden>{copy.quote}</p>
@@ -60,20 +62,20 @@ const colours = [
       {assets.map(({ext, light, dark},i) => (
         <div class="asset">
           <details name="lab-asset" open={!i} data-format={ext}>
-            <summary>{ext.toUpperCase()} · <span data-light={light.size} data-dark={dark.size}>{light.size}</span>
-              <small>{copy.transparent} · {ext==='svg' ? copy.vector : '1920 × 445 px'}</small>
+            <summary>{ext.toUpperCase()} (<span data-light={light.size} data-dark={dark.size}>{light.size}</span>)
+              <small>{copy.transparent}, {ext==='svg' ? copy.vector.charAt(0).toLocaleLowerCase(ctx.locale) + copy.vector.slice(1) : '1920 × 445 px'}</small>
             </summary>
-            <figure><img alt={site.productName} src={light.href} data-light={light.href} data-dark={dark.href} loading="lazy" /></figure>
+            <figure><img alt={site.productName} src={light.href} data-light={light.href} data-dark={dark.href} width={ext==='svg' ? 1104 : 1920} height={ext==='svg' ? 256 : 445} loading="lazy" decoding="async" /></figure>
           </details>
           <a class="more" data-logo-download={ext} href={light.href} download>{copy.logo} ({ext.toUpperCase()})<Icon name="download" /></a>
-          <noscript><a class="more" href={dark.href} download>{copy.dark} · {ext.toUpperCase()} · {dark.size}</a></noscript>
+          <noscript><a class="more" href={dark.href} download><span>{copy.dark} <span class="note">{note(ext.toUpperCase(), dark.size)}</span></span></a></noscript>
         </div>
       ))}
     </section>}
     {kit && <section id="package" class="stack package">
       <h2>{copy.packageTitle}</h2>
-      <p>{copy.languages}<br/>{copy.updated} · <time datetime={updated}>{date}{lang==='tr' && ' günü'}</time>
-        <br/>{kitIdLabel} · <code>{updated}</code>
+      <p>{copy.languages}<br/>{copy.updated}: <time datetime={updated}>{date}{lang==='tr' && ' günü'}</time>
+        <br/>{kitIdLabel}: <code>{updated}</code>
       </p>
       <ul>
         <li>{copy.logos} (SVG, PNG, PDF)</li>
@@ -84,7 +86,7 @@ const colours = [
         <li>{copy.additional}</li>
         <li>{copy.archive}</li>
       </ul>
-      <a class="btn btn-primary" href={kit.href} download>{copy.kit} (ZIP · {kit.size})<Icon name="download" /></a>
+      <a class="btn btn-primary" href={kit.href} download><span>{copy.kit} <span class="note">{note('ZIP', kit.size)}</span></span><Icon name="download" /></a>
     </section>}
   </div>
 
@@ -109,7 +111,7 @@ const colours = [
         <h3>{copy.legal}</h3>
         <p>{company.legal_company_name}</p>
         <a class="more" href={ctx.page('impressum')}>{copy.imprint}<Icon name="arrow" /></a>
-        {profile && <a class="btn btn-secondary" href={profile.href}>{copy.profile} (PDF · {profile.size})</a>}
+        {profile && <a class="btn btn-secondary" href={profile.href}><span>{copy.profile} <span class="note">{note('PDF', profile.size)}</span></span></a>}
         {company.contact_channels.email && <>
           <h3 id="press-contact">{copy.contactTitle}</h3>
           <p>{copy.contact}</p>
@@ -130,7 +132,7 @@ const colours = [
       <h2>{copy.tips}</h2>
       <p>{copy.space}</p>
       <p>{copy.check}</p>
-      {guide && <a class="more" href={guide.href}>{copy.guide} (PDF · {guide.size})<Icon name="arrow" /></a>}
+      {guide && <a class="more" href={guide.href}><span>{copy.guide} <span class="note">{note('PDF', guide.size)}</span></span><Icon name="arrow" /></a>}
     </section>
   </div>
 
@@ -160,8 +162,10 @@ const colours = [
     gap:var(--sp-6);
     align-items:start;
   }
-  .brand-kit {gap:var(--sp-7); overflow-wrap:anywhere;}
-  .brand-kit :is(.btn,.more) {max-inline-size:100%; min-width:0; flex-wrap:wrap;}
+  .brand-kit {gap:var(--sp-7); overflow-wrap:break-word;}
+  .brand-kit :is(.btn,.more) {max-inline-size:100%; min-width:0; flex-wrap:nowrap;}
+  .brand-kit :is(.btn,.more) :global(svg) {flex:none;}
+  .note {display:inline-block;}
   .stack {gap:var(--sp-3);}
   .stack > :is(.btn,.more) {justify-self:start;}
   .stack h2 {font-size:var(--fs-quote);margin-block-end:var(--sp-2);}

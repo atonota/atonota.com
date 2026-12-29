@@ -44,13 +44,15 @@ test('contact 320 x 640 before the cookie decision: the address stands above the
   }
 });
 
-test('the sentence that asks for an e-mail holds the address as a link', async ({ page }) => {
+test('every subject on the contact page leads to the same address', async ({ page }) => {
   for (const path of PATHS) {
     await open(page, path);
-    const link = page.locator('main #intro a[href^="mailto:"], main .statement a[href^="mailto:"]');
-    await expect(link, path).toHaveCount(1);
-    await expect(link, path).toHaveText(MAIL);
-    await expect(link, path).toHaveAttribute('href', `mailto:${MAIL}`);
+    const links = page.locator('main [data-company-lab] a[href^="mailto:"]');
+    expect(await links.count(), path).toBeGreaterThan(1);
+    for (const link of await links.all()) {
+      await expect(link, path).toContainText(MAIL);
+      expect((await link.getAttribute('href'))!.split('?')[0], path).toBe(`mailto:${MAIL}`);
+    }
   }
 });
 
@@ -99,7 +101,10 @@ for (const fallback of [false, true]) {
 test('every page shows the address in its footer; security.txt names it too', async ({ request }) => {
   for (const path of PAGES.filter((p) => p !== '404.html')) {
     const html = await (await request.get(path)).text();
-    expect(html.slice(html.indexOf('<footer')), path).toContain(`href="mailto:${MAIL}"`);
+    // The legal notice gives the company details in its text, so its footer does not repeat them.
+    const notice = LOCALE_CODES.some((l: string) => path === pathOf('pages', 'impressum', l));
+    const [from, to] = notice ? [html.indexOf('<main'), html.indexOf('</main>')] : [html.indexOf('<footer'), html.length];
+    expect(html.slice(from, to), path).toContain(`href="mailto:${MAIL}"`);
   }
   expect(readFileSync('dist/.well-known/security.txt', 'utf8')).toContain(`Contact: mailto:${MAIL}`);
 });

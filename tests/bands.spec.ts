@@ -1,6 +1,6 @@
 // HAREKET.md sections 6 and 6a: full-width photo bands. The photo is a fixed "window" while the
 // band scrolls over it (clip-path keeps it inside the band), absolute with reduced motion, and
-// every landing, listing and detail page ends with such a band and one next step.
+// the home page ends with such a band. Listing and detail pages end with a plain band and one next step.
 import { expect, test } from '@playwright/test';
 import { ROUTES, open, rel } from './helpers';
 
@@ -50,19 +50,34 @@ test('band photos below the fold load late', async ({ page }) => {
   expect(await page.locator('.band-photo img').first().getAttribute('loading')).toBe('lazy');
 });
 
-// Landing and listing pages (every page with a call to action) and every detail page.
-const WITH_BAND = ROUTES.filter((r) => r.locale === 'en-GB' && (r.kind === 'detail' || (r.record.sections ?? []).some((s: any) => s.type === 'cta'))).map((r) => rel(r.path));
-test('every landing, listing and detail page has a photo band with its own photo', async ({ page }) => {
-  // Demo pages never ship: home, about, portfolio and the two product pages remain.
-  expect(WITH_BAND.length).toBeGreaterThanOrEqual(5);
-  test.setTimeout(90_000 + WITH_BAND.length * 1_000); // Each route requires a browser navigation.
+// The home page closes with a photo band. The portfolio and its products close with a plain band: one photo repeated on
+// every product page would say nothing new (owner's decision, 29 December 2026).
+const cta = (r: any) => (r.record.sections ?? []).find((s: any) => s.type === 'cta');
+const WITH_BAND = ROUTES.filter((r) => r.locale === 'en-GB' && r.kind === 'page' && cta(r)?.photo).map((r) => rel(r.path));
+const PLAIN = ROUTES.filter((r) => r.locale === 'en-GB' && (r.kind === 'detail' || (cta(r) && !cta(r).photo))).map((r) => rel(r.path));
+
+test('a page with a photo for its closing band shows it, and no photo repeats on the page', async ({ page }) => {
+  expect(WITH_BAND).toContain('en-gb');
   for (const path of WITH_BAND) {
     await open(page, path);
     const base = (src: string) => src.split('/').pop()!.split('.')[0];
     const bands = (await page.locator('.band-photo img').evaluateAll((els) => els.map((i) => (i as HTMLImageElement).src))).map(base);
     expect(bands.length, path).toBeGreaterThan(0);
-    // No photo repeats on the same page.
     const others = (await page.locator('main img').evaluateAll((els) => els.filter((i) => !i.closest('.band-media')).map((i) => (i as HTMLImageElement).src))).map(base);
     for (const b of bands) expect(others, path).not.toContain(b);
+  }
+});
+
+test('the portfolio and every product page close with one plain band, one heading and one next step', async ({ page }) => {
+  expect(PLAIN.length).toBeGreaterThanOrEqual(5);
+  test.setTimeout(90_000 + PLAIN.length * 1_000); // Each route requires a browser navigation.
+  for (const path of PLAIN) {
+    await open(page, path);
+    const band = page.locator('main .section-cta');
+    await expect(band, path).toHaveCount(1);
+    await expect(band.locator('img'), path).toHaveCount(0);
+    await expect(band.locator('h2'), path).toHaveCount(1);
+    await expect(band.locator('a.btn[href]'), path).toHaveCount(1);
+    await expect(band.locator('a.btn[href]'), path).toBeVisible();
   }
 });

@@ -7,6 +7,7 @@ import SeoHead from '../components/SeoHead.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import LanguageDialog from '../components/LanguageDialog.astro';
 import { site } from '../site.config.mjs';
+import readingPlace from '../scripts/reading-place.js?url&no-inline';
 // Only the face used above the fold is preloaded (Outfit, latin subset).
 import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 
@@ -38,10 +39,12 @@ interface Props {
 const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail, reading = false, language } = Astro.props;
 const { locale } = ctx;
 const fullTitle = home ? `${site.productName}: ${title}` : `${title} | ${site.productName}`;
+// The theme button says what its next press does. From "system" the first press turns the theme that shows
+// around, so that press always changes something.
 const theme = {
-  auto: ctx.t('meta.themeToLight'),
-  light: ctx.t('meta.themeToDark'),
-  dark: ctx.t('meta.themeToAuto'),
+  light: ctx.t('meta.themeToLight'),
+  dark: ctx.t('meta.themeToDark'),
+  auto: ctx.t('meta.themeToAuto'),
 };
 ---
 <!doctype html>
@@ -114,6 +117,39 @@ const theme = {
         startLanguageChoice();
       </script>
     )}
+    {/* Keeps the reading place of keyboard users. The file comes with the first key or press, so the first
+        view stays light; until it is there the browser's own order holds. After a failure the next key or
+        press asks again. */}
+    {language !== 'wait' && (
+      <script is:inline define:vars={{ readingPlace }}>
+        let pressed;
+        let loading;
+        const load = (e) => {
+          pressed = e.type === 'mousedown' ? e.target : null;
+          loading ??= import(readingPlace).then((m) => {
+            removeEventListener('mousedown', load, true);
+            removeEventListener('keydown', load, true);
+            m.setupReadingPlace(pressed);
+          }).catch(() => { loading = null; });
+        };
+        addEventListener('mousedown', load, true);
+        addEventListener('keydown', load, true);
+      </script>
+    )}
+    {/* What this script does, in its order. The notes stand here because its own comments would travel to
+        every visitor and count toward the script budget (tests/network.spec.ts).
+        - Photo bands: the photo becomes a fixed window only near the viewport, so the lazy image
+          still loads late (a fixed image always counts as visible).
+        - Reveal: items below the fold rise and fade in the first time they enter the viewport.
+          Nothing is hidden without JavaScript or IntersectionObserver, or with reduced motion
+          (CSS).
+        - "On this page": mark the section being read, the last one whose heading has reached the
+          upper 30 % of the viewport. Checked on scroll, so a jump that skips the band still counts.
+        - Words that do not fit even after hyphenation (for example "Geschäftsbericht" at 200 % text
+          on a 320 px screen): WebKit ignores overflow-wrap while hyphens is auto, so such a box
+          switches to manual hyphens and the word breaks inside its own line, never past it.
+        - Animated logo: plays once (on load, or when it first scrolls into view) and again on hover
+          or keyboard focus of its link. CSS keeps it still with reduced motion. */}
     <script is:inline>
       (function () {
         var scrim = document.querySelector('.scrim');
@@ -125,8 +161,6 @@ const theme = {
             opener.focus();
           });
         }
-        // Photo bands: the photo becomes a fixed window only near the viewport, so the lazy
-        // image still loads late (a fixed image always counts as visible).
         var bands = document.querySelectorAll('.band-photo');
         if (bands.length && 'IntersectionObserver' in window) {
           var near = new IntersectionObserver(function (entries) {
@@ -138,8 +172,6 @@ const theme = {
           }, { rootMargin: '50% 0px' });
           bands.forEach(function (b) { near.observe(b); });
         }
-        // Reveal: items below the fold rise and fade in the first time they enter the viewport.
-        // Nothing is hidden without JavaScript or IntersectionObserver, or with reduced motion (CSS).
         if ('IntersectionObserver' in window) {
           var items = document.querySelectorAll('main :is(.grid, .stats, .steps, .pillars, .paths, .people, .bento, .quotes, .events, .icon-list, .facts) > *');
           var seen = new IntersectionObserver(function (entries) {
@@ -158,8 +190,6 @@ const theme = {
           });
           document.documentElement.classList.add('reveal');
         }
-        // "On this page": mark the section being read, the last one whose heading has reached the
-        // upper 30 % of the viewport. Checked on scroll, so a jump that skips the band still counts.
         var toc = document.querySelector('[data-toc]');
         if (toc) {
           var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
@@ -180,9 +210,6 @@ const theme = {
           addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
           spy();
         }
-        // Words that do not fit even after hyphenation (for example "Geschäftsbericht" at 200 %
-        // text on a 320 px screen): WebKit ignores overflow-wrap while hyphens is auto, so such a
-        // box switches to manual hyphens and the word breaks inside its own line, never past it.
         var TEXT = 'h1, h2, h3, h4, p, li, dt, dd, figcaption, legend, label, summary, blockquote';
         var fitting = false;
         var fit = function () {
@@ -201,8 +228,6 @@ const theme = {
           }).observe(document.body);
         }
         fit();
-        // Animated logo: plays once (on load, or when it first scrolls into view) and again on
-        // hover or keyboard focus of its link. CSS keeps it still with reduced motion.
         var play = function (logo) {
           logo.removeAttribute('data-logo-play');
           void logo.offsetWidth;
@@ -233,16 +258,21 @@ const theme = {
 
         var themeBtn = document.querySelector('.theme-toggle');
         if (themeBtn) {
-          var order = ['auto', 'light', 'dark'];
+          var systemDark = matchMedia('(prefers-color-scheme: dark)');
+          var after = function (choice) {
+            var order = systemDark.matches ? ['auto', 'light', 'dark'] : ['auto', 'dark', 'light'];
+            return order[(order.indexOf(choice) + 1) % order.length];
+          };
           var label = themeBtn.querySelector('.theme-label');
           var render = function (choice) {
             themeBtn.setAttribute('data-choice', choice);
-            label.textContent = themeNames[choice];
+            label.textContent = themeNames[after(choice)];
           };
           render(d.getAttribute('data-theme-choice') || 'auto');
+          systemDark.addEventListener('change', function () { render(themeBtn.getAttribute('data-choice')); });
           themeBtn.hidden = false;
           themeBtn.addEventListener('click', function () {
-            var next = order[(order.indexOf(themeBtn.getAttribute('data-choice')) + 1) % order.length];
+            var next = after(themeBtn.getAttribute('data-choice'));
             if (next === 'auto') d.removeAttribute('data-theme');
             else d.setAttribute('data-theme', next);
             d.setAttribute('data-theme-choice', next);

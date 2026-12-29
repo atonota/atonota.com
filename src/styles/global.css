@@ -306,7 +306,7 @@ html[data-kbd] :is(.choice, .chip-option, .switch):has(input:focus) {
 
 @media (forced-colors: active) {
   :where(html[data-kbd], html:not(.js)) :focus-visible {
-    outline: 2px solid CanvasText;
+    outline: var(--focus-outline) solid CanvasText;
   }
 }
 
@@ -318,7 +318,7 @@ html[data-kbd] :is(.choice, .chip-option, .switch):has(input:focus) {
   }
 
   :is(html[data-kbd], html:not(.js)) main:focus-visible::before {
-    outline: 2px solid CanvasText;
+    outline: var(--focus-outline) solid CanvasText;
   }
 }
 
@@ -557,11 +557,30 @@ html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:f
   text-decoration: none;
 }
 
+/* The address is one long word: its column may shrink, so it breaks inside the page at large text sizes. */
 .prose a.more[href^="mailto:"] {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
+  min-inline-size: 0;
   max-inline-size: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   -webkit-hyphens: none;
   hyphens: none;
+}
+
+/* The related documents of the legal notice are controls of their own, not links inside a sentence. */
+[aria-labelledby="sec-documents"] .prose li > a {
+  /* A grid keeps the list marker beside the first line when a long word needs two lines. */
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
+  align-content: center;
+  min-inline-size: var(--hit);
+  max-inline-size: 100%;
+  min-block-size: var(--hit);
+}
+
+[aria-labelledby="sec-documents"] .prose ul {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .more:hover {
@@ -2780,16 +2799,23 @@ tbody th {
 /* ---------- Notice ---------- */
 
 .notice {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  /* With very large text the words move below the icon instead of breaking in a narrow column. */
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--sp-4);
   max-width: var(--measure);
-  padding: var(--sp-5);
+  padding: min(var(--sp-5), 8vw);
   border-radius: var(--r-md);
   background: var(--c-primary-soft);
 }
 
+.notice > :not(.icon) {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+}
+
 .notice > .icon {
+  flex: none;
   color: var(--c-primary-ink);
 }
 

@@ -117,7 +117,9 @@ for (const [width, height] of [[320, 640], [640, 320], [1280, 800]] as const) {
     await openFresh(page, HOME);
     await expect(page.locator('html')).toHaveAttribute('data-consent-shown', '');
     const reject = page.locator('#consent [data-consent-action="reject"]');
-    for (let i = 0; i < 90 && !(await reject.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press(tabKeys(browserName).next);
+    // One press for each control on the page is enough to reach the banner.
+    const stops = await page.locator('a[href], button, input, select, summary, [tabindex="0"]').count();
+    for (let i = 0; i < stops && !(await reject.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press(tabKeys(browserName).next);
     await expect(reject).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('#consent')).toBeHidden();

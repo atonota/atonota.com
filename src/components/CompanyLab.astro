@@ -79,7 +79,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
              {item.columns && <div class="side">{item.columns.map(([label,body])=><div><h4>{label}</h4><p>{body}</p></div>)}</div>}
              {item.links && <ol class="destinations" role="list">
                {item.links.map((link,index)=><li>
-                 <a href={link.href} class="more"><span class="destination-label">{data.style==='route' ? (index+1)+'. ' : ''}{link.label} <span aria-hidden="true">→</span></span></a>
+                 <a href={link.href} class="more"><span class="destination-label">{data.style==='route' ? (index+1)+'. ' : ''}{link.label.includes('@') ? link.label.split(/(?<=@)|(?=\.)/).map((part: string, i: number) => <>{i > 0 && <wbr />}{part}</>) : link.label} <span aria-hidden="true">→</span></span></a>
                </li>)}
              </ol>}
              {item.copy && <button hidden type="button" class="btn btn-secondary" data-copy={item.copy}>{copy}</button>}
@@ -95,7 +95,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
  {brand && <BrandKit copy={ctx.tr(record).texts.content} ctx={ctx} lang={lang} />}
  {cookies && <div data-cookie hidden data-on={t('Açık','On','An')} data-off={t('Kapalı','Off','Aus')} data-unset={t('Belirtilmedi','Unset','Nicht festgelegt')}>
    <h2>{ctx.t('footer.cookieSettings')}</h2>
-   <p role="status">{t('Kayıtlı tercih','Saved choice','Gespeicherte Auswahl')} · {t('Analiz','Analytics','Analyse')} <b data-purpose="analytics"></b> · {t('Pazarlama','Marketing','Marketing')} <b data-purpose="marketing"></b></p>
+   <p role="status">{t('Kayıtlı tercih','Saved choice','Gespeicherte Auswahl')}: {t('Analiz','Analytics','Analyse')} <b data-purpose="analytics"></b>, {t('Pazarlama','Marketing','Marketing')} <b data-purpose="marketing"></b></p>
    <button class="btn btn-secondary" type="button" data-settings>{ctx.t('consent.settings')}</button>
    <button class="btn btn-secondary" type="button" data-undo hidden>{t('Kaydedilmemiş değişiklikleri geri al','Undo unsaved changes','Ungespeicherte Änderungen zurücknehmen')}</button>
  </div>}
@@ -238,7 +238,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
   });
 </script>
 <style>
-  .company {overflow-wrap:anywhere;}
+  .company {overflow-wrap:break-word;}
   .company [data-reset] {background:transparent;}
   .visual-result {min-width:0;}
   :global(html.js) #lab-result,.alternatives {display:grid;grid-template-columns:minmax(0,1fr);}
@@ -269,7 +269,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
   .difference-controls button:active {color:var(--c-lab-selected-press);}
   #lab-difference-help {padding:var(--sp-3);border-radius:var(--r-md);background:var(--c-surface-2);}
   .destinations {display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;padding:0;}
-  .destinations li,.destination-label {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;}
+  .destinations li,.destination-label {min-width:0;max-width:100%;overflow-wrap:break-word;white-space:normal;}
   .destinations a {min-width:var(--hit);}
   .pick {
     flex:1 1 var(--lab-choice-min);
@@ -284,7 +284,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
     background:var(--c-surface-2);
     color:var(--c-ink);
     font-weight:var(--fw-strong);
-    overflow-wrap:anywhere;
+    overflow-wrap:break-word;
     transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
   }
   .pick-check {text-align:center;line-height:var(--lh-check);font-size:var(--fs-body);}

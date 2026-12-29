@@ -6,7 +6,7 @@ import { loadSite } from '../lib/content';
 import { makeContext } from '../lib/context.mjs';
 import { alternatesOf } from '../lib/site-data.mjs';
 import { DETAIL_TEMPLATES, LOCALE_CODES, PAGE_PARENT, absolute, detailPath, localPath, registryLabel } from '../lib/registry.mjs';
-import { SITE_BASE } from '../site.config.mjs';
+import { SITE_BASE, company } from '../site.config.mjs';
 
 export async function getStaticPaths() {
   const { records, routes } = await loadSite();
@@ -62,8 +62,8 @@ const trail =
 ) : (
 <Base
   ctx={ctx}
-  title={route.id.startsWith('industry_') ? tr.title + ' · ' + ctx.tr(ctx.records.pages.find((page: any) => page.id === 'sectors')).title : tr.title}
-  description={tr.summary}
+  title={route.id.startsWith('industry_') ? ctx.tr(ctx.records.pages.find((page: any) => page.id === 'sectors')).title + ': ' + tr.title : tr.title}
+  description={route.id === 'impressum' ? `${tr.title}: ${company.legal_company_name}, ${company.postal_address.postal_code} ${company.postal_address.locality}, ${company.postal_address.region}, Türkiye` : tr.summary}
   alternates={alternates}
   versions={versions}
   canonical={canonical}

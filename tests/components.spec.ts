@@ -18,9 +18,10 @@ const gridColumns = (page: Page, scope: string, min = 3) =>
 test.describe('listing pages', () => {
   // Card grids with at least three cards on published pages (demo listings never ship).
   const LISTINGS = [
-    ['contact channels', 'de/kontakt'],
-    ['contact channels', 'en-gb/contact'],
-    ['contact channels', 'tr/iletisim'],
+    ['home', 'de'],
+    ['home', 'tr'],
+    ['partners', 'en-gb/partners'],
+    ['group', 'en-gb/group'],
   ] as const;
   for (const [width, columns] of [[1366, 3], [768, 2], [390, 1]] as const) {
     test(`card grids show ${columns} column(s) at ${width} px`, async ({ page }) => {

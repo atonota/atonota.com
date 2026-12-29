@@ -124,6 +124,7 @@
   --hit: 44px;
   --control-h: 3rem;
   --focus-bar: 3px;
+  --focus-outline: 2px; /* high contrast only */
 
   /* Motion: owner's contract, symmetric easeInOut cubic, positive durations both ways. */
   --ease: cubic-bezier(0.65, 0, 0.35, 1);

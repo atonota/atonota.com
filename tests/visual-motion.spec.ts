@@ -1,5 +1,5 @@
 import {test, expect} from '@playwright/test';
-import {open} from './helpers';
+import {open,tabKeys} from './helpers';
 
 test('peaks, live branch selection and reduced motion',async({page})=>{
   await page.setViewportSize({width:390,height:844});
@@ -88,13 +88,14 @@ test('a press near the edge leaves the control in place',async({page})=>{
   await page.mouse.up();
   await expect(button).toHaveAttribute('aria-pressed','true');
 });
-test('the keyboard focus bar stays visible throughout a Space press',async({page})=>{
+test('the keyboard focus bar stays visible throughout a Space press',async({page,browserName})=>{
+  const keys=tabKeys(browserName);
   await page.setViewportSize({width:320,height:740});
   await open(page,'tr/portfoy/crm');
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');
   const controls=page.locator('product-lab button[data-choice]');
   await controls.first().focus();
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(keys.next);
   const next=controls.nth(1);
   await expect(next).toBeFocused();
   const bar=()=>next.evaluate(el=>getComputedStyle(el).boxShadow);
@@ -109,6 +110,6 @@ test('the keyboard focus bar stays visible throughout a Space press',async({page
   await page.keyboard.up('Space');
   await expect(next).toHaveAttribute('aria-pressed','true');
   expect(await bar()).toContain('0px -3px 0px 0px inset');
-  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press(keys.prev);
   await expect(controls.first()).toBeFocused();
 });
