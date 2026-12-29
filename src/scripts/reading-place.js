@@ -8,6 +8,9 @@
 // reading goes on from it: Tab to the first stop after it, Shift+Tab to the last one before it.
 const STOPS = 'a[href], button, input, select, textarea, summary, iframe, audio, video, [contenteditable], [tabindex]';
 
+// A line of text is a little higher than its letters.
+const SLACK = 4;
+
 // Also false for the content of a closed <details>. Safari before 17.4 does not have checkVisibility and has no
 // boxes there. A stop that is disabled or invisible in another way does no harm: the browser steps over it.
 /** @param {HTMLElement} el */
@@ -20,18 +23,22 @@ const reachable = (el) =>
 const sticks = (el, main) =>
   !!el && el !== main && ((!!el.nextElementSibling && getComputedStyle(el).position === 'sticky') || sticks(el.parentElement, main));
 
-/** @param {EventTarget | null} [first] what was pressed before this file was there */
+/** @param {MouseEvent | null} [first] the press that came before this file was there */
 export function setupReadingPlace(first) {
   const main = document.getElementById('main');
   if (!main) return;
   /** @type {Element | null} */
   let pressed = null;
+  let pressedAt = 0;
   // Text only: the nearest thing around it that takes the focus is the main content itself.
-  const press = (target) => {
+  /** @param {MouseEvent | null} [event] */
+  const press = (event) => {
+    const target = event?.target;
+    pressedAt = event?.pageY ?? 0;
     pressed = target instanceof Element && target.closest(STOPS) === main ? target : null;
   };
   if (document.activeElement === main) press(first);
-  document.addEventListener('mousedown', (event) => press(event.target), true);
+  document.addEventListener('mousedown', press, true);
   // The focus went elsewhere: when it comes back, it does not come from that press.
   document.addEventListener('focusin', (event) => {
     if (event.target !== main) pressed = null;
@@ -53,7 +60,7 @@ export function setupReadingPlace(first) {
       else from.setStart(pressed, 0);
       from.collapse(true);
       // A press left of a line that begins with a link leaves its point in that link, before the first letter. The link
-      // is still to be read: the reading goes on from the place before it.
+      // is still to be read: the reading goes on from the place before it. A press below that line is past the link.
       /** @type {Range | Element} */
       let spot = from;
       const around = exact && anchorNode.parentElement?.closest(STOPS);
@@ -61,9 +68,10 @@ export function setupReadingPlace(first) {
         const read = document.createRange();
         read.setStart(around, 0);
         read.setEnd(anchorNode, anchorOffset);
-        if (!read.toString().trim()) spot = around;
+        const end = around.getBoundingClientRect().bottom + scrollY + SLACK;
+        if (!read.toString().trim() && pressedAt <= end) spot = around;
       }
-      const { top, bottom } = spot.getClientRects()[0] ?? pressed.getBoundingClientRect();
+      const { top, bottom } = spot === from ? from.getClientRects()[0] ?? pressed.getBoundingClientRect() : spot.getBoundingClientRect();
       if (spot !== from) from.setStartBefore(spot);
       from.collapse(true);
       if (bottom <= line || top >= innerHeight) {
