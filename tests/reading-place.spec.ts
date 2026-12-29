@@ -511,25 +511,42 @@ test('high contrast: the outline of every link in the list "On this page" stays 
   await context.close();
 });
 
-// The line begins with a link, and the press lands on the room left of it: that link is the next one to read.
-test('a press left of a line that begins with a link: Tab goes to that link', async ({ page, browserName }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  for (const back of [false, true]) {
-    await start(page, pathOf('pages', 'cookies', 'tr-TR'), false);
-    const at = await page.evaluate(() => {
-      const box = document.createElement('div');
-      box.style.cssText = 'padding:300px 80px 900px';
-      box.innerHTML = '<p><a id="one" href="#a">one</a></p><p><a id="first" href="#b"><span>two</span></a> and more words</p><p><a id="three" href="#c">three</a></p>';
-      document.getElementById('main')!.append(box);
-      const link = document.getElementById('first')!;
-      link.scrollIntoView({ block: 'center', behavior: 'instant' });
-      const r = link.getBoundingClientRect();
-      return { x: r.left - 20, y: r.top + r.height / 2 };
-    });
-    await page.mouse.click(at.x, at.y);
-    await page.waitForFunction(() => performance.getEntriesByType('resource').some((r) => r.name.includes('reading-place')));
-    await page.waitForTimeout(100);
-    await page.keyboard.press(key(browserName, back));
-    await expect(page.locator(':focus')).toHaveAttribute('id', back ? 'one' : 'first');
-  }
-});
+// The line begins with a stop and the press lands on the room left of it: that stop is the next one to read.
+const STARTS = {
+  link: '<p><a id="begin" href="#t"><b>first words</b></a> and more words</p>',
+  'link with a space first': '<p><a id="begin" href="#t"> first words</a> and more words</p>',
+  'link with a space before its label': '<p><a id="begin" href="#t"> <span>first words</span></a> and more words</p>',
+  question: '<details><summary id="begin"><span>first words</span></summary><p>answer</p></details>',
+};
+for (const [name, html] of Object.entries(STARTS)) {
+  test(`a press left of a line that begins with a ${name}: Tab goes to it, unless the visitor has scrolled on`, async ({ page, browserName }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await start(page, PLACES[0][1], false);
+    await page.evaluate(SENTENCE);
+    await page.evaluate((start) => {
+      document.getElementById('words')!.outerHTML = `<div style="padding:1500px 0 1500px 80px">${start}</div>`;
+      const place = (id: string, share: number) => {
+        const link = Object.assign(document.createElement('a'), { id, href: '#x', textContent: id });
+        const begin = document.getElementById('begin')!.closest('p, details')!;
+        link.style.cssText = `position:absolute;margin-top:${share}px`;
+        begin[share < 0 ? 'before' : 'after'](link);
+      };
+      place('above', -1000);
+      place('below', 1000);
+      document.getElementById('begin')!.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }, html);
+    await page.waitForTimeout(300);
+    for (const [scroll, back, next] of [[0, false, 'begin'], [0, true, 'above'], [-1000, false, 'above'], [1000, true, 'begin']] as const) {
+      await page.locator('#begin').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const box = (await page.locator('#begin').boundingBox())!;
+      await page.mouse.click(box.x - 40, box.y + box.height / 2);
+      await expect(page.locator('main')).toBeFocused();
+      await page.waitForTimeout(300);
+      await page.evaluate((y) => scrollBy({ top: y, behavior: 'instant' }), scroll);
+      await page.waitForTimeout(100);
+      await page.keyboard.press(key(browserName, back));
+      await expect(page.locator(`#${next}`), `scrolled by ${scroll}, ${back ? 'Shift+Tab' : 'Tab'}`).toBeFocused({ timeout: 2000 });
+    }
+  });
+}

@@ -49,13 +49,23 @@ export function setupReadingPlace(first) {
       // element counts.
       const { anchorNode, anchorOffset } = getSelection() ?? {};
       exact = pressed.contains(anchorNode ?? null);
-      // The first letter of a link stands for the place before that link: it is still to be read.
-      const link = anchorOffset === 0 && anchorNode?.parentElement?.closest('a[href]');
-      if (exact && link && link !== pressed && link.textContent?.startsWith(anchorNode.textContent)) from.setStartBefore(link);
-      else if (exact) from.setStart(anchorNode, anchorOffset);
+      if (exact) from.setStart(anchorNode, anchorOffset);
       else from.setStart(pressed, 0);
       from.collapse(true);
-      const { top, bottom } = from.getClientRects()[0] ?? pressed.getBoundingClientRect();
+      // A press left of a line that begins with a link leaves its point in that link, before the first letter. The link
+      // is still to be read: the reading goes on from the place before it.
+      /** @type {Range | Element} */
+      let spot = from;
+      const around = exact && anchorNode.parentElement?.closest(STOPS);
+      if (around && around !== main) {
+        const read = document.createRange();
+        read.setStart(around, 0);
+        read.setEnd(anchorNode, anchorOffset);
+        if (!read.toString().trim()) spot = around;
+      }
+      const { top, bottom } = spot.getClientRects()[0] ?? pressed.getBoundingClientRect();
+      if (spot !== from) from.setStartBefore(spot);
+      from.collapse(true);
       if (bottom <= line || top >= innerHeight) {
         pressed = null;
         exact = false;
