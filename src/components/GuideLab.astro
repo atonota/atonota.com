@@ -161,7 +161,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
   .actions {grid-column:1/-1; margin-block-start:0;}
   .actions:has([data-copy]) {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-2);}
   [data-copied] {grid-column:1/-1;}
-  .choice {background:var(--c-surface); padding:var(--sp-3); font-weight:var(--fw-medium); max-inline-size:100%; min-inline-size:0;}
+  .choice {display:grid; grid-template-columns:auto minmax(0,1fr); background:var(--c-surface); padding:var(--sp-3); font-weight:var(--fw-medium); max-inline-size:100%; min-inline-size:0;}
   fieldset > .choice {margin-block-start:var(--sp-2);}
   @container (min-width:22rem) {
     .options:has(> :last-child:nth-child(even)) {grid-template-columns:repeat(2,minmax(0,1fr));}
