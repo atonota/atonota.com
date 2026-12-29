@@ -59,15 +59,25 @@ const topics = sectors ? [t('Takvim','Calendar','Kalender'),t('Belge','Document'
   </div>
 </section>
 <style>
-  form, ul {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-4); margin-block-start:var(--sp-4); overflow-wrap:anywhere;}
+  form, ul {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-4); overflow-wrap:anywhere;}
+  form {margin-block-start:var(--sp-4); container-type:inline-size;}
   ul {grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--col-min)),1fr)); list-style:none;}
   li {padding-block:var(--sp-3); border-block-start:var(--line-w) solid var(--c-line-strong);}
   span {display:flex; align-items:center; gap:var(--sp-3); color:var(--c-ink-2);}
   svg {width:var(--sp-6); flex:none; color:var(--c-primary-ink);}
   fieldset {border:0; margin:0; padding:0; min-width:0;}
-  legend {font-weight:var(--fw-strong);}
-  .filters {display:flex; gap:var(--sp-2); flex-wrap:wrap; margin-block-start:var(--sp-2);}
-  .choice {background:var(--c-surface); font-weight:var(--fw-medium); min-inline-size:0; max-inline-size:100%;}
+  legend {padding:0; font-weight:var(--fw-strong);}
+  .filters {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-2); margin-block-start:var(--sp-2);}
+  .choice {background:var(--c-surface); padding:var(--sp-3); font-weight:var(--fw-medium); min-inline-size:0; max-inline-size:100%;}
+  @container (min-width:28rem) {
+    .filters {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .filters button:nth-child(odd) {grid-column:1/-1;}
+  }
+  @container (min-width:56rem) {
+    .filters {grid-template-columns:repeat(4,minmax(0,1fr));}
+    .filters:has(button:nth-child(5)) {grid-template-columns:repeat(5,minmax(0,1fr));}
+    .filters button:nth-child(odd) {grid-column:auto;}
+  }
   .choice:has(:checked) {background:var(--c-primary-soft);}
   .choice input:checked {border-color:var(--c-primary-ink); background-image:radial-gradient(circle,var(--c-primary-ink) 0 42%,transparent 46%);}
   input[type=search] {display:block; width:100%; max-width:var(--measure); font:inherit; min-height:var(--hit); background:var(--c-field); color:var(--c-ink); padding:var(--sp-2); border:var(--line-w) solid var(--c-field-border); border-radius:var(--r-sm);}

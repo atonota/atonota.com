@@ -93,6 +93,10 @@
   --sp-9: 5.5rem;
   --sp-10: 7rem;
   --gutter: 1rem;
+  --page-edge: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+  --action-min: 12rem;
+  --action-max: 18rem;
+  --chip-max: 14rem;
   --section: var(--sp-8);
   /* Photo bands are taller than plain sections, so the still picture has room to show. */
   --band-pad: calc(var(--section) * 1.5);

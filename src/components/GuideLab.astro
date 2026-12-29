@@ -153,13 +153,25 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
   .answers > [data-answer] {grid-row:1 / span 4; grid-template-rows:subgrid;}
   .target {display:inline-block; min-inline-size:2ch;}
   form {gap:var(--sp-5); align-items:start;}
+  form.timeline {max-width:none;}
   form > *, fieldset {min-width:0;}
-  fieldset {border:0; margin:0; padding:0;}
+  fieldset {border:0; margin:0; padding:0; container-type:inline-size;}
   legend {padding:0; font-weight:var(--fw-strong);}
-  .options, .actions {display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-block-start:var(--sp-2); align-items:center;}
-  .actions {grid-column:1/-1;}
-  [data-copied] {flex-basis:100%;}
-  .choice {background:var(--c-surface); padding:var(--sp-3); margin-block:var(--sp-1); font-weight:var(--fw-medium); max-inline-size:100%; min-inline-size:0;}
+  .options {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-2); margin-block-start:var(--sp-2);}
+  .actions {grid-column:1/-1; margin-block-start:0;}
+  .actions:has([data-copy]) {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-2);}
+  [data-copied] {grid-column:1/-1;}
+  .choice {background:var(--c-surface); padding:var(--sp-3); font-weight:var(--fw-medium); max-inline-size:100%; min-inline-size:0;}
+  fieldset > .choice {margin-block-start:var(--sp-2);}
+  @container (min-width:22rem) {
+    .options:has(> :last-child:nth-child(even)) {grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @container (min-width:36rem) {
+    .options:has(> :last-child:nth-child(3)) {grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @container (min-width:44rem) {
+    .options:has(> :last-child:nth-child(8)) {grid-template-columns:repeat(4,minmax(0,1fr));}
+  }
   .choice:has(:checked) {background:var(--c-primary-soft);}
   .choice input:checked {border-color:var(--c-primary-ink);}
   .choice input[type=radio]:checked {background-image:radial-gradient(circle,var(--c-primary-ink) 0 42%,transparent 46%);}
@@ -175,7 +187,6 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
   .drawing svg:not([data-lab-scene]) {width:100%; max-height:var(--hero-peak); margin-block-end:var(--sp-4);}
   .notes dd {font-size:var(--fs-lead);}
   h3.alternatives {margin-block-end:var(--sp-4);}
-  .slides .options, .plan .options {display:grid;}
   .ledger dl {display:flex; gap:var(--sp-3); justify-content:space-between; flex-wrap:wrap; align-content:start;}
   [data-guide-lab="sorular"] :is(.bench, form, .controls, [data-answer]) {
     grid-template-columns:minmax(0,1fr);
@@ -190,10 +201,9 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
     .choice {gap:var(--sp-2);}
   }
   @media(min-width:48rem) {
+    .actions:has([data-copy]) {grid-template-columns:repeat(2,minmax(0,1fr));}
     form:not(.timeline,.comparison,.stock) {grid-template-columns:minmax(0,2fr) minmax(0,3fr);}
-    :is(.timeline,.comparison,.stock) .controls {display:flex; gap:var(--sp-6); flex-wrap:wrap;}
+    :is(.timeline,.comparison,.stock) .controls {grid-auto-flow:column; grid-auto-columns:minmax(0,1fr);}
     .slides .outcome {aspect-ratio:16/9; display:grid; align-items:center; padding:var(--sp-6);}
-    .plan .options {grid-template-columns:repeat(2,minmax(0,1fr));}
-    .plan .choice:first-child {grid-column:1/-1;}
   }
 </style>

@@ -35,7 +35,7 @@ const founder = path==='girisim-basvurusu';
          <div class="options" role="group" aria-labelledby="lab-title">
            {data.choices.map(({label},i)=>
              <button type="button" class="pick" data-choice={i} aria-pressed={i===0?'true':'false'} aria-controls="lab-result">
-               <span class="mark" aria-hidden="true">✓</span>
+               <span class="pick-check" aria-hidden="true">✓</span>
                <span>
                  {['journal','flow','route','archive'].includes(data.style) && <span class="step" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}
                  {label}
@@ -213,21 +213,46 @@ const founder = path==='girisim-basvurusu';
   .company summary {padding-block:var(--sp-3);font-weight:var(--fw-strong);}
   .company .chip-option:has(input:checked) {--c-focus:var(--c-inverse-focus);}
   .workspace,.side {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);}
-  .options,.destinations {display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;padding:0;}
+  .pickers {container-type:inline-size;min-inline-size:0;}
+  .options {display:flex;flex-wrap:wrap;gap:var(--sp-3);}
+  .destinations {display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;padding:0;}
   .destinations li,.destination-label {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;}
   .destinations a {min-width:var(--hit);}
-  .pick {background:var(--c-surface-2);color:var(--c-ink);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);transition:background-color var(--dur-fast) var(--ease);}
-  .pick {display:flex;align-items:center;gap:var(--sp-2);min-width:0;font-weight:var(--fw-strong);}
-  .pick .step {margin-inline-end:var(--sp-3);font-variant-numeric:tabular-nums;}
-  .pick[aria-pressed=false] .mark {visibility:hidden;}
-  .pick:hover {background:var(--c-surface-3);}
+  .pick {
+    flex:1 1 16rem;
+    display:grid;
+    grid-template-columns:var(--sp-4) minmax(0,1fr);
+    align-items:center;
+    gap:var(--sp-2);
+    min-width:0;
+    padding:var(--sp-3);
+    border:0;
+    border-radius:var(--r-md);
+    background:var(--c-surface-2);
+    color:var(--c-ink);
+    font-weight:var(--fw-strong);
+    overflow-wrap:anywhere;
+    transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
+  }
+  .pick-check {text-align:center;line-height:1;font-size:var(--fs-body);}
+  .pick .step {margin-inline-end:var(--sp-2);font-variant-numeric:tabular-nums;}
+  .pick[aria-pressed=false] .pick-check {visibility:hidden;}
+  .pick:is(:hover,:active) {background:var(--c-surface-3);}
   .pick[aria-pressed=true] {background:var(--c-primary-soft);color:var(--c-primary-ink);}
+  [data-reset] {border:0;background:transparent;padding:0;}
+  [data-company-lab="kunye"] .options {display:grid;grid-template-columns:minmax(0,1fr);}
+  @container (min-width:21rem) {
+    [data-company-lab="kunye"] .options {grid-template-columns:repeat(2,minmax(0,1fr));}
+    [data-company-lab="kunye"] .pick:last-child:nth-child(odd) {grid-column:1 / -1;}
+  }
+  @container (min-width:56rem) {
+    [data-company-lab="kunye"] .options {grid-template-columns:repeat(5,minmax(0,1fr));}
+    [data-company-lab="kunye"] .pick:last-child:nth-child(odd) {grid-column:auto;}
+  }
   .company article,.company figure {padding:var(--sp-5);background:var(--c-surface);border-radius:var(--r-lg);}
   .reader article,.journal article {background:transparent;padding-inline:0;}
   .route article,.experiment article {background:var(--c-surface-2);}
-  .route .destinations li,.flow .pick {flex:1 1 12rem;}
-  .map .pick {border-radius:var(--r-pill);}
-  .journal .options,.archive .options,.register .options {flex-direction:column;}
+  .route .destinations li {flex:1 1 12rem;}
   .journal .pick,.archive .pick {border-radius:0;}
   .company figure {background:var(--c-on-scrim);}
   .company:has([name=lab-bg][value="1"]:checked) figure {background:var(--hero-base);}
@@ -237,7 +262,5 @@ const founder = path==='girisim-basvurusu';
   @media(min-width:48rem){
     .side {grid-template-columns:repeat(2,minmax(0,1fr));}
     :is(.register,.map,.archive,.journal,.experiment) .workspace {grid-template-columns:minmax(0,2fr) minmax(0,3fr);}
-    .map .options {display:grid;grid-template-columns:minmax(0,1fr);}
-    .route .pick {flex:1;}
   }
 </style>

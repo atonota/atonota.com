@@ -346,8 +346,8 @@ html[data-kbd] :is(.choice, .chip-option, .switch):has(input:focus) {
   width: 100%;
   max-width: var(--page-max);
   margin-inline: auto;
-  /* viewport-fit=cover: on a phone held sideways the notch side keeps its safe area. */
-  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  /* Match both edges to the larger safe area when a phone is held sideways. */
+  padding-inline: var(--page-edge);
 }
 
 main:focus {
@@ -359,9 +359,10 @@ main:focus {
 }
 
 .section-tight {
-  padding-block: var(--sp-5) 0;
+  padding-block: var(--sp-5);
 }
 
+.page-head + .section:not(.band, .band-ink, .section-cta, .section-quote),
 .section:not(.band, .band-ink, .section-cta, .section-quote) + .section:not(.band, .band-ink, .section-cta, .section-quote) {
   padding-block-start: 0;
 }
@@ -383,7 +384,7 @@ main:focus {
   display: grid;
   gap: var(--sp-4);
   max-width: var(--measure);
-  margin-block-end: var(--sp-7);
+  margin-block-end: clamp(var(--sp-5), 5vw, var(--sp-7));
 }
 
 .section-lead {
@@ -420,6 +421,22 @@ main:focus {
   flex-wrap: wrap;
   gap: var(--sp-3);
   margin-block-start: var(--sp-6);
+}
+
+/* Paired calls to action share the available row. Standalone links keep their natural size. */
+.actions:has(> .btn:first-child + .btn:last-child) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--action-min)), 1fr));
+  grid-auto-rows: 1fr;
+  max-inline-size: calc(2 * var(--action-max) + var(--sp-3));
+}
+
+.actions:has(> .btn:nth-child(3):last-child) > .btn {
+  flex: 1 1 var(--action-min);
+}
+
+:is(.form, .form-intro, .not-found) > .actions {
+  margin-block-start: 0;
 }
 
 /* ---------- Skip link ---------- */
@@ -718,7 +735,7 @@ html.js .site-nav {
   overscroll-behavior: contain;
   /* Room for the contact button at the bottom edge, so the focused entry stops above it. */
   scroll-padding-block-end: calc(var(--hit) + 2 * var(--sp-3));
-  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  padding-inline: var(--page-edge);
   padding-block-end: env(safe-area-inset-bottom);
   background: var(--c-bg);
   box-shadow: var(--sh-2);
@@ -1195,7 +1212,7 @@ html.no-hyphenation .lang-group .lang-btn {
 /* ---------- Page head ---------- */
 
 .page-head {
-  padding-block: var(--sp-6) var(--sp-7);
+  padding-block: var(--sp-5) clamp(var(--sp-6), 5vw, var(--sp-7));
 }
 
 .page-head-inner {
@@ -2010,12 +2027,31 @@ html.no-hyphenation .lang-group .lang-btn {
 
 /* Chip filters: radio buttons styled as chips; :has() hides cards of other kinds (no JavaScript). */
 .chips {
+  container: filters / inline-size;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--sp-2);
   margin: 0 0 var(--sp-6);
   padding: 0;
   border: 0;
+}
+
+.form > .chips,
+.form > details > .chips:last-child {
+  margin-block-end: 0;
+}
+
+.chips:has(> .chip-option:nth-of-type(2):last-child) {
+  max-inline-size: calc(2 * var(--chip-max) + var(--sp-2));
+}
+
+.chips:has(> .chip-option:nth-of-type(3):last-child) {
+  max-inline-size: calc(3 * var(--chip-max) + 2 * var(--sp-2));
+}
+
+.chips:has(> .chip-option:nth-of-type(4):last-child) {
+  max-inline-size: calc(4 * var(--chip-max) + 3 * var(--sp-2));
 }
 
 .chips-legend {
@@ -2027,15 +2063,37 @@ html.no-hyphenation .lang-group .lang-btn {
 }
 
 .chip-option {
+  --columns: 1;
+  flex: 0 0 calc((100% + var(--sp-2)) / var(--columns) - var(--sp-2));
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   min-height: var(--hit);
-  padding-inline: var(--sp-4);
+  padding: var(--sp-2) var(--sp-4);
+  line-height: 1.3;
   border-radius: var(--r-pill);
   background: var(--c-surface-2);
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+/* Keep an incomplete row centred and exactly as wide per option as the preceding rows. */
+@container filters (min-width: 20.5rem) {
+  .chip-option { --columns: 2; }
+}
+
+@container filters (min-width: 31rem) {
+  .chip-option { --columns: 3; }
+}
+
+@container filters (min-width: 41.5rem) {
+  .chips:has(> .chip-option:nth-of-type(4)) .chip-option { --columns: 4; }
+}
+
+@container filters (min-width: 52rem) {
+  .chips:has(> .chip-option:nth-of-type(5)) .chip-option { --columns: 5; }
 }
 
 .chip-option input {
@@ -2047,6 +2105,7 @@ html.no-hyphenation .lang-group .lang-btn {
 }
 
 .chip-option:has(input:checked) {
+  --c-focus: var(--c-inverse-focus);
   background: var(--c-inverse);
   color: var(--c-on-inverse);
 }
@@ -3107,7 +3166,7 @@ html:has(.consent[data-consent-whole]) {
   max-width: var(--page-max);
   margin-inline: auto;
   /* The bottom edge clears the home indicator on phones with a safe area. */
-  padding: var(--sp-5) max(var(--gutter), env(safe-area-inset-right)) max(var(--sp-4), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  padding: var(--sp-5) var(--page-edge) max(var(--sp-4), env(safe-area-inset-bottom));
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--sp-4);
