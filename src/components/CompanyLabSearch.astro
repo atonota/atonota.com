@@ -53,11 +53,11 @@ const synonyms=[
  {compare && <div>
    <p>{t('Son kontrol','Last checked','Zuletzt geprüft')} · {new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:'UTC'}).format(new Date(status.checkedAt))}{t(' günü','','')}</p>
    <p>{t('Seçimi değiştirmek için önce bir ürünü kaldırın.','To replace a selection, remove a product first.','Entfernen Sie zuerst ein Produkt, um die Auswahl zu ändern.')}</p>
-   <div class="comparison" aria-live="polite"></div>
+   <a class="more" href="#lab-comparison">{t('Karşılaştırmaya git','Go to comparison','Zum Vergleich')}</a>
  </div>}
  {!sitemap && <ul role="list" class="matches">
    {stages.map((s,i)=><li data-match data-phase={s.stage} data-group={s.group} data-label={s.title} data-summary={s.summary} hidden={i>=6}>
-     {compare?<button type="button" class="btn btn-secondary" aria-pressed="false">{s.title}</button>:<a class="more" href={s.href}>{s.title}</a>}
+     {compare?<button type="button" class="btn btn-secondary" aria-pressed="false"><span aria-hidden="true">✓</span>{s.title}</button>:<a class="more" href={s.href}>{s.title}</a>}
      <span>{filters[s.stage]}</span>
      {compare && <template>
        <article>
@@ -70,6 +70,11 @@ const synonyms=[
    </li>)}
  </ul>}
  {!sitemap && <button class="more" type="button" data-more>{t('Daha fazla göster','Show more','Mehr anzeigen')}</button>}
+ {compare && <section aria-labelledby="lab-comparison">
+   <h3 id="lab-comparison" tabindex="-1">{t('Karşılaştırma','Comparison','Vergleich')}</h3>
+   <p data-no-selection>{t('Yukarıdaki listeden iki ürün seçin.','Choose two products from the list above.','Wählen Sie oben zwei Produkte aus.')}</p>
+   <div class="comparison" aria-live="polite"></div>
+ </section>}
 </div>
 <script>
   document.querySelectorAll<HTMLElement>('[data-library]').forEach(root=>{
@@ -118,6 +123,7 @@ const synonyms=[
       empty.hidden=count!==0;
     }
     function sync(){
+      root.querySelector<HTMLElement>('[data-no-selection]')!.hidden=chosen.size>0;
       for(const node of matches){
         const button=node.querySelector('button')!;
         button.setAttribute('aria-pressed',String(chosen.has(node)));
@@ -158,7 +164,6 @@ const synonyms=[
       chosen.clear();
       if(compare){compare.replaceChildren();sync();}
       queueMicrotask(filter);
-      query.focus();
     });
     root.hidden=false;
     filter();
@@ -169,12 +174,15 @@ const synonyms=[
  h2 {font-size:var(--fs-quote);margin-block-end:var(--sp-5);}
  .matches,.comparison {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4);margin-block:var(--sp-5);list-style:none;padding:0;}
  .matches li,.comparison article {background:var(--c-surface);padding:var(--sp-4);border-radius:var(--r-md);}
- .matches span {display:block;color:var(--c-ink-2);}
+ .matches li > span {display:block;color:var(--c-ink-2);}
  .matches a {min-width:var(--hit);overflow-wrap:anywhere;}
  details:not([open]) > fieldset {display:none;}
  .matches :is(button,a),.chip-option {max-width:100%;text-align:start;white-space:normal;}
  .matches button[aria-pressed="true"],.chip-option:has(input:checked) {background:var(--c-inverse);color:var(--c-on-inverse);--c-focus:var(--c-inverse-focus);}
- .matches button[aria-pressed="true"]::before {content:"✓ ";}
+ .matches button[aria-pressed="false"] span {visibility:hidden;}
+ .matches button[aria-pressed] {grid-template-columns:max-content minmax(0,1fr);}
+ [data-more],.comparison button {background:transparent;}
+ .actions {align-items:flex-start;}
  .matches button:disabled {background:var(--c-field-disabled);color:var(--c-ink-2);cursor:not-allowed;}
  .comparison dl div {display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;}
  .comparison dt {font-weight:var(--fw-strong);}

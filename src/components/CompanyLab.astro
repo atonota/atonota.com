@@ -35,8 +35,11 @@ const founder = path==='girisim-basvurusu';
          <div class="options" role="group" aria-labelledby="lab-title">
            {data.choices.map(({label},i)=>
              <button type="button" class="pick" data-choice={i} aria-pressed={i===0?'true':'false'} aria-controls="lab-result">
-               {['journal','flow','route','archive'].includes(data.style) && <span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}
-               {label}
+               <span class="mark" aria-hidden="true">✓</span>
+               <span>
+                 {['journal','flow','route','archive'].includes(data.style) && <span class="step" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}
+                 {label}
+               </span>
              </button>)}
          </div>
          {data.sub && <fieldset class="chips">
@@ -53,8 +56,10 @@ const founder = path==='girisim-basvurusu';
            <article data-pane={i}>
              <h3>{item.label}</h3>
              {item.code && <code>{item.code}</code>}
-             {item.body && <p data-body>{item.body}</p>}
-             {item.detail && <p data-detail hidden={!!data.sub}>{item.detail}</p>}
+             {(item.body || item.detail) && <div class:list={{alternatives:!!data.sub}}>
+               {item.body && <p data-body>{item.body}</p>}
+               {item.detail && <p data-detail inert={!!data.sub}>{item.detail}</p>}
+             </div>}
              {item.columns && <div class="side">{item.columns.map(([label,body])=><div><h4>{label}</h4><p>{body}</p></div>)}</div>}
              {item.links && <ol class="destinations" role="list">
                {item.links.map((link,index)=><li>
@@ -116,11 +121,11 @@ const founder = path==='girisim-basvurusu';
       notice.textContent='';
       controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
       panels.forEach((panel,j)=>{
-        panel.hidden=i!==j;
+        panel.inert=i!==j;
         const body=panel.querySelector<HTMLElement>('[data-body]');
-        if(body) body.hidden=!!(roles[1]?.checked||differences?.checked);
+        if(body) body.inert=!!(roles[1]?.checked||differences?.checked);
         const detail=panel.querySelector<HTMLElement>('[data-detail]');
-        if(roles.length && detail) detail.hidden=!roles[1].checked;
+        if(roles.length && detail) detail.inert=!roles[1].checked;
       });
     }
     if(pickers){
@@ -132,9 +137,6 @@ const founder = path==='girisim-basvurusu';
         select(i);
         if(home){
           history.replaceState({...history.state,companyChoice:i},'');
-          const heading=panels[i].querySelector('h3')!;
-          heading.tabIndex=-1;
-          heading.focus();
         }
       }));
       pickers.addEventListener('change',()=>select(choice));
@@ -142,7 +144,6 @@ const founder = path==='girisim-basvurusu';
         if(roles.length) roles[0].checked=true;
         if(differences) differences.checked=false;
         select(0);
-        controls[0].focus();
       });
     }
     root.querySelectorAll<HTMLElement>('[data-copy]').forEach(button=>{
@@ -201,7 +202,10 @@ const founder = path==='girisim-basvurusu';
   .company {overflow-wrap:anywhere;}
   .company [data-reset] {background:transparent;}
   .visual-result {min-width:0;}
-  :global(html.js) .workspace:has([data-pickers][hidden]) article:not(:first-child) {display:none;}
+  :global(html.js) #lab-result,.alternatives {display:grid;grid-template-columns:minmax(0,1fr);}
+  :global(html.js) #lab-result article,.alternatives p {grid-area:1 / 1;}
+  :global(html.js) .workspace:has([data-pickers][hidden]) article:not(:first-child),
+  #lab-result [inert] {visibility:hidden;}
   .company h2 {font-size:var(--fs-quote);}
   .company :is(h2,h3,summary,p,code,.options,.chips,.side) {margin-block-end:var(--sp-4);}
   .company p {max-width:var(--measure);}
@@ -211,11 +215,13 @@ const founder = path==='girisim-basvurusu';
   .workspace,.side {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);}
   .options,.destinations {display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;padding:0;}
   .destinations li,.destination-label {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;}
+  .destinations a {min-width:var(--hit);}
   .pick {background:var(--c-surface-2);color:var(--c-ink);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);transition:background-color var(--dur-fast) var(--ease);}
-  .pick span {margin-inline-end:var(--sp-3);font-variant-numeric:tabular-nums;}
+  .pick {display:flex;align-items:center;gap:var(--sp-2);min-width:0;font-weight:var(--fw-strong);}
+  .pick .step {margin-inline-end:var(--sp-3);font-variant-numeric:tabular-nums;}
+  .pick[aria-pressed=false] .mark {visibility:hidden;}
   .pick:hover {background:var(--c-surface-3);}
-  .pick[aria-pressed=true] {background:var(--c-primary-soft);color:var(--c-primary-ink);font-weight:var(--fw-strong);}
-  .pick[aria-pressed=true]::before {content:"✓ "; }
+  .pick[aria-pressed=true] {background:var(--c-primary-soft);color:var(--c-primary-ink);}
   .company article,.company figure {padding:var(--sp-5);background:var(--c-surface);border-radius:var(--r-lg);}
   .reader article,.journal article {background:transparent;padding-inline:0;}
   .route article,.experiment article {background:var(--c-surface-2);}

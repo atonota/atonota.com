@@ -288,19 +288,6 @@ html:has(.language-dialog[open]) .scrim {
   scale: calc(var(--parallax-scale-rest) * 1.04);
 }
 
-/* Buttons give way a little when pressed and come back when released. */
-.btn {
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    scale var(--dur-fast) var(--ease);
-}
-
-.btn:active {
-  scale: 0.97;
-}
-
 /* Dropdown panels fade and slide in when they open. They close at once: a transition on
    display kept closed panels focusable in WebKit (hidden links in the Tab order). */
 @media (prefers-reduced-motion: no-preference) {

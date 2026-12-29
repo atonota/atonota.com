@@ -16,7 +16,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
     const key = choices.map(item=>item.value).join('')
     if (parcel) parcel.textContent=choices[0].parentElement!.textContent
     form.querySelectorAll<Element & {dataset:DOMStringMap}>('[data-when]').forEach(row=>{
-      row.toggleAttribute('hidden',!new RegExp('^'+row.dataset.when).test(key))
+      row.setAttribute('aria-hidden',String(!new RegExp('^'+row.dataset.when).test(key)))
     })
     form.querySelectorAll<HTMLElement>('[data-selection]').forEach(row=>{
       row.textContent=choices[Number(row.dataset.selection)].parentElement!.textContent
@@ -48,7 +48,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
     }
     if (note) {
       note.textContent=''
-      form.querySelectorAll<HTMLElement>('[data-answer]').forEach(answer=>answer.hidden=answer.id!=='answer-'+key)
+      form.querySelectorAll<HTMLElement>('[data-answer]').forEach(answer=>answer.setAttribute('aria-hidden',String(answer.id!=='answer-'+key)))
     }
   }
   function restore(){

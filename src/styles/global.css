@@ -2995,6 +2995,7 @@ tbody th {
 
 .select-list [role="option"] {
   display: flex;
+  font-weight: var(--fw-medium);
   align-items: center;
   min-height: var(--hit);
   padding: var(--sp-2) var(--sp-3);
@@ -3007,7 +3008,6 @@ tbody th {
 }
 
 .select-list [role="option"][aria-selected="true"] {
-  font-weight: var(--fw-medium);
   background: var(--c-primary-soft);
 }
 
@@ -3425,6 +3425,7 @@ html:has(.consent[data-consent-whole]) {
 }
 
 .language-dialog .choice {
+  font-weight: var(--fw-medium);
   gap: min(var(--sp-3), 4vw);
   padding-inline: min(var(--sp-2), 2.5vw);
   transition: background-color var(--dur-fast) var(--ease);
@@ -3436,7 +3437,6 @@ html:has(.consent[data-consent-whole]) {
 
 .language-dialog .choice:has(input:checked) {
   background: var(--c-primary-soft);
-  font-weight: var(--fw-medium);
 }
 
 .language-actions {
