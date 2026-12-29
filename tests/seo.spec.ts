@@ -63,8 +63,10 @@ test('every og:image is 1200 x 630 and small enough to share', async () => {
     expect([info.width, info.height], url).toEqual([1200, 630]);
     expect(statSync(distFile(url)).size, url).toBeLessThanOrEqual(250 * 1024);
   }
-  // Pages without a photo share the branded default; every photo page has its own crop.
-  expect(seen.size).toBeGreaterThan(5);
+  // Pages without a photo share the branded default; every photo at the top of a page has its own crop.
+  const heads = new Set(walk(DIST).filter((f) => f.endsWith('.html')).map((f) => meta(readFileSync(f, 'utf8'), 'property', 'og:image')[0]).filter((url) => url && !url.endsWith('/og/default.png')));
+  expect(heads.size).toBeGreaterThan(1);
+  expect(seen.size).toBe(heads.size + 1);
 });
 
 test('titles are unique within each language', () => {

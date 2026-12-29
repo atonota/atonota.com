@@ -63,7 +63,7 @@ const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
              {item.columns && <div class="side">{item.columns.map(([label,body])=><div><h4>{label}</h4><p>{body}</p></div>)}</div>}
              {item.links && <ol class="destinations" role="list">
                {item.links.map((link,index)=><li>
-                 <a href={link.href} class="more"><span class="destination-label">{data.style==='route' ? (index+1)+'. ' : ''}{link.label} <span aria-hidden="true">→</span></span></a>
+                 <a href={link.href} class="more"><span class="destination-label">{data.style==='route' ? (index+1)+'. ' : ''}{link.label.includes('@') ? link.label.split(/(?<=@)|(?=\.)/).map((part: string, i: number) => <>{i > 0 && <wbr />}{part}</>) : link.label} <span aria-hidden="true">→</span></span></a>
                </li>)}
              </ol>}
              {item.copy && <button hidden type="button" class="btn btn-secondary" data-copy={item.copy}>{copy}</button>}

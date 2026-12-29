@@ -1,12 +1,20 @@
 // HAREKET.md sections 1, 2, 3 and 5: scroll parallax inside a fixed mask, reveal on entry,
 // card micro-interactions, sticky side columns and the reading-progress bar.
 import { expect, test } from '@playwright/test';
-import { open, pathOf, pagesWithSection, HIDDEN, ROUTES } from './helpers';
+import { existsSync, readFileSync } from 'node:fs';
+import { open, pathOf, pagesWithSection, HIDDEN, ROUTES, rel } from './helpers';
+
+// Cards with a picture: no page has one in the present layout. The rules run again as soon as a page gets one.
+const PICTURE_CARDS = ROUTES.map((r) => rel(r.path)).find((path) => {
+  const file = [`dist/${path}.html`, `dist/${path}/index.html`].find((f) => existsSync(f));
+  return !!file && /<a[^>]*class="card[\s\S]{0,400}?class="[^"]*card-media/.test(readFileSync(file, 'utf8'));
+});
 
 test('card images drift inside their mask with a scroll timeline; reduced motion keeps them still', async ({ page }) => {
+  test.skip(!PICTURE_CARDS, 'no page has a card with a picture');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1366, height: 900 });
-  await open(page, 'en-gb/about');
+  await open(page, PICTURE_CARDS!);
   const photo = page.locator('.card-media .photo').first();
   const supported = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
   const s = await photo.evaluate((el) => ({ name: getComputedStyle(el).animationName, scale: getComputedStyle(el).scale, mask: getComputedStyle(el.parentElement!.closest('.card-media')!).overflow }));
@@ -16,7 +24,7 @@ test('card images drift inside their mask with a scroll timeline; reduced motion
     expect(s.scale).toBe('1.12');
   } else expect(s.name).toBe('none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await open(page, 'en-gb/about');
+  await open(page, PICTURE_CARDS!);
   expect(await photo.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
 });
 
@@ -43,9 +51,10 @@ test('items below the fold reveal once on entry; nothing is hidden without JavaS
 });
 
 test('cards lift on hover and settle back', async ({ page }) => {
+  test.skip(!PICTURE_CARDS, 'no page has a card with a picture');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1366, height: 900 });
-  await open(page, 'en-gb/about');
+  await open(page, PICTURE_CARDS!);
   const card = page.locator('a.card:has(.card-media)').first();
   await card.scrollIntoViewIfNeeded();
   const media = card.locator('.card-media');

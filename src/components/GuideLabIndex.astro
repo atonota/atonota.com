@@ -50,7 +50,7 @@ const topics = sectors ? [t('Takvim','Calendar','Kalender'),t('Belge','Document'
           return <li data-topic={sectors?[1,1,1,2,2,3,3,3][i]:i+1} data-keywords={page.summary}>
             <span>{sectors && <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d={drawings[i]}/></svg>}{label}</span>
             <a class="more" href={ctx.page(id)}>{page.title}</a>
-            {product ? <div>{t('Ürün planı','Product plan','Produktplan')}: <a href={ctx.record('products',product.id)}>{ctx.tr(product).title}</a></div>
+            {product ? <div>{t('Ürün planı','Product plan','Produktplan')}: <a class="more" href={ctx.record('products',product.id)}>{ctx.tr(product).title}</a></div>
               : !sectors && <div>{t('Hazırlayacağınız çıktı','What you’ll prepare','Ergebnis')}: {output}</div>}
           </li>
         })}
@@ -63,6 +63,7 @@ const topics = sectors ? [t('Takvim','Calendar','Kalender'),t('Belge','Document'
   form {margin-block-start:var(--sp-4); container-type:inline-size;}
   ul {grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--col-min)),1fr)); list-style:none;}
   li {padding-block:var(--sp-3); border-block-start:var(--line-w) solid var(--c-line-strong);}
+  .more {min-inline-size:var(--hit);}
   span {display:flex; align-items:center; gap:var(--sp-3); color:var(--c-ink-2);}
   svg {width:var(--sp-6); flex:none; color:var(--c-primary-ink);}
   fieldset {border:0; margin:0; padding:0; min-width:0;}

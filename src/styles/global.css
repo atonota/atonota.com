@@ -568,6 +568,18 @@ html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:f
   hyphens: none;
 }
 
+/* The related documents of the legal notice are controls of their own, not links inside a sentence. */
+[aria-labelledby="sec-documents"] .prose li > a {
+  display: inline-block;
+  min-inline-size: var(--hit);
+  max-inline-size: 100%;
+  padding-block: calc((var(--hit) - 1lh) / 2);
+}
+
+[aria-labelledby="sec-documents"] .prose ul {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .more:hover {
   color: var(--c-primary-ink-hover);
 }
