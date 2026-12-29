@@ -34,6 +34,7 @@ const chartMax = Math.max(1,...chartValues)
 const resetMessage = t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')
 const previewValue = (value:string,i:number) =>
   email && i === 1 && value.length > 24 ? value.slice(0,23)+'…' : value || fallback(i)
+const sentence = (part: string) => /[.!?…:]\s*$/.test(part) ? part : part+'.'
 const summaries = example?.frames.map(({action,cells}) => {
   const changes = cells.flatMap((value,i) => {
     if (i !== cells.length - 1 && value === example.frames[0].cells[i]) return []
@@ -41,8 +42,8 @@ const summaries = example?.frames.map(({action,cells}) => {
     return [example.labels[i]+': '+text]
   })
   // One sentence for each value: values hold commas of their own. The poster's title is added behind its label.
-  const prefix = [action,...changes].map(part => /[.!?…:]\s*$/.test(part) ? part : part+'.').join(' ')
-  return {prefix, message: graphic ? prefix + previewValue(cells[2],2) : prefix}
+  const prefix = [action,...changes].map(sentence).join(' ')
+  return {prefix, message: graphic ? prefix + sentence(previewValue(cells[2],2)) : prefix}
 }) ?? []
 ---
 {example && (
@@ -188,7 +189,7 @@ const summaries = example?.frames.map(({action,cells}) => {
           frames.forEach((frame,index) => {
             frame.querySelectorAll('[data-value]')[i].textContent = display
             const summary = summaries[index]
-            summary.textContent = summary.dataset.summary + display
+            summary.textContent = summary.dataset.summary + display + (/[.!?…]$/.test(display) ? '' : '.')
           })
         } else {
           cell.querySelector('[data-value]')!.textContent = display
@@ -229,7 +230,7 @@ const summaries = example?.frames.map(({action,cells}) => {
   if (!customElements.get('product-lab')) customElements.define('product-lab',ProductLab)
 </script>
 <style>
-  [data-product-lab] { overflow-wrap:anywhere;font-family:var(--font-sans);font-size:var(--fs-body); }
+  [data-product-lab] { overflow-wrap:break-word;font-family:var(--font-sans);font-size:var(--fs-body); }
   .lab-heading {display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;justify-content:space-between}
   .lab-heading h2 {margin:0;font-size:var(--fs-text)}
   .lab-heading p {margin:0;font-size:var(--fs-body)}
@@ -247,7 +248,7 @@ const summaries = example?.frames.map(({action,cells}) => {
   .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
   .lab-tools button,.lab-tools input[type=text] {border:var(--line-w) solid var(--c-line);background:var(--c-bg);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm)}
   .lab-tools button {
-    cursor:pointer;white-space:normal;overflow-wrap:anywhere;
+    cursor:pointer;white-space:normal;overflow-wrap:break-word;
     transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);
   }
   .lab-tools input {display:block;width:100%;margin:0}
@@ -267,6 +268,7 @@ const summaries = example?.frames.map(({action,cells}) => {
   .lab-frame[hidden],.lab-stack p[aria-hidden=true] {visibility:hidden}
   .lab-frame[hidden] {display:block !important}
   dl,dd {margin:0}
+  dd code {font-size:inherit;font-weight:inherit}
   dl {display:grid;gap:var(--sp-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
   .lab-item {min-width:0}
   dd {font-size:var(--fs-text);font-weight:var(--fw-strong);margin-top:var(--sp-1)}

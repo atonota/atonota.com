@@ -34,7 +34,7 @@ const synonyms=[
  <form class="form">
    <div class="field">
      <label for="lab-query">{sitemap?t('Başlık veya konu','Title or topic','Titel oder Thema'):t('Ürün adı veya ihtiyaç','Product or need','Produkt oder Bedarf')}</label>
-     <input type="search" id="lab-query" autocomplete="off" placeholder={sitemap?t('Örnek: iş','Try jobs','Beispiel Jobs'):words.split(' ').slice(0,2).join(' ')}/>
+     <input type="search" id="lab-query" autocomplete="off" placeholder={sitemap?t('Örnek: iş','Try jobs','Beispiel Jobs'):t('müşteri takibi','customer tracking','Kundenverwaltung')}/>
    </div>
    {!sitemap && <fieldset class="chips">
      <legend class="chips-legend">{t('Aşama','Stage','Phase')}</legend>

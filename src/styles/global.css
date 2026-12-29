@@ -557,7 +557,10 @@ html:has(.consent[data-consent-whole]) :is(.skip-link, .skip-link-consent):is(:f
   text-decoration: none;
 }
 
+/* The address is one long word: its column may shrink, so it breaks inside the page at large text sizes. */
 .prose a.more[href^="mailto:"] {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow-wrap: break-word;

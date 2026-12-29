@@ -145,7 +145,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
 </script>
 <style>
   .bench, .controls, form, .results, .outcome > dl, [data-answer] {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-4); align-content:start;}
-  .bench {overflow-wrap:anywhere;}
+  .bench {overflow-wrap:break-word;}
   .alternatives {display:grid; grid-template-columns:minmax(0,1fr);}
   .alternatives > * {grid-area:1/1; min-inline-size:0;}
   .alternatives > [aria-hidden=true], path[data-when][aria-hidden=true] {visibility:hidden;}
@@ -194,7 +194,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
   [data-guide-lab="sorular"] :is(.choice span, [data-answer] > *, .actions > *, h2) {
     min-inline-size:0;
     max-inline-size:100%;
-    overflow-wrap:anywhere;
+    overflow-wrap:break-word;
   }
   @media(max-width:30rem) {
     :is(.choice, .outcome) {padding-inline:var(--sp-2);}

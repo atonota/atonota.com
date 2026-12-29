@@ -101,7 +101,7 @@ test('meaningful photos carry alt text that differs per language', async ({ page
 });
 
 // The head photo keeps its space before it loads (no layout shift) and fits the column at 320 px.
-// The home, updates and founder guide pages keep a head photo; company and portfolio pages are designed without one.
+// The home, updates and founder guide pages keep a head photo; company and portfolio pages have none in the present layout.
 const SAMPLE = live(['de', 'en-gb', 'tr', 'tr/gelismeler', 'en-gb/updates', 'de/gruenderleitfaeden', 'en-gb/founder-guides/pilot-project', 'tr/kurucu-rehberleri/bilgi-dosyasi']);
 for (const width of [320, 1366]) {
   test(`head photos at ${width}: sized boxes, inside the page, meaningful alt text`, async ({ page }) => {

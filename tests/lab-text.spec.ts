@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { live, open } from './helpers';
 
 // The examples write every value behind its label, one sentence for each. Two values never run together.
-for (const path of live(['tr/portfoy/whiteboards', 'tr/portfoy/web-content', 'en-gb/portfolio/real-estate', 'de/portfolio/payment-gateways'])) {
+for (const path of live(['tr/portfoy/whiteboards', 'tr/portfoy/web-content', 'tr/portfoy/graphic-design', 'en-gb/portfolio/real-estate', 'de/portfolio/payment-gateways'])) {
   test(`/${path}: the summary of the example reads as sentences`, async ({ page }) => {
     await open(page, path);
     for (const text of await page.locator('[data-product-lab] [data-summary]').allTextContents()) {
