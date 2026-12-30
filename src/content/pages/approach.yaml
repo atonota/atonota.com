@@ -16,8 +16,8 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: Yatırım yaklaşımımız
-    summary: "{{holding}} teknoloji girişimlerine yatırım yapar. Kurucularla, ürünün müşterinin işini nasıl değiştirdiğini ve sermayeyle hangi adımı atabileceklerini konuşuyoruz."
+    title: Yaklaşımımız
+    summary: "Kurucularla iki konuyu ele alırız. Ürün müşterinin çalışma biçimini nasıl değiştiriyor? Sermaye hangi adımı mümkün kılıyor?"
     texts:
       intro:
         title: Ürün günlük kullanımda nasıl çalışıyor?
@@ -25,7 +25,7 @@ translations:
         md: |-
           Hat hızlandığında kamera kaç kusurlu parçayı gözden kaçırıyor? Kaç sağlam parçayı kusurlu sayıyor? Bu iki sonucu mevcut yöntemle karşılaştırırız. Yatırımla ekip, aynı sonuçları başka bir üretim hattında da alıp alamayacağını sınayabilir.
 
-          [Yatırım alanlarımız](/~page/investment_focus)
+          [Alanlarımız](/~page/investment_focus)
       questions:
         title: Yatırım kararında neye bakıyoruz?
         text: Ekibin ölçtüğü sonuçları ve henüz sınamadığı varsayımları ayrı değerlendiriyoruz.
@@ -44,8 +44,8 @@ translations:
         md: "[Başvuru taslağınızı hazırlayın](/~page/founders). Teknik iş birliği için [iş ortaklığı seçeneklerini](/~page/partners) inceleyin."
   en-GB:
     status: published
-    title: Our investment approach
-    summary: "{{holding}} invests in technology start-ups. We talk to founders about how their product changes the way customers work and what capital would make possible."
+    title: Our approach
+    summary: "Our discussions with founders centre on two questions. How does the product change the way customers work? What would capital make possible?"
     texts:
       intro:
         title: How does the product perform in daily use?
@@ -53,7 +53,7 @@ translations:
         md: |-
           As the line speeds up, how many defects does the camera miss? How many good parts does it flag? We compare both figures with the current method. Investment could help the team test whether the results hold on a second production line.
 
-          [Investment focus](/~page/investment_focus)
+          [Our focus](/~page/investment_focus)
       questions:
         title: What shapes our investment decisions?
         text: We distinguish between what the team has measured and what it still needs to test.
@@ -72,8 +72,8 @@ translations:
         md: "[Draft your application](/~page/founders). For technical collaboration, explore [partnerships](/~page/partners)."
   de-DE:
     status: published
-    title: Unser Investitionsansatz
-    summary: "{{holding}} investiert in Technologie-Start-ups. Mit Gründungsteams besprechen wir, wie ihr Produkt den Arbeitsalltag ihrer Kunden verändert und was Kapital ermöglichen würde."
+    title: Unser Ansatz
+    summary: "Im Gespräch mit Gründungsteams stehen zwei Fragen im Mittelpunkt. Wie verändert das Produkt den Arbeitsalltag der Kunden? Was ermöglicht zusätzliches Kapital?"
     texts:
       intro:
         title: Wie bewährt sich das Produkt im Alltag?
@@ -81,7 +81,7 @@ translations:
         md: |-
           Wie viele Fehler übersieht die Kamera, wenn das Band schneller läuft? Wie viele einwandfreie Teile stuft sie als fehlerhaft ein? Wir vergleichen beide Werte mit denen des bisherigen Verfahrens. Mit zusätzlichem Kapital könnte das Team die Ergebnisse an einer zweiten Linie überprüfen.
 
-          [Investitionsschwerpunkte](/~page/investment_focus)
+          [Unsere Bereiche](/~page/investment_focus)
       questions:
         title: Was zählt für unsere Investitionsentscheidung?
         text: Wir unterscheiden zwischen den Messwerten des Teams und den Annahmen, die es noch prüfen möchte.

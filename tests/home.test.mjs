@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { HEADER_NAV, FOOTER_COLUMNS, SITEMAP_GROUPS, LOCALE_CODES, registryPath } from '../src/lib/registry.mjs';
+import { HEADER_NAV, FOOTER_COLUMNS, SITEMAP_GROUPS, LOCALE_CODES, PAGE_REGISTRY, registryPath } from '../src/lib/registry.mjs';
 
 const home = parse(readFileSync(new URL('../src/content/pages/home.yaml', import.meta.url), 'utf8'));
 const links = groups => groups.flatMap(group => group.pages ?? [group.page]);
@@ -19,18 +19,26 @@ test('Product directory has eight distinct destinations covering 73 areas', () =
 });
 
 for (const locale of LOCALE_CODES) {
-  test(`Investment and founders open the home page in ${locale}`, () => {
+  test(`Technology, capital and founders open the home page in ${locale}`, () => {
     const [hero] = home.sections;
     assert.equal(hero.primary, '/~page/founders');
     assert.equal(hero.secondary, '/~page/investment_focus');
     const {title, summary, texts} = home.translations[locale];
-    assert.match(title, /yatırım|invest/i);
-    const opening = {
-      'tr-TR': 'Teknoloji girişimlerine yatırım yapıyoruz.',
-      'en-GB': 'We invest in technology start-ups.',
-      'de-DE': 'Wir investieren in Technologie-Start-ups.',
-    };
-    assert.equal(title, opening[locale]);
+    assert.doesNotMatch(title, /yatırım|invest/i);
+    assert.match(title, /teknoloji|technology|technologie/i);
+    assert.match(title, /sermaye|capital|kapital/i);
+    const [approach, focus] = {
+      'tr-TR': ['Yaklaşımımız', 'Alanlarımız'],
+      'en-GB': ['Our approach', 'Our focus'],
+      'de-DE': ['Unser Ansatz', 'Unsere Bereiche'],
+    }[locale];
+    assert.equal(texts.hero.secondary, focus);
+    assert.ok(texts.approach.md.includes('[' + approach + '](/~page/approach)'));
+    for (const [id, label] of [['approach', approach], ['investment_focus', focus]]) {
+      const page = parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8'));
+      assert.equal(PAGE_REGISTRY[id][locale][0], label);
+      assert.equal(page.translations[locale].title, label);
+    }
     assert.doesNotMatch([title, summary, ...Object.values(texts).flatMap(Object.values)].join(' '), /[?!]/);
     assert.doesNotMatch(summary, /{{corecore}}|{{idpass}}|73/);
     assert.match(texts.approach.md, /~page\/approach/);
