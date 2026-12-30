@@ -1,4 +1,5 @@
 ---
+import ReadingPaths from '../components/ReadingPaths.astro';
 import CompanyLab from '../components/CompanyLab.astro';
 // A detail record: a portfolio company, a news item, a report or a job.
 // Every detail page links back to its listing page; relations are shown in both directions
@@ -254,6 +255,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
   )
 }
 
+{collection === 'portfolio' && <ReadingPaths ctx={ctx} id={record.id} />}
 {
   collection !== 'portfolio' && others(collection).length > 0 && (
     <section class="section band" aria-labelledby="more-records">

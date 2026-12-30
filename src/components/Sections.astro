@@ -5,6 +5,7 @@ import CompanyLab from './CompanyLab.astro';
 // Section types and their fields are described in ICERIK.md (section "Bölüm türleri").
 import Icon from './Icon.astro';
 import Peak from './Peak.astro';
+import HomePaths from './HomePaths.astro';
 import FocusMap from './FocusMap.astro';
 import ProductIndex from './ProductIndex.astro';
 
@@ -102,6 +103,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       }
       return (
         <>
+          {record.id === 'home' && s.id === 'approach' && <HomePaths ctx={ctx} variant="start" />}
           <section class={cls} aria-labelledby={hid}>
             <div class="wrap statement">
               <h2 id={hid} class="statement-title">{head.title}</h2>
@@ -113,6 +115,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
           </section>
         {record.id === 'home' && s.id === 'founders' && <>
           <FocusMap ctx={ctx} />
+          <HomePaths ctx={ctx} variant="industry" />
           <CompanyLab lang={ctx.locale.slice(0, 2)} path="" ctx={ctx} record={record} />
         </>}
         </>

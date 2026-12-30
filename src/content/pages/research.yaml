@@ -2,12 +2,14 @@ id: research
 type: page
 owner: company
 sections:
+  - id: method
+    type: statement
   - id: case
     type: steps
     items:
-      - { id: login }
-      - { id: membership }
-      - { id: action }
+      - id: login
+      - id: membership
+      - id: action
   - id: data
     type: statement
     band: true
@@ -17,7 +19,7 @@ translations:
   tr-TR:
     status: published
     title: Araştırma
-    summary: Bir kişi birden fazla şirket adına çalıştığında yetkileri nasıl değişir? Bu teknik örnek, kimlik doğrulama ile erişim kararlarını ayırır.
+    summary: Araştırma yöntemimiz bir soruyu tanımlamak, karşılaştırılabilir kanıtları incelemek ve belirsiz kalan noktaları ayırmakla başlar.
     texts:
       case:
         title: Bir çalışan ekip arkadaşı davet etmek istediğinde
@@ -38,10 +40,16 @@ translations:
       source:
         title: Kodu ve belgeleri inceleyin
         md: "[{{idpass}} belgelerinde]({{idpass_url}}) uygulamaların nasıl bağlandığını okuyun. İki ürünün koduna [açık kaynak sayfasından](/~page/open_source) ulaşabilirsiniz."
+      method:
+        title: Araştırma sorusundan sonuca
+        md: |-
+          Önce kimin hangi kararı vereceğini ve hangi bilginin bu kararı değiştirebileceğini belirleriz. Ardından kaynakların tarihini, kapsamını ve ölçüm koşullarını karşılaştırırız.
+
+          Örneğin iki maliyet tahmini farklı kullanım sürelerine dayanıyorsa toplam bedeller yanıltıcı olabilir. Karşılaştırma için ortak bir dönem seçeriz. Eksik verileri, varsayımları ve doğrudan gözlemleri ayrı ayrı belirtiriz.
   en-GB:
     status: published
     title: Research
-    summary: How do permissions change when one person works for several companies? This technical example distinguishes identity checks from decisions about access.
+    summary: Our research starts with a question, a comparison of the available evidence and a review of remaining uncertainties.
     texts:
       case:
         title: When an employee invites a colleague
@@ -62,10 +70,16 @@ translations:
       source:
         title: Explore code and documentation
         md: Read how applications connect in the [{{idpass}} documentation]({{idpass_url}}). Find both repositories on our [open source page](/~page/open_source).
+      method:
+        title: From research question to conclusion
+        md: |-
+          We first identify who faces a decision and which information could change it. We then compare the dates, scope and measurement conditions of the sources.
+
+          For example, two cost estimates may cover different periods of use. Comparing their totals could be misleading. We choose a common period and distinguish missing information, assumptions and direct observations.
   de-DE:
     status: published
     title: Forschung
-    summary: Wie ändern sich Berechtigungen beim Wechsel zwischen Unternehmen? Dieses technische Beispiel trennt die Identitätsprüfung von der Entscheidung über Zugriffsrechte.
+    summary: Unsere Forschung beginnt mit einer Frage, dem Vergleich verfügbarer Belege und der Prüfung offener Punkte.
     texts:
       case:
         title: Eine Mitarbeiterin möchte einen Kollegen einladen
@@ -86,3 +100,9 @@ translations:
       source:
         title: Code und Dokumentation
         md: Die [Dokumentation von {{idpass}}]({{idpass_url}}) erklärt, wie Anwendungen sich verbinden. Beide Projekte finden Sie auf unserer [Open-Source-Seite](/~page/open_source).
+      method:
+        title: Von der Forschungsfrage zur Schlussfolgerung
+        md: |-
+          Zunächst klären wir, wer eine Entscheidung trifft und welche Informationen sie beeinflussen könnten. Dann vergleichen wir Datum, Umfang und Messbedingungen der Quellen.
+
+          Zwei Kostenschätzungen können sich zum Beispiel auf unterschiedliche Nutzungszeiten beziehen. Ein Vergleich der Gesamtsummen könnte dann täuschen. Wir wählen einen gemeinsamen Zeitraum und unterscheiden zwischen fehlenden Angaben, Annahmen und direkten Beobachtungen.

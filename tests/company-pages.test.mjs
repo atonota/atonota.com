@@ -44,3 +44,15 @@ for (const locale of LOCALE_CODES) {
     assert.match(JSON.stringify(page('portfolio').translations[locale]), /\/~page\/approach/);
   });
 }
+
+test('Corporate topics remain distinct from technical scenarios and founder applications', () => {
+  const about = page('about').translations['tr-TR'];
+  assert.match(about.summary, /sermaye/i);
+  assert.doesNotMatch(JSON.stringify(about), /sensör|prototip|üretim hattı/i);
+  assert.equal(page('ecosystem').translations['tr-TR'].title, 'Teknoloji ekosistemi');
+  for (const locale of ['tr-TR','en-GB','de-DE']) {
+    assert.equal(page('work').sections.find(s => s.id === 'focus').items.length, 3);
+    assert.ok(page('research').translations[locale].texts.method.md);
+    assert.ok(page('vision').translations[locale].texts.horizon.md);
+  }
+});

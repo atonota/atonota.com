@@ -1,0 +1,71 @@
+---
+interface Props { ctx:any; id:string }
+const {ctx,id}=Astro.props
+const t=(tr:string,en:string,de:string)=>ctx.locale==='tr-TR'?tr:ctx.locale==='de-DE'?de:en
+const paths:Record<string,string[]>={
+  about:['group','investment_focus','stewardship'], group:['about','portfolio','capital'],
+  stewardship:['impressum','privacy','trust'], work:['research','vision'],
+  vision:['approach','investment_focus'], research:['ecosystem','open_source'],
+  ecosystem:['research','product_vision'], investment_focus:['approach','portfolio'],
+  capital:['impressum','stewardship','developments'], developments:['product_vision','cases'],
+  cases:['sectors','ecosystem'], sectors:['cases','product_vision'],
+  media:['about','impressum','terms'], founders:['pitch','validation','pilot'],
+  product_status:['product_vision','open_source'], founder_library:['metrics','diligence','founders'],
+  open_source:['trust','research'], trust:['privacy','contact'], approach:['validation','metrics','pilot'],
+  portfolio:['investment_focus','group'], product_vision:['cases','sectors'], partners:['pilot','trust'],
+  contact:['founders','media','capital'], impressum:['group','stewardship'],
+  privacy:['cookies','contact'],cookies:['privacy','accessibility'],terms:['media','impressum'],
+  accessibility:['site_map','contact'],site_map:['about','founders','product_vision'],
+  corecore:['research','open_source'], 'idp-pass':['ecosystem','trust']
+}
+const topics:Record<string,string>={
+ about:t('AtonotA’nın kurumsal yapısı','AtonotA at a glance','AtonotA im Überblick'),
+ group:t('Ortaklığa ilişkin bilgiler','Understanding the partnership','Informationen zur Beteiligung'),
+ stewardship:t('Sorumlu şirket ve bildirim kanalları','Responsible entity and reporting channels','Verantwortliche Gesellschaft und Meldewege'),
+ work:t('Ekibin ele aldığı konular','What the team examines','Themen des Teams'),
+ capital:t('Şirket kaydı ve kamuya açık bilgiler','Company record and disclosures','Firmendaten und Veröffentlichungen'),
+ developments:t('Duyuruda geçen ürünler ve kullanım biçimleri','Products and use cases in the announcement','Produkte und Anwendungsfälle der Mitteilung'),
+ cases:t('Örneklerin sektörel ve teknik bağlamı','Industry and technology behind the examples','Branchen und Technik hinter den Beispielen'),
+ sectors:t('Sektörel ihtiyaçtan uygulamaya','From industry needs to applications','Vom Branchenbedarf zur Anwendung'),
+ media:t('Haber hazırlarken başvurulacak kaynaklar','Sources for reporting','Quellen für die Berichterstattung'),
+ founders:t('İlk görüşme için hazırlık','Preparing for a first conversation','Vorbereitung auf das Erstgespräch'),
+ product_status:t('Ürün kapsamı ve teknik kaynaklar','Product scope and technical sources','Produktumfang und technische Quellen'),
+ founder_library:t('Görüşmeden önce son kontrol','Before the meeting','Vor dem Gespräch'),
+ open_source:t('Araştırma ve güvenli bildirim','Research and private reporting','Forschung und vertrauliche Meldung'),
+ trust:t('Kişisel veri talepleri ve genel iletişim','Personal data requests and general enquiries','Datenschutzanfragen und Kontakt'),
+ approach:t('Bir girişimin sunabileceği kanıtlar','Evidence a founder can share','Nachweise für ein Gründungsvorhaben'),
+ portfolio:t('Faaliyet alanları ve ortaklık yapısı','Areas of focus and ownership','Schwerpunkte und Beteiligungsstruktur'),
+ product_vision:t('Ürünlerin birlikte kullanımı','How products work together','Zusammenspiel der Produkte'),
+ partners:t('Pilot kapsamı ve güvenli bilgi paylaşımı','Pilot scope and secure information sharing','Pilotumfang und sicherer Informationsaustausch'),
+ contact:t('Talebinize uygun başvuru yolu','Where to direct your enquiry','Anlaufstellen für Ihr Anliegen'),
+ impressum:t('Şirket yapısı ve sorumluluklar','Company structure and responsibilities','Unternehmensstruktur und Zuständigkeiten'),
+ privacy:t('Tarayıcı tercihleri ve başvuru kanalı','Browser preferences and contact','Browsereinstellungen und Kontakt'),
+ cookies:t('Veri kullanımı ve erişim seçenekleri','Data use and access options','Datennutzung und Zugangsmöglichkeiten'),
+ terms:t('Marka kullanımı ve hak sahibi','Brand use and rights holder','Markennutzung und Rechteinhaber'),
+ accessibility:t('İçeriğe ulaşma ve sorun bildirme','Finding content and reporting barriers','Inhalte finden und Barrieren melden'),
+ site_map:t('Sık başvurulan konular','Selected starting points','Ausgewählte Einstiege'),
+ corecore:t('Mimari kararları inceleyin','Explore architectural decisions','Architekturentscheidungen nachvollziehen'),
+ 'idp-pass':t('Oturum ve erişim güvenliği','Session and access security','Sitzungs- und Zugriffssicherheit')
+}
+const items=(paths[id]||[]).map(key=>({href:ctx.page(key),...ctx.tr(ctx.records.pages.find((p:any)=>p.id===key))}))
+const compact=['privacy','cookies','terms','accessibility','impressum','site_map'].includes(id)
+---
+{items.length>0 && <section class="section band" aria-labelledby="reading-paths">
+ <div class="wrap">
+  <h2 id="reading-paths">{topics[id]||t('Bağlantılı konular','Related topics','Verwandte Themen')}</h2>
+  <div class:list={['paths',{compact}]}>
+   {items.map(item=><article>
+    <h3><a href={item.href}>{item.title} <span aria-hidden="true">→</span></a></h3>
+    {compact?<details><summary>{t('Özet','Summary','Kurzfassung')}</summary><p>{item.summary}</p></details>:<p>{item.summary}</p>}
+   </article>)}
+  </div>
+ </div>
+</section>}
+<style>
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--sp-6);margin-block-start:var(--sp-6);overflow-wrap: break-word}
+article{border-block-start:var(--line-w) solid var(--c-line);padding-block:var(--sp-4)}
+a,summary{display:inline-block;padding-block:var(--sp-3);min-height:var(--hit)}
+summary{display:list-item;cursor:pointer}
+p{color:var(--c-ink-2);max-width:60ch}
+.compact{display:block;max-width:var(--measure)}
+</style>

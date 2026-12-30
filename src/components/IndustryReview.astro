@@ -1,0 +1,252 @@
+---
+interface Props {
+  ctx: { locale: string }
+  id: string
+}
+
+type Copy = [string, string, string]
+type Example = {
+  layout: 'flow' | 'roles' | 'comparison' | 'check' | 'calculation'
+  // Başlık, durum, üç başlık ve açıklama çifti, istisna
+  lines: [Copy, Copy, Copy, Copy, Copy, Copy, Copy, Copy, Copy]
+}
+
+const examples: Record<string, Example> = {
+  industry_construction: { layout: "roles",
+    lines: [
+      ["Kat tesliminde eksik işler","Outstanding work at handover","Offene Arbeiten bei der Übergabe"],
+      ["Boya bitti ancak iki odanın kapıları eksik. Katı tek kayıtta kapatmak bu eksikleri gizler.","Painting is complete but two rooms lack doors. Signing off the entire floor hides unfinished work.","Der Anstrich ist fertig, doch zwei Türen fehlen. Ein Abschlussvermerk für die ganze Etage verdeckt offene Arbeiten."],
+      ["Saha sorumlusu","Site supervisor","Bauleitung"],
+      ["Eksik işleri oda numarasına göre kaydeder.","Records outstanding work by room number.","Erfasst offene Arbeiten je Raumnummer."],
+      ["Yüklenici","Contractor","Auftragnehmer"],
+      ["Beklenen malzemeyi ve montaj gününü bildirir.","Lists outstanding materials and proposes an installation date.","Meldet fehlendes Material und schlägt einen Montagetermin vor."],
+      ["Teslim ekibi","Handover team","Übergabeteam"],
+      ["Bitmiş odaları kontrol eder ve kalanlar için yeni tarih belirler.","Checks finished rooms and schedules a return visit for the others.","Prüft fertige Räume und plant für die übrigen einen weiteren Termin."],
+      ["Giremediğiniz odayı tamamlandı saymayın. Kontrolün neden beklediğini yazın.","Keep inaccessible rooms open for inspection and record the reason.","Vermerken Sie bei unzugänglichen Räumen, weshalb die Prüfung noch aussteht."],
+    ]
+  },
+  industry_education: { layout: "comparison",
+    lines: [
+      ["Atölye için yeni ders saati","Rescheduling a workshop","Neuer Termin für einen Workshop"],
+      ["Bir atölye perşembeye taşınacak. Program sorumlusu hangi çakışmaları araştırmalı?","A workshop may move to Thursday. Which clashes should the coordinator check?","Ein Workshop soll auf Donnerstag wechseln. Welche Überschneidungen sollte die Kursleitung prüfen?"],
+      ["Öğretmen","Tutor","Lehrkraft"],
+      ["Önceki dersin bitişiyle binalar arası yürüyüş süresini karşılaştırın.","Allow time to walk between buildings after the previous class.","Berücksichtigen Sie den Weg zwischen den Gebäuden nach der vorigen Stunde."],
+      ["Öğrenciler","Students","Lerngruppe"],
+      ["Zorunlu dersleri ve sınav saatlerini inceleyin.","Check compulsory classes and exam times.","Prüfen Sie Pflichtkurse und Prüfungstermine."],
+      ["Salon","Room","Kursraum"],
+      ["Ekipman kurulumu için ders öncesinde boşluk bırakın.","Reserve time for equipment setup before class.","Planen Sie vor Beginn Zeit für den Aufbau ein."],
+      ["Yalnız bir hafta sınavla çakışıyorsa o hafta için ayrı saat önerin.","If an exam affects only one week, propose a one-off change.","Betrifft die Prüfung nur eine Woche, schlagen Sie dafür einen Ersatztermin vor."],
+    ]
+  },
+  industry_health: { layout: "flow",
+    lines: [
+      ["Ortak cihazın bakım takvimi","Maintenance of shared equipment","Wartung gemeinsam genutzter Geräte"],
+      ["Bakım uzayınca iki birimin rezervasyonları etkilendi. Cihazın durumunu randevu kayıtlarından ayrı izleyin.","An extended maintenance visit affects two departments. Track device availability separately from appointments.","Eine längere Wartung betrifft zwei Abteilungen. Erfassen Sie den Gerätestatus unabhängig von Termindaten."],
+      ["Bakım aralığı","Maintenance window","Wartungszeitraum"],
+      ["Teknik ekip cihaz kodunu ve tahmini bitiş saatini kaydeder.","Technicians record the device reference and estimated finish time.","Das Technikteam erfasst Gerätenummer und voraussichtliches Wartungsende."],
+      ["Etkilenen saatler","Affected bookings","Betroffene Buchungen"],
+      ["Planlama sorumlusu çakışan rezervasyonları birimlere göre ayırır.","The coordinator groups overlapping bookings by department.","Die Koordination ordnet betroffene Buchungen den Abteilungen zu."],
+      ["Yeni takvim","Revised schedule","Neuer Zeitplan"],
+      ["Birimler teknik ekibin doğruladığı saatlerden seçim yapar.","Departments choose from times confirmed by the technicians.","Die Abteilungen wählen vom Technikteam bestätigte Zeiten."],
+      ["Bitiş saati belirsizse rezervasyonu beklemede gösterin. Ortak takvime hasta bilgisi eklemeyin.","Keep bookings pending if timing is uncertain. Omit patient details from the shared calendar.","Bei unklarem Wartungsende bleiben Buchungen offen. Lassen Sie Patientendaten im gemeinsamen Kalender weg."],
+    ]
+  },
+  industry_logistics: { layout: "calculation",
+    lines: [
+      ["Dönüşte kasa sayımı","Counting returned crates","Mehrwegkisten nachverfolgen"],
+      ["Depo sorumlusu aynı dağıtım turuna ait yükleme ve dönüş kayıtlarını karşılaştırır.","The warehouse supervisor reconciles loading and return records for one delivery round.","Die Lagerleitung vergleicht Beladung und Rückgabe für dieselbe Liefertour."],
+      ["48","48","48"],
+      ["Araçla çıkan kasa sayısı","Crates loaded at departure","Kisten bei der Abfahrt"],
+      ["43 + 3 = 46","43 + 3 = 46","43 + 3 = 46"],
+      ["43 kasa depoya döndü. Alıcı üç kasanın kendisinde olduğunu doğruladı.","43 crates returned. The recipient confirmed keeping three.","43 Kisten kamen zurück. Der Empfänger bestätigte drei weitere vor Ort."],
+      ["48 − 46 = 2","48 − 46 = 2","48 − 46 = 2"],
+      ["İki kasanın yeri belirsiz. Sürücüyle teslim kayıtlarını inceleyin.","Two crates remain unaccounted for. Review delivery records with the driver.","Zwei Kisten fehlen noch. Prüfen Sie die Belege mit dem Fahrer."],
+      ["Başka araçla dönen kasaları iki kez saymamak için tur kayıtlarını eşleştirin.","Match trip records to avoid counting crates returned by another vehicle twice.","Gleichen Sie die Touren ab, um Rückgaben mit anderen Fahrzeugen nur einmal zu zählen."],
+    ]
+  },
+  industry_manufacturing: { layout: "comparison",
+    lines: [
+      ["Hat neden durdu?","Why did the line stop?","Warum stand die Linie still?"],
+      ["Vardiya amiri aynı uzunluktaki duruşları nedenlerine göre ayırarak hangi sorunun tekrarlandığını izler.","The shift supervisor separates stops of equal length by cause to spot recurring problems.","Die Schichtleitung unterscheidet gleich lange Stillstände nach Ursache, um wiederkehrende Probleme zu erkennen."],
+      ["Ürün değişimi","Changeover","Produktwechsel"],
+      ["Hazırlık süresini planda ayrılan süreyle karşılaştırın.","Compare actual setup time with the planned allowance.","Vergleichen Sie tatsächliche und geplante Rüstzeit."],
+      ["Arıza","Equipment fault","Störung"],
+      ["Bakım kayıtlarında aynı istasyondaki önceki kesintilere bakın.","Review previous faults at the same station in maintenance records.","Prüfen Sie frühere Ausfälle derselben Station im Wartungsprotokoll."],
+      ["Onay bekleme","Awaiting approval","Ausstehende Freigabe"],
+      ["Kontrol talebiyle yanıt arasındaki süreyi ölçün.","Measure the interval between inspection request and response.","Messen Sie die Zeit zwischen Prüfanfrage und Antwort."],
+      ["Hazırlık sırasında arıza çıktıysa süreleri ayırın. Aynı dakikaları iki kez saymayın.","Split the interval if a fault interrupts setup. Count each minute once.","Unterbricht eine Störung das Rüsten, trennen Sie die Zeiten. Zählen Sie jede Minute einmal."],
+    ]
+  },
+  industry_nonprofit: { layout: "roles",
+    lines: [
+      ["Gönüllü vardiyasında görev devri","Volunteer shift handover","Schichtwechsel im Ehrenamt"],
+      ["Etkinlik kayıt masasına yeni ekip geliyor. Katılımcı listesini kopyalamadan açık işleri nasıl devredebilirsiniz?","A new team takes over event registration. How can you hand over work without copying attendee details?","Ein neues Team übernimmt die Anmeldung. Wie lassen sich Aufgaben ohne Kopie der Teilnahmeliste übergeben?"],
+      ["İlk ekip","Outgoing team","Erste Schicht"],
+      ["Açık talepleri konuya göre gruplar ve sayar.","Groups and counts open requests by topic.","Sortiert und zählt offene Anfragen nach Thema."],
+      ["Koordinatör","Coordinator","Koordination"],
+      ["Görevleri gönüllülerle eşleştirir ve devir saatini belirler.","Assigns tasks to volunteers and schedules the handover.","Verteilt Aufgaben und legt die Übergabezeit fest."],
+      ["Yeni ekip","Incoming team","Zweite Schicht"],
+      ["Üstlendiği işleri doğrular ve eksik malzemeyi bildirir.","Confirms assignments and reports missing supplies.","Bestätigt die Aufgaben und meldet fehlendes Material."],
+      ["Yedek gönüllü gelmezse görevi açık tutun. Koordinatör ertelenebilecek işleri belirlesin.","If a replacement is absent, leave the task open for the coordinator to reschedule.","Fehlt die Vertretung, bleibt die Aufgabe offen. Die Koordination entscheidet über eine Verschiebung."],
+    ]
+  },
+  industry_property: { layout: "flow",
+    lines: [
+      ["Ortak alan bakım talebi","Shared area maintenance","Wartung von Gemeinschaftsflächen"],
+      ["Aynı iş merkezinden iki aydınlatma arızası bildirildi. Bina yöneticisi bunları tek iş emrinde birleştirebilir mi?","Two lighting faults were reported in one office block. Can the building manager combine them?","Zwei Beleuchtungsstörungen betreffen dasselbe Bürogebäude. Kann die Hausverwaltung beide Meldungen zusammenfassen?"],
+      ["Konumu karşılaştırın","Compare locations","Ort abgleichen"],
+      ["Kat ve koridor aynıysa hangi lambanın etkilendiğini belirleyin.","If floor and corridor match, identify the affected light fitting.","Stimmen Etage und Flur überein, ermitteln Sie die betroffene Leuchte."],
+      ["İşi atayın","Assign the work","Auftrag vergeben"],
+      ["Aynı lambaya ait bildirimleri bağlayın. İlk bildirim saatini koruyun.","Link reports for the same fitting. Keep the earliest report time.","Bündeln Sie Meldungen zur selben Leuchte. Behalten Sie die erste Meldezeit bei."],
+      ["Sonucu doğrulayın","Verify completion","Ergebnis prüfen"],
+      ["Bakım ekibinin kaydını ilk bildirimdeki konumla karşılaştırın.","Check the repair record against the original location.","Gleichen Sie den Arbeitsnachweis mit dem gemeldeten Ort ab."],
+      ["Sorun başka koridorda sürüyorsa onun kaydını ayrı tutun.","Keep a separate record if another corridor still has a fault.","Führen Sie für einen weiterhin betroffenen Flur eine eigene Meldung."],
+    ]
+  },
+  industry_retail: { layout: "calculation",
+    lines: [
+      ["İadeden sonra satışa hazır stok","Available stock after returns","Verkaufsbestand nach Retouren"],
+      ["Mağaza sorumlusu raftaki ürünlerle inceleme bekleyen iadeleri ayrı sayar.","The shop manager counts shelf stock separately from returns awaiting inspection.","Die Filialleitung zählt Regalware getrennt von ungeprüften Retouren."],
+      ["24","24","24"],
+      ["Rafta satışa hazır ürün sayısı","Items ready for sale on the shelf","Verkaufsbereite Artikel im Regal"],
+      ["6 − 2 = 4","6 − 2 = 4","6 − 2 = 4"],
+      ["Altı iadeden ikisi incelemede kaldı. Dördü yeniden satışa uygun.","Two of six returns await inspection. Four can go back on sale.","Von sechs Retouren sind zwei noch in Prüfung und vier wieder verkäuflich."],
+      ["24 + 4 = 28","24 + 4 = 28","24 + 4 = 28"],
+      ["Satışa hazır toplam ürün sayısı","Total items ready for sale","Insgesamt verkaufsbereite Artikel"],
+      ["İadeyi doğru bedenin stok kaydına ekleyin. Model toplamı beden eksikliğini gizleyebilir.","Update the correct size. A total across sizes can hide a shortage.","Buchen Sie die passende Größe. Die Summe aller Größen kann Engpässe verdecken."],
+    ]
+  },
+  pitch: { layout: "comparison",
+    lines: [
+      ["Sunumda zaman tasarrufu iddiası","A time-saving claim in a pitch","Zeitersparnis in der Präsentation"],
+      ["Kurucu sipariş hazırlama süresindeki değişimi anlatmak istiyor. Dinleyici hangi bilgiyi kontrol edebilir?","A founder wants to explain faster order preparation. What can the audience verify?","Ein Gründer möchte kürzere Bearbeitungszeiten zeigen. Was kann das Publikum prüfen?"],
+      ["Başlangıç","Baseline","Ausgangswert"],
+      ["Ekip on benzer siparişi ortalama 15 dakikada hazırladı.","Ten comparable orders took 15 minutes each on average.","Zehn ähnliche Bestellungen dauerten im Schnitt je 15 Minuten."],
+      ["Deneme","Trial","Test"],
+      ["Aynı ekibin yeni yöntemle hazırladığı on siparişte ortalama 12 dakikaydı.","The same team averaged 12 minutes across ten orders using the new method.","Mit dem neuen Verfahren brauchte dasselbe Team bei zehn Bestellungen durchschnittlich je zwölf Minuten."],
+      ["Sınır","Scope","Aussagekraft"],
+      ["Üç dakikalık farkı yalnız bu deneme için sunun.","Report the three-minute difference for this trial alone.","Beziehen Sie die drei Minuten Unterschied nur auf diesen Versuch."],
+      ["İkinci grupta ürün sayısı azaldıysa hızlanmayı yalnız yönteme bağlamayın.","Fewer items per order could also explain faster preparation.","Weniger Artikel je Bestellung könnten die kürzere Zeit ebenfalls erklären."],
+    ]
+  },
+  diligence: { layout: "check",
+    lines: [
+      ["Bilgi dosyasında gelir farkı","Reconciling revenue figures","Umsatzangaben abgleichen"],
+      ["Sunumdaki tutar özet tablodan yüksek. Dosyayı paylaşmadan önce şu noktaları inceleyin.","The pitch shows a higher figure than the summary. Check these points before sharing.","Die Präsentation nennt einen höheren Betrag als die Übersicht. Prüfen Sie vor der Weitergabe folgende Punkte."],
+      ["Dönem","Period","Zeitraum"],
+      ["İki belgenin aynı ayda kapanıp kapanmadığına bakın.","Check whether both periods end in the same month.","Prüfen Sie, ob beide Zeiträume im selben Monat enden."],
+      ["Kapsam","Scope","Umfang"],
+      ["Tek seferlik kurulum ücretini düzenli abonelik tutarından ayırın.","Separate one-off setup fees from recurring subscriptions.","Trennen Sie einmalige Einrichtungskosten von laufenden Abogebühren."],
+      ["Kaynak","Source","Quelle"],
+      ["Kurucu, toplamın hangi tablodan geldiğini ve güncelleme tarihini belirtir.","The founder identifies the source table and its revision date.","Das Gründungsteam nennt die Quelltabelle und ihren Stand."],
+      ["Fark açıklanamıyorsa kalemi doğrulanmadı olarak işaretleyin. Müşteri adlarını paylaşmayın.","Flag unresolved figures as unverified. Omit customer names.","Kennzeichnen Sie ungeklärte Werte als ungeprüft. Lassen Sie Kundennamen weg."],
+    ]
+  },
+  pilot: { layout: "flow",
+    lines: [
+      ["Destek taleplerini sınıflandırma denemesi","Testing support request routing","Test zur Verteilung von Anfragen"],
+      ["Bir destek ekibi yeni sınıflandırmanın yanlış yönlendirmeleri azaltıp azaltmadığını araştırıyor.","A support team tests whether new categories reduce routing mistakes.","Ein Supportteam prüft, ob neue Kategorien Fehlzuordnungen verringern."],
+      ["Ölçüt belirleyin","Set a criterion","Kriterium festlegen"],
+      ["Ekip lideri 20 örnekten en fazla ikisinin yanlış yönlendirilmesini hedefler.","The team lead sets a target of at most two errors in 20 cases.","Die Teamleitung setzt höchstens zwei Fehler bei 20 Fällen als Ziel."],
+      ["Denemeyi yürütün","Run the trial","Test durchführen"],
+      ["Uzmanlar kimlik bilgileri çıkarılmış talepleri sınıflandırır.","Specialists classify requests stripped of identifying details.","Fachkräfte ordnen Anfragen ohne identifizierende Angaben zu."],
+      ["Kararı kaydedin","Record the decision","Entscheidung festhalten"],
+      ["Dört hata çıkarsa belirsiz kategorileri düzenleyip yeni örneklerle tekrar deneyin.","With four errors, revise ambiguous categories and retest on fresh cases.","Bei vier Fehlern überarbeiten Sie unklare Kategorien und testen mit neuen Fällen."],
+      ["Uzmanlar doğru ekipte anlaşamıyorsa önce görevin kime ait olduğunu netleştirin.","Resolve disputed team responsibilities before scoring ambiguous cases.","Klären Sie strittige Zuständigkeiten vor der Bewertung."],
+    ]
+  },
+  validation: { layout: "check",
+    lines: [
+      ["Son iptal edilen randevuyu sorun","Ask about the last cancellation","Nach der letzten Absage fragen"],
+      ["Bir kurucu küçük işletmelerin boşalan saatleri nasıl doldurduğunu araştırıyor.","A founder investigates how small businesses fill unexpected gaps in their calendars.","Ein Gründungsteam untersucht, wie kleine Betriebe freie Termine nachbesetzen."],
+      ["Ne oldu?","What happened?","Was ist passiert?"],
+      ["Son iptal haberini aldığınızda ilk ne yaptınız?","What did you do first when you heard about the cancellation?","Was haben Sie nach der letzten Absage zuerst getan?"],
+      ["Nasıl ilerlediniz?","What came next?","Wie ging es weiter?"],
+      ["Bekleyen müşterilere hangi sırayla ulaştınız?","In what order did you contact waiting customers?","In welcher Reihenfolge haben Sie wartende Kunden kontaktiert?"],
+      ["Sonuç neydi?","What was the outcome?","Was war das Ergebnis?"],
+      ["Saat boş mu kaldı? Yeni randevu için ne kadar zaman harcadınız?","Did the slot remain empty? How long did rebooking take?","Blieb der Termin frei? Wie lange dauerte die Neubesetzung?"],
+      ["Katılımcı örnek hatırlamıyorsa varsayımsal yanıtı yaşanmış olaylardan ayrı kaydedin.","Keep hypothetical answers separate if the participant cannot recall an incident.","Trennen Sie Vermutungen von Erlebnissen, wenn die Person sich an keinen Fall erinnert."],
+    ]
+  },
+  metrics: { layout: "calculation",
+    lines: [
+      ["İkinci hafta geri dönüş oranı","Week two return rate","Rückkehrquote in Woche zwei"],
+      ["Kurucu ilk hafta rapor oluşturan kişilerden kaçının sonraki hafta aynı işlemi tekrarladığını ölçüyor.","A founder measures how many first-week report creators repeat the action the following week.","Das Gründungsteam misst, wer nach einem Bericht in der ersten Woche auch in der zweiten einen erstellt."],
+      ["40","40","40"],
+      ["İlk hafta rapor oluşturan farklı kullanıcı sayısı","Distinct users who created reports in week one","Personen mit einem Bericht in Woche eins"],
+      ["12","12","12"],
+      ["Aynı gruptan ikinci hafta yeniden rapor oluşturanlar","Members of that group who created another report in week two","Personen derselben Gruppe mit erneutem Bericht in Woche zwei"],
+      ["12 ÷ 40 = %30","12 ÷ 40 = 30%","12 ÷ 40 = 30 %"],
+      ["Her kişiyi yalnız bir kez sayın. Yeni kullanıcıları ayrı izleyin.","Count each person once. Track newcomers separately.","Zählen Sie jede Person einmal. Erfassen Sie Neuzugänge getrennt."],
+      ["İlk hafta kimse rapor oluşturmadıysa oran hesaplanamaz.","The rate is undefined if nobody created a report in week one.","Ohne Berichte in der ersten Woche lässt sich keine Quote berechnen."],
+    ]
+  },
+  founder_faq: { layout: "comparison",
+    lines: [
+      ["Başvuruya hangi örnek eklenebilir?","Which example could support an application?","Welches Beispiel passt zur Bewerbung?"],
+      ["İlk satışını henüz yapmamış bir ekip ürünün hangi aşamada olduğunu nasıl anlatabilir?","How can a team describe progress before its first sale?","Wie kann ein Team vor dem ersten Verkauf seinen Fortschritt beschreiben?"],
+      ["Fikir","Idea","Idee"],
+      ["Görüşmelerde tekrar eden bir sorunu ve kimlerin yaşadığını anlatın.","Describe a recurring problem from interviews and who experienced it.","Beschreiben Sie ein wiederkehrendes Problem aus Gesprächen und die Betroffenen."],
+      ["Prototip","Prototype","Prototyp"],
+      ["Bir kullanıcının yardım almadan tamamladığı görevi gösterin.","Show a task someone completed without help.","Zeigen Sie eine Aufgabe, die jemand ohne Hilfe erledigt hat."],
+      ["Deneme","Trial","Test"],
+      ["Ekip hangi geri bildirime dayanarak neyi değiştirdi?","What feedback prompted the team to change the product?","Welche Rückmeldung führte zu welcher Änderung am Produkt?"],
+      ["Görüşme talebini satış olarak saymayın. Örnekleri paylaşırken kişisel bilgileri çıkarın.","Keep meeting requests separate from sales. Remove personal details from examples.","Trennen Sie Gesprächsanfragen von Verkäufen. Entfernen Sie persönliche Angaben aus Beispielen."],
+    ]
+  },
+}
+
+const { ctx, id } = Astro.props
+const language = ctx.locale === 'tr-TR' ? 0 : ctx.locale === 'en-GB' ? 1 : 2
+const example = examples[id]
+const [title, intro, a, first, b, second, c, third, exception] =
+  example?.lines.map(line => line[language]) ?? []
+const rows = [[a, first], [b, second], [c, third]]
+const label = ['Kurgusal örnek', 'Illustrative example', 'Fiktives Beispiel'][language]
+const caution = ['Dikkat edilecek nokta', 'What to watch for', 'Worauf Sie achten sollten'][language]
+---
+
+{example && (
+  <section class="section" aria-labelledby={id + '-review'}>
+    <div class="wrap">
+      <p class="label">{label}</p>
+      <h2 id={id + '-review'}>{title}</h2>
+      <p class="intro">{intro}</p>
+      {example.layout === 'flow' ? (
+        <ol class="flow">
+          {rows.map(([name, text]) => <li><strong>{name}</strong><p>{text}</p></li>)}
+        </ol>
+      ) : example.layout === 'check' ? (
+        <ul class="check">
+          {rows.map(([name, text]) => <li><strong>{name}</strong><p>{text}</p></li>)}
+        </ul>
+      ) : (
+        <dl class={example.layout}>
+          {rows.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+        </dl>
+      )}
+      <p class="exception"><strong>{caution}</strong>{exception}</p>
+    </div>
+  </section>
+)}
+
+<style>
+  .wrap { overflow-wrap: break-word; }
+  .label, strong, dt { color: var(--c-primary-ink); font-weight: var(--fw-strong); }
+  strong { display: block; }
+  .intro, .exception { max-inline-size: 74ch; }
+  .intro, dd, li p { margin: var(--sp-3) 0 0; }
+  dl, ol, ul { margin: var(--sp-5) 0; padding: 0; }
+  .comparison, .flow, .calculation { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--sp-4); }
+  .comparison div { background: var(--c-surface-2); padding: var(--sp-4); }
+  .flow { list-style-position: inside; }
+  .flow strong { display: inline; }
+  .flow li, .calculation div { border-block-start: calc(2 * var(--line-w)) solid var(--c-primary-ink); padding-block: var(--sp-4); }
+  .calculation dt { font-size: var(--fs-h3); font-variant-numeric: tabular-nums; }
+  .roles div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: var(--sp-3); padding-block: var(--sp-4); border-block-start: var(--line-w) solid var(--c-line); }
+  .roles dd { margin: 0; }
+  .check { padding-inline-start: 1.3em; }
+  .check li + li { margin-block-start: var(--sp-4); }
+  .exception { border-inline-start: calc(3 * var(--line-w)) solid var(--c-primary-ink); padding-inline-start: var(--sp-4); }
+  .exception strong { margin-block-end: var(--sp-3); }
+</style>

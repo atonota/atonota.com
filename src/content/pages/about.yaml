@@ -1,89 +1,92 @@
-id: "about"
-type: "page"
-owner: "company"
+id: about
+type: page
+owner: company
 sections:
-  - id: "intro"
-    type: "statement"
-  - id: "decisions"
-    type: "statement"
-  - id: "governance"
-    type: "statement"
+  - id: intro
+    type: statement
+  - id: decisions
+    type: statement
+  - id: governance
+    type: statement
 translations:
   de-DE:
     status: published
     title: Über {{holding}}
-    summary: "{{company}} hat seinen Sitz in Istanbul und investiert in Technologie-Start-ups."
+    summary: "{{holding}} ist eine Beteiligungsgesellschaft mit Sitz in Istanbul. Sie beteiligt sich an Technologieunternehmen. Die Gründungsteams führen ihre Unternehmen eigenständig."
     texts:
       intro:
-        title: Die Rolle von Kapital
-        md: Ein funktionierender Prototyp wirft neue Fragen auf. Lässt sich das Ergebnis in der Fertigung wiederholen? Bewährt sich das Produkt auch unter veränderten Bedingungen beim ersten Kunden?
+        title: Unsere Rolle als Beteiligungsgesellschaft
+        md: |-
+          {{company}} ist eine Beteiligungsgesellschaft mit Sitz in Istanbul. {{holding}} stellt Technologieunternehmen Kapital bereit und erhält dafür Anteile am jeweiligen Unternehmen.
+
+          Die Beteiligungsgesellschaft konzentriert sich auf ihre Aufgaben als Gesellschafterin. Softwareentwicklung und Produktmanagement liegen beim jeweiligen Unternehmen. Wenn Sie Fragen zu einem Produkt haben, wenden Sie sich direkt an das zuständige Team.
+
+          [Unser Ansatz](/~page/approach) erläutert, wie wir mögliche Beteiligungen beurteilen.
       decisions:
-        title: Investitionsentscheidungen
+        title: Wer trifft welche Entscheidungen?
         md: |-
-          Bei steigender Temperatur kann ein Sensor an Genauigkeit verlieren. Steht deshalb eine Fertigungslinie still, kostet der Messfehler den Kunden Geld.
+          Wir entscheiden, an welchen Unternehmen wir uns beteiligen. Die Gründerinnen und Gründer führen das Tagesgeschäft. Sie setzen die Prioritäten für ihre Teams und entscheiden, wie sie ihre Produkte weiterentwickeln.
 
-          An einem Feldversuch lässt sich konkret besprechen, was eine Investition ermöglichen könnte. Das Team könnte den Sensor an zwei Fertigungslinien bei unterschiedlichen Temperaturen testen.
-
-          In unseren 15 [Investitionsbereichen](/~page/investment_focus) unterscheiden wir zwischen dem, was die Technologie bereits leistet, und dem, was der nächste Versuch zeigen soll.
-
-          [Unser Investitionsansatz](/~page/approach)
+          Auch nach unserer Beteiligung bleiben die Gründerinnen und Gründer für die Kundenbeziehungen zuständig. Unter [Unternehmensführung und Verantwortung](/~page/stewardship) erfahren Sie mehr über die Aufgaben der Beteiligungsgesellschaft.
       governance:
-        title: Unternehmensangaben
+        title: Technologiefelder, Beteiligungen und Pläne der Gruppe
         md: |-
-          [Verantwortung](/~page/stewardship)
+          Wir befassen uns mit 15 Technologiefeldern. Diese Zahl beschreibt die Bandbreite unseres Interesses. Sie sagt nichts darüber aus, an wie vielen Unternehmen wir beteiligt sind.
 
-          [Gruppenstruktur](/~page/group)
+          In unseren Angaben zum Portfolio finden Sie die öffentlich bekannt gegebenen Beteiligungen. Die Pläne der Gruppe beschreiben mögliche künftige Entwicklungen. Sie belegen keine abgeschlossene Investition.
 
-          [Impressum](/~page/impressum)
+          Informationen zum Aufbau der Gruppe finden Sie unter [Gruppenstruktur](/~page/group). Das [Impressum](/~page/impressum) enthält den vollständigen Firmennamen und die Kontaktdaten.
   en-GB:
     status: published
     title: About {{holding}}
-    summary: Based in Istanbul, {{company}} invests in technology start-ups.
+    summary: "{{holding}} is an Istanbul-based holding company that takes equity stakes in technology ventures. Founders run their businesses independently."
     texts:
       intro:
-        title: The role of capital
-        md: A working prototype raises new questions for founders. Can they reproduce the result on a production line? Will the product still work when conditions at the first customer’s site change?
+        title: Our role as a holding company
+        md: |-
+          {{company}} is a holding company based in Istanbul. {{holding}} provides capital to technology ventures in exchange for a share in each business.
+
+          The holding company acts as a shareholder. Each venture takes responsibility for software development and product management. If you have a question about a product, please contact the team that develops it.
+
+          [Our approach](/~page/approach) explains how we assess potential investments.
       decisions:
-        title: Investment decisions
+        title: Who makes which decisions?
         md: |-
-          A sensor may lose precision as temperatures rise. If that stops a production line, a measurement error has a direct cost for the customer.
+          We decide which ventures to invest in. The founders run each business independently. They set priorities for their teams and decide how to develop their products.
 
-          A field trial gives us a concrete way to discuss what an investment might fund. The team could test the sensor on two production lines operating at different temperatures.
-
-          Across our 15 [investment areas](/~page/investment_focus), we distinguish what the technology has achieved from what the next test needs to establish.
-
-          [Our investment approach](/~page/approach)
+          The founders also remain responsible for customer relationships after we invest. You can read more about our responsibilities as a shareholder in [Governance and responsibility](/~page/stewardship).
       governance:
-        title: Company information
+        title: Technology interests, investments and group plans
         md: |-
-          [Governance](/~page/stewardship)
+          We consider investments across 15 areas of technology. This figure describes the breadth of our interests. It does not indicate how many companies we hold shares in.
 
-          [Group structure](/~page/group)
+          Our portfolio disclosures identify the investments we have made public. Group plans describe possible future developments. A plan alone does not confirm that an investment has taken place.
 
-          [Legal notice](/~page/impressum)
+          [Group structure](/~page/group) explains how the group is organised. You can find our registered company name and contact details in the [Legal notice](/~page/impressum).
   tr-TR:
     status: published
     title: "{{holding}} hakkında"
-    summary: İstanbul merkezli {{company}}, teknoloji girişimlerine yatırım yapar.
+    summary: "{{holding}} İstanbul merkezli bir çatı şirkettir. Teknoloji girişimlerine sermaye ortağı olur. Girişimleri kendi kurucuları yönetir."
     texts:
       intro:
-        title: Sermayenin rolü
-        md: Bir prototip çalıştığında kurucunun önünde yeni sorular belirir. Aynı sonucu üretim hattında almak mümkün mü? İlk müşterinin koşulları değiştiğinde ürün hâlâ işe yarar mı?
+        title: Çatı şirket olarak rolümüz
+        md: |-
+          {{company}}, merkezi İstanbul’da bulunan bir çatı şirkettir. {{holding}} teknoloji girişimlerine sermaye sağlar ve karşılığında bu şirketlerde pay sahibi olur.
+
+          Şirketin faaliyet alanı sermaye ortaklığıdır. Yazılım geliştirme ve ürün yönetimi ilgili girişimin sorumluluğundadır. Bir ürün hakkında bilgi almak için doğrudan o ürünü geliştiren ekiple iletişime geçebilirsiniz.
+
+          Yatırım fırsatlarını nasıl değerlendirdiğimizi [Yaklaşımımız](/~page/approach) sayfasında inceleyebilirsiniz.
       decisions:
-        title: Yatırım kararı
+        title: Hangi kararı kim alır?
         md: |-
-          Bir sensörün hassasiyeti sıcaklık yükseldiğinde düşebilir. Üretim hattı bu yüzden duruyorsa ölçüm hatasının müşteriye bir maliyeti vardır.
+          {{holding}} hangi girişimlere ortak olacağına karar verir. Her girişimin günlük işlerini kendi kurucuları yönetir. Kurucular ekiplerinin çalışma önceliklerini belirler. Ürünlerini hangi yönde geliştireceklerine de kendileri karar verirler.
 
-          Bu durumda yatırımın neyi mümkün kılacağını somut bir deneyle tartışabiliriz. Ekip, sensörü farklı sıcaklıklarda çalışan iki üretim hattında sınayabilir.
-
-          On beş [yatırım alanımızda](/~page/investment_focus) aynı ayrımı gözetiriz. Bir teknolojinin bugün neyi başardığını ve bir sonraki denemede neyi kanıtlaması gerektiğini ayrı ayrı inceleriz.
-
-          [Yatırım yaklaşımımız](/~page/approach)
+          Ortaklık başladıktan sonra da müşterilerle ilişkileri yürütme sorumluluğu kurucularda kalır. Sermaye ortağı olarak üstlendiğimiz görevleri [Yönetim ve sorumluluk](/~page/stewardship) sayfasında bulabilirsiniz.
       governance:
-        title: Şirket bilgileri
+        title: Teknoloji alanları, yatırımlar ve grup planları
         md: |-
-          [Yönetim ve sorumluluk](/~page/stewardship)
+          {{holding}} yatırım fırsatlarını 15 teknoloji alanında değerlendirir. Bu sayı şirketin ilgi alanlarının kapsamını gösterir. Her alanda ayrı bir ortaklık bulunduğu anlamına gelmez.
 
-          [Grup yapısı](/~page/group)
+          Kamuya duyurduğumuz ortaklıkları portföy açıklamalarımızda bulabilirsiniz. Grup planları ise gelecekte atmayı düşündüğümüz adımları anlatır. Bir girişimin planlarda yer alması, o girişime yatırım yaptığımız anlamına gelmez.
 
-          [Künye](/~page/impressum)
+          Grubun nasıl örgütlendiğini [Grup yapısı](/~page/group) sayfasında inceleyebilirsiniz. Şirketin tam ticaret unvanı ve iletişim bilgileri [Künye](/~page/impressum) sayfasında yer alır.

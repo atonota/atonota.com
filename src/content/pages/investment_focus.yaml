@@ -5,10 +5,15 @@ translations:
   tr-TR:
     status: published
     title: Alanlarımız
-    summary: "Bir işlemcinin nerede kullanılabileceğini, tasarımı kadar fabrikanın üretim kapasitesi ve şebekenin sağlayabildiği elektrik de belirler. Yatırımlarımızda bu bağlantıları gözetiriz."
+    summary: "{{holding}} yatırım fırsatlarını 15 teknoloji alanında değerlendirir. Her alanın alıcılarını ve ekonomik koşullarını karşılaştırabilirsiniz."
     map: Beş başlıkta 15 alan
-    note: "Her alanda farklı bir sorunun peşindeyiz. Açıklanmış yatırımlarımızı portföyde ayrı tutuyoruz."
-    axes: [Hesaplama ve mikroelektronik, Enerji ve dijital altyapı, Dijital ekonomi ve güvenlik, "Sanayi, hareket ve uzay", Yaşam bilimleri]
+    note: Her alanda farklı bir sorunun peşindeyiz. Açıklanmış yatırımlarımızı portföyde ayrı tutuyoruz.
+    axes:
+      - Hesaplama ve mikroelektronik
+      - Enerji ve dijital altyapı
+      - Dijital ekonomi ve güvenlik
+      - Sanayi, hareket ve uzay
+      - Yaşam bilimleri
     compare: Alanların ilişkisini inceleyin
     pairs:
       - İşlemciler daha az elektrikle aynı işi yaparsa veri merkezinin soğutma yükü azalabilir. Ancak kabin başına işlemci sayısı artarsa toplam tüketim yine yükselebilir.
@@ -20,10 +25,15 @@ translations:
   en-GB:
     status: published
     title: Our focus
-    summary: "Where a processor can be deployed depends on factory capacity and available power as well as chip design. These connections shape our investment decisions."
+    summary: "{{holding}} considers investment opportunities across 15 technology fields. You can compare buyers and economic conditions in each field."
     map: 15 fields across five themes
-    note: "Each field raises a different investment question. Our portfolio covers publicly disclosed investments."
-    axes: [Computing and microelectronics, Energy and digital infrastructure, Digital economy and security, "Industry, mobility and space", Life sciences]
+    note: Each field raises a different investment question. Our portfolio covers publicly disclosed investments.
+    axes:
+      - Computing and microelectronics
+      - Energy and digital infrastructure
+      - Digital economy and security
+      - Industry, mobility and space
+      - Life sciences
     compare: Explore connections between areas
     pairs:
       - More efficient processors could reduce cooling demand for the same workload. Adding more processors per rack could still increase overall consumption.
@@ -35,10 +45,15 @@ translations:
   de-DE:
     status: published
     title: Unsere Bereiche
-    summary: "Wo ein Prozessor zum Einsatz kommt, hängt auch von Fertigungskapazität und Stromversorgung ab. Solche Zusammenhänge prägen unsere Investitionsentscheidungen."
+    summary: "{{holding}} prüft Beteiligungsmöglichkeiten in 15 Technologiefeldern. Sie können die Käufergruppen und wirtschaftlichen Bedingungen der einzelnen Bereiche vergleichen."
     map: 15 Bereiche in fünf Themenfeldern
-    note: "Jedes Gebiet wirft eine eigene Investitionsfrage auf. Veröffentlichte Beteiligungen führen wir im Portfolio."
-    axes: [Rechentechnik und Mikroelektronik, Energie und digitale Infrastruktur, Digitale Wirtschaft und Sicherheit, "Industrie, Mobilität und Raumfahrt", Lebenswissenschaften]
+    note: Jedes Gebiet wirft eine eigene Investitionsfrage auf. Veröffentlichte Beteiligungen führen wir im Portfolio.
+    axes:
+      - Rechentechnik und Mikroelektronik
+      - Energie und digitale Infrastruktur
+      - Digitale Wirtschaft und Sicherheit
+      - Industrie, Mobilität und Raumfahrt
+      - Lebenswissenschaften
     compare: Zusammenhänge erkunden
     pairs:
       - Effizientere Prozessoren könnten bei gleicher Rechenlast weniger Kühlung benötigen. Mehr Prozessoren pro Serverschrank könnten den Gesamtverbrauch dennoch erhöhen.

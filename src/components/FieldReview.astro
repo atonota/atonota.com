@@ -1,0 +1,475 @@
+---
+interface Props {
+  ctx: { locale: string }
+  id: string
+}
+const { ctx, id } = Astro.props
+const labels = {
+  'tr-TR': ['Alıcı açısından örnek değerlendirme', 'Kararı etkileyen koşul', 'Karşılaştırma', 'Ekonomik etki', 'Yanıltıcı gösterge', 'İnceleme sırası', 'Maliyet hesabı', 'Talebe göre seçenekler', 'İki farklı ölçüt'],
+  'en-GB': ['Example buyer assessment', 'What affects the decision', 'Comparison', 'Economic impact', 'Misleading indicator', 'Review sequence', 'Cost calculation', 'Options by need', 'Two distinct measures'],
+  'de-DE': ['Beispiel aus Käufersicht', 'Was die Entscheidung beeinflusst', 'Vergleich', 'Wirtschaftliche Folgen', 'Irreführende Kennzahl', 'Prüfschritte', 'Kostenrechnung', 'Optionen nach Bedarf', 'Zwei unterschiedliche Maßstäbe'],
+}
+type Review = [buyer: string, limit: string, first: string, second: string, impact: string, caution: string]
+type Field = { layout: 'table' | 'paths' | 'flow' | 'ledger' | 'contrast' } & Record<keyof typeof labels, Review>
+const fields: Record<string, Field> = {
+  focus_ai: {
+    layout: 'table',
+    'tr-TR': [
+      "Bir yapay zekâ hizmeti sağlayıcısı yoğun saatlerde yanıt süresini koruyacak işlemci arar.",
+      "İstekler bekleyemiyorsa toplu işlemenin tasarrufu azalabilir.",
+      "Tek istekte yanıt süresini ve enerji tüketimini karşılaştırın.",
+      "Toplu işlemede aynı süre içinde yanıtlanan istekleri sayın.",
+      "Donanım ve enerji giderlerini zamanında tamamlanan istek sayısına bölün.",
+      "En yüksek işlem hızı müşterinin bekleme süresini göstermez.",
+    ],
+    'en-GB': [
+      "An AI service provider needs processors that respond promptly at peak demand.",
+      "Batching may save less when requests cannot wait.",
+      "Compare response times and energy use for individual requests.",
+      "For batches, count requests answered within the same time limit.",
+      "Divide hardware and energy costs by the number of timely responses.",
+      "Peak computing speed tells customers little about waiting times.",
+    ],
+    'de-DE': [
+      "Ein KI-Anbieter sucht Prozessoren mit kurzen Antwortzeiten bei hoher Nachfrage.",
+      "Wenn Anfragen nicht warten können, sinkt der mögliche Kostenvorteil einer Bündelung.",
+      "Vergleichen Sie Antwortzeit und Energiebedarf einzelner Anfragen.",
+      "Zählen Sie bei gebündelten Anfragen die Antworten innerhalb derselben Frist.",
+      "Teilen Sie Hardware- und Energiekosten durch die Zahl rechtzeitiger Antworten.",
+      "Die maximale Rechenleistung sagt wenig über die Wartezeit aus.",
+    ],
+  },
+  focus_chips: {
+    layout: 'ledger',
+    'tr-TR': [
+      "Bir çip tasarım şirketi üretim ortağı seçerken kullanılabilir parça maliyetini inceler.",
+      "Tasarım sık değişirse hazırlık gideri daha az parçaya dağılır.",
+      "Küçük siparişte hazırlık ve doğrulama giderleri ağırlık kazanır.",
+      "Seri üretimde kabul ölçütlerini karşılayan parçaların oranı daha belirleyici olabilir.",
+      "Hazırlık, üretim ve test giderlerini kabul edilen parça sayısına bölün.",
+      "Plaka fiyatı tek başına kullanılabilir çip sayısını göstermez.",
+    ],
+    'en-GB': [
+      "A chip designer compares manufacturing partners by the cost per usable part.",
+      "Frequent design changes spread initial costs over fewer parts.",
+      "Preparation and validation can dominate the cost of small orders.",
+      "At scale, the proportion of parts meeting acceptance criteria may matter more.",
+      "Divide total preparation, production and testing costs by the number of accepted parts.",
+      "Wafer prices alone reveal little about usable chips per wafer.",
+    ],
+    'de-DE': [
+      "Ein Chipentwickler vergleicht Fertigungspartner anhand der Kosten pro nutzbarem Bauteil.",
+      "Bei häufigen Änderungen verteilen sich die Anlaufkosten auf weniger Bauteile.",
+      "Bei kleinen Aufträgen können Vorbereitung und Prüfung den größten Kostenanteil ausmachen.",
+      "In der Serienfertigung kann der Anteil einwandfreier Bauteile entscheidend sein.",
+      "Teilen Sie die Kosten für Vorbereitung, Fertigung und Tests durch die Zahl abgenommener Bauteile.",
+      "Der Waferpreis allein verrät wenig über die Anzahl nutzbarer Chips.",
+    ],
+  },
+  focus_centres: {
+    layout: 'flow',
+    'tr-TR': [
+      "Bir veri merkezi işletmecisi müşterilerine hangi tarihte ne kadar kapasite sunabileceğini değerlendirir.",
+      "Elektrik bağlantısı gecikirse hazır sunucu alanı boş kalabilir.",
+      "Önce müşterinin istediği başlangıç tarihini beklenen bağlantı tarihiyle karşılaştırın.",
+      "Ardından aynı tarihte soğutma sisteminin destekleyebileceği yükü inceleyin.",
+      "Kiraya verilemeyen kapasitenin sabit giderleri gecikmenin ekonomik etkisini gösterir.",
+      "Bina alanı aynı anda çalışabilecek sunucu sayısını tek başına açıklamaz.",
+    ],
+    'en-GB': [
+      "A data centre operator assesses how much capacity it can offer by a given date.",
+      "A late grid connection can leave completed server halls empty.",
+      "First compare the requested start date with the expected grid connection date.",
+      "Then check the load the cooling system can support on that date.",
+      "Fixed costs for unrented capacity illustrate the cost of a delayed opening.",
+      "Floor area alone cannot tell you how many servers can operate together.",
+    ],
+    'de-DE': [
+      "Ein Rechenzentrumsbetreiber prüft, welche Kapazität er Kunden zu einem bestimmten Termin anbieten kann.",
+      "Ein verspäteter Netzanschluss kann fertige Serverräume ungenutzt lassen.",
+      "Vergleichen Sie zunächst den gewünschten Betriebsbeginn mit dem erwarteten Netzanschluss.",
+      "Prüfen Sie dann, welche Last die Kühlung zu diesem Zeitpunkt bewältigen kann.",
+      "Die Fixkosten unvermietbarer Flächen zeigen einen Teil der wirtschaftlichen Folgen einer Verzögerung.",
+      "Die Grundfläche allein verrät wenig über die Anzahl gleichzeitig nutzbarer Server.",
+    ],
+  },
+  focus_cloud: {
+    layout: 'paths',
+    'tr-TR': [
+      "Bir mağaza kampanya dönemlerinde artan siparişler için bulut kapasitesi satın alır.",
+      "Talep kısa süreli artıyorsa yıl boyu ayrılan kapasite boş kalabilir.",
+      "Düzenli talepte uzun dönemli teklifi gerçek kullanım süresiyle değerlendirin.",
+      "Değişken talepte kullandıkça ödeme teklifine veri aktarım giderlerini de ekleyin.",
+      "Aynı dönemdeki hizmet bedelini tamamlanan sipariş sayısına bölerek birim maliyeti hesaplayın.",
+      "Saatlik indirim oranı kullanılmayan kapasitenin giderini gizleyebilir.",
+    ],
+    'en-GB': [
+      "An online retailer buys cloud capacity for additional orders during promotions.",
+      "Brief peaks can leave some reserved capacity idle for months.",
+      "For steady demand, compare a long-term offer with actual hours of use.",
+      "For variable demand, include data transfer charges in the pay-as-you-go quote.",
+      "Divide service charges by completed orders over the same period to find unit cost.",
+      "An hourly discount can hide the cost of unused capacity.",
+    ],
+    'de-DE': [
+      "Ein Onlinehändler kauft Cloud-Kapazität für zusätzliche Bestellungen während einer Verkaufsaktion.",
+      "Bei kurzen Spitzen kann ein Teil der Jahreskapazität ungenutzt bleiben.",
+      "Bei stetiger Nachfrage zählt die tatsächliche Nutzungsdauer eines langfristigen Angebots.",
+      "Bei schwankender Nachfrage gehören auch Datenübertragungskosten in den Tarifvergleich.",
+      "Die Gesamtkosten geteilt durch die abgeschlossenen Bestellungen desselben Zeitraums ergeben die Stückkosten.",
+      "Ein Rabatt auf den Stundenpreis kann die Kosten ungenutzter Kapazität verdecken.",
+    ],
+  },
+  focus_power: {
+    layout: 'contrast',
+    'tr-TR': [
+      "Bir fabrika yönetimi yeni üretim hattı için elektrik bağlantılarını karşılaştırır.",
+      "Vardiya değişiminde yeni hat ve mevcut makineler aynı anda güç çekebilir.",
+      "Ortalama tüketim dönem boyunca satın alınacak enerji miktarını tahmin etmeye yardımcı olur.",
+      "Eş zamanlı en yüksek talep bağlantının karşılaması gereken gücü gösterir.",
+      "Bağlantı yatırımı ile üretimi başka saatlere kaydırmanın işçilik giderlerini aynı süre için karşılaştırın.",
+      "Yıllık tüketim düşük olsa bile kısa süreli güç ihtiyacı yüksek olabilir.",
+    ],
+    'en-GB': [
+      "A factory manager compares electricity connections for a new production line.",
+      "Starting the line at shift change may overlap with other machinery drawing power.",
+      "Average consumption helps estimate energy purchases over a billing period.",
+      "Peak simultaneous demand shows the power the connection must supply.",
+      "Compare connection investment with the labour cost of rescheduling production over the same period.",
+      "Low annual consumption can coexist with high short-term power demand.",
+    ],
+    'de-DE': [
+      "Eine Fabrikleitung prüft Stromanschlüsse für eine neue Produktionslinie.",
+      "Beim Schichtwechsel könnten die neue Linie und bestehende Maschinen gleichzeitig Strom beziehen.",
+      "Der Durchschnittsverbrauch hilft, den Energiebedarf für einen Abrechnungszeitraum abzuschätzen.",
+      "Die gleichzeitige Spitzenlast zeigt, welche Leistung der Anschluss bereitstellen muss.",
+      "Vergleichen Sie Anschlusskosten und zusätzliche Personalkosten bei verschobenen Produktionszeiten über denselben Zeitraum.",
+      "Auch bei niedrigem Jahresverbrauch kann der Leistungsbedarf kurzfristig hoch sein.",
+    ],
+  },
+  focus_security: {
+    layout: 'flow',
+    'tr-TR': [
+      "Bir güvenlik ekibi uyarıları incelemeye ayırabileceği süreye göre hizmet seçer.",
+      "Aynı olaya ait tekrarlar ayrı bildirimlere dönüşürse ekibin iş yükü artar.",
+      "Önce aynı dönemdeki bildirimlerin kaç ayrı olaya karşılık geldiğini inceleyin.",
+      "Ardından olay başına inceleme süresini ve bekleyen işleri karşılaştırın.",
+      "Lisans bedeline ekibin incelemeye ayırdığı çalışma saatlerinin maliyetini ekleyin.",
+      "Daha çok uyarı daha çok sorunun çözüldüğü anlamına gelmez.",
+    ],
+    'en-GB': [
+      "A security team chooses a service based on the time available to review alerts.",
+      "Repeated notifications for one incident can increase workload.",
+      "First establish how many distinct incidents the notifications represent over a common period.",
+      "Then compare review time per incident and outstanding work.",
+      "Include staff time spent reviewing incidents alongside the licence fee.",
+      "A larger alert count does not mean the team resolved more issues.",
+    ],
+    'de-DE': [
+      "Ein Sicherheitsteam wählt einen Dienst nach der verfügbaren Zeit für die Prüfung von Meldungen aus.",
+      "Mehrere Meldungen zum selben Vorfall können den Arbeitsaufwand erhöhen.",
+      "Prüfen Sie zunächst, auf wie viele einzelne Vorfälle sich die Meldungen beziehen.",
+      "Vergleichen Sie dann die Prüfzeit pro Vorfall und die offenen Aufgaben.",
+      "Berücksichtigen Sie neben Lizenzgebühren auch die Personalkosten für die Prüfung.",
+      "Mehr Meldungen bedeuten nicht, dass das Team mehr Probleme gelöst hat.",
+    ],
+  },
+  focus_robotics: {
+    layout: 'table',
+    'tr-TR': [
+      "Bir paketleme tesisi farklı ürün boyutlarını işleyebilecek robotik sistemleri karşılaştırır.",
+      "Ürün çeşidi arttıkça siparişler arasındaki geçiş süresi önem kazanır.",
+      "Tek tip üründe bir vardiyada doğru paketlenen ürünleri sayın.",
+      "Karma siparişlerde aynı süreye ürün değişimlerini ve yeniden yapılan işleri dahil edin.",
+      "Kurulum ve bakım giderlerini vardiyada teslim edilebilir paket sayısıyla birlikte değerlendirin.",
+      "Bir hareketin süresi bütün hattın vardiya boyunca tamamlayacağı işi göstermez.",
+    ],
+    'en-GB': [
+      "A packing facility compares robotic systems for different product sizes.",
+      "As variety grows, time spent switching between orders matters more.",
+      "For uniform products, count correctly packed items over one shift.",
+      "For mixed orders, include changeovers and rework within the same time allowance.",
+      "Assess installation and maintenance costs alongside dispatchable packages per shift.",
+      "One movement’s duration cannot predict the output of the entire line.",
+    ],
+    'de-DE': [
+      "Ein Verpackungsbetrieb vergleicht Robotersysteme für unterschiedliche Produktgrößen.",
+      "Mit der Produktvielfalt wächst die Bedeutung der Umrüstzeiten zwischen Aufträgen.",
+      "Zählen Sie bei gleichen Produkten die korrekt verpackten Einheiten pro Schicht.",
+      "Berücksichtigen Sie bei gemischten Aufträgen auch Umrüstung und Nacharbeit innerhalb derselben Schichtdauer.",
+      "Betrachten Sie Installations- und Wartungskosten zusammen mit der Zahl versandfertiger Pakete pro Schicht.",
+      "Die Dauer einer Bewegung lässt kaum Rückschlüsse auf die Leistung der gesamten Linie zu.",
+    ],
+  },
+  focus_software: {
+    layout: 'paths',
+    'tr-TR': [
+      "Bir satın alma ekibi talep ve onay sürecini tek uygulamada yürütmek ister.",
+      "Her departman farklı onay adımları kullanıyorsa uyarlama ihtiyacı artabilir.",
+      "Ortak süreçlerde standart paketin karşılayabildiği işlemleri belirleyin.",
+      "Departmana özgü işlemlerde uyarlamaların her güncellemede gerektirdiği bakım süresini karşılaştırın.",
+      "Kullanıcı başına lisans bedeline geçiş, eğitim ve bakım giderleri de eklenir.",
+      "Açılan hesap sayısı kaç talebin uygulama içinde sonuçlandığını göstermez.",
+    ],
+    'en-GB': [
+      "A purchasing team wants to manage requests and approvals in one application.",
+      "Different approval steps across departments may increase the need for customisation.",
+      "For shared workflows, identify the tasks the standard package covers.",
+      "For specialist workflows, compare maintenance time for custom features after each update.",
+      "Migration, training and maintenance add to the licence cost per user.",
+      "Account registrations reveal little about how many requests users complete in the application.",
+    ],
+    'de-DE': [
+      "Ein Einkaufsteam möchte Anträge und Freigaben in einer Anwendung bearbeiten.",
+      "Unterschiedliche Freigabeverfahren der Abteilungen können den Anpassungsbedarf erhöhen.",
+      "Prüfen Sie bei gemeinsamen Abläufen, welche Aufgaben das Standardpaket abdeckt.",
+      "Vergleichen Sie bei individuellen Abläufen den Pflegeaufwand für Anpassungen nach jedem Update.",
+      "Zu den Lizenzgebühren kommen Kosten für Umstellung, Schulung und Wartung.",
+      "Die Kontenzahl zeigt kaum, wie viele Anträge Nutzer in der Anwendung abschließen.",
+    ],
+  },
+  focus_finance: {
+    layout: 'ledger',
+    'tr-TR': [
+      "Bir pazaryeri satıcılara yapılan ödemeleri sipariş kayıtlarıyla eşleştirecek bir altyapı arar.",
+      "Kısmi iadeler tek siparişe birden fazla ödeme kaydı bağlayabilir.",
+      "Doğrudan eşleşen siparişlerde işlem başına hizmet bedelini inceleyin.",
+      "Fark çıkan kayıtlarda çalışanların harcadığı süreyi de hesaba katın.",
+      "Toplam hizmet ve inceleme giderini kayıtları eşleşen sipariş sayısına bölün.",
+      "Başarılı ödeme sayısı satıcı hesaplarında bekleyen farkları göstermeyebilir.",
+    ],
+    'en-GB': [
+      "A marketplace needs infrastructure to match payments to sellers with order records.",
+      "Partial refunds can create several payment records for one order.",
+      "For automatic matches, examine the service charge per transaction.",
+      "For discrepancies, include the time staff spend reviewing records.",
+      "Divide service and review costs by the number of reconciled orders.",
+      "Successful payment counts may hide unresolved differences in seller accounts.",
+    ],
+    'de-DE': [
+      "Ein Marktplatz möchte Auszahlungen an Händler den eigenen Bestellungen zuordnen.",
+      "Teilerstattungen können für eine Bestellung mehrere Buchungen erzeugen.",
+      "Betrachten Sie bei automatischer Zuordnung die Gebühr pro Transaktion.",
+      "Berücksichtigen Sie bei Abweichungen auch die Arbeitszeit für die Prüfung.",
+      "Teilen Sie Dienstleistungs- und Prüfkosten durch die Anzahl abgeglichener Bestellungen.",
+      "Die Zahl erfolgreicher Zahlungen kann offene Differenzen auf Händlerkonten verdecken.",
+    ],
+  },
+  focus_ads: {
+    layout: 'contrast',
+    'tr-TR': [
+      "Bir reklamveren kampanya sayesinde kaç ek sipariş aldığını öğrenmek ister.",
+      "Mevsimsel talep artışı reklam görmeyen müşterilerin alışverişini de etkileyebilir.",
+      "Reklamla ilişkilendirilen siparişler satın alma öncesindeki temasları gösterir.",
+      "Benzer bir kitlenin aynı dönemdeki alışverişi ek talebi tahmin etmeye yardımcı olur.",
+      "Kampanya giderini tahmini ek sipariş sayısıyla karşılaştırırken tahminin belirsizliğini de belirtin.",
+      "Tıklama sayısındaki artış tek başına yeni satışları kanıtlamaz.",
+    ],
+    'en-GB': [
+      "An advertiser wants to estimate how many additional orders a campaign generated.",
+      "Seasonal demand may also affect customers who never saw the advert.",
+      "Orders attributed to adverts indicate interactions before purchase.",
+      "Purchases by a comparable audience over the same period help estimate additional demand.",
+      "Show the uncertainty in extra order estimates when comparing them with campaign costs.",
+      "A rise in clicks alone cannot establish that the campaign generated additional sales.",
+    ],
+    'de-DE': [
+      "Ein Werbekunde möchte abschätzen, wie viele zusätzliche Bestellungen eine Kampagne ausgelöst hat.",
+      "Saisonale Nachfrage betrifft auch Kunden ohne Kontakt zur Anzeige.",
+      "Zugeordnete Bestellungen zeigen Kontakte mit der Werbung vor dem Kauf.",
+      "Einkäufe einer vergleichbaren Gruppe im selben Zeitraum helfen, zusätzliche Nachfrage abzuschätzen.",
+      "Geben Sie beim Vergleich von Kampagnenkosten und zusätzlichen Bestellungen auch die Unsicherheit der Schätzung an.",
+      "Mehr Klicks allein belegen keine zusätzlichen Verkäufe.",
+    ],
+  },
+  focus_defence: {
+    layout: 'paths',
+    'tr-TR': [
+      "Savunma sektöründe bir satın alma ekibi uzun süre kullanılacak ekipman için destek tekliflerini inceler.",
+      "Tedarikçi desteği erken biterse kurum yeni bir bakım düzenine ihtiyaç duyabilir.",
+      "Kısa kullanım süresinde ilk teslimata dahil olan eğitim kapsamını inceleyin.",
+      "Uzun kullanım süresinde yedek parça ve bakım desteğinin süresini karşılaştırın.",
+      "İlk alım ve sonraki destek giderlerini aynı kullanım dönemi üzerinden değerlendirin.",
+      "En düşük teslim fiyatı bakım bütçesinin büyüklüğünü açıklamaz.",
+    ],
+    'en-GB': [
+      "A defence procurement team reviews support offers for equipment intended for extended use.",
+      "If supplier support ends early, the buyer may need alternative maintenance arrangements.",
+      "For brief use, check the training included with initial delivery.",
+      "For extended use, compare the duration of parts and maintenance support.",
+      "Assess purchase and support costs over the same service period.",
+      "The lowest delivery price reveals little about the maintenance budget.",
+    ],
+    'de-DE': [
+      "Ein Einkaufsteam im Verteidigungsbereich prüft Serviceangebote für langlebige Ausrüstung.",
+      "Endet die Unterstützung frühzeitig, braucht der Käufer möglicherweise eine neue Wartungslösung.",
+      "Bei kurzer Nutzung zählt der Schulungsumfang bei Lieferung.",
+      "Bei langer Nutzung ist die Dauer der Ersatzteilversorgung und Wartung wichtig.",
+      "Vergleichen Sie Kauf- und Betreuungskosten für dieselbe Nutzungsdauer.",
+      "Der niedrigste Lieferpreis verrät wenig über das Wartungsbudget.",
+    ],
+  },
+  focus_biotech: {
+    layout: 'flow',
+    'tr-TR': [
+      "Bir ilaç şirketi araştırma kayıtlarını yıllar boyunca erişilebilir tutacak bir arşiv hizmeti arar.",
+      "Hizmet sağlayıcı değiştiğinde eski kayıtların bağlamı kaybolabilir.",
+      "Önce arşiv teklifinde hangi belgelerin ve sürüm bilgilerinin yer aldığını inceleyin.",
+      "Ardından başka bir arşive geçiş için sunulan desteği karşılaştırın.",
+      "Saklama bedeline kayıtları geri alma ve taşıma giderlerini ekleyin.",
+      "Belge sayısı tek başına bir kararın geçmişini izleyebileceğinizi göstermez.",
+    ],
+    'en-GB': [
+      "A pharmaceutical company needs an archive that keeps research records accessible for years.",
+      "A change of provider could leave older records without their original context.",
+      "First check which documents and version histories the archive offer covers.",
+      "Then compare support for moving to another archive.",
+      "Add retrieval and migration costs to storage fees.",
+      "Document counts alone cannot show whether you can trace the history of a decision.",
+    ],
+    'de-DE': [
+      "Ein Pharmaunternehmen sucht ein Archiv, das Forschungsunterlagen über Jahre zugänglich hält.",
+      "Bei einem Anbieterwechsel kann der Zusammenhang älterer Unterlagen verloren gehen.",
+      "Prüfen Sie zuerst, welche Dokumente und Versionsverläufe das Angebot umfasst.",
+      "Vergleichen Sie dann die Unterstützung beim Wechsel in ein anderes Archiv.",
+      "Berücksichtigen Sie neben Lagerkosten auch Abruf und Übertragung.",
+      "Die Dokumentenzahl zeigt kaum, ob frühere Entscheidungen nachvollziehbar bleiben.",
+    ],
+  },
+  focus_space: {
+    layout: 'table',
+    'tr-TR': [
+      "Bir harita yayıncısı güncelleme takvimine uygun uydu görüntüleri satın almak ister.",
+      "Bulut örtüsü belirli tarihlerde görüntünün bir bölümünü kullanılamaz hâle getirebilir.",
+      "Arşiv teklifinde görüntü tarihini ve kullanılabilir alanı karşılaştırın.",
+      "Yeni çekim teklifinde teslim aralığını ve tekrar çekim koşullarını inceleyin.",
+      "Toplam bedeli yayın tarihine yetişen kullanılabilir alan başına hesaplayın.",
+      "Uydunun bölgeden geçiş sıklığı kullanılabilir görüntü teslim sıklığını göstermez.",
+    ],
+    'en-GB': [
+      "A map publisher needs satellite images that fit an update schedule.",
+      "Cloud cover may obscure part of an image on particular dates.",
+      "For archive offers, compare image dates and usable area.",
+      "For new imagery, review delivery windows and terms for repeat acquisitions.",
+      "Calculate cost per unit of usable area available by publication.",
+      "Satellite revisit frequency alone cannot predict how often usable images arrive.",
+    ],
+    'de-DE': [
+      "Ein Kartenverlag benötigt Satellitenbilder passend zum Aktualisierungsplan.",
+      "Wolken können Teile einer Aufnahme an bestimmten Tagen verdecken.",
+      "Vergleichen Sie bei Archivbildern Aufnahmedatum und nutzbare Fläche.",
+      "Prüfen Sie bei neuen Bildern Lieferzeitraum und Bedingungen für Wiederholungsaufnahmen.",
+      "Berechnen Sie den Preis pro nutzbarer Flächeneinheit zum Veröffentlichungstermin.",
+      "Die Häufigkeit der Überflüge zeigt nicht, wie oft brauchbare Bilder eintreffen.",
+    ],
+  },
+  focus_mobility: {
+    layout: 'ledger',
+    'tr-TR': [
+      "Bir yerleşke işletmecisi otonom servis tekliflerini yolcu talebine göre değerlendirir.",
+      "Talep vardiya saatlerinde yoğunlaşırsa araçlar günün kalanında boş kalabilir.",
+      "Yoğun dönemde karşılanan yolculuk taleplerini ve bekleme süresini inceleyin.",
+      "Sakin dönemde boş geçen süreyi ve sabit hizmet giderlerini karşılaştırın.",
+      "Araç, destek ve işletme giderlerini aynı dönemde tamamlanan yolcu yolculuklarına bölün.",
+      "Toplam kilometre yolcusuz seferleri de içerebilir.",
+    ],
+    'en-GB': [
+      "A campus operator assesses autonomous shuttle offers against passenger demand.",
+      "Demand around shift changes may leave vehicles idle for much of the day.",
+      "At peak times, examine fulfilled trip requests and waiting times.",
+      "During quieter periods, compare idle time and fixed service charges.",
+      "Divide vehicle, support and operating costs by completed passenger journeys over the same period.",
+      "Total mileage can include journeys without passengers.",
+    ],
+    'de-DE': [
+      "Ein Campusbetreiber vergleicht Angebote für autonome Kleinbusse anhand der Fahrgastnachfrage.",
+      "Bei starker Nachfrage zum Schichtwechsel können Fahrzeuge tagsüber lange ungenutzt bleiben.",
+      "Prüfen Sie zu Stoßzeiten erfüllte Fahrtwünsche und Wartezeiten.",
+      "Vergleichen Sie in ruhigeren Zeiten Standzeiten und feste Servicekosten.",
+      "Teilen Sie Fahrzeug-, Betreuungs- und Betriebskosten durch die Fahrgastfahrten desselben Zeitraums.",
+      "Die Gesamtstrecke kann auch Leerfahrten enthalten.",
+    ],
+  },
+  focus_quantum: {
+    layout: 'contrast',
+    'tr-TR': [
+      "Bir araştırma kurumu kuantum bilişim hizmetinin ders programına uygunluğunu değerlendirir.",
+      "Paylaşımlı sistemlerde bekleme süresi ders saatini aşabilir.",
+      "Ayrılmış erişimde ders saatine denk gelen kullanım süresini inceleyin.",
+      "Ortak erişimde öğrencilerin sonuçları alana kadar beklediği süreyi karşılaştırın.",
+      "Erişim ücretini ders içinde tamamlanabilen çalışmaların sayısıyla birlikte değerlendirin.",
+      "Kübit sayısı öğrencilerin hizmete ne zaman erişebileceğini göstermez.",
+    ],
+    'en-GB': [
+      "A research institute considers whether a quantum computing service fits its teaching timetable.",
+      "Queues on shared systems may outlast a class.",
+      "For reserved access, examine how much booked time overlaps with lessons.",
+      "For shared access, compare how long students wait for results.",
+      "Assess access fees alongside the number of exercises completed during class.",
+      "Qubit counts reveal little about when students can use the service.",
+    ],
+    'de-DE': [
+      "Ein Forschungsinstitut prüft, wie ein Quantenrechenangebot zum Stundenplan passt.",
+      "Bei gemeinsam genutzten Systemen kann die Wartezeit eine Lehrveranstaltung übersteigen.",
+      "Prüfen Sie bei reserviertem Zugang die Überschneidung mit dem Unterricht.",
+      "Vergleichen Sie bei gemeinsamer Nutzung die Wartezeit bis zum Ergebnis.",
+      "Betrachten Sie die Zugangsgebühr zusammen mit der Anzahl im Unterricht abgeschlossener Übungen.",
+      "Die Qubit-Zahl verrät wenig darüber, wann Studierende den Dienst nutzen können.",
+    ],
+  },
+}
+const locale = ctx.locale === 'tr-TR' || ctx.locale === 'de-DE' ? ctx.locale : 'en-GB'
+const t = labels[locale]
+const field = fields[id]
+const review = field?.[locale]
+---
+{review && (
+  <section class="section field-review">
+    <div class="wrap">
+      <h2>{t[0]}</h2>
+      <p>{review[0]}</p>
+      <div class="condition"><h3>{t[1]}</h3><p>{review[1]}</p></div>
+      {field.layout === 'table' && (
+        <div class="table-wrap" role="region" aria-label={t[2]} tabindex="0" data-scroll-box><table>
+          <caption>{t[2]}</caption>
+          <tbody>{[2,3].map(i => <tr><th scope="row">{i === 2 ? 'A' : 'B'}</th><td>{review[i]}</td></tr>)}</tbody>
+        </table></div>
+      )}
+      {field.layout === 'flow' && (
+        <div><h3>{t[5]}</h3><ol><li>{review[2]}</li><li>{review[3]}</li></ol></div>
+      )}
+      {field.layout === 'paths' && (
+        <div><h3>{t[7]}</h3><ul class="paths"><li>{review[2]}</li><li>{review[3]}</li></ul></div>
+      )}
+      {field.layout === 'ledger' && (
+        <div class="ledger"><h3>{t[6]}</h3><ul><li>{review[2]}</li><li>{review[3]}</li></ul><p>{review[4]}</p></div>
+      )}
+      {field.layout === 'contrast' && (
+        <div><h3>{t[8]}</h3><div class="pair"><p>{review[2]}</p><p>{review[3]}</p></div></div>
+      )}
+      {field.layout !== 'ledger' && <div><h3>{t[3]}</h3><p>{review[4]}</p></div>}
+      <aside><h3>{t[4]}</h3><p>{review[5]}</p></aside>
+    </div>
+  </section>
+)}
+<style>
+  .field-review { overflow-wrap: break-word; hyphens: auto; }
+  .field-review .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  h2, h3, p, ul, ol { margin: 0; }
+  h3, caption { color: var(--c-primary-ink); font-size: var(--fs-h3); font-weight: var(--fw-strong); text-align: start; margin-block-end: var(--sp-3); }
+  p, li { max-inline-size: 75ch; }
+  .condition, .ledger { background: var(--c-surface-2); padding: var(--sp-4); }
+  aside { padding-inline-start: var(--sp-4); border-inline-start: calc(3 * var(--line-w)) solid var(--c-primary-ink); }
+  table { width: 100%; min-width: min(100%, var(--measure)); table-layout: auto; border-collapse: collapse; }
+  td { hyphens:auto; }
+  th, td { padding-block: var(--sp-3); text-align: start; border-block-end: var(--line-w) solid var(--c-line); }
+  th { white-space: nowrap; width: 1%; color: var(--c-primary-ink); }
+  ol, ul { padding-inline-start: var(--sp-5); }
+  li + li { margin-block-start: var(--sp-3); }
+  li::marker { color: var(--c-primary-ink); font-weight: var(--fw-strong); }
+  .ledger p { border-block-start: var(--line-w) solid var(--c-line); margin-block-start: var(--sp-4); padding-block-start: var(--sp-4); font-weight: var(--fw-strong); }
+  .pair, .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--sp-4); }
+  .paths { padding: 0; list-style-position: inside; }
+  .paths li { margin: 0; padding: var(--sp-4); border: var(--line-w) solid var(--c-line); }
+  .pair p { border-block-start: calc(2 * var(--line-w)) solid var(--c-primary-ink); padding-block-start: var(--sp-3); }
+</style>

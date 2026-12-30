@@ -1,0 +1,135 @@
+---
+import { criteria, type Copy } from './productCriteria'
+
+const { ctx, record } = Astro.props
+const { title, slug } = ctx.tr(record)
+const group: string = record.topic.group
+const lang = ctx.locale === 'tr-TR' ? 0 : ctx.locale === 'de-DE' ? 1 : 2
+const local = (...values: Copy) => values[lang]
+const cases: Record<string, { heading: string; steps: string[]; measure: string }> = {
+  sales: {
+    heading: local('Müşteri geçmişini korumak', 'Kundenverlauf erhalten', 'Preserving customer history'),
+    steps: [
+      local('Müşteri ekibi son temasın kaynağını ve tarihini belirler.', 'Das Kundenteam ermittelt Quelle und Datum des letzten Kontakts.', 'The customer team identifies the source and date of the last contact.'),
+      local('Sorumlu kişi aynı müşteri için farklı kanallarda açık kalan işleri karşılaştırır.', 'Die zuständige Person vergleicht offene Aufgaben desselben Kunden über alle Kanäle hinweg.', 'The account owner compares outstanding work for the same customer across channels.'),
+      local('Ekip bir sonraki adımı tek kişiye verir ve yinelenen işleri ayırır.', 'Das Team vergibt den nächsten Schritt an eine Person und kennzeichnet doppelte Aufgaben.', 'The team assigns one person to the next step and flags duplicate tasks.')
+    ],
+    measure: local('Aynı müşteri ve konu için yeniden açılan işleri sayın. Müşterinin yeni taleplerini bu sayının dışında tutun.', 'Zählen Sie erneut eröffnete Aufgaben zum selben Kunden und Thema. Lassen Sie neue Anliegen dabei aus.', 'Count tasks reopened for the same customer and issue. Exclude new requests from that customer.')
+  },
+  finance: {
+    heading: local('Kararı dayanağıyla eşleştirmek', 'Entscheidungen belegen', 'Tracing decisions to evidence'),
+    steps: [
+      local('İnceleyen kişi kaynak belgeyi ve ait olduğu dönemi belirler.', 'Die prüfende Person bestimmt den Originalbeleg und den zugehörigen Zeitraum.', 'The reviewer identifies the source document and the period it covers.'),
+      local('Onay sorumlusu belgenin tarihi ve kapsamıyla kayıttaki bilgileri karşılaştırır.', 'Die Freigabestelle gleicht Datum und Umfang des Dokuments mit dem Eintrag ab.', 'The approver compares the document date and scope with the recorded details.'),
+      local('Fark varsa sorumlu kişi ilk belgeyi korur ve düzeltme gerekçesini ekler.', 'Bei Abweichungen bleibt das Original erhalten. Die zuständige Person begründet die Korrektur.', 'If details differ, the owner retains the original and explains the correction.')
+    ],
+    measure: local('Seçilen dönemde eksik belge nedeniyle geri dönen kayıtları tüm incelemelerle karşılaştırın. Aynı kaydı yalnız bir kez sayın.', 'Vergleichen Sie Rückgaben wegen fehlender Belege mit allen Prüfungen im Zeitraum. Zählen Sie jeden Vorgang einmal.', 'Compare records returned for missing evidence with all records reviewed in the period. Count each record once.')
+  },
+  people: {
+    heading: local('Plan ile gerçekleşen işi karşılaştırmak', 'Plan und Ausführung vergleichen', 'Comparing plans with actual work'),
+    steps: [
+      local('Planlama sorumlusu geçerli tarihi ve atanan işi kaydeder.', 'Die Planung hält den gültigen Termin und die zugewiesene Aufgabe fest.', 'The planner records the effective date and assigned work.'),
+      local('İşi devralan kişi son değişikliği ilk planla karşılaştırır.', 'Die übernehmende Person vergleicht die letzte Änderung mit dem ursprünglichen Plan.', 'The person taking over compares the latest change with the initial plan.'),
+      local('Ekip gerçekleşen tarihi ve varsa gecikme nedenini kaydeder.', 'Das Team erfasst den tatsächlichen Termin und mögliche Verzögerungsgründe.', 'The team records the actual date and any reason for delay.')
+    ],
+    measure: local('Planlanan tarih ile gerçekleşen tarih arasındaki farkı iş türüne göre inceleyin. Açık işleri ayrı gösterin.', 'Prüfen Sie die Terminabweichung je Aufgabenart. Weisen Sie offene Aufgaben getrennt aus.', 'Review the gap between planned and actual dates by type of work. Report unfinished tasks separately.')
+  },
+  work: {
+    heading: local('Ekipler arasında sorumluluğu devretmek', 'Übergaben zwischen Teams klären', 'Handing work between teams'),
+    steps: [
+      local('İşi başlatan kişi beklenen çıktıyı ve ilgili notları paylaşır.', 'Die anfragende Person teilt das gewünschte Ergebnis und die zugehörigen Notizen.', 'The requester shares the expected outcome and relevant notes.'),
+      local('Devralan kişi açık soruları karara bağlanan konulardan ayırır.', 'Die übernehmende Person trennt offene Fragen von getroffenen Entscheidungen.', 'The recipient separates open questions from decisions already made.'),
+      local('Ekip teslim edilen çıktıyı ilk taleple karşılaştırır ve eksikleri sorumluya iletir.', 'Das Team vergleicht das Ergebnis mit dem Auftrag und meldet Lücken zurück.', 'The team checks the result against the request and reports omissions to the owner.')
+    ],
+    measure: local('Devirden sonra ek açıklama isteyen işleri sayın. En sık eksik kalan bilgiyi devir notlarına ekleyin.', 'Zählen Sie Übergaben mit Rückfragen. Ergänzen Sie die am häufigsten fehlende Angabe im Übergabevermerk.', 'Count handovers requiring clarification. Add the most frequently missing detail to the handover notes.')
+  },
+  design: {
+    heading: local('Doğru sürümü teslim etmek', 'Die richtige Fassung liefern', 'Delivering the right version'),
+    steps: [
+      local('Tasarımcı kaynak dosyayı ve hedef ortamı belirler.', 'Das Designteam legt Quelldatei und Zielmedium fest.', 'The designer identifies the source file and target medium.'),
+      local('Editör son taslağı önceki sürümle karşılaştırır ve değişen alanları işaretler.', 'Die Redaktion vergleicht den Entwurf mit der Vorversion und markiert Änderungen.', 'The editor compares the draft with the previous version and marks changes.'),
+      local('Teslim sorumlusu onaylı sürümü ayırır ve kullanım koşullarını ekler.', 'Die zuständige Person kennzeichnet die freigegebene Fassung und ergänzt die Nutzungsbedingungen.', 'The delivery lead identifies the approved version and adds terms of use.')
+    ],
+    measure: local('Yanlış sürüm nedeniyle geri dönen teslimleri sayın. Yeni tasarım taleplerini ayrı değerlendirin.', 'Zählen Sie Rückgaben wegen einer falschen Fassung. Werten Sie neue Gestaltungswünsche separat aus.', 'Count deliveries returned for version errors. Review new design requests separately.')
+  },
+  data: {
+    heading: local('Sonucun kaynağını doğrulamak', 'Ergebnisse auf ihre Quelle prüfen', 'Checking results against their source'),
+    steps: [
+      local('Analist örnek girdiyi ve beklenen sonucu önceden belirler.', 'Das Analyseteam legt Beispieleingabe und erwartetes Ergebnis vorab fest.', 'The analyst defines a sample input and expected result in advance.'),
+      local('İnceleyen kişi çıktıyı kaynakla karşılaştırır ve açıklayamadığı farkları ayırır.', 'Die prüfende Person vergleicht die Ausgabe mit der Quelle und markiert ungeklärte Unterschiede.', 'The reviewer compares the output with the source and flags unexplained differences.'),
+      local('Ekip bir ayarı değiştirdikten sonra aynı girdiyi yeniden dener.', 'Nach einer Änderung der Einstellungen prüft das Team dieselbe Eingabe erneut.', 'After changing a setting, the team repeats the test with the same input.')
+    ],
+    measure: local('Elle düzeltme gereken çıktıları tüm incelenen çıktılarla karşılaştırın. Kaynağı eksik örnekleri ayrıca belirtin.', 'Vergleichen Sie manuell korrigierte Ausgaben mit allen geprüften Ausgaben. Kennzeichnen Sie Beispiele ohne Quelle separat.', 'Compare outputs needing manual correction with all reviewed outputs. Flag examples with missing sources separately.')
+  },
+  technology: {
+    heading: local('Değişikliğin etkisini sınırlamak', 'Auswirkungen einer Änderung begrenzen', 'Limiting the impact of a change'),
+    steps: [
+      local('Sistem sorumlusu etkilenen hizmetleri ve mevcut ayarları belirler.', 'Die Systemverwaltung erfasst betroffene Dienste und aktuelle Einstellungen.', 'The administrator identifies affected services and current settings.'),
+      local('Teknik ekip değişikliği ayrı bir deneme ortamında sınar.', 'Das Technikteam prüft die Änderung in einer getrennten Testumgebung.', 'The technical team evaluates the change in a separate test environment.'),
+      local('Hizmet sorumlusu önceki ayarlara dönüşü dener ve işlevleri yeniden kontrol eder.', 'Die Dienstverantwortlichen testen die Rückkehr zu den alten Einstellungen und prüfen die Funktionen erneut.', 'The service owner rehearses reverting to the previous settings and checks functionality again.')
+    ],
+    measure: local('Geri dönüş kararından son işlev kontrolüne kadar geçen süreyi kaydedin. Tamamlanamayan denemeleri ayrı listeleyin.', 'Messen Sie die Zeit von der Entscheidung zur Rückkehr bis zum letzten Funktionstest. Listen Sie abgebrochene Versuche separat auf.', 'Measure the time from the decision to revert until the final functional check. List incomplete attempts separately.')
+  },
+  industries: {
+    heading: local('Sahadaki değişikliği ilgili ekibe aktarmak', 'Änderungen vor Ort weitergeben', 'Communicating changes in the field'),
+    steps: [
+      local('Koordinatör değişikliğin hangi dosyayı ve birimi etkilediğini belirler.', 'Die Koordination ermittelt die betroffene Akte und Abteilung.', 'The coordinator identifies the affected file and department.'),
+      local('Birim sorumlusu yeni bilgiyi mevcut planla karşılaştırır.', 'Die Abteilungsleitung gleicht die neue Information mit dem aktuellen Plan ab.', 'The department lead compares the new information with the current plan.'),
+      local('Görevli kişi güncel kaydı doğrular ve çözülmeyen konuyu koordinatöre iletir.', 'Die zuständige Person bestätigt den aktuellen Eintrag und meldet offene Punkte zurück.', 'The assigned person checks the updated record and refers outstanding issues to the coordinator.')
+    ],
+    measure: local('Değişiklikten sonra eski bilgiyle işlem yapılan dosyaları sayın. Hangi birimde güncellemenin geciktiğini inceleyin.', 'Zählen Sie Fälle mit veralteten Angaben nach der Änderung. Prüfen Sie, in welcher Abteilung die Aktualisierung verspätet war.', 'Count cases handled using outdated details after the change. Check which department received the update late.')
+  }
+}
+const labels: Record<string, Copy> = {
+  sales: [local('Son temas', 'Letzter Kontakt', 'Last contact'), local('Açık işler', 'Offene Aufgaben', 'Open tasks'), local('Sonraki adım', 'Nächster Schritt', 'Next step')],
+  finance: [local('Kaynak belge', 'Originalbeleg', 'Source document'), local('Onay kontrolü', 'Freigabeprüfung', 'Approval check'), local('Farkın nedeni', 'Grund der Abweichung', 'Reason for discrepancy')],
+  people: [local('İlk plan', 'Ursprünglicher Plan', 'Initial plan'), local('Değişiklik', 'Änderung', 'Change'), local('Gerçekleşen iş', 'Ausführung', 'Actual work')],
+  work: [local('Talep', 'Anfrage', 'Request'), local('Devir', 'Übergabe', 'Handover'), local('Teslim', 'Abnahme', 'Delivery')],
+  design: [local('Kaynak', 'Quelle', 'Source'), local('Taslak', 'Entwurf', 'Draft'), local('Son sürüm', 'Endfassung', 'Final version')],
+  data: [local('Girdi', 'Eingabe', 'Input'), local('Çıktı', 'Ausgabe', 'Output'), local('Tekrar denemesi', 'Wiederholung', 'Retest')],
+  technology: [local('Mevcut durum', 'Ausgangslage', 'Baseline'), local('Deneme', 'Test', 'Trial'), local('Geri dönüş', 'Wiederherstellung', 'Rollback')],
+  industries: [local('Koordinatör', 'Koordination', 'Coordinator'), local('Birim sorumlusu', 'Abteilungsleitung', 'Department lead'), local('Görevli', 'Zuständige Person', 'Assigned staff member')]
+}
+const example = cases[group]
+const criterion = criteria[slug]
+if (!example || !criterion) throw new Error('Eksik ürün örneği ' + group + '/' + slug)
+---
+<section class="section brief">
+  <div class="wrap">
+    <h2>{title} · {local('Değerlendirme örneği', 'Beispiel für die Prüfung', 'Example assessment')}</h2>
+    <p>{local('Ürün planlama aşamasında. Bu kurgusal örnek, henüz kullanıma açık olmayan ürün için önerilen bir ölçütü gösterir.', 'Das Produkt ist in Planung und noch nicht verfügbar. Dieses fiktive Beispiel zeigt ein mögliches Prüfkriterium.', 'This product is planned and not yet available. This fictional example illustrates a proposed acceptance criterion.')}</p>
+    <p class="brief__criterion">{criterion[lang]}</p>
+    <h3>{example.heading}</h3>
+    <ol class="brief__steps" data-group={group}>
+      {example.steps.map((step, index) => <li><strong>{labels[group][index]}</strong><p>{step}</p></li>)}
+    </ol>
+    <dl class="brief__method">
+      <dt>{local('Nasıl ölçülür?', 'Wie lässt sich das messen?', 'How to measure it')}</dt>
+      <dd>{example.measure}</dd>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .brief { overflow-wrap: break-word; color: var(--c-ink); }
+  .brief p, .brief dd { max-inline-size: 70ch; color: var(--c-ink-2); }
+  .brief .brief__criterion { font-size: var(--fs-h3); border-inline-start: .2em solid var(--c-primary-ink); padding-inline-start: var(--sp-4); margin-block: var(--sp-6); color: var(--c-ink); }
+  .brief__steps, .brief__method { display: grid; gap: var(--sp-4); margin-block: var(--sp-4); padding: 0; }
+  .brief__steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); }
+  .brief__steps li { list-style-position: inside; border-block-start: thin solid var(--c-line); padding-block: var(--sp-3); }
+  .brief__steps li::marker, .brief__method dt { font-weight: var(--fw-strong); color: var(--c-primary-ink); }
+  .brief__steps p { margin: var(--sp-3) 0 0; }
+  .brief__steps[data-group="industries"] li { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); gap: var(--sp-3); }
+  .brief__steps[data-group="industries"] p { margin: 0; }
+  .brief__steps[data-group="people"] li:last-child { padding-inline-start: var(--sp-4); background: var(--c-surface); }
+  .brief__steps[data-group="finance"] { gap: 0; }
+  .brief__steps[data-group="finance"] li { padding-inline: var(--sp-3); border-inline-start: thin solid var(--c-line); }
+  .brief__steps[data-group="data"] strong { color: var(--c-primary-ink); }
+  .brief__steps[data-group="design"] li { background: var(--c-surface); padding-inline: var(--sp-4); }
+  .brief__steps[data-group="technology"] li:last-child { border-block-start-style: dashed; }
+  .brief__steps:is([data-group="sales"], [data-group="people"], [data-group="industries"]) { grid-template-columns: 1fr; gap: 0; max-inline-size: 70ch; border-inline-start: thin solid var(--c-line); padding-inline-start: var(--sp-4); }
+  .brief__steps:is([data-group="finance"], [data-group="data"]) li { border-block: thin solid var(--c-line); }
+  .brief__steps:is([data-group="design"], [data-group="work"], [data-group="technology"]) li { border-block-start: .15em solid var(--c-primary-ink); }
+  .brief__method { background: var(--c-surface); padding: var(--sp-4); border: thin solid var(--c-line); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr)); }
+  .brief__method dd { margin: 0; }
+</style>

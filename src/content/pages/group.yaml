@@ -7,36 +7,68 @@ sections:
   - id: relationships
     type: statement
 translations:
-  tr-TR:
-    status: published
-    title: Grup yapısı
-    summary: "{{company}} teknoloji girişimlerine yatırım yapar. Şirketin merkezi İstanbul’dadır."
-    texts:
-      company:
-        title: Şirket ve yatırımlar
-        md: "[Künyede](/~page/impressum) şirketin ticaret unvanı ve kayıtlı adresi yer alır. Yatırımlara ilişkin kamuya açık bilgileri [portföyde](/~page/portfolio) bulabilirsiniz."
-      relationships:
-        title: Geliştirme aşamasındaki ürünler
-        md: "{{corecore}} ve {{idpass}} geliştirme aşamasında. {{idpass}} kimliği doğrular. {{corecore}} her şirketin erişim kurallarını uygular. [Ürünlerin durumu](/~page/product_status) ve [birlikte nasıl çalıştıkları](/~page/ecosystem) hakkında bilgi edinebilirsiniz."
-  en-GB:
-    status: published
-    title: Group structure
-    summary: "{{company}} is based in Istanbul and invests in technology start-ups."
-    texts:
-      company:
-        title: Company and investments
-        md: The [legal notice](/~page/impressum) gives the registered company name and address. The [portfolio](/~page/portfolio) lists information we can disclose about investments.
-      relationships:
-        title: Products in development
-        md: "{{corecore}} and {{idpass}} are in development. {{idpass}} verifies identity and {{corecore}} applies each company’s access rules. [Product status](/~page/product_status). [How the products work together](/~page/ecosystem)"
   de-DE:
     status: published
     title: Gruppenstruktur
-    summary: "{{company}} hat seinen Sitz in Istanbul und investiert in Technologie-Start-ups."
+    summary: Die Holding beteiligt sich an Technologieunternehmen. Die Gründerinnen und Gründer führen ihre Unternehmen eigenständig.
     texts:
       company:
-        title: Unternehmen und Investitionen
-        md: Das [Impressum](/~page/impressum) enthält die eingetragene Firma und Anschrift. Im [Portfolio](/~page/portfolio) finden Sie Angaben, die wir zu Investitionen veröffentlichen dürfen.
+        title: Die Holding und die Unternehmen der Gruppe
+        md: |-
+          {{holding}} ist die Dachgesellschaft mit Sitz in Istanbul. Der vollständige Firmenname lautet {{company}}. Im [Impressum](/~page/impressum) finden Sie die Angaben zur Gesellschaft für Ihre Geschäftskorrespondenz.
+
+          Die Holding erwirbt Anteile an Technologieunternehmen. Die Gründerinnen und Gründer entscheiden weiterhin über das Tagesgeschäft. Sie legen mit ihren Teams fest, welche Produktfunktionen sie als Nächstes entwickeln und wie sie Kunden betreuen.
+
+          Im [Portfolio](/~page/portfolio) können Sie die veröffentlichten Angaben zu den einzelnen Unternehmen nachlesen. Achten Sie dabei auf den Namen der Gesellschaft und die Beschreibung der Beteiligung.
       relationships:
-        title: Produkte in Entwicklung
-        md: "{{corecore}} und {{idpass}} befinden sich in Entwicklung. {{idpass}} prüft die Identität. {{corecore}} setzt die Zugriffsregeln der jeweiligen Firma um. [Produktstatus](/~page/product_status). [Zusammenspiel der Produkte](/~page/ecosystem)"
+        title: Produkte, Beteiligungen und Lieferanten
+        md: |-
+          Ein Unternehmen kann mehrere Produkte unter verschiedenen Marken anbieten. Aus der Anzahl der Produkte lässt sich deshalb nicht auf die Anzahl der Beteiligungen schließen. Den aktuellen Stand eines einzelnen Angebots finden Sie unter [Produktstatus](/~page/product_status).
+
+          Wenn Sie eine Rechnung prüfen, vergleichen Sie den Firmennamen auf der Rechnung mit Ihrem Vertrag. Der Produktname allein sagt Ihnen nicht, mit wem Sie den Vertrag geschlossen haben.
+
+          Fragen zu einzelnen Rechnungsposten richten Sie am besten an das ausstellende Unternehmen.
+
+          Im [Ökosystem](/~page/ecosystem) finden Sie auch Informationen zur Zusammenarbeit. Wer einem Unternehmen eine Dienstleistung liefert, erwirbt dadurch keine Anteile. Für die Zuordnung zählt die ausdrücklich beschriebene Geschäftsbeziehung.
+  en-GB:
+    status: published
+    title: Group structure
+    summary: The holding company invests in technology ventures. Independent founders run each venture’s day-to-day operations.
+    texts:
+      company:
+        title: The holding company and the ventures
+        md: |-
+          {{holding}} is the group’s holding company, based in Istanbul. Its full registered name is {{company}}. You can find the company details for formal correspondence in the [legal notice](/~page/impressum).
+
+          The holding company takes equity stakes in technology ventures. Each venture’s founders continue to lead its team. They decide which product features to develop next and how to support customers.
+
+          The [portfolio](/~page/portfolio) describes the investments we disclose publicly. Look for the company name and the description of the holding company’s stake when identifying a venture.
+      relationships:
+        title: Products, investments and suppliers
+        md: |-
+          One company can offer several products under different brand names. Counting products therefore tells you little about how many companies the group invests in. For information about a particular service, check its [product status](/~page/product_status).
+
+          If you are checking an invoice, compare the company name with the one in your agreement. The product name alone may not identify your contracting party.
+
+          The [ecosystem](/~page/ecosystem) also covers commercial relationships. Supplying a service to a venture does not give the supplier a stake in that business. Check how the parties describe their relationship before treating a supplier as an investor.
+  tr-TR:
+    status: published
+    title: Grup yapısı
+    summary: Çatı şirketi teknoloji girişimlerine sermaye ortağı olur. Her girişimin kurucuları günlük işleri bağımsız olarak yönetir.
+    texts:
+      company:
+        title: Çatı şirketi ve girişimler
+        md: |-
+          {{holding}}, grubun İstanbul merkezli çatı şirketidir. Şirketin tam ticaret unvanı {{company}} olarak geçer. Resmî yazışmalarınızda kullanacağınız şirket bilgilerini [künyede](/~page/impressum) bulabilirsiniz.
+
+          Çatı şirketi, teknoloji girişimlerinin sermayesinde pay alır. Her girişimin kurucuları kendi ekiplerini yönetmeye devam eder. Ürüne hangi özelliklerin ekleneceğine ve müşterilere nasıl destek sunulacağına kurucular ekipleriyle birlikte karar verir.
+
+          [Portföyde](/~page/portfolio) kamuya açıklanan yatırımları inceleyebilirsiniz. Bir girişimin grupla ilişkisini belirlemek için şirket adına ve ortaklık açıklamasına bakın. Bu açıklama hangi şirkete yatırım yapıldığını anlamanıza yardımcı olur.
+      relationships:
+        title: Ürünler, ortaklıklar ve tedarikçiler
+        md: |-
+          Bir şirket farklı markalar altında birden fazla ürün sunabilir. Bu nedenle ürün sayısından hareketle grubun kaç şirkete ortak olduğunu belirleyemezsiniz. Belirli bir hizmetin güncel durumunu [ürün durumu sayfasından](/~page/product_status) inceleyebilirsiniz.
+
+          Faturanızı kontrol ederken faturayı düzenleyen şirketin ticaret unvanını sözleşmenizdeki unvanla karşılaştırın. Ürünün adı tek başına sözleşmenin tarafı olan tüzel kişiyi belirlemeye yetmeyebilir. Faturayla ilgili sorularınızı belgeyi düzenleyen şirkete yöneltebilirsiniz.
+
+          [Ekosistem sayfasında](/~page/ecosystem) ticari iş birlikleri hakkında da bilgi bulabilirsiniz. Bir girişime hizmet sunan tedarikçi bu işlemle girişimin sermayesinde pay edinmez. İki şirketin adının aynı ürün sayfasında yer alması da ortaklık anlamına gelmez. İlişkinin kapsamını belirlemek için tarafların hangi işi birlikte yürüttüğüne bakın.

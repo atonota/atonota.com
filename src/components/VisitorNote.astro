@@ -1,0 +1,56 @@
+---
+interface Props { ctx:any; id:string }
+const {ctx,id}=Astro.props
+const t=(tr:string,en:string,de:string)=>ctx.locale==='tr-TR'?tr:ctx.locale==='de-DE'?de:en
+const guides: Record<string,string[]> = {
+ trust:[
+ t('Özel bildirim hazırlığı','Preparing a private report','Vertrauliche Meldung vorbereiten'),
+ t('Etkilenen hizmet, gözlem zamanı, beklenen davranış ve gözlenen sonuç.','Affected service, time of observation, expected behaviour and actual result.','Betroffener Dienst, Zeitpunkt, erwartetes Verhalten und tatsächliches Ergebnis.'),
+ t('Parolaları ve oturum bilgilerini çıkarın. Kişisel verileri görsel üzerinde kapatın.','Remove passwords and session information. Redact personal data from screenshots.','Entfernen Sie Passwörter und Sitzungsdaten. Schwärzen Sie personenbezogene Daten auf Bildschirmfotos.')],
+ contact:[
+ t('Yazışmanın konusu','Subject of your enquiry','Betreff Ihrer Anfrage'),
+ t('İlgili şirket veya girişim, görüşmek istediğiniz konu ve beklediğiniz yanıt.','Company or venture concerned, subject and the response you need.','Unternehmen, Anliegen und die Art der gewünschten Antwort.'),
+ t('İlk iletide gizli sözleşme, kimlik belgesi veya müşteri kaydı paylaşmayın.','Leave out confidential contracts, identity documents and customer records.','Senden Sie im ersten Schreiben keine vertraulichen Verträge, Ausweisdokumente oder Kundendaten.')],
+ founders:[
+ t('Kurucu notu örneği','Sample founder note','Beispiel für eine Gründungsanfrage'),
+ t('Kurgusal örnek. İki depoda iade kayıtlarını karşılaştırdık. İlk depoda aynı paket iki kez sayılıyordu. İkinci depoda hatanın kaynağını henüz belirlemedik.','Fictional example. We compared returns at two warehouses. One counted parcels twice. We have yet to identify what caused the error at the other.','Fiktives Beispiel. Wir haben Retouren in zwei Lagern verglichen. Eines zählte Pakete doppelt. Im zweiten ist die Ursache noch offen.'),
+ t('Bir sonraki adımın maliyetini ve hangi bulgunun kararınızı değiştireceğini belirtin.','State the cost of the next step and which finding would change your decision.','Nennen Sie die Kosten des nächsten Schritts und den Befund, der Ihre Entscheidung ändern würde.')],
+ founder_library:[
+ t('Görüşme dosyası','Meeting file','Gesprächsunterlagen'),
+ t('Bir sayfalık özet, tarihli müşteri gözlemleri ve henüz yanıtlanmamış tek bir soru.','A one-page brief, dated customer observations and one unresolved question.','Eine Seite Überblick, datierte Kundenbeobachtungen und eine offene Frage.'),
+ t('Sunumdaki her sayıyı ait olduğu döneme ve kaynağına bağlayın.','Give a time period and source for each figure.','Ergänzen Sie bei jeder Zahl Zeitraum und Quelle.')],
+ accessibility:[
+ t('Erişim sorunu bildirimi','Reporting a barrier','Eine Barriere melden'),
+ t('Örnek bildirim. Klavyeyle menüyü açtım. Menüyü kapattıktan sonra hangi bağlantıda olduğumu göremedim.','Sample report. I opened the menu using the keyboard. After closing it I could no longer see which link had focus.','Beispiel. Ich öffnete das Menü per Tastatur. Nach dem Schließen war der fokussierte Link nicht mehr erkennbar.'),
+ t('Sayfanın adresini, tarayıcıyı ve erişemediğiniz içeriği ekleyin.','Include the page address, browser and content you could not reach.','Ergänzen Sie Seitenadresse, Browser und den nicht erreichbaren Inhalt.')],
+ privacy:[
+ t('Bir veri talebini tanımlama','Describing a data request','Eine Datenanfrage formulieren'),
+ t('İlgili iletişim kanalı, yaklaşık tarih ve talebin konusu.','The channel used, approximate date and nature of the request.','Kontaktweg, ungefährer Zeitpunkt und Gegenstand der Anfrage.'),
+ t('İlk iletide başkalarına ait bilgileri paylaşmayın.','Omit information about other people from the initial message.','Lassen Sie Daten Dritter in der ersten Nachricht weg.')],
+ cookies:[
+ t('Bir tercihi kontrol ederken','Checking a preference','Eine Einstellung prüfen'),
+ t('Kullandığınız tarayıcı, profil ve son kaydettiğiniz seçenek.','Your browser, profile and most recently saved choice.','Browser, Profil und die zuletzt gespeicherte Auswahl.'),
+ t('Başka bir cihaz veya gizli pencere aynı tarayıcı verilerini kullanmayabilir.','Another device or private window may use separate browser storage.','Ein anderes Gerät oder ein privates Fenster kann einen eigenen Browserspeicher verwenden.')],
+ terms:[
+ t('Yeniden kullanım talebi','Requesting reuse','Anfrage zur Weiterverwendung'),
+ t('İçeriğin adresi, kullanmak istediğiniz bölüm, yayın ortamı ve yayın tarihi.','Source URL, excerpt, publication medium and date.','Quelladresse, Ausschnitt, Medium und Erscheinungsdatum.'),
+ t('Görsel ve metin farklı kaynaklara aitse her biri için ayrı bilgi verin.','List images and text separately if their sources differ.','Führen Sie Bilder und Texte bei unterschiedlichen Quellen getrennt auf.')],
+ impressum:[
+ t('Kurumsal yazışma','Business correspondence','Geschäftskorrespondenz'),
+ t('Muhatap şirketin tam ticaret unvanı, yazışma konusu ve varsa önceki yazının tarihi.','Full registered company name, subject and date of any earlier correspondence.','Vollständige Firma, Betreff und gegebenenfalls Datum des bisherigen Schriftwechsels.'),
+ t('Bir ürün sözleşmesiyle ilgili yazışmalarda sözleşmede adı geçen şirketi kontrol edin.','For a product contract, check which company is named in the agreement.','Prüfen Sie bei einem Produktvertrag die dort genannte Vertragspartei.')]
+}
+const note=guides[id]
+---
+{note && <section class="section" aria-labelledby="visitor-note">
+ <div class="wrap">
+ <h2 id="visitor-note">{note[0]}</h2>
+ <p>{note[1]}</p>
+ <details><summary>{id==='cookies'?t('Cihaz değişikliği','Switching devices','Gerätewechsel'):t('Göndermeden önce','Before sending','Vor dem Senden')}</summary><p>{note[2]}</p></details>
+ </div>
+</section>}
+<style>
+p,details{max-width:var(--measure);margin-block-start:var(--sp-4)}
+details{border-block-start:var(--line-w) solid var(--c-line)}
+summary{min-height:var(--hit);cursor:pointer;padding-block:var(--sp-3);color:var(--c-primary-ink)}
+</style>

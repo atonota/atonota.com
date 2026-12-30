@@ -1,0 +1,206 @@
+---
+import { groups } from '../lib/products.mjs'
+interface Props { ctx: any; id: string }
+const { ctx, id } = Astro.props
+const t = (tr: string, en: string, de: string) => ctx.locale === 'tr-TR' ? tr : ctx.locale === 'en-GB' ? en : de
+const pageLink = (key: string) => {
+  const page = ctx.records.pages.find((item: any) => item.id === key)
+  return page && { title: ctx.tr(page).title, href: ctx.page(key) }
+}
+type Entry = {
+  title: string
+  intro: string
+  rows: [string, string][]
+  example: string
+  links: string[]
+}
+const guides: Record<string, Entry> = {
+  developments: {
+    title: t('Ürün planı duyurusu', 'Product planning announcement', 'Ankündigung zur Produktplanung'),
+    intro: t('28 Aralık 2026 tarihli duyuru, 73 ürün planını sekiz grupta bir araya getiriyor. Sayılar planlama kapsamını gösteriyor.', 'The announcement of 28 December 2026 brings together 73 product plans in eight groups. These figures describe the scope of planning.', 'Die Mitteilung vom 28. Dezember 2026 fasst 73 Produktpläne in acht Gruppen zusammen. Die Zahlen beschreiben den Umfang der Planung.'),
+    rows: [
+      [t('Duyurunun kapsamı', 'Scope of the announcement', 'Umfang der Mitteilung'), t('Her plan bir ürün fikrini ele alır. Aynı gruptaki planları birlikte okurken hangi kullanıcı ihtiyacına karşılık verdiklerini karşılaştırın.', 'Each plan describes a product idea. Compare the user needs addressed by plans in the same group.', 'Jeder Plan beschreibt eine Produktidee. Vergleichen Sie innerhalb einer Gruppe, welche Bedürfnisse die einzelnen Pläne aufgreifen.')],
+      [t('Grup içi geliştirmeler', 'Group developments', 'Entwicklungen der Gruppe'), t('corecore ve idp pass grup içinde geliştiriliyor. Bu çalışmaları değerlendirirken geliştirme bilgisiyle kullanıcıya erişim tarihini ayrı ele alın.', 'The group is developing corecore and idp pass. Distinguish news about development from dates when people can use the products.', 'Die Gruppe entwickelt corecore und idp pass. Unterscheiden Sie zwischen dem Entwicklungsstand und einem Termin für die Nutzung.')],
+      [t('Kullanıma açılma', 'Availability', 'Verfügbarkeit'), t('Duyuru tarihi ürünlerin kullanıma açıldığı tarihi belirtmez. Erişim bilgisi için ilgili ürünün durum açıklamasını inceleyin.', 'The announcement date does not establish a launch date. Check the status of the individual product for access information.', 'Aus dem Datum der Mitteilung ergibt sich kein Starttermin. Hinweise zum Zugang finden Sie im Status des jeweiligen Produkts.')]
+    ],
+    example: t('Bu duyuruyu aktarırken “Sekiz grupta 73 ürün planı açıklandı” ifadesini kullanabilirsiniz.', 'A concise summary is “The group announced 73 product plans across eight groups.”', 'Eine mögliche Kurzfassung lautet „Die Gruppe hat 73 Produktpläne in acht Gruppen vorgestellt.“'),
+    links: ['product_vision','product_status','media']
+  },
+  media: {
+    title: t('Haber metni için kaynak notu', 'Source notes for a news story', 'Quellen für einen redaktionellen Beitrag'),
+    intro: t('Bir haberde şirketi, geliştirme çalışmalarını ve planlama sayılarını ayrı cümlelerde aktarın. Okur böylece her iddiayı kendi kaynağından doğrulayabilir.', 'Describe the company, development work and planning figures separately so readers can trace each statement to its source.', 'Beschreiben Sie das Unternehmen, die Entwicklungsarbeit und die Planzahlen getrennt. So lässt sich jede Aussage an ihrer Quelle prüfen.'),
+    rows: [
+      [t('Şirket adı', 'Company name', 'Firmenname'), t('İlk kullanımda künyedeki tam unvanı esas alın. Bir ürün adının şirketi temsil ettiğini varsaymayın.', 'Use the full registered name from the legal notice on first mention. A product name alone may not identify the company.', 'Verwenden Sie bei der ersten Nennung die vollständige Firma aus dem Impressum. Ein Produktname allein bezeichnet das Unternehmen nicht eindeutig.')],
+      [t('Sayı ve tarih', 'Figures and dates', 'Zahlen und Datum'), t('73 sayısının yanına “ürün planı” yazın. 28 Aralık 2026 tarihini duyuruya bağlayın.', 'Label the figure 73 as product plans. Attribute 28 December 2026 to the announcement.', 'Bezeichnen Sie die Zahl 73 ausdrücklich als Anzahl der Produktpläne. Der 28. Dezember 2026 ist das Datum der Mitteilung.')],
+      [t('Yayın öncesi kontrol', 'Pre-publication check', 'Vor der Veröffentlichung'), t('Erişim veya fiyat hakkında bir ifade kullanacaksanız ürüne özgü kaynağı kontrol edin. Doğrulayamadığınız ayrıntıları çıkarın.', 'Check a product-specific source before describing access or price. Omit details you cannot verify.', 'Prüfen Sie Angaben zu Zugang oder Preis anhand einer produktspezifischen Quelle. Lassen Sie unbelegte Details weg.')]
+    ],
+    example: t('Basın talebinizde yayın adını, açıklanmasını istediğiniz konuyu ve planlanan yayın tarihini belirtin.', 'For a press enquiry, include the publication, the point you need clarified and your intended publication date.', 'Nennen Sie bei einer Presseanfrage das Medium, das gewünschte Thema und den geplanten Erscheinungstermin.'),
+    links: ['impressum','developments','contact']
+  },
+  product_vision: {
+    title: t('İhtiyaçtan ürün fikrine', 'From a need to a product idea', 'Vom Bedarf zur Produktidee'),
+    intro: t('Bir ürün planını değerlendirirken önce kullanıcının bugün nasıl çalıştığını tarif edin. Sonra hangi adımın değişeceğini ve değişimin nasıl ölçülebileceğini belirleyin.', 'Start with how people work today. Identify the step a product plan would change and how you could measure that change.', 'Beschreiben Sie zunächst den heutigen Ablauf. Bestimmen Sie dann, welchen Schritt die Produktidee verändert und woran Sie die Veränderung erkennen.'),
+    rows: [
+      [t('Gözlem', 'Observation', 'Beobachtung'), t('Örnek bir depoda görevliler gelen kutuları önce kâğıda yazıyor, ardından aynı bilgiyi bilgisayara giriyor.', 'In a fictional warehouse, staff write incoming box details on paper and then type them into a computer.', 'In einem fiktiven Lager notieren Beschäftigte eingehende Kartons auf Papier und übertragen die Angaben anschließend in den Computer.')],
+      [t('Öneri', 'Proposal', 'Vorschlag'), t('Teslim sırasında tek kayıt oluşturmayı deneyin. Eksik etiketli kutular için sonradan tamamlama yolu bırakın.', 'Try capturing each delivery once. Allow staff to fill in missing labels later.', 'Testen Sie eine einmalige Erfassung beim Empfang. Fehlende Etikettendaten sollten sich später ergänzen lassen.')],
+      [t('Ölçüm', 'Measurement', 'Messung'), t('Benzer teslimatlarda kayıt süresini ve sonradan düzeltilen kayıt sayısını birlikte karşılaştırın.', 'Compare entry time and the number of corrections for similar deliveries.', 'Vergleichen Sie bei ähnlichen Lieferungen sowohl die Erfassungszeit als auch die Zahl der Korrekturen.')]
+    ],
+    example: t('Kayıt hızlanırken düzeltmeler artıyorsa fikri yeniden inceleyin. Bu örnek, bir planı sınamanın yolunu gösterir.', 'If entries take less time but errors increase, revisit the idea. This example illustrates how to test a proposal.', 'Bei kürzerer Erfassung und mehr Fehlern lohnt sich eine Überarbeitung. Das Beispiel zeigt, wie Sie einen Vorschlag prüfen können.'),
+    links: ['validation','pilot','product_status']
+  },
+  product_status: {
+    title: t('Erişim bilgisini nasıl değerlendirebilirsiniz', 'Interpreting access information', 'Angaben zum Zugang einordnen'),
+    intro: t('Bir ürün hakkında okuduğunuz ifadeyi, yapmayı düşündüğünüz işlemle karşılaştırın. Bir planı incelemek, denemeye katılmak ve hizmet satın almak farklı bilgiler gerektirir.', 'Match each statement to what you intend to do. Reviewing a plan, joining a trial and buying a service require different evidence.', 'Ordnen Sie jede Aussage Ihrem Vorhaben zu. Für die Prüfung eines Plans, einen Test und einen Kauf benötigen Sie unterschiedliche Angaben.'),
+    rows: [
+      [t('Planı incelemek', 'Reviewing a plan', 'Einen Plan prüfen'), t('Hedef kullanıcıyı ve önerilen işi okuyun. Sekiz gruptaki 73 planın sayısı kullanılabilir ürün sayısını göstermez.', 'Identify the intended user and task. The 73 plans across eight groups do not indicate how many products are available.', 'Prüfen Sie Zielgruppe und Aufgabe. Die 73 Pläne in acht Gruppen geben keinen Aufschluss über die Anzahl verfügbarer Produkte.')],
+      [t('Denemeye katılmak', 'Joining a trial', 'An einem Test teilnehmen'), t('Katılımcı koşullarını, tarih aralığını ve başvuru yolunu arayın. Bir geliştirme haberi tek başına davet sayılmaz.', 'Look for participant criteria, dates and an application route. A development update alone is not an invitation.', 'Suchen Sie nach Teilnahmebedingungen, Zeitraum und Anmeldung. Eine Entwicklungsmeldung allein ist keine Einladung.')],
+      [t('Satın almak', 'Making a purchase', 'Einen Kauf planen'), t('Sağlayıcının açıklamasında hizmet kapsamını, fiyatı ve sipariş yolunu kontrol edin. Eksik bilgiyle bütçe oluşturmayın.', 'Check the provider’s scope, price and ordering instructions before budgeting.', 'Prüfen Sie Leistungsumfang, Preis und Bestellweg beim Anbieter, bevor Sie ein Budget festlegen.')]
+    ],
+    example: t('corecore ve idp pass grup geliştirmeleridir. Bu bilgi tek başına herkese açık erişim veya satış tarihi vermez.', 'The group is developing corecore and idp pass. That information alone establishes no public access or sale date.', 'Die Gruppe entwickelt corecore und idp pass. Daraus ergibt sich kein Termin für einen öffentlichen Zugang oder Verkauf.'),
+    links: ['product_vision','developments','contact']
+  },
+  cases: {
+    title: t('Bir örneği kendi işinize uyarlayın', 'Adapt a case to your work', 'Ein Beispiel auf den eigenen Betrieb übertragen'),
+    intro: t('Kurgusal bir servis ekibi haftalık talepleri inceliyor. Aynı talebin farklı kanallardan gelmesi iş yükünü olduğundan fazla gösterebilir.', 'A fictional service team reviews weekly requests. The same issue reported through several channels can inflate the apparent workload.', 'Ein fiktives Serviceteam prüft wöchentliche Anfragen. Meldungen desselben Problems über mehrere Kanäle können die Arbeitslast zu hoch erscheinen lassen.'),
+    rows: [
+      [t('24 bildirim', '24 reports', '24 Meldungen'), t('Ekip telefon ve form kayıtlarını aynı hafta için bir araya getirir.', 'The team combines phone and form submissions for the same week.', 'Das Team sammelt Telefonate und Formularmeldungen derselben Woche.')],
+      [t('6 tekrar', '6 duplicates', '6 Wiederholungen'), t('Sorumlu kişi konu, yer ve saati karşılaştırır. Altı ek bildirimin mevcut kayıtlarla eşleştiğini doğrular.', 'The coordinator compares topic, location and time, confirming that six additional reports match existing records.', 'Die Koordination vergleicht Thema, Ort und Uhrzeit. Sechs zusätzliche Meldungen gehören zu bekannten Vorgängen.')],
+      [t('18 ayrı iş', '18 distinct tasks', '18 einzelne Aufgaben'), t('Planlamada 18 işi, iletişim yükünü hesaplarken 24 bildirimi kullanın.', 'Use 18 tasks for job scheduling and 24 reports to estimate communication workload.', 'Planen Sie mit 18 Aufgaben und berücksichtigen Sie für den Kommunikationsaufwand alle 24 Meldungen.')]
+    ],
+    example: t('Aynı yerde farklı arızalar görülebilir. Eşleşme belirsizse iki kaydı da incelemeye açık tutun.', 'Different faults can occur at one location. Keep both records open if the match is uncertain.', 'Am selben Ort können verschiedene Störungen auftreten. Lassen Sie bei unklarer Zuordnung beide Einträge offen.'),
+    links: ['sectors','metrics','pilot']
+  },
+  sectors: {
+    title: t('Sektörler arasında ortak kararlar', 'Decisions across industries', 'Entscheidungen im Branchenvergleich'),
+    intro: t('Aynı kaynak iki iş için ayrıldığında hangi kaydın değişmesi gerektiği sektöre göre farklılık gösterir. Üç örneği sorumlu kişi ve zaman açısından karşılaştırın.', 'When two tasks compete for a resource, the record that needs updating varies by industry. Compare responsibility and timing across three examples.', 'Bei einer Doppelbelegung hängt die nötige Änderung von der Branche ab. Vergleichen Sie Zuständigkeiten und Zeitpunkte in drei Beispielen.'),
+    rows: [
+      [t('Eğitimde ders saati', 'Class scheduling', 'Unterrichtszeiten'), t('Program sorumlusu öğretmen ve öğrenci grubunun ortak boş saatini bulur. Bir haftalık sınav için yalnız ilgili dersi taşır.', 'A coordinator finds a time shared by tutor and class. A one-off exam may require moving just one lesson.', 'Die Kursleitung sucht einen gemeinsamen Termin für Lehrkraft und Gruppe. Eine Prüfung kann eine einmalige Verschiebung erfordern.')],
+      [t('Üretimde malzeme', 'Production materials', 'Produktionsmaterial'), t('Planlamacı aynı parçayı bekleyen siparişlerin teslim tarihlerini inceler. Yeni tahsisten sonra kalan miktarı kontrol eder.', 'A planner checks delivery dates for orders awaiting the same part and verifies the balance after allocation.', 'Die Planung vergleicht Liefertermine für Aufträge mit demselben Bauteil und prüft nach der Zuteilung den Restbestand.')],
+      [t('Perakendede stok', 'Retail stock', 'Bestand im Handel'), t('Mağaza ekibi müşteriye ayrılan ürünü satışa hazır miktardan düşer. Teslim iptalinde stok durumunu yeniden kontrol eder.', 'The shop team deducts reserved goods from available stock and checks availability again after a cancellation.', 'Das Filialteam zieht reservierte Ware vom verfügbaren Bestand ab und prüft ihn bei einer Stornierung erneut.')]
+    ],
+    example: t('Kendi sürecinizde kaynağı kimin ayırdığını, değişikliği kimin gördüğünü ve iptalden sonra kimin güncellediğini belirleyin.', 'Identify who reserves the resource, who sees changes and who updates it after cancellation.', 'Klären Sie, wer reserviert, wer Änderungen sieht und wer nach einer Stornierung den Eintrag aktualisiert.'),
+    links: ['industry_education','industry_manufacturing','industry_retail']
+  },
+  research: {
+    title: t('Araştırma notu için çalışma örneği', 'A worked research note', 'Beispiel für eine Forschungsnotiz'),
+    intro: t('Kurgusal bir ekip daha kısa bir formun tamamlanma oranını artırıp artırmadığını araştırıyor. Karşılaştırmadan önce tamamlanmış başvuruyu tanımlayın.', 'A fictional team investigates whether a shorter form improves completion. Define a completed application before comparing results.', 'Ein fiktives Team untersucht, ob ein kürzeres Formular die Abschlussquote erhöht. Legen Sie zunächst fest, wann ein Antrag vollständig ist.'),
+    rows: [
+      [t('Ölçüt', 'Measure', 'Messgröße'), t('Formu açan farklı kişilerden kaçının son adımı gönderdiğini sayın. Aynı kişinin tekrarlarını ayırın.', 'Count how many distinct visitors who opened the form submitted the final step. Separate repeat visits.', 'Zählen Sie, wie viele Personen das geöffnete Formular abschicken. Trennen Sie Mehrfachbesuche.')],
+      [t('İlk sürüm', 'Original version', 'Erste Fassung'), t('40 kişiden 24 kişi tamamladı. Tamamlanma oranı %60.', '24 of 40 people completed the form, a rate of 60%.', '24 von 40 Personen schlossen das Formular ab. Die Quote beträgt 60 %.')],
+      [t('Kısa sürüm', 'Short version', 'Kurzfassung'), t('40 kişiden 28 kişi tamamladı. %70 oranı ilk sürümden 10 yüzde puan yüksek.', '28 of 40 completed the form. At 70%, the rate is 10 percentage points higher.', '28 von 40 schlossen das Formular ab. Mit 70 % liegt die Quote um 10 Prozentpunkte höher.')]
+    ],
+    example: t('Gruplar farklı kaynaklardan geldiyse farkı yalnız forma bağlamayın. Sonucu yeni bir grupla tekrar inceleyin.', 'If recruitment channels differed, the form alone may not explain the gap. Repeat the comparison with a new group.', 'Bei unterschiedlicher Rekrutierung kann der Unterschied weitere Ursachen haben. Wiederholen Sie den Vergleich mit einer neuen Gruppe.'),
+    links: ['metrics','validation','cases']
+  },
+  open_source: {
+    title: t('Katkı hazırlarken kaynak kontrolü', 'Checking sources before contributing', 'Quellen vor einem Beitrag prüfen'),
+    intro: t('Bir kurulum belgesinde eksik adım fark ettiğinizi düşünün. Değişikliği önermeden önce kaynağı, kullandığınız sürümü ve katkı yolunu netleştirin.', 'Imagine finding a missing step in an installation guide. Confirm the source, version and contribution route before proposing an edit.', 'Angenommen, in einer Installationsanleitung fehlt ein Schritt. Prüfen Sie vor einem Änderungsvorschlag Quelle, Version und Beitragsweg.'),
+    rows: [
+      [t('Proje kaynağı', 'Project source', 'Projektquelle'), t('Yayıncının bağlantısıyla proje deposunu eşleştirin. Benzer ad taşıyan bir kopyanın güncel olduğunu varsaymayın.', 'Match the repository to the publisher’s link. A similarly named copy may be out of date.', 'Vergleichen Sie das Projektarchiv mit dem Link des Herausgebers. Eine ähnlich benannte Kopie kann veraltet sein.')],
+      [t('Sürüm ve lisans', 'Version and licence', 'Version und Lizenz'), t('İncelediğiniz sürümü not edin. Lisans dosyasıyla katkı yönergesini o sürümde okuyun.', 'Record the version you reviewed. Read its licence file and contribution instructions.', 'Notieren Sie die geprüfte Version. Lesen Sie die zugehörige Lizenzdatei und die Beitragshinweise.')],
+      [t('Öneri metni', 'Suggested edit', 'Änderungsvorschlag'), t('Eksik adımın yerini ve beklenen sonucu yazın. Örnekte kişisel dizinleri ve hesap bilgilerini çıkarın.', 'Identify where the step belongs and the expected outcome. Remove personal paths and account details from the example.', 'Nennen Sie die Stelle und das erwartete Ergebnis. Entfernen Sie persönliche Verzeichnisse und Kontodaten aus dem Beispiel.')]
+    ],
+    example: t('Bir ürün planında adın geçmesi, kaynak kodunun açık olduğunu göstermez. İlgili projenin yayın ve lisans bilgilerini arayın.', 'A product plan alone does not establish that code is open source. Check the project’s release and licence information.', 'Ein Produktplan belegt keine offene Quellcodefreigabe. Prüfen Sie Veröffentlichung und Lizenz des Projekts.'),
+    links: ['product_status','trust','contact']
+  },
+  ecosystem: {
+    title: t('İş birliğinde tarafların katkısı', 'Contributions in a collaboration', 'Beiträge zur Zusammenarbeit'),
+    intro: t('Kurgusal bir dağıtım denemesinde üç ekip aynı teslimat üzerinde çalışıyor. Her ekibin verdiği kararı ve paylaştığı bilgiyi ayrı kaydedin.', 'Three teams work on one delivery in a fictional distribution trial. Record each team’s decisions and the information it shares separately.', 'In einem fiktiven Verteiltest arbeiten drei Teams an einer Lieferung. Erfassen Sie für jedes Team die Entscheidungen und geteilten Angaben.'),
+    rows: [
+      [t('Ürün ekibi', 'Product team', 'Produktteam'), t('Teslimat adımlarını tanımlar ve denemede hangi gecikmenin ölçüleceğini belirler.', 'Defines delivery steps and selects the delay to measure in the trial.', 'Beschreibt die Lieferschritte und legt fest, welche Verzögerung der Test erfasst.')],
+      [t('Dağıtım ekibi', 'Distribution team', 'Verteilteam'), t('Planlanan ve gerçekleşen teslim saatini kaydeder. Adres yerine örnek gönderi kodu kullanır.', 'Records planned and actual delivery times using a sample shipment code in place of an address.', 'Erfasst geplante und tatsächliche Lieferzeiten mit einem Beispielcode anstelle der Adresse.')],
+      [t('Değerlendirme ekibi', 'Review team', 'Auswertungsteam'), t('Gecikmeleri nedenlerine göre ayırır. Yeni bir denemede hangi adımın değişeceğini önerir.', 'Groups delays by cause and recommends a step to change in the next trial.', 'Ordnet Verspätungen nach Ursache und schlägt eine Änderung für den nächsten Test vor.')]
+    ],
+    example: t('Ortak bir denemeye katılmak şirketler arasında sermaye bağı kurmaz. Bir yatırım ilişkisini doğrulamak için portföy açıklamasına bakın.', 'A shared trial does not establish an equity stake. Check the portfolio description to confirm an investment relationship.', 'Ein gemeinsamer Test begründet keine Kapitalbeteiligung. Prüfen Sie für eine Beteiligung die Beschreibung im Portfolio.'),
+    links: ['partners','portfolio','group']
+  }
+}
+
+const guide = guides[id]
+const links = guide?.links.map(pageLink).filter(Boolean) ?? []
+const news = id === 'developments'
+const plans = groups.reduce((sum: number, group: any) => sum + group.items.length, 0)
+const date = new Intl.DateTimeFormat(ctx.locale, {dateStyle:'long', timeZone:'UTC'}).format(new Date('2026-12-28'))
+---
+{guide && (
+  <section class="section" aria-labelledby={id+'-guide'}>
+    <div class="wrap">
+      {news && <time datetime="2026-12-28">{date}</time>}
+      <h2 id={id+'-guide'}>{guide.title}</h2>
+      <p class="lead">{guide.intro}</p>
+      {news && (
+        <div class="archive">
+          <dl class="facts">
+            <div><dt>{t('Ürün planı','Product plans','Produktpläne')}</dt><dd>{plans}</dd></div>
+            <div><dt>{t('Ürün grubu','Product groups','Produktgruppen')}</dt><dd>{groups.length}</dd></div>
+          </dl>
+          <div>
+            <h3>{t('Planları gruba göre inceleyin','Browse plans by group','Pläne nach Gruppe durchsuchen')}</h3>
+            {groups.map((group: any) => (
+              <details>
+                <summary>{group.title[ctx.locale]} ({group.items.length})</summary>
+                <ul>
+                  {group.items.map((item: any) => <li><a href={ctx.record("products","product-"+item.slug)}>{item[ctx.locale]}</a></li>)}
+                </ul>
+                <a href={ctx.page('product_vision')+'#'+group.id}>{group.title[ctx.locale]} · {t('Grubu inceleyin','Explore group','Gruppe ansehen')}</a>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+      {id === 'open_source' || id === 'media' ? (
+        <div class="pub-steps">
+          {guide.rows.map(([heading, body]) => (
+            <details><summary>{heading}</summary><p>{body}</p></details>
+          ))}
+        </div>
+      ) : id === 'product_status' ? (
+        <div class="pub-steps">
+          {guide.rows.map(([heading, body],i) => (
+            <details open={i === 0}><summary>{heading}</summary><p>{body}</p></details>
+          ))}
+        </div>
+      ) : news || id === 'product_vision' ? (
+        <ol class="pub-steps pub-sequence">
+          {guide.rows.map(([heading,body]) => <li><strong>{heading}</strong>{body}</li>)}
+        </ol>
+      ) : (
+        <dl class:list={['pub-steps', {grid: id === 'cases' || id === 'sectors'}]}>
+          {guide.rows.map(([heading,body],i) => (
+            <div class="pair">
+              <dt>{heading}</dt>
+              <dd>
+                {body}
+                {id === 'research' && i > 0 && <meter min="0" max="40" value={i === 1 ? 24 : 28} aria-label={heading} />}
+                {id === 'sectors' && links[i] && <a href={links[i].href}>{links[i].title} →</a>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <p class="note">{guide.example}</p>
+      {id !== 'sectors' && <nav aria-label={guide.title}>{links.map((link: any) => <a href={link.href}>{link.title} →</a>)}</nav>}
+    </div>
+  </section>
+)}
+<style>
+  .wrap { hyphens: auto; overflow-wrap: break-word; }
+  .lead, .note, blockquote, li { max-inline-size: 74ch; }
+  .archive, .grid, .facts { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+  .archive { align-items: start; margin-block: var(--sp-5); }
+  .archive > *, .grid > *, .pair > * span { min-inline-size: 0; }
+  .facts, .note, blockquote, .grid .pair { background: var(--c-surface-2); padding: var(--sp-4); margin: 0; }
+  .facts dd { font-size: var(--fs-h3); font-weight: var(--fw-strong); }
+  dd { margin: 0; }
+  strong, dt, summary, time { display: block; font-weight: var(--fw-strong); color: var(--c-primary-ink); }
+  summary { display: list-item; cursor: pointer; min-block-size: var(--hit); padding-block: var(--sp-3); }
+  .pub-steps { margin-block: var(--sp-5); }
+  details, label, .pair, .pub-sequence li { border-block-start: var(--line-w) solid var(--c-line); }
+  .pub-sequence li, .pair { padding-block: var(--sp-4); }
+  .pub-sequence, ul { padding-inline-start: var(--sp-5); }
+  nav { display: flex; gap: var(--sp-4); }
+  .pub-steps:not(.grid) .pair { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); }
+  meter { display: block; inline-size: 100%; block-size: var(--sp-5); }
+  nav { flex-wrap: wrap; margin-block-start: var(--sp-4); }
+  a { display: block; min-block-size: var(--hit); padding-block: var(--sp-3); }
+</style>
