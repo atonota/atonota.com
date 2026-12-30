@@ -15,7 +15,7 @@ const reviewed = '2026-12-30';
     <h2 class="statement-title" id="publication">{text[0]}</h2>
     <div class="statement-body prose">
       <p><a href={url} lang="en">{organisation}, {name}</a></p>
-      <p>{text[1]}: AtonotA<br/>{text[2]}: <time datetime={reviewed}>{ctx.date(reviewed)}</time></p>
+      <p>{text[1]}: AtonotA<br/>{text[2]}: <time datetime={reviewed}>{ctx.date(reviewed)}{ctx.locale === 'tr-TR' && ' günü'}</time></p>
     </div>
   </div>
 </section>
