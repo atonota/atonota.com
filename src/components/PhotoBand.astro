@@ -12,6 +12,7 @@ interface Props {
   title: string;
   text?: string;
   button: string;
+  contact?: { label: string; href: string };
   href: string;
   photo?: string;
   align?: 'start' | 'end' | 'center' | 'split';
@@ -20,7 +21,7 @@ interface Props {
   quote?: { text: string; by: string };
   where: string;
 }
-const { ctx, headingId, title, text, button, href, photo, align = 'start', stat, quote, where } = Astro.props;
+const { ctx, headingId, title, text, button, contact, href, photo, align = 'start', stat, quote, where } = Astro.props;
 ---
 <section class={`section section-cta${photo ? ' band-photo' : ''}`} data-align={photo ? align : undefined} aria-labelledby={headingId}>
   {
@@ -35,6 +36,7 @@ const { ctx, headingId, title, text, button, href, photo, align = 'start', stat,
       <h2 id={headingId}>{title}</h2>
       {text && <p>{text}</p>}
       <a class="btn btn-primary" href={href}>{button}<Icon name="arrow" /></a>
+      {contact && <a class="btn btn-ghost-inverse" href={contact.href}>{contact.label}<Icon name="arrow" /></a>}
     </div>
     {
       align === 'split' && stat && (

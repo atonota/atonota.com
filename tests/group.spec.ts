@@ -7,6 +7,9 @@ for (const locale of LOCALE_CODES) {
     await open(page,pathOf('pages','home',locale));
     await expect(page.locator('#focus-map')).toBeVisible();
     await expect(page.locator('.hero .btn-primary')).toHaveAttribute('href','/'+pathOf('pages','founders',locale));
+    const closing = page.locator('main .section-cta .btn-primary');
+    await expect(closing).toHaveAttribute('href','/'+pathOf('pages','founders',locale));
+    await expect(closing).toHaveText((await page.locator('.hero .btn-primary').innerText()).trim());
     const sequence = await page.locator('#sec-approach,#sec-founders,#focus-map').evaluateAll(nodes=>nodes.map(node=>node.id));
     expect(sequence).toEqual(['sec-approach','sec-founders','focus-map']);
     await expect(page.locator('main')).not.toContainText(/[?!]/);
