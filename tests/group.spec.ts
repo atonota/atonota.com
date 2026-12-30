@@ -6,6 +6,10 @@ for (const locale of LOCALE_CODES) {
   test('the group is discoverable on the home page in '+locale, async ({page})=>{
     await open(page,pathOf('pages','home',locale));
     await expect(page.locator('#focus-map')).toBeVisible();
+    await expect(page.locator('.hero .btn-primary')).toHaveAttribute('href','/'+pathOf('pages','founders',locale));
+    const sequence = await page.locator('#sec-approach,#sec-founders,#focus-map').evaluateAll(nodes=>nodes.map(node=>node.id));
+    expect(sequence).toEqual(['sec-approach','sec-founders','focus-map']);
+    await expect(page.locator('main')).not.toContainText(/[?!]/);
     for(const id of ['about','approach','investment_focus','founders','portfolio','contact']){
       const href='/'+pathOf('pages',id,locale)+(id==='contact'?'?intent=general':'');
       await expect(page.locator('main a[href="'+href+'"]').filter({visible:true}).first()).toBeVisible();

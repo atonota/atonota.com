@@ -5,8 +5,8 @@ image: glass-facade
 sections:
   - id: hero
     type: hero
-    primary: /~page/investment_focus
-    secondary: /~page/founders
+    primary: /~page/founders
+    secondary: /~page/investment_focus
   - id: approach
     type: statement
   - id: founders
@@ -21,81 +21,81 @@ translations:
   de-DE:
     status: published
     title: Wir investieren in Technologie-Start-ups.
-    summary: Wir suchen Gründungsteams, deren Technologie den Arbeitsalltag ihrer Kunden verändert. Uns interessiert, was Kunden damit erstmals selbst erledigen können oder wo sie weniger Zeit verlieren.
+    summary: Wir untersuchen, wie die Technologie den Arbeitsalltag der Kunden verändert.
     texts:
       hero:
-        primary: Wo wir investieren
-        secondary: Ihr Start-up vorstellen
-        about: Über {{holding}}
+        primary: Ihr Start-up vorstellen
+        secondary: Wo wir investieren
+        about: Mehr über {{holding}}
       approach:
-        title: Unser Investitionsansatz
+        title: Was für uns zählt
         md: |-
-          Der erste Test zeigt, was eine Technologie leisten kann. Mit den Gründungsteams besprechen wir, was sie im Betrieb ihrer Kunden noch prüfen wollen. Kapital kann etwa den ersten Einsatz unter voller Last ermöglichen.
+          Eine Kamera kann helfen, fehlerhafte Teile vor der Montage auszusortieren. Wir prüfen, wie viele Fehler sie übersieht und wie viele einwandfreie Teile sie aussortiert.
 
-          [Unseren Investitionsansatz lesen](/~page/approach)
+          [So prüfen wir Investitionen](/~page/approach)
 
-          [Veröffentlichte Beteiligungen ansehen](/~page/portfolio)
+          [Unsere Beteiligungen](/~page/portfolio)
       founders:
-        title: Für Gründungsteams
+        title: Erzählen Sie uns von Ihrem Produkt
         md: |-
-          Wir möchten erfahren, was Sie bei Ihren ersten Tests gelernt haben und was Sie als Nächstes vorhaben.
+          Uns interessiert, was Sie beim ersten Test gelernt haben und welchen Schritt Sie mit Kapital gehen wollen.
 
-          [Anfrage vorbereiten](/~page/founders)
+          [Ihr Start-up vorstellen](/~page/founders)
       cta:
-        title: Fragen zu unseren Investitionen?
-        text: Nennen Sie uns Ihr Interessengebiet und Ihre Frage.
-        button: Kontakt aufnehmen
+        title: Kontakt
+        text: Schreiben Sie uns, was Sie über unsere Investitionen wissen möchten.
+        button: Nachricht schreiben
   en-GB:
     status: published
     title: We invest in technology start-ups.
-    summary: We look for founders whose technology changes how customers work. We want to know what customers can now do for themselves or where they save time.
+    summary: We look at how the technology changes the way customers work.
     texts:
       hero:
-        primary: Investment focus
-        secondary: Introduce your start-up
-        about: About {{holding}}
+        primary: Introduce your start-up
+        secondary: Where we invest
+        about: More about {{holding}}
       approach:
-        title: Our investment approach
+        title: What we look for
         md: |-
-          An initial test shows what a technology can do. We talk to founders about what they still need to learn at a customer’s site. Capital could fund the first test at full capacity.
+          A camera could help a factory catch faulty parts before assembly. We look at how many defects it misses and how many good parts it rejects.
 
-          [Read our investment approach](/~page/approach)
+          [How we assess investments](/~page/approach)
 
-          [View disclosed investments](/~page/portfolio)
+          [Our portfolio](/~page/portfolio)
       founders:
-        title: For founders
+        title: Tell us about your product
         md: |-
-          We’d like to hear what you’ve learnt from testing and what you plan to do next.
+          We would like to hear what your first test taught you and what funding would let you do next.
 
-          [Draft your application](/~page/founders)
+          [Introduce your start-up](/~page/founders)
       cta:
-        title: Questions about our investments?
-        text: Tell us which area interests you and what you would like to know.
-        button: Contact us
+        title: Get in touch
+        text: Tell us what you’d like to know about our investments.
+        button: Write to us
   tr-TR:
     status: published
     title: Teknoloji girişimlerine yatırım yapıyoruz.
-    summary: Bir teknolojinin değerini, müşterinin çalışma biçiminde yarattığı değişimle ölçeriz. Kurucularla, müşterinin artık kendi başına yapabildiği işleri ve kazandığı zamanı konuşuruz.
+    summary: Teknolojinin müşterinin çalışma biçimini nasıl değiştirdiğini inceliyoruz.
     texts:
       hero:
-        primary: Yatırım alanlarımız
-        secondary: Girişiminizi tanıtın
-        about: "{{holding}} hakkında"
+        primary: Girişiminizi tanıtın
+        secondary: Yatırım alanlarımız
+        about: "{{holding}} ile tanışın"
       approach:
-        title: Yatırım yaklaşımımız
+        title: Bir üretim hattından örnek
         md: |-
-          İlk deneme, teknolojinin neler yapabildiğini gösterir. Kurucularla, müşterinin iş yerinde daha neleri sınamak istediklerini konuşuyoruz. Sermaye, örneğin ürünü ilk kez tam kapasitede denemeyi mümkün kılabilir.
+          Bir kamera, üretim hattındaki kusurlu parçaları montajdan önce ayırmaya yardımcı olabilir. Böyle bir yatırımı değerlendirirken kameranın kaç kusuru gözden kaçırdığına ve kaç sağlam parçayı yanlışlıkla ayırdığına bakarız.
 
-          [Yatırım yaklaşımımızı okuyun](/~page/approach)
+          [Yatırım yaklaşımımız](/~page/approach)
 
-          [Açıklanan yatırımlara bakın](/~page/portfolio)
+          [Açıklanan yatırımlar](/~page/portfolio)
       founders:
-        title: Kurucular için
+        title: Girişiminizi sizden dinleyelim
         md: |-
-          İlk denemelerden ne öğrendiğinizi ve sonraki adımınızı sizden dinlemek isteriz.
+          İlk denemenizden ne öğrendiğinizi ve yatırımla hangi adımı atmak istediğinizi bize anlatın.
 
-          [Başvuru taslağınızı hazırlayın](/~page/founders)
+          [Girişiminizi tanıtın](/~page/founders)
       cta:
-        title: Yatırımlar hakkında bir sorunuz mu var?
-        text: İlgilendiğiniz alanı ve sorunuzu bize yazın.
-        button: Bize ulaşın
+        title: İletişim
+        text: Yatırımlarımız hakkında merak ettiklerinizi bize yazın.
+        button: Mesaj yazın

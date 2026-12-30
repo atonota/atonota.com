@@ -88,10 +88,6 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
             )}
           </div>
         </section>
-        {record.id === 'home' && <>
-          <FocusMap ctx={ctx} />
-          <CompanyLab lang={ctx.locale.slice(0, 2)} path="" ctx={ctx} record={record} />
-        </>}
         </>
       );
     }
@@ -105,15 +101,21 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
         );
       }
       return (
-        <section class={cls} aria-labelledby={hid}>
-          <div class="wrap statement">
-            <h2 id={hid} class="statement-title">{head.title}</h2>
-            <div class="statement-body">
-              {head.lead && <p class="statement-lead">{withMail(head.lead).map((part, i) => <>{i > 0 && <MailLink inline />}{part}</>)}</p>}
-              {head.html && <div class="prose" set:html={ctx.html(head.html, where)} />}
+        <>
+          <section class={cls} aria-labelledby={hid}>
+            <div class="wrap statement">
+              <h2 id={hid} class="statement-title">{head.title}</h2>
+              <div class="statement-body">
+                {head.lead && <p class="statement-lead">{withMail(head.lead).map((part, i) => <>{i > 0 && <MailLink inline />}{part}</>)}</p>}
+                {head.html && <div class="prose" set:html={ctx.html(head.html, where)} />}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        {record.id === 'home' && s.id === 'founders' && <>
+          <FocusMap ctx={ctx} />
+          <CompanyLab lang={ctx.locale.slice(0, 2)} path="" ctx={ctx} record={record} />
+        </>}
+        </>
       );
     }
 
