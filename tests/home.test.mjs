@@ -21,10 +21,12 @@ test('Product directory has eight distinct destinations covering 73 areas', () =
 for (const locale of LOCALE_CODES) {
   test(`Investment and founders open the home page in ${locale}`, () => {
     const [hero] = home.sections;
-    assert.equal(hero.primary, '/~page/investment_focus');
-    assert.equal(hero.secondary, '/~page/founders');
+    assert.equal(hero.primary, '/~page/founders');
+    assert.equal(hero.secondary, '/~page/investment_focus');
     const {title, summary, texts} = home.translations[locale];
     assert.match(title, /yatırım|invest/i);
+    assert.match(title, /kurucu|founder|gründ/i);
+    assert.doesNotMatch([title, summary, ...Object.values(texts).flatMap(Object.values)].join(' '), /[?!]/);
     assert.doesNotMatch(summary, /{{corecore}}|{{idpass}}|73/);
     assert.match(texts.approach.md, /~page\/approach/);
     assert.match(texts.founders.md, /~page\/founders/);

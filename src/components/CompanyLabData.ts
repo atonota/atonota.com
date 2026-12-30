@@ -50,10 +50,10 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
     return link(ctx.tr(item).title,ctx.record('products',item.id));
   };
   switch (path) {
-    case '': return {title:t('AtonotA’yı keşfedin','Explore AtonotA','AtonotA entdecken'),style:'route',choices:[
-      {label:t('Yatırım yaklaşımı','Investment approach','Investitionsansatz'),body:t('Bir buluşun laboratuvardan pazara uzanan yolunda hangi sorulara yanıt arıyoruz?', 'What do we ask as an invention moves from the lab to the market?', 'Welche Fragen stellen wir auf dem Weg vom Labor zum Markt?'),links:pages('approach','portfolio','capital')},
-      {label:t('Girişim başvurusu','Introduce your venture','Unternehmen vorstellen'),body:pitch,links:pages('founders','founder_library')},
-      {label:t('Kurumsal bilgiler','Company information','Unternehmen'),body:scope,links:pages('about','stewardship','media')}
+    case '': return {title:t('AtonotA ile iletişim','Connect with AtonotA','Kontakt zu AtonotA'),style:'route',choices:[
+      {label:t('Kurucular','Founders','Gründungsteams'),body:t('Girişiminizi kısa bir e-postayla tanıtabilirsiniz. Kurucu rehberlerimizde örnekler bulabilirsiniz.', 'A short email is enough to introduce your company. Our founder guides include examples.', 'Eine kurze E-Mail genügt für die Vorstellung. Unsere Leitfäden enthalten Beispiele.'),links:pages('founders','founder_library')},
+      {label:t('Yatırımcılar','Investors','Investoren'),body:t('Yatırım kararlarımıza yön veren ölçütleri ve kamuya açıklayabildiğimiz bilgileri paylaşıyoruz.', 'We share our investment criteria and the details we have permission to publish.', 'Wir erläutern unsere Kriterien und veröffentlichen Angaben zu Beteiligungen, sobald sie freigegeben sind.'),links:pages('approach','portfolio','capital')},
+      {label:t('Basın','Media','Presse'),body:t('Şirket profili, yönetim bilgileri ve marka dosyaları basın mensuplarının kullanımına açıktır.', 'Journalists can access our company profile, governance information and brand assets.', 'Für Medien stehen unser Unternehmensprofil, Angaben zur Unternehmensführung und Markenmaterial bereit.'),links:pages('media','about','stewardship')}
     ]};
     case 'grup-yapisi': return {title:company.legal_company_name,style:'map',choices:[
       {label:t('Sermaye','Capital','Kapital'),body:t('AtonotA teknoloji girişimlerine yatırım yapar.', 'AtonotA invests in technology ventures.', 'AtonotA investiert in Technologieunternehmen.'),links:pages('approach','investment_focus')},

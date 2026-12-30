@@ -7,9 +7,9 @@ interface Props {
   target: (id: string) => string;
 }
 const {ctx, groups, copy, area, target} = Astro.props;
-const hint = ctx.locale === 'tr-TR' ? 'Alanları görmek için bir eksen numarası seçin.'
-  : ctx.locale === 'de-DE' ? 'Wählen Sie eine Zahl für die zugehörigen Bereiche.'
-  : 'Choose a theme number to see its areas.';
+const hint = ctx.locale === 'tr-TR' ? 'Bir sayı seçerek ilgili alanları görebilirsiniz.'
+  : ctx.locale === 'de-DE' ? 'Wählen Sie eine Zahl, um die Bereiche zu sehen.'
+  : 'Select a number to see the related technologies.';
 const branches = groups.map((group,i) => {
   const angle = 360 * i / groups.length;
   const theta = angle * Math.PI / 180;
