@@ -25,7 +25,12 @@ for (const locale of LOCALE_CODES) {
     assert.equal(hero.secondary, '/~page/investment_focus');
     const {title, summary, texts} = home.translations[locale];
     assert.match(title, /yatırım|invest/i);
-    assert.match(title, /kurucu|founder|gründ/i);
+    const opening = {
+      'tr-TR': 'Teknoloji girişimlerine yatırım yapıyoruz.',
+      'en-GB': 'We invest in technology start-ups.',
+      'de-DE': 'Wir investieren in Technologie-Start-ups.',
+    };
+    assert.equal(title, opening[locale]);
     assert.doesNotMatch([title, summary, ...Object.values(texts).flatMap(Object.values)].join(' '), /[?!]/);
     assert.doesNotMatch(summary, /{{corecore}}|{{idpass}}|73/);
     assert.match(texts.approach.md, /~page\/approach/);

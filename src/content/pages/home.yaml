@@ -20,7 +20,7 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Wir investieren in Gründungsteams, die mit Technik schwierige Probleme lösen.
+    title: Wir investieren in Technologie-Start-ups.
     summary: Wir untersuchen, wie die Technologie den Arbeitsalltag der Kunden verändert.
     texts:
       hero:
@@ -47,7 +47,7 @@ translations:
         button: Nachricht schreiben
   en-GB:
     status: published
-    title: We invest in founders solving hard problems with technology.
+    title: We invest in technology start-ups.
     summary: We look at how the technology changes the way customers work.
     texts:
       hero:
@@ -74,7 +74,7 @@ translations:
         button: Write to us
   tr-TR:
     status: published
-    title: Zor sorunları teknolojiyle çözen kuruculara yatırım yapıyoruz.
+    title: Teknoloji girişimlerine yatırım yapıyoruz.
     summary: Teknolojinin müşterinin çalışma biçimini nasıl değiştirdiğini inceliyoruz.
     texts:
       hero:
@@ -92,7 +92,7 @@ translations:
       founders:
         title: Girişiminizi sizden dinleyelim
         md: |-
-          İlk denemeden öğrendikleriniz ve yatırımla atacağınız adım, tanışmak için iyi bir başlangıç.
+          İlk denemenizden ne öğrendiğinizi ve yatırımla hangi adımı atmak istediğinizi bize anlatın.
 
           [Girişiminizi tanıtın](/~page/founders)
       cta:
