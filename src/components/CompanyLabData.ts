@@ -50,15 +50,15 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
     return link(ctx.tr(item).title,ctx.record('products',item.id));
   };
   switch (path) {
-    case '': return {title:t('Nereden başlamak istersiniz?','Where would you like to start?','Wo möchten Sie beginnen?'),style:'route',choices:[
-      {label:t('Ürün arıyorum','Find a product','Produkt finden'),body:t('Bir siparişin ekipler arasında nasıl ilerlediğini izleyin.','Follow an order across teams.','Verfolgen Sie eine Bestellung durch mehrere Teams.'),links:pages('ecosystem','portfolio','product_status')},
-      {label:t('Girişimimi tanıtacağım','Present my startup','Mein Start-up vorstellen'),body:pitch,links:pages('approach','founder_library','founders')},
-      {label:t('Grubu tanıyacağım','Explore the group','Gruppe kennenlernen'),body:t('Şirketin çalışmalarını kaynak koduna kadar izleyin.','Explore the company’s work down to the source code.','Entdecken Sie die Arbeit des Unternehmens bis zum Quellcode.'),links:pages('group','research','open_source')}
+    case '': return {title:t('AtonotA’yı keşfedin','Explore AtonotA','AtonotA entdecken'),style:'route',choices:[
+      {label:t('Yatırım yaklaşımı','Investment approach','Investitionsansatz'),body:t('Bir buluşun laboratuvardan pazara uzanan yolunda hangi sorulara yanıt arıyoruz?', 'What do we ask as an invention moves from the lab to the market?', 'Welche Fragen stellen wir auf dem Weg vom Labor zum Markt?'),links:pages('approach','portfolio','capital')},
+      {label:t('Girişim başvurusu','Introduce your venture','Unternehmen vorstellen'),body:pitch,links:pages('founders','founder_library')},
+      {label:t('Kurumsal bilgiler','Company information','Unternehmen'),body:scope,links:pages('about','stewardship','media')}
     ]};
     case 'grup-yapisi': return {title:company.legal_company_name,style:'map',choices:[
-      {label:t('Altyapı geliştirir','Builds infrastructure','Entwickelt Infrastruktur'),body:t('Aynı uygulamayı kullanan şirketlerin yetkilerini ayrı yönetebilmesi için corecore altyapısını geliştiriyoruz.','We are developing corecore so companies sharing an application can manage permissions independently.','Mit corecore sollen Unternehmen ihre Rechte in einer gemeinsam genutzten Anwendung eigenständig verwalten können.'),links:[core,page('impressum')]},
-      {label:t('Kimlik hizmeti geliştirir','Builds an identity service','Entwickelt einen Identitätsdienst'),body:t('Birden fazla uygulamada tek hesapla oturum açmak için idp pass hizmetini geliştiriyoruz.','We are developing idp pass so people can sign in to several applications with one account.','Wir entwickeln idp pass für die Anmeldung bei mehreren Anwendungen mit einem Konto.'),links:[identity,page('impressum')]},
-      {label:t('Bağımsız ekiplere yatırım yapar','Invests in independent teams','Investiert in unabhängige Teams'),body:t('Bağımsız girişimlere sağladığımız sermaye, kurucuların kendi ürün planlarını hayata geçirmelerine katkıda bulunur.','Our capital helps founders of independent ventures carry out their own product plans.','Mit unserem Kapital unterstützen wir unabhängige Gründungsteams bei der Umsetzung ihrer eigenen Produktpläne.'),links:pages('approach','impressum')}
+      {label:t('Sermaye','Capital','Kapital'),body:t('AtonotA teknoloji girişimlerine yatırım yapar.', 'AtonotA invests in technology ventures.', 'AtonotA investiert in Technologieunternehmen.'),links:pages('approach','investment_focus')},
+      {label:t('Girişimler','Ventures','Start-ups'),body:t('Girişimin teknolojisini ve geliştirme sürecini kurucu ekip anlatır.', 'Founders describe their technology and how they develop it.', 'Die Gründungsteams erläutern ihre Technologie und deren Entwicklung.'),links:pages('founders','founder_library')},
+      {label:t('Kamuyu bilgilendirme','Disclosure','Veröffentlichungen'),body:scope,links:pages('capital','impressum')}
     ]};
     case 'yonetim-ve-sorumluluk': return {style:'register',title:t('Sorumluluk alanları ve başvuru yolları','Responsibilities and contact points','Zuständigkeiten und Kontaktwege'),choices:[
       {label:t('Ürün hatası','Product defect','Produktfehler'),body:t('Ürün ekibi için beklenen ve görülen sonucu yazın. Açık kayıtlara özel bilgi eklemeyin.','Describe expected and actual behaviour for the product team. Keep private details out of public issues.','Beschreiben Sie dem Produktteam das erwartete und tatsächliche Verhalten. Veröffentlichen Sie keine privaten Angaben.'),links:pages('open_source','trust')},
@@ -66,10 +66,10 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       {label:founder,body:pitch,links:pages('founders')},
       {label:t('Yazışma','Correspondence','Schriftverkehr'),body:scope,links:[contact]}
     ]};
-    case 'ekip-ve-kariyer': return {style:'journal',title:t('Bir çalışma örneği seçin','Explore our work','Arbeitsbeispiel auswählen'),choices:[
-      {label:t('Araştırma','Research','Forschung'),body:texts.problem.text,links:pages('research','open_source','contact')},
-      {label:t('Tasarım','Design','Design'),body:texts.decision.text,links:pages('cases','open_source','contact')},
-      {label:t('Mühendislik','Engineering','Entwicklung'),body:texts.evidence.text,links:[repo('core'),page('open_source'),contact]}
+    case 'ekip-ve-kariyer': return {style:'journal',title:t('Çalışma alanlarını tanıyın','Explore the work','Arbeitsfelder erkunden'),choices:[
+      {label:t('Araştırma','Research','Forschung'),body:ctx.tr(ctx.records.pages.find((p:any)=>p.id==='research')).summary,links:pages('research')},
+      {label:investor,body:scope,links:pages('capital','contact')},
+      {label:founder,body:pitch,links:pages('founders')}
     ]};
     case 'ekosistem': return {style:'flow',title:order+' 1042',note:example,choices:[
       {label:sales,body:t('Satış ekibi, altı sandalyelik siparişin iki seferde teslimi için müşteriden onay bekliyor.','Sales is awaiting customer approval to deliver the six chairs in two shipments.','Der Vertrieb wartet auf die Zustimmung des Kunden, die sechs Stühle in zwei Teillieferungen zu liefern.'),links:[product('crm')]},
@@ -81,21 +81,21 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       {label:leave,body:t('İki kişi aynı gün izin istedi.','Two people requested the same day off.','Zwei Personen möchten am selben Tag frei nehmen.'),columns:[[team,t('Alternatif gün önerin.','Suggest another day.','Anderen Tag vorschlagen.')],[manager,t('Vardiyayı kontrol edin.','Check shift coverage.','Schichtplanung prüfen.')]],links:[product('core-hr'),product('workforce-management')]},
       {label:texts.production.title,body:texts.production.lead,columns:[[sales,t('Oda listesini doğrulayın.','Confirm the room list.','Zimmerliste prüfen.')],[t('Atölye','Workshop','Werkstatt'),t('Kesim için ölçüleri bekleyin.','Wait for dimensions before cutting.','Vor dem Zuschnitt Maße abwarten.')]],links:[product('erp'),product('supply-chain')]}
     ]};
-    case 'vizyonumuz': return {style:'route',title:t('Bugünden hedefe','From today to our goal','Vom heutigen Stand zum Ziel'),choices:[
-      {label:t('Kimlik','Identity','Identität'),body:t('Çalışanların her uygulama için ayrı bir hesap açmak zorunda kalmaması için idp pass geliştiriliyor.','We are developing idp pass so employees can use a single account across applications.','Mit idp pass sollen Beschäftigte für mehrere Anwendungen dasselbe Konto nutzen können.'),links:[identity,link(t('idp pass kaynak kodu','idp pass source code','Quellcode von idp pass'),site.idpass.repoUrl)]},
-      {label:t('İş uygulamaları','Business apps','Geschäftsanwendungen'),body:t('corecore üzerinde planladığımız uygulamalarda muhasebe ekibinin faturayı onaylı sipariş bilgileriyle hazırlayabilmesini hedefliyoruz.','In the applications we plan to build on corecore, accounts teams would prepare invoices from confirmed order details.','In den geplanten Anwendungen auf Basis von corecore soll die Buchhaltung Rechnungen aus bestätigten Auftragsdaten erstellen können.'),links:[core,page('ecosystem')]},
-      {label:t('Sektörler','Industries','Branchen'),body:t('Klinikte randevu planlama ve atölyede üretim gibi farklı süreçleri inceleyerek sektörlere özgü ihtiyaçları belirliyoruz.','We examine processes such as clinic scheduling and workshop production to identify where industries need different tools.','Anhand von Abläufen wie der Terminplanung in Praxen und der Fertigung in Werkstätten untersuchen wir branchenspezifische Anforderungen.'),links:pages('cases','sectors')}
+    case 'vizyonumuz': return {style:'route',title:t('Bir işlemcinin yolculuğu','The journey of a processor','Der Weg eines Prozessors'),choices:[
+      {label:t('Tasarım','Design','Entwurf'),body:t('İşlemci hangi hesaplama yükünde fark yaratıyor?', 'For which workload does the processor make a difference?', 'Bei welcher Rechenlast macht der Prozessor einen Unterschied?'),links:pages('focus_ai')},
+      {label:t('Üretim','Production','Produktion'),body:t('Tasarım seri üretime taşındığında aynı hassasiyet korunabilir mi?', 'Can production preserve the precision of the prototype?', 'Bleibt die Präzision des Prototyps in der Serie erhalten?'),links:pages('focus_chips')},
+      {label:t('Enerji','Energy','Energie'),body:t('Veri merkezinin artan elektrik ihtiyacını şebeke karşılayabilir mi?', 'Can the grid meet growing demand from the data centre?', 'Kann das Netz den steigenden Bedarf des Rechenzentrums decken?'),links:pages('focus_centres','focus_power')}
     ]};
     case 'yatirim-yaklasimi': {
-      const internal=t('Kendi ürünlerimiz','Our products','Unsere Produkte');
-      const external=t('Bağımsız girişim','Independent startup','Unabhängiges Start-up');
+      const internal=t('Bugünkü durum','Current position','Ausgangslage');
+      const external=t('Sonraki adım','Next step','Nächster Schritt');
       return {style:'compare',title:t('Görüşmeye hazırlık','Prepare for a meeting','Gespräch vorbereiten'),choices:[
         {label:founder,
           body:t('Kurucunun müşteriden edindiği bilgi, ürünün hangi yönde gelişeceğine ışık tutar.','What founders learn from customers informs the direction of their product.','Die Erfahrungen der Kunden prägen die weitere Produktentwicklung.'),
-          columns:[[internal,t('Ürün önerisi için kullanım örneği hazırlayın.','Prepare a use case for your product suggestion.','Bereiten Sie ein Anwendungsbeispiel vor.')],[external,pitch]],links:[page('founders'),contact]},
+          columns:[[internal,t('Teknolojiyi nasıl sınadığınızı anlatın.','Explain how you tested the technology.','Beschreiben Sie Ihren technischen Nachweis.')],[external,pitch]],links:[page('founders'),contact]},
         {label:investor,
           body:t('Yatırım değerlendirmesinde ürünün bugünkü durumu ile sermayenin hangi amaçla kullanılacağı ayrı önem taşır.','Investment decisions depend on both the current state of the product and the intended use of capital.','Für eine Investition zählen der Stand des Produkts und der geplante Einsatz des Kapitals.'),
-          columns:[[internal,t('Ürün durumunu kontrol edin.','Check product status.','Produktstatus prüfen.')],[external,scope]],links:pages('product_status','capital','contact')},
+          columns:[[internal,t('Yayımlanmış bilgileri inceleyin.','Read the disclosed information.','Prüfen Sie die veröffentlichten Angaben.')],[external,scope]],links:pages('portfolio','capital','contact')},
         {label:partner,
           body:t('İş birliğinin kapsamını, tarafların üstleneceği sorumluluklar ve beklenen sonuç belirler.','The scope of a partnership depends on the intended outcome and the responsibilities of each party.','Die angestrebten Ergebnisse und die Aufgaben beider Seiten bestimmen den Umfang der Zusammenarbeit.'),
           columns:[[internal,integration],[external,t('Ortak çalışmanın kapsamını yazın.','Outline the collaboration.','Umfang der Zusammenarbeit beschreiben.')]],links:pages('partners','contact')}

@@ -1,0 +1,65 @@
+id: focus_ai
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Yapay zekâ işlemcileri"
+    summary: "Yapay zekâ modellerini çalıştıran yongalarda hız ile elektrik tüketimini birlikte ele alıyoruz."
+    texts:
+      thesis:
+        title: "Aynı enerjiyle kaç doğru sonuç alınabilir?"
+        lead: "İşlem başına enerji düşerse aynı elektrik bütçesiyle daha fazla sorgu yanıtlanabilir."
+        md: "Bellek ile işlemci arasındaki veri aktarımı bu kazancı azaltabilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Aynı model, doğruluk ve yanıt süresiyle yapılan testlerde sistemin toplam elektrik tüketimini karşılaştırın."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir çeviri hizmeti iki işlemciyi aynı metinlerle dener. Kalite eşiğini geçen çeviri başına enerjiyi ölçer."
+        md: |
+          - [Veri merkezi altyapıları](/~page/focus_centres)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=ai)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#ai)
+  en-GB:
+    status: published
+    title: "AI processors"
+    summary: "We consider both speed and electricity use in chips that run AI models."
+    texts:
+      thesis:
+        title: "How many accurate results can the same energy deliver?"
+        lead: "Lower energy per task could let a service handle more queries within its power budget."
+        md: "Moving data between memory and processor could erode that advantage."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Compare total system energy with the same model, accuracy and response time."
+      example:
+        title: "Illustrative scenario"
+        lead: "A translation service tests two chips on identical texts. It measures energy per translation meeting its quality threshold."
+        md: |
+          - [Data centre infrastructure](/~page/focus_centres)
+          - [Introduce your venture in this field](/~page/founders?focus=ai)
+          - [Back to investment focus](/~page/investment_focus#ai)
+  de-DE:
+    status: published
+    title: "KI-Prozessoren"
+    summary: "Bei Chips für KI-Modelle betrachten wir Geschwindigkeit und Stromverbrauch gemeinsam."
+    texts:
+      thesis:
+        title: "Wie viele richtige Ergebnisse liefert dieselbe Energiemenge?"
+        lead: "Sinkt der Energiebedarf je Aufgabe, könnte ein Dienst mit demselben Strombudget mehr Anfragen bearbeiten."
+        md: "Der Datentransfer zwischen Speicher und Prozessor könnte diesen Vorteil schmälern."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Vergleichen Sie den Energieverbrauch des Gesamtsystems bei gleichem Modell, gleicher Genauigkeit und Antwortzeit."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Übersetzungsdienst testet zwei Chips mit identischen Texten. Er misst die Energie je Übersetzung, die seine Qualitätsvorgaben erfüllt."
+        md: |
+          - [Rechenzentren](/~page/focus_centres)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=ai)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#ai)

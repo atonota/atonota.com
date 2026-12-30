@@ -1,0 +1,65 @@
+id: focus_robotics
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Endüstriyel robotik ve otomasyon"
+    summary: "Robotlu üretim hatlarında hız, duruş ve bakım sürelerini birlikte ele alıyoruz."
+    texts:
+      thesis:
+        title: "Deneme hattı ile sürekli üretim arasında ne değişiyor?"
+        lead: "Daha kısa işlem süresi vardiya başına sağlam parça sayısını artırabilir."
+        md: "Sık bakım veya ürün değişimi hız avantajını ortadan kaldırabilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Aynı parça için işlem süresini, duruş nedenlerini ve bakım saatlerini vardiya bazında gösterin."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir fabrika paketleme robotunu farklı kutu boylarıyla dener. Kutu değişimi sırasında geçen süreyi de ölçer."
+        md: |
+          - [Otonom ulaşım](/~page/focus_mobility)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=robotics)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#robotics)
+  en-GB:
+    status: published
+    title: "Industrial robotics and automation"
+    summary: "We consider speed, downtime and maintenance together on robotic production lines."
+    texts:
+      thesis:
+        title: "What changes between a pilot line and continuous production?"
+        lead: "A shorter cycle could increase the number of usable parts per shift."
+        md: "Frequent servicing or product changes could erase the speed advantage."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Report cycle time, causes of stoppages and maintenance hours by shift for the same part."
+      example:
+        title: "Illustrative scenario"
+        lead: "A factory tests a packing robot with different box sizes. It times the changeovers too."
+        md: |
+          - [Autonomous transport](/~page/focus_mobility)
+          - [Introduce your venture in this field](/~page/founders?focus=robotics)
+          - [Back to investment focus](/~page/investment_focus#robotics)
+  de-DE:
+    status: published
+    title: "Industrierobotik und Automatisierung"
+    summary: "Wir betrachten Geschwindigkeit, Stillstand und Wartung an Produktionslinien mit Robotern gemeinsam."
+    texts:
+      thesis:
+        title: "Was ändert sich zwischen Pilotbetrieb und Dauerbetrieb?"
+        lead: "Kürzere Taktzeiten könnten mehr einwandfreie Teile pro Schicht ermöglichen."
+        md: "Häufige Wartung oder Produktwechsel könnten den Zeitvorteil aufheben."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Zeigen Sie Taktzeit, Stillstandsgründe und Wartungsstunden je Schicht für dasselbe Teil."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Werk testet einen Verpackungsroboter mit verschiedenen Kartongrößen. Es misst auch die Umrüstzeit."
+        md: |
+          - [Autonomer Verkehr](/~page/focus_mobility)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=robotics)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#robotics)

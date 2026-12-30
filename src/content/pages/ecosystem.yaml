@@ -16,8 +16,8 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Ürünler birlikte nasıl çalışıyor?"
-    summary: "Geliştirdiğimiz iki ürünün görevleri birbirini tamamlıyor. {{idpass}} kimlik doğrulama, {{corecore}} ise şirkete özgü yetkilerin yönetimi için tasarlanıyor."
+    title: "Kimlik ve erişim yetkisi"
+    summary: "Bu kurgusal örnekte {{idpass}} kimliği doğrular. {{corecore}} kişinin seçtiği şirkette hangi işlemleri yapabileceğini kontrol eder."
     texts:
       example:
         title: "İki şirkette çalışan bir muhasebeci"
@@ -33,14 +33,14 @@ translations:
         text: "İkinci şirkette davet izni yoksa muhasebeci üye davet edemez. İlk şirketteki izin burada geçmez."
       boundary:
         title: "Şirket kayıtları nerede tutulur?"
-        md: "{{corecore}} mimarisinde her şirket için ayrı bir site ve veritabanı öngörüyoruz. Amaç, bir şirketin yedeğini diğer şirketlerin kayıtlarına başvurmadan alabilmek. [Veri ayrımı üzerine araştırmalarımız](/~page/research)."
+        md: "{{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Amaç, bir şirketin yedeğini diğer şirketlerin kayıtlarına başvurmadan alabilmek. [Veri ayrımı üzerine araştırma](/~page/research)."
       docs:
         title: "Teknik belgeler"
         md: "[{{idpass}} ile giriş]({{idpass_url}}) ve [{{corecore}} mimarisi]({{corecore_dev}}) hakkında bilgi alın. İş uygulamaları için [ürün durumunu](/~page/product_status) kontrol edin."
   en-GB:
     status: published
-    title: "How our products work together"
-    summary: "Our two products in development serve complementary purposes. We are designing {{idpass}} for identity verification and {{corecore}} for company-specific permissions."
+    title: "Identity and access rights"
+    summary: "In this fictional example, {{idpass}} verifies identity. {{corecore}} checks what a person can do at the selected company."
     texts:
       example:
         title: "An accountant working for two companies"
@@ -62,8 +62,8 @@ translations:
         md: "Read about [signing in with {{idpass}}]({{idpass_url}}) and [{{corecore}} architecture]({{corecore_dev}}). Check [product status](/~page/product_status) for business applications."
   de-DE:
     status: published
-    title: "So arbeiten die Produkte zusammen"
-    summary: "Unsere beiden Produkte in Entwicklung ergänzen sich. Wir entwickeln {{idpass}} für die Identitätsprüfung und {{corecore}} für unternehmensbezogene Rechte."
+    title: "Identität und Zugriffsrechte"
+    summary: "In diesem fiktiven Beispiel bestätigt {{idpass}} die Identität. {{corecore}} prüft die Berechtigungen im ausgewählten Unternehmen."
     texts:
       example:
         title: "Eine Buchhalterin betreut zwei Unternehmen"

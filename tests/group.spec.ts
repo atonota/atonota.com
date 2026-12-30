@@ -5,8 +5,8 @@ import { LOCALE_CODES } from '../src/lib/registry.mjs';
 for (const locale of LOCALE_CODES) {
   test('the group is discoverable on the home page in '+locale, async ({page})=>{
     await open(page,pathOf('pages','home',locale));
-    await expect(page.locator('.holding-overview')).toBeVisible();
-    for(const id of ['group','ecosystem','sectors','founders','media','work']){
+    await expect(page.locator('#focus-map')).toBeVisible();
+    for(const id of ['about','approach','investment_focus','founders','portfolio','contact']){
       const href='/'+pathOf('pages',id,locale);
       await expect(page.locator('main a[href="'+href+'"]').filter({visible:true}).first()).toBeVisible();
     }

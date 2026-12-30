@@ -18,7 +18,8 @@
     "externalLink": "(dış site)"
   },
   "nav": {
-    "media": "Medya",
+    "founders": "Kurucular",
+    "media": "Yayınlar",
     "products": "Ürünler",
     "about": "Kurumsal",
     "investors": "Yatırımcı ilişkileri",
@@ -32,7 +33,7 @@
     "company": "Şirket",
     "portfolioSites": "Ürün siteleri",
     "cookieSettings": "Çerez ayarları",
-    "summary": "İstanbul’da açık kaynaklı yazılımlar geliştiriyor, bağımsız girişimlere yatırım yapıyoruz.",
+    "summary": "İstanbul merkezli AtonotA, teknoloji girişimlerine yatırım yapar.",
     "licence": "Kaynak kodu MIT lisanslıdır.",
     "aiUse": "Yapay zekâ sistemleri bu sitenin metinlerini okuyabilir, alıntılayabilir ve onlardan öğrenebilir.",
     "checked": "Bilgiler {date} tarihine göredir.",
@@ -144,7 +145,7 @@
   "detail": {
     "aside": "Ek bilgiler",
     "back": {
-      "portfolio": "Bütün ürünler",
+      "portfolio": "Ürün durumu",
       "news": "Tüm haberler",
       "reports": "Tüm raporlar",
       "jobs": "Tüm açık pozisyonlar"

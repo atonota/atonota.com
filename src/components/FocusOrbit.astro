@@ -1,0 +1,108 @@
+---
+interface Props {
+  ctx: any;
+  groups: string[][];
+  copy: any;
+  area: (id: string) => any;
+  target: (id: string) => string;
+}
+const {ctx, groups, copy, area, target} = Astro.props;
+const hint = ctx.locale === 'tr-TR' ? 'Alanları görmek için bir eksen numarası seçin.'
+  : ctx.locale === 'de-DE' ? 'Wählen Sie eine Zahl für die zugehörigen Bereiche.'
+  : 'Choose a theme number to see its areas.';
+const branches = groups.map((group,i) => {
+  const angle = 360 * i / groups.length;
+  const theta = angle * Math.PI / 180;
+  const points = group.map((id,j) => {
+    const t = (j - (group.length-1)/2) * Math.PI/10;
+    return { id, x: 222 * Math.sin(t), y: -222 * Math.cos(t) };
+  });
+  return {angle, theta, points};
+});
+---
+<figure data-focus-orbit>
+  <div class="orbit">
+    <svg viewBox="-250 -250 500 500" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle r="244" stroke-dasharray="1 6" />
+      <circle r="152" opacity=".3" />
+      <circle r="96" fill="var(--c-surface)" />
+      {branches.map(({angle,points}) => <g data-ray transform={`rotate(${angle})`}>
+        <path d="M0 -96V-152" stroke-width="2" />
+        {points.map(({x,y}) => <g>
+          <path d={`M0 -152 Q0 -193 ${x} ${y}`} stroke-width="2"/>
+          <circle cx={x} cy={y} r="8" fill="currentColor"/>
+        </g>)}
+        <circle cy="-152" r="13" fill="currentColor"/>
+      </g>)}
+    </svg>
+    <strong aria-hidden="true">{ctx.number(groups.flat().length)}</strong>
+    {branches.map(({theta,points},i) => <button type="button" hidden aria-pressed="false"
+      aria-controls={'focus-theme-'+i} data-count={ctx.number(points.length)}
+      style={`left:${50+30.4*Math.sin(theta)}%;top:${50-30.4*Math.cos(theta)}%`}>
+      {ctx.number(i+1)}<span class="sr-only"> {copy.axes[i]}</span>
+    </button>)}
+  </div>
+  <figcaption hidden aria-live="polite" aria-atomic="true">
+    <div>{hint}</div>
+    {groups.map((group,i) => <div inert id={'focus-theme-'+i}>
+      <h3>{copy.axes[i]}</h3>
+      {group.map(id => <p><a href={target(id)}>{area(id).title}</a></p>)}
+    </div>)}
+  </figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-focus-orbit]').forEach(figure => {
+    const caption = figure.querySelector('figcaption')!;
+    const total = figure.querySelector('strong')!;
+    const count = total.textContent;
+    const buttons = figure.querySelectorAll('button');
+    const rays = figure.querySelectorAll('[data-ray]');
+    const panels = caption.querySelectorAll('div');
+    function select(index: number) {
+      total.textContent = buttons[index]?.dataset.count ?? count;
+      panels.forEach((panel,i) => panel.inert = i !== index + 1);
+      buttons.forEach((button,i) => {
+        button.setAttribute('aria-pressed',String(i===index));
+        rays[i].classList.toggle('dim',index!==-1 && index!==i);
+      });
+    }
+    caption.hidden = false;
+    buttons.forEach((button,i) => {
+      button.hidden = false;
+      button.addEventListener('click',() => select(button.getAttribute('aria-pressed')==='true' ? -1 : i));
+      button.addEventListener('keydown',event => { if (event.key==='Escape') select(-1); });
+    });
+  });
+</script>
+<style>
+  figure { margin: var(--sp-5) 0 0; text-align: center; }
+  .orbit { position: relative; margin-inline: auto; max-width: calc(var(--hero-peak)*1.4); color: var(--c-primary-ink); container-type: inline-size; }
+  svg { display: block; width: 100%; }
+  strong { position: absolute; inset: 0; display: grid; place-items: center; font-size: min(var(--fs-hero),20cqi); }
+  [data-ray] { transition: opacity var(--dur) var(--ease); }
+  .dim { opacity: .25; }
+  button:not([hidden]) {
+    position: absolute;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: var(--hit);
+    height: var(--hit);
+    padding: 0;
+    background: var(--c-surface);
+    border: var(--line-w) solid var(--c-primary-ink);
+    border-radius: var(--r-pill);
+    color: var(--c-primary-ink);
+    cursor: pointer;
+    font-weight: var(--fw-medium);
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+  button:hover { background-color: var(--c-primary-soft); }
+  button:active { background-color: var(--c-lab-press); }
+  button[aria-pressed="true"] { --c-focus: var(--c-surface); background-color: var(--c-primary-ink); color: var(--c-surface); font-weight: var(--fw-strong); }
+  figcaption:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr); margin-top: var(--sp-4); }
+  figcaption > div { grid-area: 1/1; }
+  [inert] { visibility: hidden; }
+  a { display: grid; place-items: center; min-height: var(--hit); color: var(--c-primary-ink); }
+  @media (prefers-reduced-motion: reduce) { [data-ray], button:not([hidden]) { transition: none; } }
+</style>

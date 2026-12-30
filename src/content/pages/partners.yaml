@@ -5,79 +5,82 @@ sections:
   - id: topics
     type: cards
     items:
-      - { id: integration, target: "/~page/portfolio" }
-      - { id: source, target: "/~page/open_source" }
-      - { id: invest, target: "/~page/approach" }
+      - id: integration
+        target: /~page/ecosystem
+      - id: source
+        target: /~page/open_source
+      - id: invest
+        target: /~page/approach
   - id: intro
     type: statement
     band: true
 translations:
   tr-TR:
     status: published
-    title: "İş ortakları"
-    summary: "Teknik iş birliklerinde başlangıç noktamız, {{corecore}} veya {{idpass}} ile başka bir uygulamanın birlikte karşılayabileceği somut bir ihtiyaçtır."
+    title: İş ortakları
+    summary: Araştırma, tedarik ve teknik iş birliği önerilerinizi iletebilirsiniz. Bir tedarik ilişkisi, yatırım anlamına gelmez.
     texts:
       topics:
-        title: "İş birliği alanları"
+        title: İş birliği alanları
       integration:
-        title: "Ürün bağlantıları"
-        text: "Uygulamanızda şirket hesaplarını veya ortak girişi nasıl kullanabileceğinizi inceleyin."
-        cta: "Ürünleri karşılaştırın"
+        title: Ürün bağlantıları
+        text: Uygulamanızda şirket hesaplarını veya ortak girişi nasıl kullanabileceğinizi inceleyin.
+        cta: Ürünleri karşılaştırın
       source:
-        title: "Açık kaynak"
-        text: "Kod değişikliği önermek istiyorsanız ilgili projenin deposundan başlayın."
-        cta: "Kod depolarını bulun"
+        title: Açık kaynak
+        text: Kod değişikliği önermek istiyorsanız ilgili projenin deposundan başlayın.
+        cta: Kod depolarını bulun
       invest:
-        title: "Yatırım"
-        text: "Girişiminiz için yatırım arıyorsanız ilk mesajınıza hangi bilgileri ekleyebileceğinizi öğrenin."
-        cta: "Yatırım yaklaşımımızı okuyun"
+        title: Yatırım
+        text: Girişiminiz için yatırım arıyorsanız ilk mesajınıza hangi bilgileri ekleyebileceğinizi öğrenin.
+        cta: Yatırım yaklaşımımızı okuyun
       intro:
-        title: "Birlikte ne geliştirebiliriz?"
-        lead: "Önerinizi “İş birliği” konusuyla {{email}} adresine gönderin."
-        md: "Ekibinizi tanıtın. Ortak bir kullanıcının hangi işi tamamlamasını istediğinizi anlatın. Örneğin bir şirket çalışanı mevcut hesabıyla uygulamanıza giriş yapmak isteyebilir. Varsa herkese açık teknik belgelerinizi ekleyin."
+        title: İş birliği öneriniz
+        lead: Önerinizi “İş birliği” konusuyla {{email}} adresine gönderin.
+        md: Ekibinizi ve önerinizi tanıtın. Her tarafın görevini ve beklediğiniz sonucu belirtin. Yalnızca herkese açık belgeleri paylaşın.
   en-GB:
     status: published
-    title: "Partnerships"
-    summary: "A technical partnership starts with a specific need that another application could address together with {{corecore}} or {{idpass}}."
+    title: Partnerships
+    summary: We welcome proposals for research, supply and technical collaboration. A supplier relationship implies no investment.
     texts:
       topics:
-        title: "Ways to work together"
+        title: Ways to work together
       integration:
-        title: "Product integrations"
-        text: "Explore company accounts and shared sign-in for your application."
-        cta: "Compare products"
+        title: Product integrations
+        text: Explore company accounts and shared sign-in for your application.
+        cta: Compare products
       source:
-        title: "Open source"
-        text: "To suggest a code change, start with the relevant project repository."
-        cta: "Find the repositories"
+        title: Open source
+        text: To suggest a code change, start with the relevant project repository.
+        cta: Find the repositories
       invest:
-        title: "Investment"
-        text: "If you are looking for investment, see what to include in a first message."
-        cta: "Read our investment approach"
+        title: Investment
+        text: If you are looking for investment, see what to include in a first message.
+        cta: Read our investment approach
       intro:
-        title: "What could we build together?"
-        lead: "Email {{email}} with “Partnership” in the subject line."
-        md: "Introduce your team and describe what a shared user should be able to do. For example, an employee might want to sign in with an existing account. Include links to public technical documentation if available."
+        title: Your proposal
+        lead: Email {{email}} with “Partnership” in the subject line.
+        md: Introduce your team and proposal. Describe each party’s role and the expected outcome. Share only public documents.
   de-DE:
     status: published
-    title: "Partnerschaften"
-    summary: "Ausgangspunkt einer technischen Partnerschaft ist eine konkrete Aufgabe, die eine Anwendung gemeinsam mit {{corecore}} oder {{idpass}} erfüllen könnte."
+    title: Partnerschaften
+    summary: Sie können uns Vorschläge für Forschung, Lieferungen und technische Zusammenarbeit senden. Eine Lieferbeziehung lässt keinen Rückschluss auf eine Investition zu.
     texts:
       topics:
-        title: "Formen der Zusammenarbeit"
+        title: Formen der Zusammenarbeit
       integration:
-        title: "Produktanbindung"
-        text: "Erkunden Sie Firmenkonten und die gemeinsame Anmeldung für Ihre Anwendung."
-        cta: "Produkte vergleichen"
+        title: Produktanbindung
+        text: Erkunden Sie Firmenkonten und die gemeinsame Anmeldung für Ihre Anwendung.
+        cta: Produkte vergleichen
       source:
-        title: "Open Source"
-        text: "Für einen Vorschlag zum Code beginnen Sie im jeweiligen Projektverzeichnis."
-        cta: "Quellcode finden"
+        title: Open Source
+        text: Für einen Vorschlag zum Code beginnen Sie im jeweiligen Projektverzeichnis.
+        cta: Quellcode finden
       invest:
-        title: "Investitionen"
-        text: "Sie suchen eine Investition? Hier erfahren Sie, was in der ersten Nachricht hilfreich ist."
-        cta: "Investitionsansatz lesen"
+        title: Investitionen
+        text: Sie suchen eine Investition? Hier erfahren Sie, was in der ersten Nachricht hilfreich ist.
+        cta: Investitionsansatz lesen
       intro:
-        title: "Was können wir gemeinsam entwickeln?"
-        lead: "Schreiben Sie an {{email}} mit dem Betreff „Partnerschaft“."
-        md: "Stellen Sie Ihr Team kurz vor. Was möchten gemeinsame Nutzer erreichen? Eine Mitarbeiterin könnte sich etwa mit ihrem bestehenden Konto in Ihrer Anwendung anmelden. Verlinken Sie gegebenenfalls Ihre öffentliche technische Dokumentation."
+        title: Ihr Vorschlag
+        lead: Schreiben Sie an {{email}} mit dem Betreff „Partnerschaft“.
+        md: Stellen Sie Ihr Team und Ihr Vorhaben vor. Beschreiben Sie die Aufgaben der Beteiligten und das erwartete Ergebnis. Teilen Sie nur öffentliche Unterlagen.

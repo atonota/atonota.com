@@ -4,8 +4,8 @@ owner: company
 translations:
   tr-TR:
     status: published
-    title: "Sektörler"
-    summary: "Bir çizim değişikliğinden klinik takvimine kadar sekiz sektörde kararların nasıl alındığını kurgusal örneklerle ele alıyoruz. Beş sektöre özel ürün planımız var."
+    title: "Uygulama sektörleri"
+    summary: "Sekiz sektörden kurgusal örnekler, çizim değişikliklerinden klinik randevularına kadar farklı iş akışlarını gösterir. Beş sektöre özel ürün planlarını da inceleyebilirsiniz."
     texts:
       content:
         guides: "Sektörlere göre iş akışları"
@@ -14,8 +14,8 @@ translations:
         status: "Tüm ürünlerin durumunu görün"
   en-GB:
     status: published
-    title: "Industries"
-    summary: "From revised drawings to clinic schedules, fictional examples illustrate decisions in eight sectors. Our plans include software tailored to five industries."
+    title: "Industry applications"
+    summary: "From revised drawings to clinic schedules, fictional examples illustrate decisions in eight sectors. Explore product plans specific to five industries."
     texts:
       content:
         guides: "Workflows by industry"
@@ -24,8 +24,8 @@ translations:
         status: "Check all product stages"
   de-DE:
     status: published
-    title: "Branchen"
-    summary: "Fiktive Beispiele aus acht Branchen zeigen, wie Entscheidungen vom Bauplan bis zur Praxisplanung entstehen. Für fünf Branchen planen wir eigene Anwendungen."
+    title: "Anwendungen nach Branche"
+    summary: "Fiktive Beispiele aus acht Branchen zeigen, wie Entscheidungen vom Bauplan bis zur Praxisplanung entstehen. Für fünf Branchen gibt es eigene Produktpläne."
     texts:
       content:
         guides: "Abläufe nach Branche"

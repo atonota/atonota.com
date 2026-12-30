@@ -13,19 +13,21 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Erken aşama ölçümleri"
-    summary: "İlk kullanımdan sonra kaç ekip geri dönüyor? Erken aşamada bu oranı yorumlayabilmek için ölçüm dönemini ve ekip sayısını birlikte görmek gerekir."
+    title: Erken aşama ölçümleri
+    summary: İlk kullanımdan sonra kaç ekip geri dönüyor? Erken aşamada bu oranı yorumlayabilmek için ölçüm dönemini ve ekip sayısını birlikte görmek gerekir.
     texts:
       method:
-        title: "Kullanımı tanımlayın"
+        title: Kullanımı tanımlayın
         md: |
           Ürünün değerini gösteren bir işlem seçin. Örneğin bir raporu paylaşmak bu işlem olabilir. Her ekibi haftada bir kez sayın. İkinci hafta aynı grubu izleyin.
       example:
-        title: "Örnek hesap"
-        md: |
+        title: Örnek hesap
+        md: |-
           İlk hafta kaydolan 20 ekipten 12’si rapor paylaştı. İlk paylaşım oranı 12 / 20 = %60. Bu 12 ekibin 6’sı ikinci hafta yeniden paylaşım yaptı. Tekrar kullanma oranı 6 / 12 = %50.
+
+          Kurgusal donanım örneği. Satış öncesinde bir ekip bir hafta boyunca on sensörü aynı sıcaklıkta denedi. Sekizi hedeflenen hata sınırında kaldı. Saha koşullarındaki sonuç henüz bilinmiyor.
       template:
-        title: "Haftalık ölçüm notu"
+        title: Haftalık ölçüm notu
         md: |
           [Dönem] içinde [sayı] ekip kaydoldu. [Sayı] ekip [işlem] yaptı. Bunların [sayı] kadarı sonraki hafta işlemi tekrarladı.
 
@@ -36,19 +38,21 @@ translations:
           [Girişim başvurusunu hazırlayın](/~page/founders)
   en-GB:
     status: published
-    title: "Early-stage metrics"
-    summary: "How many teams return after their first visit? In the early stages, the size of the group and the observation period give a return rate its meaning."
+    title: Early-stage metrics
+    summary: How many teams return after their first visit? In the early stages, the size of the group and the observation period give a return rate its meaning.
     texts:
       method:
-        title: "Define usage"
+        title: Define usage
         md: |
           Choose an action that delivers value, such as sharing a report. Count each team once per week. Follow the same group in week two.
       example:
-        title: "Worked example"
-        md: |
+        title: Worked example
+        md: |-
           Of 20 teams that registered in week one, 12 shared a report that week. The first share rate was 12 / 20 = 60%. Six of those 12 teams shared again in week two. Repeat usage was 6 / 12 = 50%.
+
+          Fictional hardware example. Before the first sale, a team tested ten sensors at a constant temperature for a week. Eight stayed within the target error range. Field performance remains unknown.
       template:
-        title: "Weekly note"
+        title: Weekly note
         md: |
           In [period], [count] teams registered. [Count] teams completed [action]. Of those, [count] repeated it the following week.
 
@@ -59,19 +63,21 @@ translations:
           [Prepare your application](/~page/founders)
   de-DE:
     status: published
-    title: "Kennzahlen für die Frühphase"
-    summary: "Wie viele Teams kehren nach der ersten Nutzung zurück? Gerade am Anfang sind die Gruppengröße und der Beobachtungszeitraum für die Einordnung entscheidend."
+    title: Kennzahlen für die Frühphase
+    summary: Wie viele Teams kehren nach der ersten Nutzung zurück? Gerade am Anfang sind die Gruppengröße und der Beobachtungszeitraum für die Einordnung entscheidend.
     texts:
       method:
-        title: "Nutzung definieren"
+        title: Nutzung definieren
         md: |
           Wählen Sie eine nützliche Handlung wie das Teilen eines Berichts. Zählen Sie jedes Team pro Woche einmal. Beobachten Sie in Woche zwei dieselbe Gruppe.
       example:
-        title: "Rechenbeispiel"
-        md: |
+        title: Rechenbeispiel
+        md: |-
           In Woche eins registrierten sich 20 Teams. Davon teilten 12 einen Bericht. Die erste Quote beträgt 12 / 20 = 60 %. Sechs dieser zwölf Teams teilten in Woche zwei erneut einen Bericht. Die Quote für wiederholte Nutzung beträgt 6 / 12 = 50 %.
+
+          Fiktives Hardwarebeispiel. Vor dem ersten Verkauf testete ein Team zehn Sensoren eine Woche bei konstanter Temperatur. Acht blieben innerhalb der Fehlertoleranz. Ergebnisse aus dem Feld fehlen noch.
       template:
-        title: "Wochennotiz"
+        title: Wochennotiz
         md: |
           Im Zeitraum [Zeitraum] registrierten sich [Anzahl] Teams. [Anzahl] Teams führten [Handlung] aus. Davon wiederholten [Anzahl] die Handlung in der Folgewoche.
 

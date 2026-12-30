@@ -1,0 +1,65 @@
+id: focus_biotech
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Biyoteknoloji ve ilaç"
+    summary: "Biyoteknoloji ve ilaç araştırmalarında yayımlanmış bulguların hangi aşamada doğrulandığını inceliyoruz."
+    texts:
+      thesis:
+        title: "Bilimsel bulguyu hangi bağımsız inceleme destekliyor?"
+        lead: "Tekrarlanabilen bir bulgu sonraki araştırma aşamasına kaynak ayırma kararını destekleyebilir."
+        md: "Bir çalışma farklı koşullarda aynı sonucu vermeyebilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Yayının tarihini, araştırma aşamasını ve bağımsız incelemenin kapsamını belirtin."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir ekip iki yayının aynı soruyu inceleyip incelemediğini araştırır. Ölçüm yöntemlerindeki farkları ayrı bir tabloda gösterir."
+        md: |
+          - [Kurumsal yazılımlar](/~page/focus_software)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=biotech)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#biotech)
+  en-GB:
+    status: published
+    title: "Biotechnology and pharmaceuticals"
+    summary: "We examine the validation stage of published findings in biotechnology and pharmaceutical research."
+    texts:
+      thesis:
+        title: "What independent review supports the finding?"
+        lead: "A reproducible finding could support allocating resources to the next research stage."
+        md: "A study may yield different results under other conditions."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Give the publication date, research stage and scope of independent review."
+      example:
+        title: "Illustrative scenario"
+        lead: "A team checks whether two papers address the same question. It lists differences in measurement methods separately."
+        md: |
+          - [Enterprise software](/~page/focus_software)
+          - [Introduce your venture in this field](/~page/founders?focus=biotech)
+          - [Back to investment focus](/~page/investment_focus#biotech)
+  de-DE:
+    status: published
+    title: "Biotechnologie und Arzneimittel"
+    summary: "In der Biotechnologie und Arzneimittelforschung betrachten wir den Prüfstand veröffentlichter Ergebnisse."
+    texts:
+      thesis:
+        title: "Welche unabhängige Prüfung stützt den Befund?"
+        lead: "Ein wiederholbarer Befund könnte die Finanzierung der nächsten Forschungsphase begründen."
+        md: "Unter anderen Bedingungen könnte eine Studie abweichende Ergebnisse liefern."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Nennen Sie Veröffentlichungsdatum, Forschungsphase und Umfang der unabhängigen Prüfung."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Team prüft, ob zwei Veröffentlichungen dieselbe Frage behandeln. Es hält Unterschiede der Messmethoden gesondert fest."
+        md: |
+          - [Unternehmenssoftware](/~page/focus_software)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=biotech)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#biotech)

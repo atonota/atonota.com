@@ -4,91 +4,39 @@ owner: company
 sections:
   - id: company
     type: statement
-  - id: activities
-    type: cards
-    band: true
-    items:
-      - { id: products, target: "/~page/ecosystem", icon: code }
-      - { id: research, target: "/~page/research", icon: key }
-      - { id: investments, target: "/~page/approach", icon: growth }
-  - id: names
+  - id: relationships
     type: statement
 translations:
   tr-TR:
     status: published
-    title: "Grup yapısı"
-    summary: "{{holding}} bünyesinde araştırma ve ürün geliştirme ekipleri ortak bir yazılım altyapısı üzerinde çalışır. Bağımsız girişimlerde ise grubun rolü yatırımcılıktır."
+    title: Grup yapısı
+    summary: "{{company}} teknoloji girişimlerine yatırım yapar. Şirketin merkezi İstanbul’dadır."
     texts:
       company:
-        title: "Şirket ve ürünleri"
-        lead: "{{company}} bünyesindeki ekipler, farklı uygulamaların aynı giriş ve yetki kontrollerini kullanabilmesi için yazılım geliştiriyor."
-        md: "{{corecore}} ve {{idpass}} bu çalışmalar kapsamında geliştirdiğimiz iki üründür. Ticaret unvanımız ve adresimiz [şirket künyesinde](/~page/impressum) yer alıyor."
-      activities:
-        title: "Faaliyet alanlarımız"
-      products:
-        title: "Ürün geliştirme"
-        text: "Birden fazla şirkette çalışanların tek hesap kullanabilmesini, her şirketin de yetkileri ayrı belirleyebilmesini hedefliyoruz."
-        cta: "Ürünlerin ilişkisini inceleyin"
-      research:
-        title: "Araştırma ve geliştirme"
-        text: "Bir siparişte hangi bilgilerin atölyeye, hangilerinin muhasebeye ulaşması gerektiğini araştırıyoruz."
-        cta: "Araştırma örneğini okuyun"
-      investments:
-        title: "Bağımsız girişimler"
-        text: "Kurucuların kendi ürünlerini geliştirebilmesi için sermaye sağlıyoruz. Yatırım görüşmelerinde ekibin bu sermayeyle hangi adımı atacağını ele alıyoruz."
-        cta: "Yatırım yaklaşımımızı okuyun"
-      names:
-        title: "Ürün portföyünün kapsamı"
-        md: "[Ürün planımızdaki](/~page/product_vision) 73 başlık kendi yazılım çalışmalarımızı kapsıyor. Bu başlıklara planlama aşamasındaki uygulamalar da dâhil. Bağımsız girişimlere yaptığımız yatırımların ayrıntılarını burada yayımlamıyoruz."
+        title: Şirket ve yatırımlar
+        md: "[Künyede](/~page/impressum) şirketin ticaret unvanı ve kayıtlı adresi yer alır. Yatırımlara ilişkin kamuya açık bilgileri [portföyde](/~page/portfolio) bulabilirsiniz."
+      relationships:
+        title: Ürün adları
+        md: "{{corecore}} ve {{idpass}} teknik örneklerde geçen ürün adlarıdır. [Ürünler arasındaki bağlantı](/~page/ecosystem) bir ortaklık ilişkisi göstermez."
   en-GB:
     status: published
-    title: "Group structure"
-    summary: "Research and product teams at {{holding}} work on a shared software platform. In independent ventures, the group participates as an investor."
+    title: Group structure
+    summary: "{{company}} is based in Istanbul and invests in technology start-ups."
     texts:
       company:
-        title: "The company and its products"
-        lead: "Teams at {{company}} develop software so that different applications can share sign-in and permission checks."
-        md: "{{corecore}} and {{idpass}} are two products we are developing as part of this work. Our [legal notice](/~page/impressum) lists our registered name and address."
-      activities:
-        title: "Our activities"
-      products:
-        title: "Product development"
-        text: "Our aim is for people working across companies to use one account while each company sets its own permissions."
-        cta: "See how the products work together"
-      research:
-        title: "Research and development"
-        text: "We explore which parts of an order a workshop needs and which should reach accounting."
-        cta: "Explore our research"
-      investments:
-        title: "Independent ventures"
-        text: "We provide capital for founders to develop their own products. We discuss with each team what that funding would allow them to do next."
-        cta: "Read our investment approach"
-      names:
-        title: "Scope of the product portfolio"
-        md: "The 73 areas in our [product vision](/~page/product_vision) cover our own software, including applications at the planning stage. We do not publish details of investments in independent start-ups here."
+        title: Company and investments
+        md: The [legal notice](/~page/impressum) gives the registered company name and address. The [portfolio](/~page/portfolio) lists information we can disclose about investments.
+      relationships:
+        title: Product names
+        md: "{{corecore}} and {{idpass}} are product names used in technical examples. The [link between the products](/~page/ecosystem) describes how they interact and implies no ownership relationship."
   de-DE:
     status: published
-    title: "Gruppenstruktur"
-    summary: "Bei {{holding}} arbeiten Forschung und Produktentwicklung an einer gemeinsamen Softwarebasis. Bei unabhängigen Start-ups tritt die Gruppe als Investor auf."
+    title: Gruppenstruktur
+    summary: "{{company}} hat seinen Sitz in Istanbul und investiert in Technologie-Start-ups."
     texts:
       company:
-        title: "Das Unternehmen und seine Produkte"
-        lead: "Die Teams von {{company}} entwickeln Software, damit mehrere Anwendungen dieselben Prüfungen für Anmeldung und Berechtigungen nutzen können."
-        md: "Zu diesen Entwicklungsprojekten gehören unsere Produkte {{corecore}} und {{idpass}}. Firmenname und Anschrift stehen im [Impressum](/~page/impressum)."
-      activities:
-        title: "Unsere Tätigkeitsfelder"
-      products:
-        title: "Produktentwicklung"
-        text: "Wer für mehrere Unternehmen arbeitet, soll ein einziges Konto nutzen können. Jedes Unternehmen soll die Rechte selbst vergeben."
-        cta: "Zusammenspiel der Produkte ansehen"
-      research:
-        title: "Forschung und Entwicklung"
-        text: "Welche Auftragsdaten braucht die Werkstatt und welche die Buchhaltung? Dieser Frage gehen wir nach."
-        cta: "Forschungsbeispiel lesen"
-      investments:
-        title: "Unabhängige Unternehmen"
-        text: "Wir stellen Gründungsteams Kapital für eigene Produkte zur Verfügung. Mit den Teams besprechen wir, welchen Schritt die Finanzierung ermöglichen würde."
-        cta: "Investitionsansatz lesen"
-      names:
-        title: "Umfang des Produktportfolios"
-        md: "Die 73 Bereiche unserer [Produktvision](/~page/product_vision) betreffen unsere eigene Software. Dazu zählen auch Anwendungen in Planung. Einzelheiten zu Investitionen in unabhängige Start-ups veröffentlichen wir hier nicht."
+        title: Unternehmen und Investitionen
+        md: Das [Impressum](/~page/impressum) enthält die eingetragene Firma und Anschrift. Im [Portfolio](/~page/portfolio) finden Sie Angaben, die wir zu Investitionen veröffentlichen dürfen.
+      relationships:
+        title: Produktnamen
+        md: "{{corecore}} und {{idpass}} sind Produktnamen aus den technischen Beispielen. Das [Zusammenspiel der Produkte](/~page/ecosystem) lässt keine Rückschlüsse auf Beteiligungen zu."

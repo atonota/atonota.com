@@ -46,7 +46,7 @@ export function plainText(html = '') {
 export function pageType(id) {
   if (['about', 'leadership'].includes(id)) return 'AboutPage';
   if (id === 'contact') return 'ContactPage';
-  if (['portfolio', 'news', 'careers', 'reports', 'presentations'].includes(id)) return 'CollectionPage';
+  if (['investment_focus', 'product_vision', 'product_status', 'portfolio', 'news', 'careers', 'reports', 'presentations'].includes(id)) return 'CollectionPage';
   return 'WebPage';
 }
 
@@ -136,7 +136,6 @@ export function jsonLdGraph(p) {
           operatingSystem: 'Web',
           license: m.license ? LICENCE_URLS[m.license] ?? m.license : undefined,
           sameAs: m.codeRepository ? [m.codeRepository] : undefined,
-          publisher: orgId,
         }),
       );
     } else if (m.type === 'Service') {

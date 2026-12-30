@@ -1,0 +1,65 @@
+id: focus_centres
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Veri merkezi altyapıları"
+    summary: "Veri merkezlerinde işlemcilerin elektrik ve soğutma ihtiyacını kurulu kapasiteyle birlikte değerlendiriyoruz."
+    texts:
+      thesis:
+        title: "Kabine daha çok işlemci eklenirse soğutma ihtiyacı nasıl değişir?"
+        lead: "Mevcut salonda daha fazla iş yapılabilirse yeni bina yatırımı ertelenebilir."
+        md: "Elektrik bağlantısı yeterli olsa bile soğutma sistemi ek ısıyı uzaklaştıramayabilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Aynı dönemde çalışan kabin sayısını, işlem yükünü ve soğutma için harcanan elektriği gösterin."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir işletme tek sıra kabinde sıvı soğutmayı dener. Benzer dış sıcaklıklarda tamamlanan iş başına elektrik tüketimini karşılaştırır."
+        md: |
+          - [Bulut bilişim](/~page/focus_cloud)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=centres)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#centres)
+  en-GB:
+    status: published
+    title: "Data centre infrastructure"
+    summary: "We examine how processor power and cooling needs fit the installed capacity of a data centre."
+    texts:
+      thesis:
+        title: "How does adding processors to a rack affect cooling demand?"
+        lead: "Handling more work in an existing hall could defer investment in a new building."
+        md: "Even with sufficient grid capacity, cooling equipment may struggle to remove the extra heat."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Show active racks, computing load and cooling electricity use for the same period."
+      example:
+        title: "Illustrative scenario"
+        lead: "An operator trials liquid cooling in one row. It compares electricity per completed task at similar outdoor temperatures."
+        md: |
+          - [Cloud computing](/~page/focus_cloud)
+          - [Introduce your venture in this field](/~page/founders?focus=centres)
+          - [Back to investment focus](/~page/investment_focus#centres)
+  de-DE:
+    status: published
+    title: "Rechenzentren"
+    summary: "Wir setzen Strombedarf und Kühlung der Prozessoren in Bezug zur vorhandenen Kapazität eines Rechenzentrums."
+    texts:
+      thesis:
+        title: "Wie verändert sich der Kühlbedarf bei mehr Prozessoren pro Serverschrank?"
+        lead: "Mehr Rechenleistung im bestehenden Raum könnte einen Neubau hinauszögern."
+        md: "Auch bei ausreichendem Stromanschluss könnte die Kühlung die zusätzliche Wärme nicht abführen."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Zeigen Sie aktive Serverschränke, Rechenlast und Kühlstromverbrauch für denselben Zeitraum."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Betreiber testet Flüssigkühlung in einer Reihe. Er vergleicht den Stromverbrauch je Aufgabe bei ähnlichen Außentemperaturen."
+        md: |
+          - [Cloud-Computing](/~page/focus_cloud)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=centres)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#centres)

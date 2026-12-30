@@ -24,7 +24,7 @@ translations:
         md: "Öğleden sonra bakıma alınan odada üç randevu vardır. Klinik görevlisi iki hastaya aynı saatte başka bir oda ayırır. Üçüncü hastanın tercih ettiği yeni saati teyit ettikten sonra eski kaydı kapatır."
       review:
         title: "Ekibiniz için sorular"
-        md: "Oda takvimini kim değiştirebilir? Danışma ekibinin hangi bilgilere ihtiyacı var? Yanıt gelmeyen talepleri kim takip eder?\n\n**İlgili ürün planları**\n\n[Klinik yönetimi](/~products/product-clinic-management)\n\n[Çalışma planlaması](/~products/product-workforce-management)\n\n[Tüm sektörler](/~page/sectors)"
+        md: "Oda takvimini kim değiştirebilir? Danışma ekibinin hangi bilgilere ihtiyacı var? Yanıt gelmeyen talepleri kim takip eder?\n\n**İlgili ürün planları**\n\n[Klinik yönetimi](/~products/product-clinic-management)\n\n[Çalışma planlaması](/~products/product-workforce-management)\n\n[Tüm uygulama sektörleri](/~page/sectors)"
   en-GB:
     status: published
     title: "Healthcare"
@@ -39,7 +39,7 @@ translations:
         md: "Three appointments are booked in a room due for maintenance that afternoon. The coordinator moves two appointments to another room at the original times. The third patient confirms a new time before the coordinator releases the old slot."
       review:
         title: "Questions for your team"
-        md: "Who can change room bookings? What information does reception need? Who follows up on unanswered requests?\n\n**Related product plans**\n\n[Clinic management](/~products/product-clinic-management)\n\n[Workforce management](/~products/product-workforce-management)\n\n[All industries](/~page/sectors)"
+        md: "Who can change room bookings? What information does reception need? Who follows up on unanswered requests?\n\n**Related product plans**\n\n[Clinic management](/~products/product-clinic-management)\n\n[Workforce management](/~products/product-workforce-management)\n\n[All industry applications](/~page/sectors)"
   de-DE:
     status: published
     title: "Gesundheit"
@@ -54,4 +54,4 @@ translations:
         md: "Für den Nachmittag sind drei Termine in einem Raum vorgesehen, der gewartet wird. Die Praxis verlegt zwei Termine in einen anderen Raum. Beim dritten Termin gibt sie die bisherige Zeit erst nach Bestätigung des neuen Termins frei."
       review:
         title: "Fragen für Ihr Team"
-        md: "Wer darf Räume umbuchen? Welche Angaben braucht der Empfang? Wer fragt bei ausbleibender Antwort nach?\n\n**Passende Produktpläne**\n\n[Praxisverwaltung](/~products/product-clinic-management)\n\n[Personaleinsatzplanung](/~products/product-workforce-management)\n\n[Alle Branchen](/~page/sectors)"
+        md: "Wer darf Räume umbuchen? Welche Angaben braucht der Empfang? Wer fragt bei ausbleibender Antwort nach?\n\n**Passende Produktpläne**\n\n[Praxisverwaltung](/~products/product-clinic-management)\n\n[Personaleinsatzplanung](/~products/product-workforce-management)\n\n[Anwendungen nach Branche](/~page/sectors)"

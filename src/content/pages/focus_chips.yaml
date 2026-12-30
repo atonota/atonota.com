@@ -1,0 +1,65 @@
+id: focus_chips
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Yarı iletken üretim teknolojileri"
+    summary: "Yonga üretiminde yeni bir yöntemin farklı üretim partilerinde nasıl sonuç verdiğine bakıyoruz."
+    texts:
+      thesis:
+        title: "Laboratuvardaki sonuç seri üretimde tekrarlanabilir mi?"
+        lead: "Kusursuz yonga oranındaki artış satılabilir parça başına maliyeti düşürebilir."
+        md: "Yeni kontrol adımlarının süresi uzarsa üretim hattının kapasitesi düşebilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Parti büyüklüğünü, kusur tanımını ve kabul edilen yonga oranını birlikte verin."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir ekip yeni bir yüzey ölçüm aracını üç deneme partisinde kullanır. Hatalı retleri ayrıca kaydeder."
+        md: |
+          - [Yapay zekâ işlemcileri](/~page/focus_ai)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=chips)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#chips)
+  en-GB:
+    status: published
+    title: "Semiconductor manufacturing"
+    summary: "We examine how a new chip manufacturing process performs across production batches."
+    texts:
+      thesis:
+        title: "Can a laboratory result be repeated at scale?"
+        lead: "A higher share of usable chips could lower the cost per saleable unit."
+        md: "Extra inspection time could reduce line capacity."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Report batch size, the definition of a defect and the proportion of chips accepted."
+      example:
+        title: "Illustrative scenario"
+        lead: "A team uses a new surface inspection tool on three trial batches. It records false rejections separately."
+        md: |
+          - [AI processors](/~page/focus_ai)
+          - [Introduce your venture in this field](/~page/founders?focus=chips)
+          - [Back to investment focus](/~page/investment_focus#chips)
+  de-DE:
+    status: published
+    title: "Halbleiterfertigung"
+    summary: "Wir betrachten, wie ein neues Verfahren zur Chipfertigung bei verschiedenen Produktionschargen abschneidet."
+    texts:
+      thesis:
+        title: "Lässt sich das Laborergebnis in der Serie wiederholen?"
+        lead: "Mehr fehlerfreie Chips könnten die Kosten je verkaufsfähigem Stück senken."
+        md: "Zusätzliche Prüfzeiten könnten den Durchsatz der Linie verringern."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Nennen Sie die Chargengröße, die Fehlerkriterien und den Anteil der freigegebenen Chips."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Team prüft drei Testchargen mit einem neuen Messgerät für Oberflächen. Es erfasst irrtümlich aussortierte Chips gesondert."
+        md: |
+          - [KI-Prozessoren](/~page/focus_ai)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=chips)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#chips)

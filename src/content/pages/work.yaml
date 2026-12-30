@@ -10,70 +10,70 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Ekip ve kariyer"
-    summary: "Ekibimiz kurumsal yazılımda kimlik yönetimi, veri ayrımı ve iş süreçleri üzerine çalışıyor. Şu anda yayımlanmış bir açık pozisyonumuz bulunmuyor."
+    title: Ekip ve kariyer
+    summary: "{{holding}} ekibinin odağında teknoloji girişimlerine yatırım var. Şu anda yayımlanmış bir açık pozisyonumuz bulunmuyor."
     texts:
       focus:
-        title: "Bir çalışmanın ardındaki kararlar"
-        text: "Bir projedeki sorumluluğunuzu en iyi, verdiğiniz kararlar ve sonuçları anlatır."
+        title: Bir çalışmanın ardındaki kararlar
+        text: Bir projedeki sorumluluğunuzu en iyi, verdiğiniz kararlar ve sonuçları anlatır.
       problem:
-        title: "Kimin işini kolaylaştırdınız?"
-        text: "Örneğin iki şirketin kayıtlarını tutan bir muhasebecinin şirketler arasında nasıl geçiş yaptığını anlatın."
+        title: Kimin işini kolaylaştırdınız?
+        text: Örneğin iki şirketin kayıtlarını tutan bir muhasebecinin şirketler arasında nasıl geçiş yaptığını anlatın.
       decision:
-        title: "Hangi kararı verdiniz?"
-        text: "Yanlış şirket adına işlem yapma riskini nasıl ele aldınız? Kendi katkınızı belirtin."
+        title: Hangi kararı verdiniz?
+        text: Yanlış şirket adına işlem yapma riskini nasıl ele aldınız? Kendi katkınızı belirtin.
       evidence:
-        title: "Sonucu nasıl sınadınız?"
-        text: "Bir kullanım denemesini veya yazılım testini paylaşın. Örnekte gerçek müşteri verisi kullanmayın."
+        title: Sonucu nasıl sınadınız?
+        text: Bir kullanım denemesini veya yazılım testini paylaşın. Örnekte gerçek müşteri verisi kullanmayın.
       contact:
-        title: "Kariyer hakkında yazın"
+        title: Kariyer hakkında yazın
         md: "[{{email}}](mailto:{{email}}) adresine “Kariyer” konusuyla yazabilirsiniz. İlgi alanınızı belirtin. İsterseniz herkese açık bir çalışma bağlantısı ekleyin. İlk mesajda kimlik belgesi göndermeyin."
       code:
-        title: "Çalışmalarımızı yakından tanıyın"
-        md: "[Araştırma örneğimizi](/~page/research) okuyun veya [açık kaynak projelerimizin](/~page/open_source) kodunu inceleyin."
+        title: Yatırım odağımız
+        md: "[Yatırım alanlarımızı](/~page/investment_focus) ve [yatırım yaklaşımımızı](/~page/approach) inceleyin."
   en-GB:
     status: published
-    title: "Team and careers"
-    summary: "Our team works on identity, data separation and the business processes that enterprise software supports. We currently have no advertised vacancies."
+    title: Team and careers
+    summary: The team at {{holding}} focuses on investing in technology start-ups. There are currently no advertised vacancies.
     texts:
       focus:
-        title: "The decisions behind a project"
-        text: "The decisions you made and their consequences illustrate your contribution to a project."
+        title: The decisions behind a project
+        text: The decisions you made and their consequences illustrate your contribution to a project.
       problem:
-        title: "Who benefited?"
-        text: "For example, describe how an accountant switches between two companies while keeping their books."
+        title: Who benefited?
+        text: For example, describe how an accountant switches between two companies while keeping their books.
       decision:
-        title: "What did you decide?"
-        text: "How did you address the risk of acting for the wrong company? Describe your own contribution."
+        title: What did you decide?
+        text: How did you address the risk of acting for the wrong company? Describe your own contribution.
       evidence:
-        title: "How did you check the result?"
-        text: "Describe a usability session or software test. Leave out real customer data."
+        title: How did you check the result?
+        text: Describe a usability session or software test. Leave out real customer data.
       contact:
-        title: "Career enquiries"
-        md: "Email [{{email}}](mailto:{{email}}) with “Careers” in the subject line. Tell us what interests you. You can include a public link to your work. Please leave identity documents out of your first message."
+        title: Career enquiries
+        md: Email [{{email}}](mailto:{{email}}) with “Careers” in the subject line. Tell us what interests you. You can include a public link to your work. Please leave identity documents out of your first message.
       code:
-        title: "Get to know our work"
-        md: "Read a [research example](/~page/research) or explore the code in our [open source projects](/~page/open_source)."
+        title: Our investment focus
+        md: Explore our [investment focus](/~page/investment_focus) and [approach](/~page/approach).
   de-DE:
     status: published
-    title: "Team und Karriere"
-    summary: "Unser Team entwickelt Unternehmenssoftware mit Schwerpunkt auf Identität, Datentrennung und Geschäftsprozessen. Derzeit sind keine Stellen ausgeschrieben."
+    title: Team und Karriere
+    summary: Das Team von {{holding}} konzentriert sich auf Investitionen in Technologie-Start-ups. Derzeit sind keine Stellen ausgeschrieben.
     texts:
       focus:
-        title: "Entscheidungen hinter einem Projekt"
-        text: "Ihre Entscheidungen und deren Folgen zeigen, welchen Beitrag Sie zu einem Projekt geleistet haben."
+        title: Entscheidungen hinter einem Projekt
+        text: Ihre Entscheidungen und deren Folgen zeigen, welchen Beitrag Sie zu einem Projekt geleistet haben.
       problem:
-        title: "Wem haben Sie geholfen?"
-        text: "Beschreiben Sie etwa, wie eine Buchhalterin bei der Arbeit zwischen zwei Firmen wechselt."
+        title: Wem haben Sie geholfen?
+        text: Beschreiben Sie etwa, wie eine Buchhalterin bei der Arbeit zwischen zwei Firmen wechselt.
       decision:
-        title: "Was haben Sie entschieden?"
-        text: "Wie haben Sie verhindert, dass eine Buchung die falsche Firma betrifft? Erläutern Sie Ihren Beitrag."
+        title: Was haben Sie entschieden?
+        text: Wie haben Sie verhindert, dass eine Buchung die falsche Firma betrifft? Erläutern Sie Ihren Beitrag.
       evidence:
-        title: "Wie haben Sie das Ergebnis geprüft?"
-        text: "Beschreiben Sie einen Nutzungsversuch oder Softwaretest. Lassen Sie echte Kundendaten weg."
+        title: Wie haben Sie das Ergebnis geprüft?
+        text: Beschreiben Sie einen Nutzungsversuch oder Softwaretest. Lassen Sie echte Kundendaten weg.
       contact:
-        title: "Fragen zur Karriere"
-        md: "Schreiben Sie an [{{email}}](mailto:{{email}}) mit dem Betreff „Karriere“. Nennen Sie Ihr Interessengebiet. Gerne können Sie eine öffentliche Arbeitsprobe verlinken. Schicken Sie bitte keine Ausweisdokumente mit."
+        title: Fragen zur Karriere
+        md: Schreiben Sie an [{{email}}](mailto:{{email}}) mit dem Betreff „Karriere“. Nennen Sie Ihr Interessengebiet. Gerne können Sie eine öffentliche Arbeitsprobe verlinken. Schicken Sie bitte keine Ausweisdokumente mit.
       code:
-        title: "Lernen Sie unsere Arbeit kennen"
-        md: "Lesen Sie ein [Forschungsbeispiel](/~page/research) oder erkunden Sie den Code unserer [Open-Source-Projekte](/~page/open_source)."
+        title: Unsere Investitionsschwerpunkte
+        md: Lesen Sie mehr über unsere [Investitionsschwerpunkte](/~page/investment_focus) und unseren [Ansatz](/~page/approach).

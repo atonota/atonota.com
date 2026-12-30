@@ -1,72 +1,89 @@
-id: about
-type: page
-owner: company
-# Real content (26 December 2026). Team, history, figures and offices are not given yet: they stay out.
+id: "about"
+type: "page"
+owner: "company"
 sections:
-  - { id: intro, type: statement }
-  - id: products
-    type: cards
-    items:
-      - { id: card-corecore, target: "/~portfolio/corecore" }
-      - { id: card-idpass, target: "/~portfolio/idp-pass" }
+  - id: "intro"
+    type: "statement"
+  - id: "decisions"
+    type: "statement"
+  - id: "governance"
+    type: "statement"
 translations:
   de-DE:
     status: published
     title: Über {{holding}}
-    summary: "{{company}} ist ein Technologieunternehmen mit Sitz in Istanbul. Wir entwickeln Unternehmenssoftware, erforschen neue Technologien und investieren in unabhängige Start-ups."
+    summary: "{{company}} hat seinen Sitz in Istanbul und investiert in Technologie-Start-ups."
     texts:
       intro:
-        title: "Forschung, Produktentwicklung und Kapital"
-        lead: "Wie Unternehmen arbeiten, prägt unsere Produktentwicklung und unsere Investitionsentscheidungen. Wir untersuchen, welche Anforderungen in verschiedenen Branchen wiederkehren und wie Gründungsteams darauf antworten."
-        md: "Zwei wiederkehrende Aufgaben sind die Identitätsprüfung und die Vergabe von Freigaberechten. Die Arbeit an {{idpass}} und {{corecore}} bildet die Grundlage unserer [Produktvision](/~page/product_vision). Die [Gruppenstruktur](/~page/group) erläutert unsere Beziehung zu unabhängigen Start-ups. Die Unternehmensangaben stehen im [Impressum](/~page/impressum)."
-      products:
-        title: "Woran wir arbeiten"
-        text: "Der Quellcode beider Produkte ist offen. Die Produktseiten zeigen den Entwicklungsstand und verlinken den Code."
-      card-corecore:
-        title: "{{corecore}}"
-        text: "Für Webanwendungen sieht unser Entwurf pro Unternehmen eine eigene Website und eine eigene Datenbank vor."
-        cta: "{{corecore}} ansehen"
-      card-idpass:
-        title: "{{idpass}}"
-        text: "Wir entwickeln einen Anmeldedienst, damit Beschäftigte ein Konto für mehrere Anwendungen nutzen können."
-        cta: "{{idpass}} ansehen"
+        title: Die Rolle von Kapital
+        md: Ein funktionierender Prototyp wirft neue Fragen auf. Lässt sich das Ergebnis in der Fertigung wiederholen? Bewährt sich das Produkt auch unter veränderten Bedingungen beim ersten Kunden?
+      decisions:
+        title: Investitionsentscheidungen
+        md: |-
+          Uns interessiert, welche offene Frage ein Team mit zusätzlichem Kapital klären könnte. Ein Fertigungsversuch könnte etwa zeigen, ob sich ein Laborergebnis wiederholen lässt.
+
+          Ein Sensor kann bei schwankenden Temperaturen an Genauigkeit verlieren. Steht deshalb die Produktion still, trägt der Kunde die Kosten. Daher interessiert uns, welchen Temperaturbereich die Tests des Gründungsteams abdecken. Der Ort des nächsten Versuchs kann ebenso viel aussagen wie das erste Ergebnis.
+
+          Solche Fragen verbinden unsere [Investitionsschwerpunkte](/~page/investment_focus). Wir möchten verstehen, wo Fortschritte auf einem Gebiet an die Grenzen eines anderen stoßen.
+
+          [Unser Investitionsansatz](/~page/approach)
+      governance:
+        title: Unternehmensangaben
+        md: |-
+          [Verantwortung](/~page/stewardship)
+
+          [Gruppenstruktur](/~page/group)
+
+          [Impressum](/~page/impressum)
   en-GB:
     status: published
     title: About {{holding}}
-    summary: "{{company}} is a technology company based in Istanbul. We develop enterprise software, conduct technology research and invest in independent start-ups."
+    summary: Based in Istanbul, {{company}} invests in technology start-ups.
     texts:
       intro:
-        title: "Research, product development and capital"
-        lead: "Understanding how businesses operate informs both product development and investment. Our research examines needs shared across industries. In conversations with founders, we look at how their products address those needs."
-        md: "Two recurring needs are verifying identity and determining what someone can approve. The work on {{idpass}} and {{corecore}} underpins our [product vision](/~page/product_vision). Our [group structure](/~page/group) explains how we work with independent ventures. The [legal notice](/~page/impressum) lists our company details."
-      products:
-        title: "The infrastructure we are developing"
-        text: "Both products are open source. Each product page links to the code and describes the current stage of development."
-      card-corecore:
-        title: "{{corecore}}"
-        text: "Our design for web applications provides for a separate site and database for each company."
-        cta: See {{corecore}}
-      card-idpass:
-        title: "{{idpass}}"
-        text: "We are developing a sign-in service so employees can use one account across applications."
-        cta: See {{idpass}}
+        title: The role of capital
+        md: A working prototype raises new questions for founders. Can they reproduce the result on a production line? Will the product still work when conditions at the first customer’s site change?
+      decisions:
+        title: Investment decisions
+        md: |-
+          We want to understand which uncertainty capital could help a team resolve. A production trial, for instance, could establish whether a laboratory result is repeatable.
+
+          A sensor, for example, may lose accuracy as temperatures fluctuate. If the production line stops, the customer bears the cost. That is why the temperature range covered by the founders’ tests matters. Where they plan to run the next trial can tell us as much as the first result.
+
+          Questions like these connect our [areas of investment](/~page/investment_focus). We want to understand how limits in one field affect progress in another.
+
+          [Our investment approach](/~page/approach)
+      governance:
+        title: Company information
+        md: |-
+          [Governance](/~page/stewardship)
+
+          [Group structure](/~page/group)
+
+          [Legal notice](/~page/impressum)
   tr-TR:
     status: published
     title: "{{holding}} hakkında"
-    summary: "{{company}}, İstanbul merkezli bir teknoloji şirketidir. Kurumsal yazılım geliştiriyor, teknoloji araştırmaları yürütüyor ve bağımsız girişimlere yatırım yapıyoruz."
+    summary: İstanbul merkezli {{company}}, teknoloji girişimlerine yatırım yapar.
     texts:
       intro:
-        title: "Araştırma, ürün geliştirme ve sermaye"
-        lead: "Bir işletmenin çalışma biçimini anlamak, hem ürün geliştirirken hem de yatırım kararı alırken önem taşır. Araştırmalarımızda farklı sektörlerde tekrar eden ihtiyaçları, yatırım görüşmelerinde ise kurucuların bu ihtiyaçlara getirdiği çözümleri inceliyoruz."
-        md: "Bir çalışanın kimliğini doğrulamak ve hangi işlemleri onaylayabileceğini belirlemek bu ortak ihtiyaçlardan ikisidir. {{idpass}} ve {{corecore}} ile geliştirdiğimiz altyapı, [ürün vizyonumuzun](/~page/product_vision) temelini oluşturuyor. Bağımsız girişimlerle ilişkimiz ve kendi faaliyetlerimiz [grup yapısında](/~page/group), şirket bilgilerimiz ise [künyede](/~page/impressum) yer alıyor."
-      products:
-        title: "Geliştirdiğimiz altyapı"
-        text: "Her iki ürünün kaynak kodu da açık. Ürün sayfalarında geliştirme durumunu ve kod bağlantılarını yayımlıyoruz."
-      card-corecore:
-        title: "{{corecore}}"
-        text: "Web uygulamaları için tasarladığımız altyapıda her şirket için ayrı bir site ve veritabanı öngörüyoruz."
-        cta: "{{corecore}} sayfasını açın"
-      card-idpass:
-        title: "{{idpass}}"
-        text: "Çalışanların aynı hesapla farklı uygulamalara giriş yapabilmesi için ortak bir hizmet geliştiriyoruz."
-        cta: "{{idpass}} sayfasını açın"
+        title: Sermayenin rolü
+        md: Bir prototip çalıştığında kurucunun önünde yeni sorular belirir. Aynı sonucu üretim hattında almak mümkün mü? İlk müşterinin koşulları değiştiğinde ürün hâlâ işe yarar mı?
+      decisions:
+        title: Yatırım kararı
+        md: |-
+          Bizi ilgilendiren, ekibin hangi belirsizliği sermayeyle giderebileceğidir. Örneğin bir üretim denemesi, laboratuvar sonucunun tekrarlanıp tekrarlanamayacağını gösterebilir.
+
+          Örneğin bir sensörün hassasiyeti, ortam sıcaklığı değiştiğinde düşebilir. Üretim hattı durduğunda bunun bedelini müşteri öder. Kurucuların hangi sıcaklık aralığında ölçüm yaptığını bilmek bu yüzden önemlidir. Sonraki denemenin nerede yapılacağı da en az ilk sonuç kadar değerlidir.
+
+          Bu tür sorular [yatırım alanlarımızı](/~page/investment_focus) birbirine bağlar. Bir alandaki ilerlemenin başka bir alanda hangi sınırla karşılaştığını anlamak isteriz.
+
+          [Yatırım yaklaşımımız](/~page/approach)
+      governance:
+        title: Şirket bilgileri
+        md: |-
+          [Yönetim ve sorumluluk](/~page/stewardship)
+
+          [Grup yapısı](/~page/group)
+
+          [Künye](/~page/impressum)

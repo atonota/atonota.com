@@ -6,17 +6,12 @@ import { PAGES, RECORDS, ROUTES, label, open, rel } from './helpers';
 
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
 
-test('home pages present both products with links to their own sites', async ({ page }) => {
+test('home pages identify the investor and offer 15 investment paths', async ({ page }) => {
   for (const path of ['de', 'en-gb', 'tr']) {
     await open(page, path);
-    const text = await page.locator('main').innerText();
-    for (const p of RECORDS.portfolio) {
-      const locale = path === 'de' ? 'de-DE' : path === 'en-gb' ? 'en-GB' : 'tr-TR';
-      expect(text, `${path}: ${p.id}`).toContain(p.translations[locale].title);
-      // A sister site opens in the language the visitor reads here.
-      const href = `${p.website.replace(/\/$/, '')}/${path}`;
-      expect(await page.locator(`main a[href="${href}"]`).count(), `${path} links to ${href}`).toBeGreaterThan(0);
-    }
+    await expect(page.locator('main h1')).toContainText(/invest|yatırım/i);
+    await expect(page.locator('main .branches li ul a')).toHaveCount(15);
+    await expect(page.locator('main')).not.toContainText(/corecore|idp pass/);
   }
 });
 

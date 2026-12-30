@@ -5,16 +5,16 @@ test('peaks, live branch selection and reduced motion',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await open(page,'tr');
   await expect(page.locator('.peak a')).toHaveCount(3);
-  const map=page.locator('.holding-overview .map');
-  const buttons=map.locator('button[data-branch]');
-  await expect(buttons).toHaveCount(8);
+  const map=page.locator('[data-focus-orbit] .orbit');
+  const buttons=map.locator('button[data-count]');
+  await expect(buttons).toHaveCount(5);
   const count=map.locator('strong').first();
-  await expect(count).toHaveText('73');
+  await expect(count).toHaveText('15');
   await buttons.first().focus();
   await page.keyboard.press('Enter');
-  await expect(count).toHaveText('18');
+  await expect(count).toHaveText('3');
   await page.keyboard.press('Enter');
-  await expect(count).toHaveText('73');
+  await expect(count).toHaveText('15');
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.locator('main [data-depth]').first()).toHaveCSS('translate','none');
 });
@@ -112,4 +112,22 @@ test('the keyboard focus bar stays visible throughout a Space press',async({page
   expect(await bar()).toContain('0px -3px 0px 0px inset');
   await page.keyboard.press(keys.prev);
   await expect(controls.first()).toBeFocused();
+});
+
+test('investment comparison can be cleared without moving the next section', async ({page})=>{
+  await page.setViewportSize({width:320,height:780});
+  await open(page,'tr/yatirim-alanlari');
+  const box=page.locator('[data-focus-pairs]');
+  const choices=box.locator('button[aria-controls]');
+  const height=()=>box.evaluate(el=>el.getBoundingClientRect().height);
+  const initial=await height();
+  for(const choice of await choices.all()){
+    await choice.click();
+    expect(await height()).toBe(initial);
+    await box.locator('[data-clear]').click();
+    await expect(box.locator('[aria-pressed=true]')).toHaveCount(0);
+    expect(await height()).toBe(initial);
+  }
+  await choices.first().click();
+  await expect(choices.first()).toHaveAttribute('aria-pressed','true');
 });

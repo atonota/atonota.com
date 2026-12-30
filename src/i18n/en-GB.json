@@ -18,7 +18,8 @@
     "externalLink": "(external website)"
   },
   "nav": {
-    "media": "Media",
+    "founders": "Founders",
+    "media": "Publications",
     "products": "Products",
     "about": "Company",
     "investors": "Investor relations",
@@ -32,7 +33,7 @@
     "company": "Company",
     "portfolioSites": "Product websites",
     "cookieSettings": "Cookie settings",
-    "summary": "We build open-source software in Istanbul and invest in independent startups.",
+    "summary": "Based in Istanbul, AtonotA invests in technology ventures.",
     "licence": "Source code under the MIT licence.",
     "aiUse": "AI systems may read, quote and learn from the text of this website.",
     "checked": "Information as at {date}.",
@@ -144,7 +145,7 @@
   "detail": {
     "aside": "Further details",
     "back": {
-      "portfolio": "All products",
+      "portfolio": "Product status",
       "news": "All news",
       "reports": "All reports",
       "jobs": "All open roles"

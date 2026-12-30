@@ -1,0 +1,65 @@
+id: focus_cloud
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Bulut bilişim"
+    summary: "Bulut hizmetlerinde işlem, depolama ve veri aktarımının toplam maliyete katkısını inceliyoruz."
+    texts:
+      thesis:
+        title: "İş yükü büyürken birim maliyet nasıl değişiyor?"
+        lead: "Kaynakları talebe göre ayarlamak boş kapasiteye yapılan harcamayı azaltabilir."
+        md: "Veri taşıma ücretleri ve sağlayıcı değiştirme maliyeti tasarrufu aşabilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Faturayı hizmet türüne göre ayırın. Aynı hizmet düzeyinde tamamlanan işlem sayısını belirtin."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir mağaza kampanya haftasını sıradan bir haftayla karşılaştırır. Her iki dönemde sipariş başına altyapı giderini hesaplar."
+        md: |
+          - [Kurumsal yazılımlar](/~page/focus_software)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=cloud)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#cloud)
+  en-GB:
+    status: published
+    title: "Cloud computing"
+    summary: "We examine how computing, storage and data transfer contribute to cloud costs."
+    texts:
+      thesis:
+        title: "How does unit cost change as workloads grow?"
+        lead: "Matching resources to demand could reduce spending on unused capacity."
+        md: "Transfer charges and switching costs may outweigh the savings."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Break down bills by service and report completed transactions at the same service level."
+      example:
+        title: "Illustrative scenario"
+        lead: "A shop compares a promotional week with a typical week. It calculates infrastructure costs per order in each period."
+        md: |
+          - [Enterprise software](/~page/focus_software)
+          - [Introduce your venture in this field](/~page/founders?focus=cloud)
+          - [Back to investment focus](/~page/investment_focus#cloud)
+  de-DE:
+    status: published
+    title: "Cloud-Computing"
+    summary: "Wir untersuchen, wie Rechenleistung, Speicher und Datentransfer zu den Cloud-Kosten beitragen."
+    texts:
+      thesis:
+        title: "Wie entwickeln sich die Stückkosten bei wachsender Last?"
+        lead: "Bedarfsgerechte Ressourcen könnten Ausgaben für ungenutzte Kapazität senken."
+        md: "Datentransfer und Anbieterwechsel könnten mehr kosten als die Einsparung."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Gliedern Sie die Rechnung nach Dienst und nennen Sie die Vorgangszahl bei gleicher Dienstqualität."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Händler vergleicht eine Aktionswoche mit einer normalen Woche. Er berechnet die Infrastrukturkosten je Bestellung."
+        md: |
+          - [Unternehmenssoftware](/~page/focus_software)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=cloud)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#cloud)

@@ -26,7 +26,7 @@ const assets = ['svg','png'].flatMap(ext => {
 const kit = file('atonota-kit.zip');
 const guide = file('guide-' + lang + '.pdf');
 const profile = file('profile-' + lang + '.pdf');
-const updated = '2026-12-29';
+const updated = '2026-12-30';
 const kitIdLabel = lang === 'de' ? 'Paket-ID' : lang === 'en' ? 'Kit ID' : 'Paket kimliği';
 const date = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(updated));
 const colours = [

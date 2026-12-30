@@ -1,8 +1,11 @@
 ---
 import MailLink from './MailLink.astro';
 import { company } from '../site.config.mjs';
-interface Props { copy: any; title: string; guides: string }
-const { copy, title, guides } = Astro.props;
+import { FOCUS_PAGES } from '../lib/focus-registry.mjs';
+interface Props { locale: string; copy: any; title: string; guides: string }
+const { copy, title, guides, locale } = Astro.props;
+const focusLabels = Object.fromEntries(Object.entries(FOCUS_PAGES).map(([id, page]) =>
+  [id.slice(6), page[locale as keyof typeof page][0]]));
 const mail = 'mailto:' + company.contact_channels.email + '?subject=' + encodeURIComponent(title);
 ---
 <section class="section band">
@@ -15,7 +18,7 @@ const mail = 'mailto:' + company.contact_channels.email + '?subject=' + encodeUR
       <a class="more" href={guides}>{copy.guides}</a>
     </div>
     <div>
-      <form class="form" id="founder-draft" hidden novalidate autocomplete="off">
+      <form class="form" id="founder-draft" data-areas={JSON.stringify(focusLabels)} hidden novalidate autocomplete="off">
         <p>{copy.required}</p>
         {copy.fields.map((label: string, i: number) => (
           <div class="field">
@@ -49,12 +52,17 @@ const mail = 'mailto:' + company.contact_channels.email + '?subject=' + encodeUR
   const preview = document.querySelector<HTMLElement>('#founder-preview');
   if (form && preview) {
     const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+    // Only the public area key travels in the URL. The founder can edit the suggestion.
+    const areas = JSON.parse(form.dataset.areas ?? '{}');
+    const key = new URLSearchParams(location.search).get('focus');
+    const suggestion = key && Object.hasOwn(areas, key) ? areas[key] : '';
+    if (suggestion && !fields[1].value) fields[1].value = suggestion + '\n';
     const body = preview.querySelector('textarea')!;
     const mail = preview.querySelector<HTMLAnchorElement>('[data-mail]')!;
     const copy = preview.querySelector<HTMLButtonElement>('[data-copied]')!;
     const message = preview.querySelector('[role=status]')!;
     function validate(field: HTMLInputElement | HTMLTextAreaElement) {
-      const valid = Boolean(field.value.trim());
+      const valid = Boolean(field.value.trim()) && !(field === fields[1] && field.value.trim() === suggestion);
       field.setAttribute('aria-invalid', String(!valid));
       document.getElementById(field.getAttribute('aria-describedby')!)!.hidden = valid;
       return valid;

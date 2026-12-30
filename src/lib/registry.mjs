@@ -2,6 +2,7 @@
 // The owner's information architecture (BILGI-MIMARISI.yaml, DIL-VE-GILT.md) adapted to a holding:
 // pages, portfolio, investor relations, press, careers and legal pages.
 // Pure data and URL helpers: Astro pages and the Node tests both import this file.
+import { FOCUS_PAGES } from './focus-registry.mjs';
 import { SITE_URL, SITE_BASE } from '../site.config.mjs';
 
 /** Locales in the owner's order. The first one is the default and source locale. */
@@ -16,6 +17,8 @@ export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
 
 /** id -> menu label and path per locale (paths start with "/" or are empty for the home page). */
 export const PAGE_REGISTRY = {
+  investment_focus: { 'de-DE': ['Investitionsschwerpunkte', '/investitionsschwerpunkte'], 'en-GB': ['Investment focus', '/investment-focus'], 'tr-TR': ['Yatırım alanları', '/yatirim-alanlari'] },
+  ...FOCUS_PAGES,
   home: { 'de-DE': ['Startseite', ''], 'en-GB': ['Home', ''], 'tr-TR': ['Ana sayfa', ''] },
   group: { 'de-DE': ['Gruppenstruktur', '/gruppe'], 'en-GB': ['Group structure', '/group'], 'tr-TR': ['Grup yapısı', '/grup-yapisi'] },
   stewardship: { 'de-DE': ['Verantwortung im Konzern', '/verantwortung-im-konzern'], 'en-GB': ['Governance', '/group-governance'], 'tr-TR': ['Yönetim ve sorumluluk', '/yonetim-ve-sorumluluk'] },
@@ -24,7 +27,7 @@ export const PAGE_REGISTRY = {
   developments: { 'de-DE': ['Aktuelles', '/aktuelles'], 'en-GB': ['Updates', '/updates'], 'tr-TR': ['Gelişmeler', '/gelismeler'] },
   ecosystem: { 'de-DE': ['Ökosystem', '/oekosystem'], 'en-GB': ['Ecosystem', '/ecosystem'], 'tr-TR': ['Ekosistem', '/ekosistem'] },
   cases: { 'de-DE': ['Anwendungsbeispiele', '/anwendungsbeispiele'], 'en-GB': ['Use cases', '/use-cases'], 'tr-TR': ['Kullanım örnekleri', '/kullanim-ornekleri'] },
-  sectors: { 'de-DE': ['Branchen', '/branchen'], 'en-GB': ['Industries', '/industries'], 'tr-TR': ['Sektörler', '/sektorler'] },
+  sectors: { 'de-DE': ['Anwendungsbereiche', '/branchen'], 'en-GB': ['Industry use cases', '/industries'], 'tr-TR': ['Uygulama sektörleri', '/sektorler'] },
   media: { 'de-DE': ['Presse und Marke', '/medienzentrum'], 'en-GB': ['Press and brand', '/media-centre'], 'tr-TR': ['Basın ve marka', '/basin-ve-marka'] },
   founders: { 'de-DE': ['Für Gründer', '/gruendung'], 'en-GB': ['For founders', '/founders'], 'tr-TR': ['Girişim başvurusu', '/girisim-basvurusu'] },
   product_status: { 'de-DE': ['Produktstatus', '/produktstatus'], 'en-GB': ['Product status', '/product-status'], 'tr-TR': ['Ürün durumu', '/urun-durumu'] },
@@ -48,9 +51,9 @@ export const PAGE_REGISTRY = {
   research: { 'de-DE': ['Forschung', '/forschung'], 'en-GB': ['R&D', '/research'], 'tr-TR': ['Ar-Ge', '/ar-ge'] },
   open_source: { 'de-DE': ['Open Source', '/open-source'], 'en-GB': ['Open source', '/open-source'], 'tr-TR': ['Açık kaynak', '/acik-kaynak'] },
   trust: { 'de-DE': ['Vertrauenszentrum', '/vertrauen'], 'en-GB': ['Trust centre', '/trust'], 'tr-TR': ['Güven merkezi', '/guven-merkezi'] },
-  approach: { 'de-DE': ['Investitionen', '/investmentansatz'], 'en-GB': ['Investment', '/investment-approach'], 'tr-TR': ['Yatırım', '/yatirim-yaklasimi'] },
+  approach: { 'de-DE': ['Investitionsansatz', '/investmentansatz'], 'en-GB': ['Investment approach', '/investment-approach'], 'tr-TR': ['Yatırım yaklaşımı', '/yatirim-yaklasimi'] },
   portfolio: { 'de-DE': ['Portfolio', '/portfolio'], 'en-GB': ['Portfolio', '/portfolio'], 'tr-TR': ['Portföy', '/portfoy'] },
-  product_vision: { 'de-DE': ['Produktvision', '/produktvision'], 'en-GB': ['Product vision', '/product-vision'], 'tr-TR': ['Ürün vizyonu', '/urun-vizyonu'] },
+  product_vision: { 'de-DE': ['Geplante Produkte', '/produktvision'], 'en-GB': ['Planned products', '/product-vision'], 'tr-TR': ['Ürün planları', '/urun-vizyonu'] },
   value_creation: { 'de-DE': ['Wie wir begleiten', '/wertschoepfung'], 'en-GB': ['How we support companies', '/how-we-support'], 'tr-TR': ['Nasıl destekliyoruz', '/nasil-destekliyoruz'] },
   leadership: { 'de-DE': ['Vorstand und Aufsichtsrat', '/ueber-uns/fuehrung'], 'en-GB': ['Leadership and board', '/about/leadership'], 'tr-TR': ['İcra ve denetim kurulu', '/hakkimizda/yonetim'] },
   governance: { 'de-DE': ['Corporate Governance', '/ueber-uns/corporate-governance'], 'en-GB': ['Corporate governance', '/about/governance'], 'tr-TR': ['Kurumsal yönetim', '/hakkimizda/kurumsal-yonetim'] },
@@ -78,8 +81,8 @@ export const SYSTEM_PAGES = new Set(['thank_you']);
 
 /** Detail templates: collection -> parent listing page id. Paths reuse the parent path. */
 export const DETAIL_TEMPLATES = {
-  products: { parent: 'portfolio', type: 'product' },
-  portfolio: { parent: 'portfolio', type: 'portfolio_company' },
+  products: { parent: 'product_vision', pathParent: 'portfolio', type: 'product' },
+  portfolio: { parent: 'product_status', pathParent: 'portfolio', type: 'portfolio_company' },
   news: { parent: 'news', type: 'news_item' },
   reports: { parent: 'reports', type: 'report' },
   jobs: { parent: 'careers', type: 'job' },
@@ -87,6 +90,7 @@ export const DETAIL_TEMPLATES = {
 
 /** Parent page of each registry page (for breadcrumbs); missing means the home page. */
 export const PAGE_PARENT = {
+  ...Object.fromEntries(Object.keys(FOCUS_PAGES).map(id => [id, 'investment_focus'])),
   pitch: 'founder_library',
   pilot: 'founder_library',
   diligence: 'founder_library',
@@ -112,9 +116,9 @@ export const PAGE_PARENT = {
 /** Header navigation (maximum depth two). Labels for dropdowns live in the message files. */
 export const HEADER_NAV = [
   { id: 'about_menu', type: 'dropdown', label: 'nav.about', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'leadership', 'governance', 'responsibility', 'careers'] },
-  { id: 'products_menu', type: 'dropdown', label: 'nav.products', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'cases'] },
-  { id: 'technology_menu', type: 'dropdown', label: 'footer.technology', pages: ['research', 'open_source', 'trust'] },
-  { id: 'investors_menu', type: 'dropdown', label: 'footer.investment', pages: ['approach', 'founder_library', 'founders', 'partners', 'capital', 'investors', 'value_creation', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'investors_menu', type: 'dropdown', label: 'footer.investment', pages: ['approach', 'investment_focus', 'portfolio', 'capital', 'investors', 'value_creation', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'founders_menu', type: 'dropdown', label: 'nav.founders', pages: ['founders', 'founder_library', 'founder_faq', 'partners'] },
+  { id: 'technology_menu', type: 'dropdown', label: 'footer.technology', pages: ['research', 'product_vision', 'product_status', 'ecosystem', 'sectors', 'cases', 'open_source', 'trust'] },
   { id: 'media_menu', type: 'dropdown', label: 'nav.media', pages: ['media', 'developments', 'news'] },
 ];
 export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', intent: 'general' };
@@ -122,16 +126,16 @@ export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', int
 /** Footer structure. Empty columns are removed. */
 export const FOOTER_COLUMNS = [
   { label: 'footer.holding', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'media', 'developments', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
-  { label: 'footer.technology', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'cases', 'research', 'open_source', 'trust'] },
-  { label: 'footer.investment', pages: ['approach', 'founder_library', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { label: 'footer.technology', pages: ['product_vision', 'product_status', 'ecosystem', 'sectors', 'cases', 'research', 'open_source', 'trust'] },
+  { label: 'footer.investment', pages: ['approach', 'investment_focus', 'portfolio', 'founder_library', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
 ];
 export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'];
 
 /** Sitemap page groups (human sitemap): heading key -> page ids. Detail records follow their parent. */
 export const SITEMAP_GROUPS = [
   { id: 'holding', pages: ['home', 'group', 'about', 'vision', 'stewardship', 'work', 'leadership', 'governance', 'responsibility'] },
-  { id: 'portfolio', pages: ['portfolio', 'product_status', 'product_vision', 'ecosystem', 'sectors', 'industry_health', 'industry_education', 'industry_property', 'industry_construction', 'industry_nonprofit', 'industry_retail', 'industry_manufacturing', 'industry_logistics', 'cases', 'research', 'open_source', 'trust'] },
-  { id: 'investors', pages: ['approach', 'founder_library', 'pitch', 'pilot', 'diligence', 'validation', 'metrics', 'founder_faq', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
+  { id: 'portfolio', pages: ['product_vision', 'product_status', 'ecosystem', 'sectors', 'industry_health', 'industry_education', 'industry_property', 'industry_construction', 'industry_nonprofit', 'industry_retail', 'industry_manufacturing', 'industry_logistics', 'cases', 'research', 'open_source', 'trust'] },
+  { id: 'investors', pages: ['approach', 'investment_focus', ...Object.keys(FOCUS_PAGES), 'portfolio', 'founder_library', 'pitch', 'pilot', 'diligence', 'validation', 'metrics', 'founder_faq', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
   { id: 'press', pages: ['media', 'developments', 'news', 'careers', 'contact'] },
   { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },
 ];
@@ -165,5 +169,5 @@ export function registryLabel(id, locale) {
 export function detailPath(collection, slug, locale) {
   const tpl = DETAIL_TEMPLATES[collection];
   if (!tpl) throw new Error(`Unknown detail collection: ${collection}`);
-  return `${registryPath(tpl.parent, locale)}/${slug}`;
+  return `${registryPath(tpl.pathParent ?? tpl.parent, locale)}/${slug}`;
 }

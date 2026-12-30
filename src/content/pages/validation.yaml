@@ -13,19 +13,21 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Müşteri görüşmesi"
-    summary: "Müşterinin son karşılaştığı sorunu nasıl çözdüğü, yeni bir ürüne duyulan ihtiyacı anlamak için güçlü bir başlangıç noktasıdır."
+    title: Müşteri görüşmesi
+    summary: Müşterinin son karşılaştığı sorunu nasıl çözdüğü, yeni bir ürüne duyulan ihtiyacı anlamak için güçlü bir başlangıç noktasıdır.
     texts:
       method:
-        title: "Son olayı sorun"
-        md: |
+        title: Son olayı sorun
+        md: |-
+          Varsayımınızı önceden yazın. Görüşmede bu varsayımla çelişen bir olay da sorun. Görüşmeyi satış olarak saymayın.
+
           “Bu işi en son ne zaman yaptınız?” diye başlayın. Adımları sırayla anlattırın. Nerede beklediklerini ve kimden yardım aldıklarını sorun. Ürününüzü görüşmenin sonunda gösterin.
       example:
-        title: "Örnek görüşme"
+        title: Örnek görüşme
         md: |
           Bir mağaza sorumlusu “İadeler çok sürüyor” diyor. “Son iadede hangi adım sizi bekletti?” diye sorun. Fişi bulmak on dakika sürdüyse bunu kaydedin. Diğer iadelerin de böyle sürdüğünü varsaymayın.
       template:
-        title: "Görüşme notu"
+        title: Görüşme notu
         md: |
           [Görev] sırasında [engel] çıktı. [Kişinin rolü] bunu [yöntem] ile çözdü. Son ayda [sayı] kez tekrarlandı.
 
@@ -36,19 +38,21 @@ translations:
           [Girişim başvurusunu hazırlayın](/~page/founders)
   en-GB:
     status: published
-    title: "Customer interviews"
-    summary: "How a customer dealt with a recent problem provides a starting point for understanding whether a new product would meet a real need."
+    title: Customer interviews
+    summary: How a customer dealt with a recent problem provides a starting point for understanding whether a new product would meet a real need.
     texts:
       method:
-        title: "Ask about the last incident"
-        md: |
+        title: Ask about the last incident
+        md: |-
+          Write down your assumption first. Ask for a case that contradicts it. Do not count an interview as a sale.
+
           Start with “When did you last do this?” Ask for each step in order. Where did they have to wait? Who helped them? Save your product demonstration for the end.
       example:
-        title: "Sample conversation"
+        title: Sample conversation
         md: |
           A shop manager says returns take too long. Ask “What held you up on the last return?” If finding the receipt took ten minutes, record that. Other returns may take less time.
       template:
-        title: "Interview note"
+        title: Interview note
         md: |
           During [task], [obstacle] came up. The [role] used [method] to resolve it. It happened [count] times last month.
 
@@ -59,19 +63,21 @@ translations:
           [Prepare your application](/~page/founders)
   de-DE:
     status: published
-    title: "Kundengespräche"
-    summary: "Wie ein Kunde ein konkretes Problem zuletzt gelöst hat, gibt erste Hinweise auf den tatsächlichen Bedarf an einem neuen Produkt."
+    title: Kundengespräche
+    summary: Wie ein Kunde ein konkretes Problem zuletzt gelöst hat, gibt erste Hinweise auf den tatsächlichen Bedarf an einem neuen Produkt.
     texts:
       method:
-        title: "Nach dem letzten Vorfall fragen"
-        md: |
+        title: Nach dem letzten Vorfall fragen
+        md: |-
+          Halten Sie vorab Ihre Annahme fest. Fragen Sie auch nach einem Gegenbeispiel. Zählen Sie ein Gespräch nicht als Verkauf.
+
           Beginnen Sie mit „Wann haben Sie das zuletzt gemacht?“ Lassen Sie sich die Schritte beschreiben. Wo mussten Sie warten? Wer half Ihnen? Zeigen Sie Ihr Produkt zum Schluss.
       example:
-        title: "Beispielgespräch"
+        title: Beispielgespräch
         md: |
           Eine Filialleiterin findet, dass Rückgaben lange dauern. Fragen Sie „Was hat Sie bei der letzten Rückgabe aufgehalten?“ Dauerte die Belegsuche zehn Minuten, halten Sie das fest. Andere Rückgaben können schneller gehen.
       template:
-        title: "Gesprächsnotiz"
+        title: Gesprächsnotiz
         md: |
           Bei [Aufgabe] trat [Hindernis] auf. [Rolle] löste das Problem mit [Methode]. Im letzten Monat kam es [Anzahl] Mal vor.
 

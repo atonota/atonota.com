@@ -20,6 +20,7 @@ test('Each product has a distinct portfolio page, scenario and two related produ
     }
     for (const page of pages) {
       const tr = page.record.translations[locale];
+      assert.doesNotMatch(tr.platform, /geliştiriyoruz|planlıyoruz|yazılımlarımız|we (?:plan|develop|build)|wir (?:planen|entwickeln)/i);
       assert.match(tr.platform, /\bcorecore\b/);
       assert.ok(tr.scenario.length > 40 && tr.summary.length > 20);
       assert.equal(alternatesOf(routes, 'products', page.id).length, 3);

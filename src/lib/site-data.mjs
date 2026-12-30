@@ -136,7 +136,7 @@ export function collectionRecords(records, collection, locale, { kind, kinds, ex
  * A placeholder to an unpublished target stops the build.
  */
 export function resolveLinks(html, records, locale, where) {
-  return html.replace(/href="\/~([a-z_]+)\/([a-z0-9_-]+)(#[^"]*)?"/g, (m, kind, id, hash = '') => {
+  return html.replace(/href="\/~([a-z_]+)\/([a-z0-9_-]+)([?#][^"]*)?"/g, (m, kind, id, hash = '') => {
     const href = kind === 'page' ? pageHref(records, id, locale) : recordHref(records, kind, id, locale);
     if (!href) throw new Error(`${where}: link to ${kind}/${id} has no published ${locale} target.`);
     return `href="${href}${hash}"`;

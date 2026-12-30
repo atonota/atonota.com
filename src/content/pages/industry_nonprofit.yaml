@@ -24,7 +24,7 @@ translations:
         md: "Bir dernek 900 avroluk kitap bağışını iki kütüphaneye eşit paylaştırır. İlk kütüphane 410, ikincisi 380 avro harcar. Dernek proje özetinde kalan 40 ve 70 avroyu ayrı gösterir."
       review:
         title: "Ekibiniz için sorular"
-        md: "Ortak bir faturayı nasıl paylaştırıyorsunuz? Eksik belgeleri kim tamamlıyor? Kalan paranın kullanımına kim karar veriyor?\n\n**İlgili ürün planları**\n\n[Kâr amacı gütmeyen kuruluşlar](/~products/product-non-profits)\n\n[Muhasebe](/~products/product-accounting)\n\n[Tüm sektörler](/~page/sectors)"
+        md: "Ortak bir faturayı nasıl paylaştırıyorsunuz? Eksik belgeleri kim tamamlıyor? Kalan paranın kullanımına kim karar veriyor?\n\n**İlgili ürün planları**\n\n[Kâr amacı gütmeyen kuruluşlar](/~products/product-non-profits)\n\n[Muhasebe](/~products/product-accounting)\n\n[Tüm uygulama sektörleri](/~page/sectors)"
   en-GB:
     status: published
     title: "Non-profit organisations"
@@ -39,7 +39,7 @@ translations:
         md: "An association divides a €900 donation for books equally between two libraries. They spend €410 and €380 respectively. The project report lists the two balances of €40 and €70 separately."
       review:
         title: "Questions for your team"
-        md: "How do you split a shared invoice? Who obtains missing receipts? Who decides how to use unspent funds?\n\n**Related product plans**\n\n[Non-profit organisations](/~products/product-non-profits)\n\n[Accounting](/~products/product-accounting)\n\n[All industries](/~page/sectors)"
+        md: "How do you split a shared invoice? Who obtains missing receipts? Who decides how to use unspent funds?\n\n**Related product plans**\n\n[Non-profit organisations](/~products/product-non-profits)\n\n[Accounting](/~products/product-accounting)\n\n[All industry applications](/~page/sectors)"
   de-DE:
     status: published
     title: "Gemeinnützige Organisationen"
@@ -54,4 +54,4 @@ translations:
         md: "Ein Verein verteilt eine Bücherspende von 900 Euro zu gleichen Teilen auf zwei Bibliotheken. Sie geben 410 und 380 Euro aus. Der Verein weist die Restbeträge von 40 und 70 Euro getrennt aus."
       review:
         title: "Fragen für Ihr Team"
-        md: "Wie teilen Sie eine gemeinsame Rechnung auf? Wer beschafft fehlende Belege? Wer entscheidet über die Restbeträge?\n\n**Passende Produktpläne**\n\n[Gemeinnützige Organisationen](/~products/product-non-profits)\n\n[Buchhaltung](/~products/product-accounting)\n\n[Alle Branchen](/~page/sectors)"
+        md: "Wie teilen Sie eine gemeinsame Rechnung auf? Wer beschafft fehlende Belege? Wer entscheidet über die Restbeträge?\n\n**Passende Produktpläne**\n\n[Gemeinnützige Organisationen](/~products/product-non-profits)\n\n[Buchhaltung](/~products/product-accounting)\n\n[Anwendungen nach Branche](/~page/sectors)"

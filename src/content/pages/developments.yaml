@@ -11,37 +11,37 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Gelişmeler"
-    summary: "28 Aralık 2026 Pazartesi günü kurumsal yazılım vizyonumuzu yayımladık. Çalışma, sekiz faaliyet alanında 73 ürün planını bir araya getiriyor."
+    title: Gelişmeler
+    summary: 28 Aralık 2026 Pazartesi günü kurumsal yazılımlara ilişkin 73 ürün planını sekiz grupta yayımladık.
     texts:
       details:
-        title: "Her ürün fikri için bir kullanım örneği"
-        lead: "Örnekler, bir çalışanın hangi kararı vereceğini ve sonucunu gösteriyor. Her plandan ilgili ürün fikirlerine geçebilirsiniz. Örneğin siparişin satıştan depoya nasıl aktarıldığını inceleyin. Ardından iki ekibin aynı sipariş için hangi bilgilere ihtiyaç duyduğunu karşılaştırın."
-        md: "[Perakendede mağazadan teslim örneğini okuyun](/~page/industry_retail). [Diğer ürün planlarını inceleyin](/~page/portfolio)."
+        title: Her ürün fikri için bir kullanım örneği
+        lead: Örnekler, bir çalışanın hangi kararı vereceğini ve sonucunu gösteriyor. Her plandan ilgili ürün fikirlerine geçebilirsiniz. Örneğin siparişin satıştan depoya nasıl aktarıldığını inceleyin. Ardından iki ekibin aynı sipariş için hangi bilgilere ihtiyaç duyduğunu karşılaştırın.
+        md: "[Perakendede mağazadan teslim örneğini okuyun](/~page/industry_retail)."
       vision:
-        title: "Planlar ve geliştirme aşamasındaki ürünler"
-        md: "[Ürün vizyonumuzda](/~page/product_vision) her alana doğrudan ulaşabilirsiniz. [Ürün durumundan](/~page/product_status) hangi çalışmaların geliştirme aşamasında olduğunu kontrol edin. [{{corecore}} ürününü inceleyin](/~portfolio/corecore)."
+        title: Planlar ve geliştirme aşamasındaki ürünler
+        md: "[Ürün planlarını inceleyin](/~page/product_vision). [Ürün durumunda](/~page/product_status) geliştirme aşamasındaki çalışmaları görebilirsiniz."
   en-GB:
     status: published
-    title: "Company updates"
-    summary: "On Monday 28 December 2026 we published our enterprise software vision, bringing together 73 product plans across eight areas."
+    title: Company updates
+    summary: On Monday 28 December 2026 we published 73 enterprise software plans in eight groups.
     texts:
       details:
-        title: "A use case for each product concept"
-        lead: "Examples show the decision a person needs to make and its outcome. Each plan links to related product ideas. For example, follow an order from sales to the warehouse. Compare the information each team needs for the same order."
-        md: "[Read the retail collection example](/~page/industry_retail). [Explore other product plans](/~page/portfolio)."
+        title: A use case for each product concept
+        lead: Examples show the decision a person needs to make and its outcome. Each plan links to related product ideas. For example, follow an order from sales to the warehouse. Compare the information each team needs for the same order.
+        md: "[Read the retail collection example](/~page/industry_retail)."
       vision:
-        title: "Plans and products in development"
-        md: "Explore each area in our [product vision](/~page/product_vision). Check [product status](/~page/product_status) to see which projects are in development. [Explore {{corecore}}](/~portfolio/corecore)."
+        title: Plans and products in development
+        md: "[Browse product plans](/~page/product_vision). [Product status](/~page/product_status) lists projects in development."
   de-DE:
     status: published
-    title: "Aktuelles"
-    summary: "Am Montag, 28. Dezember 2026, veröffentlichten wir unsere Vision für Unternehmenssoftware mit 73 Produktplänen in acht Bereichen."
+    title: Aktuelles
+    summary: Am Montag, 28. Dezember 2026, veröffentlichten wir 73 Produktpläne für Unternehmenssoftware in acht Gruppen.
     texts:
       details:
-        title: "Ein Anwendungsbeispiel für jede Produktidee"
-        lead: "Die Beispiele zeigen, welche Entscheidung ansteht und welches Ergebnis sie hat. Jeder Plan führt zu verwandten Produktideen. Verfolgen Sie etwa eine Bestellung vom Vertrieb bis zum Lager. Vergleichen Sie, welche Informationen beide Teams für dieselbe Bestellung benötigen."
-        md: "[Beispiel zur Abholung im Geschäft lesen](/~page/industry_retail). [Weitere Produktpläne ansehen](/~page/portfolio)."
+        title: Ein Anwendungsbeispiel für jede Produktidee
+        lead: Die Beispiele zeigen, welche Entscheidung ansteht und welches Ergebnis sie hat. Jeder Plan führt zu verwandten Produktideen. Verfolgen Sie etwa eine Bestellung vom Vertrieb bis zum Lager. Vergleichen Sie, welche Informationen beide Teams für dieselbe Bestellung benötigen.
+        md: "[Beispiel zur Abholung im Einzelhandel lesen](/~page/industry_retail)."
       vision:
-        title: "Pläne und Produkte in Entwicklung"
-        md: "In unserer [Produktvision](/~page/product_vision) finden Sie alle Bereiche. Der [Produktstatus](/~page/product_status) zeigt, welche Projekte wir bereits entwickeln. [Mehr zu {{corecore}}](/~portfolio/corecore)."
+        title: Pläne und Produkte in Entwicklung
+        md: "[Produktpläne ansehen](/~page/product_vision). Der [Produktstatus](/~page/product_status) zeigt die Projekte in Entwicklung."

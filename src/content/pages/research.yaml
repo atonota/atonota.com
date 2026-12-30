@@ -16,82 +16,73 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Araştırma ve geliştirme"
-    summary: "Bir kişi birden fazla şirket adına çalıştığında yetkileri nasıl değişir? Araştırmalarımız kimlik doğrulama, üyelik ve veri ayrımı arasındaki ilişkiye odaklanıyor."
+    title: Araştırma
+    summary: Bir kişi birden fazla şirket adına çalıştığında yetkileri nasıl değişir? Bu teknik örnek, kimlik doğrulama ile erişim kararlarını ayırır.
     texts:
       case:
-        title: "Bir çalışan ekip arkadaşı davet etmek istediğinde"
-        text: "Bu örnekte iki ürünün sorumlulukları üç adımda ayrılıyor."
+        title: Bir çalışan ekip arkadaşı davet etmek istediğinde
+        text: Bu örnekte iki ürünün sorumlulukları üç adımda ayrılıyor.
       login:
-        title: "Kim giriş yaptı?"
+        title: Kim giriş yaptı?
         text: "{{idpass}} kişinin kimliğini doğrular. Uygulama bu bilgiyi OpenID Connect adlı açık standart üzerinden alır."
       membership:
-        title: "Hangi şirkette?"
+        title: Hangi şirkette?
         text: "{{corecore}} kişinin seçtiği şirkette üyeliği olup olmadığını denetler."
       action:
-        title: "Davete yetkisi var mı?"
+        title: Davete yetkisi var mı?
         text: "{{corecore}} kişinin o şirkette üye davet etme iznini ayrıca denetler."
       data:
-        title: "Şirket verilerinin ayrılması"
+        title: Şirket verilerinin ayrılması
         lead: "{{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor."
-        md: |
-          Aynı uygulamayı kullanan iki şirket düşünün. Birinin verilerini yedeklerken diğerinin kayıtlarını ayıklamak gerekmez. [{{corecore}} mimarisini inceleyin]({{corecore_dev}}).
-
-          [Ürün vizyonumuzdaki uygulamalarda](/~page/product_vision) ekiplerin sipariş bilgilerini nasıl paylaşabileceğini araştırıyoruz. Örneğin atölye, ödeme bilgilerine erişmeden dolabın ölçülerini görebilmeli.
+        md: Aynı uygulamayı kullanan iki şirket düşünün. Birinin verilerini yedeklerken diğerinin kayıtlarını ayıklamak gerekmez. [{{corecore}} mimarisini inceleyin]({{corecore_dev}}).
       source:
-        title: "Kodu ve belgeleri inceleyin"
+        title: Kodu ve belgeleri inceleyin
         md: "[{{idpass}} belgelerinde]({{idpass_url}}) uygulamaların nasıl bağlandığını okuyun. İki ürünün koduna [açık kaynak sayfasından](/~page/open_source) ulaşabilirsiniz."
   en-GB:
     status: published
-    title: "Research and development"
-    summary: "How should access change when one person works for several companies? We study how identity verification, membership and data separation interact."
+    title: Research
+    summary: How do permissions change when one person works for several companies? This technical example distinguishes identity checks from decisions about access.
     texts:
       case:
-        title: "When an employee invites a colleague"
-        text: "This example shows how the two products divide the work."
+        title: When an employee invites a colleague
+        text: This example shows how the two products divide the work.
       login:
-        title: "Who signed in?"
+        title: Who signed in?
         text: "{{idpass}} verifies the person’s identity. The application receives that information through OpenID Connect, an open standard."
       membership:
-        title: "Which company?"
+        title: Which company?
         text: "{{corecore}} checks whether the person belongs to the selected company."
       action:
-        title: "Can they invite others?"
+        title: Can they invite others?
         text: "{{corecore}} checks separately whether the person may invite members to that company."
       data:
-        title: "Separating company records"
-        lead: "The {{corecore}} architecture calls for a separate site and database for each company."
-        md: |
-          Consider two companies using the same application. Backing up one database requires no filtering of the other company’s records. [Explore the {{corecore}} architecture]({{corecore_dev}}).
-
-          For our [planned applications](/~page/product_vision), we are exploring how teams could share order details. A workshop should see a wardrobe’s measurements without gaining access to payment details.
+        title: Separating company records
+        lead: The {{corecore}} architecture calls for a separate site and database for each company.
+        md: Consider two companies using the same application. Backing up one database requires no filtering of the other company’s records. [Explore the {{corecore}} architecture]({{corecore_dev}}).
       source:
-        title: "Explore code and documentation"
-        md: "Read how applications connect in the [{{idpass}} documentation]({{idpass_url}}). Find both repositories on our [open source page](/~page/open_source)."
+        title: Explore code and documentation
+        md: Read how applications connect in the [{{idpass}} documentation]({{idpass_url}}). Find both repositories on our [open source page](/~page/open_source).
   de-DE:
     status: published
-    title: "Forschung und Entwicklung"
-    summary: "Wie ändern sich Rechte beim Wechsel zwischen Unternehmen? Wir untersuchen das Zusammenspiel von Identitätsprüfung, Mitgliedschaft und Datentrennung."
+    title: Forschung
+    summary: Wie ändern sich Berechtigungen beim Wechsel zwischen Unternehmen? Dieses technische Beispiel trennt die Identitätsprüfung von der Entscheidung über Zugriffsrechte.
     texts:
       case:
-        title: "Eine Mitarbeiterin möchte einen Kollegen einladen"
-        text: "Das Beispiel zeigt, wie die beiden Produkte die Aufgaben aufteilen."
+        title: Eine Mitarbeiterin möchte einen Kollegen einladen
+        text: Das Beispiel zeigt, wie die beiden Produkte die Aufgaben aufteilen.
       login:
-        title: "Wer meldet sich an?"
+        title: Wer meldet sich an?
         text: "{{idpass}} bestätigt die Identität. Die Anwendung erhält diese Information über den offenen Standard OpenID Connect."
       membership:
-        title: "Welche Firma?"
+        title: Welche Firma?
         text: "{{corecore}} prüft die Mitgliedschaft in der ausgewählten Firma."
       action:
-        title: "Darf sie andere einladen?"
+        title: Darf sie andere einladen?
         text: "{{corecore}} prüft gesondert, ob die Mitarbeiterin in dieser Firma Mitglieder einladen darf."
       data:
-        title: "Trennung der Unternehmensdaten"
-        lead: "Die Architektur von {{corecore}} sieht für jedes Unternehmen eine eigene Website und Datenbank vor."
-        md: |
-          Zwei Firmen nutzen dieselbe Anwendung. Bei einer Datensicherung für eine Firma müssen keine fremden Datensätze herausgefiltert werden. [Architektur von {{corecore}} ansehen]({{corecore_dev}}).
-
-          Für die [geplanten Anwendungen](/~page/product_vision) untersuchen wir, wie Teams Auftragsdaten teilen können. Die Werkstatt soll etwa die Maße eines Schranks sehen, ohne Zugriff auf Zahlungsdaten zu erhalten.
+        title: Trennung der Unternehmensdaten
+        lead: Die Architektur von {{corecore}} sieht für jedes Unternehmen eine eigene Website und Datenbank vor.
+        md: Zwei Firmen nutzen dieselbe Anwendung. Bei einer Datensicherung für eine Firma müssen keine fremden Datensätze herausgefiltert werden. [Architektur von {{corecore}} ansehen]({{corecore_dev}}).
       source:
-        title: "Code und Dokumentation"
-        md: "Die [Dokumentation von {{idpass}}]({{idpass_url}}) erklärt, wie Anwendungen sich verbinden. Beide Projekte finden Sie auf unserer [Open-Source-Seite](/~page/open_source)."
+        title: Code und Dokumentation
+        md: Die [Dokumentation von {{idpass}}]({{idpass_url}}) erklärt, wie Anwendungen sich verbinden. Beide Projekte finden Sie auf unserer [Open-Source-Seite](/~page/open_source).

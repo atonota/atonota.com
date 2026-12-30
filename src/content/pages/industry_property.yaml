@@ -24,7 +24,7 @@ translations:
         md: "Aday istasyona yakın üç daire seçer. İlki taşınma tarihine yetişmeyecektir. Danışman ikinci dairenin değişen ziyaret saatini teyit eder. İki daireyi gören aday üçüncü daireye başvurur."
       review:
         title: "Ekibiniz için sorular"
-        md: "İlanın güncelliğini kim kontrol ediyor? Değişen saat kime bildiriliyor? Aday başvurudan vazgeçerse hangi kayıtlar kapanıyor?\n\n**İlgili ürün planları**\n\n[Gayrimenkul](/~products/product-real-estate)\n\n[Müşteri ilişkileri yönetimi](/~products/product-crm)\n\n[Tüm sektörler](/~page/sectors)"
+        md: "İlanın güncelliğini kim kontrol ediyor? Değişen saat kime bildiriliyor? Aday başvurudan vazgeçerse hangi kayıtlar kapanıyor?\n\n**İlgili ürün planları**\n\n[Gayrimenkul](/~products/product-real-estate)\n\n[Müşteri ilişkileri yönetimi](/~products/product-crm)\n\n[Tüm uygulama sektörleri](/~page/sectors)"
   en-GB:
     status: published
     title: "Real estate"
@@ -39,7 +39,7 @@ translations:
         md: "A prospective tenant selects three flats near the station. The first becomes available too late. The agent confirms a revised viewing time for the second. After two viewings, the tenant applies for the third flat."
       review:
         title: "Questions for your team"
-        md: "Who checks listing accuracy? Who needs the revised time? Which records close if the applicant withdraws?\n\n**Related product plans**\n\n[Real estate](/~products/product-real-estate)\n\n[Customer relationship management](/~products/product-crm)\n\n[All industries](/~page/sectors)"
+        md: "Who checks listing accuracy? Who needs the revised time? Which records close if the applicant withdraws?\n\n**Related product plans**\n\n[Real estate](/~products/product-real-estate)\n\n[Customer relationship management](/~products/product-crm)\n\n[All industry applications](/~page/sectors)"
   de-DE:
     status: published
     title: "Immobilien"
@@ -54,4 +54,4 @@ translations:
         md: "Drei Wohnungen nahe dem Bahnhof kommen infrage. Die erste wird zu spät frei. Der Makler bestätigt die neue Besichtigungszeit für die zweite. Nach zwei Besichtigungen bewirbt sich die Interessentin um die dritte Wohnung."
       review:
         title: "Fragen für Ihr Team"
-        md: "Wer prüft die Angaben im Inserat? Wer braucht den neuen Termin? Welche Vorgänge enden bei einem Rückzug?\n\n**Passende Produktpläne**\n\n[Immobilien](/~products/product-real-estate)\n\n[Kundenbeziehungen](/~products/product-crm)\n\n[Alle Branchen](/~page/sectors)"
+        md: "Wer prüft die Angaben im Inserat? Wer braucht den neuen Termin? Welche Vorgänge enden bei einem Rückzug?\n\n**Passende Produktpläne**\n\n[Immobilien](/~products/product-real-estate)\n\n[Kundenbeziehungen](/~products/product-crm)\n\n[Anwendungen nach Branche](/~page/sectors)"

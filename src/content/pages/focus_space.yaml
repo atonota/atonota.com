@@ -1,0 +1,65 @@
+id: focus_space
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Uydu ve uzay teknolojileri"
+    summary: "Uydu hizmetlerinde görev süresini, veri aktarımını ve işletme giderlerini birlikte değerlendiriyoruz."
+    texts:
+      thesis:
+        title: "Görev ömrü hizmet maliyetini nasıl etkiliyor?"
+        lead: "Uzun bir görev başlangıç maliyetini daha fazla veri teslimatına yayabilir."
+        md: "Yerdeki alıcıların kapasitesi sınırlıysa ek süre beklenen geliri sağlamayabilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Kamuya açık görev durumunu ve işletme maliyetlerini belirtin. Planlanan süreyi gerçekleşen süreden ayırın."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir ekip aynı uydu için iki görev süresi varsayar. Kullanılabilir görüntü başına maliyeti iki durumda da hesaplar."
+        md: |
+          - [Veri merkezi altyapıları](/~page/focus_centres)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=space)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#space)
+  en-GB:
+    status: published
+    title: "Satellites and space technology"
+    summary: "We consider mission duration, data transmission and operating costs for satellite services."
+    texts:
+      thesis:
+        title: "How does mission life affect service costs?"
+        lead: "A longer mission could spread initial costs across more data deliveries."
+        md: "Limited ground station capacity could constrain revenue from the extra time."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Report public mission status and operating costs. Separate planned duration from elapsed time."
+      example:
+        title: "Illustrative scenario"
+        lead: "A team models two lifetimes for one satellite. It calculates cost per usable image for each."
+        md: |
+          - [Data centre infrastructure](/~page/focus_centres)
+          - [Introduce your venture in this field](/~page/founders?focus=space)
+          - [Back to investment focus](/~page/investment_focus#space)
+  de-DE:
+    status: published
+    title: "Satelliten und Raumfahrt"
+    summary: "Bei Satellitendiensten betrachten wir Missionsdauer, Datenübertragung und Betriebskosten gemeinsam."
+    texts:
+      thesis:
+        title: "Wie beeinflusst die Missionsdauer die Kosten des Dienstes?"
+        lead: "Eine längere Mission könnte die Anfangskosten auf mehr Datenlieferungen verteilen."
+        md: "Begrenzte Bodenstationen könnten den zusätzlichen Erlös einschränken."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Nennen Sie den öffentlichen Missionsstand und die Betriebskosten. Trennen Sie geplante von bisheriger Laufzeit."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Team nimmt für denselben Satelliten zwei Laufzeiten an. Es berechnet jeweils die Kosten je nutzbarem Bild."
+        md: |
+          - [Rechenzentren](/~page/focus_centres)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=space)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#space)

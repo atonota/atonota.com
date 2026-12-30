@@ -1,0 +1,65 @@
+id: focus_software
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Kurumsal yazılımlar"
+    summary: "Kurumsal yazılımların satın alma, satış veya muhasebe gibi günlük işlere nasıl yerleştiğini inceliyoruz."
+    texts:
+      thesis:
+        title: "Hangi iş süreci düzenli kullanımı açıklıyor?"
+        lead: "Tekrarlanan veri girişi azalırsa çalışanlar siparişleri daha hızlı tamamlayabilir."
+        md: "Yüksek geçiş maliyeti de müşterinin aboneliğini yenilemesine neden olabilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Kullanım süresini, tamamlanan işleri ve yenileme nedenlerini aynı müşteri grubunda karşılaştırın."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir satış ekibi yeni teklif aracını altı ay kullanır. Hangi tekliflerin hâlâ ayrı bir dosyada hazırlandığını araştırır."
+        md: |
+          - [Bulut bilişim](/~page/focus_cloud)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=software)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#software)
+  en-GB:
+    status: published
+    title: "Enterprise software"
+    summary: "We examine how enterprise software fits into daily purchasing, sales or accounting tasks."
+    texts:
+      thesis:
+        title: "Which workflow explains continued use?"
+        lead: "Reducing duplicate data entry could help staff process orders faster."
+        md: "High switching costs could also explain renewals."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Compare usage duration, completed tasks and reasons for renewal within one customer group."
+      example:
+        title: "Illustrative scenario"
+        lead: "A sales team uses a quotation tool for six months. It checks which quotes still require a separate spreadsheet."
+        md: |
+          - [Cloud computing](/~page/focus_cloud)
+          - [Introduce your venture in this field](/~page/founders?focus=software)
+          - [Back to investment focus](/~page/investment_focus#software)
+  de-DE:
+    status: published
+    title: "Unternehmenssoftware"
+    summary: "Wir betrachten, wie Unternehmenssoftware den Alltag in Einkauf, Vertrieb oder Buchhaltung unterstützt."
+    texts:
+      thesis:
+        title: "Welcher Arbeitsablauf erklärt die regelmäßige Nutzung?"
+        lead: "Weniger doppelte Eingaben könnten die Auftragsbearbeitung beschleunigen."
+        md: "Hohe Wechselkosten könnten ebenfalls zur Vertragsverlängerung führen."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Vergleichen Sie Nutzungsdauer, erledigte Aufgaben und Verlängerungsgründe innerhalb derselben Kundengruppe."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Vertriebsteam nutzt sechs Monate lang eine Angebotssoftware. Es untersucht, welche Angebote weiterhin in einer separaten Tabelle entstehen."
+        md: |
+          - [Cloud-Computing](/~page/focus_cloud)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=software)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#software)

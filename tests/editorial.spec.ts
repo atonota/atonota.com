@@ -36,3 +36,16 @@ for (const locale of LOCALE_CODES) {
     expect(requests).toEqual([]);
   });
 }
+
+test('investment area reaches an editable founder draft without supplying a required answer', async ({page}) => {
+  await open(page, 'tr/yatirim-alanlari/yapay-zeka-islemcileri');
+  await page.locator('main a[href$="?focus=ai"]').first().click();
+  const issue = page.locator('#answer-1');
+  await expect(issue).toHaveValue(/Yapay zekâ işlemcileri/);
+  await page.locator('#answer-0').fill('Deneme');
+  await page.locator('#founder-draft button').click();
+  await expect(issue).toBeFocused();
+  await issue.fill('Yeni açıklama');
+  await expect(issue).toHaveValue('Yeni açıklama');
+  expect(page.url()).not.toContain('Deneme');
+});

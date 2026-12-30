@@ -7,7 +7,7 @@
     "tr-TR": {
       "summary": "Müşteriye verilen bir söz, satış ekibi içinde el değiştirebilir. Görüşme kaydında bir sonraki adımın tarihi ve sorumlusu açıkça yer almalıdır.",
       "scenario": "Alıcı, fiyat teklifinden önce numune talep eder. Satış temsilcisi sevkiyatı depoyla planlar ve teslimden sonra alıcıyı aramayı üstlenir.",
-      "platform": "Amacımız, satış temsilcisinin aramadan önce müşteri notlarını inceleyebilmesi. Bu notlara yalnızca corecore üzerinden yetki alan satış ekibi erişebilmeli.",
+      "platform": "Amaç, satış temsilcisinin aramadan önce müşteri notlarını inceleyebilmesi. Bu notlara yalnızca corecore üzerinden yetki alan satış ekibi erişebilmeli.",
       "contactTitle": "Müşteri görüşmelerini kim takip ediyor?"
     },
     "de-DE": {
@@ -19,7 +19,7 @@
     "en-GB": {
       "summary": "A commitment to a customer can pass from one sales representative to another. The record should make clear who will follow up and when.",
       "scenario": "A buyer requests a sample before a quote. The representative arranges dispatch with the warehouse and agrees to call after delivery.",
-      "platform": "We aim to let representatives review customer notes before calling. Only sales staff authorised through corecore would have access.",
+      "platform": "The plan is to let representatives review customer notes before calling. Only sales staff authorised through corecore would have access.",
       "contactTitle": "Who follows up after your sales calls?"
     }
   },
@@ -31,7 +31,7 @@
     "tr-TR": {
       "summary": "Bölgesel satış eğilimleri, yöneticilerin hangi fırsatlara öncelik vereceğini belirlemesine yardımcı olur.",
       "scenario": "Bir bölgede denemeden sonra sipariş verenlerin oranı düşer. Yönetici diğer bölgelerin sonuçlarını karşılaştırır ve yanıtsız kalan deneme taleplerini inceler.",
-      "platform": "Bölge müdürleri karşılaştırmalı raporlarla satış önceliklerini belirleyebilmeli. Raporlara erişimde corecore üzerindeki şirket görevlerini esas almayı planlıyoruz.",
+      "platform": "Bölge müdürleri karşılaştırmalı raporlarla satış önceliklerini belirleyebilmeli. Raporlara erişim corecore üzerindeki şirket görevlerine bağlı olmalı.",
       "contactTitle": "Hangi satış göstergeleri önceliklerinizi belirliyor?"
     },
     "de-DE": {
@@ -55,7 +55,7 @@
     "tr-TR": {
       "summary": "İlk temastan randevuya kadar müşterinin yanıtına göre hareket etmek gereksiz hatırlatmaları önler.",
       "scenario": "Bir fuarda alıcı ürün sunumunu talep eder. Temsilci sunumu iletir. Alıcı randevu alınca temsilci planladığı hatırlatmayı iptal eder.",
-      "platform": "Temsilci hatırlatma göndermeden önce alıcının yanıtını kontrol edebilmeli. Yazışmalara erişimde corecore üzerindeki şirket üyeliğini kullanmayı hedefliyoruz.",
+      "platform": "Temsilci hatırlatma göndermeden önce alıcının yanıtını kontrol edebilmeli. Yazışmalara erişim için corecore üzerinden şirket üyeliği doğrulanmalı.",
       "contactTitle": "İlk görüşmeden sonra müşteriye ne zaman dönüyorsunuz?"
     },
     "de-DE": {
@@ -67,7 +67,7 @@
     "en-GB": {
       "summary": "Responding to each buyer’s actions between first contact and booking helps avoid unnecessary reminders.",
       "scenario": "A buyer requests a presentation at a trade fair. The representative sends it and cancels the reminder once the buyer books a meeting.",
-      "platform": "Before sending a reminder, representatives should be able to check the buyer’s reply. We intend to base access to correspondence on company membership in corecore.",
+      "platform": "Before sending a reminder, representatives should be able to check the buyer’s reply. The plan is to base access to correspondence on company membership in corecore.",
       "contactTitle": "When do you follow up with new contacts?"
     }
   },
@@ -79,7 +79,7 @@
     "tr-TR": {
       "summary": "Güncel ürün belgeleri, farklı temsilcilerin bayilere tutarlı teknik bilgiler vermesini sağlar.",
       "scenario": "Bayi iki modelin kapasitesini sorar. Yeni başlayan temsilci son karşılaştırma tablosundan yararlanarak hangi modelin bayinin ihtiyacını karşıladığını açıklar.",
-      "platform": "Yetkili temsilcilerin bayiye model önerirken şirketin güncel belgelerine başvurabilmesi için corecore üzerinden erişim sağlamayı planlıyoruz.",
+      "platform": "Yetkili temsilciler bayiye model önerirken corecore üzerinden şirketin güncel belgelerine erişebilmeli.",
       "contactTitle": "Satış ekibiniz güncel ürün bilgilerine nasıl ulaşıyor?"
     },
     "de-DE": {
@@ -91,7 +91,7 @@
     "en-GB": {
       "summary": "Up-to-date product documents help sales representatives give dealers consistent technical advice.",
       "scenario": "A dealer asks about the capacity of two models. A new representative uses the latest comparison chart to explain which model meets the dealer’s needs.",
-      "platform": "We plan to give authorised representatives access to company documents through corecore when recommending models to dealers.",
+      "platform": "The plan is to give authorised representatives access to company documents through corecore when recommending models to dealers.",
       "contactTitle": "How do your representatives find current product information?"
     }
   },
@@ -103,7 +103,7 @@
     "tr-TR": {
       "summary": "Satış ve finans ekipleri, gelir tahminlerindeki farkı açıklamak için sözleşme tarihlerini karşılaştırır.",
       "scenario": "Çeyrek sonu tahminleri uyuşmaz. Ekipler, başlangıcı ertelenen sözleşmeyi belirler. Finans ekibi beklenen geliri sonraki çeyreğin planına taşır.",
-      "platform": "Hedefimiz, satış ve finans ekiplerinin aynı gelir tahminini inceleyerek dönem farklarını açıklayabilmesi. Erişim için corecore üzerindeki görevleri esas alacağız.",
+      "platform": "Hedef, satış ve finans ekiplerinin aynı gelir tahminini inceleyerek dönem farklarını açıklayabilmesi. Erişimi corecore üzerindeki görevler belirlemeli.",
       "contactTitle": "Gelir tahminlerinizi nasıl karşılaştırıyorsunuz?"
     },
     "de-DE": {
@@ -127,7 +127,7 @@
     "tr-TR": {
       "summary": "Yenileme öncesinde değişen sözleşme maddelerini belirlemek, hukuk incelemesinin kapsamını netleştirir.",
       "scenario": "Tedarikçi yeni taslakta teslim süresini uzatır. Satın alma sorumlusu iki sürümü karşılaştırır ve onaydan önce hukuk ekibinin görüşünü alır.",
-      "platform": "Sözleşmeyi inceleyen hukukçuyla onaylayan yönetici farklı kişiler olabilir. Şirketin bu iki yetkiyi corecore üzerinden ayrı ayrı verebilmesini amaçlıyoruz.",
+      "platform": "Sözleşmeyi inceleyen hukukçuyla onaylayan yönetici farklı kişiler olabilir. Şirketin bu iki yetkiyi corecore üzerinden ayrı ayrı verebilmesi öngörülüyor.",
       "contactTitle": "Sözleşme değişikliklerini kim inceliyor?"
     },
     "de-DE": {
@@ -139,7 +139,7 @@
     "en-GB": {
       "summary": "Identifying changes before a contract renewal helps legal teams focus their review on revised terms.",
       "scenario": "A supplier proposes a longer lead time at renewal. The buyer compares the drafts and asks for legal advice before approving the change.",
-      "platform": "A solicitor may review a draft while a manager approves it. We intend to let companies assign these permissions separately in corecore.",
+      "platform": "A solicitor may review a draft while a manager approves it. The plan is to let companies assign these permissions separately in corecore.",
       "contactTitle": "Who reviews changes to your contracts?"
     }
   },
@@ -151,7 +151,7 @@
     "tr-TR": {
       "summary": "Etkinliğe katılanlarla kaydını tamamlayıp katılamayanların farklı bilgilere ihtiyacı vardır.",
       "scenario": "Pazarlama ekibi çevrim içi seminer için iki gönderim kuralı belirler. Katılımcılara anket, katılamayanlara seminer kaydının bağlantısı gider.",
-      "platform": "Pazarlama ekibinin katılım durumuna göre gönderim kurallarını değiştirebilmesi için corecore üzerinden düzenleme yetkisi vermeyi hedefliyoruz.",
+      "platform": "Pazarlama ekibi corecore üzerinden alacağı yetkiyle gönderim kurallarını katılım durumuna göre değiştirebilmeli.",
       "contactTitle": "Etkinlik sonrası mesajları nasıl belirliyorsunuz?"
     },
     "de-DE": {
@@ -175,7 +175,7 @@
     "tr-TR": {
       "summary": "Tamamlanan başvuru başına maliyet, reklam bütçesinin kampanyalar arasında nasıl dağıtılacağına yön verir.",
       "scenario": "İki ilan benzer sayıda tıklama alır. Ekip aynı dönemin başvuru maliyetlerini karşılaştırır ve daha düşük maliyetli ilana ek bütçe ayırır.",
-      "platform": "Reklam bütçesini dağıtmadan önce harcamaları inceleyecek kişileri şirketler seçebilmeli. Bu seçim için corecore üzerinde görev bazında yetkiler öngörüyoruz.",
+      "platform": "Reklam bütçesini dağıtmadan önce harcamaları inceleyecek kişileri şirketler seçebilmeli. Bu seçim için corecore üzerinde görev bazında yetkiler öngörülüyor.",
       "contactTitle": "Reklam bütçenizi hangi sonuçlara göre dağıtıyorsunuz?"
     },
     "de-DE": {
@@ -199,7 +199,7 @@
     "tr-TR": {
       "summary": "Abonelerin konu tercihleri, editörlerin her bülten için doğru alıcı listesini oluşturmasını sağlar.",
       "scenario": "Eğitim takvimi yayımlanınca editör, eğitim haberlerini seçen aboneleri belirler. Kayıt bağlantılarını kontrol ettikten sonra gönderim tarihini seçer.",
-      "platform": "Editörler gönderimden önce abone tercihlerini kontrol ederken şirketin dağıtım listelerine ihtiyaç duyar. Bu listeleri corecore üzerinden yetkili editörlerle sınırlamayı amaçlıyoruz.",
+      "platform": "Editörler gönderimden önce abone tercihlerini kontrol ederken şirketin dağıtım listelerine ihtiyaç duyar. Bu listelere yalnızca corecore üzerinden yetki alan editörler erişebilmeli.",
       "contactTitle": "Bülten alıcılarını nasıl seçiyorsunuz?"
     },
     "de-DE": {
@@ -211,7 +211,7 @@
     "en-GB": {
       "summary": "Subscribers’ preferences help editors select the right recipients for each newsletter.",
       "scenario": "A new course calendar comes out. The editor selects subscribers who opted for training updates and schedules the email after checking the links.",
-      "platform": "Editors need mailing lists to check subscriber preferences before sending a newsletter. We aim to restrict access to authorised editors through corecore.",
+      "platform": "Editors need mailing lists to check subscriber preferences before sending a newsletter. The plan is to restrict access to authorised editors through corecore.",
       "contactTitle": "How do you select newsletter recipients?"
     }
   },
@@ -223,7 +223,7 @@
     "tr-TR": {
       "summary": "Farklı kanallarda tekrarlanan sorular, iletişim ekibine yayın planında hangi bilgilere yer vereceğini gösterir.",
       "scenario": "Etkinliğe katılacak kişiler giriş kapısını sorar. Ekip önceki yanıtları karşılaştırır ve tüm kanallar için girişi gösteren bir kroki hazırlar.",
-      "platform": "Ortak bir yanıtın yayın tarihini belirleyecek editörlere corecore üzerindeki iletişim ekibi üyeliğine göre takvim erişimi vermeyi amaçlıyoruz.",
+      "platform": "Yayın tarihini belirleyen editörler, corecore üzerindeki iletişim ekibi üyeliğiyle takvime erişebilmeli.",
       "contactTitle": "Hangi soruları yayın planınıza alıyorsunuz?"
     },
     "de-DE": {
@@ -247,7 +247,7 @@
     "tr-TR": {
       "summary": "Arama sonuçlarıyla şube sayfasındaki çalışma saatlerinin tutarlı olması müşterilerin ziyaretlerini planlamasını kolaylaştırır.",
       "scenario": "Şube cumartesi günleri de açılmaya başlar. Yönetici şube sayfasını yerel işletme kaydıyla karşılaştırır ve eski saatleri düzeltir.",
-      "platform": "Şirketlerin, çalışma saatlerini güncelleme yetkisini corecore üzerinden ilgili şube yöneticisine devredebilmesini hedefliyoruz.",
+      "platform": "Şirketlerin, çalışma saatlerini güncelleme yetkisini corecore üzerinden ilgili şube yöneticisine devredebilmesi öngörülüyor.",
       "contactTitle": "Şube bilgilerini kim güncel tutuyor?"
     },
     "de-DE": {
@@ -259,7 +259,7 @@
     "en-GB": {
       "summary": "Consistent opening hours in search results and on branch pages help customers plan their visits.",
       "scenario": "A branch starts opening on Saturdays. The manager compares the branch page with the local business listing and updates outdated opening hours.",
-      "platform": "Our proposal would let companies use corecore to give each branch manager permission to update local opening hours.",
+      "platform": "The proposal would let companies use corecore to give each branch manager permission to update local opening hours.",
       "contactTitle": "Who keeps your branch details up to date?"
     }
   },
@@ -271,7 +271,7 @@
     "tr-TR": {
       "summary": "Ortak kampanyalarda başvurunun kaynağını doğrulamak, aynı talebin iki kez sayılmasını önler.",
       "scenario": "İki iş ortağı aynı üreticiyi etkinliğe davet eder. Ekip, üreticinin kullandığı kayıt bağlantısından başvurunun hangi kampanyaya ait olduğunu belirler.",
-      "platform": "Her iş ortağı başvuruların kaynağını kendi kampanyalarında inceleyebilmeli. Erişimi corecore üzerindeki şirket kaydıyla sınırlamayı hedefliyoruz.",
+      "platform": "Her iş ortağı başvuruların kaynağını kendi kampanyalarında inceleyebilmeli. Erişim corecore üzerindeki şirket kaydıyla sınırlı olmalı.",
       "contactTitle": "İş ortaklarından gelen başvuruları nasıl ayırt ediyorsunuz?"
     },
     "de-DE": {
@@ -295,7 +295,7 @@
     "tr-TR": {
       "summary": "Mağaza ve internet kayıtlarını birleştirmeden önce müşteri numaralarını karşılaştırmak, farklı kişilerin bilgilerinin karışmasını önler.",
       "scenario": "Mağaza ve internet sitesinde aynı adla iki kayıt bulunur. Numaralar farklı olduğu için ekip doğrulama tamamlanana kadar kayıtları ayrı tutar.",
-      "platform": "Benzer kayıtları birleştirmeden önce kimin karşılaştırma yapabileceğine şirket karar vermeli. Bu yetkiyi corecore üzerinden tanımlamayı planlıyoruz.",
+      "platform": "Benzer kayıtları birleştirmeden önce kimin karşılaştırma yapabileceğine şirket karar vermeli. Şirket bu yetkiyi corecore üzerinden tanımlayabilmeli.",
       "contactTitle": "Müşteri kayıtlarını nasıl doğruluyorsunuz?"
     },
     "de-DE": {
@@ -307,7 +307,7 @@
     "en-GB": {
       "summary": "Checking customer numbers before combining shop and website records helps keep different customers’ details separate.",
       "scenario": "Two records share a name across a shop and its website. Different customer numbers prompt the team to keep them separate until verified.",
-      "platform": "Before staff merge similar records, the company should decide who may compare them. We plan to support that decision with permissions in corecore.",
+      "platform": "Before staff merge similar records, the company should decide who may compare them. The plan is to support that decision with permissions in corecore.",
       "contactTitle": "How do you verify matching customer records?"
     }
   },
@@ -319,7 +319,7 @@
     "tr-TR": {
       "summary": "Yorumları ziyaret saatine göre incelemek, şube yöneticilerinin hizmetteki aksaklıkları belirlemesine yardımcı olur.",
       "scenario": "Birkaç ziyaretçi uzun süre beklediğini belirtir. Yönetici yorumları saatlere göre gruplar ve şube toplantısında öğle yoğunluğunu gündeme alır.",
-      "platform": "Şube müdürlerinin toplantı öncesinde kendi şubelerine ait yorumları inceleyebilmesi için corecore üzerindeki görev bilgilerini kullanmayı planlıyoruz.",
+      "platform": "Şube müdürleri corecore üzerindeki görevlerine göre kendi şubelerinin yorumlarını toplantı öncesinde inceleyebilmeli.",
       "contactTitle": "Yorumlarda hangi sorunlar tekrarlanıyor?"
     },
     "de-DE": {
@@ -343,7 +343,7 @@
     "tr-TR": {
       "summary": "Bir destek talebi el değiştirdiğinde hangi ekibin neye karar vereceği açık olmalıdır.",
       "scenario": "Müşteri hasarlı teslimat bildirir. Temsilci hasar fotoğraflarını talebe ekler ve lojistik ekibinden ürün değişimi konusunda karar bekler.",
-      "platform": "Ürün değişimine karar verecek lojistik ekibiyle destek temsilcisinin aynı talebi inceleyebilmesi için corecore üzerinden talep bazında erişim öngörüyoruz.",
+      "platform": "Ürün değişimine karar verecek lojistik ekibiyle destek temsilcisinin aynı talebi inceleyebilmesi için corecore üzerinden talep bazında erişim öngörülüyor.",
       "contactTitle": "Destek taleplerini ekipler arasında nasıl devrediyorsunuz?"
     },
     "de-DE": {
@@ -367,7 +367,7 @@
     "tr-TR": {
       "summary": "Alışveriş sırasında ziyaretçinin hangi adımda olduğunu bilmek, temsilcinin doğru yönlendirme yapmasını sağlar.",
       "scenario": "Ziyaretçi teslimat seçeneklerini bulamaz. Temsilci hangi ekranın açık olduğunu sorar ve seçeneklerin adres seçiminden sonra görüneceğini açıklar.",
-      "platform": "Mağaza sohbetlerini yalnızca corecore üzerinden yetki alan temsilcilerin görebilmesini hedefliyoruz. Böylece temsilci, müşteriye yol gösterirken geçmiş mesajlara başvurabilir.",
+      "platform": "Mağaza sohbetlerini yalnızca corecore üzerinden yetki alan temsilcilerin görebilmesi öngörülüyor. Böylece temsilci, müşteriye yol gösterirken geçmiş mesajlara başvurabilir.",
       "contactTitle": "Müşterileriniz alışverişin hangi adımında destek alıyor?"
     },
     "de-DE": {
@@ -379,7 +379,7 @@
     "en-GB": {
       "summary": "Knowing where shoppers are in the checkout process helps agents explain the next step.",
       "scenario": "A visitor cannot find the delivery options. The agent checks which screen is open and explains that delivery options appear after address selection.",
-      "platform": "We aim to limit shop chats to agents authorised through corecore. They could read earlier messages before guiding a shopper.",
+      "platform": "The plan is to limit shop chats to agents authorised through corecore. They could read earlier messages before guiding a shopper.",
       "contactTitle": "Where do your shoppers need help?"
     }
   },
@@ -391,7 +391,7 @@
     "tr-TR": {
       "summary": "Kurulumdan sonra müşterinin kendi iş hedeflerine göre ilerlemesini değerlendirmek, eğitim ihtiyacını ortaya çıkarır.",
       "scenario": "Müşteri ilk aylık raporunu tamamlayamaz. Müşteri yöneticisi eksik veri girişi adımını belirler ve sonraki eğitimi bu adıma ayırır.",
-      "platform": "Müşteri yöneticisi bir sonraki eğitimi seçerken hedefleri ve eğitim notlarını birlikte inceleyebilmeli. Erişim için corecore üzerindeki şirket üyeliğini esas almayı amaçlıyoruz.",
+      "platform": "Müşteri yöneticisi bir sonraki eğitimi seçerken hedefleri ve eğitim notlarını birlikte inceleyebilmeli. Erişim için corecore üzerindeki şirket üyeliği esas alınmalı.",
       "contactTitle": "Müşterilerinizin ilerlemesini nasıl değerlendiriyorsunuz?"
     },
     "de-DE": {
@@ -415,7 +415,7 @@
     "tr-TR": {
       "summary": "Açık yönlendirme kuralları, destek ekibinin inceleme gerektiren mesajlara zaman ayırmasına yardımcı olur.",
       "scenario": "Müşteriler genel destek adresinden fatura kopyası talep eder. Yönetici açık talepler için faturalandırma ekibini görevlendirir. Belirsiz mesajlar ilk incelemede kalır.",
-      "platform": "Hangi taleplerin doğrudan faturalandırmaya gideceğini destek yöneticileri belirlemeli. Yönlendirme kurallarını değiştirme yetkisini corecore üzerinden bu yöneticilere vermeyi planlıyoruz.",
+      "platform": "Hangi taleplerin doğrudan faturalandırmaya gideceğini destek yöneticileri belirlemeli. Bu yöneticiler corecore üzerinden yönlendirme kurallarını değiştirme yetkisi alabilmeli.",
       "contactTitle": "Hangi talepler önce inceleme gerektiriyor?"
     },
     "de-DE": {
@@ -427,7 +427,7 @@
     "en-GB": {
       "summary": "Clear routing rules give support teams more time to review requests that need individual attention.",
       "scenario": "Customers email general support for invoice copies. The manager sets a rule to route clear requests to billing. Ambiguous messages stay in the review queue.",
-      "platform": "Support managers should decide which requests go straight to billing. We propose giving them permission to edit routing rules through corecore.",
+      "platform": "Support managers should decide which requests go straight to billing. The plan proposes giving them permission to edit routing rules through corecore.",
       "contactTitle": "Which requests need an initial review?"
     }
   },
@@ -439,7 +439,7 @@
     "tr-TR": {
       "summary": "Üretim tarihini belirlemek için depodaki miktarı ve satın alınacak malzemenin teslim süresini birlikte değerlendirmek gerekir.",
       "scenario": "Yeni sipariş için depodaki kumaş yetmez. Planlamacı eksik miktarı satın alma ekibine bildirir ve üretim başlangıcını kumaşın teslimine göre belirler.",
-      "platform": "Üretim tarihi belirlenirken depo, satın alma ve üretim ekiplerinin aynı siparişi inceleyebilmesi hedefleniyor. Her ekip için corecore üzerinde ayrı erişim yetkileri öngörüyoruz.",
+      "platform": "Üretim tarihi belirlenirken depo, satın alma ve üretim ekiplerinin aynı siparişi inceleyebilmesi hedefleniyor. Her ekip için corecore üzerinde ayrı erişim yetkileri öngörülüyor.",
       "contactTitle": "Malzeme ihtiyacı üretim planınızı nasıl etkiliyor?"
     },
     "de-DE": {
@@ -463,7 +463,7 @@
     "tr-TR": {
       "summary": "Banka hareketleriyle muhasebe kayıtlarını karşılaştırmak, ay kapanışından önce eksik kayıtları ortaya çıkarır.",
       "scenario": "Muhasebeci banka ekstresinde kayda geçmemiş bir kesinti bulur. Dekontu kontrol eder ve işlem ücretini ilgili gider hesabına kaydeder.",
-      "platform": "Ay kapanışında şirket hesaplarını karşılaştıracak kişiler için corecore üzerinde muhasebe yetkisi öngörüyoruz.",
+      "platform": "Ay kapanışında şirket hesaplarını karşılaştıracak kişiler için corecore üzerinde muhasebe yetkisi öngörülüyor.",
       "contactTitle": "Ay kapanışından önce hangi hesapları karşılaştırıyorsunuz?"
     },
     "de-DE": {
@@ -487,7 +487,7 @@
     "tr-TR": {
       "summary": "Seyahat giderlerini belgeleriyle birlikte değerlendiren yöneticiler, geri ödenecek tutarı kişisel harcamalardan ayırabilir.",
       "scenario": "Çalışan otel faturasında kişisel bir harcama görür. Bu tutarı düşer ve faturayla birlikte yalnızca konaklama bedelini onaya sunar.",
-      "platform": "Masrafı bildiren çalışanla ödemeyi onaylayan yönetici için corecore üzerinde farklı görevler tanımlamayı amaçlıyoruz.",
+      "platform": "Masrafı bildiren çalışanla ödemeyi onaylayan yönetici için corecore üzerinde farklı görevler tanımlanabilmeli.",
       "contactTitle": "Seyahat giderlerini kim onaylıyor?"
     },
     "de-DE": {
@@ -499,7 +499,7 @@
     "en-GB": {
       "summary": "Reviewing travel claims alongside receipts helps managers distinguish reimbursable costs from personal purchases.",
       "scenario": "An employee notices a personal purchase on the hotel bill. They deduct that amount and submit only the accommodation cost for approval.",
-      "platform": "We propose separate roles in corecore for employees who submit claims and managers who approve them.",
+      "platform": "The plan proposes separate roles in corecore for employees who submit claims and managers who approve them.",
       "contactTitle": "Who approves travel expenses?"
     }
   },
@@ -511,7 +511,7 @@
     "tr-TR": {
       "summary": "Kısmi ödemelerin doğru faturaya kaydedilmesi, müşteriye bildirilen borcun güncel kalmasını sağlar.",
       "scenario": "Müşteri faturanın bir bölümünü öder. Tahsilat sorumlusu banka hareketini faturayla eşleştirir ve hatırlatmada yalnızca kalan tutarı belirtir.",
-      "platform": "Şirket, hatırlatma öncesinde faturaları ve ödemeleri kimin karşılaştıracağını corecore üzerinden belirleyebilmeli. Erişimi bu karara göre düzenlemeyi hedefliyoruz.",
+      "platform": "Şirket, hatırlatma öncesinde faturaları ve ödemeleri kimin karşılaştıracağını corecore üzerinden belirleyebilmeli. Erişim bu karara göre düzenlenmeli.",
       "contactTitle": "Kısmi ödemeleri nasıl takip ediyorsunuz?"
     },
     "de-DE": {
@@ -535,7 +535,7 @@
     "tr-TR": {
       "summary": "Abonelik gelirini tahmin ederken paket değişikliğinin hangi dönemde geçerli olacağı önem taşır.",
       "scenario": "Müşteri yenilemede daha küçük bir pakete geçer. Finans ekibi mevcut dönemi değiştirmeden yeni fiyatı sonraki dönemin tahminine yansıtır.",
-      "platform": "Paket değişikliğinin gelir tahminine etkisini incelemek isteyen finans uzmanlarına corecore üzerinden yetkileri kapsamında erişim vermeyi planlıyoruz.",
+      "platform": "Finans uzmanları, corecore yetkileri kapsamında paket değişikliğinin gelir tahminine etkisini inceleyebilmeli.",
       "contactTitle": "Paket değişikliklerini tahminlerinize nasıl yansıtıyorsunuz?"
     },
     "de-DE": {
@@ -559,7 +559,7 @@
     "tr-TR": {
       "summary": "Ödeme sonucu belirsiz kaldığında siparişin durumu, sağlayıcının işlem kaydıyla doğrulanmalıdır.",
       "scenario": "Ödeme sırasında bağlantı kesilir. Ekip işlem numarasını sağlayıcının kaydıyla karşılaştırır ve ödeme doğrulanana kadar siparişi bekletir.",
-      "platform": "Siparişin onayına karar verecek kişinin ödeme kaydını inceleyebilmesi için corecore üzerinden şirket ve mağaza yetkilerini doğrulamayı hedefliyoruz.",
+      "platform": "Siparişi onaylayacak kişi ödeme kaydını incelemeden önce corecore üzerinden şirket ve mağaza yetkileri doğrulanmalı.",
       "contactTitle": "Sonucu belirsiz ödemeleri nasıl doğruluyorsunuz?"
     },
     "de-DE": {
@@ -571,7 +571,7 @@
     "en-GB": {
       "summary": "When a payment outcome is unclear, the order team needs to check the provider’s transaction record.",
       "scenario": "The connection drops during checkout. The team checks the transaction reference against the provider’s records and holds the order pending payment confirmation.",
-      "platform": "We aim to check both company and shop permissions in corecore before staff review a payment for order release.",
+      "platform": "The plan is to check both company and shop permissions in corecore before staff review a payment for order release.",
       "contactTitle": "How do you verify unconfirmed payments?"
     }
   },
@@ -583,7 +583,7 @@
     "tr-TR": {
       "summary": "Tedarikçi faturalarını teslim belgeleriyle karşılaştırmak, ödeme öncesinde inceleme gerektiren miktar farklarını gösterir.",
       "scenario": "Faturada 50, teslim belgesinde 48 parça görünür. Muhasebe ekibi bu tür farkların ödeme öncesinde incelenmesi için bir kural belirler.",
-      "platform": "Miktar farkını inceleyen muhasebecinin ödeme onayı vermesi gerekmeyebilir. Bu iki sorumluluk için corecore üzerinde ayrı yetkiler öngörüyoruz.",
+      "platform": "Miktar farkını inceleyen muhasebecinin ödeme onayı vermesi gerekmeyebilir. Bu iki sorumluluk için corecore üzerinde ayrı yetkiler öngörülüyor.",
       "contactTitle": "Hangi fatura farkları inceleme gerektiriyor?"
     },
     "de-DE": {
@@ -607,7 +607,7 @@
     "tr-TR": {
       "summary": "Satış vergisi ve KDV hesaplarını inceleyen uzmanların siparişin teslimat bilgilerini doğrulaması gerekir.",
       "scenario": "Siparişte teslimat ülkesi eksiktir. Vergi uzmanı hesabı incelemeden önce satış ekibinden teslimat adresini doğrulamasını talep eder.",
-      "platform": "Vergi uzmanlarının hesaplamayı değerlendirirken şirketin teslimat kayıtlarını inceleyebilmesi için corecore üzerinden yetkili erişim sağlamayı amaçlıyoruz.",
+      "platform": "Yetkili vergi uzmanları hesaplamayı değerlendirirken corecore üzerinden şirketin teslimat kayıtlarını inceleyebilmeli.",
       "contactTitle": "Vergi incelemesinde hangi kayıtları kullanıyorsunuz?"
     },
     "de-DE": {
@@ -619,7 +619,7 @@
     "en-GB": {
       "summary": "Tax specialists need verified delivery details when reviewing sales tax and VAT calculations.",
       "scenario": "An order is missing its destination country. The specialist asks sales to confirm the address before reviewing the tax calculation.",
-      "platform": "Our aim is to give authorised tax specialists access through corecore to the delivery records needed for their review.",
+      "platform": "The aim is to give authorised tax specialists access through corecore to the delivery records needed for their review.",
       "contactTitle": "Which records support your tax reviews?"
     }
   },
@@ -631,7 +631,7 @@
     "tr-TR": {
       "summary": "Şirket kurallarıyla kontrol kayıtlarını ilişkilendirmek, her bölümün sorumluluğunu ve yaptığı incelemeyi görünür kılar.",
       "scenario": "Şirket erişim yetkilerini düzenli olarak incelemeye karar verir. Uyum ekibi her bölümde bir sorumlu belirler ve inceleme kayıtlarını ilgili kuralla ilişkilendirir.",
-      "platform": "Bölüm sorumluları kontrolleri belgelerken kendi görevlerine ait kayıtları inceleyebilmeli. Bu kapsamı corecore üzerindeki bölüm ve görev bilgileriyle belirlemeyi planlıyoruz.",
+      "platform": "Bölüm sorumluları kontrolleri belgelerken kendi görevlerine ait kayıtları inceleyebilmeli. Erişimi corecore üzerindeki bölüm ve görev bilgileri belirlemeli.",
       "contactTitle": "Şirket içi kontrolleri kim yürütüyor?"
     },
     "de-DE": {
@@ -655,7 +655,7 @@
     "tr-TR": {
       "summary": "Kritik iş süreçlerini kesintiye uğratabilecek riskler iç denetim planının önceliklerini belirler.",
       "scenario": "Kritik bir parçayı tek tedarikçi sağlar. Denetçiler tedarik kesintisi riskine öncelik verir ve alternatif tedarik planını incelemeye alır.",
-      "platform": "Şirketin, denetim önceliklerini belirleyen kişilere corecore üzerinden hem risk değerlendirmelerini hem de denetim planını açabilmesini hedefliyoruz.",
+      "platform": "Şirketin, denetim önceliklerini belirleyen kişilere corecore üzerinden hem risk değerlendirmelerini hem de denetim planını açabilmesi öngörülüyor.",
       "contactTitle": "Denetim planınızda hangi riskler öncelikli?"
     },
     "de-DE": {
@@ -679,7 +679,7 @@
     "tr-TR": {
       "summary": "Hukuk ekibi, süresinde yanıt verebilmek için dosyadaki yazışmaları ve inceleme tarihlerini birlikte takip eder.",
       "scenario": "Tedarikçi teslimat koşullarına itiraz eder. Avukat yazışmaları dosyaya ekler. Yanıt süresini dikkate alarak taslağı inceleyecek meslektaşıyla bir tarih belirler.",
-      "platform": "Yanıt taslağını inceleyecek hukukçunun dosyadaki yazışmalara ulaşması gerekir. Dosyayı corecore üzerinden yetki alan hukuk ekibi üyeleriyle sınırlamayı planlıyoruz.",
+      "platform": "Yanıt taslağını inceleyecek hukukçunun dosyadaki yazışmalara ulaşması gerekir. Dosyaya yalnızca corecore üzerinden yetki alan hukuk ekibi üyeleri erişebilmeli.",
       "contactTitle": "Hukuk dosyalarındaki süreleri nasıl izliyorsunuz?"
     },
     "de-DE": {
@@ -691,7 +691,7 @@
     "en-GB": {
       "summary": "Legal teams track correspondence and review dates together to meet response deadlines.",
       "scenario": "A supplier disputes the delivery terms. The solicitor files the correspondence and agrees a review date with a colleague before the response deadline.",
-      "platform": "A solicitor reviewing a draft response needs the case correspondence. We propose limiting file access to legal staff authorised through corecore.",
+      "platform": "A solicitor reviewing a draft response needs the case correspondence. The plan proposes limiting file access to legal staff authorised through corecore.",
       "contactTitle": "How do you track legal deadlines?"
     }
   },
@@ -703,7 +703,7 @@
     "tr-TR": {
       "summary": "Görev değişikliklerini geçerlilik tarihiyle kaydetmek, çalışanın hangi dönemde kime bağlı olduğunu gösterir.",
       "scenario": "Çalışan gelecek ay başka bir bölüme geçer. İnsan kaynakları uzmanı önceki görevi korur ve yeni yöneticiyi geçiş tarihiyle kaydeder.",
-      "platform": "Görev değişikliğini kaydeden uzmanın önceki görevlere erişimini corecore üzerindeki şirket ve görev bilgilerine göre düzenlemeyi amaçlıyoruz.",
+      "platform": "Görev değişikliğini kaydeden uzmanın geçmiş kayıtlara erişimini corecore üzerindeki şirket ve görev bilgileri belirlemeli.",
       "contactTitle": "Görev değişikliklerini nasıl kaydediyorsunuz?"
     },
     "de-DE": {
@@ -727,7 +727,7 @@
     "tr-TR": {
       "summary": "Birden fazla ülkede bordro hazırlayan ekipler, ücret değişikliklerini yerel ödeme takvimleriyle eşleştirir.",
       "scenario": "İki ülkedeki ekipler prim bilgilerini farklı günlerde iletir. Bordro sorumlusu yerel takvimleri kontrol ederek her primi ilgili döneme ayırır.",
-      "platform": "Primlerin hangi döneme ait olduğunu belirlerken ücret kayıtlarını yalnızca ilgili şirketin bordro ekibi görebilmeli. Bu yetkiyi corecore üzerinden yönetmeyi hedefliyoruz.",
+      "platform": "Primlerin hangi döneme ait olduğunu belirlerken ücret kayıtlarını yalnızca ilgili şirketin bordro ekibi görebilmeli. Şirket bu yetkiyi corecore üzerinden yönetebilmeli.",
       "contactTitle": "Hangi ülkelerin bordro takvimlerini izliyorsunuz?"
     },
     "de-DE": {
@@ -739,7 +739,7 @@
     "en-GB": {
       "summary": "International payroll teams match changes in pay to the local payment calendar for each country.",
       "scenario": "Teams in two countries submit bonus details on different days. The payroll officer checks local calendars and assigns each bonus to the appropriate period.",
-      "platform": "Only the company’s authorised payroll team should see salary records when allocating bonuses to pay periods. We intend to manage that access through corecore.",
+      "platform": "Only the company’s authorised payroll team should see salary records when allocating bonuses to pay periods. The plan is to manage that access through corecore.",
       "contactTitle": "Which payroll calendars do you manage?"
     }
   },
@@ -751,7 +751,7 @@
     "tr-TR": {
       "summary": "Vardiya açığını kapatırken çalışanların uygunluğunu ve haftalık çalışma sürelerini birlikte değerlendirmek gerekir.",
       "scenario": "Akşam vardiyasında bir kişi eksiktir. Sorumlu haftalık çalışma saatlerini karşılaştırır ve uygun bir çalışanın onayını aldıktan sonra çizelgeyi günceller.",
-      "platform": "Vardiya açığını kapatacak yönetici yalnızca kendi ekibinin çizelgesini değiştirebilmeli. Bu sınırı corecore üzerindeki ekip bilgileriyle belirlemeyi planlıyoruz.",
+      "platform": "Vardiya açığını kapatacak yönetici yalnızca kendi ekibinin çizelgesini değiştirebilmeli. Bu sınırı corecore üzerindeki ekip bilgileri belirlemeli.",
       "contactTitle": "Vardiya açıklarını nasıl karşılıyorsunuz?"
     },
     "de-DE": {
@@ -775,7 +775,7 @@
     "tr-TR": {
       "summary": "İşe alım aşamalarının sürelerini karşılaştırmak, adayların en uzun süre nerede beklediğini gösterir.",
       "scenario": "Bir bölümde pozisyonların dolması daha uzun sürer. İnsan kaynakları yöneticisi her aşamayı inceler ve görüşmeden sonraki karar sürecine odaklanır.",
-      "platform": "İşe alımdaki gecikmeleri inceleyen yöneticiler için bölüm raporlarına erişim gerekiyor. Hangi raporları kimlerin görebileceğini şirketlerin corecore üzerinden belirleyebilmesini hedefliyoruz.",
+      "platform": "İşe alımdaki gecikmeleri inceleyen yöneticiler için bölüm raporlarına erişim gerekiyor. Hangi raporları kimlerin görebileceğini şirketlerin corecore üzerinden belirleyebilmesi öngörülüyor.",
       "contactTitle": "İşe alım süreciniz hangi aşamada uzuyor?"
     },
     "de-DE": {
@@ -787,7 +787,7 @@
     "en-GB": {
       "summary": "Comparing the duration of recruitment stages reveals where candidates spend the most time waiting.",
       "scenario": "One department takes longer to fill vacancies. The manager compares time spent at each stage and investigates the wait after interviews.",
-      "platform": "We aim to let companies choose through corecore which departmental reports managers can consult when investigating recruitment delays.",
+      "platform": "The plan is to let companies choose through corecore which departmental reports managers can consult when investigating recruitment delays.",
       "contactTitle": "Where do delays occur in recruitment?"
     }
   },
@@ -799,7 +799,7 @@
     "tr-TR": {
       "summary": "Mağaza ekibi, çevrim içi siparişe açacağı ürün seçeneklerini teslim alınan stoka göre belirler.",
       "scenario": "Bir ceketin yalnızca iki bedeni depoya ulaşır. Ekip bu bedenleri satışa açar ve diğerleri için sonraki teslimatı bekler.",
-      "platform": "Yeni bedenleri satışa açma kararını mağaza ekibine bırakmak isteyen şirketler için corecore üzerinden ürün seçeneği düzenleme yetkisi öngörüyoruz.",
+      "platform": "Yeni bedenleri satışa açma kararını mağaza ekibine bırakmak isteyen şirketler için corecore üzerinden ürün seçeneği düzenleme yetkisi öngörülüyor.",
       "contactTitle": "Ürün seçeneklerini ne zaman satışa açıyorsunuz?"
     },
     "de-DE": {
@@ -823,7 +823,7 @@
     "tr-TR": {
       "summary": "Sevkiyat geciktiğinde yakın depolardaki stokları karşılaştırmak, acil siparişler için alternatifleri ortaya çıkarır.",
       "scenario": "Bir kamyonun varışı iki gün gecikir. Planlamacı yakın depoların stoklarını kontrol eder ve acil siparişi yeterli stoku bulunan depoya yönlendirir.",
-      "platform": "Lojistik ekibi acil siparişi yönlendirirken sorumluluğundaki depoların stoklarını karşılaştırabilmeli. Şirketlerin bu kapsamı corecore üzerinden belirlemesini amaçlıyoruz.",
+      "platform": "Lojistik ekibi acil siparişi yönlendirirken sorumluluğundaki depoların stoklarını karşılaştırabilmeli. Şirketlerin bu kapsamı corecore üzerinden belirlemesi öngörülüyor.",
       "contactTitle": "Gecikmelerde hangi depolardan yararlanıyorsunuz?"
     },
     "de-DE": {
@@ -847,7 +847,7 @@
     "tr-TR": {
       "summary": "Elektronik sipariş belgelerinde iş ortaklarının kullandığı ürün kodlarını doğrulamak, hatalı ürün seçimini önler.",
       "scenario": "Bayinin sipariş dosyasında tanınmayan bir kod bulunur. Ekip bayiden karşılığını öğrenir ve siparişi aktarmadan önce kod eşlemesini düzeltir.",
-      "platform": "Ürün kodunu doğrulayan ekip yalnızca kendi şirketinin iş ortaklarına ait belgeleri ve eşlemeleri inceleyebilmeli. Erişimi corecore üzerinden düzenlemeyi planlıyoruz.",
+      "platform": "Ürün kodunu doğrulayan ekip yalnızca kendi şirketinin iş ortaklarına ait belgeleri ve eşlemeleri inceleyebilmeli. Şirket erişimi corecore üzerinden düzenleyebilmeli.",
       "contactTitle": "Bayilerinizle ürün kodlarını nasıl eşleştiriyorsunuz?"
     },
     "de-DE": {
@@ -871,7 +871,7 @@
     "tr-TR": {
       "summary": "Saha ziyaretini planlarken teknisyenin uzmanlığı kadar gerekli yedek parçanın nerede olduğu da önemlidir.",
       "scenario": "Müşterinin soğutma cihazı arızalanır. Servis sorumlusu gerekli parçayı aracında taşıyan yetkin bir teknisyen seçer ve müşteriyle ziyaret saatini belirler.",
-      "platform": "Amacımız, servis sorumlusunun ziyaret öncesinde talebi yalnızca görevlendirdiği saha ekibine açabilmesi. Ekip seçimi için corecore üzerindeki şirket üyeliğini esas almayı planlıyoruz.",
+      "platform": "Amaç, servis sorumlusunun ziyaret öncesinde talebi yalnızca görevlendirdiği saha ekibine açabilmesi. Ekip seçiminde corecore üzerindeki şirket üyeliği esas alınmalı.",
       "contactTitle": "Saha ziyaretlerinde teknisyeni nasıl seçiyorsunuz?"
     },
     "de-DE": {
@@ -895,7 +895,7 @@
     "tr-TR": {
       "summary": "Bir iş geciktiğinde proje yöneticisinin hangi teslim tarihlerini değiştireceğine karar vermesi gerekir.",
       "scenario": "Baskı onayı iki gün gecikir. Proje yöneticisi paketlemeyi erteler ve ekibe önce adres listesini hazırlama görevini verir.",
-      "platform": "Proje yöneticisinin teslim takvimini paylaşırken corecore üzerindeki şirket üyeliğini ve proje görevini esas almasını hedefliyoruz.",
+      "platform": "Proje yöneticisinin teslim takvimini paylaşırken corecore üzerindeki şirket üyeliğini ve proje görevini esas alması öngörülüyor.",
       "contactTitle": "Hangi işler teslim tarihinizi etkiliyor?"
     },
     "de-DE": {
@@ -943,7 +943,7 @@
     "tr-TR": {
       "summary": "Vardiya değişiminde açık işlerin ilgili yazışmalarla birlikte devredilmesi, sonraki ekibin sorumluluğunu netleştirir.",
       "scenario": "Akşam ekibi hasarlı paketin fotoğrafını paylaşır. Sabah vardiyasının sorumlusu aynı yazışmada yeni gönderiyi kimin hazırlayacağını belirtir.",
-      "platform": "Vardiya sorumlusunun devir notlarını yalnızca aynı şirket ve ekipteki çalışanlarla paylaşabilmesi için corecore üyeliklerinden yararlanmayı planlıyoruz.",
+      "platform": "Vardiya sorumlusu devir notlarını yalnızca aynı şirket ve ekipteki çalışanlarla paylaşabilmeli. Üyelikler corecore üzerinden doğrulanmalı.",
       "contactTitle": "Vardiyalar arasında hangi bilgileri aktarıyorsunuz?"
     },
     "de-DE": {
@@ -955,7 +955,7 @@
     "en-GB": {
       "summary": "Passing on open tasks with the relevant conversations helps the next shift take responsibility for outstanding work.",
       "scenario": "The evening team shares a photo of a damaged parcel. The morning supervisor names the person responsible for the replacement in the same thread.",
-      "platform": "We aim to help supervisors share handover notes only with colleagues in the same company and team through corecore membership records.",
+      "platform": "The plan is to help supervisors share handover notes only with colleagues in the same company and team through corecore membership records.",
       "contactTitle": "What information changes hands between shifts?"
     }
   },
@@ -967,7 +967,7 @@
     "tr-TR": {
       "summary": "Çevrim içi eğitimlerde benzer soruları gruplamak, eğitmene zor anlaşılan adımları açıklamak için zaman kazandırır.",
       "scenario": "Birkaç katılımcı kurulumun aynı adımını sorar. Oturum yöneticisi soruları birleştirir ve eğitmen o adımı yeniden gösterir.",
-      "platform": "Düzenleyici şirketin oturumu kimin yöneteceğine corecore üzerinden karar verebilmesini amaçlıyoruz.",
+      "platform": "Düzenleyici şirketin oturumu kimin yöneteceğine corecore üzerinden karar verebilmesi öngörülüyor.",
       "contactTitle": "Çevrim içi oturumlarınızda soruları nasıl yönetiyorsunuz?"
     },
     "de-DE": {
@@ -1003,7 +1003,7 @@
     "en-GB": {
       "summary": "Call centres need to consider both the reason for a call and branch opening hours when routing enquiries.",
       "scenario": "One branch closes in the afternoon. The manager redirects service calls during those hours to the branch on duty.",
-      "platform": "Our proposed routing controls would let managers redirect calls only for branches their company authorises in corecore.",
+      "platform": "The proposed routing controls would let managers redirect calls only for branches their company authorises in corecore.",
       "contactTitle": "Which branch takes calls outside office hours?"
     }
   },
@@ -1015,7 +1015,7 @@
     "tr-TR": {
       "summary": "Güncel duyurular ve salon takvimleri aynı yerde olduğunda çalışanlar toplantılarına uygun alan seçebilir.",
       "scenario": "Bir toplantı salonu tadilata girer. Ofis sorumlusu takvimi günceller ve duyuruda alternatif salonları listeler.",
-      "platform": "Ofis sorumlusunun salon duyurularını doğru şirketin çalışanlarına ulaştırabilmesi için corecore üyeliğini esas almayı amaçlıyoruz.",
+      "platform": "Ofis sorumlusu, salon duyurularını corecore üyeliklerine göre ilgili şirketin çalışanlarına iletebilmeli.",
       "contactTitle": "Çalışanlarınız salon değişikliklerini nereden öğreniyor?"
     },
     "de-DE": {
@@ -1027,7 +1027,7 @@
     "en-GB": {
       "summary": "Keeping notices alongside room calendars helps staff find a suitable meeting space when availability changes.",
       "scenario": "A meeting room closes for refurbishment. The office manager updates the calendar and lists alternative rooms in the notice.",
-      "platform": "We intend to use company membership in corecore to help office managers reach the right staff with room notices.",
+      "platform": "The plan is to use company membership in corecore to help office managers reach the right staff with room notices.",
       "contactTitle": "Where do staff find out about room changes?"
     }
   },
@@ -1087,7 +1087,7 @@
     "tr-TR": {
       "summary": "Hizmet ekipleri, anket yanıtlarını dönemlere göre karşılaştırarak bir değişikliğin müşteri deneyimine etkisini değerlendirebilir.",
       "scenario": "Müşteriler teslimat saatinin belirsiz olduğunu bildirir. Ekip bir bölgede saat aralığı bildirmeyi dener ve sonraki yanıtları öncekilerle karşılaştırır.",
-      "platform": "Bölge sorumlularının yalnızca görev alanlarındaki anket sonuçlarını inceleyebilmesi için corecore üzerinde şirket ve bölge yetkilerini birlikte değerlendirmeyi planlıyoruz.",
+      "platform": "Bölge sorumluları, corecore üzerindeki şirket ve bölge yetkilerine göre yalnızca kendi bölgelerinin anket sonuçlarını inceleyebilmeli.",
       "contactTitle": "Anketlerle hangi hizmet adımını değerlendireceksiniz?"
     },
     "de-DE": {
@@ -1099,7 +1099,7 @@
     "en-GB": {
       "summary": "Comparing survey responses over time helps service teams assess how changes affect customers.",
       "scenario": "Customers report uncertainty about delivery times. The team trials delivery windows in one region and compares responses before and after the trial.",
-      "platform": "Our aim is to limit managers’ access to survey responses by both company and region in corecore.",
+      "platform": "The aim is to limit managers’ access to survey responses by both company and region in corecore.",
       "contactTitle": "Which part of your service should the survey cover?"
     }
   },
@@ -1111,7 +1111,7 @@
     "tr-TR": {
       "summary": "İlk işlem sırasında verilen kısa yönergeler, yeni çalışanların kurumsal yazılımı iş başında öğrenmesine yardımcı olur.",
       "scenario": "Yeni çalışan ilk masraf formunu açar. Eğitim ekibinin hazırladığı rehberi izleyerek fişi doğru alana ekler.",
-      "platform": "Eğitim ekibinin rehber seçerken çalışanın corecore üzerindeki şirket ve görev bilgisinden yararlanabilmesini hedefliyoruz.",
+      "platform": "Eğitim ekibinin rehber seçerken çalışanın corecore üzerindeki şirket ve görev bilgisinden yararlanabilmesi öngörülüyor.",
       "contactTitle": "Yeni çalışanlarınız hangi işlemde desteğe ihtiyaç duyuyor?"
     },
     "de-DE": {
@@ -1135,7 +1135,7 @@
     "tr-TR": {
       "summary": "Kampanya görselleri farklı ekran ve baskı boyutlarında da ürün adını okunaklı tutmalıdır.",
       "scenario": "Kare afişte ürün adının bir kısmı telefon ekranının dışında kalır. Tasarımcı fotoğrafı yeniden kırpar ve başlığı dikey sayfa düzenine uyarlar.",
-      "platform": "Kampanya görsellerini düzenleyecek tasarımcıları şirketin corecore üzerinden yetkilendirmesini öngörüyoruz.",
+      "platform": "Kampanya görsellerini düzenleyecek tasarımcıları şirketin corecore üzerinden yetkilendirmesi öngörülüyor.",
       "contactTitle": "Kampanyanız hangi görsel boyutlarını gerektiriyor?"
     },
     "de-DE": {
@@ -1159,7 +1159,7 @@
     "tr-TR": {
       "summary": "Çok sayfalı yayınlarda son değişiklikler hem sayfa düzenini hem de okurun aradığı içeriğe ulaşmasını etkiler.",
       "scenario": "Kataloğa son anda iki ürün eklenir. Editör metin ve görselleri yeniden yerleştirip baskıdan önce içindekiler bölümünü günceller.",
-      "platform": "Editörlerin baskı dosyalarına erişiminde corecore üzerindeki şirket üyeliği ve yayındaki görevlerinin belirleyici olmasını amaçlıyoruz.",
+      "platform": "Editörlerin baskı dosyalarına erişiminde corecore üzerindeki şirket üyeliği ve yayındaki görevlerinin belirleyici olması öngörülüyor.",
       "contactTitle": "Baskı öncesinde hangi yayınları hazırlıyorsunuz?"
     },
     "de-DE": {
@@ -1171,7 +1171,7 @@
     "en-GB": {
       "summary": "Late changes to a publication affect both page layout and the way readers locate information.",
       "scenario": "Two products join the catalogue at the last minute. The editor rearranges text and images and updates the contents page before printing.",
-      "platform": "We envisage editors gaining access to print files according to their company and publication duties in corecore.",
+      "platform": "Editors would gain access to print files according to their company and publication duties in corecore.",
       "contactTitle": "Which publications are you preparing for print?"
     }
   },
@@ -1207,7 +1207,7 @@
     "tr-TR": {
       "summary": "Sayfa değişikliklerini önceden inceleyip zamanlamak, etkinlik bilgilerinin resmî duyuruyla aynı anda güncellenmesini sağlar.",
       "scenario": "Bir serginin açılışı ertelenir. Editör yeni tarihi sayfa önizlemesinde kontrol eder ve yayını duyuru saatine planlar.",
-      "platform": "İçerik ekibinde bir editör metni inceleyebilir, bir diğeri yayımlayabilir. Bu görevler için şirketin corecore üzerinden ayrı yetkiler vermesini planlıyoruz.",
+      "platform": "İçerik ekibinde bir editör metni inceleyebilir, bir diğeri yayımlayabilir. Bu görevler için şirketin corecore üzerinden ayrı yetkiler vermesi öngörülüyor.",
       "contactTitle": "Sayfa güncellemelerini kim onaylıyor?"
     },
     "de-DE": {
@@ -1219,7 +1219,7 @@
     "en-GB": {
       "summary": "Reviewing and scheduling page updates helps editors coordinate event details with public announcements.",
       "scenario": "An exhibition opening is postponed. The editor checks the new date in the page preview and schedules publication to coincide with the announcement.",
-      "platform": "One editor may review a page while another publishes it. We intend to let companies assign those permissions separately in corecore.",
+      "platform": "One editor may review a page while another publishes it. The plan is to let companies assign those permissions separately in corecore.",
       "contactTitle": "Who approves updates to your website?"
     }
   },
@@ -1231,7 +1231,7 @@
     "tr-TR": {
       "summary": "Onaylı logo ve fotoğrafları kullanım alanına göre sınıflandırmak, şubelerin doğru dosyayı seçmesini kolaylaştırır.",
       "scenario": "Bir mağaza vitrin baskısı için logo talep eder. Marka sorumlusu arşivden baskıya uygun güncel dosyayı seçip mağazayla paylaşır.",
-      "platform": "Marka sorumlusunun arşivi yalnızca şirketin corecore üzerinden yetkilendirdiği ekiplerle paylaşabilmesi hedeflerimiz arasında.",
+      "platform": "Marka sorumlusunun arşivi yalnızca şirketin corecore üzerinden yetkilendirdiği ekiplerle paylaşabilmesi hedefleniyor.",
       "contactTitle": "Şubeleriniz hangi marka dosyalarını kullanıyor?"
     },
     "de-DE": {
@@ -1255,7 +1255,7 @@
     "tr-TR": {
       "summary": "Mağaza ve dönem bazında satış karşılaştırmaları, bölge yöneticilerinin kârlılıktaki değişimleri araştırmasına yardımcı olur.",
       "scenario": "Bir bölgede ciro artarken kâr düşer. Yönetici mağazaların indirim oranlarını karşılaştırır ve iki kampanyayı incelemeye alır.",
-      "platform": "Bölge yöneticisinin yalnızca sorumlu olduğu mağazaların raporlarını inceleyebilmesi için corecore üzerinde şirket ve bölge yetkilerini birlikte değerlendirmeyi planlıyoruz.",
+      "platform": "Bölge yöneticisi, corecore üzerindeki şirket ve bölge yetkileriyle yalnızca sorumlu olduğu mağazaların raporlarına erişebilmeli.",
       "contactTitle": "Bölge raporlarınızda hangi göstergeleri karşılaştırıyorsunuz?"
     },
     "de-DE": {
@@ -1279,7 +1279,7 @@
     "tr-TR": {
       "summary": "Kullanıcıların işlemi hangi adımda bıraktığını bilmek, ürün ekibinin hangi değişikliği deneyeceğine yön verir.",
       "scenario": "Telefonda kayda başlayan bazı kullanıcılar adres ekranında ayrılır. Ekip daha kısa bir form dener ve iki formun tamamlanma oranlarını karşılaştırır.",
-      "platform": "Ürün yöneticisinin hangi kullanım raporlarını inceleyebileceğini belirlerken corecore üzerindeki şirket üyeliğini ve ürün sorumluluğunu dikkate almayı amaçlıyoruz.",
+      "platform": "Ürün yöneticisinin kullanım raporlarına erişimini corecore üzerindeki şirket üyeliği ve ürün sorumluluğu belirlemeli.",
       "contactTitle": "Hangi işlemin tamamlanma oranını inceliyorsunuz?"
     },
     "de-DE": {
@@ -1291,7 +1291,7 @@
     "en-GB": {
       "summary": "Knowing where users abandon a task helps product teams decide which change to test.",
       "scenario": "Some mobile users leave registration at the address screen. The team tests a shorter form and compares completion rates for both versions.",
-      "platform": "Our aim is to give managers access to usage reports for their company and assigned products in corecore.",
+      "platform": "The aim is to give managers access to usage reports for their company and assigned products in corecore.",
       "contactTitle": "Which completion rate are you investigating?"
     }
   },
@@ -1303,7 +1303,7 @@
     "tr-TR": {
       "summary": "Destek asistanının yanıtları onaylı kaynaklara dayanmalı, kapsam dışındaki sorular temsilciye yönlendirilmelidir.",
       "scenario": "Müşteri özel üretim bir ürünü iade edip edemeyeceğini sorar. Rehber bu durumu açıklamadığı için asistan bir temsilciyle görüşmeyi önerir.",
-      "platform": "Asistanın hangi şirket belgelerine başvuracağını destek sorumlusunun corecore üzerinden seçebilmesini hedefliyoruz.",
+      "platform": "Asistanın hangi şirket belgelerine başvuracağını destek sorumlusunun corecore üzerinden seçebilmesi öngörülüyor.",
       "contactTitle": "Asistan hangi kaynaklara başvurmalı?"
     },
     "de-DE": {
@@ -1339,7 +1339,7 @@
     "en-GB": {
       "summary": "Editors need to check summaries drafted by language models to distinguish decisions from proposals.",
       "scenario": "An editor requests a summary of decisions from meeting notes. After checking the original notes, the editor removes a proposal still under discussion.",
-      "platform": "Our goal is for editors to request summaries only of company documents they have permission to read in corecore.",
+      "platform": "The aim is for editors to request summaries only of company documents they have permission to read in corecore.",
       "contactTitle": "Which texts need draft summaries?"
     }
   },
@@ -1351,7 +1351,7 @@
     "tr-TR": {
       "summary": "Yapay zekâ yardımcısının görev sınırları, hangi işlemlerin insan onayında kalacağını açıkça belirtmelidir.",
       "scenario": "Yardımcı stokları inceleyip sipariş taslağı hazırlar. Satın alma sorumlusu miktarları düzeltir ve siparişi kendisi gönderir.",
-      "platform": "Sipariş kararını satın alma sorumlusuna bırakmak için corecore üzerinde stok inceleme ve sipariş verme yetkilerini ayırmayı planlıyoruz.",
+      "platform": "Sipariş kararı satın alma sorumlusunda kalmalı. Stok inceleme ve sipariş verme yetkileri corecore üzerinde ayrılmalı.",
       "contactTitle": "Hangi kararlar ekibinizin onayında kalmalı?"
     },
     "de-DE": {
@@ -1363,7 +1363,7 @@
     "en-GB": {
       "summary": "Clear limits on an artificial intelligence assistant’s duties establish which decisions still require human approval.",
       "scenario": "The assistant reviews stock levels and drafts a purchase order. The buyer corrects the quantities and submits the order personally.",
-      "platform": "To keep ordering decisions with the buyer, we propose separate corecore permissions for checking stock and placing company orders.",
+      "platform": "To keep ordering decisions with the buyer, the plan proposes separate corecore permissions for checking stock and placing company orders.",
       "contactTitle": "Which decisions require your team’s approval?"
     }
   },
@@ -1399,7 +1399,7 @@
     "tr-TR": {
       "summary": "Aynı kayıtlar üzerinde sürüm karşılaştırması yapmak, yeni modelin kaçırdığı eşleşmeleri ortaya çıkarır.",
       "scenario": "Yeni model aynı arızayı farklı terimlerle anlatan kayıtları eşleştiremez. Veri ekibi eski sürümü korur ve bu örnekleri deneme kümesine ekler.",
-      "platform": "Önerimiz, veri ekibinin testlerde kullanabileceği şirket kayıtlarını corecore üzerindeki proje görevlerine göre sınırlamak.",
+      "platform": "Öneri, veri ekibinin testlerde kullanabileceği şirket kayıtlarını corecore üzerindeki proje görevlerine göre sınırlamak.",
       "contactTitle": "Model sürümlerini hangi örneklerle karşılaştırıyorsunuz?"
     },
     "de-DE": {
@@ -1423,7 +1423,7 @@
     "tr-TR": {
       "summary": "Alım taleplerinde bütçe sınırına bağlı onay kuralları, harcama öncesinde kimin karar vereceğini netleştirir.",
       "scenario": "Bir ekip bütçe sınırını aşan bir alım talebi açar. Belirlenen kurala göre talep satın alma işleminden önce bölüm yöneticisine gider.",
-      "platform": "Bütçe sınırı aşıldığında talebin doğru yöneticiye ulaşması için corecore üzerindeki şirket ve bölüm yetkilerini esas almayı amaçlıyoruz.",
+      "platform": "Bütçe sınırı aşılırsa talebin gideceği yöneticiyi corecore üzerindeki şirket ve bölüm yetkileri belirlemeli.",
       "contactTitle": "Hangi talepler yönetici onayı gerektiriyor?"
     },
     "de-DE": {
@@ -1435,7 +1435,7 @@
     "en-GB": {
       "summary": "Budget thresholds for purchase requests clarify who needs to approve spending before an order is placed.",
       "scenario": "A team submits a request above its budget limit. Under the agreed rule, the department manager must review the request before purchasing proceeds.",
-      "platform": "We aim to use company and department permissions in corecore to identify the right manager for requests above budget.",
+      "platform": "The plan is to use company and department permissions in corecore to identify the right manager for requests above budget.",
       "contactTitle": "Which requests need a manager’s approval?"
     }
   },
@@ -1471,7 +1471,7 @@
     "tr-TR": {
       "summary": "Güvenlik kontrollerini açık işlerle ilişkilendirmek, şirket politikasına göre hangi incelemelerin eksik kaldığını gösterir.",
       "scenario": "İki cihazın güncelleme kaydı eksiktir. Güvenlik sorumlusu cihazları kontrol ettirir ve sonuçları inceleme dosyasına ekler.",
-      "platform": "Güvenlik sorumlusunun inceleme dosyasını yalnızca şirketin belirlediği kişilerle paylaşabilmesi için corecore rollerinden yararlanmayı planlıyoruz.",
+      "platform": "Güvenlik sorumlusu, corecore rollerine göre inceleme dosyasını yalnızca şirketin belirlediği kişilerle paylaşabilmeli.",
       "contactTitle": "Hangi güvenlik kontrolleri takip gerektiriyor?"
     },
     "de-DE": {
@@ -1519,7 +1519,7 @@
     "tr-TR": {
       "summary": "Sunucularla bunlara bağlı hizmetleri birlikte değerlendirmek, bakımın kritik çalışma saatleriyle çakışmasını önlemeye yardımcı olur.",
       "scenario": "Sunucu bakımı depo sayımıyla çakışır. Bilgi işlem ekibi stok uygulamasının bu sunucuda çalıştığını görünce bakımı sayım sonrasına alır.",
-      "platform": "Bakım tarihini değiştirme kararını ilgili sistem sorumlusuna bırakmak için şirketin bu yetkiyi corecore üzerinden vermesini öneriyoruz.",
+      "platform": "Bakım tarihini değiştirme kararını ilgili sistem sorumlusuna bırakmak için şirketin bu yetkiyi corecore üzerinden vermesi öngörülüyor.",
       "contactTitle": "Bakım sırasında hangi hizmetler çalışmaya devam etmeli?"
     },
     "de-DE": {
@@ -1531,7 +1531,7 @@
     "en-GB": {
       "summary": "Mapping servers to the services they support helps IT teams schedule maintenance around critical operations.",
       "scenario": "Server maintenance clashes with a warehouse stocktake. The team identifies the server hosting the inventory application and reschedules maintenance for after the count.",
-      "platform": "We propose letting companies authorise the relevant system administrator in corecore to reschedule maintenance.",
+      "platform": "The plan proposes letting companies authorise the relevant system administrator in corecore to reschedule maintenance.",
       "contactTitle": "Which services must stay available during maintenance?"
     }
   },
@@ -1543,7 +1543,7 @@
     "tr-TR": {
       "summary": "Bulutta ayrı bir deneme ortamı, yazılım ekibinin çalışan uygulamayı etkilemeden müşteriye yeni özellikleri göstermesine imkân verir.",
       "scenario": "Müşteri yeni randevu ekranını denemeyi talep eder. Geliştirici ayrı bir ortam hazırlar ve müşteriye örnek takvimi gösterir.",
-      "platform": "Geliştiricinin müşteriye canlı uygulamayı açmadan deneme ortamına erişim verebilmesi için corecore üzerinde iki ortamın izinlerini ayırmayı hedefliyoruz.",
+      "platform": "Geliştirici müşteriye yalnızca deneme ortamını açabilmeli. İki ortamın erişim izinleri corecore üzerinde ayrı tutulmalı.",
       "contactTitle": "Hangi uygulamayı bulutta deneyeceksiniz?"
     },
     "de-DE": {
@@ -1555,7 +1555,7 @@
     "en-GB": {
       "summary": "A separate cloud environment lets developers demonstrate changes without affecting the live application.",
       "scenario": "A client asks to try a new appointment screen. The developer prepares a separate test environment and shows the client a sample calendar.",
-      "platform": "We intend to separate permissions in corecore so developers can grant clients test access without opening the live application.",
+      "platform": "The plan is to separate permissions in corecore so developers can grant clients test access without opening the live application.",
       "contactTitle": "Which application will you test in the cloud?"
     }
   },
@@ -1567,7 +1567,7 @@
     "tr-TR": {
       "summary": "İlişkisel veritabanlarında ortak bir numara, ayrı kayıtların aynı siparişe ait olduğunu gösterir.",
       "scenario": "Bir sipariş iki paketle yola çıkar. Geliştirici iki gönderiyi aynı sipariş numarasına bağlar ve her paketin teslim tarihini ayrı tutar.",
-      "platform": "Geliştiricinin sipariş ve gönderi kayıtlarına erişiminde şirketin corecore üzerinden verdiği izinleri esas almayı planlıyoruz.",
+      "platform": "Geliştiricinin sipariş ve gönderi kayıtlarına erişimini şirketin corecore üzerinden verdiği izinler belirlemeli.",
       "contactTitle": "Hangi kayıtlar arasında bağlantı kurmanız gerekiyor?"
     },
     "de-DE": {
@@ -1591,7 +1591,7 @@
     "tr-TR": {
       "summary": "Her mobil sürümü aynı testlerden geçirmek, dağıtımdan önce kritik işlevlerdeki hataları belirlemeye yardımcı olur.",
       "scenario": "Yeni sürüm çevrim dışı kayıt testini geçemez. Geliştirici dağıtımı durdurur ve düzeltmeyi deneme cihazlarında yeniden sınar.",
-      "platform": "Şirket, deneme sürümünü dağıtan geliştiriciye yayımlama yetkisi vermeyebilir. Bu iki kararı corecore üzerinden ayrı yönetebilmesini amaçlıyoruz.",
+      "platform": "Şirket, deneme sürümünü dağıtan geliştiriciye yayımlama yetkisi vermeyebilir. Bu iki kararı corecore üzerinden ayrı yönetebilmesi öngörülüyor.",
       "contactTitle": "Dağıtım için hangi testler zorunlu?"
     },
     "de-DE": {
@@ -1603,7 +1603,7 @@
     "en-GB": {
       "summary": "Consistent tests across mobile releases help teams detect faults in essential functions before distribution.",
       "scenario": "A new version fails the offline saving test. The developer halts distribution and checks the fix again on test devices.",
-      "platform": "A company may allow a developer to distribute test builds without authorising publication. We aim to support those separate decisions in corecore.",
+      "platform": "A company may allow a developer to distribute test builds without authorising publication. The plan is to support those separate decisions in corecore.",
       "contactTitle": "Which tests must pass before release?"
     }
   },
@@ -1639,7 +1639,7 @@
     "tr-TR": {
       "summary": "Yüz yüze ve uzaktan görüşmeleri aynı takvimde planlamak, klinik ekibinin hekimlerin uygun saatlerini görmesini kolaylaştırır.",
       "scenario": "Hasta kontrol randevusuna uzaktan katılmayı talep eder. Hekim uygun bulursa görevli görüşme türünü değiştirir ve katılım bilgilerini hastaya iletir.",
-      "platform": "Randevu takvimini yalnızca ilgili klinikte görevli çalışanlara açmak için corecore üzerindeki kurum üyeliği ve görev bilgisinden yararlanmayı hedefliyoruz.",
+      "platform": "Klinik takvimine erişim için corecore üzerinden kurum üyeliği ve görev bilgisi doğrulanmalı.",
       "contactTitle": "Kliniğiniz iki görüşme türünü nasıl planlıyor?"
     },
     "de-DE": {
@@ -1651,7 +1651,7 @@
     "en-GB": {
       "summary": "Scheduling remote and in-person appointments together helps clinic staff identify available consultation times.",
       "scenario": "A patient requests a remote follow-up. If the doctor agrees, a staff member changes the appointment type and sends joining instructions.",
-      "platform": "Our proposed calendar access rules would use clinic membership and staff roles in corecore to identify authorised employees.",
+      "platform": "The proposed calendar access rules would use clinic membership and staff roles in corecore to identify authorised employees.",
       "contactTitle": "How does your clinic schedule both appointment types?"
     }
   },
@@ -1687,7 +1687,7 @@
     "tr-TR": {
       "summary": "Bütçe ve bina özelliklerine göre portföyü daraltmak, danışmanların müşteriye uygun mülkler için ziyaret planlamasını kolaylaştırır.",
       "scenario": "Bir kiracı adayı bütçesine uygun, asansörlü bir daire arar. Danışman ölçütlere uyan iki daire için aynı güne ziyaret planlar.",
-      "platform": "Danışmanın yalnızca kendi portföyündeki mülkleri inceleyebilmesi için corecore üzerinde şirket üyeliğini ve mülk dağılımını birlikte değerlendirmeyi öneriyoruz.",
+      "platform": "Danışman yalnızca kendi portföyündeki mülkleri inceleyebilmeli. Erişimi corecore üzerindeki şirket üyeliği ve mülk dağılımı belirlemeli.",
       "contactTitle": "Mülk seçiminde hangi ölçütleri kullanıyorsunuz?"
     },
     "de-DE": {
@@ -1699,7 +1699,7 @@
     "en-GB": {
       "summary": "Filtering listings by budget and building features helps agents arrange viewings that match a client’s needs.",
       "scenario": "A prospective tenant needs a flat with a lift within budget. The agent arranges viewings of two suitable flats on the same day.",
-      "platform": "We propose using company membership and property assignments in corecore to limit agents’ access to their own listings.",
+      "platform": "The plan proposes using company membership and property assignments in corecore to limit agents’ access to their own listings.",
       "contactTitle": "Which criteria guide your property search?"
     }
   },
@@ -1711,7 +1711,7 @@
     "tr-TR": {
       "summary": "Tasarımdaki değişikliklerin yapı modeline ve üretim çizimlerine yansıması, atölyenin güncel ölçülerle çalışması için önemlidir.",
       "scenario": "Mimar cephedeki bir pencerenin ölçüsünü değiştirir. Proje sorumlusu yapı modelini kontrol eder ve güncel kesim çizimini atölyeye iletir.",
-      "platform": "Proje sorumlusunun model ve çizimleri paylaşırken her şirketin corecore üzerindeki proje görevini esas almasını hedefliyoruz.",
+      "platform": "Proje sorumlusunun model ve çizimleri paylaşırken her şirketin corecore üzerindeki proje görevini esas alması öngörülüyor.",
       "contactTitle": "Çizim değişikliklerini atölyeye nasıl iletiyorsunuz?"
     },
     "de-DE": {
@@ -1735,7 +1735,7 @@
     "tr-TR": {
       "summary": "Bağışları destekledikleri projelerle ilişkilendirmek, derneklerin kaynak kullanımını bağışçılara açıklamasını kolaylaştırır.",
       "scenario": "Bir bağışçı iki okulun kitap ihtiyacına katkıda bulunur. Proje sorumlusu kitap alımlarını okul bazında kaydeder ve bağışçıya harcama özeti hazırlar.",
-      "platform": "Bağış ve harcama kayıtlarını inceleyecek kişiler için önerimiz, corecore üzerinden hem dernek üyeliğini hem proje görevini dikkate almak.",
+      "platform": "Bağış ve harcama kayıtlarını inceleyecek kişiler için corecore üzerinde hem dernek üyeliği hem proje görevi dikkate alınmalı.",
       "contactTitle": "Bağışçılara hangi proje giderlerini raporluyorsunuz?"
     },
     "de-DE": {

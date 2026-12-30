@@ -24,7 +24,7 @@ translations:
         md: "Müşterinin sipariş ettiği dört sandalyeden üçü mağazadadır. Müşteri siparişi tek seferde teslim almayı seçer. Görevli, diğer şubeden son sandalye geldiğinde dört sandalyeyi birlikte teslim eder."
       review:
         title: "Ekibiniz için sorular"
-        md: "Stok farkını kim araştırıyor? Ayrılan ürünler ne kadar bekliyor? Müşteri vazgeçerse şubeler arası gönderiyi kim durduruyor?\n\n**İlgili ürün planları**\n\n[E-ticaret](/~products/product-ecommerce)\n\n[Tedarik zinciri](/~products/product-supply-chain)\n\n[Müşteri desteği](/~products/product-help-desk)\n\n[Tüm sektörler](/~page/sectors)"
+        md: "Stok farkını kim araştırıyor? Ayrılan ürünler ne kadar bekliyor? Müşteri vazgeçerse şubeler arası gönderiyi kim durduruyor?\n\n**İlgili ürün planları**\n\n[E-ticaret](/~products/product-ecommerce)\n\n[Tedarik zinciri](/~products/product-supply-chain)\n\n[Müşteri desteği](/~products/product-help-desk)\n\n[Tüm uygulama sektörleri](/~page/sectors)"
   en-GB:
     status: published
     title: "Retail"
@@ -39,7 +39,7 @@ translations:
         md: "The shop has three of the four chairs on order. The customer prefers a single collection. Once another branch sends the last chair, the shop hands over all four together."
       review:
         title: "Questions for your team"
-        md: "Who investigates stock discrepancies? How long are items held? Who stops a transfer if the customer cancels?\n\n**Related product plans**\n\n[E-commerce](/~products/product-ecommerce)\n\n[Supply chain](/~products/product-supply-chain)\n\n[Customer support](/~products/product-help-desk)\n\n[All industries](/~page/sectors)"
+        md: "Who investigates stock discrepancies? How long are items held? Who stops a transfer if the customer cancels?\n\n**Related product plans**\n\n[E-commerce](/~products/product-ecommerce)\n\n[Supply chain](/~products/product-supply-chain)\n\n[Customer support](/~products/product-help-desk)\n\n[All industry applications](/~page/sectors)"
   de-DE:
     status: published
     title: "Einzelhandel"
@@ -54,4 +54,4 @@ translations:
         md: "Drei der vier bestellten Stühle sind vorrätig. Der Kunde möchte alle zusammen abholen. Sobald der letzte Stuhl aus einer anderen Filiale eintrifft, übergibt das Geschäft die gesamte Bestellung."
       review:
         title: "Fragen für Ihr Team"
-        md: "Wer klärt Abweichungen im Bestand? Wie lange gilt eine Reservierung? Wer stoppt bei einer Stornierung den Transport?\n\n**Passende Produktpläne**\n\n[Onlinehandel](/~products/product-ecommerce)\n\n[Lieferkette](/~products/product-supply-chain)\n\n[Kundenservice](/~products/product-help-desk)\n\n[Alle Branchen](/~page/sectors)"
+        md: "Wer klärt Abweichungen im Bestand? Wie lange gilt eine Reservierung? Wer stoppt bei einer Stornierung den Transport?\n\n**Passende Produktpläne**\n\n[Onlinehandel](/~products/product-ecommerce)\n\n[Lieferkette](/~products/product-supply-chain)\n\n[Kundenservice](/~products/product-help-desk)\n\n[Anwendungen nach Branche](/~page/sectors)"

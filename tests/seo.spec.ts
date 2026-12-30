@@ -86,7 +86,7 @@ test('titles are unique within each language', () => {
 // The schema.org type of each detail collection. Google's rules: job posting data only for real
 // openings; sample (demo) job ads carry none.
 const TYPE: Record<string, (r: any) => string | null> = {
-  // A product of the company is a SoftwareApplication published by the company.
+  // A software profile describes the application without inferring ownership.
   products: () => null, // A product concept has no application release yet.
   portfolio: () => 'SoftwareApplication',
   news: () => 'NewsArticle',
@@ -98,6 +98,9 @@ const PAGE_TYPE: Record<string, string> = {
   leadership: 'AboutPage',
   contact: 'ContactPage',
   portfolio: 'CollectionPage',
+  product_vision: 'CollectionPage',
+  product_status: 'CollectionPage',
+  investment_focus: 'CollectionPage',
   news: 'CollectionPage',
   careers: 'CollectionPage',
   reports: 'CollectionPage',
