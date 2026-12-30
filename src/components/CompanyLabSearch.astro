@@ -58,11 +58,10 @@ const synonyms=[
  {!sitemap && <ul role="list" class="matches">
    {stages.map((s,i)=><li data-match data-phase={s.stage} data-group={s.group} data-label={s.title} data-summary={s.summary} hidden={i>=6}>
      {compare?<button type="button" class="btn btn-secondary" aria-pressed="false"><span aria-hidden="true">✓</span><span>{s.title}</span></button>:<a class="more" href={s.href}>{s.title}</a>}
-     <span>{filters[s.stage]}</span>
      {compare && <template>
        <article>
          <h3><a href={s.href}>{s.title}</a></h3>
-         <p>{s.stage===1?s.summary:planned+'. '+access}</p>
+         <p>{s.stage===1?s.summary:access}</p>
          {s.stage===2 && <p>{s.summary}</p>}
          <button class="more" type="button" aria-label={s.title+': '+t('Kaldır','Remove','Entfernen')}>{t('Kaldır','Remove','Entfernen')}</button>
        </article>
@@ -173,10 +172,9 @@ const synonyms=[
 <style>
  h2 {font-size:var(--fs-quote);margin-block-end:var(--sp-5);}
  .matches,.comparison {display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-block:var(--sp-5);list-style:none;padding:0;}
- .matches li {flex:1 1 max(var(--lab-match-min),calc((100% - 2 * var(--sp-4)) / 3));display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);}
+ .matches li {flex:1 1 max(var(--lab-match-min),calc((100% - 2 * var(--sp-4)) / 3));display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);}
  .comparison article {flex:1 1 var(--lab-comparison-min);}
  .matches li,.comparison article {min-width:0;background:var(--c-surface);padding:var(--sp-4);border-radius:var(--r-md);}
- .matches li > span {display:block;color:var(--c-ink-2);}
  .matches a {min-width:var(--hit);overflow-wrap:break-word;}
  details:not([open]) > fieldset {display:none;}
  .matches :is(button,a) {max-width:100%;text-align:start;white-space:normal;}
