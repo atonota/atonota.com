@@ -1,0 +1,125 @@
+---
+interface Props {
+  ctx: {
+    locale: string
+    page: (id: string) => string
+    records: { pages: any[] }
+    tr: (page: any) => { title: string }
+  }
+  variant: 'start' | 'industry'
+}
+
+const { ctx, variant } = Astro.props
+const t = (tr: string, en: string, de: string) =>
+  ctx.locale === 'tr-TR' ? tr : ctx.locale === 'en-GB' ? en : de
+
+const routes = [
+  ['about', t('Çatı şirketinin rolünü ve girişim kurucularının sorumluluklarını inceleyin.', 'Explore the holding company’s role and the responsibilities of founders.', 'Erfahren Sie, welche Aufgaben die Holding und die Gründungsteams übernehmen.')],
+  ['capital', t('Sermaye ortaklığının bir girişim için ne anlama geldiğini öğrenin.', 'See what an equity investment means for a venture.', 'Lesen Sie, was eine Kapitalbeteiligung für ein Unternehmen bedeutet.')],
+  ['founder_library', t('Müşteri görüşmesinden yatırım sunumuna kadar örneklerle hazırlanın.', 'Use practical examples to prepare for customer interviews and investor presentations.', 'Bereiten Sie sich mit Beispielen auf Kundengespräche und Investorenpräsentationen vor.')],
+  ['partners', t('İş birliği önerinizde tarafların katkılarını ve ortak hedefi açıklayın.', 'Outline what each party can contribute to a shared goal.', 'Beschreiben Sie, was beide Seiten zum gemeinsamen Ziel beitragen können.')]
+]
+const industries = [
+  ['industry_construction', t('Çizim sürümleri ve saha teslimi', 'Drawing revisions and site handover', 'Planstände und Bauübergabe')],
+  ['industry_education', t('Ders kontenjanı ve program çakışmaları', 'Class capacity and timetable clashes', 'Kursplätze und Terminüberschneidungen')],
+  ['industry_health', t('Oda değişikliği ve cihaz takvimi', 'Room changes and equipment scheduling', 'Raumwechsel und Geräteplanung')],
+  ['industry_logistics', t('Kısmi sevkiyat ve kasa takibi', 'Split shipments and crate tracking', 'Teillieferungen und Kistenrückgabe')],
+  ['industry_manufacturing', t('Malzeme tahsisi ve hat duruşları', 'Material allocation and line stoppages', 'Materialzuteilung und Stillstände')],
+  ['industry_nonprofit', t('Bağış dağılımı ve gönüllü vardiyaları', 'Donation allocation and volunteer shifts', 'Spendenverteilung und Freiwilligeneinsätze')],
+  ['industry_property', t('Kiralık konut ve ortak alan bakımı', 'Rental homes and shared area maintenance', 'Mietwohnungen und Gemeinschaftsflächen')],
+  ['industry_retail', t('Mağazadan teslim ve iade stokları', 'Shop collection and returned stock', 'Abholung im Geschäft und Retouren')]
+]
+
+const start = variant === 'start'
+const links = start ? routes : industries
+const title = (id: string) => ctx.tr(ctx.records.pages.find((p: any) => p.id === id)).title
+const heading = start
+  ? t('Şirket, yatırım ve iş birliği', 'Company, investment and partnerships', 'Unternehmen, Investitionen und Zusammenarbeit')
+  : t('Sektörlere göre uygulama örnekleri', 'Practical examples by industry', 'Praxisbeispiele nach Branche')
+const metrics = [
+  { label: t('İşlemci süresi', 'Processor time', 'Prozessorzeit'), unit: t('saat', 'hours', 'Stunden'), values: [100, 60] },
+  { label: t('Toplam enerji tüketimi', 'Total energy use', 'Gesamtenergieverbrauch'), unit: 'kWh', values: [50, 40] }
+]
+---
+
+<section class="section" aria-labelledby={'paths-' + variant}>
+  <div class="wrap">
+    <h2 id={'paths-' + variant}>{heading}</h2>
+    <ul class:list={['paths', { industries: !start }]}>
+      {links.map(([id, summary], index) => (
+        <li>
+          <a href={ctx.page(id)}>
+            {start && <span class="index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
+            <span class="detail">
+              <strong>{title(id)} <span aria-hidden="true">→</span></strong>
+              <span>{summary}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {start ? (
+      <figure>
+        <figcaption>
+          <strong>{t('Kurgusal karşılaştırma', 'Illustrative comparison using fictional data', 'Vergleich mit fiktiven Daten')}</strong>
+          <h3>{t('Aynı iş yükünde işlemci süresi ve enerji tüketimi', 'Processor time and energy for the same workload', 'Prozessorzeit und Energie bei gleicher Arbeitslast')}</h3>
+          <p>{t('A ve B sistemleri aynı sayıda isteği aynı doğruluk düzeyinde işliyor. Her ölçümde A sisteminin değeri çubuğun tam uzunluğunu gösterir.', 'Systems A and B process the same number of requests with equal accuracy. Each full bar represents system A for that measure.', 'System A und B bearbeiten gleich viele Anfragen mit gleicher Genauigkeit. Der volle Balken zeigt jeweils den Wert von System A.')}</p>
+        </figcaption>
+        <div class="plot">
+          {metrics.map(({ label, unit, values }) => (
+            <div class="metric">
+              <strong>{label}</strong>
+              {values.map((value, i) => (
+                <div>
+                  <div class="measure"><span>{i === 0 ? 'A' : 'B'}</span><b>{value} {unit}</b></div>
+                  <div class="track" aria-hidden="true"><div style={{ width: (100 * value / values[0]) + '%' }}></div></div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <p>{t('B sisteminde işlemci süresi %40, toplam enerji tüketimi %20 azalıyor. Bu örnekte işlemci süresine bakarak enerji tasarrufunu tahmin etmek farkı iki katına çıkarır.', 'System B uses 40% less processor time and 20% less energy. Using processor time alone would double the estimated energy saving in this example.', 'System B benötigt 40 % weniger Prozessorzeit und 20 % weniger Energie. Allein anhand der Prozessorzeit würde man die Energieeinsparung hier doppelt so hoch einschätzen.')}</p>
+        <div class="related">
+          {['focus_ai', 'focus_centres'].map(id => <a href={ctx.page(id)}>{title(id)} <span aria-hidden="true">→</span></a>)}
+        </div>
+      </figure>
+    ) : (
+      <a class="all" href={ctx.page('sectors')}>{t('Tüm sektörleri inceleyin', 'Explore all industries', 'Alle Branchen ansehen')} <span aria-hidden="true">→</span></a>
+    )}
+  </div>
+</section>
+
+<style>
+  .wrap { overflow-wrap: break-word; }
+  .paths, .plot {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    column-gap: var(--sp-6);
+  }
+  .paths { list-style: none; padding: 0; margin: var(--sp-5) 0; }
+  .industries { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .paths li { border-block-start: var(--line-w) solid var(--c-line); }
+  .paths a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-4);
+    padding-block: var(--sp-5);
+    color: inherit;
+    text-decoration: none;
+  }
+  .index, b { font-variant-numeric: tabular-nums; }
+  .detail { display: grid; min-width: 0; gap: var(--sp-3); }
+  .detail strong, .index, figcaption strong, .related a, .all { color: var(--c-primary-ink); }
+  .detail strong, h3 { font-size: var(--fs-h3); }
+  .paths a:hover strong, .related a, .all { text-decoration: underline;  }
+  figure { margin: 0; background: var(--c-surface-2); padding: clamp(var(--sp-4), 3vw, var(--sp-6)); }
+  figure p { max-inline-size: 75ch; margin: var(--sp-3) 0; }
+  h3 { margin: var(--sp-3) 0; }
+  .plot { row-gap: var(--sp-5); margin-block: var(--sp-6); }
+  .measure, .related { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4); }
+  .related a, .all { display:inline-block; min-height:var(--hit); padding-block:var(--sp-3); }
+  .related { column-gap: var(--sp-5); }
+  .measure { justify-content: space-between; }
+  .track { margin-top: var(--sp-2); background: var(--c-line); }
+  .track div { height: var(--sp-3); background: var(--c-primary-ink); }
+</style>

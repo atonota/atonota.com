@@ -9,45 +9,78 @@ sections:
   - id: report
     type: statement
 translations:
-  tr-TR:
-    status: published
-    title: Kurumsal yönetim ve sorumluluk
-    summary: "{{company}} bu siteyi işletir. Site ziyaretlerinde ve iletişim taleplerinde işlenen kişisel verilerden şirketimiz sorumludur."
-    texts:
-      company:
-        title: Yetki ve sorumluluk
-        md: Şirketin ticaret unvanı ve adresi [künyede](/~page/impressum) yer alır. [Gizlilik bildirimi](/~page/privacy), hangi verileri hangi amaçlarla kullandığımızı açıklar.
-      decisions:
-        title: Yatırım bilgilerinin açıklanması
-        md: Bir girişimin adını açıklama izni, işlem ayrıntılarını kapsamayabilir. [Portföyde](/~page/portfolio) yalnızca açıklama izni olan bilgileri paylaşırız.
-      report:
-        title: Düzeltme ve bildirim
-        md: Bir hata fark ederseniz sayfa adresiyle birlikte [bize yazın](/~page/contact). Güvenlik açıkları için [özel bildirim yolunu](/~page/trust) kullanın.
-  en-GB:
-    status: published
-    title: Governance and responsibility
-    summary: "{{company}} operates this website and is responsible for personal data processed during visits and enquiries."
-    texts:
-      company:
-        title: Authority and responsibility
-        md: The [legal notice](/~page/impressum) lists the company’s registered name and address. The [privacy notice](/~page/privacy) explains what data we use and why.
-      decisions:
-        title: Investment disclosures
-        md: Permission to name a start-up may exclude transaction details. We publish only authorised information in the [portfolio](/~page/portfolio).
-      report:
-        title: Corrections and reporting
-        md: If you spot an error, [contact us](/~page/contact) with the page address. For security issues use the [private reporting channel](/~page/trust).
   de-DE:
     status: published
     title: Unternehmensführung und Verantwortung
-    summary: "{{company}} betreibt diese Website und ist für die Verarbeitung personenbezogener Daten bei Besuchen und Anfragen verantwortlich."
+    summary: Die Holding entscheidet über ihre Investitionen und Veröffentlichungen. Die Gründerinnen und Gründer verantworten das Tagesgeschäft ihrer Unternehmen.
     texts:
       company:
-        title: Zuständigkeit und Verantwortung
-        md: Das [Impressum](/~page/impressum) nennt Firma und Anschrift. In der [Datenschutzerklärung](/~page/privacy) erfahren Sie, welche Daten wir wofür nutzen.
+        title: Wer wofür zuständig ist
+        md: |-
+          {{company}} verantwortet die eigenen Investitionsentscheidungen und die Inhalte dieser Website. Die Angaben zur verantwortlichen Gesellschaft finden Sie im [Impressum](/~page/impressum).
+
+          Die Gründerinnen und Gründer führen ihre Unternehmen eigenständig. Ihre Teams betreuen die Produkte und beantworten Fragen zu laufenden Verträgen. Wenden Sie sich bei Anliegen zu einem Abonnement an den Anbieter, den Ihr Vertrag nennt.
       decisions:
-        title: Veröffentlichung von Investitionsangaben
-        md: Eine Namensfreigabe kann Einzelheiten einer Transaktion ausschließen. Im [Portfolio](/~page/portfolio) veröffentlichen wir nur freigegebene Angaben.
+        title: Investitionen und Freigabe von Informationen
+        md: |-
+          Eine Beteiligung berechtigt die Holding nicht automatisch dazu, vertrauliche Unterlagen zu veröffentlichen. Die Erlaubnis, eine Präsentation für eine Investitionsentscheidung zu prüfen, gilt nur für diesen Zweck.
+
+          Im [Portfolio](/~page/portfolio) sehen Sie, welche Informationen wir öffentlich teilen. Auch wenn wir ein Unternehmen dort vorstellen, bleiben unveröffentlichte Vertragsbedingungen vertraulich. Bitte prüfen Sie vor dem Versand eigener Unterlagen, welche Angaben Sie weitergeben dürfen.
       report:
-        title: Korrekturen und Meldungen
-        md: Wenn Sie einen Fehler entdecken, [schreiben Sie uns](/~page/contact) mit der Seitenadresse. Nutzen Sie bei Sicherheitslücken den [vertraulichen Meldeweg](/~page/trust).
+        title: Korrekturen und vertrauliche Hinweise
+        md: |-
+          Für eine Korrektur nutzen Sie die [Kontaktseite](/~page/contact). Nennen Sie die Seitenadresse, die betreffende Textstelle und die gewünschte Änderung. Eine öffentlich zugängliche Quelle hilft bei der Prüfung.
+
+          Bei mehreren Sprachfassungen geben Sie bitte auch die Sprache der betroffenen Seite an.
+
+          Für vertrauliche Sicherheitshinweise wählen Sie den [Meldeweg für Sicherheitsfragen](/~page/trust). Senden Sie keine Passwörter oder personenbezogenen Daten Dritter. Wie wir personenbezogene Daten verarbeiten, erläutern die [Datenschutzhinweise](/~page/privacy).
+  en-GB:
+    status: published
+    title: Corporate governance and responsibility
+    summary: The holding company decides where to invest and what to publish. Founders run their ventures independently.
+    texts:
+      company:
+        title: Who is responsible for what
+        md: |-
+          {{company}} is responsible for its investment decisions and the information on this website. The [legal notice](/~page/impressum) identifies the company responsible for the site.
+
+          Founders manage day-to-day operations at each venture. Their teams look after products and handle questions about existing agreements. For help with a subscription, contact the provider named in your agreement.
+      decisions:
+        title: Investment decisions and permission to publish
+        md: |-
+          An equity stake does not automatically give the holding company permission to publish confidential documents. Permission to review a presentation for an investment decision covers that purpose alone.
+
+          The [portfolio](/~page/portfolio) shows what we share publicly. Featuring a venture there does not make its confidential investment terms public. Before sending material, check which details you have permission to share and for what purpose.
+      report:
+        title: Corrections and confidential reports
+        md: |-
+          To [request a correction](/~page/contact), include the page address, the relevant passage and your suggested wording. A public source can help us check the details.
+
+          If the page appears in multiple languages, tell us which version you read.
+
+          For confidential security concerns, use the [security reporting channel](/~page/trust). Leave out passwords and other people’s personal details. Our [privacy notice](/~page/privacy) explains how we handle personal data.
+  tr-TR:
+    status: published
+    title: Kurumsal yönetim ve sorumluluk
+    summary: Çatı şirketi yatırım ve yayın kararlarını alır. Girişimlerin günlük işlerini bağımsız kurucular yönetir.
+    texts:
+      company:
+        title: Şirketin ve kurucuların sorumlulukları
+        md: |-
+          {{company}}, kendi yatırım kararlarından ve bu sitede yayımladığı bilgilerden sorumludur. Siteden sorumlu şirketin tam unvanını ve resmî bilgilerini [künyede](/~page/impressum) bulabilirsiniz.
+
+          Her girişimin kurucuları günlük işleri bağımsız olarak yönetir. Ürünlerin geliştirilmesi ve müşteri taleplerinin karşılanması girişimin kendi ekibinin sorumluluğundadır. Aboneliğinizle ilgili sorularınızı sözleşmenizde adı geçen hizmet sağlayıcıya yöneltebilirsiniz.
+      decisions:
+        title: Yatırım kararı ve yayın izni
+        md: |-
+          Bir girişime ortak olmak, çatı şirketine gizli belgeleri yayımlama yetkisi vermez. Örneğin bir sunumu yatırım değerlendirmesi için inceleme izni yalnızca bu amacı kapsar. Sunumdaki bilgileri kamuya açıklamak için ayrıca yayın izni gerekir.
+
+          [Portföyde](/~page/portfolio) hangi bilgileri kamuya açıkladığımızı görebilirsiniz. Bir girişimin burada tanıtılması, yatırım sözleşmesindeki gizli koşulların paylaşılabileceği anlamına gelmez. Belge göndermeden önce hangi bilgileri kimlerle ve hangi amaçla paylaşabileceğinizi kontrol edin.
+      report:
+        title: Düzeltme talepleri ve özel bildirimler
+        md: |-
+          Sitede bir hata fark ederseniz [düzeltme talebinizi iletin](/~page/contact). Mesajınıza sayfanın adresini, hatalı ifadeyi ve önerdiğiniz düzeltmeyi ekleyin. Varsa herkesin erişebildiği bir kaynak belirtmeniz bilgiyi doğrulamamıza yardımcı olur.
+
+          Hata yalnızca belirli bir dilde görünüyorsa sayfayı hangi dilde okuduğunuzu da yazın. Bir çeviri hatası için ilgili cümleyi paylaşmanız yeterlidir.
+
+          Gizlilik gerektiren güvenlik konuları için [özel bildirim kanalını](/~page/trust) kullanın. Mesajınıza parola veya başkalarına ait kişisel bilgileri eklemeyin. Kişisel verilerinizi nasıl işlediğimizi [gizlilik açıklamasından](/~page/privacy) öğrenebilirsiniz.

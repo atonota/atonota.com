@@ -2,6 +2,12 @@ id: work
 type: page
 owner: company
 sections:
+  - id: focus
+    type: steps
+    items:
+      - id: problem
+      - id: decision
+      - id: evidence
   - id: contact
     type: statement
     band: true
@@ -17,14 +23,14 @@ translations:
         title: Bir çalışmanın ardındaki kararlar
         text: Bir projedeki sorumluluğunuzu en iyi, verdiğiniz kararlar ve sonuçları anlatır.
       problem:
-        title: Kimin işini kolaylaştırdınız?
-        text: Örneğin iki şirketin kayıtlarını tutan bir muhasebecinin şirketler arasında nasıl geçiş yaptığını anlatın.
+        title: İhtiyaç
+        text: Önce sorunu kimin yaşadığını ve mevcut çözümün hangi koşullarda yetersiz kaldığını belirleriz.
       decision:
-        title: Hangi kararı verdiniz?
-        text: Yanlış şirket adına işlem yapma riskini nasıl ele aldınız? Kendi katkınızı belirtin.
+        title: Karar
+        text: Seçenekleri ve her seçeneğin sonucunu karşılaştırırız. Kararı kimin vereceğini açıkça belirtiriz.
       evidence:
-        title: Sonucu nasıl sınadınız?
-        text: Bir kullanım denemesini veya yazılım testini paylaşın. Örnekte gerçek müşteri verisi kullanmayın.
+        title: Kanıt
+        text: Kararı destekleyen gözlemleri varsayımlardan ayırırız. Sonucu değiştirebilecek eksik bilgileri kaydederiz.
       contact:
         title: Kariyer hakkında yazın
         md: "[{{email}}](mailto:{{email}}) adresine “Kariyer” konusuyla yazabilirsiniz. İlgi alanınızı belirtin. İsterseniz herkese açık bir çalışma bağlantısı ekleyin. İlk mesajda kimlik belgesi göndermeyin."
@@ -40,14 +46,14 @@ translations:
         title: The decisions behind a project
         text: The decisions you made and their consequences illustrate your contribution to a project.
       problem:
-        title: Who benefited?
-        text: For example, describe how an accountant switches between two companies while keeping their books.
+        title: Need
+        text: We identify who faces the problem and when the current solution falls short.
       decision:
-        title: What did you decide?
-        text: How did you address the risk of acting for the wrong company? Describe your own contribution.
+        title: Decision
+        text: We compare the options and their consequences, then identify who makes the decision.
       evidence:
-        title: How did you check the result?
-        text: Describe a usability session or software test. Leave out real customer data.
+        title: Evidence
+        text: We distinguish observations from assumptions and record gaps that could change the conclusion.
       contact:
         title: Career enquiries
         md: Email [{{email}}](mailto:{{email}}) with “Careers” in the subject line. Tell us what interests you. You can include a public link to your work. Please leave identity documents out of your first message.
@@ -63,14 +69,14 @@ translations:
         title: Entscheidungen hinter einem Projekt
         text: Ihre Entscheidungen und deren Folgen zeigen, welchen Beitrag Sie zu einem Projekt geleistet haben.
       problem:
-        title: Wem haben Sie geholfen?
-        text: Beschreiben Sie etwa, wie eine Buchhalterin bei der Arbeit zwischen zwei Firmen wechselt.
+        title: Bedarf
+        text: Wir klären, wen das Problem betrifft und wann die bisherige Lösung an ihre Grenzen stößt.
       decision:
-        title: Was haben Sie entschieden?
-        text: Wie haben Sie verhindert, dass eine Buchung die falsche Firma betrifft? Erläutern Sie Ihren Beitrag.
+        title: Entscheidung
+        text: Wir vergleichen die Optionen und ihre Folgen und benennen die zuständige Person.
       evidence:
-        title: Wie haben Sie das Ergebnis geprüft?
-        text: Beschreiben Sie einen Nutzungsversuch oder Softwaretest. Lassen Sie echte Kundendaten weg.
+        title: Belege
+        text: Wir trennen Beobachtungen von Annahmen und erfassen Informationslücken, die das Ergebnis beeinflussen könnten.
       contact:
         title: Fragen zur Karriere
         md: Schreiben Sie an [{{email}}](mailto:{{email}}) mit dem Betreff „Karriere“. Nennen Sie Ihr Interessengebiet. Gerne können Sie eine öffentliche Arbeitsprobe verlinken. Schicken Sie bitte keine Ausweisdokumente mit.

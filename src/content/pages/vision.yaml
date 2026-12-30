@@ -2,6 +2,8 @@ id: vision
 type: page
 owner: company
 sections:
+  - id: horizon
+    type: statement
   - id: history
     type: statement
   - id: question
@@ -14,7 +16,7 @@ translations:
   tr-TR:
     status: published
     title: Vizyonumuz
-    summary: Bir teknolojinin değerini, kullanıldığı yerde neyi değiştirdiğiyle ölçüyoruz.
+    summary: "{{holding}}, teknoloji girişimlerinin büyürken kurucu bağımsızlığını koruyabildiği bir ortaklık yapısı oluşturmayı amaçlar."
     texts:
       history:
         title: Fabrikanın düzeni
@@ -31,10 +33,16 @@ translations:
           Aynı iş yükünde tamamlanan iş başına toplam maliyete bakarız. Yeni işlemci sahada bu maliyeti düşüremiyorsa laboratuvardaki hız artışını yeniden değerlendiririz.
 
           [Yatırım alanlarımızı inceleyin](/~page/investment_focus)
+      horizon:
+        title: Uzun vadede nasıl bir grup hedefliyoruz?
+        md: |-
+          Hedefimiz, farklı teknoloji alanlarında çalışan girişimlerin kendi ürün kararlarını alabildiği bir grup oluşturmaktır. Bu yapıda sermaye ortağı yatırım sorumluluğunu taşır. Kurucular ise müşteri ihtiyaçlarına göre ürünün yönünü belirler.
+
+          Bir girişim büyüdükçe ekiplerin ve müşterilerin ihtiyaçları değişebilir. Ortaklık yapısının bu değişime uyum sağlamasını ve karar yetkilerinin açık kalmasını hedefliyoruz.
   en-GB:
     status: published
     title: Our vision
-    summary: We judge the value of a technology by what changes where people put it to work.
+    summary: "{{holding}} aims to build a group where founders retain their independence as their technology ventures grow."
     texts:
       history:
         title: The factory floor
@@ -51,10 +59,16 @@ translations:
           We look at the total cost per completed task under comparable loads. If the new processor fails to reduce that cost in practice, we reconsider the significance of its laboratory speed advantage.
 
           [Explore our investment focus](/~page/investment_focus)
+      horizon:
+        title: The group we want to build
+        md: |-
+          Our aim is to bring together ventures across technology fields while preserving their freedom to make product decisions. The shareholder takes responsibility for investment decisions. Founders shape their products in response to customer needs.
+
+          As a venture grows, the needs of its teams and customers may change. We want the partnership to adapt while keeping responsibility for each decision clear.
   de-DE:
     status: published
     title: Unsere Vision
-    summary: Wir messen den Wert einer Technologie daran, was sich durch ihren Einsatz vor Ort verändert.
+    summary: "{{holding}} strebt eine Gruppe an, in der Gründerinnen und Gründer auch bei Wachstum eigenständig bleiben."
     texts:
       history:
         title: Die Fabrikhalle
@@ -71,3 +85,9 @@ translations:
           Uns interessieren die Gesamtkosten je erledigter Aufgabe bei vergleichbarer Last. Sinken diese Kosten im Betrieb nicht, bewerten wir den Geschwindigkeitsvorteil aus dem Labor neu.
 
           [Investitionsschwerpunkte ansehen](/~page/investment_focus)
+      horizon:
+        title: Unsere langfristige Vorstellung von der Gruppe
+        md: |-
+          Unser Ziel ist eine Gruppe von Unternehmen aus verschiedenen Technologiefeldern, die eigenständig über ihre Produkte entscheiden. Die Beteiligungsgesellschaft verantwortet die Investitionsentscheidungen. Die Gründungsteams richten die Produktentwicklung an den Bedürfnissen ihrer Kunden aus.
+
+          Mit dem Wachstum eines Unternehmens können sich die Bedürfnisse von Teams und Kunden ändern. Die Partnerschaft soll sich daran anpassen und die Zuständigkeiten klar halten.
