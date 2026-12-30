@@ -15,7 +15,7 @@ translations:
   tr-TR:
     status: published
     title: "Sektörlerden örnek iş akışları"
-    summary: "Bu üç kurgusal örnek, planladığımız uygulamaların nasıl birlikte çalışabileceğini gösteriyor. Gerçek müşteri deneyimi aktarmıyoruz."
+    summary: "Satışta verilen bir karar üretimi, teslimatı ve hizmeti nasıl etkiler? Üç kurgusal örnek, planlanan uygulamalar arasındaki bilgi akışını gösteriyor."
     texts:
       production:
         title: "Mobilya üretimi"
@@ -35,7 +35,7 @@ translations:
   en-GB:
     status: published
     title: "Workflows by industry"
-    summary: "These fictional examples illustrate how planned applications could work together. They describe possible workflows rather than customer deployments."
+    summary: "How does a sales decision affect production, delivery and service? Three fictional examples trace the flow of information between planned applications."
     texts:
       production:
         title: "Furniture manufacturing"
@@ -55,7 +55,7 @@ translations:
   de-DE:
     status: published
     title: "Abläufe aus drei Branchen"
-    summary: "Drei fiktive Beispiele zeigen, wie geplante Anwendungen zusammenspielen könnten. Sie beschreiben keine tatsächlichen Kundenprojekte."
+    summary: "Wie beeinflusst eine Vertriebsentscheidung Fertigung, Lieferung und Service? Drei fiktive Beispiele zeigen den Informationsfluss zwischen geplanten Anwendungen."
     texts:
       production:
         title: "Möbelbau"

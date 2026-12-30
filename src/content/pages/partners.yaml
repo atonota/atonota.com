@@ -15,7 +15,7 @@ translations:
   tr-TR:
     status: published
     title: "İş ortakları"
-    summary: "Ürününüzü {{corecore}} veya {{idpass}} ile birlikte kullanmak mı istiyorsunuz? Birlikte çözmek istediğiniz sorunu anlatın."
+    summary: "Teknik iş birliklerinde başlangıç noktamız, {{corecore}} veya {{idpass}} ile başka bir uygulamanın birlikte karşılayabileceği somut bir ihtiyaçtır."
     texts:
       topics:
         title: "İş birliği alanları"
@@ -38,7 +38,7 @@ translations:
   en-GB:
     status: published
     title: "Partnerships"
-    summary: "Would you like to connect your product to {{corecore}} or {{idpass}}? Tell us what you want to solve together."
+    summary: "A technical partnership starts with a specific need that another application could address together with {{corecore}} or {{idpass}}."
     texts:
       topics:
         title: "Ways to work together"
@@ -61,7 +61,7 @@ translations:
   de-DE:
     status: published
     title: "Partnerschaften"
-    summary: "Möchten Sie Ihr Produkt mit {{corecore}} oder {{idpass}} verbinden? Beschreiben Sie die Aufgabe, die wir gemeinsam lösen könnten."
+    summary: "Ausgangspunkt einer technischen Partnerschaft ist eine konkrete Aufgabe, die eine Anwendung gemeinsam mit {{corecore}} oder {{idpass}} erfüllen könnte."
     texts:
       topics:
         title: "Formen der Zusammenarbeit"

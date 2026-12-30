@@ -12,9 +12,9 @@ export const products = groups.flatMap(group => group.items.map(item => {
   if (!story) throw new Error('Missing product story for ' + slug);
   const related = story.related.map(idOf);
   const translations = Object.fromEntries(LOCALE_CODES.map(locale => {
-    const [summary, scenario] = story[locale];
-    if (!scenario || !summary) throw new Error('Incomplete product story for ' + slug + ' in ' + locale);
-    return [locale, { title: item[locale], slug, status: 'published', summary, scenario }];
+    const { summary, scenario, platform, contactTitle } = story[locale] ?? {};
+    if (![summary, scenario, platform, contactTitle].every(value => typeof value === 'string' && value.trim())) throw new Error('Incomplete product story for ' + slug + ' in ' + locale);
+    return [locale, { title: item[locale], slug, status: 'published', summary, scenario, platform, contactTitle }];
   }));
   return {
     id: idOf(slug), type: 'product', topic: { group: group.id, number: ++number, related }, translations,

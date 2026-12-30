@@ -8,7 +8,7 @@ translations:
   de-DE:
     status: published
     title: Kontakt
-    summary: "Für allgemeine Fragen an {{company}} erreichen Sie uns per E-Mail. Nennen Sie das Thema im Betreff."
+    summary: "Für allgemeine Anfragen sowie für Fragen zu Produkten, Investitionen und Kooperationen erreichen Sie {{company}} per E-Mail."
     texts:
       intro:
         title: "Welches Anliegen haben Sie?"
@@ -22,7 +22,7 @@ translations:
   en-GB:
     status: published
     title: Contact
-    summary: "Contact {{company}} by e-mail for general enquiries. Include your topic in the subject line."
+    summary: "Contact {{company}} by email with general enquiries or questions about products, investments and partnerships."
     texts:
       intro:
         title: "What do you need help with?"
@@ -36,7 +36,7 @@ translations:
   tr-TR:
     status: published
     title: İletişim
-    summary: "{{company}} ile e-posta yoluyla iletişime geçebilirsiniz. Konu satırına talebinizi yazın."
+    summary: "{{company}} ile genel bilgi, ürün, yatırım ve iş birliği talepleriniz için e-posta yoluyla iletişime geçebilirsiniz."
     texts:
       intro:
         title: "Hangi konuda yazıyorsunuz?"

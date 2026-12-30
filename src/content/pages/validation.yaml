@@ -14,7 +14,7 @@ translations:
   tr-TR:
     status: published
     title: "Müşteri görüşmesi"
-    summary: "Müşterinizin son deneyiminden yola çıkın. Sorunun ne sıklıkta yaşandığını ve bugün nasıl çözüldüğünü öğrenin."
+    summary: "Müşterinin son karşılaştığı sorunu nasıl çözdüğü, yeni bir ürüne duyulan ihtiyacı anlamak için güçlü bir başlangıç noktasıdır."
     texts:
       method:
         title: "Son olayı sorun"
@@ -37,7 +37,7 @@ translations:
   en-GB:
     status: published
     title: "Customer interviews"
-    summary: "Start with a recent experience to understand how often the problem occurs and how customers handle it today."
+    summary: "How a customer dealt with a recent problem provides a starting point for understanding whether a new product would meet a real need."
     texts:
       method:
         title: "Ask about the last incident"
@@ -60,7 +60,7 @@ translations:
   de-DE:
     status: published
     title: "Kundengespräche"
-    summary: "Erfahren Sie anhand eines konkreten Vorfalls, wie oft das Problem auftritt und wie Ihre Kunden es heute lösen."
+    summary: "Wie ein Kunde ein konkretes Problem zuletzt gelöst hat, gibt erste Hinweise auf den tatsächlichen Bedarf an einem neuen Produkt."
     texts:
       method:
         title: "Nach dem letzten Vorfall fragen"

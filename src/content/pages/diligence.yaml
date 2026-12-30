@@ -14,7 +14,7 @@ translations:
   tr-TR:
     status: published
     title: "Tanışma için bilgi dosyası"
-    summary: "İlk görüşmeye hazırlanırken ekibinizi, ürününüzü ve ölçümlerinizi tek sayfada anlatın. Gizli belgeleri ilk mesajınızın dışında tutun."
+    summary: "İlk görüşme için hazırlanan bilgi dosyası, ekibin sorumluluklarını ve ürünün geldiği aşamayı kanıtlarıyla özetler. Gizli belgeler bu aşamada paylaşılmaz."
     texts:
       method:
         title: "Her iddiayı bir kaynağa bağlayın"
@@ -30,7 +30,7 @@ translations:
   en-GB:
     status: published
     title: "Briefing pack for a first meeting"
-    summary: "Summarise the team, product and evidence on one page. Leave confidential documents out of the introductory message."
+    summary: "A concise briefing sets out the team’s responsibilities and the evidence behind the product’s progress. Confidential documents stay out of the first exchange."
     texts:
       method:
         title: "Keep a source for each claim"
@@ -46,7 +46,7 @@ translations:
   de-DE:
     status: published
     title: "Unterlagen zum Kennenlernen"
-    summary: "Beschreiben Sie Team, Produkt und Ergebnisse auf einer Seite. Lassen Sie vertrauliche Unterlagen aus der ersten Nachricht heraus."
+    summary: "Eine kurze Übersicht belegt den Entwicklungsstand des Produkts und benennt die Aufgaben im Team. Vertrauliche Unterlagen gehören nicht in die erste Nachricht."
     texts:
       method:
         title: "Quellen festhalten"

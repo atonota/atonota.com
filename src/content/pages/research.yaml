@@ -17,7 +17,7 @@ translations:
   tr-TR:
     status: published
     title: "Araştırma ve geliştirme"
-    summary: "Birden çok şirketin kullandığı yazılımlarda kimlik, erişim yetkisi ve veri ayrımı üzerine çalışıyoruz."
+    summary: "Bir kişi birden fazla şirket adına çalıştığında yetkileri nasıl değişir? Araştırmalarımız kimlik doğrulama, üyelik ve veri ayrımı arasındaki ilişkiye odaklanıyor."
     texts:
       case:
         title: "Bir çalışan ekip arkadaşı davet etmek istediğinde"
@@ -32,8 +32,8 @@ translations:
         title: "Davete yetkisi var mı?"
         text: "{{corecore}} kişinin o şirkette üye davet etme iznini ayrıca denetler."
       data:
-        title: "Şirket verilerini nasıl ayırıyoruz?"
-        lead: "{{corecore}} içinde her şirket için ayrı bir site ve veritabanı kullanıyoruz."
+        title: "Şirket verilerinin ayrılması"
+        lead: "{{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor."
         md: |
           Aynı uygulamayı kullanan iki şirket düşünün. Birinin verilerini yedeklerken diğerinin kayıtlarını ayıklamak gerekmez. [{{corecore}} mimarisini inceleyin]({{corecore_dev}}).
 
@@ -44,7 +44,7 @@ translations:
   en-GB:
     status: published
     title: "Research and development"
-    summary: "We work on identity, permissions and data separation in software used by multiple companies."
+    summary: "How should access change when one person works for several companies? We study how identity verification, membership and data separation interact."
     texts:
       case:
         title: "When an employee invites a colleague"
@@ -59,8 +59,8 @@ translations:
         title: "Can they invite others?"
         text: "{{corecore}} checks separately whether the person may invite members to that company."
       data:
-        title: "How do we separate company data?"
-        lead: "Each company in {{corecore}} has its own site and database."
+        title: "Separating company records"
+        lead: "The {{corecore}} architecture calls for a separate site and database for each company."
         md: |
           Consider two companies using the same application. Backing up one database requires no filtering of the other company’s records. [Explore the {{corecore}} architecture]({{corecore_dev}}).
 
@@ -71,7 +71,7 @@ translations:
   de-DE:
     status: published
     title: "Forschung und Entwicklung"
-    summary: "Wir arbeiten an Identität, Zugriffsrechten und Datentrennung in Software, die mehrere Firmen nutzen."
+    summary: "Wie ändern sich Rechte beim Wechsel zwischen Unternehmen? Wir untersuchen das Zusammenspiel von Identitätsprüfung, Mitgliedschaft und Datentrennung."
     texts:
       case:
         title: "Eine Mitarbeiterin möchte einen Kollegen einladen"
@@ -86,8 +86,8 @@ translations:
         title: "Darf sie andere einladen?"
         text: "{{corecore}} prüft gesondert, ob die Mitarbeiterin in dieser Firma Mitglieder einladen darf."
       data:
-        title: "Wie trennen wir Firmendaten?"
-        lead: "Jede Firma hat in {{corecore}} eine eigene Website und eine eigene Datenbank."
+        title: "Trennung der Unternehmensdaten"
+        lead: "Die Architektur von {{corecore}} sieht für jedes Unternehmen eine eigene Website und Datenbank vor."
         md: |
           Zwei Firmen nutzen dieselbe Anwendung. Bei einer Datensicherung für eine Firma müssen keine fremden Datensätze herausgefiltert werden. [Architektur von {{corecore}} ansehen]({{corecore_dev}}).
 

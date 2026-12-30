@@ -11,11 +11,11 @@ translations:
   tr-TR:
     status: published
     title: "Ekip ve kariyer"
-    summary: "Kimlik, şirket verileri ve iş uygulamaları üzerine çalışıyoruz. Bu sayfada şu anda açık pozisyon ilanı bulunmuyor."
+    summary: "Ekibimiz kurumsal yazılımda kimlik yönetimi, veri ayrımı ve iş süreçleri üzerine çalışıyor. Şu anda yayımlanmış bir açık pozisyonumuz bulunmuyor."
     texts:
       focus:
-        title: "Ekibimizle tanışmak isterseniz"
-        text: "Bir çalışmanızı şu üç soruyla anlatabilirsiniz."
+        title: "Bir çalışmanın ardındaki kararlar"
+        text: "Bir projedeki sorumluluğunuzu en iyi, verdiğiniz kararlar ve sonuçları anlatır."
       problem:
         title: "Kimin işini kolaylaştırdınız?"
         text: "Örneğin iki şirketin kayıtlarını tutan bir muhasebecinin şirketler arasında nasıl geçiş yaptığını anlatın."
@@ -34,11 +34,11 @@ translations:
   en-GB:
     status: published
     title: "Team and careers"
-    summary: "We work on identity, company data and business applications. This page currently lists no vacancies."
+    summary: "Our team works on identity, data separation and the business processes that enterprise software supports. We currently have no advertised vacancies."
     texts:
       focus:
-        title: "Introduce your work"
-        text: "Three questions can help you describe a project."
+        title: "The decisions behind a project"
+        text: "The decisions you made and their consequences illustrate your contribution to a project."
       problem:
         title: "Who benefited?"
         text: "For example, describe how an accountant switches between two companies while keeping their books."
@@ -57,11 +57,11 @@ translations:
   de-DE:
     status: published
     title: "Team und Karriere"
-    summary: "Wir arbeiten an Identität, Unternehmensdaten und Geschäftsanwendungen. Auf dieser Seite sind derzeit keine Stellen ausgeschrieben."
+    summary: "Unser Team entwickelt Unternehmenssoftware mit Schwerpunkt auf Identität, Datentrennung und Geschäftsprozessen. Derzeit sind keine Stellen ausgeschrieben."
     texts:
       focus:
-        title: "Stellen Sie uns Ihre Arbeit vor"
-        text: "Drei Fragen helfen Ihnen dabei, ein Projekt zu beschreiben."
+        title: "Entscheidungen hinter einem Projekt"
+        text: "Ihre Entscheidungen und deren Folgen zeigen, welchen Beitrag Sie zu einem Projekt geleistet haben."
       problem:
         title: "Wem haben Sie geholfen?"
         text: "Beschreiben Sie etwa, wie eine Buchhalterin bei der Arbeit zwischen zwei Firmen wechselt."

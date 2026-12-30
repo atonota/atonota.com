@@ -10,7 +10,7 @@ translations:
   de-DE:
     status: published
     title: Unsere Produkte
-    summary: "{{corecore}} und {{idpass}} sind in Entwicklung. Unsere 73 Produktpläne in acht Bereichen sind noch nicht nutzbar."
+    summary: "{{corecore}} und {{idpass}} sind als gemeinsame Infrastruktur in Entwicklung. Die 73 geplanten Produkte in acht Bereichen sind noch nicht nutzbar."
     texts:
       showcase:
         title: "Produkte in Entwicklung"
@@ -30,7 +30,7 @@ translations:
   en-GB:
     status: published
     title: Our products
-    summary: "{{corecore}} and {{idpass}} are in development. Our 73 product plans in eight areas are not yet available for use."
+    summary: "{{corecore}} and {{idpass}} are in development as shared infrastructure. The 73 planned products across eight areas are not yet available."
     texts:
       showcase:
         title: "Products in development"
@@ -50,7 +50,7 @@ translations:
   tr-TR:
     status: published
     title: Ürünlerimiz
-    summary: "{{corecore}} ve {{idpass}} geliştiriliyor. Sekiz alandaki 73 ürün planı henüz kullanıma açık değil."
+    summary: "{{corecore}} ve {{idpass}} ortak yazılım altyapımız için geliştiriliyor. Sekiz alandaki 73 ürün planı henüz kullanıma açık değil."
     texts:
       showcase:
         title: "Geliştirdiğimiz ürünler"

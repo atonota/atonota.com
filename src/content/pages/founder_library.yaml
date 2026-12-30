@@ -14,7 +14,7 @@ translations:
   tr-TR:
     status: published
     title: "Kurucu rehberleri"
-    summary: "İlk müşteri görüşmesinden yatırım sunumuna kadar altı rehberden ihtiyacınıza uygun olanı seçin."
+    summary: "Kurucular için hazırlanan altı rehber, ilk müşteri görüşmesinden yatırım sunumuna uzanan süreçte alınacak kararları ele alıyor."
     texts:
       method:
         title: "Müşteriyi tanıyın"
@@ -37,7 +37,7 @@ translations:
   en-GB:
     status: published
     title: "Founder guides"
-    summary: "Choose from six practical guides covering customer interviews, product trials and your first investor pitch."
+    summary: "Six guides for founders examine the decisions that shape a venture, from the first customer interview to an investment presentation."
     texts:
       method:
         title: "Get to know your customers"
@@ -60,7 +60,7 @@ translations:
   de-DE:
     status: published
     title: "Leitfäden für Gründerinnen und Gründer"
-    summary: "Sechs Leitfäden helfen Ihnen vom ersten Kundengespräch bis zur Vorstellung Ihres Vorhabens bei Investoren."
+    summary: "Sechs Leitfäden begleiten Gründerinnen und Gründer bei Entscheidungen vom ersten Kundengespräch bis zur Präsentation vor Investoren."
     texts:
       method:
         title: "Kunden verstehen"

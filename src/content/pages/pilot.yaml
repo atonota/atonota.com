@@ -14,7 +14,7 @@ translations:
   tr-TR:
     status: published
     title: "Pilot proje planı"
-    summary: "Pilot projede çözümünüzü küçük ölçekte deneyin. Kapsamı, süreyi ve devam kararını müşteriyle birlikte belirleyin."
+    summary: "Pilot projenin değeri, sınırlı bir denemenin sonunda hangi kararın alınabileceğine bağlıdır. Kapsam, süre ve ölçütler müşteriyle birlikte belirlenir."
     texts:
       method:
         title: "Tek bir iş seçin"
@@ -37,7 +37,7 @@ translations:
   en-GB:
     status: published
     title: "Pilot project plan"
-    summary: "Run a small trial with a customer. Agree on the scope, duration and criteria for continuing before you start."
+    summary: "A pilot is useful when it informs a decision. The customer and the team agree on scope, timing and the evidence they will use to decide what follows."
     texts:
       method:
         title: "Choose one task"
@@ -60,7 +60,7 @@ translations:
   de-DE:
     status: published
     title: "Pilotprojekt planen"
-    summary: "Erproben Sie Ihre Lösung im kleinen Rahmen. Vereinbaren Sie mit dem Kunden Umfang, Dauer und Kriterien für die Fortsetzung."
+    summary: "Ein Pilotprojekt schafft eine Entscheidungsgrundlage. Gemeinsam legen Kunde und Projektteam Umfang, Laufzeit und Kriterien für das weitere Vorgehen fest."
     texts:
       method:
         title: "Eine Aufgabe auswählen"

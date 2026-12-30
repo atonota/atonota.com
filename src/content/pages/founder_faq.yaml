@@ -14,7 +14,7 @@ translations:
   tr-TR:
     status: published
     title: "Kurucuların sık sorduğu sorular"
-    summary: "Başvuruya ne yazacağınızı, henüz ölçmediğiniz sonuçları nasıl anlatacağınızı ve özeti nasıl göndereceğinizi öğrenin."
+    summary: "İlk başvurunun kapsamı, henüz ölçülmemiş sonuçların nasıl ifade edileceği ve başvurunun iletilmesi hakkında kurucuların sorularını yanıtlıyoruz."
     texts:
       method:
         title: "İlk mesajıma ne yazmalıyım?"
@@ -39,7 +39,7 @@ translations:
   en-GB:
     status: published
     title: "Frequently asked questions for founders"
-    summary: "Learn what to include in your application, how to describe early progress and how to send the summary."
+    summary: "Answers for founders preparing an initial proposal, describing results they have yet to measure and sending their completed application."
     texts:
       method:
         title: "What goes in my first message?"
@@ -64,7 +64,7 @@ translations:
   de-DE:
     status: published
     title: "Häufige Fragen zur Gründung"
-    summary: "Erfahren Sie, was in die erste Nachricht gehört, wie Sie Fortschritte beschreiben und wie Sie Ihre Anfrage senden."
+    summary: "Antworten auf häufige Fragen zur ersten Vorstellung, zum Umgang mit noch fehlenden Messwerten und zum Versand der Anfrage."
     texts:
       method:
         title: "Was gehört in die erste Nachricht?"

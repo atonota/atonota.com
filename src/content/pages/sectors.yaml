@@ -5,7 +5,7 @@ translations:
   tr-TR:
     status: published
     title: "Sektörler"
-    summary: "Sekiz sektörde ekiplerin günlük işlerini kurgusal örneklerle inceleyin. Beş sektöre özel yazılım planlarını karşılaştırın."
+    summary: "Bir çizim değişikliğinden klinik takvimine kadar sekiz sektörde kararların nasıl alındığını kurgusal örneklerle ele alıyoruz. Beş sektöre özel ürün planımız var."
     texts:
       content:
         guides: "Sektörlere göre iş akışları"
@@ -15,7 +15,7 @@ translations:
   en-GB:
     status: published
     title: "Industries"
-    summary: "Explore fictional examples of everyday work in eight industries. Compare our software plans for five of these industries."
+    summary: "From revised drawings to clinic schedules, fictional examples illustrate decisions in eight sectors. Our plans include software tailored to five industries."
     texts:
       content:
         guides: "Workflows by industry"
@@ -25,7 +25,7 @@ translations:
   de-DE:
     status: published
     title: "Branchen"
-    summary: "Entdecken Sie fiktive Alltagsbeispiele aus acht Branchen. Vergleichen Sie unsere Softwarepläne für fünf dieser Branchen."
+    summary: "Fiktive Beispiele aus acht Branchen zeigen, wie Entscheidungen vom Bauplan bis zur Praxisplanung entstehen. Für fünf Branchen planen wir eigene Anwendungen."
     texts:
       content:
         guides: "Abläufe nach Branche"

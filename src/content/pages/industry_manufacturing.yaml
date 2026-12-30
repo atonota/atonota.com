@@ -13,45 +13,45 @@ translations:
   tr-TR:
     status: published
     title: "Üretim"
-    summary: "Malzeme eksikliğinin bir üretim emrini nasıl etkilediğini inceleyin. Tamamlanan ve bekleyen parçaların takibini planlayın."
+    summary: "Üretim planının güvenilirliği, depodaki malzemenin hangi siparişe ayrıldığının bilinmesine bağlıdır. Tek bir eksik parça teslim takvimini değiştirebilir."
     texts:
       flow:
         title: "Eksik malzemeyle üretim planı"
-        lead: "Sipariş miktarını eldeki malzemeyle karşılaştırın."
+        lead: "Bir siparişin ne kadarını bugün tamamlamak mümkün?"
         md: "Planlamacı her ürün için gereken parçaları listeler. Depo kullanılabilir miktarı bildirir. Satın alma ekibi eksik parçanın geliş tarihini doğrular. Planlamacı kalan işi yeni tarihe göre sıralar."
       example:
         title: "Kurgusal örnek"
-        md: "Atölye 50 masa için sipariş alır. Her masa dört ayak gerektirir. Depodaki 160 ayakla ekip 40 masayı bitirir. Kalan 40 ayak gelince son 10 masayı tamamlar. Depo 50 masayı sevkiyata ayırır."
+        md: "Atölyenin 50 masalık siparişi için 200 ayak gerekir. Depodaki 160 ayakla ilk 40 masa tamamlanır. Planlamacı, kalan 10 masanın üretimini son 40 ayağın gelişine göre takvime alır."
       review:
         title: "Ekibiniz için sorular"
         md: "Başka siparişlere ayrılan parçaları nasıl düşüyorsunuz? Teslim tarihi değişirse müşteriyi kim arıyor? Kalan işi hangi vardiya devralıyor?\n\n**İlgili ürün planları**\n\n[Kurumsal kaynak planlaması](/~products/product-erp)\n\n[Tedarik zinciri](/~products/product-supply-chain)\n\n[Tüm sektörler](/~page/sectors)"
   en-GB:
     status: published
     title: "Manufacturing"
-    summary: "See how a component shortage changes a production order. Plan how to track finished units and work still waiting for parts."
+    summary: "A production schedule depends on knowing which orders have a claim on stock. A single missing component can change a delivery date."
     texts:
       flow:
         title: "Planning around missing parts"
-        lead: "Compare the order quantity with available materials."
+        lead: "How much of the order can the workshop complete today?"
         md: "The planner lists the parts needed per unit. Warehouse staff report available quantities. Purchasing confirms when missing components will arrive. The planner schedules the remaining work accordingly."
       example:
         title: "Fictional example"
-        md: "A workshop receives an order for 50 tables. Each needs four legs. With 160 legs in stock, staff finish 40 tables. Another 40 legs arrive and staff complete the last 10 tables. The warehouse sets aside 50 tables for dispatch."
+        md: "A workshop needs 200 legs for 50 tables. With 160 in stock, it can finish 40 tables. The planner schedules the remaining ten around the delivery of the last 40 legs."
       review:
         title: "Questions for your team"
         md: "How do you exclude parts held for other orders? Who contacts the customer if delivery changes? Which shift takes over unfinished work?\n\n**Related product plans**\n\n[Enterprise resource planning](/~products/product-erp)\n\n[Supply chain](/~products/product-supply-chain)\n\n[All industries](/~page/sectors)"
   de-DE:
     status: published
     title: "Fertigung"
-    summary: "Wie wirkt sich ein Teilemangel auf einen Fertigungsauftrag aus? Planen Sie, wie Sie fertige Stücke und offene Arbeiten erfassen."
+    summary: "Ein verlässlicher Produktionsplan berücksichtigt, für welche Aufträge das Material reserviert ist. Ein fehlendes Teil kann den Liefertermin verschieben."
     texts:
       flow:
         title: "Fertigung bei fehlenden Teilen"
-        lead: "Vergleichen Sie die Bestellmenge mit dem verfügbaren Material."
+        lead: "Welchen Teil des Auftrags kann die Werkstatt heute abschließen?"
         md: "Die Planung listet die Teile pro Stück auf. Das Lager meldet verfügbare Mengen. Der Einkauf bestätigt den Liefertermin fehlender Teile. Die Planung legt dann die nächsten Arbeitsschritte fest."
       example:
         title: "Fiktives Beispiel"
-        md: "Eine Werkstatt erhält einen Auftrag über 50 Tische. Jeder Tisch braucht vier Beine. Mit 160 Beinen baut das Team 40 Tische. Nach Lieferung weiterer 40 Beine fertigt es die letzten 10 Tische. Das Lager stellt 50 Tische zum Versand bereit."
+        md: "Für 50 Tische braucht die Werkstatt 200 Beine. Mit den 160 Beinen im Lager kann sie 40 Tische fertigen. Die Fertigungsplanung richtet sich bei den letzten zehn Tischen nach dem Liefertermin der übrigen 40 Beine."
       review:
         title: "Fragen für Ihr Team"
         md: "Wie berücksichtigen Sie bereits reservierte Teile? Wer meldet dem Kunden Terminänderungen? Welche Schicht übernimmt offene Arbeiten?\n\n**Passende Produktpläne**\n\n[Ressourcenplanung](/~products/product-erp)\n\n[Lieferkette](/~products/product-supply-chain)\n\n[Alle Branchen](/~page/sectors)"

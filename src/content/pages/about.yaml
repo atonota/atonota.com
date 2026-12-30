@@ -13,60 +13,60 @@ translations:
   de-DE:
     status: published
     title: Über {{holding}}
-    summary: "{{company}} ist ein Technologieunternehmen aus Istanbul. Wir entwickeln eigene Software und investieren in unabhängige Unternehmen."
+    summary: "{{company}} ist ein Technologieunternehmen mit Sitz in Istanbul. Wir entwickeln Unternehmenssoftware, erforschen neue Technologien und investieren in unabhängige Start-ups."
     texts:
       intro:
-        title: "Wie wir arbeiten"
-        lead: "Zwei Aufgaben begegnen uns in vielen Anwendungen. Wer meldet sich an? Wer darf was tun?"
-        md: "Mit {{idpass}} und {{corecore}} wollen wir Anmeldung und Rechteprüfung in verschiedenen Anwendungen wiederverwenden. Entdecken Sie unsere [Produktvision](/~page/product_vision) und [Gruppenstruktur](/~page/group). Firma und Anschrift stehen im [Impressum](/~page/impressum)."
+        title: "Forschung, Produktentwicklung und Kapital"
+        lead: "Wie Unternehmen arbeiten, prägt unsere Produktentwicklung und unsere Investitionsentscheidungen. Wir untersuchen, welche Anforderungen in verschiedenen Branchen wiederkehren und wie Gründungsteams darauf antworten."
+        md: "Zwei wiederkehrende Aufgaben sind die Identitätsprüfung und die Vergabe von Freigaberechten. Die Arbeit an {{idpass}} und {{corecore}} bildet die Grundlage unserer [Produktvision](/~page/product_vision). Die [Gruppenstruktur](/~page/group) erläutert unsere Beziehung zu unabhängigen Start-ups. Die Unternehmensangaben stehen im [Impressum](/~page/impressum)."
       products:
-        title: Unsere Produkte
-        text: Jede Produktseite nennt den aktuellen Stand und verlinkt den offenen Code.
+        title: "Woran wir arbeiten"
+        text: "Der Quellcode beider Produkte ist offen. Die Produktseiten zeigen den Entwicklungsstand und verlinken den Code."
       card-corecore:
         title: "{{corecore}}"
-        text: Die gemeinsame Grundlage für SaaS-Anwendungen. Jedes Unternehmen erhält eine eigene Site und eine eigene Datenbank.
+        text: "Für Webanwendungen sieht unser Entwurf pro Unternehmen eine eigene Website und eine eigene Datenbank vor."
         cta: "{{corecore}} ansehen"
       card-idpass:
         title: "{{idpass}}"
-        text: Eine gemeinsame Anmeldung für mehrere Anwendungen.
+        text: "Wir entwickeln einen Anmeldedienst, damit Beschäftigte ein Konto für mehrere Anwendungen nutzen können."
         cta: "{{idpass}} ansehen"
   en-GB:
     status: published
     title: About {{holding}}
-    summary: "{{company}} is a technology company based in Istanbul. We build our own software and invest in independent ventures."
+    summary: "{{company}} is a technology company based in Istanbul. We develop enterprise software, conduct technology research and invest in independent start-ups."
     texts:
       intro:
-        title: "How we work"
-        lead: "Two questions recur across applications. Who is signing in? What are they allowed to do?"
-        md: "With {{idpass}} and {{corecore}}, we aim to make sign-in and permission checks reusable across applications. Explore our [product vision](/~page/product_vision) and [group structure](/~page/group). Our [legal notice](/~page/impressum) lists our registered name and address."
+        title: "Research, product development and capital"
+        lead: "Understanding how businesses operate informs both product development and investment. Our research examines needs shared across industries. In conversations with founders, we look at how their products address those needs."
+        md: "Two recurring needs are verifying identity and determining what someone can approve. The work on {{idpass}} and {{corecore}} underpins our [product vision](/~page/product_vision). Our [group structure](/~page/group) explains how we work with independent ventures. The [legal notice](/~page/impressum) lists our company details."
       products:
-        title: Our products
-        text: Each product page states the current status and links to the open code.
+        title: "The infrastructure we are developing"
+        text: "Both products are open source. Each product page links to the code and describes the current stage of development."
       card-corecore:
         title: "{{corecore}}"
-        text: The shared foundation for SaaS applications. Every company gets its own site and its own database.
+        text: "Our design for web applications provides for a separate site and database for each company."
         cta: See {{corecore}}
       card-idpass:
         title: "{{idpass}}"
-        text: One account to sign in across applications.
+        text: "We are developing a sign-in service so employees can use one account across applications."
         cta: See {{idpass}}
   tr-TR:
     status: published
     title: "{{holding}} hakkında"
-    summary: "{{company}}, İstanbul merkezli bir teknoloji şirketidir. Kendi yazılım ürünlerimizi geliştiriyor, bağımsız girişimlere de yatırım yapıyoruz."
+    summary: "{{company}}, İstanbul merkezli bir teknoloji şirketidir. Kurumsal yazılım geliştiriyor, teknoloji araştırmaları yürütüyor ve bağımsız girişimlere yatırım yapıyoruz."
     texts:
       intro:
-        title: "Nasıl çalışıyoruz?"
-        lead: "Birçok uygulamada karşımıza iki soru çıkıyor. Kim giriş yapıyor? Hangi işlemleri yapabilir?"
-        md: "{{idpass}} ve {{corecore}} ile giriş ve yetki kontrollerini farklı uygulamalarda yeniden kullanmayı amaçlıyoruz. [Ürün vizyonumuzu](/~page/product_vision) ve [grup yapımızı](/~page/group) inceleyin. Ticaret unvanı ve adres için [künyeye](/~page/impressum) bakın."
+        title: "Araştırma, ürün geliştirme ve sermaye"
+        lead: "Bir işletmenin çalışma biçimini anlamak, hem ürün geliştirirken hem de yatırım kararı alırken önem taşır. Araştırmalarımızda farklı sektörlerde tekrar eden ihtiyaçları, yatırım görüşmelerinde ise kurucuların bu ihtiyaçlara getirdiği çözümleri inceliyoruz."
+        md: "Bir çalışanın kimliğini doğrulamak ve hangi işlemleri onaylayabileceğini belirlemek bu ortak ihtiyaçlardan ikisidir. {{idpass}} ve {{corecore}} ile geliştirdiğimiz altyapı, [ürün vizyonumuzun](/~page/product_vision) temelini oluşturuyor. Bağımsız girişimlerle ilişkimiz ve kendi faaliyetlerimiz [grup yapısında](/~page/group), şirket bilgilerimiz ise [künyede](/~page/impressum) yer alıyor."
       products:
-        title: Ürünlerimiz
-        text: Ürün sayfalarında güncel durumu ve kaynak kodunu bulabilirsiniz.
+        title: "Geliştirdiğimiz altyapı"
+        text: "Her iki ürünün kaynak kodu da açık. Ürün sayfalarında geliştirme durumunu ve kod bağlantılarını yayımlıyoruz."
       card-corecore:
         title: "{{corecore}}"
-        text: İnternet üzerinden kullanılan uygulamalar için altyapı sağlar. Her şirketin kendi sitesi ve kendi veritabanı olur.
+        text: "Web uygulamaları için tasarladığımız altyapıda her şirket için ayrı bir site ve veritabanı öngörüyoruz."
         cta: "{{corecore}} sayfasını açın"
       card-idpass:
         title: "{{idpass}}"
-        text: Birden çok uygulamaya aynı hesapla giriş yapmayı sağlar.
+        text: "Çalışanların aynı hesapla farklı uygulamalara giriş yapabilmesi için ortak bir hizmet geliştiriyoruz."
         cta: "{{idpass}} sayfasını açın"

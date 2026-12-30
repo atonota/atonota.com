@@ -16,24 +16,18 @@ const tr = ctx.tr(record);
 const copy = {
   'tr-TR': {
     example: 'Örnek iş akışı', related: 'İlgili ürünler',
-    platform: 'Bu ürünü corecore üzerinde geliştirmeyi planlıyoruz. Ekiplerin erişim yetkilerini tek yerden yönetmesini hedefliyoruz.',
     learn: 'corecore platformunu inceleyin',
-    contactTitle: 'Ekibiniz hangi işi kolaylaştırmak istiyor?',
-    contactText: `E-postanızın konusuna “${tr.title}” yazın. Bugün nasıl çalıştığınızı ve nerede zorlandığınızı anlatın.`,
+    contactText: `E-postanızın konusuna “${tr.title}” yazın. İş sürecinizden bir örnek paylaşabilirsiniz.`,
   },
   'en-GB': {
     example: 'Example workflow', related: 'Related products',
-    platform: 'We plan to build this product on corecore so teams can manage access in one place.',
     learn: 'Explore the corecore platform',
-    contactTitle: 'What would your team like to simplify?',
-    contactText: `Use “${tr.title}” as your email subject. Tell us how you work today and what gets in the way.`,
+    contactText: `Use “${tr.title}” as your email subject. You can include an example from your work.`,
   },
   'de-DE': {
     example: 'Beispielablauf', related: 'Verwandte Produkte',
-    platform: 'Wir wollen dieses Produkt auf corecore entwickeln. Teams sollen ihre Zugriffsrechte zentral verwalten können.',
     learn: 'Die Plattform corecore kennenlernen',
-    contactTitle: 'Was möchte Ihr Team vereinfachen?',
-    contactText: `Schreiben Sie „${tr.title}“ in den Betreff Ihrer E-Mail. Beschreiben Sie Ihren Arbeitsablauf und was Ihnen dabei schwerfällt.`,
+    contactText: `Schreiben Sie „${tr.title}“ in den Betreff Ihrer E-Mail. Ein Beispiel aus Ihrem Arbeitsalltag hilft uns, Ihren Bedarf zu verstehen.`,
   },
 };
 const locale = ctx.locale as keyof typeof copy;
@@ -96,7 +90,7 @@ const corecore = ctx.record('portfolio', 'corecore');
         <p class="scenario">{tr.scenario}</p>
       </div>
       <div class="platform">
-        <p>{labels.platform}</p>
+        <p>{tr.platform}</p>
         {corecore && <a class="more" href={corecore}><span>{labels.learn}</span><Icon name="arrow" /></a>}
       </div>
     </div>
@@ -120,7 +114,7 @@ const corecore = ctx.record('portfolio', 'corecore');
     </section>
   )}
   {contact && (
-    <PhotoBand ctx={ctx} headingId="product-contact" title={labels.contactTitle} text={labels.contactText}
+    <PhotoBand ctx={ctx} headingId="product-contact" title={tr.contactTitle} text={labels.contactText}
       button={registryLabel('contact', locale)} href={contact} where={`products/${record.id}`} />
   )}
 </article>

@@ -5,7 +5,7 @@ translations:
   tr-TR:
     status: published
     title: "{{corecore}} ile geliştirme vizyonu"
-    summary: "73 ürün planını, aynı işte birlikte kullanılan araçlara göre sekiz alana ayırdık. Örneğin satış ve destek ekipleri aynı müşteri görüşmesine ihtiyaç duyabilir."
+    summary: "{{corecore}} üzerinde geliştirmeyi planladığımız 73 ürün, sekiz çalışma alanını kapsıyor. Bu alanları, ekiplerin ortak kararları ve bilgi ihtiyaçları birbirine bağlıyor."
     texts:
       index:
         title: Ürün alanları
@@ -30,7 +30,7 @@ translations:
   en-GB:
     status: published
     title: "Our vision for building with {{corecore}}"
-    summary: "We grouped 73 plans into eight areas by the tools teams need together. Sales and support teams, for example, may need the same conversation history."
+    summary: "Our plans for {{corecore}} span 73 products in eight areas. The connections reflect where teams share information and make decisions together."
     texts:
       index:
         title: Product areas
@@ -55,7 +55,7 @@ translations:
   de-DE:
     status: published
     title: "Unsere Produktvision für {{corecore}}"
-    summary: "Unsere 73 Pläne sind nach gemeinsam benötigten Werkzeugen in acht Bereiche gegliedert. Vertrieb und Support brauchen etwa denselben Gesprächsverlauf."
+    summary: "Auf Basis von {{corecore}} planen wir 73 Produkte in acht Bereichen. Sie verbinden Teams, die Informationen austauschen und gemeinsam entscheiden."
     texts:
       index:
         title: Produktbereiche

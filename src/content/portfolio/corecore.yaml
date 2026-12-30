@@ -11,13 +11,13 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "Wir entwickeln {{corecore}} für Teams, die mehrere Unternehmen mit einer Anwendung betreuen. Jedes Unternehmen soll eine eigene Website und Datenbank erhalten."
-    tagline: "Eigene Datenbank für jede Firma"
+    summary: "Mit {{corecore}} entwickeln wir eine Grundlage, auf der Unternehmen dieselbe Anwendung nutzen und ihre Daten und Rechte eigenständig verwalten können."
+    tagline: "Daten und Rechte je Unternehmen"
     sector: "Anwendungsplattform"
     body: |
       ## Eine Anwendung für mehrere Unternehmen
 
-      Ein Team möchte mehreren Unternehmen dieselbe Anwendung anbieten. Für jedes Unternehmen planen wir eine eigene Website und Datenbank. Jedes Unternehmen soll seine Mitglieder und Berechtigungen selbst verwalten.
+      Zwei Unternehmen können dieselbe Anwendung nutzen und unterschiedliche Zugriffsregeln benötigen. Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll jedes seine Mitgliedschaften und Rechte eigenständig verwalten können.
 
       ## Beispielentscheidung
 
@@ -39,13 +39,13 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "We are developing {{corecore}} for teams serving multiple companies with one application. Each company would have a separate site and database."
-    tagline: "A separate database for each company"
+    summary: "We are developing {{corecore}} so that companies using the same application can manage their records and access rights independently."
+    tagline: "Data and access management for each company"
     sector: "Application platform"
     body: |
       ## One application, separate companies
 
-      A team wants to offer one application to several companies. We plan a separate site and database for each company. Each company would manage its own members and permissions.
+      Two companies using the same application may need different access rules. The {{corecore}} architecture calls for a separate site and database for each company so that each can manage its own memberships and permissions.
 
       ## Example decision
 
@@ -67,13 +67,13 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "Tek uygulamayla birçok şirkete hizmet veren ekipler için {{corecore}} altyapısını geliştiriyoruz. Her şirketin ayrı bir sitesi ve veritabanı olmasını planlıyoruz."
-    tagline: "Her şirket için ayrı veritabanı"
+    summary: "{{corecore}} altyapısını, aynı uygulamayı kullanan şirketlerin kendi verilerini ve erişim yetkilerini bağımsız yönetebilmesi için geliştiriyoruz."
+    tagline: "Şirketlere özgü veri ve yetki yönetimi"
     sector: "Uygulama altyapısı"
     body: |
       ## Uygulama ile şirket arasındaki fark
 
-      Bir ekip aynı uygulamayı farklı şirketlere sunmak istiyor. Her şirket için ayrı bir site ve veritabanı planlıyoruz. Uygulama ortak olsa da her şirket üyelerini ve izinlerini ayrı yönetecek.
+      Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. {{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Bu yapıyla şirketlerin üyelikleri ve işlem yetkilerini birbirinden bağımsız yönetmesini amaçlıyoruz.
 
       ## Örnek karar
 

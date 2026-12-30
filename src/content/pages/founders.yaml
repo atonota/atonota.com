@@ -5,7 +5,7 @@ translations:
   tr-TR:
     status: published
     title: "Girişim başvurusu"
-    summary: "Yatırım veya ortak geliştirme için girişiminizi tanıtın. Site yalnızca taslak hazırlar. Başvurunuzu e-posta uygulamanızdan gönderin."
+    summary: "Yatırım ve ortak geliştirme önerilerinde ilk adım, girişiminizi ve hedefinizi tanıtan kısa bir başvurudur. Burada hazırladığınız taslağı e-posta ile siz gönderirsiniz."
     texts:
       content:
         title: "Başvuru nasıl yapılır?"
@@ -26,7 +26,7 @@ translations:
   en-GB:
     status: published
     title: "Founder applications"
-    summary: "Introduce your venture for investment or joint development. This site prepares a draft only. Send your application from your email app."
+    summary: "A short account of your venture and its goals starts the conversation about investment or joint development. You send the draft by email yourself."
     texts:
       content:
         title: "How to apply"
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Anfrage für Start-ups"
-    summary: "Stellen Sie Ihr Start-up für eine Beteiligung oder gemeinsame Entwicklung vor. Hier entsteht nur ein Entwurf. Senden Sie die Anfrage über Ihr E-Mail-Programm."
+    summary: "Eine kurze Vorstellung Ihres Vorhabens eröffnet das Gespräch über Kapital oder gemeinsame Entwicklung. Den Entwurf versenden Sie selbst per E-Mail."
     texts:
       content:
         title: "So stellen Sie Ihre Anfrage"

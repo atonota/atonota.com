@@ -12,7 +12,7 @@ translations:
   tr-TR:
     status: published
     title: "Gelişmeler"
-    summary: "28 Aralık 2026 Pazartesi günü 73 ürün fikrini sekiz başlık altında yayımladık."
+    summary: "28 Aralık 2026 Pazartesi günü kurumsal yazılım vizyonumuzu yayımladık. Çalışma, sekiz faaliyet alanında 73 ürün planını bir araya getiriyor."
     texts:
       details:
         title: "Her ürün fikri için bir kullanım örneği"
@@ -24,7 +24,7 @@ translations:
   en-GB:
     status: published
     title: "Company updates"
-    summary: "On Monday 28 December 2026, we published 73 product ideas in eight groups."
+    summary: "On Monday 28 December 2026 we published our enterprise software vision, bringing together 73 product plans across eight areas."
     texts:
       details:
         title: "A use case for each product concept"
@@ -36,7 +36,7 @@ translations:
   de-DE:
     status: published
     title: "Aktuelles"
-    summary: "Am Montag, 28. Dezember 2026, haben wir 73 Produktideen in acht Gruppen veröffentlicht."
+    summary: "Am Montag, 28. Dezember 2026, veröffentlichten wir unsere Vision für Unternehmenssoftware mit 73 Produktplänen in acht Bereichen."
     texts:
       details:
         title: "Ein Anwendungsbeispiel für jede Produktidee"
