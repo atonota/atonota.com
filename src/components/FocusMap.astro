@@ -110,12 +110,12 @@ const [clear, prompt] = ctx.locale === 'tr-TR'
     display: grid;
     gap: var(--sp-5);
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word; hyphens: auto;
   }
   .focus-layout > *, .branches > li > * { min-width: 0; }
   .focus-layout p { margin-block: var(--sp-3); }
-  .branches h3 { display: flex; gap: var(--sp-3); align-items: baseline; }
-  .branches h3 span { flex: none; white-space: nowrap; color: var(--c-primary-ink); font-size: var(--fs-body); }
+  .branches h3 { display: block; }
+  .branches h3 span { margin-inline-end: var(--sp-3); white-space: nowrap; color: var(--c-primary-ink); font-size: var(--fs-body); }
   .branches > li { gap: var(--sp-2); }
   .branches ul { padding-inline-start: var(--sp-6); }
   .branches ul li { position: relative; }
@@ -147,9 +147,10 @@ const [clear, prompt] = ctx.locale === 'tr-TR'
     text-align: start;
     transition: background-color var(--dur-fast) var(--ease);
   }
+  .branches a { display: block; align-content: center; }
   .branches a:hover, button:hover { background-color: var(--c-surface-2); }
   .branches a:active, button:active { background-color: var(--c-lab-press); }
-  button { font-weight: var(--fw-strong); }
+  button { display: block; font-weight: var(--fw-strong); background-color: var(--c-surface); }
   button[aria-pressed="true"] { background-color: var(--c-primary-soft); }
   button[aria-pressed]::before { content: "✓"; visibility: hidden; margin-inline-end: var(--sp-2); }
   button[aria-disabled="true"] { color: var(--c-ink-2); cursor: default; background: transparent; }
@@ -161,7 +162,7 @@ const [clear, prompt] = ctx.locale === 'tr-TR'
   article + article { border-block-start: var(--line-w) solid var(--c-line); }
   .links { display: flex; flex-wrap: wrap; column-gap: var(--sp-5); }
   .more { white-space: normal; max-width: 100%; }
-  p .more { display: flex; width: fit-content; }
+  p .more { display: block; width: fit-content; align-content: center; }
   @media (min-width: 46rem) {
     .focus-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--sp-7); }
   }

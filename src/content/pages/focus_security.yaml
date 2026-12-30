@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Siber güvenlik"
-    summary: "Siber güvenlik ürünlerinin hangi sistemleri koruduğunu ve denetim kapsamını inceliyoruz."
+    summary: "Bir güvenlik denetiminin değeri, müşterinin kullandığı sürümü ve korumak istediği sistemleri kapsamasına bağlıdır."
     texts:
       thesis:
         title: "Korumanın sınırları nasıl ölçülüyor?"
@@ -17,7 +17,7 @@ translations:
         md: "Daha az uyarı, bazı olayların gözden kaçtığı anlamına da gelebilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Bağımsız denetimin tarihini, kapsadığı sürümü ve inceleme dışında kalan sistemleri belirtin."
+        lead: "Bağımsız bir denetimin hangi sürümü kapsadığını, ne zaman yapıldığını ve hangi sistemleri dışarıda bıraktığını inceleriz."
       example:
         title: "Kurgusal örnek"
         lead: "Bir ekip aynı kayıtlar üzerinde iki uyarı aracını karşılaştırır. Yanlış uyarıları ve kaçırılan olayları ayrı sayar."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Cyber security"
-    summary: "We examine which systems a security product protects and what its audit covers."
+    summary: "A security audit is most useful when it covers the deployed version and the systems the customer needs to protect."
     texts:
       thesis:
         title: "How are the limits of protection measured?"
@@ -36,7 +36,7 @@ translations:
         md: "A lower alert count could also mean missed incidents."
       evidence:
         title: "What evidence matters?"
-        lead: "Give the independent audit date, software version and systems excluded from review."
+        lead: "We check the date of the independent audit, the version it covered and the systems it excluded."
       example:
         title: "Illustrative scenario"
         lead: "A team compares two alert tools on identical records. It counts false alarms and missed incidents separately."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Cybersicherheit"
-    summary: "Wir betrachten die geschützten Systeme und den Umfang einer unabhängigen Sicherheitsprüfung."
+    summary: "Ein Sicherheitsaudit ist besonders aussagekräftig, wenn es die eingesetzte Version und die zu schützenden Systeme abdeckt."
     texts:
       thesis:
         title: "Wie lassen sich die Grenzen des Schutzes messen?"
@@ -55,7 +55,7 @@ translations:
         md: "Eine geringere Zahl von Meldungen könnte auch auf übersehene Vorfälle hindeuten."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Nennen Sie Prüfdatum, geprüfte Version und ausgenommene Systeme."
+        lead: "Wir prüfen, wann die unabhängige Prüfung stattfand, welche Version sie erfasste und welche Systeme ausgenommen waren."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Team vergleicht zwei Werkzeuge anhand derselben Protokolle. Es zählt Fehlalarme und übersehene Vorfälle getrennt."

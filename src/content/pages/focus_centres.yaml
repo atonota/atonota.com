@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Veri merkezi altyapıları"
-    summary: "Veri merkezlerinde işlemcilerin elektrik ve soğutma ihtiyacını kurulu kapasiteyle birlikte değerlendiriyoruz."
+    summary: "Bir veri merkezinin kullanabileceği işlem gücünü, sunucular kadar elektrik bağlantısı ve soğutma kapasitesi de belirler."
     texts:
       thesis:
         title: "Kabine daha çok işlemci eklenirse soğutma ihtiyacı nasıl değişir?"
@@ -17,7 +17,7 @@ translations:
         md: "Elektrik bağlantısı yeterli olsa bile soğutma sistemi ek ısıyı uzaklaştıramayabilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Aynı dönemde çalışan kabin sayısını, işlem yükünü ve soğutma için harcanan elektriği gösterin."
+        lead: "Soğutmanın maliyetini değerlendirirken aynı dönemdeki işlem yükünü, çalışan kabin sayısını ve elektrik tüketimini birlikte inceleriz."
       example:
         title: "Kurgusal örnek"
         lead: "Bir işletme tek sıra kabinde sıvı soğutmayı dener. Benzer dış sıcaklıklarda tamamlanan iş başına elektrik tüketimini karşılaştırır."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Data centre infrastructure"
-    summary: "We examine how processor power and cooling needs fit the installed capacity of a data centre."
+    summary: "A data centre can only use as much computing power as its electricity supply and cooling systems support."
     texts:
       thesis:
         title: "How does adding processors to a rack affect cooling demand?"
@@ -36,7 +36,7 @@ translations:
         md: "Even with sufficient grid capacity, cooling equipment may struggle to remove the extra heat."
       evidence:
         title: "What evidence matters?"
-        lead: "Show active racks, computing load and cooling electricity use for the same period."
+        lead: "To assess cooling costs, we compare computing load, active racks and power consumption over the same period."
       example:
         title: "Illustrative scenario"
         lead: "An operator trials liquid cooling in one row. It compares electricity per completed task at similar outdoor temperatures."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Rechenzentren"
-    summary: "Wir setzen Strombedarf und Kühlung der Prozessoren in Bezug zur vorhandenen Kapazität eines Rechenzentrums."
+    summary: "Wie viel Rechenleistung ein Rechenzentrum nutzen kann, hängt von der Stromversorgung und der Kühlung ab."
     texts:
       thesis:
         title: "Wie verändert sich der Kühlbedarf bei mehr Prozessoren pro Serverschrank?"
@@ -55,7 +55,7 @@ translations:
         md: "Auch bei ausreichendem Stromanschluss könnte die Kühlung die zusätzliche Wärme nicht abführen."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Zeigen Sie aktive Serverschränke, Rechenlast und Kühlstromverbrauch für denselben Zeitraum."
+        lead: "Für die Kühlkosten betrachten wir Rechenlast, aktive Serverschränke und Stromverbrauch im selben Zeitraum."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Betreiber testet Flüssigkühlung in einer Reihe. Er vergleicht den Stromverbrauch je Aufgabe bei ähnlichen Außentemperaturen."

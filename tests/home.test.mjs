@@ -72,3 +72,14 @@ test('The 15 investment notes each have a named source, evidence, uncertainty an
     }
   }
 });
+
+test('Investment criteria speak for the investor, while application instructions stay on the founder path', async () => {
+  const { FOCUS_PAGES } = await import('../src/lib/focus-registry.mjs');
+  for (const id of Object.keys(FOCUS_PAGES)) {
+    const { translations } = parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8'));
+    for (const locale of LOCALE_CODES) {
+      const criteria = translations[locale].texts.evidence.lead;
+      assert.doesNotMatch(criteria, /^(?:Compare|Show|List|Describe|Provide)\b|\b(?:gösterin|karşılaştırın|belirtin|açıklayın|paylaşın)\b|\bSie\b/u, id + ' ' + locale);
+    }
+  }
+});

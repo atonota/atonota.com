@@ -40,7 +40,9 @@ test('every img has width, height and alt; pictures offer AVIF and WebP; nothing
     for (const u of urls) if (!u.startsWith(`${SITE_BASE}/`) && !u.startsWith('data:')) problems.push(`${where}: image from elsewhere ${u}`);
   }
   expect(problems).toEqual([]);
-  expect(count, 'photos appear on the built pages').toBeGreaterThan(50);
+  const expected = ROUTES.filter(route => route.record.image);
+  expect(expected.length).toBeGreaterThan(0);
+  expect(count, 'at least one photo per published page with a head image').toBeGreaterThanOrEqual(expected.length);
 });
 
 test('one priority hero image per page at most; every other image is lazy and decodes async', () => {
@@ -70,7 +72,19 @@ test('one priority hero image per page at most; every other image is lazy and de
 
 test('no built image file is larger than 250 KB', () => {
   const files = walk(join(DIST, '_astro')).filter((f) => /\.(avif|webp|jpe?g|png)$/.test(f));
-  expect(files.length).toBeGreaterThan(100);
+  // Check every responsive asset referenced by the current pages, independent of catalogue size.
+  const paths = new Set(files.map(file => relative(DIST, file)));
+  const referenced = new Set<string>();
+  for (const file of HTML) {
+    const html = readFileSync(file, 'utf8');
+    for (const tag of [...tags(html, 'img'), ...tags(html, 'source')]) {
+      for (const url of [tag.src, ...(tag.srcset ?? '').split(',').map(s => s.trim().split(/\s+/)[0])]) {
+        if (url?.startsWith(SITE_BASE + '/_astro/')) referenced.add(url.slice(SITE_BASE.length + 1));
+      }
+    }
+  }
+  expect(referenced.size).toBeGreaterThan(0);
+  expect([...referenced].filter(path => !paths.has(path))).toEqual([]);
   const big = files.map((f) => ({ f, size: statSync(f).size })).filter((x) => x.size > 250 * 1024).map((x) => `${relative(DIST, x.f)} ${(x.size / 1024).toFixed(0)} KB`);
   expect(big).toEqual([]);
 });

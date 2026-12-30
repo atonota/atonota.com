@@ -20,11 +20,11 @@ translations:
       decisions:
         title: Investitionsentscheidungen
         md: |-
-          Uns interessiert, welche offene Frage ein Team mit zusätzlichem Kapital klären könnte. Ein Fertigungsversuch könnte etwa zeigen, ob sich ein Laborergebnis wiederholen lässt.
+          Bei steigender Temperatur kann ein Sensor an Genauigkeit verlieren. Steht deshalb eine Fertigungslinie still, kostet der Messfehler den Kunden Geld.
 
-          Ein Sensor kann bei schwankenden Temperaturen an Genauigkeit verlieren. Steht deshalb die Produktion still, trägt der Kunde die Kosten. Daher interessiert uns, welchen Temperaturbereich die Tests des Gründungsteams abdecken. Der Ort des nächsten Versuchs kann ebenso viel aussagen wie das erste Ergebnis.
+          An einem Feldversuch lässt sich konkret besprechen, was eine Investition ermöglichen könnte. Das Team könnte den Sensor an zwei Fertigungslinien bei unterschiedlichen Temperaturen testen.
 
-          Solche Fragen verbinden unsere [Investitionsschwerpunkte](/~page/investment_focus). Wir möchten verstehen, wo Fortschritte auf einem Gebiet an die Grenzen eines anderen stoßen.
+          In unseren 15 [Investitionsbereichen](/~page/investment_focus) unterscheiden wir zwischen dem, was die Technologie bereits leistet, und dem, was der nächste Versuch zeigen soll.
 
           [Unser Investitionsansatz](/~page/approach)
       governance:
@@ -46,11 +46,11 @@ translations:
       decisions:
         title: Investment decisions
         md: |-
-          We want to understand which uncertainty capital could help a team resolve. A production trial, for instance, could establish whether a laboratory result is repeatable.
+          A sensor may lose precision as temperatures rise. If that stops a production line, a measurement error has a direct cost for the customer.
 
-          A sensor, for example, may lose accuracy as temperatures fluctuate. If the production line stops, the customer bears the cost. That is why the temperature range covered by the founders’ tests matters. Where they plan to run the next trial can tell us as much as the first result.
+          A field trial gives us a concrete way to discuss what an investment might fund. The team could test the sensor on two production lines operating at different temperatures.
 
-          Questions like these connect our [areas of investment](/~page/investment_focus). We want to understand how limits in one field affect progress in another.
+          Across our 15 [investment areas](/~page/investment_focus), we distinguish what the technology has achieved from what the next test needs to establish.
 
           [Our investment approach](/~page/approach)
       governance:
@@ -72,11 +72,11 @@ translations:
       decisions:
         title: Yatırım kararı
         md: |-
-          Bizi ilgilendiren, ekibin hangi belirsizliği sermayeyle giderebileceğidir. Örneğin bir üretim denemesi, laboratuvar sonucunun tekrarlanıp tekrarlanamayacağını gösterebilir.
+          Bir sensörün hassasiyeti sıcaklık yükseldiğinde düşebilir. Üretim hattı bu yüzden duruyorsa ölçüm hatasının müşteriye bir maliyeti vardır.
 
-          Örneğin bir sensörün hassasiyeti, ortam sıcaklığı değiştiğinde düşebilir. Üretim hattı durduğunda bunun bedelini müşteri öder. Kurucuların hangi sıcaklık aralığında ölçüm yaptığını bilmek bu yüzden önemlidir. Sonraki denemenin nerede yapılacağı da en az ilk sonuç kadar değerlidir.
+          Bu durumda yatırımın neyi mümkün kılacağını somut bir deneyle tartışabiliriz. Ekip, sensörü farklı sıcaklıklarda çalışan iki üretim hattında sınayabilir.
 
-          Bu tür sorular [yatırım alanlarımızı](/~page/investment_focus) birbirine bağlar. Bir alandaki ilerlemenin başka bir alanda hangi sınırla karşılaştığını anlamak isteriz.
+          On beş [yatırım alanımızda](/~page/investment_focus) aynı ayrımı gözetiriz. Bir teknolojinin bugün neyi başardığını ve bir sonraki denemede neyi kanıtlaması gerektiğini ayrı ayrı inceleriz.
 
           [Yatırım yaklaşımımız](/~page/approach)
       governance:

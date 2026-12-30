@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Savunma teknolojileri"
-    summary: "Savunma teknolojilerinde kamuya açık kurumsal kayıtlar ve bakım sorumlulukları üzerinde duruyoruz."
+    summary: "Savunma teknolojilerinde bir ürünün hangi koşullarda kullanılabildiğini kamuya açık kurumsal kaynaklardan değerlendiririz."
     texts:
       thesis:
         title: "Hangi bilgiler bağımsız olarak doğrulanabiliyor?"
@@ -17,7 +17,7 @@ translations:
         md: "Açık kayıtlardaki bir tanıtım gelecekteki siparişleri göstermeyebilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Yalnız yayımlanmasına izin verilen ve hukuk incelemesinden geçen kurumsal kaynakları paylaşın."
+        lead: "Değerlendirmemizi kurumların hukuk incelemesinden geçirerek kamuya açıkladığı bilgilerle sınırlarız."
       example:
         title: "Kurgusal örnek"
         lead: "Bir inceleme ekibi kamuya açık iki faaliyet raporunda bakım giderlerinin kapsamını karşılaştırır."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Defence technology"
-    summary: "We focus on public corporate records and maintenance responsibilities in defence technology."
+    summary: "We use public information from institutions to assess the conditions under which a defence product can be used."
     texts:
       thesis:
         title: "Which information can be independently verified?"
@@ -36,7 +36,7 @@ translations:
         md: "A public demonstration may tell us little about future orders."
       evidence:
         title: "What evidence matters?"
-        lead: "Share only corporate sources cleared for publication after legal review."
+        lead: "We limit our assessment to information that organisations have cleared for publication after legal review."
       example:
         title: "Illustrative scenario"
         lead: "A review team compares the scope of maintenance costs in two public annual reports."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Verteidigungstechnologien"
-    summary: "Bei Verteidigungstechnologien betrachten wir öffentliche Unternehmensberichte und die Zuständigkeit für Wartung."
+    summary: "Bei Verteidigungstechnologien beurteilen wir die Einsatzbedingungen eines Produkts anhand öffentlich zugänglicher institutioneller Quellen."
     texts:
       thesis:
         title: "Welche Angaben lassen sich unabhängig prüfen?"
@@ -55,7 +55,7 @@ translations:
         md: "Eine öffentliche Vorführung sagt möglicherweise wenig über künftige Aufträge aus."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Teilen Sie nur rechtlich geprüfte und zur Veröffentlichung freigegebene Unternehmensquellen."
+        lead: "Wir beschränken unsere Bewertung auf Angaben, die Organisationen nach rechtlicher Prüfung veröffentlicht haben."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Team vergleicht den Umfang der Wartungskosten in zwei öffentlichen Geschäftsberichten."

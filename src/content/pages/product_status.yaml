@@ -5,7 +5,7 @@ translations:
   tr-TR:
     status: published
     title: "Ürünlerin durumu"
-    summary: "{{corecore}} ve {{idpass}} geliştirme aşamasında. Aşağıda her ürünün erişim durumunu ve plan aşamasındaki uygulamaları görebilirsiniz."
+    summary: "{{corecore}} ve {{idpass}} geliştirme aşamasında. Bu altyapı için öngörülen uygulamalar henüz ürün planı niteliğinde."
     texts:
       content:
         checked: "Son kontrol"
@@ -19,7 +19,7 @@ translations:
   en-GB:
     status: published
     title: "Product status"
-    summary: "Both {{corecore}} and {{idpass}} are in development. Check availability for each product and explore planned applications below."
+    summary: "{{corecore}} and {{idpass}} are in development. Applications envisaged for this infrastructure are still at the planning stage."
     texts:
       content:
         checked: "Last checked"
@@ -33,7 +33,7 @@ translations:
   de-DE:
     status: published
     title: "Produktstatus"
-    summary: "{{corecore}} und {{idpass}} befinden sich in Entwicklung. Hier finden Sie Angaben zur Verfügbarkeit und eine Übersicht der geplanten Anwendungen."
+    summary: "{{corecore}} und {{idpass}} sind in Entwicklung. Die Anwendungen für diese Infrastruktur befinden sich noch in der Planung."
     texts:
       content:
         checked: "Zuletzt geprüft"

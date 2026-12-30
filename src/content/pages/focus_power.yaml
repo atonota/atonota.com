@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Enerji üretimi ve elektrik altyapısı"
-    summary: "Elektrik üretimiyle şebekenin bu elektriği tüketiciye iletme kapasitesini birlikte inceliyoruz."
+    summary: "Yeni üretim kapasitesinin değeri, elektriğin ihtiyaç duyulan yere ve saate ulaşmasına bağlıdır."
     texts:
       thesis:
         title: "Ek üretim için ne kadar bağlantı kapasitesi gerekiyor?"
@@ -17,7 +17,7 @@ translations:
         md: "Üretimin en yüksek olduğu saatlerde şebeke bağlantısı yetersiz kalabilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Saatlik üretimi, bağlantının mevcut durumunu ve kesinti sürelerini aynı dönem için gösterin."
+        lead: "Saatlik üretim ile şebekeye ulaşan elektrik arasındaki farkı bağlantı kapasitesi ve kesinti süreleriyle birlikte inceleriz."
       example:
         title: "Kurgusal örnek"
         lead: "Bir santral, genişleme kararı öncesinde yaz aylarında üretebileceği elektriği şebekeye verebileceği miktarla karşılaştırır."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Power generation and grids"
-    summary: "We look at electricity generation alongside the capacity of the grid to deliver power."
+    summary: "The value of new generation capacity depends on whether power reaches customers where and when they need it."
     texts:
       thesis:
         title: "What connection capacity would extra generation require?"
@@ -36,7 +36,7 @@ translations:
         md: "The grid connection may be insufficient at peak output."
       evidence:
         title: "What evidence matters?"
-        lead: "Show hourly output, connection status and interruptions over the same period."
+        lead: "We examine how connection capacity and outages affect the gap between hourly generation and power delivered to the grid."
       example:
         title: "Illustrative scenario"
         lead: "Before expanding, a generator compares potential summer production with the amount it could export to the grid."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Stromerzeugung und Netze"
-    summary: "Wir betrachten die Stromerzeugung zusammen mit der Übertragungskapazität des Netzes."
+    summary: "Der Wert neuer Erzeugungskapazität hängt davon ab, ob der Strom zur richtigen Zeit am richtigen Ort ankommt."
     texts:
       thesis:
         title: "Welche Anschlussleistung erfordert die zusätzliche Erzeugung?"
@@ -55,7 +55,7 @@ translations:
         md: "Bei maximaler Erzeugung könnte die Anschlussleistung zu gering sein."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Zeigen Sie stündliche Erzeugung, Anschlussstatus und Unterbrechungen für denselben Zeitraum."
+        lead: "Wir untersuchen, wie Anschlussleistung und Ausfälle die Differenz zwischen stündlicher Erzeugung und Einspeisung erklären."
       example:
         title: "Fiktives Beispiel"
         lead: "Vor einer Erweiterung vergleicht ein Kraftwerk die mögliche Sommerproduktion mit der einspeisbaren Strommenge."

@@ -16,8 +16,8 @@ translations:
         title: Şirket ve yatırımlar
         md: "[Künyede](/~page/impressum) şirketin ticaret unvanı ve kayıtlı adresi yer alır. Yatırımlara ilişkin kamuya açık bilgileri [portföyde](/~page/portfolio) bulabilirsiniz."
       relationships:
-        title: Ürün adları
-        md: "{{corecore}} ve {{idpass}} teknik örneklerde geçen ürün adlarıdır. [Ürünler arasındaki bağlantı](/~page/ecosystem) bir ortaklık ilişkisi göstermez."
+        title: Geliştirme aşamasındaki ürünler
+        md: "{{corecore}} ve {{idpass}} geliştirme aşamasında. {{idpass}} kimliği doğrular. {{corecore}} her şirketin erişim kurallarını uygular. [Ürünlerin durumu](/~page/product_status) ve [birlikte nasıl çalıştıkları](/~page/ecosystem) hakkında bilgi edinebilirsiniz."
   en-GB:
     status: published
     title: Group structure
@@ -27,8 +27,8 @@ translations:
         title: Company and investments
         md: The [legal notice](/~page/impressum) gives the registered company name and address. The [portfolio](/~page/portfolio) lists information we can disclose about investments.
       relationships:
-        title: Product names
-        md: "{{corecore}} and {{idpass}} are product names used in technical examples. The [link between the products](/~page/ecosystem) describes how they interact and implies no ownership relationship."
+        title: Products in development
+        md: "{{corecore}} and {{idpass}} are in development. {{idpass}} verifies identity and {{corecore}} applies each company’s access rules. [Product status](/~page/product_status). [How the products work together](/~page/ecosystem)"
   de-DE:
     status: published
     title: Gruppenstruktur
@@ -38,5 +38,5 @@ translations:
         title: Unternehmen und Investitionen
         md: Das [Impressum](/~page/impressum) enthält die eingetragene Firma und Anschrift. Im [Portfolio](/~page/portfolio) finden Sie Angaben, die wir zu Investitionen veröffentlichen dürfen.
       relationships:
-        title: Produktnamen
-        md: "{{corecore}} und {{idpass}} sind Produktnamen aus den technischen Beispielen. Das [Zusammenspiel der Produkte](/~page/ecosystem) lässt keine Rückschlüsse auf Beteiligungen zu."
+        title: Produkte in Entwicklung
+        md: "{{corecore}} und {{idpass}} befinden sich in Entwicklung. {{idpass}} prüft die Identität. {{corecore}} setzt die Zugriffsregeln der jeweiligen Firma um. [Produktstatus](/~page/product_status). [Zusammenspiel der Produkte](/~page/ecosystem)"

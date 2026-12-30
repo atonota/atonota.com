@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Finansal teknoloji altyapıları"
-    summary: "Ödeme ve kayıt sistemlerinde kuruluşların görevlerini ve hizmetin kesintilerden nasıl etkilendiğini ele alıyoruz."
+    summary: "Bir ödeme kesintiye uğradığında kaydı hangi kuruluş düzeltir? Bu sorunun yanıtı, altyapının güvenilirliğini değerlendirmemize yardım eder."
     texts:
       thesis:
         title: "Her kuruluş işlemin hangi adımından sorumlu?"
@@ -17,7 +17,7 @@ translations:
         md: "Bir hizmet sağlayıcının kesintisi diğer adımları da geciktirebilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Tarafların görevlerini, varsa yetki kapsamını gösteren resmî kayıtları ve kesinti sürelerini belirtin."
+        lead: "Tarafların hangi işlemlerden sorumlu olduğunu, resmî yetki kayıtlarını ve hizmet kesintilerini inceleriz."
       example:
         title: "Kurgusal örnek"
         lead: "Bir mağaza gün sonunda sipariş kayıtlarıyla ödeme raporunu karşılaştırır. Uyuşmayan kayıtların hangi aşamada oluştuğunu inceler."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Financial technology infrastructure"
-    summary: "We examine responsibilities across payment and record systems and the impact of interruptions."
+    summary: "Who corrects the record when a payment is interrupted? The answer helps us assess the reliability of the infrastructure."
     texts:
       thesis:
         title: "Which organisation is responsible for each step?"
@@ -36,7 +36,7 @@ translations:
         md: "An outage at one provider could delay other steps."
       evidence:
         title: "What evidence matters?"
-        lead: "Describe each role, any official records of authorisation and the duration of interruptions."
+        lead: "We examine who is responsible for each transaction, what official records confirm and how long outages last."
       example:
         title: "Illustrative scenario"
         lead: "A shop compares orders with its daily payment report. It checks where discrepancies arose."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Finanztechnologie und Infrastruktur"
-    summary: "Wir untersuchen die Aufgabenverteilung im Zahlungsverkehr und die Folgen von Unterbrechungen."
+    summary: "Wer berichtigt die Buchung, wenn eine Zahlung abbricht? Die Antwort hilft uns, die Zuverlässigkeit der Infrastruktur einzuschätzen."
     texts:
       thesis:
         title: "Welche Organisation verantwortet welchen Schritt?"
@@ -55,7 +55,7 @@ translations:
         md: "Der Ausfall eines Anbieters könnte weitere Schritte verzögern."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Beschreiben Sie Zuständigkeiten, gegebenenfalls amtliche Erlaubnisnachweise und die Dauer von Ausfällen."
+        lead: "Wir prüfen die Zuständigkeiten der Beteiligten, behördliche Zulassungen und die Dauer der Ausfälle."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Geschäft gleicht Bestellungen mit dem täglichen Zahlungsbericht ab. Es prüft, wo Unterschiede entstanden sind."

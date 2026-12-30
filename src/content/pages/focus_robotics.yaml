@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Endüstriyel robotik ve otomasyon"
-    summary: "Robotlu üretim hatlarında hız, duruş ve bakım sürelerini birlikte ele alıyoruz."
+    summary: "Bir robotun çevrim süresi kısaldığında vardiya sonunda kaç ek parça üretiliyor? Bakım ve duruş süreleri bu hesabı değiştirebilir."
     texts:
       thesis:
         title: "Deneme hattı ile sürekli üretim arasında ne değişiyor?"
@@ -17,7 +17,7 @@ translations:
         md: "Sık bakım veya ürün değişimi hız avantajını ortadan kaldırabilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Aynı parça için işlem süresini, duruş nedenlerini ve bakım saatlerini vardiya bazında gösterin."
+        lead: "Aynı parçayı üreten hatlarda işlem süresini, duruş nedenlerini ve bakım saatlerini vardiya bazında karşılaştırırız."
       example:
         title: "Kurgusal örnek"
         lead: "Bir fabrika paketleme robotunu farklı kutu boylarıyla dener. Kutu değişimi sırasında geçen süreyi de ölçer."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Industrial robotics and automation"
-    summary: "We consider speed, downtime and maintenance together on robotic production lines."
+    summary: "How many extra parts does a shorter robot cycle yield per shift? Maintenance and downtime can change the answer."
     texts:
       thesis:
         title: "What changes between a pilot line and continuous production?"
@@ -36,7 +36,7 @@ translations:
         md: "Frequent servicing or product changes could erase the speed advantage."
       evidence:
         title: "What evidence matters?"
-        lead: "Report cycle time, causes of stoppages and maintenance hours by shift for the same part."
+        lead: "For lines making the same part, we compare cycle times, downtime causes and maintenance hours by shift."
       example:
         title: "Illustrative scenario"
         lead: "A factory tests a packing robot with different box sizes. It times the changeovers too."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Industrierobotik und Automatisierung"
-    summary: "Wir betrachten Geschwindigkeit, Stillstand und Wartung an Produktionslinien mit Robotern gemeinsam."
+    summary: "Wie viele zusätzliche Teile bringt ein kürzerer Robotertakt je Schicht? Wartung und Stillstand können die Bilanz verändern."
     texts:
       thesis:
         title: "Was ändert sich zwischen Pilotbetrieb und Dauerbetrieb?"
@@ -55,7 +55,7 @@ translations:
         md: "Häufige Wartung oder Produktwechsel könnten den Zeitvorteil aufheben."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Zeigen Sie Taktzeit, Stillstandsgründe und Wartungsstunden je Schicht für dasselbe Teil."
+        lead: "Bei Linien für dasselbe Bauteil vergleichen wir Taktzeit, Stillstandsgründe und Wartungsstunden je Schicht."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Werk testet einen Verpackungsroboter mit verschiedenen Kartongrößen. Es misst auch die Umrüstzeit."

@@ -15,14 +15,14 @@ translations:
   de-DE:
     status: published
     title: Portfolio
-    summary: Hier führen wir nur Investitionen auf, die wir öffentlich bekannt geben dürfen.
+    summary: "Wir veröffentlichen Firmennamen und Angaben zur Beteiligung nur im Rahmen der jeweiligen Freigabe."
     texts:
       disclosure:
         title: Veröffentlichte Investitionen
         md: |-
-          Derzeit können wir keine Unternehmensprofile veröffentlichen. Die Gesamtzahl der Investitionen lässt sich daraus nicht ableiten.
+          Derzeit liegt kein Start-up-Profil zur Veröffentlichung vor. Daraus lässt sich die Gesamtzahl unserer Beteiligungen nicht ableiten.
 
-          Ein Profil beschreibt die Tätigkeit eines Start-ups und seine Beziehung zu {{holding}}. Die Zustimmung zur Namensnennung umfasst nicht automatisch die Investitionssumme oder die Höhe eines Anteils. Wir veröffentlichen einzelne Angaben nur mit entsprechender Freigabe.
+          Die Freigabe des Namens umfasst nicht immer die Investitionssumme oder die Beteiligungshöhe.
 
           [Unseren Investitionsansatz ansehen](/~page/approach)
       cta:
@@ -32,20 +32,20 @@ translations:
       focus:
         title: Was zeigen unsere Investitionsschwerpunkte?
         md: |-
-          Unsere [Investitionsschwerpunkte](/~page/investment_focus) zeigen, welche Technologien uns interessieren und warum. Bei der Infrastruktur von Rechenzentren geht es etwa um den Strombedarf und die Kühlung von Prozessoren. Daraus lässt sich keine Investition in ein Start-up für Rechenzentren ableiten.
+          Unsere [Investitionsschwerpunkte](/~page/investment_focus) zeigen, welche Technologien uns interessieren und warum. Aus dem Interesse an einem Bereich folgt keine Beteiligung.
 
-          Wenn Sie Ihr Unternehmen vorstellen möchten, können Sie die Frage im jeweiligen Bereich aufgreifen. Beschreiben Sie in Ihrer [Anfrage](/~page/founders), was Sie gemessen haben und was Sie für den nächsten Versuch benötigen.
+          [Start-up vorstellen](/~page/founders)
   en-GB:
     status: published
     title: Portfolio
-    summary: We list investments here only with permission to disclose them publicly.
+    summary: "We publish company names and investment details within the limits of each disclosure agreement."
     texts:
       disclosure:
         title: Disclosed investments
         md: |-
-          There are currently no start-up profiles we can publish. This page does not indicate the total number of investments.
+          We have no start-up profiles to publish at present. This does not indicate the total number of investments.
 
-          A profile describes what a start-up does and its relationship with {{holding}}. Permission to name a start-up does not automatically cover the amount invested or the size of a stake. We publish each detail only when authorised to do so.
+          Permission to name a company may not include the investment amount or our ownership stake.
 
           [Explore our investment approach](/~page/approach)
       cta:
@@ -55,20 +55,20 @@ translations:
       focus:
         title: What does our investment focus tell you?
         md: |-
-          The [investment focus directory](/~page/investment_focus) explains which technologies interest us and why. For example, the data centre infrastructure section considers the power and cooling needs of processors. Its inclusion does not imply an investment in a data centre start-up.
+          Our [investment focus](/~page/investment_focus) explains which technologies interest us and why. Interest in a field does not imply a completed investment.
 
-          If you are introducing your company, start with the question in the relevant field. In your [application](/~page/founders), describe what you measured and what you need for your next trial.
+          [Introduce your start-up](/~page/founders)
   tr-TR:
     status: published
     title: Portföy
-    summary: Burada yalnızca kamuya açıklama izni bulunan yatırımları yayımlıyoruz.
+    summary: "Girişimlerin adlarını ve yatırımın ayrıntılarını yalnızca açıklama izni kapsamında yayımlarız."
     texts:
       disclosure:
         title: Açıklanan yatırımlar
         md: |-
-          Şu anda yayımlayabileceğimiz bir girişim profili yok. Bu sayfadan toplam yatırım sayısı çıkarılamaz.
+          Henüz kamuya açıklanmış bir girişim profili yok. Bu bilgi toplam yatırım sayısını göstermez.
 
-          Bir girişim profili, girişimin ne yaptığını ve {{holding}} ile ilişkisini açıklar. Girişimin adını yayımlama izni, yatırım tutarını ya da pay oranını açıklama iznini kendiliğinden vermez. Her ayrıntıyı yalnızca paylaşma iznimiz varsa belirtiriz.
+          Bir girişimin adını açıklama izni, yatırım tutarını veya pay oranını kapsamayabilir.
 
           [Yatırım yaklaşımımızı inceleyin](/~page/approach)
       cta:
@@ -78,6 +78,6 @@ translations:
       focus:
         title: Yatırım alanları neyi gösterir?
         md: |-
-          [Yatırım alanları dizini](/~page/investment_focus) hangi teknolojilerle neden ilgilendiğimizi anlatır. Örneğin veri merkezi altyapıları bölümünde işlemcilerin elektrik ve soğutma ihtiyacını ele alıyoruz. Bu başlığın dizinde yer alması, bir veri merkezi girişimine yatırım yaptığımız anlamına gelmez.
+          [Yatırım alanlarımız](/~page/investment_focus), ilgilendiğimiz teknolojileri ve yatırım gerekçelerimizi açıklar. Bir alana ilgi duymamız, o alanda bir yatırım yaptığımız anlamına gelmez.
 
-          Girişiminizi tanıtmak istiyorsanız ilgili alandaki soruyu başlangıç noktası olarak kullanabilirsiniz. [Başvurunuzda](/~page/founders) hangi sonucu ölçtüğünüzü ve sıradaki denemeniz için neye ihtiyaç duyduğunuzu anlatın.
+          [Girişiminizi tanıtın](/~page/founders)
