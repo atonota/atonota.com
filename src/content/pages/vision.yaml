@@ -4,13 +4,13 @@ owner: company
 sections:
   - id: horizon
     type: statement
-  - id: history
+  - id: autonomy
     type: statement
-  - id: question
+  - id: timing
     type: statement
-  - id: counter
+  - id: growth
     type: statement
-  - id: thesis
+  - id: knowledge
     type: statement
 translations:
   tr-TR:
@@ -18,76 +18,76 @@ translations:
     title: Vizyonumuz
     summary: "{{holding}}, teknoloji girişimlerinin büyürken kurucu bağımsızlığını koruyabildiği bir ortaklık yapısı oluşturmayı amaçlar."
     texts:
-      history:
-        title: Fabrikanın düzeni
-        md: Buhar gücüyle çalışan fabrikalarda makineler ortak bir mile bağlıydı. Elektrik motoru her makineye ayrı güç verebilince üretim hattını başka türlü kurmak mümkün oldu. Bu geçmiş, bize bir buluşun çevresinde nelerin değişebileceğini düşündürüyor.
-      question:
-        title: Yeni bir işlemci neyi değiştirir?
-        md: Bir veri merkezinin elektrik bağlantısı sabit kalsın. Yeni işlemci aynı enerjiyle daha fazla işi bitirebilir mi? Soğutma ihtiyacı artarsa ilk kazancın ne kadarı korunur?
-      counter:
-        title: Başka bir olasılık
-        md: Mevcut işlemciler günün bir bölümünde boşta kalıyorsa işlerin zamanlamasını değiştirmek yeterli olabilir. Bu durumda yeni donanımın ekonomik gerekçesi zayıflar.
-      thesis:
-        title: Görüşümüzü değiştirecek kanıt
-        md: |-
-          Aynı iş yükünde tamamlanan iş başına toplam maliyete bakarız. Yeni işlemci sahada bu maliyeti düşüremiyorsa laboratuvardaki hız artışını yeniden değerlendiririz.
-
-          [Yatırım alanlarımızı inceleyin](/~page/investment_focus)
       horizon:
         title: Uzun vadede nasıl bir grup hedefliyoruz?
         md: |-
           Hedefimiz, farklı teknoloji alanlarında çalışan girişimlerin kendi ürün kararlarını alabildiği bir grup oluşturmaktır. Bu yapıda sermaye ortağı yatırım sorumluluğunu taşır. Kurucular ise müşteri ihtiyaçlarına göre ürünün yönünü belirler.
 
           Bir girişim büyüdükçe ekiplerin ve müşterilerin ihtiyaçları değişebilir. Ortaklık yapısının bu değişime uyum sağlamasını ve karar yetkilerinin açık kalmasını hedefliyoruz.
+      autonomy:
+        title: Kurucunun karar alanı
+        md: Bir şirket büyüdükçe sermaye ihtiyacıyla birlikte kararların sayısı da artar. Hedefimiz, finansman görüşmelerinde hangi kararın ortaklara, hangisinin işletmeyi yöneten ekibe ait olduğunu baştan açıklığa kavuşturmaktır. Müşteriyle doğrudan çalışan ekip, ürünün önceliklerini belirler.
+      timing:
+        title: Teknolojinin gerektirdiği zaman
+        md: Bir yarı iletken tasarımının üretime geçmesiyle bir yazılımın ikinci bir müşteride kullanılması farklı takvimler gerektirir. Her girişimin bir sonraki aşamasını kendi koşulları içinde değerlendirmeyi amaçlarız. Birinde üretim güvenilirliği, diğerinde müşterinin tekrar kullanım kararı belirleyici olabilir.
+      growth:
+        title: Büyümenin niteliği
+        md: Tek bir alıcının siparişlerini artırması şirketin gelirini büyütür. Aynı zamanda tek müşteriye bağımlılığı artırabilir. Uzun vadeli ortaklıkta, satışlardaki artış kadar şirketin bir müşterisini kaybettiğinde faaliyetlerini nasıl sürdürebileceğini de önemseriz.
+      knowledge:
+        title: Farklı alanlar arasında bilgi paylaşımı
+        md: |-
+          Enerji altyapısı ile veri merkezlerini birlikte incelemek, bir girişimin büyümesini etkileyen dış koşulları görmemizi sağlar. Bu birikimi kurucuların kendi seçeneklerini tartabileceği bir kaynak hâline getirmeyi hedefliyoruz.
+
+          [Alanlarımız](/~page/investment_focus)
   en-GB:
     status: published
     title: Our vision
     summary: "{{holding}} aims to build a group where founders retain their independence as their technology ventures grow."
     texts:
-      history:
-        title: The factory floor
-        md: In steam-powered factories, machines drew power from a common shaft. Individual electric motors made it possible to rearrange the production line. That history prompts us to ask what else might change around an invention.
-      question:
-        title: What changes with a new processor?
-        md: Suppose a data centre has a fixed power supply. Can a new processor complete more work with the same energy? How much of that gain survives an increase in cooling demand?
-      counter:
-        title: Another possibility
-        md: If existing processors sit idle for part of the day, a scheduling change might suffice. That would weaken the case for new hardware.
-      thesis:
-        title: What would change our view
-        md: |-
-          We look at the total cost per completed task under comparable loads. If the new processor fails to reduce that cost in practice, we reconsider the significance of its laboratory speed advantage.
-
-          [Explore our investment focus](/~page/investment_focus)
       horizon:
         title: The group we want to build
         md: |-
           Our aim is to bring together ventures across technology fields while preserving their freedom to make product decisions. The shareholder takes responsibility for investment decisions. Founders shape their products in response to customer needs.
 
           As a venture grows, the needs of its teams and customers may change. We want the partnership to adapt while keeping responsibility for each decision clear.
+      autonomy:
+        title: Founder autonomy
+        md: As a business grows, its need for capital and the number of decisions it faces both increase. We aim to clarify during financing discussions which decisions belong to shareholders and which remain with management. The team working directly with customers sets product priorities.
+      timing:
+        title: Time horizons for each technology
+        md: Manufacturing a chip and deploying software for a second customer follow different timetables. We aim to assess the next milestone on its own terms. Manufacturing reliability may matter most in one case, repeat use in the other.
+      growth:
+        title: The quality of growth
+        md: More orders from one buyer can increase revenue while making a business more dependent on that buyer. As prospective long-term partners, we consider how the company could sustain operations if it lost that account.
+      knowledge:
+        title: Sharing knowledge across fields
+        md: |-
+          Looking at power infrastructure alongside data centres reveals constraints outside a company’s control. Our aim is to make that knowledge available to founders as they weigh their options.
+
+          [Our focus](/~page/investment_focus)
   de-DE:
     status: published
     title: Unsere Vision
     summary: "{{holding}} strebt eine Gruppe an, in der Gründerinnen und Gründer auch bei Wachstum eigenständig bleiben."
     texts:
-      history:
-        title: Die Fabrikhalle
-        md: In dampfbetriebenen Fabriken trieb eine gemeinsame Welle die Maschinen an. Einzelne Elektromotoren ermöglichten eine andere Anordnung der Fertigungslinie. Diese Geschichte lädt dazu ein, auch das Umfeld einer Erfindung zu betrachten.
-      question:
-        title: Was verändert ein neuer Prozessor?
-        md: Angenommen, die Anschlussleistung eines Rechenzentrums bleibt gleich. Kann ein neuer Prozessor mit derselben Energie mehr Aufgaben erledigen? Wie viel bleibt davon übrig, wenn der Kühlbedarf steigt?
-      counter:
-        title: Eine andere Möglichkeit
-        md: Sind die vorhandenen Prozessoren zeitweise ungenutzt, könnte ein anderer Zeitplan genügen. Dann wäre neue Hardware wirtschaftlich weniger attraktiv.
-      thesis:
-        title: Was unsere Einschätzung ändern würde
-        md: |-
-          Uns interessieren die Gesamtkosten je erledigter Aufgabe bei vergleichbarer Last. Sinken diese Kosten im Betrieb nicht, bewerten wir den Geschwindigkeitsvorteil aus dem Labor neu.
-
-          [Investitionsschwerpunkte ansehen](/~page/investment_focus)
       horizon:
         title: Unsere langfristige Vorstellung von der Gruppe
         md: |-
           Unser Ziel ist eine Gruppe von Unternehmen aus verschiedenen Technologiefeldern, die eigenständig über ihre Produkte entscheiden. Die Beteiligungsgesellschaft verantwortet die Investitionsentscheidungen. Die Gründungsteams richten die Produktentwicklung an den Bedürfnissen ihrer Kunden aus.
 
           Mit dem Wachstum eines Unternehmens können sich die Bedürfnisse von Teams und Kunden ändern. Die Partnerschaft soll sich daran anpassen und die Zuständigkeiten klar halten.
+      autonomy:
+        title: Unternehmerische Eigenständigkeit
+        md: Mit dem Kapitalbedarf wächst auch die Zahl der Entscheidungen. Wir wollen bereits im Finanzierungsgespräch klären, was die Gesellschafter entscheiden und was die Geschäftsleitung verantwortet. Das Team im direkten Kundenkontakt setzt die Prioritäten für das Produkt.
+      timing:
+        title: Zeit für die jeweilige Technologie
+        md: Die Fertigung eines Chips folgt einem anderen Zeitplan als die Einführung einer Software bei einem zweiten Kunden. Wir wollen jeden Entwicklungsschritt an passenden Kriterien messen. In einem Fall zählt die Zuverlässigkeit der Fertigung, im anderen die wiederholte Nutzung.
+      growth:
+        title: Qualität des Wachstums
+        md: Mehr Aufträge eines einzelnen Kunden können den Umsatz steigern und zugleich die Abhängigkeit erhöhen. Für eine langfristige Beteiligung interessiert uns auch, wie das Unternehmen beim Verlust dieses Kunden weiterarbeiten könnte.
+      knowledge:
+        title: Wissen über Branchengrenzen hinweg
+        md: |-
+          Wer Stromnetze und Rechenzentren gemeinsam betrachtet, erkennt externe Grenzen des Wachstums. Wir möchten dieses Wissen den Gründerteams zur Verfügung stellen, damit sie ihre Optionen selbst abwägen können.
+
+          [Unsere Bereiche](/~page/investment_focus)

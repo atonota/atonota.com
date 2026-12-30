@@ -1,4 +1,7 @@
 ---
+import CorporatePortrait from '../components/CorporatePortrait.astro';
+import PublicationGuide from '../components/PublicationGuide.astro';
+import VisitorNote from '../components/VisitorNote.astro';
 import ReadingPaths from '../components/ReadingPaths.astro';
 import { PAGE_REGISTRY, PAGE_PARENT } from '../lib/registry.mjs';
 import FieldReview from '../components/FieldReview.astro';
@@ -56,7 +59,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
   </PageHead>
 )}
 {record.id === 'investment_focus' && <FocusMap ctx={ctx} directory />}
-{!hero && !record.legal && record.id !== 'trust' && record.id !== 'vision' && (guide
+{!hero && !record.legal && record.id !== 'trust' && (guide
   ? <GuideLab lang={lang} path={path} ctx={ctx} />
   : <CompanyLab lang={lang} path={path} ctx={ctx} record={record} />)}
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
@@ -94,10 +97,12 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
     <div class="wrap"><DraftNotice ctx={ctx} record={record} /></div>
   </div>
 )}
-{record.id === 'vision' && <CompanyLab lang={lang} path={path} ctx={ctx} record={record} />}
 {record.id === 'site_map' && <SiteMapList ctx={ctx} record={record} />}
 {(record.id.startsWith('industry_') || ['pitch','pilot','validation','diligence','metrics','founder_faq'].includes(record.id)) && <IndustryReview ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FieldReview ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FocusConnections ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FocusReference ctx={ctx} id={record.id} />}
+{["about","group","vision","stewardship","work","capital","partners","approach","portfolio"].includes(record.id) && <CorporatePortrait ctx={ctx} id={record.id} />}
+{["developments","media","product_vision","product_status","cases","sectors","research","open_source","ecosystem"].includes(record.id) && <PublicationGuide ctx={ctx} id={record.id} />}
+<VisitorNote ctx={ctx} id={record.id} />
 <ReadingPaths ctx={ctx} id={record.id} />

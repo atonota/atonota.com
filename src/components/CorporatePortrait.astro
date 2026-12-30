@@ -1,0 +1,490 @@
+---
+interface Props { ctx: any; id: string }
+const { ctx, id } = Astro.props
+const labels = {
+  'tr-TR': ['Karar adımları', 'Kim hangi konudan sorumlu?', 'Örnek durumları inceleyin'],
+  'en-GB': ['Decision steps', 'Who is responsible for what?', 'Explore example situations'],
+  'de-DE': ['Entscheidungsschritte', 'Wer ist wofür zuständig?', 'Beispiele ansehen'],
+}
+type Copy = [title:string, intro:string, first:string, second:string, third:string,
+  roleA:string, responsibilityA:string, roleB:string, responsibilityB:string,
+  questionA:string, answerA:string, questionB:string, answerB:string]
+const portraits: Record<string, Record<keyof typeof labels, Copy>> = {
+  about: {
+    'tr-TR': [
+      "Şirketin ortaklıktaki rolü",
+      "İstanbul merkezli AtonotA teknoloji şirketlerine sermaye ortağı olur. Kurucular girişimlerini bağımsız yönetir.",
+      "Talebin konusunu belirleyin.",
+      "Talebin şirket payıyla mı ürünle mi ilgili olduğunu ayırın.",
+      "İlgili karar sahibini seçin.",
+      "AtonotA",
+      "Bir girişime sermaye ortağı olma kararı",
+      "Kurucu ekip",
+      "Ürün geliştirme öncelikleri",
+      "Bir uygulamaya yeni özellik eklenmesini istiyorsunuz.",
+      "Özelliğin hangi ihtiyacı karşılayacağını ürün ekibine anlatabilirsiniz. Önceliği kurucular belirler.",
+      "Bir girişime ortaklık öneriyorsunuz.",
+      "Girişimin faaliyetini ve beklenen sermaye ortaklığını açıklamanız değerlendirme konusunu netleştirir.",
+    ],
+    'en-GB': [
+      "The company’s role as a shareholder",
+      "Based in Istanbul, AtonotA takes equity stakes in technology companies. Founders run their ventures independently.",
+      "Identify the request.",
+      "Distinguish a question about ownership from a product request.",
+      "Identify the decision maker.",
+      "AtonotA",
+      "Whether to take an equity stake",
+      "Founding team",
+      "Product development priorities",
+      "You want a new feature in an application.",
+      "Explain the need to the product team. The founders set priorities.",
+      "You are proposing an equity partnership.",
+      "Describe the venture and the proposed investment so the scope of the proposal is clear.",
+    ],
+    'de-DE': [
+      "Die Rolle der Beteiligungsgesellschaft",
+      "AtonotA mit Sitz in Istanbul beteiligt sich an Technologieunternehmen. Die Gründungsteams führen ihre Unternehmen eigenständig.",
+      "Klären Sie das Anliegen.",
+      "Unterscheiden Sie Beteiligungsfragen von Produktwünschen.",
+      "Bestimmen Sie die zuständige Stelle.",
+      "AtonotA",
+      "Entscheidung über eine Beteiligung",
+      "Gründungsteam",
+      "Prioritäten der Produktentwicklung",
+      "Sie wünschen eine neue Funktion.",
+      "Beschreiben Sie dem Produktteam den Bedarf. Das Gründungsteam setzt die Prioritäten.",
+      "Sie schlagen eine Beteiligung vor.",
+      "Beschreiben Sie das Unternehmen und die gewünschte Kapitalbeteiligung, um das Anliegen einzugrenzen.",
+    ],
+  },
+  group: {
+    'tr-TR': [
+      "Grup içinde sorumluluk dağılımı",
+      "Ortak bir çatı altında çalışan şirketler kendi ekiplerini yönetebilir. Bir şirketin kararı diğer şirketler için kendiliğinden geçerli olmaz.",
+      "İşlemin tarafını belirleyin.",
+      "Ortaklık ve günlük yönetim konularını ayırın.",
+      "Kararın hangi şirketi kapsadığını açıklayın.",
+      "Sermaye ortağı",
+      "Kendi payına ilişkin kararlar",
+      "Girişimin yönetimi",
+      "Günlük işlerin ve ekiplerin yönetimi",
+      "İki girişim aynı tedarikçiyle çalışmak istiyor.",
+      "Her girişimin ihtiyacı ayrı değerlendirilir. Birinin tercihi diğerinin onayını göstermez.",
+      "Bir girişim ürününü yeniliyor.",
+      "Üründeki değişiklik ilgili girişimin kararıdır. Grup çapında bir değişim sonucunu çıkaramazsınız.",
+    ],
+    'en-GB': [
+      "Responsibilities within the group",
+      "Companies with a common shareholder can manage their own teams. One company’s decision does not automatically apply to others.",
+      "Identify the party involved.",
+      "Separate ownership from daily management.",
+      "Clarify which company the decision concerns.",
+      "Shareholder",
+      "Decisions about its own stake",
+      "Venture management",
+      "Daily operations and team priorities",
+      "Two ventures want the same supplier.",
+      "Each venture has its own requirements. One company’s choice does not establish approval by the other.",
+      "One venture updates its product.",
+      "The change belongs to that venture. It does not imply a change across the group.",
+    ],
+    'de-DE': [
+      "Verantwortung innerhalb der Gruppe",
+      "Unternehmen mit einem gemeinsamen Anteilseigner können ihre Teams eigenständig führen. Entscheidungen gelten nicht automatisch für andere Unternehmen.",
+      "Benennen Sie die beteiligte Gesellschaft.",
+      "Trennen Sie Beteiligung und Tagesgeschäft.",
+      "Klären Sie den Geltungsbereich der Entscheidung.",
+      "Anteilseigner",
+      "Entscheidungen über eigene Anteile",
+      "Unternehmensleitung",
+      "Tagesgeschäft und Teamführung",
+      "Zwei Unternehmen möchten denselben Lieferanten.",
+      "Jedes Unternehmen hat eigene Anforderungen. Die Wahl des einen belegt keine Zustimmung des anderen.",
+      "Ein Unternehmen erneuert sein Produkt.",
+      "Die Änderung betrifft dieses Unternehmen. Sie lässt keinen Schluss auf die gesamte Gruppe zu.",
+    ],
+  },
+  vision: {
+    'tr-TR': [
+      "Büyüme sırasında kurucu bağımsızlığı",
+      "Uzun vadeli amaç, girişim büyüdükçe ürün kararlarının müşteriye yakın kalmasıdır.",
+      "Bugünkü ihtiyacı tanımlayın.",
+      "Büyümenin ekip üzerindeki etkisini düşünün.",
+      "Gelecekte korunacak yetkiyi belirtin.",
+      "Çatı şirket",
+      "Ortaklık hedefi",
+      "Kurucular",
+      "Ürünün gelecekteki yönü",
+      "Müşteri kitlesi değişiyor.",
+      "Kurucular yeni beklentileri ürün planına yansıtabilir. Ortaklık hedefi tek başına ürün takvimi belirlemez.",
+      "Yeni bir pazar gündeme geliyor.",
+      "Bir pazara ilgi duymak ile o pazarda satışa başlamak ayrı aşamalardır.",
+    ],
+    'en-GB': [
+      "Founder independence through growth",
+      "The long-term aim is to keep product decisions close to customers as ventures grow.",
+      "Describe today’s need.",
+      "Consider how growth affects the team.",
+      "Identify the authority to preserve.",
+      "Holding company",
+      "Partnership objectives",
+      "Founders",
+      "Future product direction",
+      "The customer base changes.",
+      "Founders can reflect new needs in the product plan. A partnership objective alone sets no release date.",
+      "A new market comes into view.",
+      "Interest in a market and the start of sales there are separate stages.",
+    ],
+    'de-DE': [
+      "Eigenständigkeit beim Wachstum",
+      "Langfristig sollen Produktentscheidungen auch bei Wachstum nah an den Kunden bleiben.",
+      "Beschreiben Sie den heutigen Bedarf.",
+      "Betrachten Sie die Folgen des Wachstums.",
+      "Benennen Sie die künftigen Zuständigkeiten.",
+      "Beteiligungsgesellschaft",
+      "Ziele der Partnerschaft",
+      "Gründungsteam",
+      "Künftige Produktausrichtung",
+      "Der Kundenkreis ändert sich.",
+      "Das Gründungsteam kann neue Bedürfnisse einplanen. Das Beteiligungsziel legt keinen Veröffentlichungstermin fest.",
+      "Ein neuer Markt wird interessant.",
+      "Interesse an einem Markt und der Vertriebsstart dort sind unterschiedliche Schritte.",
+    ],
+  },
+  stewardship: {
+    'tr-TR': [
+      "Yetki ve hesap verme sorumluluğu",
+      "Bir kararın gerekçesini anlamak için kararı alan tarafı ve sonuçtan etkilenen kişileri birlikte değerlendirin.",
+      "Karar konusunu yazın.",
+      "Dayanağını ve kapsamını belirtin.",
+      "Sonucun kime bildirileceğini belirleyin.",
+      "Pay sahibi",
+      "Sermaye ortaklığına ilişkin değerlendirme",
+      "Girişimin yönetimi",
+      "Operasyonel kararların gerekçesi",
+      "Hizmet süresi değişiyor.",
+      "Müşteriye etkisini ve değişiklik nedenini hizmeti yöneten ekip açıklayabilir.",
+      "Ortaklık hakkında çelişkili bilgi var.",
+      "Açıklamanın hangi şirkete ve hangi tarihe ait olduğunu karşılaştırın. Belirsizliği kesin sonuç gibi aktarmayın.",
+    ],
+    'en-GB': [
+      "Authority and accountability",
+      "To understand a decision, consider who made it and who feels its effects.",
+      "Name the decision.",
+      "Record its basis and scope.",
+      "Identify who needs the outcome.",
+      "Shareholder",
+      "Assessment of the equity partnership",
+      "Venture management",
+      "Reasons for operational decisions",
+      "Service hours change.",
+      "The service team can explain the reason and the impact on customers.",
+      "Accounts of a partnership conflict.",
+      "Compare the company and date in each disclosure. Keep unresolved points explicit.",
+    ],
+    'de-DE': [
+      "Befugnisse und Rechenschaft",
+      "Betrachten Sie bei einer Entscheidung sowohl die Verantwortlichen als auch die Betroffenen.",
+      "Benennen Sie die Entscheidung.",
+      "Halten Sie Grundlage und Umfang fest.",
+      "Bestimmen Sie die Empfänger des Ergebnisses.",
+      "Anteilseigner",
+      "Bewertung der Beteiligung",
+      "Geschäftsleitung",
+      "Begründung betrieblicher Entscheidungen",
+      "Die Servicezeiten ändern sich.",
+      "Das zuständige Team kann Anlass und Folgen für Kunden erläutern.",
+      "Angaben zur Beteiligung widersprechen sich.",
+      "Vergleichen Sie Unternehmen und Datum der Angaben. Kennzeichnen Sie offene Punkte.",
+    ],
+  },
+  work: {
+    'tr-TR': [
+      "Bir ihtiyacı karara dönüştürmek",
+      "Örnek bir iş akışında her adım bir sonraki karar için gerekli bilgiyi üretir.",
+      "Gecikmenin kimleri etkilediğini belirleyin.",
+      "Bekleme süresini aynı koşullarda karşılaştırın.",
+      "Önceliği değiştirecek bulguyu tanımlayın.",
+      "İşi yapan ekip",
+      "Gözlem ve ölçüm",
+      "Kurucu ekip",
+      "İş sırasının belirlenmesi",
+      "Yalnızca bir kullanıcı gecikme bildiriyor.",
+      "Olayın zamanını ve hangi işlemin geciktiğini kaydedin. Tek bildirimden yaygınlık çıkarılamaz.",
+      "Birden çok ekip aynı adımda bekliyor.",
+      "Ortak adımın süresini ve tekrar sıklığını karşılaştırmak öncelik kararına yardımcı olur.",
+    ],
+    'en-GB': [
+      "Turning a need into a decision",
+      "In this example, each step provides evidence for the next decision.",
+      "Identify who experiences delays.",
+      "Compare waiting times under equivalent conditions.",
+      "Define what would change priorities.",
+      "Delivery team",
+      "Observation and measurement",
+      "Founding team",
+      "Setting work priorities",
+      "One user reports a delay.",
+      "Record the time and task involved. One report cannot establish prevalence.",
+      "Several teams wait at the same step.",
+      "Comparing the duration and frequency of that step helps establish priority.",
+    ],
+    'de-DE': [
+      "Vom Bedarf zur Entscheidung",
+      "In diesem Beispiel liefert jeder Schritt Informationen für die nächste Entscheidung.",
+      "Ermitteln Sie, wer warten muss.",
+      "Vergleichen Sie Wartezeiten unter gleichen Bedingungen.",
+      "Benennen Sie Gründe für eine andere Priorität.",
+      "Fachteam",
+      "Beobachtung und Messung",
+      "Gründungsteam",
+      "Reihenfolge der Aufgaben",
+      "Eine Person meldet eine Verzögerung.",
+      "Erfassen Sie Zeitpunkt und Vorgang. Eine Meldung lässt die Häufigkeit offen.",
+      "Mehrere Teams warten im selben Schritt.",
+      "Dauer und Häufigkeit dieses Schrittes helfen bei der Priorisierung.",
+    ],
+  },
+  capital: {
+    'tr-TR': [
+      "Sermaye ihtiyacının kapsamı",
+      "Bir girişimin ne kadar kaynağa ihtiyaç duyduğunu anlamak için tutarın yanında süreyi ve kullanım amacını da inceleyin.",
+      "Giderin amacını belirleyin.",
+      "Tek seferlik ve düzenli giderleri ayırın.",
+      "Aynı dönemin toplamını karşılaştırın.",
+      "Kurucular",
+      "Kaynak ihtiyacının gerekçesi",
+      "Sermaye ortağı",
+      "Katılım kararı",
+      "Yeni bir ekipman alınacak.",
+      "Satın alma bedelini kurulum ve sonraki bakım giderlerinden ayırmak ihtiyacın zamanını gösterir.",
+      "Ekip genişleyecek.",
+      "Yeni rollerin başlangıç tarihleri ve çalışma süreleri, dönemsel ihtiyacı değiştirir.",
+    ],
+    'en-GB': [
+      "Scope of the capital need",
+      "To understand a funding request, consider its duration and purpose alongside the amount.",
+      "Identify the purpose.",
+      "Separate one-off and recurring costs.",
+      "Compare totals over the same period.",
+      "Founders",
+      "Reasons for the funding need",
+      "Equity partner",
+      "Decision to participate",
+      "The venture needs equipment.",
+      "Separating purchase, installation and maintenance costs clarifies when funding is needed.",
+      "The team will expand.",
+      "Start dates and time in each new role affect the amount needed in each period.",
+    ],
+    'de-DE': [
+      "Umfang des Kapitalbedarfs",
+      "Neben der Höhe eines Kapitalbedarfs zählen auch Zeitraum und Zweck.",
+      "Klären Sie den Zweck.",
+      "Trennen Sie einmalige und laufende Kosten.",
+      "Vergleichen Sie Summen für denselben Zeitraum.",
+      "Gründungsteam",
+      "Begründung des Kapitalbedarfs",
+      "Kapitalgeber",
+      "Entscheidung über die Beteiligung",
+      "Das Unternehmen benötigt Geräte.",
+      "Getrennte Kosten für Kauf, Einrichtung und Wartung zeigen den zeitlichen Bedarf.",
+      "Das Team soll wachsen.",
+      "Eintrittszeitpunkte und Beschäftigungsdauer verändern den Bedarf je Zeitraum.",
+    ],
+  },
+  partners: {
+    'tr-TR': [
+      "İş birliğinde doğru muhatap",
+      "Birlikte çalışma önerisinin kapsamı, hangi tarafların görüşmesi gerektiğini belirler.",
+      "Ortak amacı tanımlayın.",
+      "Her tarafın katkısını ayırın.",
+      "Beklenen kararı belirtin.",
+      "Girişim",
+      "Ürün ve hizmet iş birliği",
+      "Çatı şirket",
+      "Sermaye ortaklığı önerisi",
+      "Bir ürünün başka bir hizmetle çalışmasını istiyorsunuz.",
+      "Ortak müşteri ihtiyacını ve iki ekibin beklenen katkısını ürün ekibine açıklayın.",
+      "Sermaye ortaklığı da gündemde.",
+      "Ticari çalışmanın kapsamını ve paya ilişkin öneriyi ayrı değerlendirmek tarafların beklentilerini netleştirir.",
+    ],
+    'en-GB': [
+      "Choosing a partner for the discussion",
+      "The scope of a collaboration determines which parties need to talk.",
+      "Define the shared aim.",
+      "Distinguish each contribution.",
+      "State the decision sought.",
+      "Venture",
+      "Product and service collaboration",
+      "Holding company",
+      "Equity partnership proposal",
+      "You want a product to work with another service.",
+      "Describe the shared customer need and both teams’ expected contributions to the product team.",
+      "An equity partnership is also under consideration.",
+      "Separate the commercial project from the proposed stake to clarify expectations.",
+    ],
+    'de-DE': [
+      "Die passende Anlaufstelle für eine Zusammenarbeit",
+      "Der Umfang einer Zusammenarbeit bestimmt, welche Parteien miteinander sprechen sollten.",
+      "Formulieren Sie das gemeinsame Ziel.",
+      "Grenzen Sie die Beiträge ab.",
+      "Benennen Sie die gewünschte Entscheidung.",
+      "Unternehmen",
+      "Zusammenarbeit bei Produkten und Diensten",
+      "Beteiligungsgesellschaft",
+      "Vorschlag einer Kapitalbeteiligung",
+      "Ein Produkt soll mit einem anderen Dienst zusammenarbeiten.",
+      "Erläutern Sie dem Produktteam den gemeinsamen Kundenbedarf und die erwarteten Beiträge beider Teams.",
+      "Auch eine Beteiligung steht zur Diskussion.",
+      "Eine getrennte Betrachtung von Projekt und Beteiligung klärt die Erwartungen.",
+    ],
+  },
+  approach: {
+    'tr-TR': [
+      "Bir önerinin dayanağını sınamak",
+      "Bir çözümün değerini anlamak için mevcut uygulamayla hangi koşullarda karşılaştırıldığını inceleyin.",
+      "Mevcut yöntemi tanımlayın.",
+      "İki seçenek için ortak ölçüt seçin.",
+      "Sonucu değiştirebilecek varsayımı bulun.",
+      "Girişim",
+      "Ürün iddiasının dayanağı",
+      "Sermaye ortağı",
+      "Kanıtın yatırım kararındaki ağırlığı",
+      "Yeni çözüm daha hızlı görünüyor.",
+      "Başlangıç ve bitiş noktaları aynıysa süreleri karşılaştırabilirsiniz. Eksik adımlar sonucu değiştirebilir.",
+      "Yeni çözüm daha ucuz görünüyor.",
+      "Geçiş maliyetinin ve kullanım döneminin iki teklifte de nasıl hesaplandığını inceleyin.",
+    ],
+    'en-GB': [
+      "Testing the basis of a proposal",
+      "To assess a solution, examine how it compares with current practice.",
+      "Describe the current method.",
+      "Choose a common measure.",
+      "Find an assumption that could change the result.",
+      "Venture",
+      "Evidence for the product claim",
+      "Equity partner",
+      "Weight given to evidence in the investment decision",
+      "The solution appears faster.",
+      "Compare durations with the same start and end points. Omitted steps may change the result.",
+      "The solution appears cheaper.",
+      "Check how both offers account for the transition cost and period of use.",
+    ],
+    'de-DE': [
+      "Grundlagen eines Vorschlags prüfen",
+      "Für die Bewertung einer Lösung zählt der Vergleich mit der bisherigen Praxis.",
+      "Beschreiben Sie das bisherige Verfahren.",
+      "Wählen Sie einen gemeinsamen Maßstab.",
+      "Suchen Sie eine entscheidende Annahme.",
+      "Unternehmen",
+      "Belege zur Produktaussage",
+      "Kapitalgeber",
+      "Gewichtung der Belege für die Beteiligungsentscheidung",
+      "Die Lösung erscheint schneller.",
+      "Vergleichen Sie Zeiten mit gleichen Start- und Endpunkten. Fehlende Schritte können das Ergebnis ändern.",
+      "Die Lösung erscheint günstiger.",
+      "Prüfen Sie, wie beide Angebote Umstellungskosten und Nutzungsdauer berücksichtigen.",
+    ],
+  },
+  portfolio: {
+    'tr-TR': [
+      "Bir ortaklık açıklamasını okumak",
+      "Portföy bilgisi belirli bir şirkete ve açıklama tarihine bağlıdır. İlgi alanları daha geniş bir kapsamı anlatabilir.",
+      "Şirket adını belirleyin.",
+      "Açıklamanın tarihini kontrol edin.",
+      "Ortaklığın hangi ifadeyle açıklandığını okuyun.",
+      "Çatı şirket",
+      "Kendi payına ilişkin açıklama",
+      "Girişim",
+      "Ürün ve faaliyet bilgisi",
+      "Bir teknoloji alanının adı geçiyor.",
+      "Alan adı tek başına o alandaki bir şirkete yatırım yapıldığını göstermez.",
+      "Eski tarihli ortaklık duyurusu buldunuz.",
+      "Duyuru o tarihteki bilgiyi aktarır. Güncel durum için daha yeni bir açıklama gerekebilir.",
+    ],
+    'en-GB': [
+      "Reading a portfolio disclosure",
+      "Portfolio information concerns a particular company and date. Areas of interest can cover a broader range.",
+      "Identify the company.",
+      "Check the date.",
+      "Read how the ownership interest is described.",
+      "Holding company",
+      "Disclosure about its own stake",
+      "Venture",
+      "Product and business information",
+      "A technology field is mentioned.",
+      "Naming a field alone does not establish an investment in any company active there.",
+      "You find an older announcement.",
+      "It describes the position at that date. A later disclosure may be necessary to establish current status.",
+    ],
+    'de-DE': [
+      "Eine Beteiligungsmitteilung einordnen",
+      "Portfolioangaben betreffen ein bestimmtes Unternehmen zu einem bestimmten Zeitpunkt. Interessengebiete können weiter reichen.",
+      "Benennen Sie das Unternehmen.",
+      "Prüfen Sie das Datum.",
+      "Lesen Sie die Beschreibung der Beteiligung.",
+      "Beteiligungsgesellschaft",
+      "Angaben zum eigenen Anteil",
+      "Unternehmen",
+      "Produkte und Geschäftstätigkeit",
+      "Ein Technologiefeld wird erwähnt.",
+      "Die Nennung allein belegt keine Beteiligung an einem Unternehmen dieses Feldes.",
+      "Sie finden eine ältere Mitteilung.",
+      "Sie beschreibt den damaligen Stand. Für die heutige Lage kann eine neuere Mitteilung erforderlich sein.",
+    ],
+  },
+}
+const locale: keyof typeof labels = ctx.locale === 'de-DE' || ctx.locale === 'en-GB' ? ctx.locale : 'tr-TR'
+const copy = portraits[id]?.[locale]
+const t = labels[locale]
+const layout = ['work','approach','vision'].includes(id) ? 'timeline' :
+  ['group','partners','stewardship'].includes(id) ? 'roles' : 'sequence'
+---
+{copy && (
+  <section class:list={['section', 'portrait', layout]}>
+    <div class="wrap">
+      <header><h2>{copy[0]}</h2><p>{copy[1]}</p></header>
+      <div class="map">
+        <div class="process">
+          <h3>{t[0]}</h3>
+          <ol>{copy.slice(2,5).map(step => <li>{step}</li>)}</ol>
+        </div>
+        <div class="duties">
+          <h3>{t[1]}</h3>
+          <dl>{[5,7].map(i => <div><dt>{copy[i]}</dt><dd>{copy[i+1]}</dd></div>)}</dl>
+        </div>
+      </div>
+      <div class="examples">
+        <h3>{t[2]}</h3>
+        {[9,11].map(i => <details><summary>{copy[i]}</summary><p>{copy[i+1]}</p></details>)}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .portrait { hyphens: auto; overflow-wrap: break-word; }
+  .portrait .wrap, .map { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  h2, h3, p, dl, dd, ol { margin: 0; }
+  h2, h3 { margin-block-end: var(--sp-4); }
+  p { max-inline-size: 70ch; }
+  ol, dl { display: grid; gap: var(--sp-4); padding: 0; }
+  ol { counter-reset: step; list-style: decimal inside; }
+  li { border-block-start: var(--line-w) solid var(--c-line); padding-block-start: var(--sp-4); }
+  li::marker, dt, summary { color: var(--c-primary-ink); font-weight: var(--fw-strong); }
+  dl > div { background: var(--c-surface-2); padding: var(--sp-4); }
+  dd { margin-block-start: var(--sp-3); }
+  .roles dl > div { border-inline-start: var(--line-w) solid var(--c-primary-ink); }
+  .timeline ol { border-inline-start: var(--line-w) solid var(--c-line); padding-inline-start: var(--sp-4); }
+  .timeline li { border: 0; padding: 0; }
+  details { border-block-start: var(--line-w) solid var(--c-line); }
+  details:last-child { border-block-end: var(--line-w) solid var(--c-line); }
+  summary { min-block-size: var(--hit); padding-block: var(--sp-4); cursor: pointer; }
+  details p { padding-block-end: var(--sp-4); }
+  @media (min-width: 52rem) {
+    .sequence ol { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .sequence dl, .timeline .map, .roles .map { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .roles .process { grid-column: 2; grid-row: 1; }
+    .roles .duties { grid-column: 1; grid-row: 1; }
+    .timeline .process { padding: var(--sp-5); background: var(--c-surface-2); }
+  }
+</style>

@@ -81,11 +81,6 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       {label:leave,body:t('İki kişi aynı gün izin istedi.','Two people requested the same day off.','Zwei Personen möchten am selben Tag frei nehmen.'),columns:[[team,t('Alternatif gün önerin.','Suggest another day.','Anderen Tag vorschlagen.')],[manager,t('Vardiyayı kontrol edin.','Check shift coverage.','Schichtplanung prüfen.')]],links:[product('core-hr'),product('workforce-management')]},
       {label:texts.production.title,body:texts.production.lead,columns:[[sales,t('Oda listesini doğrulayın.','Confirm the room list.','Zimmerliste prüfen.')],[t('Atölye','Workshop','Werkstatt'),t('Kesim için ölçüleri bekleyin.','Wait for dimensions before cutting.','Vor dem Zuschnitt Maße abwarten.')]],links:[product('erp'),product('supply-chain')]}
     ]};
-    case 'vizyonumuz': return {style:'route',title:t('Bir işlemcinin yolculuğu','The journey of a processor','Der Weg eines Prozessors'),choices:[
-      {label:t('Tasarım','Design','Entwurf'),body:t('İşlemci hangi hesaplama yükünde fark yaratıyor?', 'For which workload does the processor make a difference?', 'Bei welcher Rechenlast macht der Prozessor einen Unterschied?'),links:pages('focus_ai')},
-      {label:t('Üretim','Production','Produktion'),body:t('Tasarım seri üretime taşındığında aynı hassasiyet korunabilir mi?', 'Can production preserve the precision of the prototype?', 'Bleibt die Präzision des Prototyps in der Serie erhalten?'),links:pages('focus_chips')},
-      {label:t('Enerji','Energy','Energie'),body:t('Veri merkezinin artan elektrik ihtiyacını şebeke karşılayabilir mi?', 'Can the grid meet growing demand from the data centre?', 'Kann das Netz den steigenden Bedarf des Rechenzentrums decken?'),links:pages('focus_centres','focus_power')}
-    ]};
     case 'yatirim-yaklasimi': {
       const internal=t('Bugünkü durum','Current position','Ausgangslage');
       const external=t('Sonraki adım','Next step','Nächster Schritt');

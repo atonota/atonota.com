@@ -1,4 +1,5 @@
 ---
+import ProductWorkshop from './ProductWorkshop.astro';
 import ProductBrief from './ProductBrief.astro';
 import ProductLab from './ProductLab.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
@@ -98,6 +99,7 @@ const corecore = ctx.record('portfolio', 'corecore');
   </section>
   <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} tr={tr} />
   <ProductBrief ctx={ctx} record={record} />
+  <ProductWorkshop ctx={ctx} record={record} />
   {others.length > 0 && (
     <section class="section band" aria-labelledby="related-products">
       <div class="wrap">
