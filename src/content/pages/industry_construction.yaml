@@ -24,7 +24,7 @@ translations:
         md: "Otel projesinde iki kapının genişliği değiştiğinde atölye ilk kasayı kesmiştir. Usta bu kasayı incelemeye ayırır. İkinci kasayı kesmeden önce proje sorumlusunun onayladığı çizimi teslim aldığını teyit eder."
       review:
         title: "Ekibiniz için sorular"
-        md: "Hangi değişiklik üretimi durdurur? Eski basılı kopyaları kim toplar? Daha önce kesilen parçaları kim değerlendirir?\n\n**İlgili ürün planları**\n\n[İnşaat projeleri](/~products/product-construction)\n\n[Ortak belgeler](/~products/product-shared-documents)\n\n[Tüm sektörler](/~page/sectors)"
+        md: "Hangi değişiklik üretimi durdurur? Eski basılı kopyaları kim toplar? Daha önce kesilen parçaları kim değerlendirir?\n\n**İlgili ürün planları**\n\n[İnşaat projeleri](/~products/product-construction)\n\n[Ortak belgeler](/~products/product-shared-documents)\n\n[Tüm uygulama sektörleri](/~page/sectors)"
   en-GB:
     status: published
     title: "Construction"
@@ -39,7 +39,7 @@ translations:
         md: "The workshop has already cut one frame when the widths of two hotel doors change. The supervisor sets it aside for inspection and confirms receipt of the approved drawing before cutting the second frame."
       review:
         title: "Questions for your team"
-        md: "Which changes pause production? Who collects old printouts? Who reviews parts already cut?\n\n**Related product plans**\n\n[Construction projects](/~products/product-construction)\n\n[Shared documents](/~products/product-shared-documents)\n\n[All industries](/~page/sectors)"
+        md: "Which changes pause production? Who collects old printouts? Who reviews parts already cut?\n\n**Related product plans**\n\n[Construction projects](/~products/product-construction)\n\n[Shared documents](/~products/product-shared-documents)\n\n[All industry applications](/~page/sectors)"
   de-DE:
     status: published
     title: "Bauwirtschaft"
@@ -54,4 +54,4 @@ translations:
         md: "Als sich die Breite zweier Hoteltüren ändert, ist die erste Zarge bereits zugeschnitten. Der Meister legt sie zur Prüfung beiseite. Vor dem zweiten Zuschnitt bestätigt er den Erhalt der freigegebenen Zeichnung."
       review:
         title: "Fragen für Ihr Team"
-        md: "Welche Änderungen stoppen die Fertigung? Wer sammelt alte Ausdrucke ein? Wer prüft bereits zugeschnittene Teile?\n\n**Passende Produktpläne**\n\n[Bauprojekte](/~products/product-construction)\n\n[Gemeinsame Dokumente](/~products/product-shared-documents)\n\n[Alle Branchen](/~page/sectors)"
+        md: "Welche Änderungen stoppen die Fertigung? Wer sammelt alte Ausdrucke ein? Wer prüft bereits zugeschnittene Teile?\n\n**Passende Produktpläne**\n\n[Bauprojekte](/~products/product-construction)\n\n[Gemeinsame Dokumente](/~products/product-shared-documents)\n\n[Anwendungen nach Branche](/~page/sectors)"

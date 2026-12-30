@@ -2,65 +2,107 @@ id: capital
 type: page
 owner: company
 sections:
-  - id: contact
-    type: statement
   - id: profile
     type: facts
-    band: true
   - id: scope
+    type: statement
+    band: true
+  - id: contact
     type: statement
 translations:
   tr-TR:
     status: published
-    title: "Yatırımcılar için"
-    summary: "İstanbul merkezli {{holding}}, kurumsal yazılım geliştirir, teknoloji araştırmaları yürütür ve bağımsız girişimlere yatırım yapar."
+    title: Yatırımcılar için
+    summary: İstanbul merkezli {{holding}}, teknoloji girişimlerine yatırım yapar. Şirket bilgilerine ve belge talep sürecine buradan ulaşabilirsiniz.
     texts:
       profile:
-        title: "Şirket profili"
+        title: Şirket profili
         rows:
-          - ["Ticari unvan","{{company}}"]
-          - ["Merkez","İstanbul, Türkiye"]
-          - ["Ürünler","{{idpass}} ve {{corecore}}"]
-          - ["Araştırma alanları","Kimlik doğrulama, erişim yetkileri ve şirket verilerinin ayrılması"]
+          - - Ticari unvan
+            - "{{company}}"
+          - - Merkez
+            - İstanbul, Türkiye
       scope:
-        title: "Ürün portföyü ve girişim yatırımları"
-        md: "Ürün portföyümüz kendi yazılım çalışmalarımızı kapsar. [Ürün durumu](/~page/product_status) sayfasında hangi uygulamaları planladığımızı, hangilerini geliştirdiğimizi açıklıyoruz. [Yatırım yaklaşımımız](/~page/approach) ise bağımsız girişimlerin sermaye ihtiyacını nasıl değerlendirdiğimizi anlatıyor. Yatırım tutarlarını ve ortaklık oranlarını burada yayımlamıyoruz."
+        title: Yayımlanan bilgiler
+        md: |-
+          Şirket hakkında kısa bir tanıtım arıyorsanız basın bölümündeki metinleri inceleyin. Marka paketinde farklı zeminler için logo dosyaları ve kullanım önerileri de bulunur.
+
+          Bir yatırımın kamuya açıklanıp açıklanmadığını öğrenmek için portföye bakın. Yatırım yaklaşımı ise kurucuların teknik bulguları ile sermaye ihtiyaçları arasında nasıl bağ kurduğumuzu açıklar.
+
+          [Şirket tanıtımı ve marka paketi](/~page/media)
+
+          [Yatırım yaklaşımı](/~page/approach)
+
+          [Açıklanan yatırımlar](/~page/portfolio)
       contact:
-        title: "Yatırımcı ilişkileri ve belge talepleri"
-        md: "[{{email}}](mailto:{{email}}?subject=Yat%C4%B1r%C4%B1mc%C4%B1%20ili%C5%9Fkileri) adresine kurumunuzu, belge adını ve ilgili dönemi yazın. Ticaret unvanı ve adres için [künyeyi](/~page/impressum) inceleyin."
+        title: Yatırımcı ilişkileri ve belge talepleri
+        md: |-
+          [{{email}}](mailto:{{email}}?subject=Yat%C4%B1r%C4%B1mc%C4%B1%20ili%C5%9Fkileri) adresine kurumunuzu, belge adını ve ilgili dönemi yazın. Ticaret unvanı ve adres için [künyeyi](/~page/impressum) inceleyin.
+
+          Belgenin adını bilmiyorsanız hangi bilgiyi aradığınızı anlatın. Belirli bir açıklamaya atıfta bulunuyorsanız sayfa adresini ekleyin. İlk mesajınızda kişisel belge veya gizli şirket bilgisi paylaşmayın.
+
+          Girişiminiz için yatırım arıyorsanız [girişim başvurusunu](/~page/founders) kullanın. Burada ekibinizin ilerlemesini ve sermaye ihtiyacını özetleyebilirsiniz.
   en-GB:
     status: published
-    title: "For investors"
-    summary: "Based in Istanbul, {{holding}} develops enterprise software, conducts technology research and invests in independent start-ups."
+    title: For investors
+    summary: Based in Istanbul, {{holding}} invests in technology start-ups. Find company information and learn how to request documents.
     texts:
       profile:
-        title: "Company profile"
+        title: Company profile
         rows:
-          - ["Registered name","{{company}}"]
-          - ["Headquarters","Istanbul, Türkiye"]
-          - ["Products","{{idpass}} and {{corecore}}"]
-          - ["Research areas","Identity verification, permissions and separation of company data"]
+          - - Registered name
+            - "{{company}}"
+          - - Headquarters
+            - Istanbul, Türkiye
       scope:
-        title: "Product portfolio and start-up investments"
-        md: "Our product portfolio covers our own software. The [product status page](/~page/product_status) distinguishes applications in development from those at the planning stage. Our [investment approach](/~page/approach) explains how we consider the capital needs of independent start-ups. We do not publish investment amounts or ownership percentages here."
+        title: Published information
+        md: |-
+          For a brief company introduction, see the profiles in the media centre. The brand kit also includes logos for different backgrounds and guidance on their use.
+
+          To check whether an investment has been disclosed, see the portfolio. Our investment approach explains how we relate founders’ technical findings to their funding needs.
+
+          [Company profile and brand kit](/~page/media)
+
+          [Investment approach](/~page/approach)
+
+          [Disclosed investments](/~page/portfolio)
       contact:
-        title: "Investor relations and document requests"
-        md: "Email [{{email}}](mailto:{{email}}?subject=Investor%20relations) with your organisation, the document name and the relevant period. See our [legal notice](/~page/impressum) for our registered name and address."
+        title: Investor relations and document requests
+        md: |-
+          Email [{{email}}](mailto:{{email}}?subject=Investor%20relations) with your organisation, the document name and the relevant period. See our [legal notice](/~page/impressum) for our registered name and address.
+
+          If you do not know the document’s name, describe the information you need. Include the page address if your enquiry concerns a specific announcement. Leave personal documents and confidential company information out of your first message.
+
+          If you are seeking investment, use the [start-up application](/~page/founders) to describe your team’s progress and funding needs.
   de-DE:
     status: published
-    title: "Für Investoren"
-    summary: "{{holding}} mit Sitz in Istanbul entwickelt Unternehmenssoftware, betreibt Technologieforschung und investiert in unabhängige Start-ups."
+    title: Für Investoren
+    summary: "{{holding}} hat seinen Sitz in Istanbul und investiert in Technologie-Start-ups."
     texts:
       profile:
-        title: "Unternehmensprofil"
+        title: Unternehmensprofil
         rows:
-          - ["Firma","{{company}}"]
-          - ["Sitz","Istanbul, Türkei"]
-          - ["Produkte","{{idpass}} und {{corecore}}"]
-          - ["Forschung","Identitätsprüfung, Zugriffsrechte und Trennung von Unternehmensdaten"]
+          - - Firma
+            - "{{company}}"
+          - - Sitz
+            - Istanbul, Türkei
       scope:
-        title: "Produktportfolio und Investitionen in Start-ups"
-        md: "Unser Produktportfolio umfasst unsere eigene Software. Der [Produktstatus](/~page/product_status) zeigt, welche Anwendungen wir planen und welche wir entwickeln. Unser [Investitionsansatz](/~page/approach) erläutert, wie wir den Kapitalbedarf unabhängiger Start-ups beurteilen. Investitionssummen und Beteiligungsquoten veröffentlichen wir hier nicht."
+        title: Veröffentlichte Angaben
+        md: |-
+          Eine kurze Vorstellung des Unternehmens finden Sie im Medienzentrum. Das Markenpaket enthält außerdem Logos für verschiedene Hintergründe und Hinweise zur Verwendung.
+
+          Ob wir eine Investition bekannt gegeben haben, erfahren Sie im Portfolio. Unser Investitionsansatz erläutert, wie wir technische Ergebnisse eines Gründungsteams mit seinem Kapitalbedarf in Verbindung bringen.
+
+          [Unternehmensprofil und Markenpaket](/~page/media)
+
+          [Investitionsansatz](/~page/approach)
+
+          [Veröffentlichte Investitionen](/~page/portfolio)
       contact:
-        title: "Investor Relations und Dokumentenanfragen"
-        md: "Nennen Sie in Ihrer E-Mail an [{{email}}](mailto:{{email}}?subject=Investorenanfrage) Ihre Organisation, das Dokument und den Zeitraum. Firma und Anschrift stehen im [Impressum](/~page/impressum)."
+        title: Investor Relations und Dokumentenanfragen
+        md: |-
+          Nennen Sie in Ihrer E-Mail an [{{email}}](mailto:{{email}}?subject=Investorenanfrage) Ihre Organisation, das Dokument und den Zeitraum. Firma und Anschrift stehen im [Impressum](/~page/impressum).
+
+          Falls Sie den Titel des Dokuments nicht kennen, beschreiben Sie die gesuchte Information. Fügen Sie bei Fragen zu einer bestimmten Mitteilung die Seitenadresse hinzu. Senden Sie in der ersten Nachricht keine persönlichen Dokumente oder vertraulichen Unternehmensangaben.
+
+          Wenn Sie Kapital für Ihr Start-up suchen, nutzen Sie die [Anfrage für Gründungsteams](/~page/founders). Hier können Sie Ihre Fortschritte und Ihren Kapitalbedarf zusammenfassen.

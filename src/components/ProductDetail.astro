@@ -15,17 +15,17 @@ const { ctx, record, trail } = Astro.props;
 const tr = ctx.tr(record);
 const copy = {
   'tr-TR': {
-    example: 'Örnek iş akışı', related: 'İlgili ürünler',
+    example: 'Kurgusal iş akışı', related: 'İlgili ürün planları',
     learn: 'corecore platformunu inceleyin',
     contactText: `E-postanızın konusuna “${tr.title}” yazın. İş sürecinizden bir örnek paylaşabilirsiniz.`,
   },
   'en-GB': {
-    example: 'Example workflow', related: 'Related products',
+    example: 'Fictional workflow', related: 'Related product plans',
     learn: 'Explore the corecore platform',
     contactText: `Use “${tr.title}” as your email subject. You can include an example from your work.`,
   },
   'de-DE': {
-    example: 'Beispielablauf', related: 'Verwandte Produkte',
+    example: 'Fiktiver Ablauf', related: 'Verwandte Produktpläne',
     learn: 'Die Plattform corecore kennenlernen',
     contactText: `Schreiben Sie „${tr.title}“ in den Betreff Ihrer E-Mail. Ein Beispiel aus Ihrem Arbeitsalltag hilft uns, Ihren Bedarf zu verstehen.`,
   },

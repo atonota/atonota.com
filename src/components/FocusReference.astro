@@ -1,0 +1,21 @@
+---
+import { focusSources } from '../lib/focus-sources.mjs';
+interface Props { ctx: any; id: keyof typeof focusSources }
+const { ctx, id } = Astro.props;
+const [organisation, name, url] = focusSources[id];
+const text = {
+  'tr-TR': ['Kaynak ve yayın bilgisi', 'Kurumsal yazar', 'Kaynak inceleme tarihi'],
+  'en-GB': ['Source and publication details', 'Corporate author', 'Source reviewed'],
+  'de-DE': ['Quelle und Veröffentlichung', 'Verfasser', 'Quellenprüfung'],
+}[ctx.locale as 'tr-TR' | 'en-GB' | 'de-DE'];
+const reviewed = '2026-12-30';
+---
+<section class="section band" aria-labelledby="publication">
+  <div class="wrap statement">
+    <h2 class="statement-title" id="publication">{text[0]}</h2>
+    <div class="statement-body prose">
+      <p><a href={url} lang="en">{organisation}, {name}</a></p>
+      <p>{text[1]}: AtonotA<br/>{text[2]}: <time datetime={reviewed}>{ctx.date(reviewed)}</time></p>
+    </div>
+  </div>
+</section>

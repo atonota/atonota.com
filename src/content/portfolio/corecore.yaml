@@ -11,7 +11,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "Mit {{corecore}} entwickeln wir eine Grundlage, auf der Unternehmen dieselbe Anwendung nutzen und ihre Daten und Rechte eigenständig verwalten können."
+    summary: "Mit {{corecore}} sollen Unternehmen in einer gemeinsamen Anwendung ihre Daten und Zugriffsrechte getrennt verwalten können."
     tagline: "Daten und Rechte je Unternehmen"
     sector: "Anwendungsplattform"
     body: |
@@ -21,7 +21,7 @@ translations:
 
       ## Beispielentscheidung
 
-      Wir entwickeln HRMS TR für Personalabteilungen in der Türkei. Der Urlaubsantrag in diesem Beispiel stammt aus HRMS TR.
+      Im Beispiel stammt der Urlaubsantrag aus HRMS TR, einer Anwendung für Personalabteilungen in der Türkei.
 
       Eine Beraterin arbeitet für zwei Unternehmen. Beim ersten darf sie Urlaubsanträge genehmigen. Beim zweiten darf sie nur ihren eigenen Antrag sehen. Im Beispiel bestätigt [{{idpass}}](/~portfolio/idp-pass) ihre Identität. {{corecore}} prüft ihre Rechte für das gewählte Unternehmen.
 
@@ -39,7 +39,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "We are developing {{corecore}} so that companies using the same application can manage their records and access rights independently."
+    summary: "With {{corecore}}, companies using the same application would manage their records and access rights independently."
     tagline: "Data and access management for each company"
     sector: "Application platform"
     body: |
@@ -49,7 +49,7 @@ translations:
 
       ## Example decision
 
-      We are developing HRMS TR for human resources teams in Türkiye. The leave request in this example comes from HRMS TR.
+      In this example, a leave request comes from HRMS TR, an application for human resources teams in Türkiye.
 
       A manager advises two companies. At the first she can approve leave requests. At the second she can only view her own request. In this example, [{{idpass}}](/~portfolio/idp-pass) verifies her identity. {{corecore}} checks her permissions for the selected company.
 
@@ -67,17 +67,17 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "{{corecore}} altyapısını, aynı uygulamayı kullanan şirketlerin kendi verilerini ve erişim yetkilerini bağımsız yönetebilmesi için geliştiriyoruz."
+    summary: "{{corecore}} ile aynı uygulamayı kullanan şirketlerin verilerini ve erişim yetkilerini bağımsız yönetmesi hedefleniyor."
     tagline: "Şirketlere özgü veri ve yetki yönetimi"
     sector: "Uygulama altyapısı"
     body: |
       ## Uygulama ile şirket arasındaki fark
 
-      Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. {{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Bu yapıyla şirketlerin üyelikleri ve işlem yetkilerini birbirinden bağımsız yönetmesini amaçlıyoruz.
+      Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. {{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Bu yapıda her şirket kendi üyeliklerini ve işlem yetkilerini yönetebilir.
 
       ## Örnek karar
 
-      Türkiye’deki insan kaynakları ekipleri için HRMS TR uygulamasını geliştiriyoruz. Örnekteki izin talebi bu uygulamadan geliyor.
+      Örnekteki izin talebi, Türkiye’deki insan kaynakları ekiplerine yönelik HRMS TR uygulamasından geliyor.
 
       Bir yönetici iki şirkete danışmanlık veriyor. İlk şirkette izin taleplerini onaylayabiliyor. İkinci şirkette yalnızca kendi talebini görebiliyor. Bu örnekte [{{idpass}}](/~portfolio/idp-pass) kişinin kimliğini doğruluyor. {{corecore}} seçilen şirketteki yetkiyi kontrol ediyor.
 

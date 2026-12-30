@@ -1,13 +1,14 @@
 ---
 // Three connected peaks share the horizon of the AtonotA mark.
+import { registryLabel } from '../lib/registry.mjs';
 interface Props {
   ctx: any;
-  head: Record<string, string>;
+
 }
-const { ctx, head } = Astro.props;
+const { ctx } = Astro.props;
 const ridges = Array.from({ length: 41 }, (_, i) => i);
 const nodes = [[134, 212], [310, 63], [479, 166]];
-const destinations = ['group', 'ecosystem', 'sectors'];
+const destinations = ['approach', 'investment_focus', 'founders'];
 ---
 <div class="peak">
 <svg viewBox="0 0 600 460" fill="none" aria-hidden="true" focusable="false">
@@ -50,7 +51,7 @@ const destinations = ['group', 'ecosystem', 'sectors'];
   <a href={ctx.page(id)} style={`--x:${nodes[i][0] / 6}%; --y:${nodes[i][1] / 6}cqi`}>
     <span class="pin" aria-hidden="true">{ctx.number(i + 1)}</span>
     <span class="key" aria-hidden="true">{ctx.number(i + 1)}</span>
-    {head[id]}
+    {registryLabel(id, ctx.locale)}
   </a>
 ))}
 </div>

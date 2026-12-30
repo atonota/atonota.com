@@ -13,21 +13,20 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Kurucuların sık sorduğu sorular"
-    summary: "İlk başvurunun kapsamı, henüz ölçülmemiş sonuçların nasıl ifade edileceği ve başvurunun iletilmesi hakkında kurucuların sorularını yanıtlıyoruz."
+    title: Kurucuların sık sorduğu sorular
+    summary: İlk başvurunun kapsamı, henüz ölçülmemiş sonuçların nasıl ifade edileceği ve başvurunun iletilmesi hakkında kurucuların sorularını yanıtlıyoruz.
     texts:
       method:
-        title: "İlk mesajıma ne yazmalıyım?"
-        md: |
-          Girişimin adını ve kimin hangi sorununu çözdüğünüzü yazın. Bugüne kadar yaptıklarınızı anlatın. Yatırım mı yoksa ortak geliştirme mi aradığınızı belirtin. Gizli bilgi eklemeyin.
+        title: İlk mesajıma ne yazmalıyım?
+        md: Önce [yatırım alanlarımızı](/~page/investment_focus) inceleyin. Girişiminizin adını ve kimin hangi sorununu çözdüğünüzü yazın. Teknik denemenizi, ilerlemenizi ve sermaye ihtiyacınızı açıklayın. Gizli bilgi eklemeyin.
       example:
-        title: "Henüz satışım yoksa ne yazabilirim?"
+        title: Henüz satışım yoksa ne yazabilirim?
         md: |
           Gerçekleştirdiğiniz görüşmeleri veya denemeleri anlatın. Örneğin “Dört atölyeyle görüştük. İkisi örnek ekranı denedi. Henüz satış yapmadık.”
 
           Talebinizi şu cümleyle tamamlayabilirsiniz. “[Hedef] için [destek] arıyoruz.”
       template:
-        title: "Özeti hazırladığımda başvurum gider mi?"
+        title: Özeti hazırladığımda başvurum gider mi?
         md: |
           Hayır. Özet tarayıcınızda hazırlanır. E-posta uygulamanızda alıcıyı ve metni kontrol edip gönderin. Uygulama açılmazsa özeti kopyalayın. Başvuru sayfasındaki adrese kendiniz e-posta yazın.
 
@@ -38,21 +37,20 @@ translations:
           [Girişim başvurusunu hazırlayın](/~page/founders)
   en-GB:
     status: published
-    title: "Frequently asked questions for founders"
-    summary: "Answers for founders preparing an initial proposal, describing results they have yet to measure and sending their completed application."
+    title: Frequently asked questions for founders
+    summary: Answers for founders preparing an initial proposal, describing results they have yet to measure and sending their completed application.
     texts:
       method:
-        title: "What goes in my first message?"
-        md: |
-          Name your venture and explain whose problem you solve. Describe your progress. Say whether you seek investment or joint development. Leave out confidential information.
+        title: What goes in my first message?
+        md: First check our [investment focus](/~page/investment_focus). Name your start-up and explain whose problem you solve. Describe your tests, progress and funding needs. Avoid confidential details.
       example:
-        title: "What if I have no sales yet?"
+        title: What if I have no sales yet?
         md: |
           Describe interviews or trials you have completed. For example, “We interviewed four workshops. Two tried a sample screen. We have no sales yet.”
 
           Close with a request. “We are looking for [support] to reach [goal].”
       template:
-        title: "Does preparing the summary send it?"
+        title: Does preparing the summary send it?
         md: |
           No. Your browser prepares the summary. Check the recipient and text in your email app before sending. If the app fails to open, copy the summary. Email it to the address on the application page.
 
@@ -63,21 +61,20 @@ translations:
           [Prepare your application](/~page/founders)
   de-DE:
     status: published
-    title: "Häufige Fragen zur Gründung"
-    summary: "Antworten auf häufige Fragen zur ersten Vorstellung, zum Umgang mit noch fehlenden Messwerten und zum Versand der Anfrage."
+    title: Häufige Fragen zur Gründung
+    summary: Antworten auf häufige Fragen zur ersten Vorstellung, zum Umgang mit noch fehlenden Messwerten und zum Versand der Anfrage.
     texts:
       method:
-        title: "Was gehört in die erste Nachricht?"
-        md: |
-          Nennen Sie Ihr Start-up und erklären Sie, wessen Problem Sie lösen. Beschreiben Sie Ihre Fortschritte. Suchen Sie eine Beteiligung oder eine gemeinsame Entwicklung? Lassen Sie vertrauliche Angaben weg.
+        title: Was gehört in die erste Nachricht?
+        md: Prüfen Sie zunächst unsere [Investitionsschwerpunkte](/~page/investment_focus). Nennen Sie Ihr Start-up und das Problem, das Sie für wen lösen. Beschreiben Sie Tests, Fortschritte und Kapitalbedarf. Lassen Sie vertrauliche Angaben weg.
       example:
-        title: "Was schreibe ich ohne erste Verkäufe?"
+        title: Was schreibe ich ohne erste Verkäufe?
         md: |
           Berichten Sie über Gespräche oder Versuche. Ein Beispiel lautet „Wir haben vier Werkstätten befragt. Zwei haben einen ersten Entwurf ausprobiert. Bisher haben wir nichts verkauft.“
 
           Schließen Sie mit „Für [Ziel] suchen wir [Unterstützung].“
       template:
-        title: "Wird die Zusammenfassung automatisch verschickt?"
+        title: Wird die Zusammenfassung automatisch verschickt?
         md: |
           Nein. Ihr Browser erstellt die Zusammenfassung. Prüfen Sie Empfänger und Text vor dem Versand im E-Mail-Programm. Öffnet es sich nicht, kopieren Sie den Text. Schreiben Sie an die Adresse auf der Anfrageseite.
 

@@ -8,42 +8,48 @@ translations:
   de-DE:
     status: published
     title: Kontakt
-    summary: "Für allgemeine Anfragen sowie für Fragen zu Produkten, Investitionen und Kooperationen erreichen Sie {{company}} per E-Mail."
+    summary: Sie erreichen {{company}} bei Fragen zum Unternehmen, zu Investitionen oder zur Zusammenarbeit per E-Mail.
     texts:
       intro:
-        title: "Welches Anliegen haben Sie?"
-        lead: "Übermitteln Sie bei Sicherheitsmeldungen keine Passwörter oder personenbezogenen Daten."
-        md: "Nutzen Sie für vertrauliche Meldungen das [Vertrauenszentrum](/~page/trust). [Stellen Sie Ihr Start-up vor](/~page/founders) oder [fragen Sie Unternehmensunterlagen an](/~page/capital). Für gemeinsame Projekte siehe [Partnerschaften](/~page/partners)."
+        title: Welches Anliegen haben Sie?
+        lead: Übermitteln Sie bei Sicherheitsmeldungen keine Passwörter oder personenbezogenen Daten.
+        md: "[Stellen Sie Ihr Start-up vor](/~page/founders) oder [fragen Sie Unterlagen an](/~page/capital). Für Veröffentlichungsrechte besuchen Sie das [Medienzentrum](/~page/media). Nutzen Sie die jeweiligen Wege für [Kooperationen](/~page/partners) und [Sicherheitsmeldungen](/~page/trust)."
       address:
         title: Postanschrift
         rows:
-          - ["Firma", "{{company}}"]
-          - ["Anschrift", "{{address}}"]
+          - - Firma
+            - "{{company}}"
+          - - Anschrift
+            - "{{address}}"
   en-GB:
     status: published
     title: Contact
-    summary: "Contact {{company}} by email with general enquiries or questions about products, investments and partnerships."
+    summary: Email {{company}} with company, investment or partnership enquiries.
     texts:
       intro:
-        title: "What do you need help with?"
-        lead: "Leave passwords and personal data out of security reports."
-        md: "Use the [Trust centre](/~page/trust) for sensitive reports. [Introduce your venture](/~page/founders) or [request company documents](/~page/capital). For joint development, see [partnerships](/~page/partners)."
+        title: What do you need help with?
+        lead: Leave passwords and personal data out of security reports.
+        md: "[Introduce your start-up](/~page/founders) or [request company documents](/~page/capital). For publication permissions, see the [media centre](/~page/media). Use the separate channels for [partnership proposals](/~page/partners) and [security reports](/~page/trust)."
       address:
         title: Postal address
         rows:
-          - ["Company name", "{{company}}"]
-          - ["Address", "{{address}}"]
+          - - Company name
+            - "{{company}}"
+          - - Address
+            - "{{address}}"
   tr-TR:
     status: published
     title: İletişim
-    summary: "{{company}} ile genel bilgi, ürün, yatırım ve iş birliği talepleriniz için e-posta yoluyla iletişime geçebilirsiniz."
+    summary: Şirket, yatırım ve iş birliği konularında {{company}} ile e-posta yoluyla iletişime geçebilirsiniz.
     texts:
       intro:
-        title: "Hangi konuda yazıyorsunuz?"
-        lead: "Güvenlik açığı bildirirken parola veya kişisel veri göndermeyin."
-        md: "Hassas konular için [Güven merkezini](/~page/trust) kullanın. Girişiminizi [başvuru özetiyle](/~page/founders) tanıtın. Şirket belgesi için [yatırımcı ilişkilerine](/~page/capital) yazın. Birlikte geliştirme önerileri için [iş ortaklığı adımlarına](/~page/partners) bakın."
+        title: Hangi konuda yazıyorsunuz?
+        lead: Güvenlik açığı bildirirken parola veya kişisel veri göndermeyin.
+        md: "[Girişiminizi tanıtın](/~page/founders) veya [şirket belgesi isteyin](/~page/capital). Yayın izinleri için [basın ve marka](/~page/media) bölümüne bakın. [İş birliği önerilerini](/~page/partners) ve [güvenlik bildirimlerini](/~page/trust) ayrı kanallardan iletin."
       address:
         title: Posta adresi
         rows:
-          - ["Unvan", "{{company}}"]
-          - ["Adres", "{{address}}"]
+          - - Unvan
+            - "{{company}}"
+          - - Adres
+            - "{{address}}"

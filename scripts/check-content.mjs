@@ -83,7 +83,7 @@ const checkTarget = (t, where) => {
   if (m[1] === 'page' ? !pageIds.has(m[2]) : !(records[m[1]] && ids(m[1]).has(m[2]))) problems.push(`${where}: target ${t} does not exist`);
 };
 const checkLinks = (md, where) => {
-  for (const m of String(md ?? '').matchAll(/\]\((\/~[^)\s]+)\)/g)) checkTarget(m[1].replace(/#.*$/, ''), where);
+  for (const m of String(md ?? '').matchAll(/\]\((\/~[^)\s]+)\)/g)) checkTarget(m[1].replace(/#.*$/, '').replace(/^\/~page\/founders\?focus=[a-z]+$/, '/~page/founders'), where);
 };
 
 for (const [collection, list] of Object.entries(records)) {

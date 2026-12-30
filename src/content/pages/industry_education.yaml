@@ -24,7 +24,7 @@ translations:
         md: "On iki kişilik seramik kursunda iki yer açılır. İlk aday kaydını teyit eder. İkinci aday yalnızca akşam derslerine katılabildiği için koordinatör onu akşam listesine alır. Üçüncü aday gündüz grubuna katılır."
       review:
         title: "Ekibiniz için sorular"
-        md: "Sıralamayı hangi ölçüt belirliyor? Davet ne kadar geçerli? Grup değiştiğinde eğitmeni kim bilgilendiriyor?\n\n**İlgili ürün planları**\n\n[Eğitim](/~products/product-education)\n\n[Anketler](/~products/product-surveys)\n\n[Tüm sektörler](/~page/sectors)"
+        md: "Sıralamayı hangi ölçüt belirliyor? Davet ne kadar geçerli? Grup değiştiğinde eğitmeni kim bilgilendiriyor?\n\n**İlgili ürün planları**\n\n[Eğitim](/~products/product-education)\n\n[Anketler](/~products/product-surveys)\n\n[Tüm uygulama sektörleri](/~page/sectors)"
   en-GB:
     status: published
     title: "Education"
@@ -39,7 +39,7 @@ translations:
         md: "Two places open up in a pottery class of twelve. The first applicant confirms. The second can attend only in the evening, so the coordinator transfers them to that list. The third joins the daytime class."
       review:
         title: "Questions for your team"
-        md: "How do you order the waiting list? When does an offer expire? Who tells the tutor about group changes?\n\n**Related product plans**\n\n[Education](/~products/product-education)\n\n[Surveys](/~products/product-surveys)\n\n[All industries](/~page/sectors)"
+        md: "How do you order the waiting list? When does an offer expire? Who tells the tutor about group changes?\n\n**Related product plans**\n\n[Education](/~products/product-education)\n\n[Surveys](/~products/product-surveys)\n\n[All industry applications](/~page/sectors)"
   de-DE:
     status: published
     title: "Bildung"
@@ -54,4 +54,4 @@ translations:
         md: "In einem Keramikkurs mit zwölf Plätzen werden zwei Plätze frei. Die erste Person sagt zu. Die zweite hat nur abends Zeit und wechselt auf die Warteliste für den Abendkurs. Die dritte nimmt den Platz im Tageskurs an."
       review:
         title: "Fragen für Ihr Team"
-        md: "Was bestimmt die Reihenfolge? Wann verfällt ein Angebot? Wer informiert die Lehrkraft über Gruppenwechsel?\n\n**Passende Produktpläne**\n\n[Bildung](/~products/product-education)\n\n[Umfragen](/~products/product-surveys)\n\n[Alle Branchen](/~page/sectors)"
+        md: "Was bestimmt die Reihenfolge? Wann verfällt ein Angebot? Wer informiert die Lehrkraft über Gruppenwechsel?\n\n**Passende Produktpläne**\n\n[Bildung](/~products/product-education)\n\n[Umfragen](/~products/product-surveys)\n\n[Anwendungen nach Branche](/~page/sectors)"

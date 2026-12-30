@@ -1,0 +1,65 @@
+id: focus_security
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Siber güvenlik"
+    summary: "Siber güvenlik ürünlerinin hangi sistemleri koruduğunu ve denetim kapsamını inceliyoruz."
+    texts:
+      thesis:
+        title: "Korumanın sınırları nasıl ölçülüyor?"
+        lead: "Gereksiz uyarılar azalırsa ekip gerçek olaylara daha fazla zaman ayırabilir."
+        md: "Daha az uyarı, bazı olayların gözden kaçtığı anlamına da gelebilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Bağımsız denetimin tarihini, kapsadığı sürümü ve inceleme dışında kalan sistemleri belirtin."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir ekip aynı kayıtlar üzerinde iki uyarı aracını karşılaştırır. Yanlış uyarıları ve kaçırılan olayları ayrı sayar."
+        md: |
+          - [Bulut bilişim](/~page/focus_cloud)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=security)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#security)
+  en-GB:
+    status: published
+    title: "Cyber security"
+    summary: "We examine which systems a security product protects and what its audit covers."
+    texts:
+      thesis:
+        title: "How are the limits of protection measured?"
+        lead: "Fewer false alarms could leave a team more time for genuine incidents."
+        md: "A lower alert count could also mean missed incidents."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Give the independent audit date, software version and systems excluded from review."
+      example:
+        title: "Illustrative scenario"
+        lead: "A team compares two alert tools on identical records. It counts false alarms and missed incidents separately."
+        md: |
+          - [Cloud computing](/~page/focus_cloud)
+          - [Introduce your venture in this field](/~page/founders?focus=security)
+          - [Back to investment focus](/~page/investment_focus#security)
+  de-DE:
+    status: published
+    title: "Cybersicherheit"
+    summary: "Wir betrachten die geschützten Systeme und den Umfang einer unabhängigen Sicherheitsprüfung."
+    texts:
+      thesis:
+        title: "Wie lassen sich die Grenzen des Schutzes messen?"
+        lead: "Weniger Fehlalarme könnten mehr Zeit für echte Vorfälle lassen."
+        md: "Eine geringere Zahl von Meldungen könnte auch auf übersehene Vorfälle hindeuten."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Nennen Sie Prüfdatum, geprüfte Version und ausgenommene Systeme."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Team vergleicht zwei Werkzeuge anhand derselben Protokolle. Es zählt Fehlalarme und übersehene Vorfälle getrennt."
+        md: |
+          - [Cloud-Computing](/~page/focus_cloud)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=security)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#security)

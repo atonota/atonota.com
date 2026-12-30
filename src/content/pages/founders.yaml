@@ -4,64 +4,79 @@ owner: company
 translations:
   tr-TR:
     status: published
-    title: "Girişim başvurusu"
-    summary: "Yatırım ve ortak geliştirme önerilerinde ilk adım, girişiminizi ve hedefinizi tanıtan kısa bir başvurudur. Burada hazırladığınız taslağı e-posta ile siz gönderirsiniz."
+    title: Girişim başvurusu
+    summary: Teknoloji girişiminiz için yatırım arıyorsanız kısa bir tanıtım hazırlayın. Taslağı kontrol edip e-posta uygulamanızdan siz gönderirsiniz.
     texts:
       content:
-        title: "Başvuru nasıl yapılır?"
-        guides: "Kurucu rehberlerine bakın"
-        steps: "Girişiminizin adını, sorunu, ilerlemenizi ve destek talebinizi yazın. Örneğin şöyle anlatabilirsiniz. “Mağaza çalışanları iadelerde fişi bulmakta zorlanıyor. Sipariş numarasıyla arama yapan bir ekran tasarladık. Ekranı mağazada denemek için bir iş ortağı arıyoruz.” Özeti şu adrese gönderin."
-        privacy: "Taslak tarayıcınızda hazırlanır. Müşteri adlarını, kişisel verileri ve ticari sırları paylaşmayın. E-postanızı tarayıcıdan kullanıyorsanız özeti kopyalayın. Posta kutunuzda yeni bir ileti açın. Yukarıdaki adresi alıcı alanına yazın. Özeti iletiye yapıştırın ve içeriği kontrol edip gönderin."
-        fields: ["Girişiminizin adı","Kimin hangi sorununu çözüyorsunuz?","Bugüne kadar ne yaptınız?","Nasıl bir destek arıyorsunuz?"]
-        required: "Özet için tüm alanları doldurun."
-        error: "Bu alana yanıtınızı yazın."
-        build: "Özeti hazırlayın"
-        preview: "Başvuru özeti"
-        copy: "Özeti kopyalayın"
-        open: "E-posta taslağını açın"
-        copied: "Özet kopyalandı."
-        failed: "Kopyalanamadı. Özeti seçip elle kopyalayın."
-        edit: "Yanıtları düzenleyin"
-        check: "Henüz göndermediniz. E-posta uygulamanızda alıcıyı ve metni kontrol edip gönderin. Uygulama açılmazsa özeti kopyalayıp e-postanıza yapıştırın."
+        title: Başvuru nasıl yapılır?
+        guides: Kurucu rehberlerine bakın
+        steps: Sorunu, teknik kanıtı, ilerlemenizi ve sermaye ihtiyacınızı anlatın. Örneğin bir sensörü laboratuvarda denediyseniz ölçüm sonucunu yazın. Saha denemesi için gereken bütçeyi ayrıca belirtin. Başvurunuzu şu adrese gönderin.
+        privacy: Taslak tarayıcınızda hazırlanır. Müşteri adlarını, kişisel verileri ve ticari sırları paylaşmayın. E-postanızı tarayıcıdan kullanıyorsanız özeti kopyalayın. Posta kutunuzda yeni bir ileti açın. Yukarıdaki adresi alıcı alanına yazın. Özeti iletiye yapıştırın ve içeriği kontrol edip gönderin.
+        fields:
+          - Girişiminizin adı
+          - Kimin hangi sorununu çözüyorsunuz?
+          - Teknolojinizi hangi test veya gözlem destekliyor?
+          - Bugüne kadar ne yaptınız?
+          - Ne kadar sermayeye, hangi adım için ihtiyacınız var?
+        required: Tüm alanları doldurun. Henüz ölçüm yapmadıysanız nasıl deneyeceğinizi yazın.
+        error: Bu alana yanıtınızı yazın.
+        build: Özeti hazırlayın
+        preview: Başvuru özeti
+        copy: Özeti kopyalayın
+        open: E-posta taslağını açın
+        copied: Özet kopyalandı.
+        failed: Kopyalanamadı. Özeti seçip elle kopyalayın.
+        edit: Yanıtları düzenleyin
+        check: Henüz göndermediniz. E-posta uygulamanızda alıcıyı ve metni kontrol edip gönderin. Uygulama açılmazsa özeti kopyalayıp e-postanıza yapıştırın.
   en-GB:
     status: published
-    title: "Founder applications"
-    summary: "A short account of your venture and its goals starts the conversation about investment or joint development. You send the draft by email yourself."
+    title: Founder applications
+    summary: If you are seeking investment for a technology start-up, prepare a short introduction. Review the draft and send it from your email app.
     texts:
       content:
-        title: "How to apply"
-        guides: "See founder guides"
-        steps: "Include your venture name, the problem, your progress and the support you seek. For example, “Shop staff struggle to find receipts for returns. We designed a screen that looks up receipts by order number. We need a partner to test it in a shop.” Email the summary to this address."
-        privacy: "Your browser prepares the draft. Leave out client names, personal data and trade secrets. If you use webmail, copy the summary. Compose a new message in your inbox. Enter the address above as the recipient. Paste the summary, review it and send the message."
-        fields: ["Venture name","Whose problem are you solving and how?","What progress have you made?","What support are you looking for?"]
-        required: "Complete all fields to prepare the summary."
-        error: "Enter your answer here."
-        build: "Prepare summary"
-        preview: "Application summary"
-        copy: "Copy summary"
-        open: "Open email draft"
-        copied: "Summary copied."
-        failed: "Copy failed. Select the summary and copy it manually."
-        edit: "Edit answers"
-        check: "Nothing has been sent yet. Check the recipient and text in your email app before sending. If the app does not open, copy the summary into an email."
+        title: How to apply
+        guides: See founder guides
+        steps: Outline the problem, technical evidence, progress and funding needs. For example, if you tested a sensor in the lab, include the result. List the budget for a field trial separately. Send your application to this address.
+        privacy: Your browser prepares the draft. Leave out client names, personal data and trade secrets. If you use webmail, copy the summary. Compose a new message in your inbox. Enter the address above as the recipient. Paste the summary, review it and send the message.
+        fields:
+          - Start-up name
+          - Whose problem are you solving?
+          - What test or observation supports your technology?
+          - What progress have you made?
+          - How much capital do you need and for what purpose?
+        required: Complete every field. If you have no measurements yet, describe your planned test.
+        error: Enter your answer here.
+        build: Prepare summary
+        preview: Application summary
+        copy: Copy summary
+        open: Open email draft
+        copied: Summary copied.
+        failed: Copy failed. Select the summary and copy it manually.
+        edit: Edit answers
+        check: Nothing has been sent yet. Check the recipient and text in your email app before sending. If the app does not open, copy the summary into an email.
   de-DE:
     status: published
-    title: "Anfrage für Start-ups"
-    summary: "Eine kurze Vorstellung Ihres Vorhabens eröffnet das Gespräch über Kapital oder gemeinsame Entwicklung. Den Entwurf versenden Sie selbst per E-Mail."
+    title: Anfrage für Start-ups
+    summary: Sie suchen Kapital für Ihr Technologie-Start-up? Stellen Sie Ihr Vorhaben kurz vor. Prüfen und versenden Sie den Entwurf in Ihrem E-Mail-Programm.
     texts:
       content:
-        title: "So stellen Sie Ihre Anfrage"
-        guides: "Gründungsleitfäden ansehen"
-        steps: "Nennen Sie Ihr Start-up, das Problem, Ihre Fortschritte und die gewünschte Unterstützung. Ein Beispiel für Ihre Anfrage wäre „Bei Rückgaben finden Mitarbeitende den Kassenbon nur schwer. Wir haben eine Suche nach Bestellnummer entworfen. Für einen Test im Geschäft suchen wir einen Partner.“ Senden Sie die Zusammenfassung an diese Adresse."
-        privacy: "Der Entwurf entsteht im Browser. Lassen Sie Kundennamen, personenbezogene Daten und Geschäftsgeheimnisse weg. Nutzen Sie Webmail, kopieren Sie die Zusammenfassung. Öffnen Sie in Ihrem Postfach eine neue Nachricht. Tragen Sie die obige Adresse als Empfänger ein. Fügen Sie den Text ein, prüfen und versenden Sie ihn."
-        fields: ["Name Ihres Start-ups","Welches Problem lösen Sie für wen?","Was haben Sie bisher erreicht?","Welche Unterstützung suchen Sie?"]
-        required: "Füllen Sie alle Felder für die Zusammenfassung aus."
-        error: "Tragen Sie hier Ihre Antwort ein."
-        build: "Zusammenfassung erstellen"
-        preview: "Ihre Zusammenfassung"
-        copy: "Text kopieren"
-        open: "E-Mail-Entwurf öffnen"
-        copied: "Text kopiert."
-        failed: "Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text von Hand."
-        edit: "Antworten bearbeiten"
-        check: "Es wurde noch nichts gesendet. Prüfen Sie Empfänger und Text vor dem Versand. Öffnet sich das E-Mail-Programm nicht, kopieren Sie den Text in eine E-Mail."
+        title: So stellen Sie Ihre Anfrage
+        guides: Gründungsleitfäden ansehen
+        steps: Beschreiben Sie das Problem, technische Nachweise, Fortschritte und Ihren Kapitalbedarf. Haben Sie etwa einen Sensor im Labor getestet, nennen Sie das Messergebnis. Geben Sie das Budget für den Feldversuch separat an. Senden Sie Ihre Anfrage an diese Adresse.
+        privacy: Der Entwurf entsteht im Browser. Lassen Sie Kundennamen, personenbezogene Daten und Geschäftsgeheimnisse weg. Nutzen Sie Webmail, kopieren Sie die Zusammenfassung. Öffnen Sie in Ihrem Postfach eine neue Nachricht. Tragen Sie die obige Adresse als Empfänger ein. Fügen Sie den Text ein, prüfen und versenden Sie ihn.
+        fields:
+          - Name Ihres Start-ups
+          - Welches Problem lösen Sie für wen?
+          - Welcher Test oder welche Beobachtung stützt Ihren Ansatz?
+          - Was haben Sie bisher erreicht?
+          - Wie viel Kapital benötigen Sie und wofür?
+        required: Füllen Sie alle Felder aus. Falls Messwerte fehlen, beschreiben Sie den geplanten Test.
+        error: Tragen Sie hier Ihre Antwort ein.
+        build: Zusammenfassung erstellen
+        preview: Ihre Zusammenfassung
+        copy: Text kopieren
+        open: E-Mail-Entwurf öffnen
+        copied: Text kopiert.
+        failed: Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text von Hand.
+        edit: Antworten bearbeiten
+        check: Es wurde noch nichts gesendet. Prüfen Sie Empfänger und Text vor dem Versand. Öffnet sich das E-Mail-Programm nicht, kopieren Sie den Text in eine E-Mail.

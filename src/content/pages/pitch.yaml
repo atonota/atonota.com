@@ -13,21 +13,21 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Yatırım sunumu hazırlama"
-    summary: "Bir yatırım sunumunun temelinde üç soru yer alır. Müşteri hangi sorunla karşılaşıyor? Ürün neyi değiştiriyor? Yatırım hangi hedefe hizmet edecek?"
+    title: Yatırım sunumu hazırlama
+    summary: Bir yatırım sunumunun temelinde üç soru yer alır. Müşteri hangi sorunla karşılaşıyor? Ürün neyi değiştiriyor? Yatırım hangi hedefe hizmet edecek?
     texts:
       method:
-        title: "Sunumu üç bölüme ayırın"
+        title: Sunumu üç bölüme ayırın
         md: |
           Önce müşteriyi ve bugün kullandığı yöntemi anlatın. Ardından ürününüzle aynı işi gösterin. Son bölümde ekibinizin deneyimini ve bir sonraki hedefini açıklayın.
       example:
-        title: "Örnek sunum"
-        md: |
-          “Servis ekipleri randevuları telefonla teyit ediyor. Aracımız müşteriye saat seçme bağlantısı gönderiyor. Denemede 30 müşteriden 18’i saat seçti. Şimdi iki yeni servisle çalışmak istiyoruz.”
+        title: Örnek sunum
+        md: |-
+          Kurgusal örnek. “Servis ekipleri randevuları telefonla teyit ediyor. Aracımız müşteriye saat seçme bağlantısı gönderiyor. Denemede 30 müşteriden 18’i saat seçti. Yatırımı iki yeni serviste deneme yapmak için kullanmak istiyoruz.”
 
-          Bu örnekte kaç telefon görüşmesinin önlendiği henüz bilinmiyor. Bunu ölçmek için arama kayıtlarını karşılaştırın.
+          Tahmin. Telefon görüşmeleri azalabilir. Bunu sınamak için deneme öncesi ve sonrası arama sayılarını karşılaştırın.
       template:
-        title: "Kısa sunum taslağı"
+        title: Kısa sunum taslağı
         md: |
           [Müşteri] bugün [işi] böyle yapıyor. [Ürün] ile [adım] değişiyor. [Dönem] içinde [sonucu] ölçtük. Ekibimiz [deneyime] sahip. [Hedef] için [destek] arıyoruz.
 
@@ -36,21 +36,21 @@ translations:
           [Girişim başvurusunu hazırlayın](/~page/founders)
   en-GB:
     status: published
-    title: "Preparing an investor pitch"
-    summary: "An investment presentation addresses three questions. What problem does the customer face? What changes with the product? What would the investment fund?"
+    title: Preparing an investor pitch
+    summary: An investment presentation addresses three questions. What problem does the customer face? What changes with the product? What would the investment fund?
     texts:
       method:
-        title: "Use three sections"
+        title: Use three sections
         md: |
           Describe the customer and their current approach. Show the same task with your product. Close with the team’s experience and next goal.
       example:
-        title: "Sample pitch"
-        md: |
-          “Service teams confirm appointments by phone. Our tool sends a link to choose a time. In a trial, 18 of 30 customers chose a slot. We want to work with two more service teams.”
+        title: Sample pitch
+        md: |-
+          Fictional example. “Service teams confirm appointments by phone. Our tool sends a booking link. In a trial, 18 out of 30 customers picked a time. We seek capital to run trials at two more sites.”
 
-          The number of calls avoided is still unknown. Compare call logs to measure it.
+          Forecast. Call volume may fall. Compare call counts before and after the trial to test this.
       template:
-        title: "Short pitch outline"
+        title: Short pitch outline
         md: |
           [Customer] currently handles [task] this way. [Product] changes [step]. We measured [result] during [period]. Our team has experience in [field]. We seek [support] to reach [goal].
 
@@ -59,21 +59,21 @@ translations:
           [Prepare your application](/~page/founders)
   de-DE:
     status: published
-    title: "Präsentation für Investoren"
-    summary: "Drei Fragen prägen eine Investorenpräsentation. Welches Problem hat die Kundschaft? Was ändert das Produkt? Welches Ziel ermöglicht die Investition?"
+    title: Präsentation für Investoren
+    summary: Drei Fragen prägen eine Investorenpräsentation. Welches Problem hat die Kundschaft? Was ändert das Produkt? Welches Ziel ermöglicht die Investition?
     texts:
       method:
-        title: "Drei Abschnitte vorbereiten"
+        title: Drei Abschnitte vorbereiten
         md: |
           Beschreiben Sie die Kundengruppe und den heutigen Ablauf. Zeigen Sie dieselbe Aufgabe mit Ihrem Produkt. Erläutern Sie die Erfahrung des Teams und das nächste Ziel.
       example:
-        title: "Beispiel für einen Einstieg"
-        md: |
-          „Serviceteams bestätigen Termine telefonisch. Unser Werkzeug verschickt einen Link zur Terminwahl. Im Versuch wählten 18 von 30 Kunden einen Termin. Wir suchen zwei weitere Serviceteams.“
+        title: Beispiel für einen Einstieg
+        md: |-
+          Fiktives Beispiel. „Serviceteams bestätigen Termine telefonisch. Unser Werkzeug verschickt einen Buchungslink. Im Versuch wählten 18 von 30 Kunden einen Termin. Mit dem Kapital wollen wir zwei weitere Standorte testen.“
 
-          Wie viele Anrufe entfielen, ist noch offen. Vergleichen Sie dazu die Anruflisten.
+          Prognose. Die Zahl der Anrufe könnte sinken. Vergleichen Sie dazu die Anrufzahlen vor und nach dem Versuch.
       template:
-        title: "Kurzvorlage"
+        title: Kurzvorlage
         md: |
           [Kundengruppe] erledigt [Aufgabe] bisher so. [Produkt] verändert [Schritt]. Im Zeitraum [Zeitraum] haben wir [Ergebnis] gemessen. Unser Team kennt sich mit [Gebiet] aus. Für [Ziel] suchen wir [Unterstützung].
 

@@ -10,7 +10,7 @@ translations:
     status: published
     title: idp pass
     slug: idp-pass
-    summary: "Wir entwickeln {{idpass}} für die Anmeldung bei mehreren Anwendungen mit einem Konto. Jede Anwendung legt ihre eigenen Zugriffsregeln fest."
+    summary: "Mit {{idpass}} soll ein Konto für die Anmeldung bei mehreren Anwendungen genügen. Jede Anwendung legt ihre eigenen Zugriffsregeln fest."
     tagline: "Ein Konto für mehrere Anwendungen"
     sector: "Anmeldung und Identität"
     body: |
@@ -33,13 +33,13 @@ translations:
     status: published
     title: idp pass
     slug: idp-pass
-    summary: "We are developing {{idpass}} so people can sign in to several applications with one account. Each application sets its own rules for access."
+    summary: "With {{idpass}}, people would use one account to sign in to several applications. Each application sets its own rules for access."
     tagline: "One account across applications"
     sector: "Sign-in and identity"
     body: |
       ## How sign-in would work
 
-      We are developing {{idpass}} so employees can use one account across applications. In this design, each application receives confirmation of identity via the OpenID Connect standard.
+      Employees would sign in with their {{idpass}} account. In this design, each application receives confirmation of identity via the OpenID Connect standard.
 
       ## Can everyone who signs in invite members?
 
@@ -56,13 +56,13 @@ translations:
     status: published
     title: idp pass
     slug: idp-pass
-    summary: "{{idpass}} ile birden fazla uygulamada tek hesapla oturum açmayı hedefliyoruz. Hangi işlemlere izin verileceğini her uygulama kendi kurallarına göre belirler."
+    summary: "{{idpass}} ile birden fazla uygulamada tek hesapla oturum açılması hedefleniyor. Hangi işlemlere izin verileceğini her uygulama kendi kurallarına göre belirler."
     tagline: "Birden çok uygulama için tek hesap"
     sector: "Giriş ve kimlik"
     body: |
       ## Oturum açma nasıl işleyecek?
 
-      Bir çalışanın farklı uygulamalarda aynı hesapla oturum açabilmesi için {{idpass}} üzerinde çalışıyoruz. Tasarımımızda uygulamalar, kimlik doğrulama sonucunu OpenID Connect standardı üzerinden alır.
+      Bu örnekte çalışan farklı uygulamalarda aynı {{idpass}} hesabıyla oturum açar. Uygulamalar kimlik doğrulama sonucunu OpenID Connect standardı üzerinden alır.
 
       ## Oturum açan herkes üye davet edebilir mi?
 

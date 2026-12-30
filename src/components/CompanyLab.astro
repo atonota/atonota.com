@@ -14,7 +14,7 @@ const copy = t('Kopyala','Copy','Kopieren');
 const reset = t('Başa dön','Start over','Neu beginnen');
 const brand = path==='basin-ve-marka';
 const cookies = path==='yasal/cerezler';
-const search = ['portfoy','site-haritasi','urun-durumu'].includes(path);
+const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
 ---
 {(data || brand || cookies || search) &&
 <section class="section section-tight company" data-company-lab={path}

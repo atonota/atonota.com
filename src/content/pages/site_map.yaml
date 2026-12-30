@@ -5,40 +5,40 @@ translations:
   de-DE:
     status: published
     title: Sitemap
-    summary: "Die Themenübersicht von {{holding}} führt zu Unternehmensinformationen, Forschung, Investitionen, Produktplänen, Branchenbeispielen und Leitfäden."
+    summary: Die Themenübersicht von {{holding}} führt zu Unternehmensinformationen, Forschung, Investitionen, Produktplänen, Branchenbeispielen und Leitfäden.
     texts:
       group-holding:
-        title: "Unternehmen"
-        text: "Unternehmensprofil, Gruppenstruktur, Unternehmensführung und Karriere."
+        title: Unternehmen
+        text: Unternehmensprofil, Gruppenstruktur, Unternehmensführung und Karriere.
       group-portfolio:
-        title: "Produkte und Technologie"
-        text: "Produktstatus, Branchenbeispiele, Forschung und Sicherheit."
+        title: Technologie
+        text: Produktstatus, Branchenbeispiele, Forschung und Sicherheit.
       group-investors:
-        title: Investitionen und Partnerschaften
-        text: "Gründungsleitfäden, Anfragen, Partnerschaften und Informationen für Investoren."
+        title: Investitionen und Gründungsteams
+        text: Investitionsschwerpunkte, Portfolio, Investorenprofil, Anfragen und Leitfäden für Gründungsteams.
       group-press:
-        title: "Presse und Kontakt"
-        text: "Markendateien, Neuigkeiten und Kontaktadressen."
+        title: Publikationen und Kontakt
+        text: Markendateien, Neuigkeiten und Kontaktadressen.
       group-legal:
         title: Rechtliches
         text: Impressum, Datenschutz, Cookies, Nutzungsbedingungen und unsere Erklärung zur Barrierefreiheit.
   en-GB:
     status: published
     title: Sitemap
-    summary: "Explore {{holding}} by subject, from the group and our research and investment approach to product plans, industry examples and guides for founders."
+    summary: Explore {{holding}} by subject, from the group and our research and investment approach to product plans, industry examples and guides for founders.
     texts:
       group-holding:
-        title: "Company"
-        text: "Company profile, group structure, governance and careers."
+        title: Company
+        text: Company profile, group structure, governance and careers.
       group-portfolio:
-        title: "Products and technology"
-        text: "Product status, industry examples, research and security."
+        title: Technology
+        text: Product status, industry examples, research and security.
       group-investors:
-        title: Investment and partnerships
-        text: "Founder guides, applications, partnerships and investor information."
+        title: Investment and founders
+        text: Investment focus, portfolio, investor information, applications and founder guides.
       group-press:
-        title: "Press and contact"
-        text: "Brand assets, updates and contact details."
+        title: Publications and contact
+        text: Brand assets, updates and contact details.
       group-legal:
         title: Legal
         text: Legal notice, privacy, cookies, terms of use and our accessibility statement.
@@ -48,17 +48,17 @@ translations:
     summary: "{{holding}} hakkında kurumsal bilgiler, araştırma ve yatırım yaklaşımımız, ürün planları, sektör örnekleri ve kurucu rehberleri konu başlıklarına göre sıralanır."
     texts:
       group-holding:
-        title: "Kurumsal"
-        text: "Şirket, grup yapısı, yönetim ve kariyer."
+        title: Kurumsal
+        text: Şirket, grup yapısı, yönetim ve kariyer.
       group-portfolio:
-        title: "Ürünler ve teknoloji"
-        text: "Ürünlerin durumu, sektör örnekleri, araştırma ve güvenlik."
+        title: Teknoloji
+        text: Ürünlerin durumu, sektör örnekleri, araştırma ve güvenlik.
       group-investors:
-        title: Yatırım ve iş ortaklığı
-        text: "Kurucu rehberleri, girişim başvurusu, iş ortaklığı ve yatırımcı bilgileri."
+        title: Yatırım ve kurucular
+        text: Yatırım alanları, portföy, yatırımcı profili, girişim başvurusu ve kurucu rehberleri.
       group-press:
-        title: "Basın ve iletişim"
-        text: "Marka dosyaları, gelişmeler ve iletişim adresleri."
+        title: Yayınlar ve iletişim
+        text: Marka dosyaları, gelişmeler ve iletişim adresleri.
       group-legal:
         title: Yasal bilgiler
         text: Künye, gizlilik, çerezler, kullanım koşulları ve erişilebilirlik beyanımız.

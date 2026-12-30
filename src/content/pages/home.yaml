@@ -5,289 +5,97 @@ image: glass-facade
 sections:
   - id: hero
     type: hero
-    primary: "/~page/portfolio"
-    secondary: "/~page/approach"
-  - { id: directory, type: statement, variant: product-index }
-  - id: intro
-    type: paths
-    items:
-      - { id: products, target: "/~page/portfolio" }
-      - { id: research, target: "/~page/research" }
-      - { id: investment, target: "/~page/approach" }
-  - { id: portfolio, type: portfolio, band: true }
-  - { id: modules, type: statement }
-  - id: open
-    type: cards
-    items:
-      - { id: lab, target: "/~page/research", icon: compass }
-      - { id: source, target: "/~page/open_source", icon: github }
-  - { id: founders, type: statement, band: true }
-  - id: corporate
-    type: cards
-    items:
-      - { id: developments, target: "/~page/developments", icon: layers }
-      - { id: media, target: "/~page/media", icon: compass }
-      - { id: work, target: "/~page/work", icon: growth }
-  - { id: cta, type: cta, target: contact, intent: general, photo: resp-climate, align: center }
+    primary: /~page/investment_focus
+    secondary: /~page/founders
+  - id: approach
+    type: statement
+  - id: founders
+    type: statement
+  - id: cta
+    type: cta
+    target: contact
+    intent: general
+    photo: resp-climate
+    align: center
 translations:
   de-DE:
     status: published
-    title: "Wir entwickeln Unternehmenssoftware und investieren in unabhängige Start-ups."
-    summary: "{{holding}} verbindet in Istanbul Technologieforschung mit Investitionen in Start-ups. Mit {{corecore}} entwickeln wir eine gemeinsame Grundlage für unsere Unternehmenssoftware."
+    title: Wir investieren in Technologie-Start-ups.
+    summary: Die Zukunft eines Prozessors entscheidet sich weit über das Labor hinaus. Was ein Entwurf leisten kann, hängt von der Präzision der Fertigung, der Kapazität des Rechenzentrums und der verfügbaren Netzleistung ab.
     texts:
       hero:
-        primary: "Produkte ansehen"
-        secondary: "Investitionsansatz"
-        about: "Über {{holding}}"
-      holding:
-        label: "Die {{holding}} Gruppe"
-        title: "Von der Forschung zur Produktentwicklung"
-        lead: "Ein zugesagter Liefertermin beeinflusst die Lagerplanung und die Fertigung. Bevor wir Software entwerfen, untersuchen wir, wer diese Entscheidungen trifft und welche Informationen dafür nötig sind."
-        group: Gruppenstruktur
-        ecosystem: Unser Ökosystem
-        sectors: Branchen
-        capital: "Informationen für Investoren"
-        caption: Bereiche unserer Produktvision
-      directory:
-        status: Entwicklungsstand der Produkte
-        cases: Anwendungsbeispiele
-        title: "Eine gemeinsame Basis mit {{corecore}}"
-        groups: Themen
-        areas: Arbeitsbereiche
-        lead: "Wir entwickeln {{corecore}}, {{idpass}} und HRMS TR. CRM für Kundenbeziehungen und Webshop für den Onlinehandel sind in Planung."
-      intro:
-        title: Unsere Arbeitsfelder
-      products:
-        title: Software für Unternehmen
-        text: Wir entwickeln eine gemeinsame Anmeldung und eine Plattform für Anwendungen im Internet.
-        cta: Produkte ansehen
-      research:
-        title: Forschung und Entwicklung
-        text: Wir untersuchen, wie sich Daten verschiedener Unternehmen in einer Anwendung trennen lassen.
-        cta: Forschung kennenlernen
-      investment:
-        title: Investitionen in Start-ups
-        text: "Wir prüfen, wie die Gründer das Kapital für die Entwicklung ihrer Produkte einsetzen wollen."
-        cta: Investmentansatz ansehen
-      portfolio:
-        title: "Identität und Berechtigungen"
-        text: "Wir entwickeln {{idpass}} für die Identitätsprüfung bei der Anmeldung. Mit {{corecore}} soll jedes Unternehmen selbst festlegen können, welche Aktionen eine Person ausführen darf."
-        screen: "{{corecore}} auf Englisch mit Beispieldaten"
-      modules:
-        title: "Module auf Basis von {{corecore}}"
-        lead: "Wir entwickeln HRMS TR für die Personalverwaltung. Den Anfang machen Urlaubsanträge."
-        md: |
-          - **CRM** ist für die Verwaltung von Kunden und Verkaufschancen geplant.
-          - **Webshop** ist für den Produktkatalog, den Warenkorb und Bestellungen geplant.
+        primary: Investitionsschwerpunkte
+        secondary: Ihr Start-up vorstellen
+        about: Über {{holding}}
+      approach:
+        title: Unser Investitionsansatz
+        md: |-
+          Unter welchen Bedingungen verändert eine Erfindung den Arbeitsalltag der Kunden? Die Antwort des Gründungsteams zeigt uns, wo Kapital etwas bewirken könnte.
 
-          [Alle Produkte und Module ansehen](/~page/portfolio)
-      open:
-        title: Einblick in unsere Entwicklung
-      lab:
-        title: Wie bleibt der Zugriff begrenzt?
-        text: Eine Person kann in mehreren Unternehmen arbeiten. Wie lassen sich ihre Rechte je Unternehmen getrennt verwalten?
-        cta: Unsere Forschungsfragen
-      source:
-        title: Offener Quellcode
-        text: "Der Code von {{corecore}} und {{idpass}} ist öffentlich. Lesen Sie den Code und die Lizenzbedingungen auf GitHub."
-        cta: Zu den Projekten und Lizenzen
+          [Unseren Investitionsansatz lesen](/~page/approach)
+
+          [Veröffentlichte Beteiligungen ansehen](/~page/portfolio)
       founders:
-        title: "Kapital für unabhängige Start-ups"
-        md: |
-          Wir besprechen mit den Gründern, was sie von ihren Kunden gelernt haben und wie das ihr Produkt geprägt hat. So können wir einschätzen, welchen nächsten Schritt unser Kapital ermöglichen könnte.
+        title: Für Gründungsteams
+        md: |-
+          Wie haben Sie Ihre Technologie getestet? Beschreiben Sie, welchen Schritt eine Investition ermöglichen würde.
 
           [Anfrage vorbereiten](/~page/founders)
-
-          [Technische Partnerschaften](/~page/partners)
-      corporate:
-        title: "Einblicke in die {{holding}} Gruppe"
-      developments:
-        title: Aktuelle Entwicklungen
-        text: "Aktuelles aus Forschung und Produktentwicklung."
-        cta: Entwicklungen ansehen
-      media:
-        title: Presse
-        text: "Unser Unternehmensprofil und das Gruppenlogo zum Herunterladen."
-        cta: Zum Pressebereich
-      work:
-        title: Karriere
-        text: "Unsere Arbeitsweise und die Kontaktdaten unseres Teams."
-        cta: Arbeiten bei uns
       cta:
-        title: Sprechen wir über Ihr Vorhaben
-        text: Schreiben Sie uns zu einem Produkt, einer Partnerschaft oder Ihrem Start-up.
+        title: Fragen zu unseren Investitionen?
+        text: Nennen Sie uns Ihr Interessengebiet und Ihre Frage.
         button: Kontakt aufnehmen
   en-GB:
     status: published
-    title: "We develop enterprise software and invest in independent start-ups."
-    summary: "Based in Istanbul, {{holding}} brings together technology research and venture investment. We are developing {{corecore}} as a common foundation for our enterprise software."
+    title: We invest in technology start-ups.
+    summary: A processor’s future takes shape far beyond the lab. What a design can achieve depends on the precision of the factory, the capacity of the data centre and the power available from the grid.
     texts:
       hero:
-        primary: "Explore products"
-        secondary: "Investment approach"
-        about: "About {{holding}}"
-      holding:
-        label: "The {{holding}} group"
-        title: "From research to product development"
-        lead: "A delivery date agreed with a customer shapes decisions about stock and production. Our software design starts with a study of who makes those decisions and what information they need."
-        group: Group structure
-        ecosystem: Our ecosystem
-        sectors: Sectors
-        capital: "Investor information"
-        caption: areas in our product vision
-      directory:
-        status: Product development status
-        cases: Use cases
-        title: "One shared foundation with {{corecore}}"
-        groups: categories
-        areas: areas of work
-        lead: "We are developing {{corecore}}, {{idpass}} and HRMS TR. CRM for customer relations and Webshop for online sales are at the planning stage."
-      intro:
-        title: What we do
-      products:
-        title: Business software
-        text: We build a shared sign-in service and a platform for applications that run online.
-        cta: Explore our products
-      research:
-        title: Research and development
-        text: We study how to keep each company’s data separate in a shared application.
-        cta: Explore our research
-      investment:
-        title: Startup investment
-        text: "We look at how founders plan to use the capital they need to develop their products."
-        cta: Our investment approach
-      portfolio:
-        title: "Identity and permissions"
-        text: "We are developing {{idpass}} to verify the identity of the person signing in. With {{corecore}}, we aim to let each company decide what that person may do."
-        screen: "{{corecore}} dashboard with sample data"
-      modules:
-        title: "Modules for {{corecore}}"
-        lead: "We’re developing HRMS TR for human resources teams, starting with leave requests."
-        md: |
-          - **CRM** is planned for managing customers and sales opportunities.
-          - **Webshop** is planned for managing the product catalogue, shopping basket and orders.
+        primary: Investment focus
+        secondary: Introduce your start-up
+        about: About {{holding}}
+      approach:
+        title: Our investment approach
+        md: |-
+          Under what conditions does an invention change how a customer works? A founder’s answer helps us understand where capital could make a difference.
 
-          [See all products and modules](/~page/portfolio)
-      open:
-        title: Inside our engineering work
-      lab:
-        title: Who can access what?
-        text: One person may work for several companies. How can each company manage that person’s permissions independently?
-        cta: Explore our research questions
-      source:
-        title: Open source
-        text: "We publish the source code of {{corecore}} and {{idpass}} on GitHub. You can inspect the code and licence terms there."
-        cta: See projects and licences
+          [Read our investment approach](/~page/approach)
+
+          [View disclosed investments](/~page/portfolio)
       founders:
-        title: "Capital for independent start-ups"
-        md: |
-          We discuss what founders have learnt from their customers and how that has shaped the product. This helps us assess what the team could achieve next with our investment.
+        title: For founders
+        md: |-
+          How have you tested your technology? Tell us what investment would allow you to do next.
 
-          [Prepare your application](/~page/founders)
-
-          [Technical partnerships](/~page/partners)
-      corporate:
-        title: "Inside the {{holding}} group"
-      developments:
-        title: Group updates
-        text: "The latest news from our research and product teams."
-        cta: Explore updates
-      media:
-        title: Press
-        text: "Our company profile and group logo for download."
-        cta: Visit the press office
-      work:
-        title: Careers
-        text: "How our team works and how to get in touch."
-        cta: Working with us
+          [Draft your application](/~page/founders)
       cta:
-        title: Tell us about your plans
-        text: Get in touch about a product, a partnership or your startup.
+        title: Questions about our investments?
+        text: Tell us which area interests you and what you would like to know.
         button: Contact us
   tr-TR:
     status: published
-    title: "Kurumsal yazılım geliştiriyor, bağımsız girişimlere yatırım yapıyoruz."
-    summary: "İstanbul merkezli {{holding}}, teknoloji araştırmalarını ve girişim yatırımlarını aynı çatı altında buluşturuyor. Kurumsal yazılımlarımızın ortak altyapısı olarak {{corecore}} üzerinde çalışıyoruz."
+    title: Teknoloji girişimlerine yatırım yapıyoruz.
+    summary: Bir işlemcinin geleceği laboratuvarın çok ötesinde biçimlenir. Fabrikanın üretim hassasiyeti, veri merkezinin kapasitesi ve şebekenin sağlayabildiği elektrik, aynı tasarımın neleri mümkün kılacağını belirler.
     texts:
       hero:
-        primary: "Ürünleri inceleyin"
-        secondary: "Yatırım yaklaşımımız"
+        primary: Yatırım alanlarımız
+        secondary: Girişiminizi tanıtın
         about: "{{holding}} hakkında"
-      holding:
-        label: "{{holding}} Grubu"
-        title: "Araştırmadan ürün geliştirmeye"
-        lead: "Satış ekibinin müşteriye verdiği teslim sözü, depodaki stoktan üretim takvimine kadar birçok kararı etkiler. Yazılım tasarımına, bu kararları kimin hangi bilgiye dayanarak verdiğini araştırarak başlıyoruz."
-        group: Grup yapısı
-        ecosystem: Ekosistemimiz
-        sectors: Sektörler
-        capital: "Yatırımcılar için"
-        caption: çalışma alanını kapsayan ürün vizyonumuz
-      directory:
-        status: Ürünlerin geliştirme durumu
-        cases: Kullanım örnekleri
-        title: "{{corecore}} ile ortak bir altyapı"
-        groups: ana başlık
-        areas: çalışma alanı
-        lead: "{{corecore}}, {{idpass}} ve HRMS TR üzerinde çalışıyoruz. Müşteri ilişkileri için CRM, çevrim içi satış için Webshop planlama aşamasında."
-      intro:
-        title: Faaliyetlerimiz
-      products:
-        title: Kurumsal yazılım
-        text: İnternet üzerinden çalışan uygulamalar için ortak giriş hizmeti ve yazılım altyapısı geliştiriyoruz.
-        cta: Ürünleri inceleyin
-      research:
-        title: Araştırma ve geliştirme
-        text: Aynı uygulamayı kullanan şirketlerin verilerini nasıl ayrı tutabileceğimizi araştırıyoruz.
-        cta: Ar-Ge çalışmalarını inceleyin
-      investment:
-        title: Girişim yatırımları
-        text: "Kurucuların ürünlerini geliştirmek için ihtiyaç duydukları sermayeyi nasıl kullanacaklarını değerlendiriyoruz."
-        cta: Yatırım yaklaşımımız
-      portfolio:
-        title: "Kimlik doğrulama ve işlem yetkisi"
-        text: "Kullanıcının kimliğini doğrulamak için {{idpass}} üzerinde çalışıyoruz. {{corecore}} ile her şirketin bu kullanıcıya hangi işlemler için yetki vereceğini belirleyebilmesini amaçlıyoruz."
-        screen: "Örnek verilerle {{corecore}} yönetim paneli"
-      modules:
-        title: "{{corecore}} modülleri"
-        lead: "İnsan kaynakları için HRMS TR’yi geliştiriyoruz. İlk adımda izin taleplerine odaklanıyoruz."
-        md: |
-          - **CRM**, müşterileri ve satış fırsatlarını takip etmek için planlandı.
-          - **Webshop**, ürün kataloğunu, alışveriş sepetini ve siparişleri yönetmek için planlandı.
+      approach:
+        title: Yatırım yaklaşımımız
+        md: |-
+          Bir buluş hangi koşullarda müşterinin işini değiştirir? Kurucuların bu soruya verdikleri yanıt, sermayenin nerede etkili olabileceğini anlamamıza yardımcı olur.
 
-          [Tüm ürün ve modülleri inceleyin](/~page/portfolio)
-      open:
-        title: Yazılımı nasıl geliştiriyoruz?
-      lab:
-        title: Kim hangi verilere erişebilir?
-        text: Bir kişi birden fazla şirkette çalışabilir. Her şirketteki yetkilerini birbirinden bağımsız nasıl yönetebiliriz?
-        cta: Araştırma konularını inceleyin
-      source:
-        title: Açık kaynak
-        text: "{{corecore}} ve {{idpass}} ürünlerinin kaynak kodunu GitHub’da yayımlıyoruz. Kodu ve lisans koşullarını inceleyebilirsiniz."
-        cta: Projeleri ve lisansları görün
+          [Yatırım yaklaşımımızı okuyun](/~page/approach)
+
+          [Açıklanan yatırımlara bakın](/~page/portfolio)
       founders:
-        title: "Bağımsız girişimlere sermaye"
-        md: |
-          Yatırım görüşmelerinde kurucuların müşterilerinden neler öğrendiğini ve bu bilginin ürünü nasıl şekillendirdiğini ele alıyoruz. Böylece sermayenin girişimin bir sonraki adımına nasıl katkı sağlayacağını değerlendirebiliyoruz.
+        title: Kurucular için
+        md: |-
+          Teknolojinizi nasıl sınadınız? Yatırımın hangi adımı mümkün kılacağını anlatın.
 
-          [Girişim başvurunuzu hazırlayın](/~page/founders)
-
-          [Teknik iş ortaklıkları](/~page/partners)
-      corporate:
-        title: "Grubumuzdan"
-      developments:
-        title: Gruptaki gelişmeler
-        text: "Ürün geliştirme ve araştırma çalışmalarımızdan güncel bilgiler."
-        cta: Gelişmeleri inceleyin
-      media:
-        title: Basın
-        text: "Şirket profili ve indirilebilir grup logosu."
-        cta: Basın merkezine gidin
-      work:
-        title: Kariyer
-        text: "Ekibimizin çalışma biçimi ve iletişim bilgileri."
-        cta: Çalışma biçimimizi inceleyin
+          [Başvuru taslağınızı hazırlayın](/~page/founders)
       cta:
-        title: Projenizi konuşalım
-        text: Ürünlerimiz, iş ortaklığı veya girişiminiz hakkında bize yazın.
+        title: Yatırımlar hakkında bir sorunuz mu var?
+        text: İlgilendiğiniz alanı ve sorunuzu bize yazın.
         button: Bize ulaşın

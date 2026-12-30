@@ -13,49 +13,70 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Tanışma için bilgi dosyası"
-    summary: "İlk görüşme için hazırlanan bilgi dosyası, ekibin sorumluluklarını ve ürünün geldiği aşamayı kanıtlarıyla özetler. Gizli belgeler bu aşamada paylaşılmaz."
+    title: Tanışma için bilgi dosyası
+    summary: İlk görüşme için hazırlanan bilgi dosyası, ekibin sorumluluklarını ve ürünün geldiği aşamayı kanıtlarıyla özetler. Gizli belgeler bu aşamada paylaşılmaz.
     texts:
       method:
-        title: "Her iddiayı bir kaynağa bağlayın"
-        md: |
+        title: Her iddiayı bir kaynağa bağlayın
+        md: |-
           Ekipte kimin hangi işi yaptığını yazın. Ürünün çalışan ve planlanan bölümlerini ayırın. Her sonuç için ölçüm dönemini ve kaynağını kaydedin. Kaynakları kendi dosyanızda saklayın.
+
+          İleride ek belge gerekirse önce alıcıyı ve paylaşım iznini doğrulayın.
       example:
-        title: "Örnek kayıt"
+        title: Örnek kayıt
         md: |
           “Kasım ayında sekiz mağaza denemeye başladı. Beşi ilk siparişi tamamladı.” Bu sayıları sipariş kayıtlarından kontrol edin. Ekip içi denemeleri çıkarın. İlk mesajda mağaza adlarını ve müşteri kayıtlarını paylaşmayın.
       template:
-        title: "Tek sayfalık taslak"
-        md: "İlk dosyaya ekip rollerini, çalışan özellikleri ve ölçüm dönemini ekleyin. Müşteri adlarını ve kimlik bilgilerini silin. Sözleşmeleri ve özel bağlantıları dosyanın dışında tutun. Paylaşmadan önce dosyayı kimin açabildiğini kontrol edin.\n\n[Tüm kurucu rehberleri](/~page/founder_library)\n\n[Girişim başvurunuzu hazırlayın](/~page/founders)"
+        title: Tek sayfalık taslak
+        md: |-
+          İlk dosyaya ekip rollerini, çalışan özellikleri ve ölçüm dönemini ekleyin. Müşteri adlarını ve kimlik bilgilerini silin. Sözleşmeleri ve özel bağlantıları dosyanın dışında tutun. Paylaşmadan önce dosyayı kimin açabildiğini kontrol edin.
+
+          [Tüm kurucu rehberleri](/~page/founder_library)
+
+          [Girişim başvurunuzu hazırlayın](/~page/founders)
   en-GB:
     status: published
-    title: "Briefing pack for a first meeting"
-    summary: "A concise briefing sets out the team’s responsibilities and the evidence behind the product’s progress. Confidential documents stay out of the first exchange."
+    title: Briefing pack for a first meeting
+    summary: A concise briefing sets out the team’s responsibilities and the evidence behind the product’s progress. Confidential documents stay out of the first exchange.
     texts:
       method:
-        title: "Keep a source for each claim"
-        md: |
+        title: Keep a source for each claim
+        md: |-
           Explain who does what. Separate working features from planned ones. Note the measurement period and source for each result. Keep the underlying records in your own files.
+
+          If further documents are needed later, verify the recipient and permission to share them first.
       example:
-        title: "Sample entry"
+        title: Sample entry
         md: |
           “Eight shops began a trial in November. Five completed their first order.” Check these figures against order records. Exclude internal tests. Leave shop names and customer records out of the first message.
       template:
-        title: "One-page outline"
-        md: "Include team roles, working features and measurement dates. Remove customer names and identifiers. Keep contracts and private links out of the file. Check who can open the file before sharing.\n\n[All founder guides](/~page/founder_library)\n\n[Prepare your application](/~page/founders)"
+        title: One-page outline
+        md: |-
+          Include team roles, working features and measurement dates. Remove customer names and identifiers. Keep contracts and private links out of the file. Check who can open the file before sharing.
+
+          [All founder guides](/~page/founder_library)
+
+          [Prepare your application](/~page/founders)
   de-DE:
     status: published
-    title: "Unterlagen zum Kennenlernen"
-    summary: "Eine kurze Übersicht belegt den Entwicklungsstand des Produkts und benennt die Aufgaben im Team. Vertrauliche Unterlagen gehören nicht in die erste Nachricht."
+    title: Unterlagen zum Kennenlernen
+    summary: Eine kurze Übersicht belegt den Entwicklungsstand des Produkts und benennt die Aufgaben im Team. Vertrauliche Unterlagen gehören nicht in die erste Nachricht.
     texts:
       method:
-        title: "Quellen festhalten"
-        md: |
+        title: Quellen festhalten
+        md: |-
           Erläutern Sie, wer welche Aufgabe übernimmt. Trennen Sie verfügbare und geplante Funktionen. Notieren Sie für jedes Ergebnis Zeitraum und Quelle. Bewahren Sie die Belege intern auf.
+
+          Falls später weitere Unterlagen nötig sind, prüfen Sie zuerst Empfänger und Freigabe.
       example:
-        title: "Beispieleintrag"
+        title: Beispieleintrag
         md: |
           „Im November starteten acht Geschäfte einen Versuch. Fünf schlossen ihre erste Bestellung ab.“ Prüfen Sie die Zahlen anhand der Bestellungen. Ziehen Sie interne Tests ab. Lassen Sie Geschäftsnamen und Kundendaten in der ersten Nachricht weg.
       template:
-        title: "Vorlage für eine Seite"
-        md: "Nennen Sie Rollen, verfügbare Funktionen und den Messzeitraum. Entfernen Sie Kundennamen und Identifikationsdaten. Lassen Sie Verträge und private Links weg. Prüfen Sie vor der Weitergabe, wer die Datei öffnen kann.\n\n[Alle Gründungsleitfäden](/~page/founder_library)\n\n[Anfrage vorbereiten](/~page/founders)"
+        title: Vorlage für eine Seite
+        md: |-
+          Nennen Sie Rollen, verfügbare Funktionen und den Messzeitraum. Entfernen Sie Kundennamen und Identifikationsdaten. Lassen Sie Verträge und private Links weg. Prüfen Sie vor der Weitergabe, wer die Datei öffnen kann.
+
+          [Alle Gründungsleitfäden](/~page/founder_library)
+
+          [Anfrage vorbereiten](/~page/founders)

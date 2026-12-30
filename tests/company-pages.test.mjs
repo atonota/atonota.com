@@ -8,15 +8,10 @@ const page = id => parse(readFileSync(new URL(`../src/content/pages/${id}.yaml`,
 
 for (const locale of LOCALE_CODES) {
   test(`Product vision is distinct from current availability in ${locale}`, () => {
-    const portfolio = page('portfolio');
-    const first = portfolio.sections.find(s => s.id === "roadmap");
-    const intro = portfolio.translations[locale].texts[first.id];
-    assert.match(intro.md, /\]\(\/~page\/product_vision\)/);
-    assert.match(portfolio.translations[locale].summary, /\b73\b/);
-    assert.match(portfolio.translations[locale].summary, /sekiz|eight|acht/i);
-    for (const id of ['about', 'vision', 'research']) {
-      assert.match(JSON.stringify(page(id).translations[locale].texts), /\]\(\/~page\/product_vision\)/);
-    }
+    const vision = page('product_vision').translations[locale];
+    assert.match(vision.summary, /\b73\b/);
+    assert.ok(vision.texts.index.portfolio);
+    assert.ok(page('product_status').translations[locale].texts.content.planned);
     const details = parse(readFileSync(new URL('../src/content/portfolio/corecore.yaml', import.meta.url), 'utf8'));
     assert.match(details.translations[locale].body, /\]\(\/~page\/product_vision\)/);
   });
@@ -24,12 +19,9 @@ for (const locale of LOCALE_CODES) {
   test(`Portfolio separates development, planned products and external investment in ${locale}`, () => {
     const portfolio = page('portfolio');
     const {texts, summary} = portfolio.translations[locale];
-    assert.deepEqual(portfolio.sections.slice(0,3).map(s=>s.id), ['showcase','roadmap','external']);
-    assert.match(summary, /{{corecore}}/);
-    assert.match(summary, /{{idpass}}/);
-    assert.match(summary, /geliştiriliyor|in development|in Entwicklung/i);
-    assert.match(summary, /açık değil|not yet available|noch nicht nutzbar/i);
-    assert.match(texts.external.md, /\/~page\/approach/);
+    assert.equal(portfolio.sections[0].id, 'disclosure');
+    assert.doesNotMatch(JSON.stringify({texts,summary}), /corecore|idpass|73/);
+    assert.match(texts.disclosure.md, /\/~page\/approach/);
     const details = parse(readFileSync(new URL('../src/content/portfolio/corecore.yaml', import.meta.url), 'utf8'));
     const {body} = details.translations[locale];
     for (const target of ['/~portfolio/idp-pass', '/~page/product_status', '/~page/product_vision']) assert.ok(body.includes(target));

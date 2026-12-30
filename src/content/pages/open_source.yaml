@@ -15,67 +15,67 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Açık kaynak"
-    summary: "{{corecore}} ve {{idpass}} kaynak kodunu GitHub’da yayımlıyoruz. Böylece yazılım ekipleri tasarım kararlarımızı inceleyebilir ve değişiklik önerebilir."
+    title: Açık kaynak
+    summary: "{{corecore}} ve {{idpass}} kaynak kodunu GitHub’da inceleyebilirsiniz. Her projenin kod deposunda ilgili hesap adını ve lisans koşullarını kontrol edin."
     texts:
       repositories:
-        title: "Kod depoları"
+        title: Kod depoları
       core:
         title: "{{corecore}}"
-        text: "Şirket hesapları, veritabanı ayrımı, üyelikler ve yetki yönetimi."
+        text: Şirket hesapları, veritabanı ayrımı, üyelikler ve yetki yönetimi.
         cta: "{{corecore}} kodunu açın"
       identity:
         title: "{{idpass}}"
-        text: "Uygulamalarda ortak giriş, hesap kurtarma ve kimlik doğrulama."
+        text: Uygulamalarda ortak giriş, hesap kurtarma ve kimlik doğrulama.
         cta: "{{idpass}} kodunu açın"
       licences:
-        title: "Hangi lisans geçerli?"
+        title: Hangi lisans geçerli?
         lead: "{{corecore}} ana kodu ve kurumsal site MIT lisansını kullanır."
         md: "[Site kodunu inceleyin]({{site_repo}}). {{idpass}} ve diğer bileşenler için ilgili sürümün lisans dosyasına bakın. Logo kullanımı için [basın ve marka](/~page/media) bölümüne başvurun."
       contribute:
-        title: "Katkıda bulunun"
-        md: "Herkese açık kod önerilerinizi ilgili projede paylaşın. Özel verileri eklemeyin. Destek için [bize yazın](/~page/contact). Güvenlik açıkları için [özel bildirim yolunu](/~page/trust) kullanın."
+        title: Katkıda bulunun
+        md: Herkese açık kod önerilerinizi ilgili projede paylaşın. Özel verileri eklemeyin. Destek için [bize yazın](/~page/contact). Güvenlik açıkları için [özel bildirim yolunu](/~page/trust) kullanın.
   en-GB:
     status: published
-    title: "Open source"
-    summary: "Publishing the source code for {{corecore}} and {{idpass}} on GitHub lets software teams examine our design decisions and propose changes."
+    title: Open source
+    summary: You can inspect the source code for {{corecore}} and {{idpass}} on GitHub. Check the account name and licence terms in each project’s repository.
     texts:
       repositories:
-        title: "Code repositories"
+        title: Code repositories
       core:
         title: "{{corecore}}"
-        text: "Company accounts, separate databases, membership and permissions."
-        cta: "View {{corecore}} code"
+        text: Company accounts, separate databases, membership and permissions.
+        cta: View {{corecore}} code
       identity:
         title: "{{idpass}}"
-        text: "Shared sign-in, account recovery and identity verification for applications."
-        cta: "View {{idpass}} code"
+        text: Shared sign-in, account recovery and identity verification for applications.
+        cta: View {{idpass}} code
       licences:
-        title: "Which licence applies?"
-        lead: "The main {{corecore}} code and corporate website use the MIT licence."
+        title: Which licence applies?
+        lead: The main {{corecore}} code and corporate website use the MIT licence.
         md: "[View the website code]({{site_repo}}). For {{idpass}} and other components, check the licence file for the version you use. For logo use, see [press and brand](/~page/media)."
       contribute:
-        title: "Contribute"
-        md: "Share public code suggestions in the relevant project. Omit private data. [Contact us](/~page/contact) for support. Use [private reporting](/~page/trust) for vulnerabilities."
+        title: Contribute
+        md: Share public code suggestions in the relevant project. Omit private data. [Contact us](/~page/contact) for support. Use [private reporting](/~page/trust) for vulnerabilities.
   de-DE:
     status: published
-    title: "Open Source"
-    summary: "Wir veröffentlichen den Quellcode von {{corecore}} und {{idpass}} auf GitHub. So können Entwicklerteams unsere Entscheidungen prüfen und Änderungen vorschlagen."
+    title: Open Source
+    summary: Den Quellcode von {{corecore}} und {{idpass}} finden Sie auf GitHub. Prüfen Sie im jeweiligen Projektverzeichnis den Kontonamen und die Lizenzbedingungen.
     texts:
       repositories:
-        title: "Quellcode auf GitHub"
+        title: Quellcode auf GitHub
       core:
         title: "{{corecore}}"
-        text: "Firmenkonten, getrennte Datenbanken, Mitgliedschaften und Berechtigungen."
-        cta: "Code von {{corecore}} ansehen"
+        text: Firmenkonten, getrennte Datenbanken, Mitgliedschaften und Berechtigungen.
+        cta: Code von {{corecore}} ansehen
       identity:
         title: "{{idpass}}"
-        text: "Gemeinsame Anmeldung, Kontowiederherstellung und Identitätsprüfung für Anwendungen."
-        cta: "Code von {{idpass}} ansehen"
+        text: Gemeinsame Anmeldung, Kontowiederherstellung und Identitätsprüfung für Anwendungen.
+        cta: Code von {{idpass}} ansehen
       licences:
-        title: "Welche Lizenz gilt?"
-        lead: "Für den Hauptcode von {{corecore}} und die Unternehmenswebsite gilt die MIT-Lizenz."
+        title: Welche Lizenz gilt?
+        lead: Für den Hauptcode von {{corecore}} und die Unternehmenswebsite gilt die MIT-Lizenz.
         md: "[Quellcode der Website ansehen]({{site_repo}}). Prüfen Sie für {{idpass}} und weitere Komponenten die Lizenzdatei der jeweiligen Version. Zur Logonutzung siehe [Presse und Marke](/~page/media)."
       contribute:
-        title: "Mitwirken"
-        md: "Teilen Sie öffentliche Codevorschläge im jeweiligen Projekt. Lassen Sie private Daten weg. [Kontaktieren Sie uns](/~page/contact) für Unterstützung. Melden Sie Sicherheitslücken [vertraulich](/~page/trust)."
+        title: Mitwirken
+        md: Teilen Sie öffentliche Codevorschläge im jeweiligen Projekt. Lassen Sie private Daten weg. [Kontaktieren Sie uns](/~page/contact) für Unterstützung. Melden Sie Sicherheitslücken [vertraulich](/~page/trust).

@@ -1,0 +1,65 @@
+id: focus_finance
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Finansal teknoloji altyapıları"
+    summary: "Ödeme ve kayıt sistemlerinde kuruluşların görevlerini ve hizmetin kesintilerden nasıl etkilendiğini ele alıyoruz."
+    texts:
+      thesis:
+        title: "Her kuruluş işlemin hangi adımından sorumlu?"
+        lead: "Kayıt farkları erken bulunursa elle düzeltme maliyeti düşebilir."
+        md: "Bir hizmet sağlayıcının kesintisi diğer adımları da geciktirebilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Tarafların görevlerini, varsa yetki kapsamını gösteren resmî kayıtları ve kesinti sürelerini belirtin."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir mağaza gün sonunda sipariş kayıtlarıyla ödeme raporunu karşılaştırır. Uyuşmayan kayıtların hangi aşamada oluştuğunu inceler."
+        md: |
+          - [Siber güvenlik](/~page/focus_security)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=finance)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#finance)
+  en-GB:
+    status: published
+    title: "Financial technology infrastructure"
+    summary: "We examine responsibilities across payment and record systems and the impact of interruptions."
+    texts:
+      thesis:
+        title: "Which organisation is responsible for each step?"
+        lead: "Spotting discrepancies early could reduce manual correction costs."
+        md: "An outage at one provider could delay other steps."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Describe each role, any official records of authorisation and the duration of interruptions."
+      example:
+        title: "Illustrative scenario"
+        lead: "A shop compares orders with its daily payment report. It checks where discrepancies arose."
+        md: |
+          - [Cyber security](/~page/focus_security)
+          - [Introduce your venture in this field](/~page/founders?focus=finance)
+          - [Back to investment focus](/~page/investment_focus#finance)
+  de-DE:
+    status: published
+    title: "Finanztechnologie und Infrastruktur"
+    summary: "Wir untersuchen die Aufgabenverteilung im Zahlungsverkehr und die Folgen von Unterbrechungen."
+    texts:
+      thesis:
+        title: "Welche Organisation verantwortet welchen Schritt?"
+        lead: "Früh erkannte Abweichungen könnten den Aufwand für manuelle Korrekturen senken."
+        md: "Der Ausfall eines Anbieters könnte weitere Schritte verzögern."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Beschreiben Sie Zuständigkeiten, gegebenenfalls amtliche Erlaubnisnachweise und die Dauer von Ausfällen."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Geschäft gleicht Bestellungen mit dem täglichen Zahlungsbericht ab. Es prüft, wo Unterschiede entstanden sind."
+        md: |
+          - [Cybersicherheit](/~page/focus_security)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=finance)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#finance)

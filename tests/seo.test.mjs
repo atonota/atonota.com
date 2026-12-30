@@ -46,9 +46,9 @@ test('each record type becomes its schema.org type with the required fields', ()
   const report = of({ type: 'Report', datePublished: '2026-03-27' });
   assert.deepEqual([report['@type'], report.headline, report.datePublished, report.publisher['@id']], ['Report', 'X', '2026-03-27', 'https://example.org/#organization']);
   assert.equal(of({ type: 'SoftwareApplication' })['@type'], 'SoftwareApplication');
-  // A product of the company: its own site, its licence and its public code, published by the company.
+  // Do not infer software ownership from a technical profile.
   const product = of({ type: 'SoftwareApplication', url: 'https://corecore.dev', license: 'MIT', codeRepository: 'https://github.com/atonota/corecore' });
-  assert.deepEqual([product.url, product.license, product.sameAs, product.publisher['@id']], ['https://corecore.dev', 'https://opensource.org/license/mit', ['https://github.com/atonota/corecore'], 'https://example.org/#organization']);
+  assert.deepEqual([product.url, product.license, product.sameAs, product.publisher], ['https://corecore.dev', 'https://opensource.org/license/mit', ['https://github.com/atonota/corecore'], undefined]);
   assert.equal(of({ type: 'NewsArticle', datePublished: '2026-11-12' }).datePublished, '2026-11-12');
   assert.equal(of({ type: 'Event', startDate: '2027-01-21' }).location['@type'], 'VirtualLocation');
   const job = of({ type: 'JobPosting', descriptionHtml: '<p>a</p>', datePosted: '2026-11-30', location: 'Berlin' });

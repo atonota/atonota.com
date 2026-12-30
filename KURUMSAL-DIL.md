@@ -1,12 +1,18 @@
 # AtonotA kurumsal yazım kılavuzu
 
-AtonotA, İstanbul merkezli bir teknoloji grubudur. Kurumsal yazılım geliştirir, teknoloji araştırmaları yürütür ve bağımsız girişimlere yatırım yapar. Bu üç faaliyet her sayfada aynı paragrafı tekrarlamak için değil, hangi kararı kimin aldığını açıklamak için kullanılır.
+İstanbul merkezli AtonotA, teknoloji girişimlerine yatırım yapar. Teknik geliştirmeyi yapan kuruluşu yalnız teyit edilmiş kayıtlara dayanarak adlandırın. Yatırım alanı, açıklanmış yatırım, uygulama sektörü ve ürün planı ayrı kavramlardır.
+
+Yatırım alanlarının beş ekseni ve 15 konusu vardır. Alan sayfasında temel soru, ekonomik gerekçe, bu görüşü sınırlayan koşul, beklenen kanıt, kurgusal örnek ve birincil kaynak bulunur. Kaynak yatırım işlemine kanıt olarak kullanılamaz. Kaynak değiştiğinde inceleme tarihini de yenileyin.
+
+## Yayın kaydı
+
+Kamusal açıklama öncesi kurum içinde kaynağı, inceleme tarihini, sorumlu kişiyi, izinli ifadeyi, dil kapsamını ve geri çekme muhatabını kaydedin. Kaydı, gizli belgeleri veya sözleşmeyi siteye aktarmayın. Şirket adı, logo, tutar ve pay oranının izinlerini ayrı kontrol edin. Yıllık mektup için yetkili imza, ortaklık ilkeleri için yönetim kararı, araştırma için kaynak ve teknik inceleme gerekir. Taslaklara menü bağlantısı oluşturmayın.
 
 ## Okur, amaç ve kurumun sesi
 
 | Okur ve sayfa | Önce yanıtlanacak soru | Sonraki adım |
 | --- | --- | --- |
-| Yönetici, ana sayfa | Grubun geliştirdiği ürünlerle yatırım yaptığı girişimler nasıl ayrılır? | Ürünler veya yatırım yaklaşımı |
+| Yönetici, ana sayfa | Şirket hangi teknolojilere neden yatırım yapıyor? | Yatırım alanları veya yatırım yaklaşımı |
 | Yatırımcı, sermaye | Şirket hangi faaliyetlerden sorumlu, hangi bilgileri yayımlıyor? | Ürün durumu, künye veya belge talebi |
 | Kurucu, yatırım yaklaşımı | Müşteri ihtiyacı, ürün kararı ve sermaye ihtiyacı nasıl bağlantılı? | Girişim başvurusu |
 | Teknik ekip, araştırma | Hangi mimari tercih hangi iş sorununa karşılık geliyor? | Kaynak kodu ve ürün belgeleri |
@@ -43,4 +49,4 @@ AtonotA, corecore ve idp pass yazımlarını bütün dillerde koruyun. Türkçe 
 
 ## Okur değerlendirmesi
 
-Aynı tasarımda eski ve yeni metni karşılaştırın. Sıralamayı dönüşümlü verin. On katılımcı için dört kurumsal karar verici, üç girişim kurucusu ve üç teknik yönetici hedefleyin. İlk 15 saniyenin ardından grubun ne yaptığını ve hangi ürünlerin kullanılabildiğini sorun. Beş üzerinden güven puanını, ertesi gün hatırlanan ana mesajı kaydedin. En az sekiz doğru açıklama, sıfır hatalı erişim algısı, güven puanında gerileme olmaması ve beş doğru hatırlama hedeflenir. Bu küçük örneklem yalnız yön gösterir. Katılımcı olmadan sonuç bildirmeyin.
+Aynı tasarımda eski ve yeni metni karşılaştırın. Sıralamayı dönüşümlü verin. Beşer kurucu, yatırımcı ve yöneticiyle on saniyelik ilk izlenimi ölçün. En az 12 katılımcının yatırımcı rolünü tanıması ve eski sürüme göre güven puanının düşmemesi hedeflenir. Bu küçük örneklem yalnız yön gösterir. Katılımcı olmadan sonuç bildirmeyin.

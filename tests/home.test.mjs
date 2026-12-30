@@ -7,7 +7,7 @@ import { HEADER_NAV, FOOTER_COLUMNS, SITEMAP_GROUPS, LOCALE_CODES, registryPath 
 const home = parse(readFileSync(new URL('../src/content/pages/home.yaml', import.meta.url), 'utf8'));
 const links = groups => groups.flatMap(group => group.pages ?? [group.page]);
 
-test('Home directory has eight distinct destinations covering 73 areas', () => {
+test('Product directory has eight distinct destinations covering 73 areas', () => {
   const groups = JSON.parse(readFileSync(new URL('../src/data/product-vision.json', import.meta.url), 'utf8'));
   assert.equal(groups.length, 8);
   assert.equal(new Set(groups.map(group => group.id)).size, groups.length);
@@ -19,39 +19,56 @@ test('Home directory has eight distinct destinations covering 73 areas', () => {
 });
 
 for (const locale of LOCALE_CODES) {
-  test(`Product vision opens the home page in ${locale}`, () => {
-    const [hero, directory] = home.sections;
-    assert.equal(hero.primary, '/~page/portfolio');
-    assert.equal(hero.secondary, '/~page/approach');
-    assert.equal(directory.variant, 'product-index');
-    const { summary, texts } = home.translations[locale];
-    assert.match(summary, /{{corecore}}/);
-    assert.match(texts[directory.id].lead, /plan/i);
-    assert.ok(texts[directory.id].groups && texts[directory.id].areas);
-  });
-
-  test(`Corecore modules follow the infrastructure products in ${locale}`, () => {
-    const portfolio = home.sections.findIndex(section => section.id === 'portfolio');
-    assert.equal(home.sections[portfolio + 1].id, 'modules');
-    const { lead, md } = home.translations[locale].texts.modules;
-    assert.match(lead, /HRMS TR/);
-    assert.match(lead, /izin talepleri|leave requests|Urlaubsanträge/i);
-    for (const name of ['CRM', 'Webshop']) {
-      const line = md.split('\n').find(row => row.includes(name));
-      assert.match(line, /planlandı|planned|geplant/i);
-    }
-    assert.deepEqual([...md.matchAll(/\]\(([^)]+)\)/g)].map(match => match[1]), ['/~page/portfolio']);
+  test(`Investment and founders open the home page in ${locale}`, () => {
+    const [hero] = home.sections;
+    assert.equal(hero.primary, '/~page/investment_focus');
+    assert.equal(hero.secondary, '/~page/founders');
+    const {title, summary, texts} = home.translations[locale];
+    assert.match(title, /yatırım|invest/i);
+    assert.doesNotMatch(summary, /{{corecore}}|{{idpass}}|73/);
+    assert.match(texts.approach.md, /~page\/approach/);
+    assert.match(texts.founders.md, /~page\/founders/);
   });
 
   test(`Company, technology and investment paths in ${locale}`, () => {
-    for (const id of ['vision', 'trust', 'research', 'open_source', 'approach', 'partners', 'portfolio']) {
+    for (const id of ['vision', 'trust', 'research', 'open_source', 'approach', 'partners', 'portfolio', 'investment_focus']) {
       assert.ok(registryPath(id, locale));
       for (const group of [HEADER_NAV, FOOTER_COLUMNS, SITEMAP_GROUPS]) {
         assert.equal(links(group).filter(page => page === id).length, 1, id);
       }
     }
-    const intro = home.sections.find(section => section.id === 'intro');
-    assert.deepEqual(intro.items.map(item => item.target), ['/~page/portfolio', '/~page/research', '/~page/approach']);
-    assert.match(home.translations[locale].summary, /yatırım|invest/i);
+    assert.ok(!home.sections.some(section => section.type === 'portfolio' || section.variant === 'product-index'));
   });
 }
+
+test('Investment focus is a first-class multilingual directory with 15 distinct children', async () => {
+  const { PAGE_PARENT, PAGE_REGISTRY } = await import('../src/lib/registry.mjs');
+  const ids = Object.keys(PAGE_PARENT).filter(id => PAGE_PARENT[id] === 'investment_focus');
+  assert.equal(ids.length, 15);
+  for (const locale of LOCALE_CODES) {
+    const base = registryPath('investment_focus', locale);
+    const paths = ids.map(id => PAGE_REGISTRY[id][locale][1]);
+    assert.equal(new Set(paths).size, 15);
+    assert.ok(paths.every(path => path.startsWith(base + '/')));
+    for (const id of ids) {
+      const entry = parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8'));
+      assert.equal(entry.translations[locale].status, 'published');
+      assert.ok(entry.translations[locale].summary);
+    }
+  }
+});
+
+test('The 15 investment notes each have a named source, evidence, uncertainty and an editable handoff', async () => {
+  const { focusSources } = await import('../src/lib/focus-sources.mjs');
+  const { FOCUS_PAGES } = await import('../src/lib/focus-registry.mjs');
+  assert.deepEqual(Object.keys(focusSources).sort(), Object.keys(FOCUS_PAGES).sort());
+  for (const [id, [publisher, name, url]] of Object.entries(focusSources)) {
+    assert.ok(publisher && name && new URL(url).protocol === 'https:');
+    const page = parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8'));
+    for (const locale of LOCALE_CODES) {
+      const {thesis, evidence, example} = page.translations[locale].texts;
+      assert.ok(thesis.md && evidence.lead && example.lead);
+      assert.ok(example.md.includes('/~page/founders?focus=' + id.slice(6) + ')'));
+    }
+  }
+});

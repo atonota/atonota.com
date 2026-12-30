@@ -33,12 +33,14 @@ test.describe('listing pages', () => {
     });
   }
 
-  test('the portfolio showcase shows one panel per published product and no invented next company', async ({ page }) => {
+  test('the portfolio contains no product showcase and status lists the two developing products', async ({ page }) => {
     for (const locale of LOCALE_CODES) {
       await open(page, pathOf('pages', 'portfolio', locale));
       const products = RECORDS.portfolio.filter((r: any) => r.translations[locale].status === 'published');
       expect(products.length).toBe(2);
-      expect(await page.locator('main .showcase > .venture:not(.venture-next)').count()).toBe(products.length);
+      await expect(page.locator('main .showcase')).toHaveCount(0);
+      await open(page, pathOf('pages','product_status',locale));
+      await expect(page.locator('#development article')).toHaveCount(products.length);
       await expect(page.locator('main .showcase > .venture-next')).toHaveCount(0);
     }
   });

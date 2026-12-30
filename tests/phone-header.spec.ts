@@ -143,11 +143,11 @@ test('the language row starts at the left: its name follows the icon, the arrow 
   }
 });
 
-test('the hero leads to products and investment, with contact available on the home page', async ({ page }) => {
+test('the hero leads to investment areas and founders, with contact available on the home page', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   for (const locale of LOCALE_CODES) {
     await open(page, home(locale));
-    for (const id of ['portfolio','approach']) {
+    for (const id of ['investment_focus','founders']) {
       await expect(page.locator(`.hero a.btn[href="/${pathOf('pages', id, locale)}"]`)).toBeVisible();
     }
     await expect(page.locator(`main a.btn[href^="/${pathOf('pages', 'contact', locale)}"]`).first()).toBeVisible();

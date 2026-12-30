@@ -4,85 +4,50 @@ owner: company
 sections:
   - id: company
     type: statement
-  - id: teams
-    type: pillars
-    band: true
-    items:
-      - { id: identity }
-      - { id: access }
-      - { id: data }
+  - id: decisions
+    type: statement
   - id: report
     type: statement
 translations:
   tr-TR:
     status: published
-    title: "Kurumsal yönetim ve sorumluluk"
-    summary: "{{company}} bünyesinde site yönetimi, kişisel verilerin işlenmesi ve ürün geliştirmeyle ilgili sorumluluklar farklı alanları kapsar."
+    title: Kurumsal yönetim ve sorumluluk
+    summary: "{{company}} bu siteyi işletir. Site ziyaretlerinde ve iletişim taleplerinde işlenen kişisel verilerden şirketimiz sorumludur."
     texts:
       company:
-        title: "Site yönetimi ve kişisel veriler"
-        lead: "{{company}} bu siteyi işletir. Site ziyaretlerinde ve iletişim taleplerinde işlenen kişisel verilerden şirketimiz sorumludur."
-        md: "[Gizlilik bildirimi](/~page/privacy) veri işleme amaçlarını, [şirket künyesi](/~page/impressum) ise resmî şirket bilgilerimizi içerir."
-      teams:
-        title: "Ürün ekiplerinin sorumlulukları"
-        text: "Bir çalışanın kimliğini doğrulamak ve bir işlemi onaylama yetkisini kontrol etmek iki ayrı görevdir. Bu kontroller için geliştirdiğimiz iki ürünün de kaynak kodunu yayımlıyoruz."
-      identity:
-        title: "Kimlik doğrulama"
-        text: "{{idpass}} ekibi, uygulamaların giriş yapan kişinin kimliğini doğrulayabilmesi için ortak giriş yazılımını geliştiriyor."
-      access:
-        title: "Erişim kararları"
-        text: "{{corecore}} ekibi, kişinin hangi şirkete üye olduğunu ve o şirkette hangi işlemleri yapabileceğini ayrı ayrı denetleyen yazılımı geliştiriyor."
-      data:
-        title: "Veri ayrımı"
-        text: "{{corecore}} ekibi her şirket için ayrı bir site ve veritabanı öngörüyor. Amaç, şirketlerin kayıtlarını birbirinden ayrı tutmak."
+        title: Yetki ve sorumluluk
+        md: Şirketin ticaret unvanı ve adresi [künyede](/~page/impressum) yer alır. [Gizlilik bildirimi](/~page/privacy), hangi verileri hangi amaçlarla kullandığımızı açıklar.
+      decisions:
+        title: Yatırım bilgilerinin açıklanması
+        md: Bir girişimin adını açıklama izni, işlem ayrıntılarını kapsamayabilir. [Portföyde](/~page/portfolio) yalnızca açıklama izni olan bilgileri paylaşırız.
       report:
-        title: "Ürün ve güvenlik bildirimleri"
-        md: "Ürün sorunları için [bize ulaşın](/~page/contact). Güvenlik açıkları için [özel bildirim yolunu](/~page/trust) kullanın."
+        title: Düzeltme ve bildirim
+        md: Bir hata fark ederseniz sayfa adresiyle birlikte [bize yazın](/~page/contact). Güvenlik açıkları için [özel bildirim yolunu](/~page/trust) kullanın.
   en-GB:
     status: published
-    title: "Governance and responsibility"
-    summary: "Responsibilities at {{company}} include operating this website, handling personal data and developing our products."
+    title: Governance and responsibility
+    summary: "{{company}} operates this website and is responsible for personal data processed during visits and enquiries."
     texts:
       company:
-        title: "Website and personal data"
-        lead: "{{company}} operates this website and is responsible for personal data processed during visits and when handling enquiries."
-        md: "Our [privacy notice](/~page/privacy) explains these purposes. Our [legal notice](/~page/impressum) lists our company details."
-      teams:
-        title: "Product team responsibilities"
-        text: "Verifying an employee’s identity and checking their authority to approve a transaction are separate tasks. We publish the source code of both products we are developing for these tasks."
-      identity:
-        title: "Identity verification"
-        text: "The {{idpass}} team develops shared sign-in software so applications can verify who signed in."
-      access:
-        title: "Access decisions"
-        text: "The {{corecore}} team develops separate checks for company membership and the actions a person may take within that company."
-      data:
-        title: "Data separation"
-        text: "To keep company records separate, the {{corecore}} team’s design calls for a dedicated site and database for each company."
+        title: Authority and responsibility
+        md: The [legal notice](/~page/impressum) lists the company’s registered name and address. The [privacy notice](/~page/privacy) explains what data we use and why.
+      decisions:
+        title: Investment disclosures
+        md: Permission to name a start-up may exclude transaction details. We publish only authorised information in the [portfolio](/~page/portfolio).
       report:
-        title: "Product and security reports"
-        md: "[Contact us](/~page/contact) about product issues. For vulnerabilities, use our [private reporting channel](/~page/trust)."
+        title: Corrections and reporting
+        md: If you spot an error, [contact us](/~page/contact) with the page address. For security issues use the [private reporting channel](/~page/trust).
   de-DE:
     status: published
-    title: "Unternehmensführung und Verantwortung"
-    summary: "Zu den Aufgaben von {{company}} zählen der Betrieb dieser Website, die Verarbeitung personenbezogener Daten und die Produktentwicklung."
+    title: Unternehmensführung und Verantwortung
+    summary: "{{company}} betreibt diese Website und ist für die Verarbeitung personenbezogener Daten bei Besuchen und Anfragen verantwortlich."
     texts:
       company:
-        title: "Website und personenbezogene Daten"
-        lead: "{{company}} betreibt diese Website und ist für die Verarbeitung personenbezogener Daten bei Besuchen und Anfragen verantwortlich."
-        md: "Die [Datenschutzhinweise](/~page/privacy) erläutern diese Zwecke. Unsere Unternehmensangaben stehen im [Impressum](/~page/impressum)."
-      teams:
-        title: "Aufgaben der Produktteams"
-        text: "Die Identität einer Person und ihre Berechtigung zur Freigabe eines Vorgangs erfordern getrennte Prüfungen. Wir veröffentlichen den Quellcode beider Produkte, die wir dafür entwickeln."
-      identity:
-        title: "Identitätsprüfung"
-        text: "Das Team von {{idpass}} entwickelt die gemeinsame Anmeldung, mit der Anwendungen die Identität einer Person prüfen können."
-      access:
-        title: "Zugriffsrechte"
-        text: "Das Team von {{corecore}} entwickelt getrennte Prüfungen für die Zugehörigkeit zu einem Unternehmen und die dort geltenden Berechtigungen."
-      data:
-        title: "Datentrennung"
-        text: "Das Team von {{corecore}} sieht für jedes Unternehmen eine eigene Website und eine eigene Datenbank vor. So sollen die Daten der Unternehmen getrennt bleiben."
+        title: Zuständigkeit und Verantwortung
+        md: Das [Impressum](/~page/impressum) nennt Firma und Anschrift. In der [Datenschutzerklärung](/~page/privacy) erfahren Sie, welche Daten wir wofür nutzen.
+      decisions:
+        title: Veröffentlichung von Investitionsangaben
+        md: Eine Namensfreigabe kann Einzelheiten einer Transaktion ausschließen. Im [Portfolio](/~page/portfolio) veröffentlichen wir nur freigegebene Angaben.
       report:
-        title: "Produktprobleme und Sicherheitsmeldungen"
-        md: "Bei Produktproblemen [kontaktieren Sie uns](/~page/contact). Nutzen Sie bei Sicherheitslücken den [vertraulichen Meldeweg](/~page/trust)."
+        title: Korrekturen und Meldungen
+        md: Wenn Sie einen Fehler entdecken, [schreiben Sie uns](/~page/contact) mit der Seitenadresse. Nutzen Sie bei Sicherheitslücken den [vertraulichen Meldeweg](/~page/trust).

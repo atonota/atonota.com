@@ -1,0 +1,65 @@
+id: focus_defence
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Savunma teknolojileri"
+    summary: "Savunma teknolojilerinde kamuya açık kurumsal kayıtlar ve bakım sorumlulukları üzerinde duruyoruz."
+    texts:
+      thesis:
+        title: "Hangi bilgiler bağımsız olarak doğrulanabiliyor?"
+        lead: "Bakım sorumluluğunun açık olması uzun dönemli hizmet giderlerini tahmin etmeyi kolaylaştırabilir."
+        md: "Açık kayıtlardaki bir tanıtım gelecekteki siparişleri göstermeyebilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Yalnız yayımlanmasına izin verilen ve hukuk incelemesinden geçen kurumsal kaynakları paylaşın."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir inceleme ekibi kamuya açık iki faaliyet raporunda bakım giderlerinin kapsamını karşılaştırır."
+        md: |
+          - [Uydu ve uzay teknolojileri](/~page/focus_space)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=defence)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#defence)
+  en-GB:
+    status: published
+    title: "Defence technology"
+    summary: "We focus on public corporate records and maintenance responsibilities in defence technology."
+    texts:
+      thesis:
+        title: "Which information can be independently verified?"
+        lead: "Clear maintenance responsibilities could help estimate long-term service costs."
+        md: "A public demonstration may tell us little about future orders."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Share only corporate sources cleared for publication after legal review."
+      example:
+        title: "Illustrative scenario"
+        lead: "A review team compares the scope of maintenance costs in two public annual reports."
+        md: |
+          - [Satellites and space technology](/~page/focus_space)
+          - [Introduce your venture in this field](/~page/founders?focus=defence)
+          - [Back to investment focus](/~page/investment_focus#defence)
+  de-DE:
+    status: published
+    title: "Verteidigungstechnologien"
+    summary: "Bei Verteidigungstechnologien betrachten wir öffentliche Unternehmensberichte und die Zuständigkeit für Wartung."
+    texts:
+      thesis:
+        title: "Welche Angaben lassen sich unabhängig prüfen?"
+        lead: "Klare Wartungspflichten könnten die Schätzung langfristiger Betriebskosten erleichtern."
+        md: "Eine öffentliche Vorführung sagt möglicherweise wenig über künftige Aufträge aus."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Teilen Sie nur rechtlich geprüfte und zur Veröffentlichung freigegebene Unternehmensquellen."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Team vergleicht den Umfang der Wartungskosten in zwei öffentlichen Geschäftsberichten."
+        md: |
+          - [Satelliten und Raumfahrt](/~page/focus_space)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=defence)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#defence)

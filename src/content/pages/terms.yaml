@@ -20,14 +20,14 @@ translations:
   de-DE:
     status: published
     title: Nutzungsbedingungen
-    summary: Die Regeln für die Nutzung dieser Website. Sie dient allein der Information über das Unternehmen und seine Produkte.
+    summary: Die Nutzungsbedingungen erläutern die Verwendung von Inhalten, externe Links und die Grenzen der veröffentlichten Informationen.
     texts:
       scope:
         title: Geltungsbereich
         md: |
           Diese Bedingungen gelten für die Nutzung der Website atonota.com, die die {{company}} betreibt („wir“). Mit dem Aufruf der Website erkennen Sie diese Bedingungen an.
 
-          Die Website informiert über uns und die Produkte {{corecore}} und {{idpass}}. Sie können sie kostenlos und ohne Anmeldung nutzen. Ein Vertrag über Leistungen kommt durch die Nutzung nicht zustande.
+          Die Website informiert über das Unternehmen, Investitionsschwerpunkte und Produktpläne. Sie können sie kostenlos und ohne Anmeldung nutzen. Ein Vertrag über Leistungen kommt durch die Nutzung nicht zustande.
       no-offer:
         title: Kein Angebot von Wertpapieren
         md: |
@@ -37,7 +37,7 @@ translations:
       forward-looking:
         title: Zukunftsgerichtete Aussagen
         md: |
-          Diese Website beschreibt Produkte, die wir noch entwickeln. Aussagen über ihre künftigen Funktionen beruhen auf unseren heutigen Einschätzungen und Annahmen.
+          Diese Website beschreibt Produkte in Entwicklung. Aussagen über ihre künftigen Funktionen beruhen auf unseren heutigen Einschätzungen und Annahmen.
 
           Solche Aussagen sind mit Risiken und Unsicherheiten verbunden. Die tatsächliche Entwicklung kann wesentlich davon abweichen, zum Beispiel durch Marktveränderungen, technische Verzögerungen, regulatorische Entscheidungen oder den Wettbewerb. Wir übernehmen keine Pflicht, zukunftsgerichtete Aussagen zu aktualisieren, soweit das Gesetz es nicht verlangt.
       no-advice:
@@ -47,7 +47,7 @@ translations:
       links:
         title: Links zu anderen Websites
         md: |
-          Wir verlinken auf die Websites unserer Produkte: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) und [{{idpass_url}}]({{idpass_url}}). Auch diese Websites gehören uns.
+          Wir verlinken auf die Produktseiten [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) und [{{idpass_url}}]({{idpass_url}}).
 
           Wir verlinken außerdem auf Websites Dritter, zum Beispiel auf GitHub. Für deren Inhalte und Datenschutz sind die jeweiligen Betreiber verantwortlich.
 
@@ -65,7 +65,7 @@ translations:
 
           ### Marken
 
-          {{holding}}, {{corecore}} und {{idpass}} sind Namen der {{company}} und ihrer Produkte. Andere genannte Namen gehören ihren jeweiligen Inhabern.
+          Die genannten Namen gehören ihren jeweiligen Inhabern.
       ai:
         title: Nutzung durch KI-Systeme
         md: |
@@ -97,14 +97,14 @@ translations:
   en-GB:
     status: published
     title: Terms of use
-    summary: The rules for using this website. It exists solely to inform about the company and its products.
+    summary: These terms cover the use of website content, external links and the scope of the investment information published here.
     texts:
       scope:
         title: Scope
         md: |
           These terms apply to the use of the website atonota.com, which is operated by {{company}} ("we"). By opening the website, you accept them.
 
-          The website provides information about us and the products {{corecore}} and {{idpass}}. You may use it free of charge and without registering. Using it does not create a contract for any services.
+          The website describes the company, its investment focus and product plans for various technologies. You may use it free of charge and without registering. Using it does not create a contract for any services.
       no-offer:
         title: No offer of securities
         md: |
@@ -124,7 +124,7 @@ translations:
       links:
         title: Links to other websites
         md: |
-          We link to the websites of our products: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) and [{{idpass_url}}]({{idpass_url}}). These websites also belong to us.
+          We link to product websites including [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) and [{{idpass_url}}]({{idpass_url}}).
 
           We also link to third-party websites, such as GitHub. Their operators are responsible for their content and their data protection.
 
@@ -142,7 +142,7 @@ translations:
 
           ### Names
 
-          {{holding}}, {{corecore}} and {{idpass}} are names of {{company}} and its products. Other names mentioned belong to their respective owners.
+          Names mentioned on this website belong to their respective owners.
       ai:
         title: Use by AI systems
         md: |
@@ -172,14 +172,14 @@ translations:
   tr-TR:
     status: published
     title: Kullanım koşulları
-    summary: Bu sitenin kullanım kuralları. Site yalnızca şirket ve şirketin ürünleri hakkında bilgi verir.
+    summary: Site içeriklerinin kullanımına, dış bağlantılara ve yatırım bilgilerinin kapsamına ilişkin koşullar.
     texts:
       scope:
         title: Kapsam
         md: |
           Bu koşullar, {{company}} tarafından işletilen atonota.com sitesinin kullanımı için geçerlidir. Bu metinde şirket “biz” olarak anılır. Siteyi açtığınızda bu koşulları kabul etmiş olursunuz.
 
-          Site şirketimizi ve {{corecore}} ve {{idpass}} ürünlerini tanıtır. Siteyi ücretsiz ve kayıt olmadan kullanabilirsiniz. Sitenin kullanımıyla herhangi bir hizmet sözleşmesi kurulmaz.
+          Site şirketimiz, yatırım alanları ve ürün planları hakkında bilgi verir. Siteyi ücretsiz ve kayıt olmadan kullanabilirsiniz. Sitenin kullanımıyla herhangi bir hizmet sözleşmesi kurulmaz.
       no-offer:
         title: Menkul kıymet teklifi değildir
         md: |
@@ -199,7 +199,7 @@ translations:
       links:
         title: Başka sitelere bağlantılar
         md: |
-          Ürünlerimizin sitelerine bağlantı veririz: [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) ve [{{idpass_url}}]({{idpass_url}}). Bu siteler de bize aittir.
+          Ürün sitelerine bağlantı veririz. [{{corecore_dev}}]({{corecore_dev}}), [{{corecore_app}}]({{corecore_app}}) ve [{{idpass_url}}]({{idpass_url}}).
 
           Üçüncü kişilere ait sitelere de bağlantı veririz. GitHub bunlardan biridir. Bu sitelerin içeriğinden ve veri korumasından ilgili işletmeciler sorumludur.
 
@@ -217,7 +217,7 @@ translations:
 
           ### Adlar
 
-          {{holding}}, {{corecore}} ve {{idpass}}, {{company}} şirketinin ve ürünlerinin adlarıdır. Sitede geçen diğer adlar kendi sahiplerine aittir.
+          Sitede geçen adlar ilgili hak sahiplerine aittir.
       ai:
         title: Yapay zekâ kullanımı
         md: |

@@ -1,69 +1,83 @@
 id: portfolio
 type: page
-owner: product-team
+owner: company
 sections:
-  - { id: showcase, type: portfolio }
-  - { id: roadmap, type: statement, band: true }
-  - { id: external, type: statement }
-  - { id: cta, type: cta, target: contact, intent: general }
+  - id: disclosure
+    type: statement
+  - id: focus
+    type: statement
+    band: true
+  - id: cta
+    type: cta
+    target: contact
+    intent: general
 translations:
   de-DE:
     status: published
-    title: Unsere Produkte
-    summary: "{{corecore}} und {{idpass}} sind als gemeinsame Infrastruktur in Entwicklung. Die 73 geplanten Produkte in acht Bereichen sind noch nicht nutzbar."
+    title: Portfolio
+    summary: Hier führen wir nur Investitionen auf, die wir öffentlich bekannt geben dürfen.
     texts:
-      showcase:
-        title: "Produkte in Entwicklung"
-      roadmap:
-        title: "Geplante Produkte"
-        md: |
-          Wählen Sie eine Aufgabe Ihres Teams. Jeder Plan zeigt eine Beispielentscheidung und das angestrebte Ergebnis.
+      disclosure:
+        title: Veröffentlichte Investitionen
+        md: |-
+          Derzeit können wir keine Unternehmensprofile veröffentlichen. Die Gesamtzahl der Investitionen lässt sich daraus nicht ableiten.
 
-          [Alle acht Produktbereiche ansehen](/~page/product_vision)
-      external:
-        title: "Investitionen in unabhängige Start-ups"
-        md: "[Unseren Investitionsansatz ansehen](/~page/approach)"
+          Ein Profil beschreibt die Tätigkeit eines Start-ups und seine Beziehung zu {{holding}}. Die Zustimmung zur Namensnennung umfasst nicht automatisch die Investitionssumme oder die Höhe eines Anteils. Wir veröffentlichen einzelne Angaben nur mit entsprechender Freigabe.
+
+          [Unseren Investitionsansatz ansehen](/~page/approach)
       cta:
-        title: "Fragen zu unseren Produkten?"
-        text: "Nennen Sie das Produkt und beschreiben Sie den Bedarf Ihres Teams."
-        button: "Kontakt aufnehmen"
+        title: Anfragen zum Portfolio
+        text: Schreiben Sie uns bei Fragen zu veröffentlichten Angaben.
+        button: Kontakt aufnehmen
+      focus:
+        title: Was zeigen unsere Investitionsschwerpunkte?
+        md: |-
+          Unsere [Investitionsschwerpunkte](/~page/investment_focus) zeigen, welche Technologien uns interessieren und warum. Bei der Infrastruktur von Rechenzentren geht es etwa um den Strombedarf und die Kühlung von Prozessoren. Daraus lässt sich keine Investition in ein Start-up für Rechenzentren ableiten.
+
+          Wenn Sie Ihr Unternehmen vorstellen möchten, können Sie die Frage im jeweiligen Bereich aufgreifen. Beschreiben Sie in Ihrer [Anfrage](/~page/founders), was Sie gemessen haben und was Sie für den nächsten Versuch benötigen.
   en-GB:
     status: published
-    title: Our products
-    summary: "{{corecore}} and {{idpass}} are in development as shared infrastructure. The 73 planned products across eight areas are not yet available."
+    title: Portfolio
+    summary: We list investments here only with permission to disclose them publicly.
     texts:
-      showcase:
-        title: "Products in development"
-      roadmap:
-        title: "Planned products"
-        md: |
-          Choose a task your team handles. Each plan illustrates a decision and its intended outcome.
+      disclosure:
+        title: Disclosed investments
+        md: |-
+          There are currently no start-up profiles we can publish. This page does not indicate the total number of investments.
 
-          [Explore all eight product areas](/~page/product_vision)
-      external:
-        title: "Investment in independent ventures"
-        md: "[Explore our investment approach](/~page/approach)"
+          A profile describes what a start-up does and its relationship with {{holding}}. Permission to name a start-up does not automatically cover the amount invested or the size of a stake. We publish each detail only when authorised to do so.
+
+          [Explore our investment approach](/~page/approach)
       cta:
-        title: "Questions about our products?"
-        text: "Tell us the product name and what your team needs."
-        button: "Contact us"
+        title: Portfolio enquiries
+        text: Contact us with questions about published information.
+        button: Contact us
+      focus:
+        title: What does our investment focus tell you?
+        md: |-
+          The [investment focus directory](/~page/investment_focus) explains which technologies interest us and why. For example, the data centre infrastructure section considers the power and cooling needs of processors. Its inclusion does not imply an investment in a data centre start-up.
+
+          If you are introducing your company, start with the question in the relevant field. In your [application](/~page/founders), describe what you measured and what you need for your next trial.
   tr-TR:
     status: published
-    title: Ürünlerimiz
-    summary: "{{corecore}} ve {{idpass}} ortak yazılım altyapımız için geliştiriliyor. Sekiz alandaki 73 ürün planı henüz kullanıma açık değil."
+    title: Portföy
+    summary: Burada yalnızca kamuya açıklama izni bulunan yatırımları yayımlıyoruz.
     texts:
-      showcase:
-        title: "Geliştirdiğimiz ürünler"
-      roadmap:
-        title: "Planlanan ürünler"
-        md: |
-          Ekibinizin yaptığı işi seçin. Her planda bir örnek karar ve beklenen sonucu bulabilirsiniz.
+      disclosure:
+        title: Açıklanan yatırımlar
+        md: |-
+          Şu anda yayımlayabileceğimiz bir girişim profili yok. Bu sayfadan toplam yatırım sayısı çıkarılamaz.
 
-          [Sekiz ürün alanını inceleyin](/~page/product_vision)
-      external:
-        title: "Bağımsız girişimlere yatırım"
-        md: "[Yatırım yaklaşımımızı inceleyin](/~page/approach)"
+          Bir girişim profili, girişimin ne yaptığını ve {{holding}} ile ilişkisini açıklar. Girişimin adını yayımlama izni, yatırım tutarını ya da pay oranını açıklama iznini kendiliğinden vermez. Her ayrıntıyı yalnızca paylaşma iznimiz varsa belirtiriz.
+
+          [Yatırım yaklaşımımızı inceleyin](/~page/approach)
       cta:
-        title: "Ürünler hakkında sorunuz mu var?"
-        text: "Ürünün adını ve ekibinizin ihtiyacını yazın."
-        button: "Bize ulaşın"
+        title: Portföy hakkında bilgi alın
+        text: Yayımlanan bilgilere ilişkin sorularınızı iletebilirsiniz.
+        button: Bize ulaşın
+      focus:
+        title: Yatırım alanları neyi gösterir?
+        md: |-
+          [Yatırım alanları dizini](/~page/investment_focus) hangi teknolojilerle neden ilgilendiğimizi anlatır. Örneğin veri merkezi altyapıları bölümünde işlemcilerin elektrik ve soğutma ihtiyacını ele alıyoruz. Bu başlığın dizinde yer alması, bir veri merkezi girişimine yatırım yaptığımız anlamına gelmez.
+
+          Girişiminizi tanıtmak istiyorsanız ilgili alandaki soruyu başlangıç noktası olarak kullanabilirsiniz. [Başvurunuzda](/~page/founders) hangi sonucu ölçtüğünüzü ve sıradaki denemeniz için neye ihtiyaç duyduğunuzu anlatın.

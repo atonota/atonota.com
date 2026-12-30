@@ -44,7 +44,7 @@ translations:
         md: |
           - Die Website wurde noch nicht mit Menschen getestet, die im Alltag assistive Technologien wie Screenreader, Sprachsteuerung oder Schaltersteuerung nutzen.
           - Die Prüfungen laufen in Browser-Engines auf Desktop-Rechnern. Auf echten Geräten mit iOS und Android haben wir noch nicht geprüft.
-          - Verlinkte Dokumente, Websites anderer Anbieter und die Websites unserer Produkte liegen außerhalb dieser Erklärung.
+          - Verlinkte Dokumente, Websites anderer Anbieter und Produktwebsites liegen außerhalb dieser Erklärung.
 
           Wir arbeiten daran, diese Lücken zu schließen, und aktualisieren diese Erklärung, sobald neue Ergebnisse vorliegen.
       feedback:
@@ -96,7 +96,7 @@ translations:
         md: |
           - The website has not yet been tested with people who use assistive technologies such as screen readers, voice control or switch access in their daily lives.
           - The checks run in browser engines on desktop computers. We have not yet tested on real iOS and Android devices.
-          - Linked documents, websites of other providers and the websites of our products fall outside this statement.
+          - Linked documents, websites of other providers and product websites fall outside this statement.
 
           We are working to close these gaps and will update this statement as soon as new results are available.
       feedback:
@@ -148,7 +148,7 @@ translations:
         md: |
           - Site henüz günlük hayatta ekran okuyucu, sesli komut ya da anahtar erişimi gibi yardımcı teknolojiler kullanan kişilerle denenmedi.
           - Denetimler masaüstü bilgisayarlardaki tarayıcı motorlarında çalışır. Gerçek iOS ve Android cihazlarda henüz denetim yapmadık.
-          - Bağlantı verilen belgeler ve başka sağlayıcıların siteleri bu beyanın dışındadır. Ürünlerimizin siteleri de bu kapsamın dışında kalır.
+          - Bağlantı verilen belgeler ve başka sağlayıcıların siteleri bu beyanın dışındadır. Ürün siteleri de bu kapsamın dışında kalır.
 
           Bu eksikleri kapatmak için çalışıyoruz. Yeni sonuçlar çıktığında bu beyanı güncelleriz.
       feedback:

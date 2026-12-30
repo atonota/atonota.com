@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { site } from '../site.config.mjs';
-import { HEADER_NAV, LOCALES, PRIMARY_ACTION, registryLabel } from '../lib/registry.mjs';
+import { DETAIL_TEMPLATES, HEADER_NAV, LOCALES, PRIMARY_ACTION, registryLabel } from '../lib/registry.mjs';
 
 interface Props {
   ctx: any;
@@ -11,7 +11,7 @@ interface Props {
 }
 const { ctx, versions } = Astro.props;
 const { locale, route } = ctx;
-const here = route?.path ?? '';
+const here = route?.kind === 'detail' ? ctx.page(DETAIL_TEMPLATES[route.template].parent) : (route?.path ?? '');
 
 // Navigation entries in the owner's order; unpublished pages and empty dropdowns disappear.
 const isCurrent = (href: string | null) => !!href && (here === href || here.startsWith(`${href}/`));
@@ -27,9 +27,9 @@ const items = HEADER_NAV.map((entry) => {
   return links.length ? { kind: 'dropdown', id: entry.id, label: ctx.t(entry.label), links, current: links.some((l) => l.current) } : null;
 }).filter(Boolean) as any[];
 
-// The primary action carries the product, service or solution of the current page.
+// Contact requests do not imply an investment in a product.
 const context: Record<string, string> = { intent: PRIMARY_ACTION.intent };
-if (route?.kind === 'detail' && route.collection === 'portfolio') context.company_id = route.id;
+
 const cta = ctx.page(PRIMARY_ACTION.page, context);
 
 const languages = LOCALES.map((l) => ({ ...l, version: versions.find((v) => v.locale === l.code) }));

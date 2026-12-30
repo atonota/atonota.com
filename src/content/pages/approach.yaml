@@ -16,76 +16,85 @@ sections:
 translations:
   tr-TR:
     status: published
-    title: "Yatırım yaklaşımımız"
-    summary: "{{holding}} olarak bağımsız girişimlere yatırım yapıyoruz. Bir girişimi değerlendirirken müşterinin bugün nasıl çalıştığına ve ürünün bu işi nasıl değiştirdiğine bakıyoruz."
+    title: Yatırım yaklaşımımız
+    summary: "{{holding}} teknoloji girişimlerine yatırım yapar. Bir girişimin değerini anlamak için teknolojinin müşterinin işini nasıl değiştirdiğine bakıyoruz."
     texts:
       intro:
-        title: "Kurucuların kararları ve sermayenin rolü"
-        lead: "Müşteriden gelen bir talep, ekibin geliştirme önceliklerini değiştirebilir. Bu kararın gerekçesi, girişimin bir sonraki adımda neden sermayeye ihtiyaç duyduğunu anlamamıza yardımcı olur."
-        md: "Bağımsız girişimlerde kurucular kendi ürünlerini geliştirir, biz sermaye sağlarız. {{corecore}} ve {{idpass}} ise [kendi ekibimizin geliştirdiği ürünlerdir](/~page/portfolio). Girişimlere yaptığımız yatırımların ayrıntılarını burada yayımlamıyoruz."
+        title: Kurucuların kararları ve sermayenin rolü
+        lead: Müşteriden gelen bir talep, ekibin geliştirme önceliklerini değiştirebilir. Bu kararın gerekçesi, girişimin bir sonraki adımda neden sermayeye ihtiyaç duyduğunu anlamamıza yardımcı olur.
+        md: |-
+          Bir prototipin ilk denemesiyle günlük kullanım arasında fark olabilir. Hangi koşullarda sonuç değişiyor? Henüz sınanmamış varsayımları ölçülen sonuçlardan ayrı ele alıyoruz.
+
+          [Yatırım alanlarımız](/~page/investment_focus)
       questions:
-        title: "İlk görüşmenin odağı"
-        text: "Somut bir müşteri örneği, ihtiyacı ve ekibin tercihlerinin sonuçlarını birlikte görmemizi sağlar."
+        title: İlk görüşmenin odağı
+        text: Somut bir müşteri örneği, ihtiyacı ve ekibin tercihlerinin sonuçlarını birlikte görmemizi sağlar.
       need:
-        title: "Müşterinin ihtiyacı"
-        text: "Müşterinin işi nerede aksıyor? Bugün bu sorunu nasıl çözüyor?"
+        title: Müşterinin ihtiyacı
+        text: Müşterinin işi nerede aksıyor? Bugün bu sorunu nasıl çözüyor?
       solution:
-        title: "Ürünün gelişimi"
-        text: "Ekip bugüne kadar ne geliştirdi? Müşterilerden öğrendikleri hangi ürün kararını etkiledi?"
+        title: Ürünün gelişimi
+        text: Teknolojiyi hangi koşullarda sınadınız? Hangi sonuç kararınızı değiştirdi?
       fit:
-        title: "Yatırımın amacı"
-        text: "Girişim hangi aşamada? Kurucular yatırımla hangi adımı atmayı planlıyor?"
+        title: Yatırımın amacı
+        text: Girişim hangi aşamada? Kurucular yatırımla hangi adımı atmayı planlıyor?
       connect:
-        title: "Girişiminizi tanıtın"
-        lead: "Varsa herkese açık ürün bağlantısını ekleyin. İlk mesajınızda gizli belge paylaşmayın."
+        title: Girişiminizi tanıtın
+        lead: Varsa herkese açık ürün bağlantısını ekleyin. İlk mesajınızda gizli belge paylaşmayın.
         md: "[Girişim başvurunuzu hazırlayın](/~page/founders). Teknik iş birliği için [iş ortaklığı seçeneklerini](/~page/partners) inceleyin."
   en-GB:
     status: published
-    title: "Our investment approach"
-    summary: "At {{holding}}, we invest in independent start-ups. We look at how customers work today and what changes when they use the product."
+    title: Our investment approach
+    summary: "{{holding}} invests in technology start-ups. To understand a venture’s potential, we look at how its technology changes the way customers work."
     texts:
       intro:
-        title: "Founders’ decisions and the role of capital"
-        lead: "A customer request can change what a team decides to build next. The reasons behind that decision help us understand why the business needs capital now."
-        md: "Independent founders develop their own products with capital we provide. {{corecore}} and {{idpass}} are among the [products we develop in-house](/~page/portfolio). We do not publish details of individual investments here."
+        title: Founders’ decisions and the role of capital
+        lead: A customer request can change what a team decides to build next. The reasons behind that decision help us understand why the business needs capital now.
+        md: |-
+          A prototype may perform differently in routine use. Under what conditions does the result change? We consider untested assumptions separately from measured results.
+
+          [Investment focus](/~page/investment_focus)
       questions:
-        title: "What we discuss with founders"
-        text: "A customer example helps us understand both the need and the consequences of the team’s decisions."
+        title: What we discuss with founders
+        text: A customer example helps us understand both the need and the consequences of the team’s decisions.
       need:
-        title: "Customer need"
-        text: "Where does the customer encounter difficulties? How do they deal with them today?"
+        title: Customer need
+        text: Where does the customer encounter difficulties? How do they deal with them today?
       solution:
-        title: "Product development"
-        text: "What has the team built so far? Which product decision changed as a result of customer feedback?"
+        title: Product development
+        text: Under what conditions did you test the technology? Which result changed your decision?
       fit:
-        title: "Use of capital"
-        text: "What stage has the business reached? What would the investment enable the founders to do next?"
+        title: Use of capital
+        text: What stage has the business reached? What would the investment enable the founders to do next?
       connect:
-        title: "Introduce your venture"
-        lead: "Include a public product link if available. Please leave confidential documents out of your first message."
+        title: Introduce your venture
+        lead: Include a public product link if available. Please leave confidential documents out of your first message.
         md: "[Prepare your application](/~page/founders). For technical collaboration, explore [partnerships](/~page/partners)."
   de-DE:
     status: published
-    title: "Unser Investitionsansatz"
-    summary: "Bei {{holding}} investieren wir in unabhängige Start-ups. Uns interessiert, wie die Kunden heute arbeiten und was sich für sie durch das Produkt ändert."
+    title: Unser Investitionsansatz
+    summary: "{{holding}} investiert in Technologie-Start-ups. Uns interessiert, wie die Technologie eines Unternehmens die Arbeitsweise seiner Kunden verändert."
     texts:
       intro:
-        title: "Die Rolle von Kapital bei der Produktentwicklung"
-        lead: "Ein Kundenwunsch kann die Prioritäten eines Teams verändern. Die Gründe für diese Entscheidung helfen uns zu verstehen, wofür das Unternehmen jetzt Kapital braucht."
-        md: "Wir stellen unabhängigen Gründungsteams Kapital für die Entwicklung eigener Produkte zur Verfügung. {{corecore}} und {{idpass}} gehören zu den [Produkten unseres eigenen Teams](/~page/portfolio). Einzelheiten zu einzelnen Investitionen veröffentlichen wir hier nicht."
+        title: Die Rolle von Kapital bei der Produktentwicklung
+        lead: Ein Kundenwunsch kann die Prioritäten eines Teams verändern. Die Gründe für diese Entscheidung helfen uns zu verstehen, wofür das Unternehmen jetzt Kapital braucht.
+        md: |-
+          Ein Prototyp kann im Alltag andere Ergebnisse liefern als im ersten Versuch. Unter welchen Bedingungen ändert sich das Ergebnis? Wir betrachten offene Annahmen getrennt von Messwerten.
+
+          [Investitionsschwerpunkte](/~page/investment_focus)
       questions:
-        title: "Im ersten Gespräch"
-        text: "Ein konkretes Kundenbeispiel zeigt uns den Bedarf und die Folgen der Entscheidungen im Team."
+        title: Im ersten Gespräch
+        text: Ein konkretes Kundenbeispiel zeigt uns den Bedarf und die Folgen der Entscheidungen im Team.
       need:
-        title: "Kundenbedarf"
-        text: "Wo treten im Arbeitsalltag Schwierigkeiten auf? Wie gehen die Kunden heute damit um?"
+        title: Kundenbedarf
+        text: Wo treten im Arbeitsalltag Schwierigkeiten auf? Wie gehen die Kunden heute damit um?
       solution:
-        title: "Produktentwicklung"
-        text: "Was hat das Team bisher entwickelt? Welche Produktentscheidung haben die Rückmeldungen der Kunden beeinflusst?"
+        title: Produktentwicklung
+        text: Unter welchen Bedingungen haben Sie die Technologie getestet? Welches Ergebnis hat Ihre Entscheidung verändert?
       fit:
-        title: "Einsatz des Kapitals"
-        text: "Wo steht das Unternehmen heute? Welchen nächsten Schritt würde die Investition ermöglichen?"
+        title: Einsatz des Kapitals
+        text: Wo steht das Unternehmen heute? Welchen nächsten Schritt würde die Investition ermöglichen?
       connect:
-        title: "Stellen Sie Ihr Start-up vor"
-        lead: "Falls vorhanden, fügen Sie einen öffentlichen Produktlink bei. Senden Sie in der ersten Nachricht keine vertraulichen Unterlagen."
+        title: Stellen Sie Ihr Start-up vor
+        lead: Falls vorhanden, fügen Sie einen öffentlichen Produktlink bei. Senden Sie in der ersten Nachricht keine vertraulichen Unterlagen.
         md: "[Anfrage vorbereiten](/~page/founders). Für technische Zusammenarbeit siehe [Partnerschaften](/~page/partners)."

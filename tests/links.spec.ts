@@ -1,3 +1,4 @@
+import { focusSources } from "../src/lib/focus-sources.mjs";
 import { expect, test } from '@playwright/test';
 import { BASE_URL } from '../playwright.config';
 import { company, site, SITE_BASE } from '../src/site.config.mjs';
@@ -50,7 +51,7 @@ test('internal links and in-page anchors resolve on every page; addresses have n
       continue;
     }
     if (target.origin !== origin) {
-      if (!PROFILES.has(href) && !ALLOWED_HOSTS.has(target.host) && !(LEGAL_PAGES.has(from) && LEGAL_HOSTS.has(target.host))) problems.push(`${label(from)} links to an unexpected host: ${href}`);
+      if (!Object.values(focusSources).some(([, , url]) => url === href) && !PROFILES.has(href) && !ALLOWED_HOSTS.has(target.host) && !(LEGAL_PAGES.has(from) && LEGAL_HOSTS.has(target.host))) problems.push(`${label(from)} links to an unexpected host: ${href}`);
       if (target.protocol !== 'https:') problems.push(`${label(from)} uses a non-https link: ${href}`);
       continue;
     }
@@ -103,10 +104,12 @@ test('external links are recorded @external', async ({ page, request }, testInfo
   }
 });
 
-// The portfolio leads to the page of each product; the platform page leads to the product site in the same language.
-test('the portfolio links to its product pages, and corecore to the product site, in the same language', async ({ page }) => {
+// The status directory leads to the page of each product; the platform page leads to the product site in the same language.
+test('the product status directory links to its product pages, and corecore to the product site, in the same language', async ({ page }) => {
   for (const [portfolio, lang] of [['de/portfolio', 'de'], ['en-gb/portfolio', 'en-gb'], ['tr/portfoy', 'tr']]) {
     await page.goto(portfolio);
+    await expect(page.locator('main')).not.toContainText(/corecore|idp pass/);
+    await page.goto(({de:'de/produktstatus','en-gb':'en-gb/product-status',tr:'tr/urun-durumu'} as Record<string,string>)[lang]);
     for (const slug of ['core-hr', 'crm', 'ecommerce', 'corecore']) {
       expect(await page.locator(`main a[href="${SITE_BASE}/${portfolio}/${slug}"]`).count(), `${portfolio} to ${slug}`).toBeGreaterThan(0);
     }

@@ -1,0 +1,65 @@
+id: focus_ads
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Dijital reklam teknolojileri"
+    summary: "Dijital reklam araçlarında bir kampanyanın satın alma kararına ek etkisini inceliyoruz."
+    texts:
+      thesis:
+        title: "Reklam olmadan da gerçekleşecek satışlar nasıl ayrılıyor?"
+        lead: "Ek satış başına maliyet, kampanya bütçesini belirlemeye yardımcı olabilir."
+        md: "İndirimler ve mevsimsel talep karşılaştırmayı yanıltabilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Karşılaştırma gruplarının nasıl seçildiğini, ölçüm dönemini ve veri kullanım sınırlarını açıklayın."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir mağaza benzer iki bölgede aynı fiyatı uygular. Yalnız birinde reklam verir ve siparişlerdeki değişimi karşılaştırır."
+        md: |
+          - [Siber güvenlik](/~page/focus_security)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=ads)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#ads)
+  en-GB:
+    status: published
+    title: "Digital advertising technology"
+    summary: "We look at how advertising tools measure additional purchases attributable to a campaign."
+    texts:
+      thesis:
+        title: "How are sales that would have happened anyway separated out?"
+        lead: "The cost per additional sale could guide campaign budgets."
+        md: "Discounts and seasonal demand could distort the comparison."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Explain group selection, the measurement period and limits on data use."
+      example:
+        title: "Illustrative scenario"
+        lead: "A shop sets identical prices in two similar regions. It advertises in one and compares changes in orders."
+        md: |
+          - [Cyber security](/~page/focus_security)
+          - [Introduce your venture in this field](/~page/founders?focus=ads)
+          - [Back to investment focus](/~page/investment_focus#ads)
+  de-DE:
+    status: published
+    title: "Digitale Werbetechnologien"
+    summary: "Wir betrachten, wie Werbetechnologien zusätzliche Käufe durch eine Kampagne messen."
+    texts:
+      thesis:
+        title: "Wie werden Käufe abgegrenzt, die ohnehin erfolgt wären?"
+        lead: "Die Kosten je zusätzlichem Verkauf könnten die Budgetplanung erleichtern."
+        md: "Rabatte und saisonale Nachfrage könnten den Vergleich verzerren."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Erläutern Sie Gruppenauswahl, Messzeitraum und Grenzen der Datennutzung."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Ein Händler bietet in zwei ähnlichen Regionen gleiche Preise an. Er wirbt nur in einer und vergleicht die Entwicklung der Bestellungen."
+        md: |
+          - [Cybersicherheit](/~page/focus_security)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=ads)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#ads)

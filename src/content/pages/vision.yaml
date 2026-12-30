@@ -2,93 +2,72 @@ id: vision
 type: page
 owner: company
 sections:
-  - id: intro
+  - id: history
     type: statement
-  - id: goals
-    type: pillars
-    band: true
-    items:
-      - { id: access, icon: key }
-      - { id: isolation, icon: shield }
-      - { id: source, icon: code }
-  - id: capital
+  - id: question
+    type: statement
+  - id: counter
+    type: statement
+  - id: thesis
     type: statement
 translations:
   tr-TR:
     status: published
-    title: "Vizyonumuz"
-    summary: "Kurumsal yazılımların geleceğini, ekiplerin ortak bilgilerle çalışabildiği bir düzende görüyoruz. Bu düzende her kurum kendi verileri ve yetkileri üzerinde söz sahibi olmalı."
+    title: Vizyonumuz
+    summary: Bir teknolojinin değerini, kullanıldığı yerde neyi değiştirdiğiyle ölçüyoruz.
     texts:
-      intro:
-        title: "Bir sipariş, üç ekibin sorumluluğu"
-        lead: "Bir müşteri sipariş ettiği masanın ölçülerini değiştirirse satış ekibi kaydı günceller. Değişiklik atölyeye ulaşmazsa usta ahşabı eski ölçülere göre kesebilir."
-        md: |
-          {{corecore}} ile tasarladığımız çalışma düzeninde atölye, kesime başlamadan önce güncel ölçüleri sipariş kaydında görebilmeli. Muhasebe de teslimatın ardından aynı kayda dayanarak faturayı hazırlayabilmeli. Her ekibin bu kayıtta hangi bilgilere erişeceğini ise görevi belirlemeli.
+      history:
+        title: Fabrikanın düzeni
+        md: Buhar gücüyle çalışan fabrikalarda makineler ortak bir mile bağlıydı. Elektrik motoru her makineye ayrı güç verebilince üretim hattını başka türlü kurmak mümkün oldu. Bu geçmiş, bize bir buluşun çevresinde nelerin değişebileceğini düşündürüyor.
+      question:
+        title: Yeni bir işlemci neyi değiştirir?
+        md: Bir veri merkezinin elektrik bağlantısı sabit kalsın. Yeni işlemci aynı enerjiyle daha fazla işi bitirebilir mi? Soğutma ihtiyacı artarsa ilk kazancın ne kadarı korunur?
+      counter:
+        title: Başka bir olasılık
+        md: Mevcut işlemciler günün bir bölümünde boşta kalıyorsa işlerin zamanlamasını değiştirmek yeterli olabilir. Bu durumda yeni donanımın ekonomik gerekçesi zayıflar.
+      thesis:
+        title: Görüşümüzü değiştirecek kanıt
+        md: |-
+          Aynı iş yükünde tamamlanan iş başına toplam maliyete bakarız. Yeni işlemci sahada bu maliyeti düşüremiyorsa laboratuvardaki hız artışını yeniden değerlendiririz.
 
-          [Ürün vizyonunu inceleyin](/~page/product_vision)
-      goals:
-        title: "Ürünlerimize yön veren tercihler"
-      access:
-        title: "Ortak giriş"
-        text: "{{idpass}} ile çalışanların her uygulama için ayrı bir hesap açmadan işlerine devam edebilmesini amaçlıyoruz."
-      isolation:
-        title: "Şirkete özel alan"
-        text: "{{corecore}} tasarımında her şirket için ayrı bir site ve veritabanı öngörüyoruz. Böylece her şirket kendi üyelerinin yetkilerini bağımsız olarak belirleyebilmeli."
-      source:
-        title: "İncelenebilir kod"
-        text: "Ekiplerin kullandıkları yazılımın nasıl çalıştığını görebilmeleri için kodu yayımlıyoruz."
-      capital:
-        title: "Araştırma ve yatırımda müşteri ihtiyacı"
-        md: "[Araştırmalarımızda](/~page/research) bir bilginin kime, hangi kararı verirken gerektiğini inceliyoruz. [Yatırım görüşmelerinde](/~page/approach) de kurucuların müşterilerinden öğrendiklerine ve bu bilginin ürünü nasıl değiştirdiğine odaklanıyoruz."
+          [Yatırım alanlarımızı inceleyin](/~page/investment_focus)
   en-GB:
     status: published
-    title: "Our vision"
-    summary: "We envisage teams working from shared information while each organisation retains control of its records and decides who may act on its behalf."
+    title: Our vision
+    summary: We judge the value of a technology by what changes where people put it to work.
     texts:
-      intro:
-        title: "Three teams with a stake in one order"
-        lead: "When a customer changes the dimensions of a table, the sales team updates the order. Unless the workshop hears about the change, a joiner could cut the timber to the original dimensions."
-        md: |
-          In the workflow we envisage for {{corecore}}, the workshop could check the latest measurements before cutting. After delivery, accounts could use the same order to prepare the invoice. Each team’s responsibilities would determine which details it could see.
+      history:
+        title: The factory floor
+        md: In steam-powered factories, machines drew power from a common shaft. Individual electric motors made it possible to rearrange the production line. That history prompts us to ask what else might change around an invention.
+      question:
+        title: What changes with a new processor?
+        md: Suppose a data centre has a fixed power supply. Can a new processor complete more work with the same energy? How much of that gain survives an increase in cooling demand?
+      counter:
+        title: Another possibility
+        md: If existing processors sit idle for part of the day, a scheduling change might suffice. That would weaken the case for new hardware.
+      thesis:
+        title: What would change our view
+        md: |-
+          We look at the total cost per completed task under comparable loads. If the new processor fails to reduce that cost in practice, we reconsider the significance of its laboratory speed advantage.
 
-          [Explore the product vision](/~page/product_vision)
-      goals:
-        title: "Choices that shape our products"
-      access:
-        title: "Shared sign-in"
-        text: "Our aim with {{idpass}} is to let people move between applications without creating a separate account for each one."
-      isolation:
-        title: "Separate workspaces"
-        text: "The design for {{corecore}} calls for a separate site and database for each company. Each company should be able to set its own members’ permissions independently."
-      source:
-        title: "Code you can inspect"
-        text: "We publish our code so teams can see how the software they use works."
-      capital:
-        title: "Customer needs in research and investment"
-        md: "Our [research](/~page/research) looks at the information people need to make specific decisions. In [investment discussions](/~page/approach), we want to understand what founders learnt from customers and how that shaped their product."
+          [Explore our investment focus](/~page/investment_focus)
   de-DE:
     status: published
-    title: "Unsere Vision"
-    summary: "Wir wollen, dass Teams mit gemeinsamen Informationen arbeiten können. Jedes Unternehmen soll dabei selbst über seine Daten und Zugriffsrechte entscheiden."
+    title: Unsere Vision
+    summary: Wir messen den Wert einer Technologie daran, was sich durch ihren Einsatz vor Ort verändert.
     texts:
-      intro:
-        title: "Ein Auftrag, drei Teams"
-        lead: "Ändert ein Kunde die Maße eines bestellten Tisches, aktualisiert der Vertrieb den Auftrag. Erreicht die Änderung die Werkstatt zu spät, schneidet der Tischler das Holz womöglich nach den alten Maßen zu."
-        md: |
-          In unserem Entwurf für {{corecore}} soll die Werkstatt vor dem Zuschnitt die aktuellen Maße im Auftrag prüfen können. Nach der Lieferung soll die Buchhaltung anhand desselben Auftrags die Rechnung erstellen können. Welche Angaben ein Team einsehen darf, soll von seinen Aufgaben abhängen.
+      history:
+        title: Die Fabrikhalle
+        md: In dampfbetriebenen Fabriken trieb eine gemeinsame Welle die Maschinen an. Einzelne Elektromotoren ermöglichten eine andere Anordnung der Fertigungslinie. Diese Geschichte lädt dazu ein, auch das Umfeld einer Erfindung zu betrachten.
+      question:
+        title: Was verändert ein neuer Prozessor?
+        md: Angenommen, die Anschlussleistung eines Rechenzentrums bleibt gleich. Kann ein neuer Prozessor mit derselben Energie mehr Aufgaben erledigen? Wie viel bleibt davon übrig, wenn der Kühlbedarf steigt?
+      counter:
+        title: Eine andere Möglichkeit
+        md: Sind die vorhandenen Prozessoren zeitweise ungenutzt, könnte ein anderer Zeitplan genügen. Dann wäre neue Hardware wirtschaftlich weniger attraktiv.
+      thesis:
+        title: Was unsere Einschätzung ändern würde
+        md: |-
+          Uns interessieren die Gesamtkosten je erledigter Aufgabe bei vergleichbarer Last. Sinken diese Kosten im Betrieb nicht, bewerten wir den Geschwindigkeitsvorteil aus dem Labor neu.
 
-          [Produktvision ansehen](/~page/product_vision)
-      goals:
-        title: "Was unsere Produkte prägt"
-      access:
-        title: "Gemeinsame Anmeldung"
-        text: "Mit {{idpass}} sollen Beschäftigte zwischen Anwendungen wechseln können, ohne jeweils ein neues Konto anzulegen."
-      isolation:
-        title: "Eigener Arbeitsbereich"
-        text: "Der Entwurf für {{corecore}} sieht für jedes Unternehmen eine eigene Website und eine eigene Datenbank vor. Jedes Unternehmen soll die Rechte seiner Mitglieder selbst festlegen können."
-      source:
-        title: "Einsehbarer Code"
-        text: "Wir veröffentlichen den Code, damit Teams die Funktionsweise ihrer Software nachvollziehen können."
-      capital:
-        title: "Kundenbedarf in Forschung und Investitionsentscheidungen"
-        md: "In unserer [Forschung](/~page/research) untersuchen wir, wer für welche Entscheidung welche Informationen braucht. In [Investitionsgesprächen](/~page/approach) interessiert uns, was die Gründer von ihren Kunden gelernt haben und wie das ihr Produkt geprägt hat."
+          [Investitionsschwerpunkte ansehen](/~page/investment_focus)

@@ -1,0 +1,65 @@
+id: focus_power
+type: page
+owner: company
+sections:
+  - { id: thesis, type: statement }
+  - { id: evidence, type: statement, band: true }
+  - { id: example, type: statement }
+translations:
+  tr-TR:
+    status: published
+    title: "Enerji üretimi ve elektrik altyapısı"
+    summary: "Elektrik üretimiyle şebekenin bu elektriği tüketiciye iletme kapasitesini birlikte inceliyoruz."
+    texts:
+      thesis:
+        title: "Ek üretim için ne kadar bağlantı kapasitesi gerekiyor?"
+        lead: "Üretim saatleri talebe uyduğunda mevcut bağlantıdan daha fazla elektrik satılabilir."
+        md: "Üretimin en yüksek olduğu saatlerde şebeke bağlantısı yetersiz kalabilir."
+      evidence:
+        title: "Hangi kanıt önemli?"
+        lead: "Saatlik üretimi, bağlantının mevcut durumunu ve kesinti sürelerini aynı dönem için gösterin."
+      example:
+        title: "Kurgusal örnek"
+        lead: "Bir santral, genişleme kararı öncesinde yaz aylarında üretebileceği elektriği şebekeye verebileceği miktarla karşılaştırır."
+        md: |
+          - [Veri merkezi altyapıları](/~page/focus_centres)
+          - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=power)
+          - [Yatırım alanlarına dönün](/~page/investment_focus#power)
+  en-GB:
+    status: published
+    title: "Power generation and grids"
+    summary: "We look at electricity generation alongside the capacity of the grid to deliver power."
+    texts:
+      thesis:
+        title: "What connection capacity would extra generation require?"
+        lead: "Matching generation to demand could increase electricity sales through an existing connection."
+        md: "The grid connection may be insufficient at peak output."
+      evidence:
+        title: "What evidence matters?"
+        lead: "Show hourly output, connection status and interruptions over the same period."
+      example:
+        title: "Illustrative scenario"
+        lead: "Before expanding, a generator compares potential summer production with the amount it could export to the grid."
+        md: |
+          - [Data centre infrastructure](/~page/focus_centres)
+          - [Introduce your venture in this field](/~page/founders?focus=power)
+          - [Back to investment focus](/~page/investment_focus#power)
+  de-DE:
+    status: published
+    title: "Stromerzeugung und Netze"
+    summary: "Wir betrachten die Stromerzeugung zusammen mit der Übertragungskapazität des Netzes."
+    texts:
+      thesis:
+        title: "Welche Anschlussleistung erfordert die zusätzliche Erzeugung?"
+        lead: "Passen Erzeugung und Nachfrage zeitlich zusammen, könnte der bestehende Anschluss mehr Stromverkauf ermöglichen."
+        md: "Bei maximaler Erzeugung könnte die Anschlussleistung zu gering sein."
+      evidence:
+        title: "Welche Nachweise zählen?"
+        lead: "Zeigen Sie stündliche Erzeugung, Anschlussstatus und Unterbrechungen für denselben Zeitraum."
+      example:
+        title: "Fiktives Beispiel"
+        lead: "Vor einer Erweiterung vergleicht ein Kraftwerk die mögliche Sommerproduktion mit der einspeisbaren Strommenge."
+        md: |
+          - [Rechenzentren](/~page/focus_centres)
+          - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=power)
+          - [Zurück zu den Schwerpunkten](/~page/investment_focus#power)

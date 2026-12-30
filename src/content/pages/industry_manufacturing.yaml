@@ -24,7 +24,7 @@ translations:
         md: "Atölyenin 50 masalık siparişi için 200 ayak gerekir. Depodaki 160 ayakla ilk 40 masa tamamlanır. Planlamacı, kalan 10 masanın üretimini son 40 ayağın gelişine göre takvime alır."
       review:
         title: "Ekibiniz için sorular"
-        md: "Başka siparişlere ayrılan parçaları nasıl düşüyorsunuz? Teslim tarihi değişirse müşteriyi kim arıyor? Kalan işi hangi vardiya devralıyor?\n\n**İlgili ürün planları**\n\n[Kurumsal kaynak planlaması](/~products/product-erp)\n\n[Tedarik zinciri](/~products/product-supply-chain)\n\n[Tüm sektörler](/~page/sectors)"
+        md: "Başka siparişlere ayrılan parçaları nasıl düşüyorsunuz? Teslim tarihi değişirse müşteriyi kim arıyor? Kalan işi hangi vardiya devralıyor?\n\n**İlgili ürün planları**\n\n[Kurumsal kaynak planlaması](/~products/product-erp)\n\n[Tedarik zinciri](/~products/product-supply-chain)\n\n[Tüm uygulama sektörleri](/~page/sectors)"
   en-GB:
     status: published
     title: "Manufacturing"
@@ -39,7 +39,7 @@ translations:
         md: "A workshop needs 200 legs for 50 tables. With 160 in stock, it can finish 40 tables. The planner schedules the remaining ten around the delivery of the last 40 legs."
       review:
         title: "Questions for your team"
-        md: "How do you exclude parts held for other orders? Who contacts the customer if delivery changes? Which shift takes over unfinished work?\n\n**Related product plans**\n\n[Enterprise resource planning](/~products/product-erp)\n\n[Supply chain](/~products/product-supply-chain)\n\n[All industries](/~page/sectors)"
+        md: "How do you exclude parts held for other orders? Who contacts the customer if delivery changes? Which shift takes over unfinished work?\n\n**Related product plans**\n\n[Enterprise resource planning](/~products/product-erp)\n\n[Supply chain](/~products/product-supply-chain)\n\n[All industry applications](/~page/sectors)"
   de-DE:
     status: published
     title: "Fertigung"
@@ -54,4 +54,4 @@ translations:
         md: "Für 50 Tische braucht die Werkstatt 200 Beine. Mit den 160 Beinen im Lager kann sie 40 Tische fertigen. Die Fertigungsplanung richtet sich bei den letzten zehn Tischen nach dem Liefertermin der übrigen 40 Beine."
       review:
         title: "Fragen für Ihr Team"
-        md: "Wie berücksichtigen Sie bereits reservierte Teile? Wer meldet dem Kunden Terminänderungen? Welche Schicht übernimmt offene Arbeiten?\n\n**Passende Produktpläne**\n\n[Ressourcenplanung](/~products/product-erp)\n\n[Lieferkette](/~products/product-supply-chain)\n\n[Alle Branchen](/~page/sectors)"
+        md: "Wie berücksichtigen Sie bereits reservierte Teile? Wer meldet dem Kunden Terminänderungen? Welche Schicht übernimmt offene Arbeiten?\n\n**Passende Produktpläne**\n\n[Ressourcenplanung](/~products/product-erp)\n\n[Lieferkette](/~products/product-supply-chain)\n\n[Anwendungen nach Branche](/~page/sectors)"

@@ -24,7 +24,7 @@ translations:
         md: "Mağazaya sekiz koliden yedisi ulaşır. Dağıtım merkezi eksik koliyi başka bir araca ayrılan alanda bulur ve ertesi gün gönderir. Görevli, mağazadan son kolinin teyidini alınca kaydı kapatır."
       review:
         title: "Ekibiniz için sorular"
-        md: "Eksik koliyi kim araştırıyor? Alıcı yeni saati kabul etmezse hangi seçenekler var? Teslimi kapatmak için hangi belge gerekiyor?\n\n**İlgili ürün planları**\n\n[Tedarik zinciri](/~products/product-supply-chain)\n\n[Elektronik veri alışverişi](/~products/product-edi)\n\n[Müşteri desteği](/~products/product-help-desk)\n\n[Tüm sektörler](/~page/sectors)"
+        md: "Eksik koliyi kim araştırıyor? Alıcı yeni saati kabul etmezse hangi seçenekler var? Teslimi kapatmak için hangi belge gerekiyor?\n\n**İlgili ürün planları**\n\n[Tedarik zinciri](/~products/product-supply-chain)\n\n[Elektronik veri alışverişi](/~products/product-edi)\n\n[Müşteri desteği](/~products/product-help-desk)\n\n[Tüm uygulama sektörleri](/~page/sectors)"
   en-GB:
     status: published
     title: "Logistics"
@@ -39,7 +39,7 @@ translations:
         md: "Seven of eight parcels reach the shop. The distribution centre finds the last parcel in another vehicle’s loading bay and sends it the next day. The coordinator closes the record once the shop confirms receipt."
       review:
         title: "Questions for your team"
-        md: "Who investigates missing parcels? What if the recipient declines the new time? Which document is needed to close the delivery?\n\n**Related product plans**\n\n[Supply chain](/~products/product-supply-chain)\n\n[Electronic data interchange](/~products/product-edi)\n\n[Customer support](/~products/product-help-desk)\n\n[All industries](/~page/sectors)"
+        md: "Who investigates missing parcels? What if the recipient declines the new time? Which document is needed to close the delivery?\n\n**Related product plans**\n\n[Supply chain](/~products/product-supply-chain)\n\n[Electronic data interchange](/~products/product-edi)\n\n[Customer support](/~products/product-help-desk)\n\n[All industry applications](/~page/sectors)"
   de-DE:
     status: published
     title: "Logistik"
@@ -54,4 +54,4 @@ translations:
         md: "Sieben von acht Paketen erreichen die Filiale. Das Verteilzentrum findet das letzte Paket am Ladeplatz eines anderen Fahrzeugs und verschickt es am Folgetag. Erst nach der Eingangsbestätigung schließt die Disposition den Vorgang ab."
       review:
         title: "Fragen für Ihr Team"
-        md: "Wer sucht fehlende Pakete? Was passiert, wenn der Empfänger den Termin ablehnt? Welcher Beleg schließt den Vorgang ab?\n\n**Passende Produktpläne**\n\n[Lieferkette](/~products/product-supply-chain)\n\n[Elektronischer Datenaustausch](/~products/product-edi)\n\n[Kundenservice](/~products/product-help-desk)\n\n[Alle Branchen](/~page/sectors)"
+        md: "Wer sucht fehlende Pakete? Was passiert, wenn der Empfänger den Termin ablehnt? Welcher Beleg schließt den Vorgang ab?\n\n**Passende Produktpläne**\n\n[Lieferkette](/~products/product-supply-chain)\n\n[Elektronischer Datenaustausch](/~products/product-edi)\n\n[Kundenservice](/~products/product-help-desk)\n\n[Anwendungen nach Branche](/~page/sectors)"

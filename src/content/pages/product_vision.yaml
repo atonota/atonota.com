@@ -4,8 +4,8 @@ owner: product-team
 translations:
   tr-TR:
     status: published
-    title: "{{corecore}} ile geliştirme vizyonu"
-    summary: "{{corecore}} üzerinde geliştirmeyi planladığımız 73 ürün, sekiz çalışma alanını kapsıyor. Bu alanları, ekiplerin ortak kararları ve bilgi ihtiyaçları birbirine bağlıyor."
+    title: "Ürün planları"
+    summary: "Sekiz gruptaki 73 ürün planı, {{corecore}} için olası kullanım örneklerini gösterir. Her planda bir iş akışını ve erişim kurallarını inceleyebilirsiniz."
     texts:
       index:
         title: Ürün alanları
@@ -26,11 +26,11 @@ translations:
       technology:
         text: Bir ekip üyesinin uygulamalara erişimini yönetmek, yazılımı güncellemek ve gerektiğinde yedekten geri yüklemek.
       industries:
-        text: Klinik randevularından inşaat projelerine kadar her sektörün kendi işleyişine uygun yazılımlar geliştirmek.
+        text: Klinik randevularını düzenlemek veya bir inşaat projesindeki çizim değişikliklerini izlemek.
   en-GB:
     status: published
-    title: "Our vision for building with {{corecore}}"
-    summary: "Our plans for {{corecore}} span 73 products in eight areas. The connections reflect where teams share information and make decisions together."
+    title: "Product plans"
+    summary: "Explore 73 product plans in eight groups. Each plan illustrates a possible workflow and access rules for {{corecore}}."
     texts:
       index:
         title: Product areas
@@ -51,11 +51,11 @@ translations:
       technology:
         text: Manage a colleague’s access to applications, update software and restore data from backups when needed.
       industries:
-        text: Build software around the routines of each sector, from clinic appointments to construction projects.
+        text: Schedule clinic appointments or track changes to drawings on a construction project.
   de-DE:
     status: published
-    title: "Unsere Produktvision für {{corecore}}"
-    summary: "Auf Basis von {{corecore}} planen wir 73 Produkte in acht Bereichen. Sie verbinden Teams, die Informationen austauschen und gemeinsam entscheiden."
+    title: "Produktpläne"
+    summary: "Die 73 Produktpläne in acht Gruppen zeigen mögliche Einsatzgebiete von {{corecore}}. Jeder Plan beschreibt einen Ablauf und die zugehörigen Zugriffsrechte."
     texts:
       index:
         title: Produktbereiche
@@ -76,4 +76,4 @@ translations:
       technology:
         text: Zugriffsrechte für Anwendungen verwalten, Software aktualisieren und bei Bedarf Daten aus Sicherungen wiederherstellen.
       industries:
-        text: Software auf die Abläufe einzelner Branchen abstimmen, von der Terminvergabe in Kliniken bis zu Bauprojekten.
+        text: Termine in einer Klinik vereinbaren oder Planänderungen bei einem Bauprojekt verfolgen.

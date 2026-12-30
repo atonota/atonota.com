@@ -4,157 +4,157 @@ owner: company
 translations:
   tr-TR:
     status: published
-    title: "Basın ve marka"
-    summary: "Basın mensupları ve iş ortakları için {{holding}} şirket profili, marka kılavuzu ve görsel dosyalar. Yayın öncesinde kullanım kapsamını teyit edin."
+    title: Basın ve marka
+    summary: Basın mensupları ve iş ortakları için {{holding}} şirket profili, marka kılavuzu ve görsel dosyalar. Yayın öncesinde kullanım kapsamını teyit edin.
     texts:
       content:
-        title: "Kısa şirket tanıtımı"
-        quote: "{{holding}}, İstanbul merkezli bir teknoloji grubudur. Kendi araştırma ve geliştirme ekibiyle yazılım üretir ve bağımsız girişimlere yatırım yapar. Geliştirdiği ürünler arasında {{corecore}} platformu ve kimlik yönetimi için {{idpass}} yer alır."
-        legal: "Ticaret unvanı"
-        assets: "Logo dosyaları"
-        kit: "Marka paketini indir"
-        contents: "Paket içeriğini gör"
-        logo: "Logoyu indir"
-        copyProfile: "Şirket tanıtımını kopyala"
-        guide: "Marka kılavuzunu aç"
-        background: "Logonun kullanılacağı zemin"
-        light: "Açık"
-        dark: "Koyu"
-        vector: "Ölçeklenebilir vektör"
-        transparent: "Şeffaf"
-        packageTitle: "Marka paketi"
-        languages: "Türkçe, İngilizce ve Almanca"
-        updated: "Son güncelleme"
-        logos: "Açık ve koyu zemin için logolar"
-        guidance: "Marka kılavuzu ve kullanım önerileri"
-        palette: "Ekran renkleri ve yazı tipleri"
-        materials: "Şirket tanıtımları ve bilgi notları"
-        archive: "Dosya listesi ve değişiklikler"
-        press: "Basın için"
-        inBrief: "Tek cümlede {{holding}}"
-        sentence: "{{holding}}, İstanbul’da kendi yazılımını geliştiren ve bağımsız teknoloji girişimlerine yatırım yapan bir gruptur."
-        space: "Önerilen boşluk birimi X, amblemdeki yatay çizginin yarısıdır. Dört kenarda en az 1X bırakın. Ekranda yatay logo için 110 px, amblem için 24 px genişlikle başlayın. Gerçek boyutta okunabilirliği kontrol edin."
-        templates: "Sosyal medya, sunum ve duyuru şablonları"
-        additional: "Ürün bilgileri ve sessiz logo animasyonu"
-        tips: "Logo kullanım önerileri"
-        check: "Logoyu esnetmeyin. Gölge eklemeyin veya yeşil çizgiyi değiştirmeyin. Yazının zeminde okunabildiğini kontrol edin."
-        copySentence: "Cümleyi kopyala"
-        copy: "Kopyala"
-        profile: "Şirket bilgi notunu aç"
-        imprint: "Adres ve vergi bilgileri için Künye"
-        permission: "İzin ve ortak kullanım"
-        scope: "Dosyaları indirmek marka kullanım izni vermez. Haberinizde veya etkinliğinizde logoyu kullanmadan önce izin kapsamını teyit edin."
-        products: "{{holding}} çatı markadır. {{corecore}} ve {{idpass}} ayrı ürün adlarıdır. Ortaklık veya yatırım ilişkisini ancak ilgili tarafların onayıyla duyurun."
-        requests: "Değişiklik veya ortak duyuru için taslağı, yayın kanalını ve tarihi e-postayla gönderin. Yayımlamadan önce onay bekleyin."
-        contactTitle: "Basın iletişimi ve izin talepleri"
-        ink: "Koyu yazı"
-        accent: "Vurgu"
-        ground: "Açık zemin"
-        inverse: "Koyu zemin"
-        logoText: "Açık logo yazısı"
-        type: "Başlıklarda ve gövde metninde Outfit kullanın. Teknik örnekler için JetBrains Mono kullanın."
-        contact: "Basın sorularınız için yayın adınızı ve sorunuzu e-postayla iletin."
+        title: Kısa şirket tanıtımı
+        quote: İstanbul merkezli {{holding}}, teknoloji girişimlerine yatırım yapar. Yatırım alanları mikroelektronikten enerji altyapısına ve yaşam bilimlerine uzanır. Şirket, girişimlerin teknolojilerini hangi koşullarda sınadıklarıyla ve sermayeyi nasıl kullanacaklarıyla ilgilenir.
+        legal: Ticaret unvanı
+        assets: Logo dosyaları
+        kit: Marka paketini indir
+        contents: Paket içeriğini gör
+        logo: Logoyu indir
+        copyProfile: Şirket tanıtımını kopyala
+        guide: Marka kılavuzunu aç
+        background: Logonun kullanılacağı zemin
+        light: Açık
+        dark: Koyu
+        vector: Ölçeklenebilir vektör
+        transparent: Şeffaf
+        packageTitle: Marka paketi
+        languages: Türkçe, İngilizce ve Almanca
+        updated: Son güncelleme
+        logos: Açık ve koyu zemin için logolar
+        guidance: Marka kılavuzu ve kullanım önerileri
+        palette: Ekran renkleri ve yazı tipleri
+        materials: Şirket tanıtımları ve bilgi notları
+        archive: Dosya listesi ve değişiklikler
+        press: Basın için
+        inBrief: Tek cümlede {{holding}}
+        sentence: "{{holding}}, teknoloji girişimlerine yatırım yapar."
+        space: Önerilen boşluk birimi X, amblemdeki yatay çizginin yarısıdır. Dört kenarda en az 1X bırakın. Ekranda yatay logo için 110 px, amblem için 24 px genişlikle başlayın. Gerçek boyutta okunabilirliği kontrol edin.
+        templates: Sosyal medya, sunum ve duyuru şablonları
+        additional: Ürün bilgileri ve sessiz logo animasyonu
+        tips: Logo kullanım önerileri
+        check: Logoyu esnetmeyin. Gölge eklemeyin veya yeşil çizgiyi değiştirmeyin. Yazının zeminde okunabildiğini kontrol edin.
+        copySentence: Cümleyi kopyala
+        copy: Kopyala
+        profile: Şirket bilgi notunu aç
+        imprint: Adres ve vergi bilgileri için Künye
+        permission: İzin ve ortak kullanım
+        scope: Dosyaları indirmek marka kullanım izni vermez. Haberinizde veya etkinliğinizde logoyu kullanmadan önce izin kapsamını teyit edin.
+        products: "{{corecore}} ve {{idpass}} ürün adlarıdır. Ortaklık veya yatırım ilişkisini ancak ilgili tarafların onayıyla duyurun."
+        requests: Değişiklik veya ortak duyuru için taslağı, yayın kanalını ve tarihi e-postayla gönderin. Yayımlamadan önce onay bekleyin.
+        contactTitle: Basın iletişimi ve izin talepleri
+        ink: Koyu yazı
+        accent: Vurgu
+        ground: Açık zemin
+        inverse: Koyu zemin
+        logoText: Açık logo yazısı
+        type: Başlıklarda ve gövde metninde Outfit kullanın. Teknik örnekler için JetBrains Mono kullanın.
+        contact: Basın sorularınız için yayın adınızı ve sorunuzu e-postayla iletin.
   en-GB:
     status: published
-    title: "Press and brand"
-    summary: "Company profiles, brand guidelines and visual assets for journalists and partners covering {{holding}}. Please confirm usage rights before publication."
+    title: Press and brand
+    summary: Company profiles, brand guidelines and visual assets for journalists and partners covering {{holding}}. Please confirm usage rights before publication.
     texts:
       content:
-        title: "About {{holding}}"
-        quote: "{{holding}} is a technology group based in Istanbul. It develops software through in-house research and development and invests in independent ventures. Its products in development include the {{corecore}} platform and {{idpass}} for identity management."
-        legal: "Registered company name"
-        assets: "Logo files"
-        kit: "Download brand kit"
-        contents: "View kit contents"
-        logo: "Download logo"
-        copyProfile: "Copy company profile"
-        guide: "Open brand guide"
-        background: "Background for the logo"
-        light: "Light"
-        dark: "Dark"
-        vector: "Scalable vector"
-        transparent: "Transparent"
-        packageTitle: "Brand kit"
-        languages: "Turkish, English and German"
-        updated: "Last updated"
-        logos: "Logos for light and dark backgrounds"
-        guidance: "Brand guide and usage recommendations"
-        palette: "Screen colours and typefaces"
-        materials: "Company profiles and fact sheets"
-        archive: "File list and changes"
-        press: "For the press"
+        title: About {{holding}}
+        quote: Based in Istanbul, {{holding}} invests in technology start-ups. Its investment focus spans microelectronics, energy infrastructure and life sciences. The company looks at how founders test their technology and how they plan to use capital.
+        legal: Registered company name
+        assets: Logo files
+        kit: Download brand kit
+        contents: View kit contents
+        logo: Download logo
+        copyProfile: Copy company profile
+        guide: Open brand guide
+        background: Background for the logo
+        light: Light
+        dark: Dark
+        vector: Scalable vector
+        transparent: Transparent
+        packageTitle: Brand kit
+        languages: Turkish, English and German
+        updated: Last updated
+        logos: Logos for light and dark backgrounds
+        guidance: Brand guide and usage recommendations
+        palette: Screen colours and typefaces
+        materials: Company profiles and fact sheets
+        archive: File list and changes
+        press: For the press
         inBrief: "{{holding}} in one sentence"
-        sentence: "{{holding}} is an Istanbul technology group that develops its own software and invests in independent ventures."
-        space: "Use half the horizontal bar in the symbol as the suggested unit X. Leave at least 1X clear on each side. Start at 110 px wide for the logo and 24 px for the symbol. Check legibility at actual size."
-        templates: "Social media, slide and announcement templates"
-        additional: "Product information and silent logo animation"
-        tips: "Logo recommendations"
-        check: "Keep the logo proportions. Avoid shadows and keep the green bar intact. Check text contrast against the background."
-        copySentence: "Copy sentence"
-        copy: "Copy"
-        profile: "Open company fact sheet"
-        imprint: "Legal notice with address and tax details"
-        permission: "Permissions and co-branding"
-        scope: "Downloading these files does not grant permission to use the brand. Check the scope of permission before using the logo in coverage or at events."
-        products: "{{holding}} is the umbrella brand. {{corecore}} and {{idpass}} are separate product names. Get approval from those involved before announcing a partnership or investment."
-        requests: "For changes or joint announcements, email your draft, publication channel and date. Wait for approval before publishing."
-        contactTitle: "Press and permission requests"
-        ink: "Dark text"
-        accent: "Accent"
-        ground: "Light background"
-        inverse: "Dark background"
-        logoText: "Light logo text"
-        type: "Use Outfit for headings and body text. Use JetBrains Mono for technical examples."
-        contact: "For press enquiries, email your question and the name of your publication."
+        sentence: "{{holding}} invests in technology start-ups."
+        space: Use half the horizontal bar in the symbol as the suggested unit X. Leave at least 1X clear on each side. Start at 110 px wide for the logo and 24 px for the symbol. Check legibility at actual size.
+        templates: Social media, slide and announcement templates
+        additional: Product information and silent logo animation
+        tips: Logo recommendations
+        check: Keep the logo proportions. Avoid shadows and keep the green bar intact. Check text contrast against the background.
+        copySentence: Copy sentence
+        copy: Copy
+        profile: Open company fact sheet
+        imprint: Legal notice with address and tax details
+        permission: Permissions and co-branding
+        scope: Downloading these files does not grant permission to use the brand. Check the scope of permission before using the logo in coverage or at events.
+        products: "{{corecore}} and {{idpass}} are product names. Obtain approval from the parties involved before announcing a partnership or investment."
+        requests: For changes or joint announcements, email your draft, publication channel and date. Wait for approval before publishing.
+        contactTitle: Press and permission requests
+        ink: Dark text
+        accent: Accent
+        ground: Light background
+        inverse: Dark background
+        logoText: Light logo text
+        type: Use Outfit for headings and body text. Use JetBrains Mono for technical examples.
+        contact: For press enquiries, email your question and the name of your publication.
   de-DE:
     status: published
-    title: "Presse und Marke"
-    summary: "Unternehmensprofil, Markenleitfaden und Bildmaterial von {{holding}} für Medien und Partner. Bitte klären Sie die Nutzungsrechte vor der Veröffentlichung."
+    title: Presse und Marke
+    summary: Unternehmensprofil, Markenleitfaden und Bildmaterial von {{holding}} für Medien und Partner. Bitte klären Sie die Nutzungsrechte vor der Veröffentlichung.
     texts:
       content:
-        title: "Kurzprofil"
-        quote: "{{holding}} ist eine Technologiegruppe mit Sitz in Istanbul. Sie entwickelt eigene Software, betreibt Forschung und investiert in unabhängige Start-ups. Zu den Produkten in Entwicklung gehören die Plattform {{corecore}} und {{idpass}} für die Identitätsverwaltung."
-        legal: "Eingetragener Firmenname"
-        assets: "Logodateien"
-        kit: "Markenpaket herunterladen"
-        contents: "Paketinhalt ansehen"
-        logo: "Logo herunterladen"
-        copyProfile: "Firmenprofil kopieren"
-        guide: "Markenleitfaden öffnen"
-        background: "Hintergrund für das Logo"
-        light: "Hell"
-        dark: "Dunkel"
-        vector: "Skalierbare Vektorgrafik"
-        transparent: "Transparent"
-        packageTitle: "Markenpaket"
-        languages: "Türkisch, Englisch und Deutsch"
-        updated: "Zuletzt aktualisiert"
-        logos: "Logos für helle und dunkle Hintergründe"
-        guidance: "Markenleitfaden und Nutzungsempfehlungen"
-        palette: "Bildschirmfarben und Schriften"
-        materials: "Firmenprofile und Faktenblätter"
-        archive: "Dateiliste und Änderungen"
-        press: "Für die Presse"
+        title: Kurzprofil
+        quote: "{{holding}} hat seinen Sitz in Istanbul und investiert in Technologie-Start-ups. Zu den Schwerpunkten zählen Mikroelektronik, Energieinfrastruktur und Lebenswissenschaften. Das Unternehmen interessiert sich dafür, wie Gründungsteams ihre Technologie testen und Kapital einsetzen wollen."
+        legal: Eingetragener Firmenname
+        assets: Logodateien
+        kit: Markenpaket herunterladen
+        contents: Paketinhalt ansehen
+        logo: Logo herunterladen
+        copyProfile: Firmenprofil kopieren
+        guide: Markenleitfaden öffnen
+        background: Hintergrund für das Logo
+        light: Hell
+        dark: Dunkel
+        vector: Skalierbare Vektorgrafik
+        transparent: Transparent
+        packageTitle: Markenpaket
+        languages: Türkisch, Englisch und Deutsch
+        updated: Zuletzt aktualisiert
+        logos: Logos für helle und dunkle Hintergründe
+        guidance: Markenleitfaden und Nutzungsempfehlungen
+        palette: Bildschirmfarben und Schriften
+        materials: Firmenprofile und Faktenblätter
+        archive: Dateiliste und Änderungen
+        press: Für die Presse
         inBrief: "{{holding}} in einem Satz"
-        sentence: "{{holding}} ist eine Technologiegruppe aus Istanbul, die eigene Software entwickelt und in unabhängige Start-ups investiert."
-        space: "Als Einheit X empfehlen wir die halbe Länge des Querstrichs im Bildzeichen. Lassen Sie auf jeder Seite mindestens 1X frei. Beginnen Sie mit 110 px Breite für das Logo und 24 px für das Zeichen. Prüfen Sie die Lesbarkeit in Originalgröße."
-        templates: "Vorlagen für soziale Medien, Präsentationen und Mitteilungen"
-        additional: "Produktinformationen und stumme Logoanimation"
-        tips: "Empfehlungen zur Logonutzung"
-        check: "Behalten Sie die Proportionen bei. Vermeiden Sie Schatten und lassen Sie den grünen Balken unverändert. Prüfen Sie den Kontrast zum Hintergrund."
-        copySentence: "Satz kopieren"
-        copy: "Kopieren"
-        profile: "Faktenblatt öffnen"
-        imprint: "Impressum mit Anschrift und Steuerangaben"
-        permission: "Genehmigungen und gemeinsame Nutzung"
-        scope: "Der Download erteilt keine Erlaubnis zur Markennutzung. Klären Sie die Nutzung vorab für Ihren Beitrag oder Ihre Veranstaltung."
-        products: "{{holding}} ist die Dachmarke. {{corecore}} und {{idpass}} sind eigenständige Produktnamen. Holen Sie vor der Bekanntgabe von Partnerschaften oder Investitionen die Zustimmung der Beteiligten ein."
-        requests: "Senden Sie bei Änderungen oder gemeinsamen Ankündigungen den Entwurf, das Medium und den Termin per E-Mail. Warten Sie vor der Veröffentlichung auf die Freigabe."
-        contactTitle: "Pressekontakt und Nutzungsanfragen"
-        ink: "Dunkle Schrift"
-        accent: "Akzent"
-        ground: "Heller Hintergrund"
-        inverse: "Dunkler Hintergrund"
-        logoText: "Helle Logoschrift"
-        type: "Verwenden Sie Outfit für Überschriften und Fließtext. Nutzen Sie JetBrains Mono für technische Beispiele."
-        contact: "Für Presseanfragen senden Sie uns Ihre Frage und den Namen Ihres Mediums per E-Mail."
+        sentence: "{{holding}} investiert in Technologie-Start-ups."
+        space: Als Einheit X empfehlen wir die halbe Länge des Querstrichs im Bildzeichen. Lassen Sie auf jeder Seite mindestens 1X frei. Beginnen Sie mit 110 px Breite für das Logo und 24 px für das Zeichen. Prüfen Sie die Lesbarkeit in Originalgröße.
+        templates: Vorlagen für soziale Medien, Präsentationen und Mitteilungen
+        additional: Produktinformationen und stumme Logoanimation
+        tips: Empfehlungen zur Logonutzung
+        check: Behalten Sie die Proportionen bei. Vermeiden Sie Schatten und lassen Sie den grünen Balken unverändert. Prüfen Sie den Kontrast zum Hintergrund.
+        copySentence: Satz kopieren
+        copy: Kopieren
+        profile: Faktenblatt öffnen
+        imprint: Impressum mit Anschrift und Steuerangaben
+        permission: Genehmigungen und gemeinsame Nutzung
+        scope: Der Download erteilt keine Erlaubnis zur Markennutzung. Klären Sie die Nutzung vorab für Ihren Beitrag oder Ihre Veranstaltung.
+        products: "{{corecore}} und {{idpass}} sind Produktnamen. Holen Sie vor der Bekanntgabe von Partnerschaften oder Investitionen die Zustimmung der Beteiligten ein."
+        requests: Senden Sie bei Änderungen oder gemeinsamen Ankündigungen den Entwurf, das Medium und den Termin per E-Mail. Warten Sie vor der Veröffentlichung auf die Freigabe.
+        contactTitle: Pressekontakt und Nutzungsanfragen
+        ink: Dunkle Schrift
+        accent: Akzent
+        ground: Heller Hintergrund
+        inverse: Dunkler Hintergrund
+        logoText: Helle Logoschrift
+        type: Verwenden Sie Outfit für Überschriften und Fließtext. Nutzen Sie JetBrains Mono für technische Beispiele.
+        contact: Für Presseanfragen senden Sie uns Ihre Frage und den Namen Ihres Mediums per E-Mail.

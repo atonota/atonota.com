@@ -1,0 +1,175 @@
+---
+import Icon from './Icon.astro';
+import FocusOrbit from './FocusOrbit.astro';
+interface Props { ctx: any; directory?: boolean }
+const { ctx, directory = false } = Astro.props;
+const page = (id: string) => ctx.tr(ctx.records.pages.find((record: any) => record.id === id));
+const copy = page('investment_focus');
+const groups = [
+  ['ai', 'chips', 'quantum'],
+  ['power', 'centres', 'cloud'],
+  ['security', 'software', 'finance', 'ads'],
+  ['robotics', 'mobility', 'defence', 'space'],
+  ['biotech'],
+];
+const pairs = [['ai', 'centres'], ['power', 'centres'], ['cloud', 'software']];
+const area = (id: string) => page('focus_' + id);
+const target = (id: string) => directory ? '#' + id : ctx.page('focus_' + id);
+const [clear, prompt] = ctx.locale === 'tr-TR'
+  ? ['Seçimi temizleyin', 'İlişkiyi görmek için bir alan çifti seçin.']
+  : ctx.locale === 'de-DE'
+    ? ['Auswahl aufheben', 'Wählen Sie zwei verknüpfte Bereiche aus der Liste.']
+    : ['Clear selection', 'Choose a pair of areas to see how they relate.'];
+---
+<section class="section band" aria-labelledby="focus-map">
+  <div class="wrap focus-layout">
+    <div>
+      <h2 id="focus-map">{copy.map}</h2>
+      <p>{copy.note}</p>
+      <p><a class="more" href={ctx.page('portfolio')}>{page('portfolio').title}<Icon name="arrow" /></a></p>
+      {!directory && <p><a class="more" href={ctx.page('investment_focus')}>{copy.title}<Icon name="arrow" /></a></p>}
+      <FocusOrbit ctx={ctx} groups={groups} copy={copy} area={area} target={target} />
+    </div>
+    <ol class="branches" role="list">
+      {groups.map((group, i) => <li>
+        <h3><span aria-hidden="true">{ctx.number(i+1, {minimumIntegerDigits: 2})}</span>{copy.axes[i]}</h3>
+        <ul role="list">
+          {group.map(id => <li><a href={target(id)}>{area(id).title}</a></li>)}
+        </ul>
+      </li>)}
+    </ol>
+  </div>
+</section>
+{directory && <>
+  <section class="section" aria-labelledby="focus-pairs">
+    <div class="wrap focus-layout">
+      <h2 id="focus-pairs">{copy.compare}</h2>
+      <div data-focus-pairs>
+        <div class="choices" hidden>
+          {pairs.map(([a,b], i) => <button type="button" aria-controls={'pair-'+i} aria-pressed={i===0}>{area(a).title} + {area(b).title}</button>)}
+          <button type="button" data-clear>{clear}</button>
+        </div>
+        <div class="explanations" aria-live="polite">
+          <div data-empty hidden><p>{prompt}</p></div>
+          {pairs.map(([a,b], i) => <div id={'pair-'+i}>
+            <p class="statement-lead">{copy.pairs[i]}</p>
+            <ul class="links" role="list">{[a,b].map(id => <li><a class="more" href={target(id)}>{area(id).title}<Icon name="arrow-down" /></a></li>)}</ul>
+          </div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+  {groups.map((group,i) => <section class:list={['section', { band: i%2===0 }]} aria-labelledby={'axis-'+i}>
+    <div class="wrap">
+      <h2 id={'axis-'+i}>{copy.axes[i]}</h2>
+      {group.map(id => {
+        const {title, summary, texts} = area(id);
+        return <article class="focus-layout" aria-labelledby={id}>
+          <div>
+            <h3 id={id}>{title}</h3>
+            <p>{summary}</p>
+          </div>
+          <div>
+            <p class="statement-lead">{texts.thesis.title}</p>
+            <p>{texts.thesis.lead} {texts.thesis.md}</p>
+            <ul class="links" role="list">
+              <li><a class="more" href={ctx.page('focus_'+id)} aria-label={copy.detail+' ('+title+')'}>{copy.detail}<Icon name="arrow" /></a></li>
+              <li><a class="more" href={ctx.page('founders', { focus: id })} aria-label={copy.apply+' ('+title+')'}>{copy.apply}<Icon name="arrow" /></a></li>
+            </ul>
+          </div>
+        </article>;
+      })}
+      <a class="more" href="#focus-map">{copy.back}</a>
+    </div>
+  </section>)}
+</>}
+<script>
+  for (const root of document.querySelectorAll('[data-focus-pairs]')) {
+    const choices = root.querySelector<HTMLElement>('.choices')!;
+    const buttons = choices.querySelectorAll<HTMLButtonElement>('button[aria-controls]');
+    const clear = choices.querySelector<HTMLButtonElement>('[data-clear]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    empty.hidden = false;
+    function show(index: number) {
+      empty.style.visibility = index === -1 ? 'visible' : 'hidden';
+      clear.setAttribute('aria-disabled', String(index === -1));
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        document.getElementById(button.getAttribute('aria-controls')!)!.style.visibility = i === index ? 'visible' : 'hidden';
+      });
+    }
+    buttons.forEach((button, i) => button.addEventListener('click', () => show(button.getAttribute('aria-pressed') === 'true' ? -1 : i)));
+    clear.addEventListener('click', () => show(-1));
+    choices.addEventListener('keydown', event => { if (event.key === 'Escape') show(-1); });
+    show(0);
+    choices.hidden = false;
+  }
+</script>
+<style>
+  .focus-layout, .branches, .branches > li, .choices:not([hidden]) {
+    display: grid;
+    gap: var(--sp-5);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .focus-layout > *, .branches > li > * { min-width: 0; }
+  .focus-layout p { margin-block: var(--sp-3); }
+  .branches h3 { display: flex; gap: var(--sp-3); align-items: baseline; }
+  .branches h3 span { color: var(--c-primary-ink); font-size: var(--fs-body); }
+  .branches > li { gap: var(--sp-2); }
+  .branches ul { padding-inline-start: var(--sp-6); }
+  .branches ul li { position: relative; }
+  .branches ul li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline-start: calc(-1 * var(--sp-4));
+    width: var(--sp-3);
+    height: 50%;
+    border-inline-start: var(--line-w) solid var(--c-line-strong);
+    border-block-end: var(--line-w) solid var(--c-line-strong);
+  }
+  .branches ul li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--sp-4));
+    top: 50%;
+    bottom: 0;
+    border-inline-start: var(--line-w) solid var(--c-line-strong);
+  }
+  .branches a, button {
+    display: flex;
+    align-items: center;
+    min-height: var(--hit);
+    padding: var(--sp-2) var(--sp-3);
+    color: var(--c-primary-ink);
+    font-weight: var(--fw-medium);
+    text-align: start;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .branches a:hover, button:hover { background-color: var(--c-surface-2); }
+  .branches a:active, button:active { background-color: var(--c-lab-press); }
+  button { font-weight: var(--fw-strong); }
+  button[aria-pressed="true"] { background-color: var(--c-primary-soft); }
+  button[aria-pressed]::before { content: "✓"; visibility: hidden; margin-inline-end: var(--sp-2); }
+  button[aria-disabled="true"] { color: var(--c-ink-2); cursor: default; background: transparent; }
+  button[aria-pressed="true"]::before { visibility: visible; }
+  .choices:not([hidden]) { gap: var(--sp-1); }
+  .choices:not([hidden]) + .explanations { display: grid; }
+  .explanations > div { grid-area: 1/1; min-width: 0; }
+  article { padding-block: var(--sp-6); }
+  article + article { border-block-start: var(--line-w) solid var(--c-line); }
+  .links { display: flex; flex-wrap: wrap; column-gap: var(--sp-5); }
+  .more { white-space: normal; max-width: 100%; }
+  p .more { display: flex; width: fit-content; }
+  @media (min-width: 46rem) {
+    .focus-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--sp-7); }
+  }
+  @media (min-width: 65rem) {
+    .branches > li { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-4); }
+    .branches h3 { padding-block-start: var(--sp-2); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .branches a, button { transition: none; }
+  }
+</style>
