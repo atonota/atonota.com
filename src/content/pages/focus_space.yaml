@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Uydu ve uzay teknolojileri"
-    summary: "Uydu hizmetlerinde görev süresini, veri aktarımını ve işletme giderlerini birlikte değerlendiriyoruz."
+    summary: "Bir uydu hizmetinin maliyeti, uydunun ne kadar süreyle kullanılabildiğine bağlıdır. Bu yüzden görev süresine ve işletme giderlerine birlikte bakarız."
     texts:
       thesis:
         title: "Görev ömrü hizmet maliyetini nasıl etkiliyor?"
@@ -17,7 +17,7 @@ translations:
         md: "Yerdeki alıcıların kapasitesi sınırlıysa ek süre beklenen geliri sağlamayabilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Kamuya açık görev durumunu ve işletme maliyetlerini belirtin. Planlanan süreyi gerçekleşen süreden ayırın."
+        lead: "Kamuya açık görev kayıtlarında planlanan süreyi gerçekleşen süreyle karşılaştırırız. Bu fark işletme maliyetlerini nasıl etkiledi?"
       example:
         title: "Kurgusal örnek"
         lead: "Bir ekip aynı uydu için iki görev süresi varsayar. Kullanılabilir görüntü başına maliyeti iki durumda da hesaplar."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Satellites and space technology"
-    summary: "We consider mission duration, data transmission and operating costs for satellite services."
+    summary: "A satellite’s working life affects the cost of the service it provides. We weigh mission duration alongside operating costs."
     texts:
       thesis:
         title: "How does mission life affect service costs?"
@@ -36,7 +36,7 @@ translations:
         md: "Limited ground station capacity could constrain revenue from the extra time."
       evidence:
         title: "What evidence matters?"
-        lead: "Report public mission status and operating costs. Separate planned duration from elapsed time."
+        lead: "We compare planned and actual mission duration in public records and examine the effect on operating costs."
       example:
         title: "Illustrative scenario"
         lead: "A team models two lifetimes for one satellite. It calculates cost per usable image for each."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Satelliten und Raumfahrt"
-    summary: "Bei Satellitendiensten betrachten wir Missionsdauer, Datenübertragung und Betriebskosten gemeinsam."
+    summary: "Die Nutzungsdauer eines Satelliten beeinflusst die Kosten des Dienstes. Wir betrachten deshalb Einsatzdauer und Betriebskosten gemeinsam."
     texts:
       thesis:
         title: "Wie beeinflusst die Missionsdauer die Kosten des Dienstes?"
@@ -55,7 +55,7 @@ translations:
         md: "Begrenzte Bodenstationen könnten den zusätzlichen Erlös einschränken."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Nennen Sie den öffentlichen Missionsstand und die Betriebskosten. Trennen Sie geplante von bisheriger Laufzeit."
+        lead: "Wir vergleichen die geplante mit der tatsächlichen Einsatzdauer anhand öffentlicher Angaben und prüfen die Folgen für die Betriebskosten."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Team nimmt für denselben Satelliten zwei Laufzeiten an. Es berechnet jeweils die Kosten je nutzbarem Bild."

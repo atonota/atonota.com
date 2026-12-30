@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Biyoteknoloji ve ilaç"
-    summary: "Biyoteknoloji ve ilaç araştırmalarında yayımlanmış bulguların hangi aşamada doğrulandığını inceliyoruz."
+    summary: "Bir araştırma bulgusunun yatırım kararındaki ağırlığını, hangi aşamada ve nasıl doğrulandığı belirler."
     texts:
       thesis:
         title: "Bilimsel bulguyu hangi bağımsız inceleme destekliyor?"
@@ -17,7 +17,7 @@ translations:
         md: "Bir çalışma farklı koşullarda aynı sonucu vermeyebilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Yayının tarihini, araştırma aşamasını ve bağımsız incelemenin kapsamını belirtin."
+        lead: "Bir bulgunun ağırlığı araştırmanın aşamasına bağlıdır. Yayın tarihine ve bağımsız incelemenin kapsamına bakarız."
       example:
         title: "Kurgusal örnek"
         lead: "Bir ekip iki yayının aynı soruyu inceleyip incelemediğini araştırır. Ölçüm yöntemlerindeki farkları ayrı bir tabloda gösterir."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Biotechnology and pharmaceuticals"
-    summary: "We examine the validation stage of published findings in biotechnology and pharmaceutical research."
+    summary: "The weight we give a research finding depends on how and when it was validated."
     texts:
       thesis:
         title: "What independent review supports the finding?"
@@ -36,7 +36,7 @@ translations:
         md: "A study may yield different results under other conditions."
       evidence:
         title: "What evidence matters?"
-        lead: "Give the publication date, research stage and scope of independent review."
+        lead: "The research stage shapes how much weight we give a finding. We consider the publication date and the scope of independent review."
       example:
         title: "Illustrative scenario"
         lead: "A team checks whether two papers address the same question. It lists differences in measurement methods separately."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Biotechnologie und Arzneimittel"
-    summary: "In der Biotechnologie und Arzneimittelforschung betrachten wir den Prüfstand veröffentlichter Ergebnisse."
+    summary: "Wie stark ein Forschungsergebnis unsere Entscheidung beeinflusst, hängt von der Art und dem Zeitpunkt der Validierung ab."
     texts:
       thesis:
         title: "Welche unabhängige Prüfung stützt den Befund?"
@@ -55,7 +55,7 @@ translations:
         md: "Unter anderen Bedingungen könnte eine Studie abweichende Ergebnisse liefern."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Nennen Sie Veröffentlichungsdatum, Forschungsphase und Umfang der unabhängigen Prüfung."
+        lead: "Wie wir einen Befund gewichten, hängt von der Forschungsphase ab. Wir prüfen das Veröffentlichungsdatum und den Umfang der unabhängigen Begutachtung."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Team prüft, ob zwei Veröffentlichungen dieselbe Frage behandeln. Es hält Unterschiede der Messmethoden gesondert fest."

@@ -21,16 +21,16 @@ translations:
   de-DE:
     status: published
     title: Wir investieren in Technologie-Start-ups.
-    summary: Die Zukunft eines Prozessors entscheidet sich weit über das Labor hinaus. Was ein Entwurf leisten kann, hängt von der Präzision der Fertigung, der Kapazität des Rechenzentrums und der verfügbaren Netzleistung ab.
+    summary: Wir suchen Gründungsteams, deren Technologie den Arbeitsalltag ihrer Kunden verändert. Uns interessiert, was Kunden damit erstmals selbst erledigen können oder wo sie weniger Zeit verlieren.
     texts:
       hero:
-        primary: Investitionsschwerpunkte
+        primary: Wo wir investieren
         secondary: Ihr Start-up vorstellen
         about: Über {{holding}}
       approach:
         title: Unser Investitionsansatz
         md: |-
-          Unter welchen Bedingungen verändert eine Erfindung den Arbeitsalltag der Kunden? Die Antwort des Gründungsteams zeigt uns, wo Kapital etwas bewirken könnte.
+          Der erste Test zeigt, was eine Technologie leisten kann. Mit den Gründungsteams besprechen wir, was sie im Betrieb ihrer Kunden noch prüfen wollen. Kapital kann etwa den ersten Einsatz unter voller Last ermöglichen.
 
           [Unseren Investitionsansatz lesen](/~page/approach)
 
@@ -38,7 +38,7 @@ translations:
       founders:
         title: Für Gründungsteams
         md: |-
-          Wie haben Sie Ihre Technologie getestet? Beschreiben Sie, welchen Schritt eine Investition ermöglichen würde.
+          Wir möchten erfahren, was Sie bei Ihren ersten Tests gelernt haben und was Sie als Nächstes vorhaben.
 
           [Anfrage vorbereiten](/~page/founders)
       cta:
@@ -48,7 +48,7 @@ translations:
   en-GB:
     status: published
     title: We invest in technology start-ups.
-    summary: A processor’s future takes shape far beyond the lab. What a design can achieve depends on the precision of the factory, the capacity of the data centre and the power available from the grid.
+    summary: We look for founders whose technology changes how customers work. We want to know what customers can now do for themselves or where they save time.
     texts:
       hero:
         primary: Investment focus
@@ -57,7 +57,7 @@ translations:
       approach:
         title: Our investment approach
         md: |-
-          Under what conditions does an invention change how a customer works? A founder’s answer helps us understand where capital could make a difference.
+          An initial test shows what a technology can do. We talk to founders about what they still need to learn at a customer’s site. Capital could fund the first test at full capacity.
 
           [Read our investment approach](/~page/approach)
 
@@ -65,7 +65,7 @@ translations:
       founders:
         title: For founders
         md: |-
-          How have you tested your technology? Tell us what investment would allow you to do next.
+          We’d like to hear what you’ve learnt from testing and what you plan to do next.
 
           [Draft your application](/~page/founders)
       cta:
@@ -75,7 +75,7 @@ translations:
   tr-TR:
     status: published
     title: Teknoloji girişimlerine yatırım yapıyoruz.
-    summary: Bir işlemcinin geleceği laboratuvarın çok ötesinde biçimlenir. Fabrikanın üretim hassasiyeti, veri merkezinin kapasitesi ve şebekenin sağlayabildiği elektrik, aynı tasarımın neleri mümkün kılacağını belirler.
+    summary: Bir teknolojinin değerini, müşterinin çalışma biçiminde yarattığı değişimle ölçeriz. Kurucularla, müşterinin artık kendi başına yapabildiği işleri ve kazandığı zamanı konuşuruz.
     texts:
       hero:
         primary: Yatırım alanlarımız
@@ -84,7 +84,7 @@ translations:
       approach:
         title: Yatırım yaklaşımımız
         md: |-
-          Bir buluş hangi koşullarda müşterinin işini değiştirir? Kurucuların bu soruya verdikleri yanıt, sermayenin nerede etkili olabileceğini anlamamıza yardımcı olur.
+          İlk deneme, teknolojinin neler yapabildiğini gösterir. Kurucularla, müşterinin iş yerinde daha neleri sınamak istediklerini konuşuyoruz. Sermaye, örneğin ürünü ilk kez tam kapasitede denemeyi mümkün kılabilir.
 
           [Yatırım yaklaşımımızı okuyun](/~page/approach)
 
@@ -92,7 +92,7 @@ translations:
       founders:
         title: Kurucular için
         md: |-
-          Teknolojinizi nasıl sınadınız? Yatırımın hangi adımı mümkün kılacağını anlatın.
+          İlk denemelerden ne öğrendiğinizi ve sonraki adımınızı sizden dinlemek isteriz.
 
           [Başvuru taslağınızı hazırlayın](/~page/founders)
       cta:

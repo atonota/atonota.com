@@ -13,7 +13,7 @@ translations:
   tr-TR:
     status: published
     title: Yatırımcılar için
-    summary: İstanbul merkezli {{holding}}, teknoloji girişimlerine yatırım yapar. Şirket bilgilerine ve belge talep sürecine buradan ulaşabilirsiniz.
+    summary: "İstanbul merkezli {{holding}}, teknoloji girişimlerine yatırım yapar. Yatırımcı ilişkileri kapsamında şirket bilgilerini paylaşır ve belge taleplerini yanıtlarız."
     texts:
       profile:
         title: Şirket profili
@@ -25,9 +25,9 @@ translations:
       scope:
         title: Yayımlanan bilgiler
         md: |-
-          Şirket hakkında kısa bir tanıtım arıyorsanız basın bölümündeki metinleri inceleyin. Marka paketinde farklı zeminler için logo dosyaları ve kullanım önerileri de bulunur.
+          Bir yatırımın gerekçesini, teknolojinin müşteriye sağladığı fayda ve ekibin sermayeyle ulaşabileceği sonuç üzerinden değerlendiririz.
 
-          Bir yatırımın kamuya açıklanıp açıklanmadığını öğrenmek için portföye bakın. Yatırım yaklaşımı ise kurucuların teknik bulguları ile sermaye ihtiyaçları arasında nasıl bağ kurduğumuzu açıklar.
+          Açıklama izni verilen yatırımlar portföyde yer alır. Şirket tanıtımı ve logo dosyaları basın bölümündedir.
 
           [Şirket tanıtımı ve marka paketi](/~page/media)
 
@@ -45,7 +45,7 @@ translations:
   en-GB:
     status: published
     title: For investors
-    summary: Based in Istanbul, {{holding}} invests in technology start-ups. Find company information and learn how to request documents.
+    summary: "Based in Istanbul, {{holding}} invests in technology start-ups. We provide company information and respond to requests for documents."
     texts:
       profile:
         title: Company profile
@@ -57,9 +57,9 @@ translations:
       scope:
         title: Published information
         md: |-
-          For a brief company introduction, see the profiles in the media centre. The brand kit also includes logos for different backgrounds and guidance on their use.
+          We assess the value a technology creates for customers and what the team could achieve with new capital.
 
-          To check whether an investment has been disclosed, see the portfolio. Our investment approach explains how we relate founders’ technical findings to their funding needs.
+          The portfolio covers investments cleared for disclosure. Our press materials include a company profile and logo files.
 
           [Company profile and brand kit](/~page/media)
 
@@ -77,7 +77,7 @@ translations:
   de-DE:
     status: published
     title: Für Investoren
-    summary: "{{holding}} hat seinen Sitz in Istanbul und investiert in Technologie-Start-ups."
+    summary: "{{holding}} investiert von Istanbul aus in Technologieunternehmen. Wir geben Auskunft zum Unternehmen und beantworten Anfragen zu Unterlagen."
     texts:
       profile:
         title: Unternehmensprofil
@@ -89,9 +89,9 @@ translations:
       scope:
         title: Veröffentlichte Angaben
         md: |-
-          Eine kurze Vorstellung des Unternehmens finden Sie im Medienzentrum. Das Markenpaket enthält außerdem Logos für verschiedene Hintergründe und Hinweise zur Verwendung.
+          Wir prüfen, welchen Nutzen die Technologie für Kunden hat und was das Team mit zusätzlichem Kapital erreichen kann.
 
-          Ob wir eine Investition bekannt gegeben haben, erfahren Sie im Portfolio. Unser Investitionsansatz erläutert, wie wir technische Ergebnisse eines Gründungsteams mit seinem Kapitalbedarf in Verbindung bringen.
+          Im Portfolio stehen freigegebene Beteiligungen. Unser Pressebereich enthält ein Unternehmensprofil und Logodateien.
 
           [Unternehmensprofil und Markenpaket](/~page/media)
 

@@ -24,7 +24,7 @@ translations:
   en-GB:
     status: published
     title: Contact
-    summary: Email {{company}} with company, investment or partnership enquiries.
+    summary: Contact {{company}} by e-mail about investments, partnerships or company matters.
     texts:
       intro:
         title: What do you need help with?

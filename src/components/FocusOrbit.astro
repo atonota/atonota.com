@@ -101,8 +101,8 @@ const branches = groups.map((group,i) => {
   button:active { background-color: var(--c-lab-press); }
   button[aria-pressed="true"] { --c-focus: var(--c-surface); background-color: var(--c-primary-ink); color: var(--c-surface); font-weight: var(--fw-strong); }
   figcaption:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr); margin-top: var(--sp-4); }
-  figcaption > div { grid-area: 1/1; }
+  figcaption > div { grid-area: 1/1; min-inline-size: 0; }
   [inert] { visibility: hidden; }
-  a { display: grid; place-items: center; min-height: var(--hit); color: var(--c-primary-ink); }
+  a { display: block; align-content: center; min-height: var(--hit); color: var(--c-primary-ink); }
   @media (prefers-reduced-motion: reduce) { [data-ray], button:not([hidden]) { transition: none; } }
 </style>

@@ -5,12 +5,12 @@ translations:
   tr-TR:
     status: published
     title: Girişim başvurusu
-    summary: Teknoloji girişiminiz için yatırım arıyorsanız kısa bir tanıtım hazırlayın. Taslağı kontrol edip e-posta uygulamanızdan siz gönderirsiniz.
+    summary: "Girişiminizde hangi bulgu yönünüzü değiştirdi? İlk görüşmede bu kararı ve sermayenin önünüzde hangi imkânı açacağını anlamak isteriz."
     texts:
       content:
         title: Başvuru nasıl yapılır?
         guides: Kurucu rehberlerine bakın
-        steps: Sorunu, teknik kanıtı, ilerlemenizi ve sermaye ihtiyacınızı anlatın. Örneğin bir sensörü laboratuvarda denediyseniz ölçüm sonucunu yazın. Saha denemesi için gereken bütçeyi ayrıca belirtin. Başvurunuzu şu adrese gönderin.
+        steps: "Örneğin bir sensörü laboratuvarda denediyseniz ölçüm sonucunu ve saha denemesinin maliyetini paylaşabilirsiniz. Taslağı kontrol ettikten sonra kendi e-posta uygulamanızdan şu adrese gönderin."
         privacy: Taslak tarayıcınızda hazırlanır. Müşteri adlarını, kişisel verileri ve ticari sırları paylaşmayın. E-postanızı tarayıcıdan kullanıyorsanız özeti kopyalayın. Posta kutunuzda yeni bir ileti açın. Yukarıdaki adresi alıcı alanına yazın. Özeti iletiye yapıştırın ve içeriği kontrol edip gönderin.
         fields:
           - Girişiminizin adı
@@ -31,12 +31,12 @@ translations:
   en-GB:
     status: published
     title: Founder applications
-    summary: If you are seeking investment for a technology start-up, prepare a short introduction. Review the draft and send it from your email app.
+    summary: "What did you learn that changed your plans? We want to understand the decision you made and what new funding would make possible."
     texts:
       content:
         title: How to apply
         guides: See founder guides
-        steps: Outline the problem, technical evidence, progress and funding needs. For example, if you tested a sensor in the lab, include the result. List the budget for a field trial separately. Send your application to this address.
+        steps: "For a sensor tested in the lab, the reading and the cost of a field trial give us a starting point. Review your draft and send it from your email app to this address."
         privacy: Your browser prepares the draft. Leave out client names, personal data and trade secrets. If you use webmail, copy the summary. Compose a new message in your inbox. Enter the address above as the recipient. Paste the summary, review it and send the message.
         fields:
           - Start-up name
@@ -57,12 +57,12 @@ translations:
   de-DE:
     status: published
     title: Anfrage für Start-ups
-    summary: Sie suchen Kapital für Ihr Technologie-Start-up? Stellen Sie Ihr Vorhaben kurz vor. Prüfen und versenden Sie den Entwurf in Ihrem E-Mail-Programm.
+    summary: "Welche Erkenntnis hat Ihre Pläne verändert? Uns interessiert, wie Sie darauf reagiert haben und was Sie mit zusätzlichem Kapital erreichen könnten."
     texts:
       content:
         title: So stellen Sie Ihre Anfrage
         guides: Gründungsleitfäden ansehen
-        steps: Beschreiben Sie das Problem, technische Nachweise, Fortschritte und Ihren Kapitalbedarf. Haben Sie etwa einen Sensor im Labor getestet, nennen Sie das Messergebnis. Geben Sie das Budget für den Feldversuch separat an. Senden Sie Ihre Anfrage an diese Adresse.
+        steps: "Bei einem Sensor helfen uns beispielsweise der Messwert aus dem Labor und die Kosten eines Feldversuchs. Prüfen Sie den Entwurf und senden Sie ihn aus Ihrem E-Mail-Programm an diese Adresse."
         privacy: Der Entwurf entsteht im Browser. Lassen Sie Kundennamen, personenbezogene Daten und Geschäftsgeheimnisse weg. Nutzen Sie Webmail, kopieren Sie die Zusammenfassung. Öffnen Sie in Ihrem Postfach eine neue Nachricht. Tragen Sie die obige Adresse als Empfänger ein. Fügen Sie den Text ein, prüfen und versenden Sie ihn.
         fields:
           - Name Ihres Start-ups

@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Bulut bilişim"
-    summary: "Bulut hizmetlerinde işlem, depolama ve veri aktarımının toplam maliyete katkısını inceliyoruz."
+    summary: "Bir bulut hizmetinin maliyeti, müşterinin veriyi ne sıklıkta işlediğine, taşıdığına ve ne kadar süre sakladığına bağlıdır."
     texts:
       thesis:
         title: "İş yükü büyürken birim maliyet nasıl değişiyor?"
@@ -17,7 +17,7 @@ translations:
         md: "Veri taşıma ücretleri ve sağlayıcı değiştirme maliyeti tasarrufu aşabilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Faturayı hizmet türüne göre ayırın. Aynı hizmet düzeyinde tamamlanan işlem sayısını belirtin."
+        lead: "İki bulut hizmetini aynı hizmet düzeyinde tamamlanan işlem başına maliyetle karşılaştırırız."
       example:
         title: "Kurgusal örnek"
         lead: "Bir mağaza kampanya haftasını sıradan bir haftayla karşılaştırır. Her iki dönemde sipariş başına altyapı giderini hesaplar."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Cloud computing"
-    summary: "We examine how computing, storage and data transfer contribute to cloud costs."
+    summary: "Cloud costs depend on how often customers process and move data and how long they keep it."
     texts:
       thesis:
         title: "How does unit cost change as workloads grow?"
@@ -36,7 +36,7 @@ translations:
         md: "Transfer charges and switching costs may outweigh the savings."
       evidence:
         title: "What evidence matters?"
-        lead: "Break down bills by service and report completed transactions at the same service level."
+        lead: "We compare the cost per completed transaction at the same service level across cloud providers."
       example:
         title: "Illustrative scenario"
         lead: "A shop compares a promotional week with a typical week. It calculates infrastructure costs per order in each period."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Cloud-Computing"
-    summary: "Wir untersuchen, wie Rechenleistung, Speicher und Datentransfer zu den Cloud-Kosten beitragen."
+    summary: "Die Kosten hängen davon ab, wie oft Kunden Daten verarbeiten und übertragen und wie lange sie diese speichern."
     texts:
       thesis:
         title: "Wie entwickeln sich die Stückkosten bei wachsender Last?"
@@ -55,7 +55,7 @@ translations:
         md: "Datentransfer und Anbieterwechsel könnten mehr kosten als die Einsparung."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Gliedern Sie die Rechnung nach Dienst und nennen Sie die Vorgangszahl bei gleicher Dienstqualität."
+        lead: "Wir vergleichen die Kosten je abgeschlossener Transaktion bei gleichem Leistungsniveau."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Händler vergleicht eine Aktionswoche mit einer normalen Woche. Er berechnet die Infrastrukturkosten je Bestellung."

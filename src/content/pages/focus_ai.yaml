@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Yapay zekâ işlemcileri"
-    summary: "Yapay zekâ modellerini çalıştıran yongalarda hız ile elektrik tüketimini birlikte ele alıyoruz."
+    summary: "Hızlı bir işlemci, bir veri merkezinin elektrik bütçesi içinde kaç doğru yanıt üretebilir?"
     texts:
       thesis:
         title: "Aynı enerjiyle kaç doğru sonuç alınabilir?"
@@ -17,7 +17,7 @@ translations:
         md: "Bellek ile işlemci arasındaki veri aktarımı bu kazancı azaltabilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Aynı model, doğruluk ve yanıt süresiyle yapılan testlerde sistemin toplam elektrik tüketimini karşılaştırın."
+        lead: "Aynı modelin aynı doğrulukta ve sürede yanıt vermesi için tüm sistemin tükettiği enerjiyi karşılaştırırız."
       example:
         title: "Kurgusal örnek"
         lead: "Bir çeviri hizmeti iki işlemciyi aynı metinlerle dener. Kalite eşiğini geçen çeviri başına enerjiyi ölçer."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "AI processors"
-    summary: "We consider both speed and electricity use in chips that run AI models."
+    summary: "How many accurate answers can a fast processor deliver within a data centre’s power budget?"
     texts:
       thesis:
         title: "How many accurate results can the same energy deliver?"
@@ -36,7 +36,7 @@ translations:
         md: "Moving data between memory and processor could erode that advantage."
       evidence:
         title: "What evidence matters?"
-        lead: "Compare total system energy with the same model, accuracy and response time."
+        lead: "We compare the energy the whole system uses to run the same model at equal accuracy and response time."
       example:
         title: "Illustrative scenario"
         lead: "A translation service tests two chips on identical texts. It measures energy per translation meeting its quality threshold."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "KI-Prozessoren"
-    summary: "Bei Chips für KI-Modelle betrachten wir Geschwindigkeit und Stromverbrauch gemeinsam."
+    summary: "Wie viele korrekte Antworten liefert ein schneller Prozessor mit der verfügbaren Energie eines Rechenzentrums?"
     texts:
       thesis:
         title: "Wie viele richtige Ergebnisse liefert dieselbe Energiemenge?"
@@ -55,7 +55,7 @@ translations:
         md: "Der Datentransfer zwischen Speicher und Prozessor könnte diesen Vorteil schmälern."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Vergleichen Sie den Energieverbrauch des Gesamtsystems bei gleichem Modell, gleicher Genauigkeit und Antwortzeit."
+        lead: "Wir vergleichen den Energiebedarf des gesamten Systems bei gleichem Modell, gleicher Genauigkeit und gleicher Antwortzeit."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Übersetzungsdienst testet zwei Chips mit identischen Texten. Er misst die Energie je Übersetzung, die seine Qualitätsvorgaben erfüllt."

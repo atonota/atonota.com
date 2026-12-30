@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Dijital reklam teknolojileri"
-    summary: "Dijital reklam araçlarında bir kampanyanın satın alma kararına ek etkisini inceliyoruz."
+    summary: "Bir kampanyanın değerini, reklamı görmese de alışveriş yapacak müşterileri hesaba katarak ölçeriz."
     texts:
       thesis:
         title: "Reklam olmadan da gerçekleşecek satışlar nasıl ayrılıyor?"
@@ -17,7 +17,7 @@ translations:
         md: "İndirimler ve mevsimsel talep karşılaştırmayı yanıltabilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Karşılaştırma gruplarının nasıl seçildiğini, ölçüm dönemini ve veri kullanım sınırlarını açıklayın."
+        lead: "Reklamın satışa katkısını ölçerken benzer müşteri gruplarını aynı dönemde karşılaştırırız. Veri kullanım izinleri analizin sınırını belirler."
       example:
         title: "Kurgusal örnek"
         lead: "Bir mağaza benzer iki bölgede aynı fiyatı uygular. Yalnız birinde reklam verir ve siparişlerdeki değişimi karşılaştırır."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Digital advertising technology"
-    summary: "We look at how advertising tools measure additional purchases attributable to a campaign."
+    summary: "To judge a campaign, we account for customers who would have bought the product without seeing the advert."
     texts:
       thesis:
         title: "How are sales that would have happened anyway separated out?"
@@ -36,7 +36,7 @@ translations:
         md: "Discounts and seasonal demand could distort the comparison."
       evidence:
         title: "What evidence matters?"
-        lead: "Explain group selection, the measurement period and limits on data use."
+        lead: "We compare sales across similar customer groups over the same period. Data permissions define what we can measure."
       example:
         title: "Illustrative scenario"
         lead: "A shop sets identical prices in two similar regions. It advertises in one and compares changes in orders."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Digitale Werbetechnologien"
-    summary: "Wir betrachten, wie Werbetechnologien zusätzliche Käufe durch eine Kampagne messen."
+    summary: "Bei der Bewertung einer Kampagne berücksichtigen wir, wer auch ohne Werbung gekauft hätte."
     texts:
       thesis:
         title: "Wie werden Käufe abgegrenzt, die ohnehin erfolgt wären?"
@@ -55,7 +55,7 @@ translations:
         md: "Rabatte und saisonale Nachfrage könnten den Vergleich verzerren."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Erläutern Sie Gruppenauswahl, Messzeitraum und Grenzen der Datennutzung."
+        lead: "Wir vergleichen den Absatz ähnlicher Kundengruppen im selben Zeitraum. Die Einwilligungen zur Datennutzung begrenzen die Auswertung."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Händler bietet in zwei ähnlichen Regionen gleiche Preise an. Er wirbt nur in einer und vergleicht die Entwicklung der Bestellungen."

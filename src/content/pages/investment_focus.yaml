@@ -5,45 +5,45 @@ translations:
   tr-TR:
     status: published
     title: Yatırım alanları
-    summary: "{{holding}} teknoloji girişimlerine yatırım yapar. Teknik bir gelişmenin maliyeti, kapasiteyi veya bilimsel kanıtı nasıl değiştirebileceğini inceliyoruz."
+    summary: "Bir işlemcinin nerede kullanılabileceğini, tasarımı kadar fabrikanın üretim kapasitesi ve şebekenin sağlayabildiği elektrik de belirler. Yatırımlarımızda bu bağlantıları gözetiriz."
     map: Beş eksende 15 yatırım alanı
-    note: Harita alanların nasıl gruplandığını gösterir. Gerçekleşen yatırımlara ilişkin açıklamalar portföyde yer alır.
+    note: "Her alanda farklı bir sorunun peşindeyiz. Açıklanmış yatırımlarımızı portföyde ayrı tutuyoruz."
     axes: [Hesaplama ve mikroelektronik, Enerji ve dijital altyapı, Dijital ekonomi ve güvenlik, "Sanayi, hareket ve uzay", Yaşam bilimleri]
     compare: Alanların ilişkisini inceleyin
     pairs:
       - İşlemciler daha az elektrikle aynı işi yaparsa veri merkezinin soğutma yükü azalabilir. Ancak kabin başına işlemci sayısı artarsa toplam tüketim yine yükselebilir.
       - Şebekeye bağlantı sınırı, bir veri merkezinin aynı anda çalıştırabileceği sunucu sayısını kısıtlayabilir. Yeni bir salon açmak tek başına bu sınırı değiştirmeyebilir.
-      - Buluta taşınan bir sipariş uygulamasında yoğun saatlerin maliyeti önem kazanabilir. Sipariş başına gideri anlamak için iki sistemde de aynı dönemi karşılaştırın.
+      - Bir sipariş uygulamasını buluta taşımanın etkisini ölçerken aynı dönemde sipariş başına düşen maliyeti karşılaştırırız.
     detail: Alanı inceleyin
     apply: Bu alanda girişiminizi tanıtın
     back: Haritaya dönün
   en-GB:
     status: published
     title: Investment focus
-    summary: "{{holding}} invests in technology ventures. We explore how technical advances could change costs, capacity or the strength of scientific evidence."
+    summary: "Where a processor can be deployed depends on factory capacity and available power as well as chip design. These connections shape our investment decisions."
     map: 15 investment areas across five themes
-    note: The map groups areas of interest. Our portfolio lists disclosures about completed investments.
+    note: "Each field raises a different investment question. Our portfolio covers publicly disclosed investments."
     axes: [Computing and microelectronics, Energy and digital infrastructure, Digital economy and security, "Industry, mobility and space", Life sciences]
     compare: Explore connections between areas
     pairs:
       - More efficient processors could reduce cooling demand for the same workload. Adding more processors per rack could still increase overall consumption.
       - A grid connection can limit how many servers run at once. Opening another data hall alone may leave that limit unchanged.
-      - Peak demand can affect costs when an ordering system moves to the cloud. Compare both systems over the same period to understand cost per order.
+      - To assess a move to the cloud, we compare the cost per order across both systems over the same period.
     detail: Explore this area
     apply: Introduce your venture in this field
     back: Back to the map
   de-DE:
     status: published
-    title: Investitionsschwerpunkte
-    summary: "{{holding}} investiert in Technologieunternehmen. Wir untersuchen mögliche Auswirkungen technischer Fortschritte auf Kosten, Kapazität und wissenschaftliche Aussagekraft."
+    title: Wo wir investieren
+    summary: "Wo ein Prozessor zum Einsatz kommt, hängt auch von Fertigungskapazität und Stromversorgung ab. Solche Zusammenhänge prägen unsere Investitionsentscheidungen."
     map: 15 Bereiche in fünf Themenfeldern
-    note: Die Übersicht ordnet die Bereiche nach Themen. Angaben zu getätigten Investitionen finden Sie im Portfolio.
+    note: "Jedes Gebiet wirft eine eigene Investitionsfrage auf. Veröffentlichte Beteiligungen führen wir im Portfolio."
     axes: [Rechentechnik und Mikroelektronik, Energie und digitale Infrastruktur, Digitale Wirtschaft und Sicherheit, "Industrie, Mobilität und Raumfahrt", Lebenswissenschaften]
     compare: Zusammenhänge erkunden
     pairs:
       - Effizientere Prozessoren könnten bei gleicher Rechenlast weniger Kühlung benötigen. Mehr Prozessoren pro Serverschrank könnten den Gesamtverbrauch dennoch erhöhen.
       - Der Netzanschluss kann die Anzahl gleichzeitig laufender Server begrenzen. Ein zusätzlicher Serverraum allein ändert daran möglicherweise nichts.
-      - Nach dem Wechsel eines Bestellsystems in die Cloud können Lastspitzen die Kosten erhöhen. Vergleichen Sie die Kosten je Bestellung für beide Systeme im gleichen Zeitraum.
+      - Beim Wechsel in die Cloud vergleichen wir die Kosten je Bestellung in beiden Systemen im selben Zeitraum.
     detail: Bereich erkunden
     apply: Ihr Unternehmen in diesem Bereich vorstellen
     back: Zurück zur Übersicht

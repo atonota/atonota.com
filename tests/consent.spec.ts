@@ -46,7 +46,7 @@ test('a first visit shows the banner as a labelled region in every language; a r
     // Not a modal: no dialog role, no inert page.
     expect(await page.locator('[aria-modal="true"], dialog[open]').count()).toBe(0);
     // The example on the home page keeps its own hidden panels inert; the page around it stays usable.
-    expect(await page.locator('[inert]:not([data-company-lab] *, [data-vision-map] *)').count()).toBe(0);
+    expect(await page.locator('[inert]:not([data-company-lab] *, [data-vision-map] *, [data-focus-orbit] [id^="focus-theme-"])').count()).toBe(0);
     expect(await page.locator('[inert]:is(html, body, header, main, footer, nav, section), [inert] :is(main, header, footer)').count()).toBe(0);
   }
   const returning = await page.context().newPage();

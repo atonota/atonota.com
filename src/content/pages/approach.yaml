@@ -17,84 +17,84 @@ translations:
   tr-TR:
     status: published
     title: Yatırım yaklaşımımız
-    summary: "{{holding}} teknoloji girişimlerine yatırım yapar. Bir girişimin değerini anlamak için teknolojinin müşterinin işini nasıl değiştirdiğine bakıyoruz."
+    summary: "{{holding}} teknoloji girişimlerine yatırım yapar. Kurucularla, ürünün müşterinin işini nasıl değiştirdiğini ve sermayeyle hangi adımı atabileceklerini konuşuyoruz."
     texts:
       intro:
-        title: Kurucuların kararları ve sermayenin rolü
-        lead: Müşteriden gelen bir talep, ekibin geliştirme önceliklerini değiştirebilir. Bu kararın gerekçesi, girişimin bir sonraki adımda neden sermayeye ihtiyaç duyduğunu anlamamıza yardımcı olur.
+        title: Ürün günlük kullanımda nasıl çalışıyor?
+        lead: Bir ekibin üretim hattındaki kusurlu parçaları tanıyan bir kamera geliştirdiğini düşünelim.
         md: |-
-          Bir prototipin ilk denemesiyle günlük kullanım arasında fark olabilir. Hangi koşullarda sonuç değişiyor? Henüz sınanmamış varsayımları ölçülen sonuçlardan ayrı ele alıyoruz.
+          Hat hızlandığında kamera kaç kusurlu parçayı gözden kaçırıyor? Kaç sağlam parçayı kusurlu sayıyor? Bu iki sonucu mevcut yöntemle karşılaştırırız. Yatırımla ekip, aynı sonuçları başka bir üretim hattında da alıp alamayacağını sınayabilir.
 
           [Yatırım alanlarımız](/~page/investment_focus)
       questions:
-        title: İlk görüşmenin odağı
-        text: Somut bir müşteri örneği, ihtiyacı ve ekibin tercihlerinin sonuçlarını birlikte görmemizi sağlar.
+        title: Yatırım kararında neye bakıyoruz?
+        text: Ekibin ölçtüğü sonuçları ve henüz sınamadığı varsayımları ayrı değerlendiriyoruz.
       need:
         title: Müşterinin ihtiyacı
-        text: Müşterinin işi nerede aksıyor? Bugün bu sorunu nasıl çözüyor?
+        text: Müşterinin bugün kullandığı yöntemi ve bu yöntemin nerede yetersiz kaldığını anlamak istiyoruz.
       solution:
-        title: Ürünün gelişimi
-        text: Teknolojiyi hangi koşullarda sınadınız? Hangi sonuç kararınızı değiştirdi?
+        title: Kurucuların kararları
+        text: Bir denemeden sonra üründe neyi değiştirdiğiniz ve neden o yolu seçtiğiniz ilgimizi çekiyor.
       fit:
-        title: Yatırımın amacı
-        text: Girişim hangi aşamada? Kurucular yatırımla hangi adımı atmayı planlıyor?
+        title: Sermayenin rolü
+        text: Yatırımın hangi adımı mümkün kılacağını ve o adımın sonucunu nasıl ölçeceğinizi konuşuyoruz.
       connect:
         title: Girişiminizi tanıtın
-        lead: Varsa herkese açık ürün bağlantısını ekleyin. İlk mesajınızda gizli belge paylaşmayın.
-        md: "[Girişim başvurunuzu hazırlayın](/~page/founders). Teknik iş birliği için [iş ortaklığı seçeneklerini](/~page/partners) inceleyin."
+        lead: İlk mesajınızda gizli belge paylaşmayın.
+        md: "[Başvuru taslağınızı hazırlayın](/~page/founders). Teknik iş birliği için [iş ortaklığı seçeneklerini](/~page/partners) inceleyin."
   en-GB:
     status: published
     title: Our investment approach
-    summary: "{{holding}} invests in technology start-ups. To understand a venture’s potential, we look at how its technology changes the way customers work."
+    summary: "{{holding}} invests in technology start-ups. We talk to founders about how their product changes the way customers work and what capital would make possible."
     texts:
       intro:
-        title: Founders’ decisions and the role of capital
-        lead: A customer request can change what a team decides to build next. The reasons behind that decision help us understand why the business needs capital now.
+        title: How does the product perform in daily use?
+        lead: Imagine a team building a camera that spots faulty parts on a production line.
         md: |-
-          A prototype may perform differently in routine use. Under what conditions does the result change? We consider untested assumptions separately from measured results.
+          As the line speeds up, how many defects does the camera miss? How many good parts does it flag? We compare both figures with the current method. Investment could help the team test whether the results hold on a second production line.
 
           [Investment focus](/~page/investment_focus)
       questions:
-        title: What we discuss with founders
-        text: A customer example helps us understand both the need and the consequences of the team’s decisions.
+        title: What shapes our investment decisions?
+        text: We distinguish between what the team has measured and what it still needs to test.
       need:
         title: Customer need
-        text: Where does the customer encounter difficulties? How do they deal with them today?
+        text: We want to understand how customers do the job today and where that approach falls short.
       solution:
-        title: Product development
-        text: Under what conditions did you test the technology? Which result changed your decision?
+        title: Founders’ decisions
+        text: We’re interested in what you changed after a test and why.
       fit:
         title: Use of capital
-        text: What stage has the business reached? What would the investment enable the founders to do next?
+        text: We discuss what investment would let you do next and how you would measure the outcome.
       connect:
-        title: Introduce your venture
-        lead: Include a public product link if available. Please leave confidential documents out of your first message.
-        md: "[Prepare your application](/~page/founders). For technical collaboration, explore [partnerships](/~page/partners)."
+        title: Introduce your start-up
+        lead: Please leave confidential documents out of your first message.
+        md: "[Draft your application](/~page/founders). For technical collaboration, explore [partnerships](/~page/partners)."
   de-DE:
     status: published
     title: Unser Investitionsansatz
-    summary: "{{holding}} investiert in Technologie-Start-ups. Uns interessiert, wie die Technologie eines Unternehmens die Arbeitsweise seiner Kunden verändert."
+    summary: "{{holding}} investiert in Technologie-Start-ups. Mit Gründungsteams besprechen wir, wie ihr Produkt den Arbeitsalltag ihrer Kunden verändert und was Kapital ermöglichen würde."
     texts:
       intro:
-        title: Die Rolle von Kapital bei der Produktentwicklung
-        lead: Ein Kundenwunsch kann die Prioritäten eines Teams verändern. Die Gründe für diese Entscheidung helfen uns zu verstehen, wofür das Unternehmen jetzt Kapital braucht.
+        title: Wie bewährt sich das Produkt im Alltag?
+        lead: Nehmen wir an, ein Team entwickelt eine Kamera, die fehlerhafte Teile am Fließband erkennt.
         md: |-
-          Ein Prototyp kann im Alltag andere Ergebnisse liefern als im ersten Versuch. Unter welchen Bedingungen ändert sich das Ergebnis? Wir betrachten offene Annahmen getrennt von Messwerten.
+          Wie viele Fehler übersieht die Kamera, wenn das Band schneller läuft? Wie viele einwandfreie Teile stuft sie als fehlerhaft ein? Wir vergleichen beide Werte mit denen des bisherigen Verfahrens. Mit zusätzlichem Kapital könnte das Team die Ergebnisse an einer zweiten Linie überprüfen.
 
           [Investitionsschwerpunkte](/~page/investment_focus)
       questions:
-        title: Im ersten Gespräch
-        text: Ein konkretes Kundenbeispiel zeigt uns den Bedarf und die Folgen der Entscheidungen im Team.
+        title: Was zählt für unsere Investitionsentscheidung?
+        text: Wir unterscheiden zwischen den Messwerten des Teams und den Annahmen, die es noch prüfen möchte.
       need:
         title: Kundenbedarf
-        text: Wo treten im Arbeitsalltag Schwierigkeiten auf? Wie gehen die Kunden heute damit um?
+        text: Wir möchten verstehen, wie Kunden die Aufgabe heute lösen und wo sie an Grenzen stoßen.
       solution:
-        title: Produktentwicklung
-        text: Unter welchen Bedingungen haben Sie die Technologie getestet? Welches Ergebnis hat Ihre Entscheidung verändert?
+        title: Entscheidungen des Teams
+        text: Uns interessiert, was Sie nach einem Test am Produkt geändert haben und warum.
       fit:
         title: Einsatz des Kapitals
-        text: Wo steht das Unternehmen heute? Welchen nächsten Schritt würde die Investition ermöglichen?
+        text: Wir besprechen, welchen Schritt eine Investition ermöglichen würde und wie Sie das Ergebnis messen würden.
       connect:
         title: Stellen Sie Ihr Start-up vor
-        lead: Falls vorhanden, fügen Sie einen öffentlichen Produktlink bei. Senden Sie in der ersten Nachricht keine vertraulichen Unterlagen.
-        md: "[Anfrage vorbereiten](/~page/founders). Für technische Zusammenarbeit siehe [Partnerschaften](/~page/partners)."
+        lead: Bitte senden Sie in der ersten Nachricht keine vertraulichen Unterlagen.
+        md: "[Anfrage vorbereiten](/~page/founders). Informationen zur technischen Zusammenarbeit finden Sie unter [Partnerschaften](/~page/partners)."

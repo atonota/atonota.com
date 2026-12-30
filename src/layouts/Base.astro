@@ -173,7 +173,7 @@ const theme = {
           bands.forEach(function (b) { near.observe(b); });
         }
         if ('IntersectionObserver' in window) {
-          var items = document.querySelectorAll('main :is(.grid, .stats, .steps, .pillars, .paths, .people, .bento, .quotes, .events, .icon-list, .facts) > *');
+          var items = document.querySelectorAll('main :is(.grid, .stats, .steps, .pillars, .paths, .people, .bento, .quotes, .events, .icon-list, .facts, .branches) > *');
           var seen = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
               if (!e.isIntersecting) return;

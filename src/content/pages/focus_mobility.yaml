@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Otonom ulaşım"
-    summary: "Otonom taşıma sistemlerini denenen güzergâh, çevre koşulları ve insan gözetimiyle birlikte inceliyoruz."
+    summary: "Otonom bir aracın belirli bir rotadaki başarısı, farklı hava ve trafik koşullarına ne ölçüde taşınabilir?"
     texts:
       thesis:
         title: "Sistem hangi koşullarda kullanılabiliyor?"
@@ -17,7 +17,7 @@ translations:
         md: "Gözetim ihtiyacı veya hava koşulları kullanılabilir süreyi sınırlayabilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Deneme sınırlarını, gözetim şeklini ve insan müdahalesi gereken seferleri açıklayın."
+        lead: "Denemenin hangi koşullarda yapıldığı ve hangi seferlerde insan müdahalesi gerektiği, sonuçları nasıl yorumlayacağımızı belirler."
       example:
         title: "Kurgusal örnek"
         lead: "Bir depo iki bina arasında yük taşımayı dener. Yağışlı günlerde yarıda kalan seferleri ayrıca kaydeder."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Autonomous transport"
-    summary: "We consider autonomous transport within the routes, conditions and supervision actually tested."
+    summary: "How well does an autonomous vehicle’s performance on one route carry over to different weather and traffic conditions?"
     texts:
       thesis:
         title: "Under what conditions can the system operate?"
@@ -36,7 +36,7 @@ translations:
         md: "Supervision needs or weather could limit operating hours."
       evidence:
         title: "What evidence matters?"
-        lead: "Describe trial boundaries, supervision and trips requiring human intervention."
+        lead: "We interpret results in light of trial conditions, supervision and the journeys that required human intervention."
       example:
         title: "Illustrative scenario"
         lead: "A warehouse trials freight movements between two buildings. It records interrupted trips on rainy days separately."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Autonomer Verkehr"
-    summary: "Wir betrachten autonome Transporte auf erprobten Strecken unter den getesteten Bedingungen und der jeweiligen Aufsicht."
+    summary: "Wie gut lassen sich die Ergebnisse einer Teststrecke auf andere Wetterbedingungen und Verkehrslagen übertragen?"
     texts:
       thesis:
         title: "Unter welchen Bedingungen kann das System arbeiten?"
@@ -55,7 +55,7 @@ translations:
         md: "Aufsichtsbedarf oder Wetter könnten die Einsatzzeit begrenzen."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Beschreiben Sie Testgrenzen, Aufsicht und Fahrten mit menschlichen Eingriffen."
+        lead: "Wir bewerten die Ergebnisse anhand der Testbedingungen, der Aufsicht und der Fahrten, bei denen Menschen eingreifen mussten."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Lager erprobt Transporte zwischen zwei Gebäuden. Es erfasst abgebrochene Fahrten an Regentagen gesondert."

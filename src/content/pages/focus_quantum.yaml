@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Kuantum bilişim"
-    summary: "Kuantum bilgisayarlarla yapılan deneyleri aynı sorunu çözen klasik yöntemlerle karşılaştırıyoruz."
+    summary: "Bir kuantum sisteminin sağladığı avantajı, aynı işi yapan klasik yöntemle karşılaştırarak değerlendiririz."
     texts:
       thesis:
         title: "Deney hangi büyüklükteki sorunlarda işe yarıyor?"
@@ -17,7 +17,7 @@ translations:
         md: "Veri hazırlama ve tekrarlanan ölçümler toplam süreyi uzatabilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Yayımlanmış deneyin koşullarını, klasik karşılaştırmayı ve bağımsız tekrarın sonuçlarını belirtin."
+        lead: "Yayımlanan deneyin koşullarına, klasik yöntemle yapılan karşılaştırmaya ve bağımsız tekrarların sonuçlarına bakarız."
       example:
         title: "Kurgusal örnek"
         lead: "Bir araştırma grubu çizelgeleme problemini iki yöntemle çözer. Aynı çözüm kalitesine ulaşana kadar geçen süreyi kaydeder."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Quantum computing"
-    summary: "We compare quantum computing experiments with classical methods for solving the same problem."
+    summary: "We assess a quantum system’s advantage against a classical method performing the same task."
     texts:
       thesis:
         title: "At what problem size is the experiment useful?"
@@ -36,7 +36,7 @@ translations:
         md: "Preparing data and repeating measurements could extend the total time."
       evidence:
         title: "What evidence matters?"
-        lead: "Describe the published experiment, the classical benchmark and the results of independent replication."
+        lead: "We examine published test conditions, the classical benchmark and the results of independent replications."
       example:
         title: "Illustrative scenario"
         lead: "A research group solves a scheduling problem using two methods. It times each until both reach the same solution quality."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Quantencomputing"
-    summary: "Wir vergleichen Experimente auf Quantencomputern mit klassischen Verfahren für dieselbe Aufgabe."
+    summary: "Wir vergleichen ein Quantensystem mit einem klassischen Verfahren, das dieselbe Aufgabe löst."
     texts:
       thesis:
         title: "Für welche Problemgröße ist das Experiment nützlich?"
@@ -55,7 +55,7 @@ translations:
         md: "Datenvorbereitung und wiederholte Messungen könnten die Gesamtdauer erhöhen."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Beschreiben Sie den veröffentlichten Versuch, das klassische Vergleichsverfahren und die unabhängige Wiederholung."
+        lead: "Wir prüfen die veröffentlichten Versuchsbedingungen, den Vergleich mit klassischen Verfahren und unabhängige Wiederholungen."
       example:
         title: "Fiktives Beispiel"
         lead: "Eine Forschungsgruppe erstellt einen Zeitplan mit zwei Verfahren. Sie misst die Dauer bis zur gleichen Ergebnisqualität."

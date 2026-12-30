@@ -9,7 +9,7 @@ translations:
   tr-TR:
     status: published
     title: "Yarı iletken üretim teknolojileri"
-    summary: "Yonga üretiminde yeni bir yöntemin farklı üretim partilerinde nasıl sonuç verdiğine bakıyoruz."
+    summary: "Bir fabrikanın ürettiği yongaların ne kadarı müşterinin kalite koşullarını karşılıyor? Bu oran üretim maliyetini doğrudan etkiler."
     texts:
       thesis:
         title: "Laboratuvardaki sonuç seri üretimde tekrarlanabilir mi?"
@@ -17,7 +17,7 @@ translations:
         md: "Yeni kontrol adımlarının süresi uzarsa üretim hattının kapasitesi düşebilir."
       evidence:
         title: "Hangi kanıt önemli?"
-        lead: "Parti büyüklüğünü, kusur tanımını ve kabul edilen yonga oranını birlikte verin."
+        lead: "Üretim verimini karşılaştırırken parti büyüklüğünü ve hangi kusurların bir yongayı kullanılamaz kıldığını dikkate alırız."
       example:
         title: "Kurgusal örnek"
         lead: "Bir ekip yeni bir yüzey ölçüm aracını üç deneme partisinde kullanır. Hatalı retleri ayrıca kaydeder."
@@ -28,7 +28,7 @@ translations:
   en-GB:
     status: published
     title: "Semiconductor manufacturing"
-    summary: "We examine how a new chip manufacturing process performs across production batches."
+    summary: "What share of chips meet the customer’s requirements? That yield directly affects production costs."
     texts:
       thesis:
         title: "Can a laboratory result be repeated at scale?"
@@ -36,7 +36,7 @@ translations:
         md: "Extra inspection time could reduce line capacity."
       evidence:
         title: "What evidence matters?"
-        lead: "Report batch size, the definition of a defect and the proportion of chips accepted."
+        lead: "To compare chip yields, we consider batch size and which defects disqualify a chip."
       example:
         title: "Illustrative scenario"
         lead: "A team uses a new surface inspection tool on three trial batches. It records false rejections separately."
@@ -47,7 +47,7 @@ translations:
   de-DE:
     status: published
     title: "Halbleiterfertigung"
-    summary: "Wir betrachten, wie ein neues Verfahren zur Chipfertigung bei verschiedenen Produktionschargen abschneidet."
+    summary: "Welcher Anteil der Chips erfüllt die Anforderungen der Kunden? Diese Ausbeute beeinflusst direkt die Fertigungskosten."
     texts:
       thesis:
         title: "Lässt sich das Laborergebnis in der Serie wiederholen?"
@@ -55,7 +55,7 @@ translations:
         md: "Zusätzliche Prüfzeiten könnten den Durchsatz der Linie verringern."
       evidence:
         title: "Welche Nachweise zählen?"
-        lead: "Nennen Sie die Chargengröße, die Fehlerkriterien und den Anteil der freigegebenen Chips."
+        lead: "Beim Vergleich der Ausbeute berücksichtigen wir die Losgröße und die Fehler, die zum Ausschluss eines Chips führen."
       example:
         title: "Fiktives Beispiel"
         lead: "Ein Team prüft drei Testchargen mit einem neuen Messgerät für Oberflächen. Es erfasst irrtümlich aussortierte Chips gesondert."
