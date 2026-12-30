@@ -22,7 +22,7 @@ translations:
         md: |-
           Derzeit liegt kein Start-up-Profil zur Veröffentlichung vor. Daraus lässt sich die Gesamtzahl unserer Beteiligungen nicht ableiten.
 
-          Die Freigabe des Namens umfasst nicht immer die Investitionssumme oder die Beteiligungshöhe.
+          Jedes Profil beschreibt die Tätigkeit des Unternehmens und seine Beziehung zu {{holding}}. Die Freigabe des Namens umfasst nicht immer die Investitionssumme oder die Beteiligungshöhe.
 
           [Unseren Investitionsansatz ansehen](/~page/approach)
       cta:
@@ -45,7 +45,7 @@ translations:
         md: |-
           We have no start-up profiles to publish at present. This does not indicate the total number of investments.
 
-          Permission to name a company may not include the investment amount or our ownership stake.
+          Each profile describes what the company does and its relationship with {{holding}}. Permission to name a company may not include the investment amount or our ownership stake.
 
           [Explore our investment approach](/~page/approach)
       cta:
@@ -68,7 +68,7 @@ translations:
         md: |-
           Henüz kamuya açıklanmış bir girişim profili yok. Bu bilgi toplam yatırım sayısını göstermez.
 
-          Bir girişimin adını açıklama izni, yatırım tutarını veya pay oranını kapsamayabilir.
+          Her profilde girişimin faaliyetini ve {{holding}} ile ilişkisini açıklarız. Bir girişimin adını açıklama izni, yatırım tutarını veya pay oranını kapsamayabilir.
 
           [Yatırım yaklaşımımızı inceleyin](/~page/approach)
       cta:
