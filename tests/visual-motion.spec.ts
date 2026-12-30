@@ -120,9 +120,14 @@ test('investment comparison can be cleared without moving the next section', asy
   const box=page.locator('[data-focus-pairs]');
   const choices=box.locator('button[aria-controls]');
   const height=()=>box.evaluate(el=>el.getBoundingClientRect().height);
+  await expect(choices.first()).toHaveAttribute("aria-pressed","true");
   const initial=await height();
+  await choices.first().click();
+  await expect(box.locator("[data-clear]")).toBeDisabled();
+  expect(await height()).toBe(initial);
   for(const choice of await choices.all()){
     await choice.click();
+    await expect(choice).toHaveAttribute("aria-pressed","true");
     expect(await height()).toBe(initial);
     await box.locator('[data-clear]').click();
     await expect(box.locator('[aria-pressed=true]')).toHaveCount(0);
