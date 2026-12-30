@@ -149,23 +149,23 @@ const date = new Intl.DateTimeFormat(ctx.locale, {dateStyle:'long', timeZone:'UT
         </div>
       )}
       {id === 'open_source' || id === 'media' ? (
-        <div class="steps">
+        <div class="pub-steps">
           {guide.rows.map(([heading, body]) => (
             <details><summary>{heading}</summary><p>{body}</p></details>
           ))}
         </div>
       ) : id === 'product_status' ? (
-        <div class="steps">
+        <div class="pub-steps">
           {guide.rows.map(([heading, body],i) => (
             <details open={i === 0}><summary>{heading}</summary><p>{body}</p></details>
           ))}
         </div>
       ) : news || id === 'product_vision' ? (
-        <ol class="steps timeline">
+        <ol class="pub-steps pub-sequence">
           {guide.rows.map(([heading,body]) => <li><strong>{heading}</strong>{body}</li>)}
         </ol>
       ) : (
-        <dl class:list={['steps', {grid: id === 'cases' || id === 'sectors'}]}>
+        <dl class:list={['pub-steps', {grid: id === 'cases' || id === 'sectors'}]}>
           {guide.rows.map(([heading,body],i) => (
             <div class="pair">
               <dt>{heading}</dt>
@@ -194,12 +194,12 @@ const date = new Intl.DateTimeFormat(ctx.locale, {dateStyle:'long', timeZone:'UT
   dd { margin: 0; }
   strong, dt, summary, time { display: block; font-weight: var(--fw-strong); color: var(--c-primary-ink); }
   summary { display: list-item; cursor: pointer; min-block-size: var(--hit); padding-block: var(--sp-3); }
-  .steps { margin-block: var(--sp-5); }
-  details, label, .pair, .timeline li { border-block-start: var(--line-w) solid var(--c-line); }
-  .timeline li, .pair { padding-block: var(--sp-4); }
-  .timeline, ul { padding-inline-start: var(--sp-5); }
+  .pub-steps { margin-block: var(--sp-5); }
+  details, label, .pair, .pub-sequence li { border-block-start: var(--line-w) solid var(--c-line); }
+  .pub-sequence li, .pair { padding-block: var(--sp-4); }
+  .pub-sequence, ul { padding-inline-start: var(--sp-5); }
   nav { display: flex; gap: var(--sp-4); }
-  .steps:not(.grid) .pair { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); }
+  .pub-steps:not(.grid) .pair { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); }
   meter { display: block; inline-size: 100%; block-size: var(--sp-5); }
   nav { flex-wrap: wrap; margin-block-start: var(--sp-4); }
   a { display: block; min-block-size: var(--hit); padding-block: var(--sp-3); }

@@ -437,7 +437,7 @@ const portraits: Record<string, Record<keyof typeof labels, Copy>> = {
 const locale: keyof typeof labels = ctx.locale === 'de-DE' || ctx.locale === 'en-GB' ? ctx.locale : 'tr-TR'
 const copy = portraits[id]?.[locale]
 const t = labels[locale]
-const layout = ['work','approach','vision'].includes(id) ? 'timeline' :
+const layout = ['work','approach','vision'].includes(id) ? 'portrait-timeline' :
   ['group','partners','stewardship'].includes(id) ? 'roles' : 'sequence'
 ---
 {copy && (
@@ -474,17 +474,17 @@ const layout = ['work','approach','vision'].includes(id) ? 'timeline' :
   dl > div { background: var(--c-surface-2); padding: var(--sp-4); }
   dd { margin-block-start: var(--sp-3); }
   .roles dl > div { border-inline-start: var(--line-w) solid var(--c-primary-ink); }
-  .timeline ol { border-inline-start: var(--line-w) solid var(--c-line); padding-inline-start: var(--sp-4); }
-  .timeline li { border: 0; padding: 0; }
+  .portrait-timeline ol { border-inline-start: var(--line-w) solid var(--c-line); padding-inline-start: var(--sp-4); }
+  .portrait-timeline li { border: 0; padding: 0; }
   details { border-block-start: var(--line-w) solid var(--c-line); }
   details:last-child { border-block-end: var(--line-w) solid var(--c-line); }
   summary { min-block-size: var(--hit); padding-block: var(--sp-4); cursor: pointer; }
   details p { padding-block-end: var(--sp-4); }
   @media (min-width: 52rem) {
     .sequence ol { grid-template-columns: repeat(3,minmax(0,1fr)); }
-    .sequence dl, .timeline .map, .roles .map { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .sequence dl, .portrait-timeline .map, .roles .map { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .roles .process { grid-column: 2; grid-row: 1; }
     .roles .duties { grid-column: 1; grid-row: 1; }
-    .timeline .process { padding: var(--sp-5); background: var(--c-surface-2); }
+    .portrait-timeline .process { padding: var(--sp-5); background: var(--c-surface-2); }
   }
 </style>
