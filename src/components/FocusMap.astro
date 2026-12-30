@@ -5,10 +5,10 @@ interface Props { ctx: any; directory?: boolean }
 const { ctx, directory = false } = Astro.props;
 const page = (id: string) => ctx.tr(ctx.records.pages.find((record: any) => record.id === id));
 const copy = page('investment_focus');
-const home = {
-  'tr-TR': ['İlgilendiğimiz teknolojiler', 'On beş alanda teknolojinin müşteriye sağladığı faydayı inceliyoruz. Bir işlemcide enerji tüketimine, bir robotta vardiya sonunda üretilen sağlam parça sayısına bakıyoruz.', '15 yatırım alanını inceleyin'],
-  'en-GB': ['Technologies we follow', 'Across 15 fields, we look at what customers gain. For a processor, we examine energy use. For a robot, we count how many usable parts come off the line each shift.', 'Explore all 15 fields'],
-  'de-DE': ['Technologien im Fokus', 'In 15 Bereichen untersuchen wir den Nutzen für Kunden. Bei Prozessoren zählt der Energiebedarf. Bei Robotern zählt die Zahl der fehlerfreien Teile pro Schicht.', 'Alle 15 Bereiche']
+const explore = {
+  'tr-TR': '15 alanı inceleyin',
+  'en-GB': 'Explore all 15 fields',
+  'de-DE': 'Alle 15 Bereiche'
 }[ctx.locale as 'tr-TR' | 'en-GB' | 'de-DE'];
 const groups = [
   ['ai', 'chips', 'quantum'],
@@ -29,10 +29,10 @@ const [clear, prompt] = ctx.locale === 'tr-TR'
 <section class="section band" aria-labelledby="focus-map">
   <div class="wrap focus-layout">
     <div>
-      <h2 id="focus-map">{directory ? copy.map : home[0]}</h2>
-      <p>{directory ? copy.note : home[1]}</p>
+      <h2 id="focus-map">{directory ? copy.map : copy.title}</h2>
+      {directory && <p>{copy.note}</p>}
       <p><a class="more" href={ctx.page('portfolio')}>{page('portfolio').title}<Icon name="arrow" /></a></p>
-      {!directory && <p><a class="more" href={ctx.page('investment_focus')}>{home[2]}<Icon name="arrow" /></a></p>}
+      {!directory && <p><a class="more" href={ctx.page('investment_focus')}>{explore}<Icon name="arrow" /></a></p>}
       <FocusOrbit ctx={ctx} groups={groups} copy={copy} area={area} target={target} />
     </div>
     <ol class="branches" role="list">

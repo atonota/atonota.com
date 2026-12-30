@@ -17,7 +17,7 @@ export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
 
 /** id -> menu label and path per locale (paths start with "/" or are empty for the home page). */
 export const PAGE_REGISTRY = {
-  investment_focus: { 'de-DE': ['Wo wir investieren', '/investitionsschwerpunkte'], 'en-GB': ['Investment focus', '/investment-focus'], 'tr-TR': ['Yatırım alanları', '/yatirim-alanlari'] },
+  investment_focus: { 'de-DE': ['Unsere Bereiche', '/investitionsschwerpunkte'], 'en-GB': ['Our focus', '/investment-focus'], 'tr-TR': ['Alanlarımız', '/yatirim-alanlari'] },
   ...FOCUS_PAGES,
   home: { 'de-DE': ['Startseite', ''], 'en-GB': ['Home', ''], 'tr-TR': ['Ana sayfa', ''] },
   group: { 'de-DE': ['Gruppenstruktur', '/gruppe'], 'en-GB': ['Group structure', '/group'], 'tr-TR': ['Grup yapısı', '/grup-yapisi'] },
@@ -51,7 +51,7 @@ export const PAGE_REGISTRY = {
   research: { 'de-DE': ['Forschung', '/forschung'], 'en-GB': ['R&D', '/research'], 'tr-TR': ['Ar-Ge', '/ar-ge'] },
   open_source: { 'de-DE': ['Open Source', '/open-source'], 'en-GB': ['Open source', '/open-source'], 'tr-TR': ['Açık kaynak', '/acik-kaynak'] },
   trust: { 'de-DE': ['Vertrauenszentrum', '/vertrauen'], 'en-GB': ['Trust centre', '/trust'], 'tr-TR': ['Güven merkezi', '/guven-merkezi'] },
-  approach: { 'de-DE': ['Wie wir investieren', '/investmentansatz'], 'en-GB': ['Investment approach', '/investment-approach'], 'tr-TR': ['Yatırım yaklaşımı', '/yatirim-yaklasimi'] },
+  approach: { 'de-DE': ['Unser Ansatz', '/investmentansatz'], 'en-GB': ['Our approach', '/investment-approach'], 'tr-TR': ['Yaklaşımımız', '/yatirim-yaklasimi'] },
   portfolio: { 'de-DE': ['Portfolio', '/portfolio'], 'en-GB': ['Portfolio', '/portfolio'], 'tr-TR': ['Portföy', '/portfoy'] },
   product_vision: { 'de-DE': ['Geplante Produkte', '/produktvision'], 'en-GB': ['Planned products', '/product-vision'], 'tr-TR': ['Ürün planları', '/urun-vizyonu'] },
   value_creation: { 'de-DE': ['Wie wir begleiten', '/wertschoepfung'], 'en-GB': ['How we support companies', '/how-we-support'], 'tr-TR': ['Nasıl destekliyoruz', '/nasil-destekliyoruz'] },

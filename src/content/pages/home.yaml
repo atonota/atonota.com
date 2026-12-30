@@ -20,82 +20,82 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Wir investieren in Technologie-Start-ups.
-    summary: Wir untersuchen, wie die Technologie den Arbeitsalltag der Kunden verändert.
+    title: Technologie. Kapital. Partnerschaft.
+    summary: Wir prüfen Partnerschaften mit Gründungsteams aus Bereichen wie Halbleitertechnik, Energie, Robotik und Biotechnologie.
     texts:
       hero:
         primary: Ihr Start-up vorstellen
-        secondary: Wo wir investieren
+        secondary: Unsere Bereiche
         about: Mehr über {{holding}}
       approach:
-        title: Was für uns zählt
+        title: Nutzen für Kunden
         md: |-
-          Eine Kamera kann helfen, fehlerhafte Teile vor der Montage auszusortieren. Wir prüfen, wie viele Fehler sie übersieht und wie viele einwandfreie Teile sie aussortiert.
+          Wir prüfen, welches Problem ein Produkt löst und wie es den Arbeitsalltag der Kunden verändert.
 
-          [So prüfen wir Investitionen](/~page/approach)
+          [Unser Ansatz](/~page/approach)
 
           [Unsere Beteiligungen](/~page/portfolio)
       founders:
         title: Erzählen Sie uns von Ihrem Produkt
         md: |-
-          Uns interessiert, was Sie beim ersten Test gelernt haben und welchen Schritt Sie mit Kapital gehen wollen.
+          Beschreiben Sie die ersten Testergebnisse und wie Sie das Kapital einsetzen möchten.
 
           [Ihr Start-up vorstellen](/~page/founders)
       cta:
         title: Kontakt
-        text: Schreiben Sie uns, was Sie über unsere Investitionen wissen möchten.
+        text: Schreiben Sie uns, wenn Sie Fragen zu einer Zusammenarbeit haben.
         button: Nachricht schreiben
   en-GB:
     status: published
-    title: We invest in technology start-ups.
-    summary: We look at how the technology changes the way customers work.
+    title: Technology. Capital. Partnership.
+    summary: We explore partnerships with founders across sectors ranging from semiconductors and energy to robotics and biotechnology.
     texts:
       hero:
         primary: Introduce your start-up
-        secondary: Where we invest
+        secondary: Our focus
         about: More about {{holding}}
       approach:
-        title: What we look for
+        title: Value for customers
         md: |-
-          A camera could help a factory catch faulty parts before assembly. We look at how many defects it misses and how many good parts it rejects.
+          We assess which problem a product solves and how it changes the way customers work.
 
-          [How we assess investments](/~page/approach)
+          [Our approach](/~page/approach)
 
           [Our portfolio](/~page/portfolio)
       founders:
         title: Tell us about your product
         md: |-
-          We would like to hear what your first test taught you and what funding would let you do next.
+          Share your initial test results and how you plan to use the funding.
 
           [Introduce your start-up](/~page/founders)
       cta:
         title: Get in touch
-        text: Tell us what you’d like to know about our investments.
+        text: Send us your questions about working together.
         button: Write to us
   tr-TR:
     status: published
-    title: Teknoloji girişimlerine yatırım yapıyoruz.
-    summary: Teknolojinin müşterinin çalışma biçimini nasıl değiştirdiğini inceliyoruz.
+    title: Teknoloji. Sermaye. Ortaklık.
+    summary: Yarı iletkenlerden enerjiye, robotikten biyoteknolojiye uzanan pek çok alanda kurucularla ortaklık fırsatlarını değerlendiriyoruz.
     texts:
       hero:
         primary: Girişiminizi tanıtın
-        secondary: Yatırım alanlarımız
+        secondary: Alanlarımız
         about: "{{holding}} ile tanışın"
       approach:
-        title: Bir üretim hattından örnek
+        title: Müşteriye sağlanan fayda
         md: |-
-          Bir kamera, üretim hattındaki kusurlu parçaları montajdan önce ayırmaya yardımcı olabilir. Böyle bir yatırımı değerlendirirken kameranın kaç kusuru gözden kaçırdığına ve kaç sağlam parçayı yanlışlıkla ayırdığına bakarız.
+          Ürünün hangi sorunu çözdüğünü ve müşterinin çalışma biçimini nasıl değiştirdiğini inceleriz.
 
-          [Yatırım yaklaşımımız](/~page/approach)
+          [Yaklaşımımız](/~page/approach)
 
-          [Açıklanan yatırımlar](/~page/portfolio)
+          [Portföyümüz](/~page/portfolio)
       founders:
-        title: Girişiminizi sizden dinleyelim
+        title: Ürününüzü anlatın
         md: |-
-          İlk denemenizden ne öğrendiğinizi ve yatırımla hangi adımı atmak istediğinizi bize anlatın.
+          İlk denemenizin sonuçlarını ve sermayeyi nasıl kullanmayı planladığınızı paylaşın.
 
           [Girişiminizi tanıtın](/~page/founders)
       cta:
         title: İletişim
-        text: Yatırımlarımız hakkında merak ettiklerinizi bize yazın.
+        text: İş birliğiyle ilgili sorularınızı bize yazın.
         button: Mesaj yazın
