@@ -13,89 +13,91 @@ sections:
     type: statement
   - id: cta
     type: cta
-    target: contact
-    intent: general
+    target: founders
     photo: resp-climate
     align: center
 translations:
   de-DE:
     status: published
     title: Technologie. Kapital. Partnerschaft.
-    summary: Wir prüfen Partnerschaften mit Gründungsteams aus Bereichen wie Halbleitertechnik, Energie, Robotik und Biotechnologie.
+    summary: Als Kapitalpartner begleiten wir Technologieunternehmen von der Halbleitertechnik bis zur Biotechnologie beim Wachstum.
     texts:
       hero:
         primary: Ihr Start-up vorstellen
         secondary: Unsere Bereiche
         about: Mehr über {{holding}}
       approach:
-        title: Nutzen für Kunden
+        title: Messbarer Nutzen für Kunden
         md: |-
-          Wir prüfen, welches Problem ein Produkt löst und wie es den Arbeitsalltag der Kunden verändert.
+          Wir prüfen, welches Problem Ihr Produkt für Kunden löst. Bei einem neuen Prozessor vergleichen wir zum Beispiel den Energieverbrauch bei gleicher Rechenaufgabe.
 
           [Unser Ansatz](/~page/approach)
 
           [Unsere Beteiligungen](/~page/portfolio)
       founders:
-        title: Erzählen Sie uns von Ihrem Produkt
+        title: Bereiten Sie Ihre Bewerbung vor
         md: |-
-          Beschreiben Sie die ersten Testergebnisse und wie Sie das Kapital einsetzen möchten.
+          Beantworten Sie fünf Fragen, um einen Entwurf zu erstellen. Prüfen Sie den Entwurf und senden Sie Ihre Bewerbung über Ihr eigenes E-Mail-Programm.
 
           [Ihr Start-up vorstellen](/~page/founders)
       cta:
-        title: Kontakt
-        text: Schreiben Sie uns, wenn Sie Fragen zu einer Zusammenarbeit haben.
-        button: Nachricht schreiben
+        title: Ihr nächster Schritt
+        text: Beschreiben Sie, was Sie bisher gelernt haben und wofür Sie Kapital benötigen.
+        button: Ihr Start-up vorstellen
+        contact: Kontakt
   en-GB:
     status: published
     title: Technology. Capital. Partnership.
-    summary: We explore partnerships with founders across sectors ranging from semiconductors and energy to robotics and biotechnology.
+    summary: As capital partners, we help technology start-ups grow in fields from semiconductors to biotechnology.
     texts:
       hero:
         primary: Introduce your start-up
         secondary: Our focus
         about: More about {{holding}}
       approach:
-        title: Value for customers
+        title: Measurable benefits for customers
         md: |-
-          We assess which problem a product solves and how it changes the way customers work.
+          We assess what problem your product solves for customers. For example, we compare how much energy different processors use for the same workload.
 
           [Our approach](/~page/approach)
 
           [Our portfolio](/~page/portfolio)
       founders:
-        title: Tell us about your product
+        title: Prepare your application
         md: |-
-          Share your initial test results and how you plan to use the funding.
+          Answer five questions to draft your application. Review the draft and send it from your own email app.
 
           [Introduce your start-up](/~page/founders)
       cta:
-        title: Get in touch
-        text: Send us your questions about working together.
-        button: Write to us
+        title: Your next step
+        text: Tell us what you’ve learned so far and what capital would make possible.
+        button: Introduce your start-up
+        contact: Get in touch
   tr-TR:
     status: published
     title: Teknoloji. Sermaye. Ortaklık.
-    summary: Yarı iletkenlerden enerjiye, robotikten biyoteknolojiye uzanan pek çok alanda kurucularla ortaklık fırsatlarını değerlendiriyoruz.
+    summary: Yarı iletkenlerden biyoteknolojiye, teknoloji girişimlerinin büyümesine sermaye ortağı olarak katkı sağlıyoruz.
     texts:
       hero:
         primary: Girişiminizi tanıtın
         secondary: Alanlarımız
         about: "{{holding}} ile tanışın"
       approach:
-        title: Müşteriye sağlanan fayda
+        title: Müşteri için ölçülebilir fayda
         md: |-
-          Ürünün hangi sorunu çözdüğünü ve müşterinin çalışma biçimini nasıl değiştirdiğini inceleriz.
+          Ürününüzün müşterileriniz için hangi sorunu çözdüğünü inceliyoruz. Örneğin, farklı işlemcilerin aynı iş yükünde ne kadar enerji tükettiğini karşılaştırıyoruz.
 
           [Yaklaşımımız](/~page/approach)
 
           [Portföyümüz](/~page/portfolio)
       founders:
-        title: Ürününüzü anlatın
+        title: Başvurunuzu hazırlayın
         md: |-
-          İlk denemenizin sonuçlarını ve sermayeyi nasıl kullanmayı planladığınızı paylaşın.
+          Beş soruyu yanıtlayarak başvuru taslağınızı oluşturun. Taslağı kontrol edin ve başvurunuzu kendi e-posta uygulamanızdan gönderin.
 
           [Girişiminizi tanıtın](/~page/founders)
       cta:
-        title: İletişim
-        text: İş birliğiyle ilgili sorularınızı bize yazın.
-        button: Mesaj yazın
+        title: Bir sonraki adımınız
+        text: Bugüne kadar ne öğrendiğinizi ve sermayeyle hangi adımı atacağınızı anlatın.
+        button: Girişiminizi tanıtın
+        contact: İletişim
