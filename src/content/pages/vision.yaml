@@ -17,78 +17,78 @@ translations:
   tr-TR:
     status: published
     title: "Vizyonumuz"
-    summary: "Yazılım ekiplerinin her yeni uygulamada hesap, giriş ve yetki yönetimini baştan kurmadan çalışabilmesini istiyoruz."
+    summary: "Kurumsal yazılımların geleceğini, ekiplerin ortak bilgilerle çalışabildiği bir düzende görüyoruz. Bu düzende her kurum kendi verileri ve yetkileri üzerinde söz sahibi olmalı."
     texts:
       intro:
-        title: "Siparişten teslimata"
-        lead: "Bir mobilya üreticisi satış, üretim ve muhasebe ekiplerini {{corecore}} ile nasıl buluşturabilir?"
+        title: "Bir sipariş, üç ekibin sorumluluğu"
+        lead: "Bir müşteri sipariş ettiği masanın ölçülerini değiştirirse satış ekibi kaydı günceller. Değişiklik atölyeye ulaşmazsa usta ahşabı eski ölçülere göre kesebilir."
         md: |
-          Hedefimiz, satış ekibinin siparişi bir kez kaydetmesi. Atölye bu kayıttan ölçüleri ve teslim tarihini görebilecek. Teslimattan sonra muhasebe aynı sipariş üzerinden fatura düzenleyebilecek. Her çalışan tek hesapla giriş yapacak ve yalnızca yetkisi olan bilgileri görecek.
+          {{corecore}} ile tasarladığımız çalışma düzeninde atölye, kesime başlamadan önce güncel ölçüleri sipariş kaydında görebilmeli. Muhasebe de teslimatın ardından aynı kayda dayanarak faturayı hazırlayabilmeli. Her ekibin bu kayıtta hangi bilgilere erişeceğini ise görevi belirlemeli.
 
           [Ürün vizyonunu inceleyin](/~page/product_vision)
       goals:
         title: "Ürünlerimize yön veren tercihler"
       access:
         title: "Ortak giriş"
-        text: "{{idpass}} ile kişinin kimliğini doğrulamayı uygulamaların paylaşabileceği bir hizmet olarak geliştiriyoruz."
+        text: "{{idpass}} ile çalışanların her uygulama için ayrı bir hesap açmadan işlerine devam edebilmesini amaçlıyoruz."
       isolation:
         title: "Şirkete özel alan"
-        text: "{{corecore}} ile her şirketin verisini ayrı bir veritabanında tutuyoruz. Üyelikleri şirket düzeyinde ele alıyoruz."
+        text: "{{corecore}} tasarımında her şirket için ayrı bir site ve veritabanı öngörüyoruz. Böylece her şirket kendi üyelerinin yetkilerini bağımsız olarak belirleyebilmeli."
       source:
         title: "İncelenebilir kod"
         text: "Ekiplerin kullandıkları yazılımın nasıl çalıştığını görebilmeleri için kodu yayımlıyoruz."
       capital:
-        title: "Ürünlerin ötesinde"
-        md: "[Araştırmalarımızda](/~page/research) ekiplerin hangi bilgilere ihtiyacı olduğunu inceliyoruz. [Yatırım görüşmelerinde](/~page/approach) kuruculara aynı soruyu soruyoruz. Geliştirdiğiniz çözüm kimin hangi işini kolaylaştırıyor?"
+        title: "Araştırma ve yatırımda müşteri ihtiyacı"
+        md: "[Araştırmalarımızda](/~page/research) bir bilginin kime, hangi kararı verirken gerektiğini inceliyoruz. [Yatırım görüşmelerinde](/~page/approach) de kurucuların müşterilerinden öğrendiklerine ve bu bilginin ürünü nasıl değiştirdiğine odaklanıyoruz."
   en-GB:
     status: published
     title: "Our vision"
-    summary: "We want software teams to build new applications without rebuilding accounts, sign-in and permissions each time."
+    summary: "We envisage teams working from shared information while each organisation retains control of its records and decides who may act on its behalf."
     texts:
       intro:
-        title: "From order to delivery"
-        lead: "How could a furniture maker connect sales, production and accounting with {{corecore}}?"
+        title: "Three teams with a stake in one order"
+        lead: "When a customer changes the dimensions of a table, the sales team updates the order. Unless the workshop hears about the change, a joiner could cut the timber to the original dimensions."
         md: |
-          We want sales staff to enter an order once. The workshop would see the dimensions and delivery date. After delivery, accounts would use the same order to issue an invoice. Each person would sign in once and see only the information their role allows.
+          In the workflow we envisage for {{corecore}}, the workshop could check the latest measurements before cutting. After delivery, accounts could use the same order to prepare the invoice. Each team’s responsibilities would determine which details it could see.
 
           [Explore the product vision](/~page/product_vision)
       goals:
         title: "Choices that shape our products"
       access:
         title: "Shared sign-in"
-        text: "With {{idpass}} we are building identity verification as a service applications can share."
+        text: "Our aim with {{idpass}} is to let people move between applications without creating a separate account for each one."
       isolation:
         title: "Separate workspaces"
-        text: "In {{corecore}} each company has a separate database. Membership belongs to a specific company."
+        text: "The design for {{corecore}} calls for a separate site and database for each company. Each company should be able to set its own members’ permissions independently."
       source:
         title: "Code you can inspect"
         text: "We publish our code so teams can see how the software they use works."
       capital:
-        title: "Beyond our products"
-        md: "Our [research](/~page/research) explores the information each team needs. In [investment discussions](/~page/approach), we ask founders whose work their product simplifies and how."
+        title: "Customer needs in research and investment"
+        md: "Our [research](/~page/research) looks at the information people need to make specific decisions. In [investment discussions](/~page/approach), we want to understand what founders learnt from customers and how that shaped their product."
   de-DE:
     status: published
     title: "Unsere Vision"
-    summary: "Softwareteams sollen Konten, Anmeldung und Berechtigungen bei neuen Anwendungen wiederverwenden können."
+    summary: "Wir wollen, dass Teams mit gemeinsamen Informationen arbeiten können. Jedes Unternehmen soll dabei selbst über seine Daten und Zugriffsrechte entscheiden."
     texts:
       intro:
-        title: "Vom Auftrag zur Lieferung"
-        lead: "Wie könnte ein Möbelhersteller Vertrieb, Produktion und Buchhaltung mit {{corecore}} verbinden?"
+        title: "Ein Auftrag, drei Teams"
+        lead: "Ändert ein Kunde die Maße eines bestellten Tisches, aktualisiert der Vertrieb den Auftrag. Erreicht die Änderung die Werkstatt zu spät, schneidet der Tischler das Holz womöglich nach den alten Maßen zu."
         md: |
-          Unser Ziel ist ein gemeinsamer Ablauf. Der Vertrieb erfasst eine Bestellung. Die Werkstatt sieht Maße und Liefertermin. Nach der Lieferung erstellt die Buchhaltung die Rechnung. Jede Person meldet sich einmal an und sieht nur die für sie freigegebenen Daten.
+          In unserem Entwurf für {{corecore}} soll die Werkstatt vor dem Zuschnitt die aktuellen Maße im Auftrag prüfen können. Nach der Lieferung soll die Buchhaltung anhand desselben Auftrags die Rechnung erstellen können. Welche Angaben ein Team einsehen darf, soll von seinen Aufgaben abhängen.
 
           [Produktvision ansehen](/~page/product_vision)
       goals:
         title: "Was unsere Produkte prägt"
       access:
         title: "Gemeinsame Anmeldung"
-        text: "Mit {{idpass}} entwickeln wir einen Dienst, über den mehrere Anwendungen die Identität prüfen können."
+        text: "Mit {{idpass}} sollen Beschäftigte zwischen Anwendungen wechseln können, ohne jeweils ein neues Konto anzulegen."
       isolation:
         title: "Eigener Arbeitsbereich"
-        text: "Bei {{corecore}} erhält jede Firma eine eigene Datenbank. Mitgliedschaften gelten für die jeweilige Firma."
+        text: "Der Entwurf für {{corecore}} sieht für jedes Unternehmen eine eigene Website und eine eigene Datenbank vor. Jedes Unternehmen soll die Rechte seiner Mitglieder selbst festlegen können."
       source:
         title: "Einsehbarer Code"
         text: "Wir veröffentlichen den Code, damit Teams die Funktionsweise ihrer Software nachvollziehen können."
       capital:
-        title: "Über unsere Produkte hinaus"
-        md: "Unsere [Forschung](/~page/research) untersucht, welche Informationen Teams benötigen. Bei [Investitionsgesprächen](/~page/approach) fragen wir, wessen Arbeit das Produkt wie erleichtert."
+        title: "Kundenbedarf in Forschung und Investitionsentscheidungen"
+        md: "In unserer [Forschung](/~page/research) untersuchen wir, wer für welche Entscheidung welche Informationen braucht. In [Investitionsgesprächen](/~page/approach) interessiert uns, was die Gründer von ihren Kunden gelernt haben und wie das ihr Produkt geprägt hat."

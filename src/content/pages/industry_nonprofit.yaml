@@ -13,45 +13,45 @@ translations:
   tr-TR:
     status: published
     title: "Kâr amacı gütmeyen kuruluşlar"
-    summary: "Bağıştan proje özetine kadar kaynak kullanımını izleyin. Birden fazla projeye ait giderleri ve kalan tutarları nasıl ayıracağınızı inceleyin."
+    summary: "Bir bağış birden fazla projeye ayrıldığında her projenin harcaması ve kalan kaynağı ayrı izlenir. Bu ayrım, bağışçıya sunulan açıklamanın temelidir."
     texts:
       flow:
         title: "Bağışı projelere ayırma"
-        lead: "Her proje için ayrılan tutarı kaydedin."
+        lead: "Toplam harcama, her projeye ne kadar kaynak kaldığını tek başına göstermez."
         md: "Proje ekibi alım belgelerini ilgili projeye bağlar. Muhasebe ekibi belgelerle ödemeleri karşılaştırır. Proje sorumlusu harcanan ve kalan tutarları ayrı gösterir."
       example:
         title: "Kurgusal örnek"
-        md: "Bir dernek iki kütüphaneye kitap almak için 900 avro bağış alır. Her kütüphaneye 450 avro ayırır. Alımlar 410 ve 380 avro tutar. Ekip kalan 40 ve 70 avroyu proje özetine ekler."
+        md: "Bir dernek 900 avroluk kitap bağışını iki kütüphaneye eşit paylaştırır. İlk kütüphane 410, ikincisi 380 avro harcar. Dernek proje özetinde kalan 40 ve 70 avroyu ayrı gösterir."
       review:
         title: "Ekibiniz için sorular"
         md: "Ortak bir faturayı nasıl paylaştırıyorsunuz? Eksik belgeleri kim tamamlıyor? Kalan paranın kullanımına kim karar veriyor?\n\n**İlgili ürün planları**\n\n[Kâr amacı gütmeyen kuruluşlar](/~products/product-non-profits)\n\n[Muhasebe](/~products/product-accounting)\n\n[Tüm sektörler](/~page/sectors)"
   en-GB:
     status: published
     title: "Non-profit organisations"
-    summary: "Track a donation through to the project summary. See how a charity separates costs and unspent funds across two projects."
+    summary: "When a donation supports several projects, separate accounts of expenditure and balances help explain to donors how their funds were used."
     texts:
       flow:
         title: "Allocating a donation"
-        lead: "Record the amount allocated to each project."
+        lead: "Total expenditure alone cannot show what each project has left."
         md: "Project staff link receipts to each project. Finance checks the receipts against payments. The coordinator reports spending and remaining funds separately."
       example:
         title: "Fictional example"
-        md: "A charity receives €900 for books for two libraries. It allocates €450 to each. Purchases cost €410 and €380. The team includes the respective balances of €40 and €70 in its project summary."
+        md: "An association divides a €900 donation for books equally between two libraries. They spend €410 and €380 respectively. The project report lists the two balances of €40 and €70 separately."
       review:
         title: "Questions for your team"
         md: "How do you split a shared invoice? Who obtains missing receipts? Who decides how to use unspent funds?\n\n**Related product plans**\n\n[Non-profit organisations](/~products/product-non-profits)\n\n[Accounting](/~products/product-accounting)\n\n[All industries](/~page/sectors)"
   de-DE:
     status: published
     title: "Gemeinnützige Organisationen"
-    summary: "Verfolgen Sie eine Spende bis zum Projektbericht. Erfahren Sie, wie ein Verein Ausgaben und Restbeträge zweier Projekte trennt."
+    summary: "Finanziert eine Spende mehrere Vorhaben, schaffen getrennte Nachweise über Ausgaben und Restmittel Transparenz für die Spender."
     texts:
       flow:
         title: "Eine Spende aufteilen"
-        lead: "Halten Sie den Betrag für jedes Projekt fest."
+        lead: "Die Gesamtausgaben lassen die Mittel der einzelnen Projekte offen."
         md: "Das Team ordnet Belege den Projekten zu. Die Buchhaltung gleicht Belege mit Zahlungen ab. Die Projektleitung weist Ausgaben und Restbeträge getrennt aus."
       example:
         title: "Fiktives Beispiel"
-        md: "Ein Verein erhält 900 Euro für Bücher für zwei Bibliotheken. Er plant je 450 Euro ein. Die Einkäufe kosten 410 und 380 Euro. Im Bericht vermerkt das Team die verbleibenden 40 und 70 Euro getrennt."
+        md: "Ein Verein verteilt eine Bücherspende von 900 Euro zu gleichen Teilen auf zwei Bibliotheken. Sie geben 410 und 380 Euro aus. Der Verein weist die Restbeträge von 40 und 70 Euro getrennt aus."
       review:
         title: "Fragen für Ihr Team"
         md: "Wie teilen Sie eine gemeinsame Rechnung auf? Wer beschafft fehlende Belege? Wer entscheidet über die Restbeträge?\n\n**Passende Produktpläne**\n\n[Gemeinnützige Organisationen](/~products/product-non-profits)\n\n[Buchhaltung](/~products/product-accounting)\n\n[Alle Branchen](/~page/sectors)"

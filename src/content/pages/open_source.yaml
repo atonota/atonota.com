@@ -16,7 +16,7 @@ translations:
   tr-TR:
     status: published
     title: "Açık kaynak"
-    summary: "{{corecore}} ve {{idpass}} kaynak kodunu GitHub’da yayımlıyoruz. Projeleri inceleyebilir, değişiklikleri takip edebilir ve katkı önerebilirsiniz."
+    summary: "{{corecore}} ve {{idpass}} kaynak kodunu GitHub’da yayımlıyoruz. Böylece yazılım ekipleri tasarım kararlarımızı inceleyebilir ve değişiklik önerebilir."
     texts:
       repositories:
         title: "Kod depoları"
@@ -38,7 +38,7 @@ translations:
   en-GB:
     status: published
     title: "Open source"
-    summary: "We publish the source code for {{corecore}} and {{idpass}} on GitHub. Explore the projects, follow changes and suggest improvements."
+    summary: "Publishing the source code for {{corecore}} and {{idpass}} on GitHub lets software teams examine our design decisions and propose changes."
     texts:
       repositories:
         title: "Code repositories"
@@ -60,7 +60,7 @@ translations:
   de-DE:
     status: published
     title: "Open Source"
-    summary: "Wir veröffentlichen den Quellcode von {{corecore}} und {{idpass}} auf GitHub. Sie können Änderungen verfolgen und Verbesserungen vorschlagen."
+    summary: "Wir veröffentlichen den Quellcode von {{corecore}} und {{idpass}} auf GitHub. So können Entwicklerteams unsere Entscheidungen prüfen und Änderungen vorschlagen."
     texts:
       repositories:
         title: "Quellcode auf GitHub"

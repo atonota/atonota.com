@@ -5,7 +5,7 @@ translations:
   tr-TR:
     status: published
     title: "Ürünlerin durumu"
-    summary: "corecore ve idp pass üzerinde çalışıyoruz. Geliştirme aşaması, ürüne erişebileceğiniz anlamına gelmez."
+    summary: "{{corecore}} ve {{idpass}} geliştirme aşamasında. Bu bölümde ürünlerin hangi aşamada olduğunu ve kullanıma açılıp açılmadığını ayrı ayrı gösteriyoruz."
     texts:
       content:
         checked: "Son kontrol"
@@ -19,7 +19,7 @@ translations:
   en-GB:
     status: published
     title: "Product status"
-    summary: "We are developing corecore and idp pass. Development does not imply public access."
+    summary: "Both {{corecore}} and {{idpass}} are in development. We report development progress and availability separately for each product."
     texts:
       content:
         checked: "Last checked"
@@ -33,7 +33,7 @@ translations:
   de-DE:
     status: published
     title: "Produktstatus"
-    summary: "Wir entwickeln corecore und idp pass. Produkte in Entwicklung sind nicht automatisch öffentlich zugänglich."
+    summary: "{{corecore}} und {{idpass}} befinden sich in Entwicklung. Wir weisen den Entwicklungsstand und die Verfügbarkeit für jedes Produkt getrennt aus."
     texts:
       content:
         checked: "Zuletzt geprüft"

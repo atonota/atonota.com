@@ -14,7 +14,7 @@ translations:
   tr-TR:
     status: published
     title: "Yatırım sunumu hazırlama"
-    summary: "Girişiminizi müşteri sorunuyla tanıtın. Ürününüzün nasıl çalıştığını gösterin ve aradığınız desteği somut bir hedefe bağlayın."
+    summary: "Bir yatırım sunumunun temelinde üç soru yer alır. Müşteri hangi sorunla karşılaşıyor? Ürün neyi değiştiriyor? Yatırım hangi hedefe hizmet edecek?"
     texts:
       method:
         title: "Sunumu üç bölüme ayırın"
@@ -37,7 +37,7 @@ translations:
   en-GB:
     status: published
     title: "Preparing an investor pitch"
-    summary: "Introduce the customer problem, show your product in use and connect your request for support to a specific goal."
+    summary: "An investment presentation addresses three questions. What problem does the customer face? What changes with the product? What would the investment fund?"
     texts:
       method:
         title: "Use three sections"
@@ -60,7 +60,7 @@ translations:
   de-DE:
     status: published
     title: "Präsentation für Investoren"
-    summary: "Beschreiben Sie das Kundenproblem und zeigen Sie Ihr Produkt im Einsatz. Verbinden Sie die gewünschte Unterstützung mit einem konkreten Ziel."
+    summary: "Drei Fragen prägen eine Investorenpräsentation. Welches Problem hat die Kundschaft? Was ändert das Produkt? Welches Ziel ermöglicht die Investition?"
     texts:
       method:
         title: "Drei Abschnitte vorbereiten"

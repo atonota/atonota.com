@@ -32,8 +32,8 @@ sections:
 translations:
   de-DE:
     status: published
-    title: Wir entwickeln Technologie. Wir investieren in die Zukunft.
-    summary: "Bei {{holding}} verbinden wir Forschung und Produktentwicklung. Mit {{corecore}} schaffen wir die Basis für Unternehmenssoftware. Wir investieren auch in unabhängige Start-ups."
+    title: "Wir entwickeln Unternehmenssoftware und investieren in unabhängige Start-ups."
+    summary: "{{holding}} verbindet in Istanbul Technologieforschung mit Investitionen in Start-ups. Mit {{corecore}} entwickeln wir eine gemeinsame Grundlage für unsere Unternehmenssoftware."
     texts:
       hero:
         primary: "Produkte ansehen"
@@ -41,8 +41,8 @@ translations:
         about: "Über {{holding}}"
       holding:
         label: "Die {{holding}} Gruppe"
-        title: Eine Technologiegruppe aus Istanbul
-        lead: "Vom Vertrieb bis zur Buchhaltung arbeiten mehrere Teams an einem Auftrag. Wir erforschen, wer dabei welche Daten braucht. Die Erkenntnisse fließen in unsere Software ein. Daneben finanzieren wir unabhängige Start-ups."
+        title: "Von der Forschung zur Produktentwicklung"
+        lead: "Ein zugesagter Liefertermin beeinflusst die Lagerplanung und die Fertigung. Bevor wir Software entwerfen, untersuchen wir, wer diese Entscheidungen trifft und welche Informationen dafür nötig sind."
         group: Gruppenstruktur
         ecosystem: Unser Ökosystem
         sectors: Branchen
@@ -54,7 +54,7 @@ translations:
         title: "Eine gemeinsame Basis mit {{corecore}}"
         groups: Themen
         areas: Arbeitsbereiche
-        lead: "Wir entwickeln {{corecore}}, {{idpass}} und HRMS TR. Unsere Produktvision umfasst auch geplante Anwendungen wie CRM und Webshop."
+        lead: "Wir entwickeln {{corecore}}, {{idpass}} und HRMS TR. CRM für Kundenbeziehungen und Webshop für den Onlinehandel sind in Planung."
       intro:
         title: Unsere Arbeitsfelder
       products:
@@ -67,11 +67,11 @@ translations:
         cta: Forschung kennenlernen
       investment:
         title: Investitionen in Start-ups
-        text: Neben unseren eigenen Produkten unterstützen wir unabhängige Gründungsteams mit Kapital.
+        text: "Wir prüfen, wie die Gründer das Kapital für die Entwicklung ihrer Produkte einsetzen wollen."
         cta: Investmentansatz ansehen
       portfolio:
-        title: Zwei Produkte für eine Anwendung
-        text: "{{idpass}} prüft die Identität. {{corecore}} regelt, wer in welchem Unternehmen was tun darf. Beide Produkte sind in Entwicklung."
+        title: "Identität und Berechtigungen"
+        text: "Wir entwickeln {{idpass}} für die Identitätsprüfung bei der Anmeldung. Mit {{corecore}} soll jedes Unternehmen selbst festlegen können, welche Aktionen eine Person ausführen darf."
         screen: "{{corecore}} auf Englisch mit Beispieldaten"
       modules:
         title: "Module auf Basis von {{corecore}}"
@@ -92,9 +92,9 @@ translations:
         text: "Der Code von {{corecore}} und {{idpass}} ist öffentlich. Lesen Sie den Code und die Lizenzbedingungen auf GitHub."
         cta: Zu den Projekten und Lizenzen
       founders:
-        title: Stellen Sie uns Ihr Start-up vor
+        title: "Kapital für unabhängige Start-ups"
         md: |
-          Welches Problem lösen Sie für Ihre Kunden? Zeigen Sie uns, was Ihr Team bereits entwickelt hat und wofür Sie Kapital suchen.
+          Wir besprechen mit den Gründern, was sie von ihren Kunden gelernt haben und wie das ihr Produkt geprägt hat. So können wir einschätzen, welchen nächsten Schritt unser Kapital ermöglichen könnte.
 
           [Anfrage vorbereiten](/~page/founders)
 
@@ -103,15 +103,15 @@ translations:
         title: "Einblicke in die {{holding}} Gruppe"
       developments:
         title: Aktuelle Entwicklungen
-        text: Verfolgen Sie die Arbeit an unseren Produkten und Forschungsfragen.
+        text: "Aktuelles aus Forschung und Produktentwicklung."
         cta: Entwicklungen ansehen
       media:
         title: Presse
-        text: Hier finden Sie unser Firmenprofil und das Logo zum Herunterladen.
+        text: "Unser Unternehmensprofil und das Gruppenlogo zum Herunterladen."
         cta: Zum Pressebereich
       work:
         title: Karriere
-        text: Erfahren Sie, wie wir arbeiten und wie Sie uns erreichen.
+        text: "Unsere Arbeitsweise und die Kontaktdaten unseres Teams."
         cta: Arbeiten bei uns
       cta:
         title: Sprechen wir über Ihr Vorhaben
@@ -119,8 +119,8 @@ translations:
         button: Kontakt aufnehmen
   en-GB:
     status: published
-    title: We build technology. We invest in the future.
-    summary: "At {{holding}}, we bring research and product development together. We’re building {{corecore}} as a foundation for business software and investing in independent startups."
+    title: "We develop enterprise software and invest in independent start-ups."
+    summary: "Based in Istanbul, {{holding}} brings together technology research and venture investment. We are developing {{corecore}} as a common foundation for our enterprise software."
     texts:
       hero:
         primary: "Explore products"
@@ -128,8 +128,8 @@ translations:
         about: "About {{holding}}"
       holding:
         label: "The {{holding}} group"
-        title: A technology group based in Istanbul
-        lead: "From sales to accounting, several teams work on a single order. We study which data each team needs and use our findings to design business software. We also provide capital to independent founders."
+        title: "From research to product development"
+        lead: "A delivery date agreed with a customer shapes decisions about stock and production. Our software design starts with a study of who makes those decisions and what information they need."
         group: Group structure
         ecosystem: Our ecosystem
         sectors: Sectors
@@ -141,7 +141,7 @@ translations:
         title: "One shared foundation with {{corecore}}"
         groups: categories
         areas: areas of work
-        lead: "We’re developing {{corecore}}, {{idpass}} and HRMS TR. Our product vision also includes planned applications such as CRM and Webshop."
+        lead: "We are developing {{corecore}}, {{idpass}} and HRMS TR. CRM for customer relations and Webshop for online sales are at the planning stage."
       intro:
         title: What we do
       products:
@@ -154,11 +154,11 @@ translations:
         cta: Explore our research
       investment:
         title: Startup investment
-        text: Alongside our own products, we invest in independent teams building new companies.
+        text: "We look at how founders plan to use the capital they need to develop their products."
         cta: Our investment approach
       portfolio:
-        title: Two products working together
-        text: "{{idpass}} checks your identity. {{corecore}} determines what you can do at each company. Both products are in development."
+        title: "Identity and permissions"
+        text: "We are developing {{idpass}} to verify the identity of the person signing in. With {{corecore}}, we aim to let each company decide what that person may do."
         screen: "{{corecore}} dashboard with sample data"
       modules:
         title: "Modules for {{corecore}}"
@@ -179,9 +179,9 @@ translations:
         text: "We publish the source code of {{corecore}} and {{idpass}} on GitHub. You can inspect the code and licence terms there."
         cta: See projects and licences
       founders:
-        title: Introduce your startup
+        title: "Capital for independent start-ups"
         md: |
-          What problem are you solving for your customers? Tell us what your team has built and how you would use the investment.
+          We discuss what founders have learnt from their customers and how that has shaped the product. This helps us assess what the team could achieve next with our investment.
 
           [Prepare your application](/~page/founders)
 
@@ -190,15 +190,15 @@ translations:
         title: "Inside the {{holding}} group"
       developments:
         title: Group updates
-        text: Follow developments in our products and research.
+        text: "The latest news from our research and product teams."
         cta: Explore updates
       media:
         title: Press
-        text: Find our company profile and download the group logo.
+        text: "Our company profile and group logo for download."
         cta: Visit the press office
       work:
         title: Careers
-        text: Learn how we work and how to get in touch with the team.
+        text: "How our team works and how to get in touch."
         cta: Working with us
       cta:
         title: Tell us about your plans
@@ -206,8 +206,8 @@ translations:
         button: Contact us
   tr-TR:
     status: published
-    title: Teknoloji geliştiriyor, geleceğe yatırım yapıyoruz.
-    summary: "{{holding}} çatısı altında araştırma ve ürün geliştirmeyi bir araya getiriyoruz. Kurumsal yazılımlarımızı {{corecore}} üzerine kuruyor, bağımsız girişimlere de yatırım yapıyoruz."
+    title: "Kurumsal yazılım geliştiriyor, bağımsız girişimlere yatırım yapıyoruz."
+    summary: "İstanbul merkezli {{holding}}, teknoloji araştırmalarını ve girişim yatırımlarını aynı çatı altında buluşturuyor. Kurumsal yazılımlarımızın ortak altyapısı olarak {{corecore}} üzerinde çalışıyoruz."
     texts:
       hero:
         primary: "Ürünleri inceleyin"
@@ -215,8 +215,8 @@ translations:
         about: "{{holding}} hakkında"
       holding:
         label: "{{holding}} Grubu"
-        title: İstanbul merkezli bir teknoloji grubuyuz
-        lead: "Satıştan muhasebeye birçok ekip aynı sipariş üzerinde çalışır. Her ekibin hangi bilgilere ihtiyaç duyduğunu araştırıyor, yazılımlarımızı buna göre tasarlıyoruz. Kendi çözümlerini geliştiren bağımsız ekiplere de sermaye sağlıyoruz."
+        title: "Araştırmadan ürün geliştirmeye"
+        lead: "Satış ekibinin müşteriye verdiği teslim sözü, depodaki stoktan üretim takvimine kadar birçok kararı etkiler. Yazılım tasarımına, bu kararları kimin hangi bilgiye dayanarak verdiğini araştırarak başlıyoruz."
         group: Grup yapısı
         ecosystem: Ekosistemimiz
         sectors: Sektörler
@@ -228,7 +228,7 @@ translations:
         title: "{{corecore}} ile ortak bir altyapı"
         groups: ana başlık
         areas: çalışma alanı
-        lead: "{{corecore}}, {{idpass}} ve HRMS TR’yi geliştiriyoruz. Ürün vizyonumuz CRM ve Webshop gibi planlanan uygulamaları da kapsıyor."
+        lead: "{{corecore}}, {{idpass}} ve HRMS TR üzerinde çalışıyoruz. Müşteri ilişkileri için CRM, çevrim içi satış için Webshop planlama aşamasında."
       intro:
         title: Faaliyetlerimiz
       products:
@@ -241,11 +241,11 @@ translations:
         cta: Ar-Ge çalışmalarını inceleyin
       investment:
         title: Girişim yatırımları
-        text: Kendi ürünlerimizin yanında bağımsız şirketler kuran ekiplere sermaye sağlıyoruz.
+        text: "Kurucuların ürünlerini geliştirmek için ihtiyaç duydukları sermayeyi nasıl kullanacaklarını değerlendiriyoruz."
         cta: Yatırım yaklaşımımız
       portfolio:
-        title: Birlikte çalışan iki ürün
-        text: "{{idpass}} kimliğinizi doğrular. {{corecore}} hangi şirkette neler yapabileceğinizi belirler. İki ürünü de geliştirmeye devam ediyoruz."
+        title: "Kimlik doğrulama ve işlem yetkisi"
+        text: "Kullanıcının kimliğini doğrulamak için {{idpass}} üzerinde çalışıyoruz. {{corecore}} ile her şirketin bu kullanıcıya hangi işlemler için yetki vereceğini belirleyebilmesini amaçlıyoruz."
         screen: "Örnek verilerle {{corecore}} yönetim paneli"
       modules:
         title: "{{corecore}} modülleri"
@@ -266,9 +266,9 @@ translations:
         text: "{{corecore}} ve {{idpass}} ürünlerinin kaynak kodunu GitHub’da yayımlıyoruz. Kodu ve lisans koşullarını inceleyebilirsiniz."
         cta: Projeleri ve lisansları görün
       founders:
-        title: Girişiminizi bize tanıtın
+        title: "Bağımsız girişimlere sermaye"
         md: |
-          Müşterilerinizin hangi sorununu çözüyorsunuz? Ekibinizin bugüne kadar neler geliştirdiğini ve yatırımı nasıl kullanacağınızı anlatın.
+          Yatırım görüşmelerinde kurucuların müşterilerinden neler öğrendiğini ve bu bilginin ürünü nasıl şekillendirdiğini ele alıyoruz. Böylece sermayenin girişimin bir sonraki adımına nasıl katkı sağlayacağını değerlendirebiliyoruz.
 
           [Girişim başvurunuzu hazırlayın](/~page/founders)
 
@@ -277,15 +277,15 @@ translations:
         title: "Grubumuzdan"
       developments:
         title: Gruptaki gelişmeler
-        text: Ürünlerimizle ve araştırmalarımızla ilgili gelişmeleri takip edin.
+        text: "Ürün geliştirme ve araştırma çalışmalarımızdan güncel bilgiler."
         cta: Gelişmeleri inceleyin
       media:
         title: Basın
-        text: Şirket tanıtımına ulaşın ve grup logosunu indirin.
+        text: "Şirket profili ve indirilebilir grup logosu."
         cta: Basın merkezine gidin
       work:
         title: Kariyer
-        text: Nasıl çalıştığımızı ve ekibimize nasıl ulaşabileceğinizi öğrenin.
+        text: "Ekibimizin çalışma biçimi ve iletişim bilgileri."
         cta: Çalışma biçimimizi inceleyin
       cta:
         title: Projenizi konuşalım

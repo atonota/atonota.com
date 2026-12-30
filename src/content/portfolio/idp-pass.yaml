@@ -10,13 +10,13 @@ translations:
     status: published
     title: idp pass
     slug: idp-pass
-    summary: "{{holding}} entwickelt {{idpass}} für Teams, die mehrere Anwendungen über ein gemeinsames Konto verbinden möchten. Jede Anwendung verwaltet ihre eigenen Berechtigungen."
+    summary: "Wir entwickeln {{idpass}} für die Anmeldung bei mehreren Anwendungen mit einem Konto. Jede Anwendung legt ihre eigenen Zugriffsregeln fest."
     tagline: "Ein Konto für mehrere Anwendungen"
     sector: "Anmeldung und Identität"
     body: |
       ## So soll die Anmeldung funktionieren
 
-      Ein Teammitglied möchte sich bei einer Anwendung anmelden. Im geplanten Ablauf prüft {{idpass}} die Identität und übermittelt das Ergebnis an die Anwendung. Dafür planen wir OpenID Connect, einen Standard für den Austausch von Identitätsinformationen.
+      Mit {{idpass}} sollen Beschäftigte für mehrere Anwendungen dasselbe Konto nutzen können. In diesem Modell erhält jede Anwendung die Bestätigung der Identität über den Standard OpenID Connect.
 
       ## Darf jedes angemeldete Mitglied andere einladen?
 
@@ -33,13 +33,13 @@ translations:
     status: published
     title: idp pass
     slug: idp-pass
-    summary: "{{holding}} builds {{idpass}} for teams that want one account across multiple applications. Each application manages its own permissions."
+    summary: "We are developing {{idpass}} so people can sign in to several applications with one account. Each application sets its own rules for access."
     tagline: "One account across applications"
     sector: "Sign-in and identity"
     body: |
       ## How sign-in would work
 
-      A team member wants to sign in to an application. In the proposed flow, {{idpass}} verifies their identity and returns the result to the application. We plan to use OpenID Connect, a standard for sharing identity information between applications.
+      We are developing {{idpass}} so employees can use one account across applications. In this design, each application receives confirmation of identity via the OpenID Connect standard.
 
       ## Can everyone who signs in invite members?
 
@@ -56,13 +56,13 @@ translations:
     status: published
     title: idp pass
     slug: idp-pass
-    summary: "{{holding}} olarak {{idpass}} ürününü birden çok uygulamada tek hesap kullanmak isteyen ekipler için geliştiriyoruz. Her uygulama kendi yetkilerini yönetir."
+    summary: "{{idpass}} ile birden fazla uygulamada tek hesapla oturum açmayı hedefliyoruz. Hangi işlemlere izin verileceğini her uygulama kendi kurallarına göre belirler."
     tagline: "Birden çok uygulama için tek hesap"
     sector: "Giriş ve kimlik"
     body: |
       ## Oturum açma nasıl işleyecek?
 
-      Bir ekip üyesi uygulamada oturum açmak ister. Planlanan akışta {{idpass}} kimliği doğrular ve sonucu uygulamaya iletir. Bunun için uygulamalar arasında kimlik bilgisi paylaşmaya yarayan OpenID Connect standardını kullanmayı planlıyoruz.
+      Bir çalışanın farklı uygulamalarda aynı hesapla oturum açabilmesi için {{idpass}} üzerinde çalışıyoruz. Tasarımımızda uygulamalar, kimlik doğrulama sonucunu OpenID Connect standardı üzerinden alır.
 
       ## Oturum açan herkes üye davet edebilir mi?
 

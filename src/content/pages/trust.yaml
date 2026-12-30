@@ -17,7 +17,7 @@ translations:
   tr-TR:
     status: published
     title: "Güven merkezi"
-    summary: "Bu sitede, {{corecore}} veya {{idpass}} ürününde güvenlik açığı mı buldunuz? Ayrıntıları herkese açık bir yerde paylaşmadan bize bildirin."
+    summary: "Bu site, {{corecore}} ve {{idpass}} ile ilgili güvenlik bildirimlerini özel kanallardan alıyoruz. Ayrıntıları kamuya açıklamadan önce bize iletin."
     texts:
       intro:
         title: "Güvenlik açığı bildirimi"
@@ -40,7 +40,7 @@ translations:
   en-GB:
     status: published
     title: "Trust centre"
-    summary: "Found a vulnerability on this site, in {{corecore}} or in {{idpass}}? Please contact us before sharing any details publicly."
+    summary: "We receive security reports about this site, {{corecore}} and {{idpass}} through private channels. Please contact us before disclosing details publicly."
     texts:
       intro:
         title: "Report a vulnerability"
@@ -63,7 +63,7 @@ translations:
   de-DE:
     status: published
     title: "Vertrauenszentrum"
-    summary: "Haben Sie eine Sicherheitslücke auf dieser Website, in {{corecore}} oder in {{idpass}} entdeckt? Melden Sie uns die Lücke vor einer Veröffentlichung."
+    summary: "Für Sicherheitsmeldungen zu dieser Website, {{corecore}} und {{idpass}} stehen vertrauliche Wege bereit. Bitte melden Sie uns Details vor der Veröffentlichung."
     texts:
       intro:
         title: "Sicherheitslücke melden"

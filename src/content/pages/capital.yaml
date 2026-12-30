@@ -13,7 +13,7 @@ translations:
   tr-TR:
     status: published
     title: "Yatırımcılar için"
-    summary: "{{holding}} kendi yazılımlarını geliştirir ve bağımsız girişimlere yatırım yapar. Şirket belgeleri için yatırımcı ilişkilerine yazabilirsiniz."
+    summary: "İstanbul merkezli {{holding}}, kurumsal yazılım geliştirir, teknoloji araştırmaları yürütür ve bağımsız girişimlere yatırım yapar."
     texts:
       profile:
         title: "Şirket profili"
@@ -23,15 +23,15 @@ translations:
           - ["Ürünler","{{idpass}} ve {{corecore}}"]
           - ["Araştırma alanları","Kimlik doğrulama, erişim yetkileri ve şirket verilerinin ayrılması"]
       scope:
-        title: "Ürün planı ve yatırımlar"
-        md: "[Ürün durumu](/~page/product_status) sayfasında planladığımız ve geliştirdiğimiz yazılımları ayırıyoruz. [Yatırım yaklaşımımız](/~page/approach) bağımsız girişimleri kapsıyor. Bu sayfada yatırım tutarlarını veya ortaklık oranlarını paylaşmıyoruz."
+        title: "Ürün portföyü ve girişim yatırımları"
+        md: "Ürün portföyümüz kendi yazılım çalışmalarımızı kapsar. [Ürün durumu](/~page/product_status) sayfasında hangi uygulamaları planladığımızı, hangilerini geliştirdiğimizi açıklıyoruz. [Yatırım yaklaşımımız](/~page/approach) ise bağımsız girişimlerin sermaye ihtiyacını nasıl değerlendirdiğimizi anlatıyor. Yatırım tutarlarını ve ortaklık oranlarını burada yayımlamıyoruz."
       contact:
-        title: "Şirket belgesi isteyin"
+        title: "Yatırımcı ilişkileri ve belge talepleri"
         md: "[{{email}}](mailto:{{email}}?subject=Yat%C4%B1r%C4%B1mc%C4%B1%20ili%C5%9Fkileri) adresine kurumunuzu, belge adını ve ilgili dönemi yazın. Ticaret unvanı ve adres için [künyeyi](/~page/impressum) inceleyin."
   en-GB:
     status: published
     title: "For investors"
-    summary: "{{holding}} builds software and invests in independent ventures. Contact investor relations to request company documents."
+    summary: "Based in Istanbul, {{holding}} develops enterprise software, conducts technology research and invests in independent start-ups."
     texts:
       profile:
         title: "Company profile"
@@ -41,15 +41,15 @@ translations:
           - ["Products","{{idpass}} and {{corecore}}"]
           - ["Research areas","Identity verification, permissions and separation of company data"]
       scope:
-        title: "Product plans and investments"
-        md: "[Product status](/~page/product_status) distinguishes planned software from projects in development. Our [investment approach](/~page/approach) covers independent ventures. We do not disclose investment amounts or ownership percentages here."
+        title: "Product portfolio and start-up investments"
+        md: "Our product portfolio covers our own software. The [product status page](/~page/product_status) distinguishes applications in development from those at the planning stage. Our [investment approach](/~page/approach) explains how we consider the capital needs of independent start-ups. We do not publish investment amounts or ownership percentages here."
       contact:
-        title: "Request a company document"
+        title: "Investor relations and document requests"
         md: "Email [{{email}}](mailto:{{email}}?subject=Investor%20relations) with your organisation, the document name and the relevant period. See our [legal notice](/~page/impressum) for our registered name and address."
   de-DE:
     status: published
     title: "Für Investoren"
-    summary: "{{holding}} entwickelt Software und investiert in unabhängige Start-ups. Unternehmensunterlagen können Sie bei der Investorenbetreuung anfragen."
+    summary: "{{holding}} mit Sitz in Istanbul entwickelt Unternehmenssoftware, betreibt Technologieforschung und investiert in unabhängige Start-ups."
     texts:
       profile:
         title: "Unternehmensprofil"
@@ -59,8 +59,8 @@ translations:
           - ["Produkte","{{idpass}} und {{corecore}}"]
           - ["Forschung","Identitätsprüfung, Zugriffsrechte und Trennung von Unternehmensdaten"]
       scope:
-        title: "Produktpläne und Beteiligungen"
-        md: "Der [Produktstatus](/~page/product_status) unterscheidet geplante Software von laufenden Entwicklungsprojekten. Unser [Investitionsansatz](/~page/approach) betrifft unabhängige Unternehmen. Investitionssummen und Beteiligungsquoten veröffentlichen wir hier nicht."
+        title: "Produktportfolio und Investitionen in Start-ups"
+        md: "Unser Produktportfolio umfasst unsere eigene Software. Der [Produktstatus](/~page/product_status) zeigt, welche Anwendungen wir planen und welche wir entwickeln. Unser [Investitionsansatz](/~page/approach) erläutert, wie wir den Kapitalbedarf unabhängiger Start-ups beurteilen. Investitionssummen und Beteiligungsquoten veröffentlichen wir hier nicht."
       contact:
-        title: "Unterlagen anfordern"
+        title: "Investor Relations und Dokumentenanfragen"
         md: "Nennen Sie in Ihrer E-Mail an [{{email}}](mailto:{{email}}?subject=Investorenanfrage) Ihre Organisation, das Dokument und den Zeitraum. Firma und Anschrift stehen im [Impressum](/~page/impressum)."

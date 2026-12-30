@@ -13,9 +13,14 @@ test('Each product has a distinct portfolio page, scenario and two related produ
   for (const locale of LOCALE_CODES) {
     const pages = routes.filter(r => r.collection === 'products' && r.locale === locale);
     assert.deepEqual(pages.map(r => r.record.translations[locale].title), items.map(item => item[locale]));
-    assert.equal(new Set(pages.map(r => r.record.translations[locale].scenario)).size, 73);
+    for (const field of ['summary', 'scenario', 'platform', 'contactTitle']) {
+      const values = pages.map(r => r.record.translations[locale][field]);
+      assert.equal(new Set(values).size, items.length, locale + ' duplicate ' + field);
+      assert.ok(values.every(value => value && !/[·—;]/u.test(value)), locale + ' invalid ' + field);
+    }
     for (const page of pages) {
       const tr = page.record.translations[locale];
+      assert.match(tr.platform, /\bcorecore\b/);
       assert.ok(tr.scenario.length > 40 && tr.summary.length > 20);
       assert.equal(alternatesOf(routes, 'products', page.id).length, 3);
       assert.equal(new Set(page.record.topic.related).size, 2);

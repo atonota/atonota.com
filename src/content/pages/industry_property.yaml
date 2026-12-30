@@ -13,45 +13,45 @@ translations:
   tr-TR:
     status: published
     title: "Gayrimenkul"
-    summary: "Bir kiralama talebinden daire ziyaretine kadar danışmanın hangi bilgileri doğruladığını inceleyin. Değişen talepleri takip edin."
+    summary: "Kiralama sürecinde bir konutun ne zaman boşalacağı, konumu kadar belirleyici olabilir. Danışman, ziyaret öncesinde bu iki koşulu birlikte değerlendirir."
     texts:
       flow:
         title: "Daire seçimi ve ziyaret"
-        lead: "Kiracı adayının zorunlu koşullarını tercihlerinden ayırın."
+        lead: "Zorunlu koşullar ve tercihler, adayın değerlendireceği konutları belirler."
         md: "Danışman bütçeyi ve taşınma tarihini kaydeder. Uygun dairelerin boşalma tarihini mülk sahibinden doğrular. Ziyaret sonrası adayın kararını ve sonraki adımı kaydeder."
       example:
         title: "Kurgusal örnek"
-        md: "Bir aday istasyona yakın üç daire seçer. İlki geç boşalır. İkincisi için ziyaret saati değişir. Danışman yeni saati teyit eder. İki ziyaretin ardından aday üçüncü daire için başvuru yapar."
+        md: "Aday istasyona yakın üç daire seçer. İlki taşınma tarihine yetişmeyecektir. Danışman ikinci dairenin değişen ziyaret saatini teyit eder. İki daireyi gören aday üçüncü daireye başvurur."
       review:
         title: "Ekibiniz için sorular"
         md: "İlanın güncelliğini kim kontrol ediyor? Değişen saat kime bildiriliyor? Aday başvurudan vazgeçerse hangi kayıtlar kapanıyor?\n\n**İlgili ürün planları**\n\n[Gayrimenkul](/~products/product-real-estate)\n\n[Müşteri ilişkileri yönetimi](/~products/product-crm)\n\n[Tüm sektörler](/~page/sectors)"
   en-GB:
     status: published
     title: "Real estate"
-    summary: "Follow a rental enquiry through to viewings and an application. See what an agent checks when a property becomes available later than expected."
+    summary: "For a prospective tenant, the date a property becomes available can matter as much as its location. Both inform the agent’s shortlist."
     texts:
       flow:
         title: "Choosing flats and arranging viewings"
-        lead: "Separate the prospective tenant’s requirements from preferences."
+        lead: "Requirements and preferences shape the choice of homes to view."
         md: "The agent records the budget and moving date. Owners confirm when each flat will be vacant. After the viewing, the agent records the applicant’s decision and next step."
       example:
         title: "Fictional example"
-        md: "An applicant picks three flats near the station. The first becomes vacant too late. The viewing time changes for the second. The agent confirms the new time. After two viewings the applicant applies for the third flat."
+        md: "A prospective tenant selects three flats near the station. The first becomes available too late. The agent confirms a revised viewing time for the second. After two viewings, the tenant applies for the third flat."
       review:
         title: "Questions for your team"
         md: "Who checks listing accuracy? Who needs the revised time? Which records close if the applicant withdraws?\n\n**Related product plans**\n\n[Real estate](/~products/product-real-estate)\n\n[Customer relationship management](/~products/product-crm)\n\n[All industries](/~page/sectors)"
   de-DE:
     status: published
     title: "Immobilien"
-    summary: "Von der Mietanfrage bis zur Bewerbung erfahren Sie, welche Angaben ein Makler prüft und wie er auf Terminänderungen reagiert."
+    summary: "Bei einer Vermietung kann der Einzugstermin ebenso wichtig sein wie die Lage. Beides fließt in die Vorauswahl ein."
     texts:
       flow:
         title: "Wohnungen auswählen und besichtigen"
-        lead: "Trennen Sie feste Anforderungen von persönlichen Wünschen."
+        lead: "Feste Anforderungen und persönliche Wünsche bestimmen die Auswahl."
         md: "Der Makler erfasst Budget und Einzugstermin. Die Eigentümer bestätigen, wann die Wohnungen frei werden. Nach der Besichtigung hält der Makler die Entscheidung und den nächsten Schritt fest."
       example:
         title: "Fiktives Beispiel"
-        md: "Eine Interessentin wählt drei Wohnungen am Bahnhof. Die erste wird zu spät frei. Für die zweite verschiebt sich die Besichtigung. Der Makler bestätigt den neuen Termin. Nach zwei Besichtigungen bewirbt sie sich für die dritte Wohnung."
+        md: "Drei Wohnungen nahe dem Bahnhof kommen infrage. Die erste wird zu spät frei. Der Makler bestätigt die neue Besichtigungszeit für die zweite. Nach zwei Besichtigungen bewirbt sich die Interessentin um die dritte Wohnung."
       review:
         title: "Fragen für Ihr Team"
         md: "Wer prüft die Angaben im Inserat? Wer braucht den neuen Termin? Welche Vorgänge enden bei einem Rückzug?\n\n**Passende Produktpläne**\n\n[Immobilien](/~products/product-real-estate)\n\n[Kundenbeziehungen](/~products/product-crm)\n\n[Alle Branchen](/~page/sectors)"

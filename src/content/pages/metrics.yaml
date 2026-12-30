@@ -14,7 +14,7 @@ translations:
   tr-TR:
     status: published
     title: "Erken aşama ölçümleri"
-    summary: "Ürününüzü ilk kez kullanan ekipleri ve geri dönenleri sayın. Her oranla birlikte ekip sayısını ve ölçüm dönemini paylaşın."
+    summary: "İlk kullanımdan sonra kaç ekip geri dönüyor? Erken aşamada bu oranı yorumlayabilmek için ölçüm dönemini ve ekip sayısını birlikte görmek gerekir."
     texts:
       method:
         title: "Kullanımı tanımlayın"
@@ -37,7 +37,7 @@ translations:
   en-GB:
     status: published
     title: "Early-stage metrics"
-    summary: "Count teams that use your product for the first time and those that return. Include group size and dates with each rate."
+    summary: "How many teams return after their first visit? In the early stages, the size of the group and the observation period give a return rate its meaning."
     texts:
       method:
         title: "Define usage"
@@ -60,7 +60,7 @@ translations:
   de-DE:
     status: published
     title: "Kennzahlen für die Frühphase"
-    summary: "Zählen Sie neue und wiederkehrende Teams. Geben Sie zu jeder Quote die Gruppengröße und den Zeitraum an."
+    summary: "Wie viele Teams kehren nach der ersten Nutzung zurück? Gerade am Anfang sind die Gruppengröße und der Beobachtungszeitraum für die Einordnung entscheidend."
     texts:
       method:
         title: "Nutzung definieren"

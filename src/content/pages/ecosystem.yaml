@@ -17,7 +17,7 @@ translations:
   tr-TR:
     status: published
     title: "Ürünler birlikte nasıl çalışıyor?"
-    summary: "{{idpass}} kimliği doğrular. {{corecore}} seçilen şirkette hangi işlemlere izin verildiğini denetler. İki ürün de geliştirme aşamasında."
+    summary: "Geliştirdiğimiz iki ürünün görevleri birbirini tamamlıyor. {{idpass}} kimlik doğrulama, {{corecore}} ise şirkete özgü yetkilerin yönetimi için tasarlanıyor."
     texts:
       example:
         title: "İki şirkette çalışan bir muhasebeci"
@@ -33,14 +33,14 @@ translations:
         text: "İkinci şirkette davet izni yoksa muhasebeci üye davet edemez. İlk şirketteki izin burada geçmez."
       boundary:
         title: "Şirket kayıtları nerede tutulur?"
-        md: "{{corecore}} her şirket için ayrı bir site ve veritabanı kullanır. Böylece bir şirketin yedeği yalnızca o şirketin kayıtlarını içerir. [Araştırma çalışmalarımızı inceleyin](/~page/research)."
+        md: "{{corecore}} mimarisinde her şirket için ayrı bir site ve veritabanı öngörüyoruz. Amaç, bir şirketin yedeğini diğer şirketlerin kayıtlarına başvurmadan alabilmek. [Veri ayrımı üzerine araştırmalarımız](/~page/research)."
       docs:
         title: "Teknik belgeler"
         md: "[{{idpass}} ile giriş]({{idpass_url}}) ve [{{corecore}} mimarisi]({{corecore_dev}}) hakkında bilgi alın. İş uygulamaları için [ürün durumunu](/~page/product_status) kontrol edin."
   en-GB:
     status: published
     title: "How our products work together"
-    summary: "{{idpass}} verifies identity. {{corecore}} checks permissions in the selected company. Both products are in development."
+    summary: "Our two products in development serve complementary purposes. We are designing {{idpass}} for identity verification and {{corecore}} for company-specific permissions."
     texts:
       example:
         title: "An accountant working for two companies"
@@ -56,14 +56,14 @@ translations:
         text: "Without invitation rights at the second company, the accountant cannot invite colleagues there. Permissions from the first company do not carry over."
       boundary:
         title: "Where do company records live?"
-        md: "{{corecore}} uses a separate site and database for each company. A backup therefore contains only that company’s records. [Explore our research](/~page/research)."
+        md: "The {{corecore}} design calls for a separate site and database per company. The aim is to back up one company’s records independently of the others. [Research on data separation](/~page/research)."
       docs:
         title: "Technical documentation"
         md: "Read about [signing in with {{idpass}}]({{idpass_url}}) and [{{corecore}} architecture]({{corecore_dev}}). Check [product status](/~page/product_status) for business applications."
   de-DE:
     status: published
     title: "So arbeiten die Produkte zusammen"
-    summary: "{{idpass}} prüft die Identität. {{corecore}} prüft die Rechte im gewählten Unternehmen. Beide Produkte sind in Entwicklung."
+    summary: "Unsere beiden Produkte in Entwicklung ergänzen sich. Wir entwickeln {{idpass}} für die Identitätsprüfung und {{corecore}} für unternehmensbezogene Rechte."
     texts:
       example:
         title: "Eine Buchhalterin betreut zwei Unternehmen"
@@ -79,7 +79,7 @@ translations:
         text: "Ohne entsprechende Berechtigung darf sie im zweiten Unternehmen niemanden einladen. Die Rechte des ersten Unternehmens gelten dort nicht."
       boundary:
         title: "Wo liegen die Firmendaten?"
-        md: "{{corecore}} verwendet für jede Firma eine eigene Website und Datenbank. Eine Sicherung enthält daher nur die Daten dieser Firma. [Forschung ansehen](/~page/research)."
+        md: "Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll sich der Datenbestand eines Unternehmens unabhängig sichern lassen. [Forschung zur Datentrennung](/~page/research)."
       docs:
         title: "Technische Dokumentation"
         md: "Lesen Sie mehr über die [Anmeldung mit {{idpass}}]({{idpass_url}}) und die [Architektur von {{corecore}}]({{corecore_dev}}). Im [Produktstatus](/~page/product_status) finden Sie den Stand der Geschäftsanwendungen."

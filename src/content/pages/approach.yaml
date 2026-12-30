@@ -17,75 +17,75 @@ translations:
   tr-TR:
     status: published
     title: "Yatırım yaklaşımımız"
-    summary: "{{holding}} olarak kendi ürünlerimizi geliştiriyor, bağımsız girişimlere de yatırım yapıyoruz."
+    summary: "{{holding}} olarak bağımsız girişimlere yatırım yapıyoruz. Bir girişimi değerlendirirken müşterinin bugün nasıl çalıştığına ve ürünün bu işi nasıl değiştirdiğine bakıyoruz."
     texts:
       intro:
-        title: "Ürünlerimiz ve yatırımlarımız"
-        lead: "{{corecore}} ve {{idpass}} kendi ekibimizin geliştirdiği ürünlerdir."
-        md: "[Ürünlerimiz](/~page/portfolio) bölümünde bu iki çalışmayı inceleyebilirsiniz. Dış girişimlere yaptığımız yatırımların ayrıntılarını burada paylaşmıyoruz."
+        title: "Kurucuların kararları ve sermayenin rolü"
+        lead: "Müşteriden gelen bir talep, ekibin geliştirme önceliklerini değiştirebilir. Bu kararın gerekçesi, girişimin bir sonraki adımda neden sermayeye ihtiyaç duyduğunu anlamamıza yardımcı olur."
+        md: "Bağımsız girişimlerde kurucular kendi ürünlerini geliştirir, biz sermaye sağlarız. {{corecore}} ve {{idpass}} ise [kendi ekibimizin geliştirdiği ürünlerdir](/~page/portfolio). Girişimlere yaptığımız yatırımların ayrıntılarını burada yayımlamıyoruz."
       questions:
-        title: "Yatırım hakkında konuşmak isterseniz"
-        text: "İlk mesajınızda şu üç sorudan yararlanabilirsiniz."
+        title: "İlk görüşmenin odağı"
+        text: "Somut bir müşteri örneği, ihtiyacı ve ekibin tercihlerinin sonuçlarını birlikte görmemizi sağlar."
       need:
-        title: "Kimin için?"
-        text: "Hangi sorunu çözüyorsunuz? Kullanıcılarınız bugün bu işi nasıl yapıyor?"
+        title: "Müşterinin ihtiyacı"
+        text: "Müşterinin işi nerede aksıyor? Bugün bu sorunu nasıl çözüyor?"
       solution:
-        title: "Ne geliştirdiniz?"
-        text: "Ürününüzü bir kullanım örneğiyle anlatın. Varsa herkese açık tanıtım bağlantınızı ekleyin."
+        title: "Ürünün gelişimi"
+        text: "Ekip bugüne kadar ne geliştirdi? Müşterilerden öğrendikleri hangi ürün kararını etkiledi?"
       fit:
-        title: "Nasıl bir katkı?"
-        text: "Girişiminizin hangi aşamada olduğunu ve bizden ne beklediğinizi paylaşın."
+        title: "Yatırımın amacı"
+        text: "Girişim hangi aşamada? Kurucular yatırımla hangi adımı atmayı planlıyor?"
       connect:
         title: "Girişiminizi tanıtın"
-        lead: "İlk mesajınızda gizli belge paylaşmayın."
+        lead: "Varsa herkese açık ürün bağlantısını ekleyin. İlk mesajınızda gizli belge paylaşmayın."
         md: "[Girişim başvurunuzu hazırlayın](/~page/founders). Teknik iş birliği için [iş ortaklığı seçeneklerini](/~page/partners) inceleyin."
   en-GB:
     status: published
     title: "Our investment approach"
-    summary: "At {{holding}} we develop our own products and invest in independent ventures."
+    summary: "At {{holding}}, we invest in independent start-ups. We look at how customers work today and what changes when they use the product."
     texts:
       intro:
-        title: "Products and investments"
-        lead: "Our team builds {{corecore}} and {{idpass}} in-house."
-        md: "Explore both projects under [our products](/~page/portfolio). We do not publish details of our investments in independent ventures here."
+        title: "Founders’ decisions and the role of capital"
+        lead: "A customer request can change what a team decides to build next. The reasons behind that decision help us understand why the business needs capital now."
+        md: "Independent founders develop their own products with capital we provide. {{corecore}} and {{idpass}} are among the [products we develop in-house](/~page/portfolio). We do not publish details of individual investments here."
       questions:
-        title: "Starting a conversation"
-        text: "These three questions can guide your first message."
+        title: "What we discuss with founders"
+        text: "A customer example helps us understand both the need and the consequences of the team’s decisions."
       need:
-        title: "Who is it for?"
-        text: "What problem are you solving? How do people handle it today?"
+        title: "Customer need"
+        text: "Where does the customer encounter difficulties? How do they deal with them today?"
       solution:
-        title: "What have you built?"
-        text: "Describe one use case. Include a public product link if you have one."
+        title: "Product development"
+        text: "What has the team built so far? Which product decision changed as a result of customer feedback?"
       fit:
-        title: "What would help?"
-        text: "Tell us where your venture stands and what you hope to achieve with us."
+        title: "Use of capital"
+        text: "What stage has the business reached? What would the investment enable the founders to do next?"
       connect:
         title: "Introduce your venture"
-        lead: "Keep confidential documents out of your first message."
+        lead: "Include a public product link if available. Please leave confidential documents out of your first message."
         md: "[Prepare your application](/~page/founders). For technical collaboration, explore [partnerships](/~page/partners)."
   de-DE:
     status: published
     title: "Unser Investitionsansatz"
-    summary: "Bei {{holding}} entwickeln wir eigene Produkte und investieren auch in unabhängige Unternehmen."
+    summary: "Bei {{holding}} investieren wir in unabhängige Start-ups. Uns interessiert, wie die Kunden heute arbeiten und was sich für sie durch das Produkt ändert."
     texts:
       intro:
-        title: "Produkte und Beteiligungen"
-        lead: "Unser Team entwickelt {{corecore}} und {{idpass}} selbst."
-        md: "Beide Projekte finden Sie unter [Unsere Produkte](/~page/portfolio). Einzelheiten zu unseren Investitionen in andere Unternehmen veröffentlichen wir hier nicht."
+        title: "Die Rolle von Kapital bei der Produktentwicklung"
+        lead: "Ein Kundenwunsch kann die Prioritäten eines Teams verändern. Die Gründe für diese Entscheidung helfen uns zu verstehen, wofür das Unternehmen jetzt Kapital braucht."
+        md: "Wir stellen unabhängigen Gründungsteams Kapital für die Entwicklung eigener Produkte zur Verfügung. {{corecore}} und {{idpass}} gehören zu den [Produkten unseres eigenen Teams](/~page/portfolio). Einzelheiten zu einzelnen Investitionen veröffentlichen wir hier nicht."
       questions:
-        title: "Ein erstes Gespräch"
-        text: "Diese drei Fragen können Ihnen beim Schreiben helfen."
+        title: "Im ersten Gespräch"
+        text: "Ein konkretes Kundenbeispiel zeigt uns den Bedarf und die Folgen der Entscheidungen im Team."
       need:
-        title: "Für wen?"
-        text: "Welches Problem lösen Sie? Wie gehen Ihre Kunden heute damit um?"
+        title: "Kundenbedarf"
+        text: "Wo treten im Arbeitsalltag Schwierigkeiten auf? Wie gehen die Kunden heute damit um?"
       solution:
-        title: "Was haben Sie entwickelt?"
-        text: "Beschreiben Sie ein Anwendungsbeispiel. Ergänzen Sie bei Bedarf einen öffentlichen Link zum Produkt."
+        title: "Produktentwicklung"
+        text: "Was hat das Team bisher entwickelt? Welche Produktentscheidung haben die Rückmeldungen der Kunden beeinflusst?"
       fit:
-        title: "Welche Unterstützung?"
-        text: "Wo steht Ihr Unternehmen heute? Was möchten Sie mit uns erreichen?"
+        title: "Einsatz des Kapitals"
+        text: "Wo steht das Unternehmen heute? Welchen nächsten Schritt würde die Investition ermöglichen?"
       connect:
         title: "Stellen Sie Ihr Start-up vor"
-        lead: "Senden Sie im ersten Kontakt keine vertraulichen Unterlagen."
+        lead: "Falls vorhanden, fügen Sie einen öffentlichen Produktlink bei. Senden Sie in der ersten Nachricht keine vertraulichen Unterlagen."
         md: "[Anfrage vorbereiten](/~page/founders). Für technische Zusammenarbeit siehe [Partnerschaften](/~page/partners)."
