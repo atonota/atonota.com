@@ -127,9 +127,9 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
         {faq && <div class="alternatives answers">{['method','example','template'].map((key,i)=>
           <div id={'answer-'+key} data-answer>
             <h3>{questions[key].title}</h3>
-            <div>{questions[key].md.split('\n').filter((line:string)=>line && !line.startsWith('[')).map((line:string)=><p>{line}</p>)}</div>
+            <div class="prose" set:html={ctx.html(questions[key].html, 'pages/founder_faq/' + key)} />
             {['diligence','validation','pitch'].slice(i,i+1).map(id=><a class="more" href={ctx.page(id)}>{getPage(id).title}</a>)}
-            <a class="more" href={ctx.page('founders')}>{getPage('founders').title}</a>
+            {!questions[key].md.includes('](/~page/founders)') && <a class="more" href={ctx.page('founders')}>{getPage('founders').title}</a>}
           </div>)}</div>}
       </div>
       <div class="actions">

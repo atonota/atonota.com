@@ -7,7 +7,7 @@ for (const locale of LOCALE_CODES) {
     await open(page,pathOf('pages','home',locale));
     await expect(page.locator('#focus-map')).toBeVisible();
     for(const id of ['about','approach','investment_focus','founders','portfolio','contact']){
-      const href='/'+pathOf('pages',id,locale);
+      const href='/'+pathOf('pages',id,locale)+(id==='contact'?'?intent=general':'');
       await expect(page.locator('main a[href="'+href+'"]').filter({visible:true}).first()).toBeVisible();
     }
   });

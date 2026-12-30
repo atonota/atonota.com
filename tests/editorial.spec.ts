@@ -45,6 +45,7 @@ test('investment area reaches an editable founder draft without supplying a requ
   await page.locator('#answer-0').fill('Deneme');
   await page.locator('#founder-draft button').click();
   await expect(issue).toBeFocused();
+  await expect(page.locator('#error-1')).toContainText('Kimin hangi sorununu');
   await issue.fill('Yeni açıklama');
   await expect(issue).toHaveValue('Yeni açıklama');
   expect(page.url()).not.toContain('Deneme');
