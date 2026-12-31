@@ -24,6 +24,11 @@ for (const locale of LOCALE_CODES) {
       await expect(page.locator('.paper .topics a')).toHaveCount(3);
       await page.evaluate(()=>document.documentElement.style.fontSize='200%');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      // A label can extend into the page gutter even when the document still fits.
+      const clipped=await page.locator('.paper .topics a').evaluateAll(links=>
+        links.filter(link=>link.scrollWidth>link.clientWidth+1).map(link=>link.textContent?.trim())
+      );
+      expect(clipped,id).toEqual([]);
     }
   });
 }
