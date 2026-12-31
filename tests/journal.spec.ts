@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {open,pathOf} from './helpers';
+import {focusIndicatorProblem,open,pathOf,tabKeys} from './helpers';
 import {LOCALE_CODES} from '../src/lib/registry.mjs';
 import {JOURNAL} from '../src/lib/journal.mjs';
 for (const locale of LOCALE_CODES) {
@@ -41,16 +41,19 @@ test('the Turkish announcement and press guide use the same weekday',async({page
   }
 });
 
-test('keyboard focus on the institutional band uses its contrasting ink in both themes',async({page})=>{
+test('keyboard focus on the institutional band uses its contrasting ink in both themes',async({page,browserName})=>{
+  const {next,prev}=tabKeys(browserName);
   for (const colorScheme of ['light','dark'] as const) {
     await page.emulateMedia({colorScheme});
     await open(page,'tr');
     const links=page.locator('.horizon article a');
     await links.first().focus();
-    for(const key of ['Tab','Shift+Tab']){
+    for(const [key,target] of [[next,links.nth(1)],[prev,links.first()]] as const){
       await page.keyboard.press(key);
-      const result=await page.evaluate(()=>{
-        const el=document.activeElement!;
+      await expect(target).toBeFocused();
+      await expect(target).toBeInViewport();
+      expect(await focusIndicatorProblem(page)).toBe('');
+      const result=await target.evaluate(el=>{
         const style=getComputedStyle(el);
         const luminance=(rgb:string)=>{
           const [r,g,b]=rgb.match(/\d+/g)!.slice(0,3).map(n=>Number(n)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
