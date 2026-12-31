@@ -25,7 +25,7 @@ const title = (key: string) => ctx.tr(ctx.records.pages.find((record: any) => re
 const lang=ctx.locale==='tr-TR'?0:ctx.locale==='de-DE'?2:1;
 const heading = ctx.locale==='tr-TR' ? 'Bağlantılı alanlar' : ctx.locale==='de-DE' ? 'Verwandte Bereiche' : 'Related areas';
 ---
-<section class="section wrap boundary">
+<section class="section wrap">
   <h2>{['Pazara giriş koşulları','Conditions for market entry','Voraussetzungen für den Markteintritt'][lang]}</h2>
   <div class="columns">
     {questions[area].map((row,i)=><div>
@@ -53,7 +53,6 @@ const heading = ctx.locale==='tr-TR' ? 'Bağlantılı alanlar' : ctx.locale==='d
   </div>
 </nav>
 <style>
-  .boundary {overflow-wrap:anywhere}
   .columns {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--lab-comparison-min)),1fr));gap:var(--sp-6);margin-block-start:var(--sp-5)}
   .columns p{margin-block-start:var(--sp-3);max-width:var(--measure)}
   .network { display: grid; align-items: center; gap: var(--sp-3); margin-top: var(--sp-5); overflow-wrap: break-word; hyphens: auto; }

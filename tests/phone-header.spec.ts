@@ -106,6 +106,36 @@ test('by keyboard: every entry comes into view above the contact button; leaving
   }
 });
 
+test('a fast Tab sequence during submenu entry leaves the focused link above the sticky action', async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 640, height: 320 });
+  await open(page, home('tr-TR'));
+  const { next } = tabKeys(browserName);
+  await toggle(page).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press(next);
+  const submenu = nav(page).locator('.nav-sub').first();
+  // Hold the opening frame while tabbing, then let the panel reach its final position.
+  await submenu.evaluate((panel) => {
+    const trigger = document.querySelector(`[aria-controls="${panel.id}"]`)!;
+    trigger.addEventListener('click', () => {
+      for (const animation of panel.getAnimations()) {
+        animation.pause();
+        animation.currentTime = 0;
+      }
+    }, { once: true });
+  });
+  await page.keyboard.press('Enter');
+  const links = submenu.getByRole('link');
+  for (let i = 0; i < 4; i++) await page.keyboard.press(next);
+  const current = links.nth(3);
+  await expect(current).toBeFocused();
+  await submenu.evaluate((panel) => panel.getAnimations().forEach((animation) => animation.finish()));
+  const action = (await page.locator('.header-action').boundingBox())!;
+  const link = (await current.boundingBox())!;
+  expect(link.y + link.height).toBeLessThanOrEqual(action.y + 0.5);
+  expect(await focusIndicatorProblem(page)).toBe('');
+});
+
 test('before the cookie decision the open menu lies above the banner', async ({ page }) => {
   for (const [width, height] of [[320, 640], [640, 320], [768, 1024]] as const) {
     await page.setViewportSize({ width, height });

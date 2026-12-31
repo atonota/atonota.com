@@ -760,8 +760,8 @@ html.js .site-nav {
   max-height: calc(100dvh - var(--header-h, 4.25rem));
   overflow-y: auto;
   overscroll-behavior: contain;
-  /* Room for the contact button at the bottom edge, so the focused entry stops above it. */
-  scroll-padding-block-end: calc(var(--hit) + 2 * var(--sp-3));
+  /* A link focused during entry still travels down by the submenu's starting offset. */
+  scroll-padding-block-end: calc(var(--hit) + 2 * var(--sp-3) + var(--menu-entry-offset));
   /* Leave room for enlarged menu labels and their chevrons, including with system fonts. */
   padding-inline: max(min(var(--gutter), var(--menu-gutter-limit)), env(safe-area-inset-left), env(safe-area-inset-right));
   padding-block-end: env(safe-area-inset-bottom);

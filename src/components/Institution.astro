@@ -32,11 +32,10 @@ const horizon=['home','vision','approach'].includes(id);
   </div>
 </section>}
 <style>
-.institution{overflow-wrap:anywhere}
 .city{margin-block-end:var(--sp-6)}
 .city :global(img){width:100%;height:auto;display:block}
 .horizon{--c-focus:var(--c-inverse-focus);background:var(--c-inverse);color:var(--c-on-inverse)}
-.opening,.chapters,article{display:grid;gap:var(--sp-5);align-items:start}
+.opening,.chapters,article{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);align-items:start}
 .opening{margin-block-end:var(--sp-7)}
 .opening p{font-size:var(--fs-lead);max-width:60ch}
 article{border-block-start:var(--line-w) solid var(--c-line);padding-block:var(--sp-5)}

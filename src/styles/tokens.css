@@ -156,6 +156,7 @@
   /* The sticky header moves up this far over the first part of the scroll. */
   --header-compact: 0.5rem;
   --header-compact-range: 6rem;
+  --menu-entry-offset: var(--sp-1);
 
   /* Scrim behind every open overlay (HAREKET.md section 8). */
   --scrim-blur: 2px;

@@ -76,7 +76,7 @@ if(input&&output){
 }
 </script>}
 <style>
-.paper,.edition{display:grid;gap:var(--sp-6);overflow-wrap:anywhere}
+.paper,.edition{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-6)}
 .spread,.story{display:grid;gap:var(--sp-5);align-items:start;padding-block:var(--sp-6);border-block-start:var(--line-w) solid var(--c-line)}
 .spread h2 span,.story span{display:block;color:var(--c-primary-ink);font-size:var(--fs-body);margin-bottom:var(--sp-3)}
 .spread p,.model p{max-width:var(--measure);font-size:var(--fs-lead);line-height:var(--lh-body)}
@@ -86,7 +86,7 @@ input{min-width:0;width:100%;accent-color:var(--c-primary-ink);min-height:var(--
 output{font-size:var(--fs-quote);font-variant-numeric:tabular-nums;color:var(--c-primary-ink)}
 summary,.topics a{white-space:normal;max-width:100%;min-height:var(--hit);padding-block:var(--sp-3);cursor:pointer}
 .topics{display:flex;flex-wrap:wrap;gap:var(--sp-4)}
-.story{color:var(--c-ink);text-decoration:none;grid-template-columns:1fr auto;align-items:center}
+.story{color:var(--c-ink);text-decoration:none;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .story p{font-weight:var(--fw-regular);color:var(--c-ink-2);margin-top:var(--sp-2);max-width:60ch}
 .story h3,.story b{font-size:var(--fs-quote)}
 .story svg{fill:none;stroke:var(--c-primary-ink);width:var(--sp-9);grid-column:1/-1}
