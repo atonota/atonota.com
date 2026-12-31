@@ -27,3 +27,11 @@ for (const locale of LOCALE_CODES) {
     }
   });
 }
+test('the Turkish announcement and press guide use the same weekday',async({page})=>{
+  for(const path of ['tr/gelismeler','tr/basin-ve-marka']){
+    await open(page,path);
+    const copy=await page.locator('main').textContent();
+    expect(copy).toContain('28 Aralık 2026 Pazartesi günü');
+    expect(copy).not.toMatch(/28 Aralık 2026(?! Pazartesi günü)/);
+  }
+});

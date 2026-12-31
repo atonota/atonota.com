@@ -17,7 +17,7 @@ type Entry = {
 const guides: Record<string, Entry> = {
   developments: {
     title: t('Ürün planı duyurusu', 'Product planning announcement', 'Ankündigung zur Produktplanung'),
-    intro: t('28 Aralık 2026 tarihli duyuru, 73 ürün planını sekiz grupta bir araya getiriyor. Sayılar planlama kapsamını gösteriyor.', 'The announcement of 28 December 2026 brings together 73 product plans in eight groups. These figures describe the scope of planning.', 'Die Mitteilung vom 28. Dezember 2026 fasst 73 Produktpläne in acht Gruppen zusammen. Die Zahlen beschreiben den Umfang der Planung.'),
+    intro: t('28 Aralık 2026 Pazartesi günü yayımlanan duyuru, 73 ürün planını sekiz grupta bir araya getiriyor. Sayılar planlama kapsamını gösteriyor.', 'The announcement of 28 December 2026 brings together 73 product plans in eight groups. These figures describe the scope of planning.', 'Die Mitteilung vom 28. Dezember 2026 fasst 73 Produktpläne in acht Gruppen zusammen. Die Zahlen beschreiben den Umfang der Planung.'),
     rows: [
       [t('Duyurunun kapsamı', 'Scope of the announcement', 'Umfang der Mitteilung'), t('Her plan bir ürün fikrini ele alır. Aynı gruptaki planları birlikte okurken hangi kullanıcı ihtiyacına karşılık verdiklerini karşılaştırın.', 'Each plan describes a product idea. Compare the user needs addressed by plans in the same group.', 'Jeder Plan beschreibt eine Produktidee. Vergleichen Sie innerhalb einer Gruppe, welche Bedürfnisse die einzelnen Pläne aufgreifen.')],
       [t('Grup içi geliştirmeler', 'Group developments', 'Entwicklungen der Gruppe'), t('corecore ve idp pass grup içinde geliştiriliyor. Bu çalışmaları değerlendirirken geliştirme bilgisiyle kullanıcıya erişim tarihini ayrı ele alın.', 'The group is developing corecore and idp pass. Distinguish news about development from dates when people can use the products.', 'Die Gruppe entwickelt corecore und idp pass. Unterscheiden Sie zwischen dem Entwicklungsstand und einem Termin für die Nutzung.')],
@@ -31,7 +31,7 @@ const guides: Record<string, Entry> = {
     intro: t('Bir haberde şirketi, geliştirme çalışmalarını ve planlama sayılarını ayrı cümlelerde aktarın. Okur böylece her iddiayı kendi kaynağından doğrulayabilir.', 'Describe the company, development work and planning figures separately so readers can trace each statement to its source.', 'Beschreiben Sie das Unternehmen, die Entwicklungsarbeit und die Planzahlen getrennt. So lässt sich jede Aussage an ihrer Quelle prüfen.'),
     rows: [
       [t('Şirket adı', 'Company name', 'Firmenname'), t('İlk kullanımda künyedeki tam unvanı esas alın. Bir ürün adının şirketi temsil ettiğini varsaymayın.', 'Use the full registered name from the legal notice on first mention. A product name alone may not identify the company.', 'Verwenden Sie bei der ersten Nennung die vollständige Firma aus dem Impressum. Ein Produktname allein bezeichnet das Unternehmen nicht eindeutig.')],
-      [t('Sayı ve tarih', 'Figures and dates', 'Zahlen und Datum'), t('73 sayısının yanına “ürün planı” yazın. 28 Aralık 2026 tarihini duyuruya bağlayın.', 'Label the figure 73 as product plans. Attribute 28 December 2026 to the announcement.', 'Bezeichnen Sie die Zahl 73 ausdrücklich als Anzahl der Produktpläne. Der 28. Dezember 2026 ist das Datum der Mitteilung.')],
+      [t('Sayı ve tarih', 'Figures and dates', 'Zahlen und Datum'), t('73 sayısının yanına “ürün planı” yazın. Duyurunun 28 Aralık 2026 Pazartesi günü yayımlandığını belirtin.', 'Label the figure 73 as product plans. Attribute 28 December 2026 to the announcement.', 'Bezeichnen Sie die Zahl 73 ausdrücklich als Anzahl der Produktpläne. Der 28. Dezember 2026 ist das Datum der Mitteilung.')],
       [t('Yayın öncesi kontrol', 'Pre-publication check', 'Vor der Veröffentlichung'), t('Erişim veya fiyat hakkında bir ifade kullanacaksanız ürüne özgü kaynağı kontrol edin. Doğrulayamadığınız ayrıntıları çıkarın.', 'Check a product-specific source before describing access or price. Omit details you cannot verify.', 'Prüfen Sie Angaben zu Zugang oder Preis anhand einer produktspezifischen Quelle. Lassen Sie unbelegte Details weg.')]
     ],
     example: t('Basın talebinizde yayın adını, açıklanmasını istediğiniz konuyu ve planlanan yayın tarihini belirtin.', 'For a press enquiry, include the publication, the point you need clarified and your intended publication date.', 'Nennen Sie bei einer Presseanfrage das Medium, das gewünschte Thema und den geplanten Erscheinungstermin.'),
@@ -120,7 +120,7 @@ const guide = guides[id]
 const links = guide?.links.map(pageLink).filter(Boolean) ?? []
 const news = id === 'developments'
 const plans = groups.reduce((sum: number, group: any) => sum + group.items.length, 0)
-const date = new Intl.DateTimeFormat(ctx.locale, {dateStyle:'long', timeZone:'UTC'}).format(new Date('2026-12-28'))
+const date = ctx.locale === 'tr-TR' ? '28 Aralık 2026 Pazartesi günü' : new Intl.DateTimeFormat(ctx.locale, {dateStyle:'long', timeZone:'UTC'}).format(new Date('2026-12-28'))
 ---
 {guide && (
   <section class="section" aria-labelledby={id+'-guide'}>
