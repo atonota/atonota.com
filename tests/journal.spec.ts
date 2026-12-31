@@ -35,3 +35,27 @@ test('the Turkish announcement and press guide use the same weekday',async({page
     expect(copy).not.toMatch(/28 Aralık 2026(?! Pazartesi günü)/);
   }
 });
+
+test('keyboard focus on the institutional band uses its contrasting ink in both themes',async({page})=>{
+  for (const colorScheme of ['light','dark'] as const) {
+    await page.emulateMedia({colorScheme});
+    await open(page,'tr');
+    const links=page.locator('.horizon article a');
+    await links.first().focus();
+    for(const key of ['Tab','Shift+Tab']){
+      await page.keyboard.press(key);
+      const result=await page.evaluate(()=>{
+        const el=document.activeElement!;
+        const style=getComputedStyle(el);
+        const luminance=(rgb:string)=>{
+          const [r,g,b]=rgb.match(/\d+/g)!.slice(0,3).map(n=>Number(n)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
+          return r*.2126+g*.7152+b*.0722;
+        };
+        const bg=luminance(getComputedStyle(el.closest('.horizon')!).backgroundColor);
+        const fg=luminance(style.boxShadow);
+        return (Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05);
+      });
+      expect(result).toBeGreaterThanOrEqual(3);
+    }
+  }
+});
