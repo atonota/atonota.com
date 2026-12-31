@@ -1,0 +1,64 @@
+---
+import Photo from './Photo.astro';
+import dossiers from '../data/institution.json';
+import {registryLabel} from '../lib/registry.mjs';
+interface Props {ctx:any;id:string}
+const {ctx,id}=Astro.props;
+const dossier=dossiers[id as keyof typeof dossiers];
+const text=dossier?.copy[ctx.locale as keyof typeof dossier.copy];
+const ledger=['capital','trust','stewardship','portfolio'].includes(id);
+const horizon=['home','vision','approach'].includes(id);
+---
+{dossier&&<section class:list={['section', 'institution',{ledger,horizon}]} aria-labelledby="institution-title">
+  <div class="wrap">
+    <div class="opening"><h2 id="institution-title">{text[0]}</h2><p>{text[1]}</p></div>
+    {id==='about'&&<div class="city"><Photo id="office-istanbul" preset="head" ctx={ctx} where="about" /></div>}
+    <div class="chapters">
+    {dossier.links.map((key,i)=>
+      <article>
+        {horizon&&<svg viewBox="0 0 300 94" aria-hidden="true">
+          {Array.from({length:24},(_,j)=><path d={[
+            `M0 ${88-j*3} C86 ${88-j*3} 174 ${-44+j*5} 300 ${56+j*.9}`,
+            `M0 ${56+j*.9} C120 ${56+j*.9} 178 ${170-j*7} 300 ${17+j*1.6}`,
+            `M0 ${17+j*1.6} C110 ${17+j*1.6} 143 ${165-j*3} 300 ${8+j*3}`
+          ][i]}/>)}
+        </svg>}
+        <h3><span aria-hidden="true">0{i+1}</span> {text[2+i*2]}</h3>
+        <p>{text[3+i*2]}</p>
+        <a class="more" href={ctx.page(key)}>{registryLabel(key,ctx.locale)} <span aria-hidden="true">↗</span></a>
+      </article>
+    )}
+    </div>
+  </div>
+</section>}
+<style>
+.institution{overflow-wrap:anywhere}
+.city{margin-block-end:var(--sp-6)}
+.city :global(img){width:100%;height:auto;display:block}
+.horizon{background:var(--c-inverse);color:var(--c-on-inverse)}
+.opening,.chapters,article{display:grid;gap:var(--sp-5);align-items:start}
+.opening{margin-block-end:var(--sp-7)}
+.opening p{font-size:var(--fs-lead);max-width:60ch}
+article{border-block-start:var(--line-w) solid var(--c-line);padding-block:var(--sp-5)}
+article p{max-width:var(--measure)}
+h3 span{color:var(--c-primary-ink);padding-inline-end:var(--sp-3);font-size:var(--fs-body)}
+.more{min-height:var(--hit);padding-block:var(--sp-2);justify-self:start;align-self:end;max-width:100%;white-space:normal}
+.horizon article{border-color:var(--c-inverse-line)}
+.horizon :is(h2,h3){color:var(--c-on-inverse)}
+.horizon :is(span,a){color:var(--c-inverse-link)}
+.horizon a:hover{color:var(--c-on-inverse)}
+.horizon p{color:var(--c-on-inverse-2)}
+svg{width:100%;stroke:var(--c-inverse-link);stroke-width:.7;fill:none}
+@media(min-width:56rem){
+  .opening{grid-template-columns:2fr 3fr;gap:var(--sp-7)}
+  .ledger article{grid-template-columns:3fr 5fr 2fr}
+  .ledger .more{align-self:start}
+  .institution:not(.ledger) .chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-6)}
+  .institution:not(.ledger) article{grid-template-rows:auto 1fr auto}
+  .institution.horizon article{grid-template-rows:auto auto 1fr auto}
+}
+@media(prefers-reduced-motion:no-preference){
+  path{transform-origin:center;transition:transform var(--dur-slow) var(--ease)}
+  article:is(:hover,:focus-within) path:nth-child(odd){transform:scaleY(.75)}
+}
+</style>

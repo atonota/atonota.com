@@ -1,0 +1,227 @@
+{
+  "essay_capacity": {
+    "fields": [
+      "ai",
+      "centres",
+      "power"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Elektriğin sınırı",
+        "Bir veri merkezi için yeni bir hızlandırıcı seçtiğimizi düşünelim. İlk ölçüm, tek bir isteğin ne kadar sürede yanıtlandığını gösterir. Oysa işletmeci, sözleşmesinde belirlediği süreyi aşmadan bir gün içinde kaç isteğe yanıt vereceğini bilmek ister. İki ölçüm arasındaki fark, binanın elektrik bağlantısında başlar.",
+        "İşlemci çalışırken bellek veri taşır, ağ başka bir sunucudan yanıt bekler ve soğutma sistemi ısıyı uzaklaştırır. Yeni işlemci aynı işi daha kısa sürede bitirse bile bu kalemlerin her biri kendi hızında değişir. Bu yüzden bir yatırım önerisini okurken ilk baktığımız yer ölçümün nerede yapıldığıdır.",
+        "Aynı koşullarda iki deneme",
+        "Karşılaştırmaya aynı model, aynı istek dizisi ve aynı doğruluk eşiğiyle başlarız. Gün içindeki yoğunluğu korur, geç gelen ve tekrarlanan yanıtları ayrıca sayarız. Sayaçtan okunan toplam enerjiyi zamanında teslim edilen doğru yanıt sayısına böleriz.",
+        "Denemenin ikinci bölümünde yalnızca isteklerin geliş sırasını değiştiririz. Birikmiş işleri birlikte işlemek ortalama maliyeti düşürebilir. Bekleyen müşterilerin teslim süresi uzuyorsa ilk sonuç, ticari sözleşmenin koşullarını karşılamayabilir.",
+        "Yeni bir bina mı, yeni bir işlemci mi?",
+        "Aynı elektrik bağlantısıyla daha çok iş teslim edilebiliyorsa yeni kapasite yatırımı ötelenebilir. Buna karşılık ağ bağlantısı zaten tam kapasitedeyse daha hızlı bir işlemcinin değeri sınırlı kalır. İki durumda da yatırımın gerekçesini belirleyen, sistemin hangi bölümünde ek kapasiteye ihtiyaç duyulduğudur.",
+        "Zamanında tamamlanan istek",
+        "Bir isteğe düşen enerji"
+      ],
+      "en-GB": [
+        "The limit at the meter",
+        "Consider a new accelerator. A benchmark tells us how quickly it handles one request. The operator needs to know how many requests the facility can serve in a day within a contractual deadline. The difference starts at the grid connection.",
+        "Memory moves data, the network waits for another server and cooling removes heat. Each load changes at a different rate. The first question we ask about a proposed investment is where the measurement was taken.",
+        "Two comparable trials",
+        "Keep the model, request sequence and accuracy threshold fixed. Preserve peaks in demand and count late or repeated answers separately. Divide metered energy by the number of correct answers delivered on time.",
+        "In a second trial, change only the arrival pattern. Batching may lower average cost while extending waiting times beyond what a customer agreed to accept.",
+        "A new building or a new processor?",
+        "Higher throughput on the existing connection could defer a capital project. If the network is already saturated, a faster processor may have limited value. The location of the constraint determines which investment deserves attention.",
+        "Requests completed on time",
+        "Energy per request"
+      ],
+      "de-DE": [
+        "Die Grenze am Stromzähler",
+        "Ein Test zeigt, wie schnell ein Beschleuniger eine Anfrage bearbeitet. Der Betreiber muss wissen, wie viele Anfragen das ganze Haus täglich innerhalb der vereinbarten Frist beantwortet. Der Unterschied beginnt beim Netzanschluss.",
+        "Speicher bewegen Daten, das Netz wartet auf andere Server und die Kühlung führt Wärme ab. Jede Last verändert sich anders. Deshalb fragen wir zuerst, wo die Messung stattfand.",
+        "Zwei vergleichbare Versuche",
+        "Modell, Anfragen und Qualitätsgrenze bleiben gleich. Wir bilden Lastspitzen ab und zählen verspätete oder wiederholte Antworten getrennt. Den gemessenen Stromverbrauch teilen wir durch die Zahl der richtigen, fristgerechten Antworten.",
+        "Im zweiten Versuch ändern wir nur die zeitliche Verteilung. Eine gemeinsame Verarbeitung kann Kosten senken und zugleich die vereinbarte Wartezeit überschreiten.",
+        "Neubau oder neuer Prozessor?",
+        "Mehr Durchsatz am vorhandenen Anschluss könnte einen Neubau aufschieben. Ist das Datennetz bereits ausgelastet, bringt ein schnellerer Prozessor wenig. Der Engpass entscheidet, wo zusätzliches Kapital sinnvoll ist.",
+        "Fristgerechte Anfragen",
+        "Energie je Anfrage"
+      ]
+    }
+  },
+  "essay_yield": {
+    "fields": [
+      "robotics",
+      "chips",
+      "mobility"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Bir parçanın yolculuğu",
+        "Bir robotun ilk parçayı kusursuz yerleştirmesiyle vardiya sonunda sevke hazır bir paletin çıkması arasında uzun bir mesafe vardır. Hammadde partisi değişir, aparat aşınır, operatör yeni bir siparişe geçer. Makinenin hassasiyeti bu değişimlerin yalnızca bir bölümünü açıklar.",
+        "Bir üretim girişimini anlamak için hattın sonundan başlamak öğreticidir. Müşteri kaç parçayı teslim aldı? Kaçını yeniden işlemek gerekti? Teslim edilmeyen her parçanın geride bıraktığı süre ve malzemeyi hesaba katınca otomasyonun ekonomik karşılığı görünür.",
+        "Değişkenliği kayda geçirmek",
+        "Sabah ve gece vardiyalarını aynı ürün ailesi içinde karşılaştırmak, operatör deneyimi ile makine performansını ayırmaya yardım eder. Kalıp değişiminden sonra ilk kabul edilen parçaya kadar geçen süreyi ayrıca kaydetmek gerekir.",
+        "Toplam üretim artarken müşterinin kabul ettiği miktar aynı kalabilir. Bu durumda yeni bir makine almadan önce kalite kontrol kuyruğunun ne zaman uzadığını araştırırız. Ürünün beklediği süre, makinenin boş kaldığı süre kadar önemlidir.",
+        "Sermaye hangi aşamada bağlanır?",
+        "Yeni hat kurulurken avans, kurulum ve müşteri kabulü farklı tarihlerde gerçekleşir. Son ödeme kabul tutanağına bağlıysa, gelirle tahsilat arasındaki dönemi finanse etmek gerekebilir. İlk siparişin koşulları bu nedenle ikinci hattın kurulabileceği tarihi de etkiler.",
+        "Kabul edilen parça",
+        "Parça başına vardiya gideri"
+      ],
+      "en-GB": [
+        "Following one part",
+        "Between a perfect placement and a pallet ready for dispatch, material batches change, a fixture wears and an operator switches orders. Robot precision explains only part of the outcome.",
+        "Start at the dispatch bay. How many parts did the customer accept? How many required rework? Account for the time and material left in each rejected unit to understand the return on automation.",
+        "Recording variation",
+        "Compare morning and night shifts within a product family. Track time to the first accepted part after a tool change. This helps distinguish a training need from a machine issue.",
+        "Output can rise while accepted volume stays flat. Before buying another machine, examine the queue at inspection. Time spent waiting can matter as much as idle machine time.",
+        "When is capital tied up?",
+        "Deposits, installation and acceptance occur at different dates. A final payment tied to acceptance may leave a funding gap. The terms of the first contract can determine when a second line becomes feasible.",
+        "Accepted parts",
+        "Shift cost per part"
+      ],
+      "de-DE": [
+        "Der Weg eines Bauteils",
+        "Zwischen der ersten präzisen Bewegung und einer versandfertigen Palette wechseln Materialchargen, Vorrichtungen verschleißen und Aufträge ändern sich. Die Präzision des Roboters erklärt nur einen Teil des Ergebnisses.",
+        "Wir beginnen beim Versand. Wie viele Teile nahm der Kunde ab? Wie viele erforderten Nacharbeit? In jedem Ausschussteil stecken Zeit und Material, die den Nutzen der Automatisierung beeinflussen.",
+        "Schwankungen erfassen",
+        "Wir vergleichen Früh- und Nachtschicht innerhalb einer Produktfamilie. Die Zeit vom Werkzeugwechsel bis zum ersten abgenommenen Teil hilft, den Schulungsbedarf von Maschinenproblemen zu trennen.",
+        "Die Produktion kann steigen, während die Abnahme gleich bleibt. Vor dem Kauf einer weiteren Maschine lohnt sich ein Blick auf die Warteschlange vor der Prüfung.",
+        "Wann ist Kapital gebunden?",
+        "Anzahlung, Montage und Abnahme fallen auf verschiedene Termine. Hängt die letzte Zahlung von der Abnahme ab, entsteht eine Finanzierungslücke. Die Bedingungen des ersten Auftrags bestimmen damit auch den Termin für die zweite Linie.",
+        "Abgenommene Teile",
+        "Schichtkosten je Teil"
+      ]
+    }
+  },
+  "essay_trustchain": {
+    "fields": [
+      "software",
+      "cloud",
+      "security"
+    ],
+    "copy": {
+      "tr-TR": [
+        "İki sistemi bir arada yaşatmak",
+        "Bir dağıtım şirketi, siparişleri yeni bir platforma taşırken açık iadeleri eski sistemde izlemeyi sürdürebilir. İlk bakışta birkaç haftalık bir ayrıntı gibi görünen bu tercih, iki kayıt düzeninin aynı anda çalışmasını gerektirir.",
+        "Sipariş numarasının eşleşmesi yeterli olmaz. Müşteri adresini değiştirdiğinde sevkiyatın hangi kaydı esas alacağı ve eski yetkilerin ne zaman sona ereceği de belirlenmelidir. Her istisna, geçiş ekibinin zamanından pay alır.",
+        "Son kullanıcıdan geriye doğru",
+        "Bir müşteri temsilcisinden aynı siparişi iki sistemde de bulmasını isteriz. Ardından iadeyi kimin onaylayabildiğini, hangi kaydın faturaya yansıdığını ve hatalı işlemin nasıl geri alınabileceğini izleriz. Bu küçük çalışma, veri aktarımının görünmez maliyetlerini açığa çıkarır.",
+        "Kurulumun başarı ölçüsü, son kaydın taşındığı tarih kadar eski sistemin hangi koşullarda kapatılabildiğidir. Geçmiş bir işlem için geriye dönük inceleme gerektiğinde erişim yolu açık kalmalıdır.",
+        "Tekrarlanabilir bir kurulum",
+        "İkinci müşteri ilk müşteriden farklı bir veri düzenine sahip olduğunda hangi hazırlıklar yeniden yapılır? Bu sorunun yanıtı büyümenin gerektirdiği uzman zamanını gösterir. Kuruluş başına düşen geçiş emeğini izlemek, lisans gelirini yorumlamak için iyi bir başlangıçtır.",
+        "Taşınan hesap",
+        "Hesap başına geçiş gideri"
+      ],
+      "en-GB": [
+        "Running two systems",
+        "A distributor may move orders to a new platform while keeping open returns in the old one. A minor exception leaves two sets of records running in parallel.",
+        "Matching order numbers is the beginning. Which address governs dispatch after an update? When do old permissions expire? Each exception takes staff time.",
+        "Work back from the user",
+        "Ask a service agent to find the same order in both systems. Follow who can approve a return, which record reaches billing and how to reverse an error. This small exercise reveals migration costs.",
+        "Success also depends on when the old system can close. Staff still need a route to inspect historical transactions when questions arise.",
+        "A repeatable installation",
+        "What has to be rebuilt for a second customer with a different data model? The answer shows how much specialist time growth requires. Migration effort per account puts licence revenue in context.",
+        "Migrated accounts",
+        "Migration cost per account"
+      ],
+      "de-DE": [
+        "Zwei Systeme zugleich",
+        "Ein Händler zieht Bestellungen um und lässt offene Retouren im alten System. Wegen einer kleinen Ausnahme laufen zwei Datenbestände parallel.",
+        "Gleiche Auftragsnummern reichen kaum aus. Welche Adresse gilt nach einer Änderung? Wann enden alte Zugriffsrechte? Jede Ausnahme bindet Personal.",
+        "Beim Nutzer beginnen",
+        "Ein Mitarbeiter sucht denselben Auftrag in beiden Systemen. Wir verfolgen die Freigabe der Retoure, die Rechnung und die Korrektur eines Fehlers. So werden Migrationskosten sichtbar.",
+        "Wichtig ist auch, wann sich das alte System abschalten lässt. Bei Rückfragen müssen frühere Vorgänge weiterhin nachvollziehbar sein.",
+        "Wiederholbare Einführung",
+        "Welche Schritte fallen bei einem zweiten Kunden mit anderem Datenmodell erneut an? Die Antwort zeigt den Personalbedarf beim Wachstum. Der Aufwand je Konto hilft, Lizenzerlöse einzuordnen.",
+        "Übertragene Konten",
+        "Wechselkosten je Konto"
+      ]
+    }
+  },
+  "essay_evidence": {
+    "fields": [
+      "biotech",
+      "quantum",
+      "space"
+    ],
+    "copy": {
+      "tr-TR": [
+        "İlk sonuçtan sonra",
+        "Bir araştırma ekibi aylar süren çalışmanın ardından beklediği sonucu elde ettiğinde, önünde yeni bir tercih belirir. Deneyi daha büyük ölçekte yinelemek ile başka bir ekibin aynı sonuca ulaşıp ulaşamadığını sınamak farklı belirsizlikleri giderir.",
+        "İlk yol, ölçekte nelerin değişeceğini gösterir. İkincisi, araştırmacının deneyimine bağlı kalan ayrıntıları görünür kılar. İki sorunun aynı bütçe başlığında toplanması, sermayenin neyi açıklığa kavuşturacağını belirsizleştirir.",
+        "Bağımsız bir göz",
+        "Bir sonucu değerlendirecek kişi hangi kayıtları görmeli? Önceden belirlenmiş başarı eşiğini, incelemeye alınmayan gözlemlerin gerekçesini ve ilk sonuçla çelişen bulguları birlikte okumak gerekir.",
+        "Sonucun yalnızca bir bölümünü doğrulayabilmek de değerli olabilir. Böyle bir bulgu, hangi kullanım alanlarında ilerlenebileceğini ve hangi iddiaların henüz erken olduğunu ayırmaya yardım eder.",
+        "Araştırmanın zaman ufku",
+        "Her yeni çalışma bir sonraki kararı değiştirme gücüyle değerlendirilir. Aynı soruya benzer koşullarda tekrar yanıt aramak yerine, bir sonraki sermaye kararını hangi yeni gözlemin değiştireceğini önceden yazmak bütçeye anlam kazandırır.",
+        "Değerlendirilebilir kayıt",
+        "Kayıt başına inceleme gideri"
+      ],
+      "en-GB": [
+        "After the first result",
+        "A team can repeat a study at scale or ask an independent group to examine the result. These choices address different uncertainties.",
+        "Scale reveals what changes with volume. An independent review can reveal dependence on individual expertise. Combining the two budgets can obscure what new capital will establish.",
+        "An independent reading",
+        "What records should a reviewer see? Read the original threshold alongside reasons for excluding observations and any findings that contradict the first result.",
+        "Partial confirmation can be useful. It helps distinguish credible applications from claims that still require work.",
+        "A research horizon",
+        "A study earns its place by informing the next decision. Write down which observation would change the allocation of capital before committing to another review.",
+        "Usable records",
+        "Review cost per record"
+      ],
+      "de-DE": [
+        "Nach dem ersten Ergebnis",
+        "Ein Team kann die Studie ausweiten oder eine unabhängige Gruppe um Prüfung bitten. Beide Wege klären unterschiedliche Fragen.",
+        "Die Erweiterung zeigt, was sich mit der Größenordnung ändert. Eine unabhängige Prüfung macht den Einfluss persönlicher Erfahrung sichtbar. Ein gemeinsames Budget kann diesen Unterschied verdecken.",
+        "Ein unabhängiger Blick",
+        "Welche Unterlagen braucht die prüfende Person? Zum ursprünglichen Grenzwert gehören die Gründe für ausgeschlossene Beobachtungen und widersprüchliche Ergebnisse.",
+        "Auch eine teilweise Bestätigung hat Wert. Sie grenzt glaubhafte Anwendungen von offenen Fragen ab.",
+        "Zeithorizont der Forschung",
+        "Entscheidend ist, wie ein Befund die nächste Entscheidung beeinflusst. Vor einer weiteren Prüfung halten wir fest, welche Beobachtung den Kapitaleinsatz verändern würde.",
+        "Verwertbare Einträge",
+        "Prüfkosten je Eintrag"
+      ]
+    }
+  },
+  "essay_demand": {
+    "fields": [
+      "finance",
+      "ads",
+      "defence"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Deneme bütçesinin sınırı",
+        "Yeni bir teknolojiye ilk kaynak, bir kurumun yenilik bütçesinden gelebilir. Deneme sona erdiğinde hizmeti kullanmaya devam edecek bölümün harcama öncelikleri farklıdır. İlk anlaşmanın imzalanması, sonraki dönemin bütçesinde yer ayrıldığını göstermez.",
+        "Bu ayrım özellikle birden fazla birimin onay verdiği alımlarda belirgindir. Ürünü kullanan uzman, ödemeyi yapan birim ve sözleşmeyi imzalayan yetkili aynı sonucu farklı ölçülerle değerlendirir.",
+        "Yenileme kararının izi",
+        "Bir kurucuyla görüşürken ilk kullanımdan son siparişe kadar geçen süreyi olaylara ayırmak isteriz. Hangi aşamada yeni bir onay gerekti? Müşteri bir sonraki siparişten önce hangi koşulu değiştirdi? Bekleme süresinin nedeni neydi?",
+        "Tekrarlanan kullanım ile tekrarlanan gelir farklı kayıtlarda görünür. Ücretsiz uzatılan bir deneme, kullanım istatistiklerini güçlendirebilir. Ödeme takvimini incelemeden talebin sürekliliği hakkında hüküm vermek güçtür.",
+        "Büyümenin finansmanı",
+        "Her yeni müşteri için uzun bir değerlendirme dönemi gerekiyorsa satış ekibinin kapasitesi kadar işletme sermayesi de önem kazanır. Siparişle tahsilat arasındaki süreyi kısaltan bir sözleşme değişikliği, yeni bir pazara giriş takvimini öne çekebilir.",
+        "Ücretli yenileme",
+        "Yenileme başına satış gideri"
+      ],
+      "en-GB": [
+        "The limits of a pilot budget",
+        "An innovation budget can fund a trial. The department that will keep using the service may have different spending priorities. A signed pilot gives little certainty about the next budget.",
+        "The user, the department paying and the signatory may judge the same outcome by different standards.",
+        "Following the renewal",
+        "Break the time between first use and the next order into events. Which step required approval? What did the customer change before reordering? What caused the wait?",
+        "Repeat use and repeat revenue appear in different records. Extending a free trial may lift usage. Payment records help establish whether demand will persist.",
+        "Financing growth",
+        "A long evaluation for every customer ties up working capital. Shortening the interval between order and payment can bring forward entry into a new market.",
+        "Paid renewals",
+        "Sales cost per renewal"
+      ],
+      "de-DE": [
+        "Grenzen eines Pilotbudgets",
+        "Ein Innovationsbudget bezahlt den Versuch. Die spätere Fachabteilung hat womöglich andere Prioritäten. Ein Pilotvertrag sagt wenig über die nächste Budgetrunde aus.",
+        "Nutzer, zahlende Abteilung und Zeichnungsberechtigte beurteilen dasselbe Ergebnis oft nach unterschiedlichen Maßstäben.",
+        "Der Weg zur Verlängerung",
+        "Wir zerlegen die Zeit zwischen Erstnutzung und Folgeauftrag in einzelne Ereignisse. Wann brauchte es eine Freigabe? Was änderte der Kunde vor der Bestellung? Wo entstand Wartezeit?",
+        "Wiederkehrende Nutzung und Umsatz stehen in unterschiedlichen Unterlagen. Eine kostenlose Verlängerung kann die Nutzung steigern. Zahlungsdaten helfen, dauerhafte Nachfrage einzuschätzen.",
+        "Wachstum finanzieren",
+        "Lange Prüfungen binden Betriebskapital. Eine kürzere Frist zwischen Auftrag und Zahlung kann den Eintritt in einen neuen Markt vorziehen.",
+        "Bezahlte Verlängerungen",
+        "Vertriebskosten je Verlängerung"
+      ]
+    }
+  }
+}

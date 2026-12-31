@@ -1,0 +1,22 @@
+{
+  "id": "essay_demand",
+  "type": "page",
+  "owner": "company",
+  "translations": {
+    "tr-TR": {
+      "status": "published",
+      "title": "Talebin izini sürmek",
+      "summary": "İlk siparişi kimin verdiği kadar, ikinci siparişin hangi bütçeden karşılanacağı da önemlidir."
+    },
+    "en-GB": {
+      "status": "published",
+      "title": "Tracing demand",
+      "summary": "The budget behind the second order matters as much as the signature on the first."
+    },
+    "de-DE": {
+      "status": "published",
+      "title": "Der Nachfrage auf der Spur",
+      "summary": "Das Budget für den zweiten Auftrag zählt ebenso wie die Unterschrift unter dem ersten."
+    }
+  }
+}

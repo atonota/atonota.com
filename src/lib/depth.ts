@@ -1,6 +1,6 @@
 // Only background layers move. Keep controls, text and the selected product stationary.
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
-type Layer = {layer: SVGElement | HTMLImageElement; amount:number; unit:'px'|'%'};
+type Layer = {layer: SVGElement | HTMLImageElement | HTMLCanvasElement; amount:number; unit:'px'|'%'};
 const scenes = new Map<Element, Layer[]>();
 // Browsers without view timelines use the same clipped photographs and scroll range.
 if (!CSS.supports('animation-timeline: view()')) {
@@ -8,8 +8,8 @@ if (!CSS.supports('animation-timeline: view()')) {
     if(layer.parentElement) scenes.set(layer.parentElement,[{layer,amount:-4,unit:'%'}]);
   }
 }
-for (const layer of document.querySelectorAll<SVGElement>('main [data-depth]')) {
-  const parent = layer.ownerSVGElement ?? layer.parentElement;
+for (const layer of document.querySelectorAll<SVGElement | HTMLCanvasElement>('main [data-depth]')) {
+  const parent = (layer instanceof SVGElement && layer.ownerSVGElement) || layer.parentElement;
   const amount = Number(layer.dataset.depth);
   if (!parent || !Number.isFinite(amount)) continue;
   if (!scenes.has(parent)) scenes.set(parent, []);
@@ -43,7 +43,7 @@ if (scenes.size && 'IntersectionObserver' in window) {
     schedule();
   },{rootMargin:'100px'});
   function configure() {
-    if (preference.matches) {
+    if (preference.matches || document.documentElement.hasAttribute('data-still')) {
       observer.disconnect();
       active.clear();
       cancelAnimationFrame(frame);
@@ -58,5 +58,6 @@ if (scenes.size && 'IntersectionObserver' in window) {
     }
   }
   preference.addEventListener('change',configure);
+  new MutationObserver(configure).observe(document.documentElement,{attributeFilter:['data-still']});
   configure();
 }

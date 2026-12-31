@@ -1,0 +1,22 @@
+{
+  "id": "essay_trustchain",
+  "type": "page",
+  "owner": "company",
+  "translations": {
+    "tr-TR": {
+      "status": "published",
+      "title": "Geçişin görünmeyen maliyeti",
+      "summary": "Yeni bir yazılımın yıllık lisans bedeli, kurumun değişim için ayıracağı bütçenin yalnızca bir bölümüdür."
+    },
+    "en-GB": {
+      "status": "published",
+      "title": "The hidden cost of switching",
+      "summary": "Annual software fees cover only part of what an organisation spends on change."
+    },
+    "de-DE": {
+      "status": "published",
+      "title": "Die verdeckten Wechselkosten",
+      "summary": "Die Lizenzgebühr deckt nur einen Teil des Aufwands für den Systemwechsel."
+    }
+  }
+}

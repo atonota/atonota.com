@@ -1,0 +1,79 @@
+---
+import type { signalFor } from './productSignals'
+interface Props { signal: NonNullable<ReturnType<typeof signalFor>> }
+const {signal} = Astro.props
+const {type,name,scale,series,readings} = signal
+const range = (n:number) => Array.from({length:n},(_,i) => i)
+const cols = type === 'inventory' ? Math.min(12, Math.ceil(scale/4)) : type === 'days' ? Math.min(scale,10) : 6
+const rows = Math.ceil(scale / cols)
+const unit = Math.min(240/cols,106/rows)
+const itemWidth = Math.min(42,256/scale)
+---
+<figure class="signal" data-signal={type} aria-hidden="true">
+  <svg viewBox="0 0 300 120" fill="none" stroke="currentColor">
+    {type==='arc' && <g transform="translate(150,60)">
+      <circle r="42" stroke-width="14" class="track"/>
+      {range(24).map(i => <path d="M0 -53v-4" transform={`rotate(${i*15})`}/>)}
+      <circle r="42" transform="rotate(-90)" stroke-width="14" pathLength="100" stroke-dasharray="100"
+        data-sweep={series.join(',')} style={`stroke-dashoffset:${100*(1-series[0])}`}/>
+    </g>}
+    {type==='gauge' && <g transform="translate(150,104)">
+      <path d="M-78 0a78 78 0 0 1 156 0" class="track" stroke-width="18"/>
+      {range(21).map(i=><path d="M-90 0h-6" transform={`rotate(${i*9})`}/>)}
+      <path d="M-78 0a78 78 0 0 1 156 0" pathLength="100" stroke-dasharray="100" stroke-width="18"
+        data-sweep={series.join(',')} style={`stroke-dashoffset:${100*(1-series[0])}`}/>
+      <circle r="5" fill="currentColor"/>
+      <path d="M-62 0H0" stroke-width="3" data-needle={series.join(',')} style={`transform:rotate(${180*series[0]}deg)`}/>
+    </g>}
+    {['days','seats','inventory'].includes(type) && range(scale).map(i => {
+      const row = Math.floor(i/cols)
+      const x = 150+(i%cols-(cols-1)/2)*unit
+      const y = 60+(row-(rows-1)/2)*unit
+      return <g transform={`translate(${x} ${y}) scale(${unit/26})`} data-level={i} data-counts={series.map(v=>Math.round(v*scale)).join(',')} class:list={['cell',{lit:i<Math.round(series[0]*scale)}]}>
+        {type==='seats' && <g fill="currentColor"><circle cy="-5" r="4"/><path d="M-8 9Q-8 -1 0 0T8 9Z"/></g>}
+        {type==='days' && <g><rect x="-10" y="-10" width="20" height="20" fill="currentColor" rx="3"/><path d="M-10 -4H10" stroke="var(--c-surface)"/></g>}
+        {type==='inventory' && <g><path d="M0 -11 10 -5V6L0 11 -10 6V-5Z" fill="currentColor"/><path d="M-10 -5 0 1 10 -5M0 1V11" stroke="var(--c-surface)"/></g>}
+      </g>
+    })}
+    {['stars','segments'].includes(type) && range(scale).map(i => (
+      <g transform={`translate(${150+(i-(scale-1)/2)*itemWidth} 60)`} data-level={i} data-counts={series.map(v=>Math.round(v*scale)).join(',')} class:list={['cell',{lit:i<Math.round(series[0]*scale)}]}>
+        {type==='segments' ? <rect x={3-itemWidth/2} y="-26" height="52" width={itemWidth-6} rx="4" fill="currentColor"/> :
+          <path d="M0 -17 5 -6 17 -5 8 3 10 15 0 9 -10 15 -8 3 -17 -5 -5 -6Z" fill="currentColor"/>}
+      </g>
+    ))}
+    {type==='matrix' && <g>
+      {range(25).map(i=><rect x={91+i%5*24} y={5+Math.floor(i/5)*22} width="21" height="19" rx="2" fill="currentColor" stroke="none" opacity={0.07+0.38*(1+i%5)*(5-Math.floor(i/5))/25}/>)}
+      {series.map((n,i)=><g data-mark={i} class:list={['point',{active:i===0}]} transform={`translate(${101+(n*5-1)*24} 58)`}>
+        <circle r="7" stroke-width="2"/><circle r="3" fill="currentColor"/>
+      </g>)}
+    </g>}
+    {type==='funnel' && series.map((n,i)=>{
+      const start = (i?series[i-1]:1)*49
+      const end = n*49
+      return <path transform={`translate(${30+i*82} 60)`} class:list={['stage',{active:i===0}]} data-mark={i} fill="currentColor" d={`M0 ${-start}L76 ${-end}V${end}L0 ${start}Z`}/>
+    })}
+    {type==='relations' && <g>
+      {series.map((n,i)=><g data-mark={i} class:list={['stage',{active:i===0}]}>
+        <path d={`M65 ${22+i*38}C150 ${22+i*38} 140 ${30+60*n} 229 ${30+60*n}`} stroke-width="3"/>
+        <rect x="30" y={11+i*38} width="35" height="22" rx="4" fill="currentColor"/>
+        <circle cx="238" cy={30+60*n} r="12" fill="currentColor"/>
+      </g>)}
+    </g>}
+  </svg>
+  <figcaption>{name} <strong data-readings={JSON.stringify(readings)}>{readings[0]}</strong></figcaption>
+</figure>
+<style>
+  .signal {display:grid;grid-template-columns:minmax(0,1fr);margin:0 auto var(--sp-5);gap:var(--sp-2);justify-items:center;color:var(--c-primary-ink)}
+  svg {display:block;width:min(100%,var(--lab-comparison-min))}
+  figcaption {display:flex;align-items:baseline;gap:var(--sp-2);justify-content:center;flex-wrap:wrap;text-align:center;color:var(--c-ink-2)}
+  strong {font-size:var(--fs-h3);color:var(--c-ink)}
+  .track {stroke:var(--c-line)}
+  .point {opacity:0}
+  .stage,.cell {opacity:.22}
+  .active,.lit {opacity:1}
+  @media(prefers-reduced-motion:no-preference) {
+    .stage,.cell,.point {transition:opacity var(--dur) var(--ease)}
+    [data-sweep] {transition:stroke-dashoffset var(--dur-slow) var(--ease)}
+    [data-needle] {transition:transform var(--dur-slow) var(--ease)}
+  }
+</style>

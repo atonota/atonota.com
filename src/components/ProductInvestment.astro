@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro'
+interface Props { ctx: any; group: string; focus: string }
+const { ctx, group, focus } = Astro.props
+const t = (tr:string, en:string, de:string) => ctx.locale === 'de-DE' ? de : ctx.locale === 'en-GB' ? en : tr
+const area = ctx.tr(ctx.records.pages.find((page:{id:string}) => page.id === focus))
+const {thesis, evidence, example} = area.texts
+const bridges: Record<string,string> = {
+  sales: t(
+    'Yeni bir görüşme kaydı açmak kolay olabilir. Asıl soru, bir sonraki çalışanın müşteriye aynı bilgiyi yeniden sormadan işi sürdürebilmesidir. Bunu görmek için farklı günlerde ve farklı kanallarda başlayan görüşmeleri sonuca kadar izlemek gerekir.',
+    'Starting a new conversation record can be easy. Can the next employee continue without asking the customer to repeat a detail? Trace conversations that began on different days and channels through to their conclusion.',
+    'Eine Gesprächsnotiz lässt sich schnell anlegen. Kann eine andere Person weiterarbeiten, ohne beim Kunden erneut nachzufragen? Verfolgen Sie dazu Gespräche von unterschiedlichen Tagen und Kanälen bis zum Abschluss.'),
+  finance: t(
+    'Bir tutardaki fark, işlem tarihi ile kayıt tarihi arasındaki süreden kaynaklanabilir. Örnek incelemede iki kaydın da hangi döneme ait olduğu önemlidir. Dönem değiştiğinde yapılan düzeltmeler, ekibin iş yükünü hesaplarken ayrı bir kalem oluşturur.',
+    'A discrepancy can arise between the transaction date and its posting date. The period each record covers matters in a sample review. Corrections across periods deserve their own line when estimating the team’s workload.',
+    'Zwischen Vorgang und Buchung kann eine Abweichung entstehen. Bei einer Stichprobe zählt deshalb der Zeitraum beider Einträge. Periodenübergreifende Korrekturen bilden bei der Aufwandsschätzung einen eigenen Posten.'),
+  people: t(
+    'Çalışan kayıtlarında değişikliğin yürürlüğe girdiği gün ile ekibin haberi aldığı gün farklı olabilir. Bu aralıkta eski bilgiyle yapılan işleri incelemek, bir gecikmenin hangi ekipleri etkilediğini gösterir. Kişi adları yerine görevleri kullanarak örnek bir takvim oluşturabilirsiniz.',
+    'A staff change can take effect before colleagues hear about it. Reviewing work based on outdated information during that gap reveals which teams were affected. You can draw a sample timeline using roles instead of employee names.',
+    'Eine Änderung kann gelten, bevor das Team davon erfährt. Vorgänge mit veralteten Angaben aus dieser Zeit zeigen, welche Bereiche betroffen waren. Für eine Beispielchronik genügen Rollen statt Personennamen.'),
+  work: t(
+    'Bir görevi teslim eden ekip ile devralan ekip aynı işi farklı anlarda tamamlanmış sayabilir. Her iki tarafın tarihini ve teslimden sonra gelen soruları karşılaştırmak bu farkı görünür kılar. Tekrarlanan sorular, işin hangi bölümünde bilgi kaybolduğunu gösterebilir.',
+    'Teams handing work over may disagree about when it is complete. Compare both completion dates with questions raised after delivery. Repeated questions can point to information lost during the handover.',
+    'Bei einer Übergabe können zwei Teams den Abschluss unterschiedlich datieren. Vergleichen Sie beide Termine mit den späteren Rückfragen. Wiederkehrende Fragen können zeigen, wo Informationen verloren gehen.'),
+  design: t(
+    'İlk taslak ile teslim edilen dosya arasındaki değişikliklerin hepsi aynı nedenle yapılmaz. Yeni bir istek, teknik bir düzeltme ve yanlış sürümün kullanılması ayrı değerlendirilir. Bu ayrım, onay sürecinin hangi kısmının tekrar iş çıkardığını gösterir.',
+    'Changes between the first draft and the delivered file have different causes. Separate new requests, technical corrections and version errors. This helps identify which part of the approval process creates repeat work.',
+    'Änderungen zwischen Entwurf und Lieferung haben verschiedene Ursachen. Trennen Sie neue Wünsche, technische Korrekturen und Versionsfehler. So lässt sich erkennen, welcher Teil der Freigabe zusätzliche Arbeit verursacht.'),
+  data: t(
+    'Bir sonuç tek başına güvenilirlik hakkında az şey söyler. Aynı girdiyi farklı koşullarda sınamak, hatanın kaynaktan mı yoksa işleme adımından mı geldiğini anlamaya yardımcı olur. Karşılaştırma için hangi kayıtların dışarıda kaldığını da bilmek gerekir.',
+    'One result tells us little about reliability. Testing the same input under different conditions helps locate errors in the source or processing step. A comparison also needs to account for records excluded from the test.',
+    'Ein einzelnes Ergebnis sagt wenig über Zuverlässigkeit aus. Dieselbe Eingabe unter verschiedenen Bedingungen hilft, Fehler in Quelle oder Verarbeitung zu finden. Für den Vergleich zählen auch ausgeschlossene Datensätze.'),
+  technology: t(
+    'Tek bir başarılı deneme, yük arttığında hizmetin nasıl davranacağını göstermez. Olağan bir günle yoğun bir günü karşılaştırırken kullanılan sürüm ve yapılandırma önemlidir. Ekiplerin sorunları fark etme ve hizmeti geri getirme sürelerini ayrı izlemek gerekir.',
+    'One successful run cannot predict behaviour under load. When comparing a normal day with a peak day, record the version and configuration. Separate time spent detecting a problem from time spent restoring service.',
+    'Ein erfolgreicher Test sagt wenig über den Betrieb unter Last aus. Halten Sie beim Vergleich von Normalbetrieb und Lastspitze Version und Konfiguration fest. Erfassen Sie Erkennungszeit und Wiederherstellung getrennt.'),
+  industries: t(
+    'Sahadaki ekip bir değişikliği telefonda öğrenirken merkezdeki kayıt eski kalabilir. Aynı işi iki birimin gözünden incelemek, bilginin nerede geciktiğini gösterir. İşlem tamamlanmadan önce son değişikliği kimin gördüğü önemli bir ayrıntıdır.',
+    'Field staff may hear of a change by phone before central records reflect it. Following one task through two departments helps locate the delay. A useful detail is who saw the last change before work finished.',
+    'Vor Ort ist eine Änderung telefonisch schon bekannt, während die Zentrale den alten Stand sieht. Ein Vorgang aus Sicht zweier Bereiche zeigt mögliche Verzögerungen. Wer sah die letzte Änderung vor Abschluss?'),
+}
+const links: Record<string,string> = {
+  focus_ads:t('Bir kampanyanın ürettiği ek talebi anlamak için içeriği gören ve görmeyen grupları karşılaştırmak gerekir. Aynı müşteriden gelen birden fazla yanıt sayımı değiştirebilir. Bir kanala atfedilen satışın başka bir kanalda da sayılıp sayılmadığını kontrol etmek bu yüzden önemlidir.',
+    'To understand extra demand from a campaign, compare audiences who saw the material with those who did not. Repeated responses from one customer can distort counts. Check whether another channel also claimed the same sale.',
+    'Für die zusätzliche Nachfrage zählen Gruppen mit und ohne Werbekontakt. Mehrere Antworten derselben Person können Zahlen verzerren. Prüfen Sie deshalb, ob ein weiterer Kanal denselben Verkauf erfasst.'),
+  focus_ai:t('Bir yapay zekâ uygulamasının hesaplama ihtiyacı, görevin zorluğuna ve kabul edilen hata payına bağlıdır. İşlemcileri karşılaştırmadan önce hangi çıktının kullanılabilir sayılacağı belirlenir. İnsan incelemesine geri dönen sonuçları ayrıca saymak, işlem hızının günlük işe nasıl yansıdığını açıklar.',
+    'Computing needs depend on the task and the acceptable error rate. Before comparing processors, define what counts as a usable output. Counting results returned for human review separately helps connect computing speed with everyday work.',
+    'Der Rechenbedarf hängt von Aufgabe und Fehlertoleranz ab. Legen Sie vor einem Prozessorvergleich fest, welche Ergebnisse brauchbar sind. Die Zahl der manuellen Nachprüfungen zeigt, was die Rechengeschwindigkeit im Alltag bewirkt.'),
+  focus_security:t('Bir incelemede kullanılan kaydın kapsamı, o kayda dayanarak verilebilecek kararı sınırlar. Belirli bir kullanıcı grubuyla yapılan kontrol, başka gruplardaki erişim hakkında eksik bilgi verebilir. Hangi hesapların ve hangi tarihlerdeki işlemlerin incelendiğini belirtmek değerlendirmeyi tekrarlanabilir kılar.',
+    'The scope of a record limits the conclusions a reviewer can draw. Checking one user group may reveal little about access in another. Naming the accounts and dates covered makes the review easier to repeat.',
+    'Der Umfang der Aufzeichnung begrenzt die Aussagekraft einer Prüfung. Eine einzelne Gruppe sagt wenig über andere Zugriffe aus. Angaben zu geprüften Konten und Zeiträumen erleichtern eine Wiederholung.'),
+}
+---
+<section class="section band-ink" data-investment-focus={focus} aria-labelledby="product-thesis">
+  <div class="wrap investment">
+    <div>
+      <p class="kicker">{t('İlgili yatırım alanı','Related investment focus','Passender Investitionsbereich')}</p>
+      <h2 id="product-thesis">{area.title}</h2>
+      <p>{links[focus] ?? bridges[group]}</p>
+      <a class="more" href={ctx.page(focus)}><span>{t('Yatırım yaklaşımını inceleyin','Explore the investment approach','Zum Investitionsansatz')}</span><Icon name="arrow" /></a>
+    </div>
+    <div>
+      <h3>{thesis.title}</h3>
+      <p>{thesis.lead}</p>
+      <h3>{evidence.title}</h3>
+      <p>{evidence.lead}</p>
+      <h3>{example.title}</h3>
+      <p>{example.lead}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .investment, .investment > div {display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--sp-4)}
+  .investment {grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--lab-comparison-min)),1fr));gap:var(--sp-7);--c-primary-ink-hover:var(--c-on-inverse)}
+  .investment p:not(.kicker) {color:var(--c-on-inverse-2);max-width:var(--text-max)}
+  .investment .more {justify-self:start;max-width:100%}
+</style>

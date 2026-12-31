@@ -11,7 +11,7 @@ for (const locale of LOCALE_CODES) {
     const vision = page('product_vision').translations[locale];
     assert.match(vision.summary, /\b73\b/);
     assert.ok(vision.texts.index.portfolio);
-    assert.ok(page('product_status').translations[locale].texts.content.planned);
+    assert.ok(page('product_status').translations[locale].texts.content.definition);
     const details = parse(readFileSync(new URL('../src/content/portfolio/corecore.yaml', import.meta.url), 'utf8'));
     assert.match(details.translations[locale].body, /\]\(\/~page\/product_vision\)/);
   });

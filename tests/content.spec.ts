@@ -9,7 +9,8 @@ const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSyn
 test('home pages identify the investor and offer 15 investment paths', async ({ page }) => {
   for (const path of ['de', 'en-gb', 'tr']) {
     await open(page, path);
-    await expect(page.locator('main h1')).toContainText(/invest|yatırım/i);
+    await expect(page.locator('main h1')).toContainText(/Kapital|Capital|Sermaye/);
+    await expect(page.locator('.hero-lead')).toContainText(/beteiligt sich|equity stakes|sermaye ortağı/);
     await expect(page.locator('main .branches li ul a')).toHaveCount(15);
     await expect(page.locator('main')).not.toContainText(/corecore|idp pass/);
   }

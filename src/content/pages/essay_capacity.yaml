@@ -1,0 +1,22 @@
+{
+  "id": "essay_capacity",
+  "type": "page",
+  "owner": "company",
+  "translations": {
+    "tr-TR": {
+      "status": "published",
+      "title": "Kapasitenin bedeli",
+      "summary": "Bir veri merkezinin kapasitesini belirleyen işlemci hızı, elektrik bağlantısı ve teslim süresi arasındaki ilişki."
+    },
+    "en-GB": {
+      "status": "published",
+      "title": "The cost of capacity",
+      "summary": "How processor speed, power supply and deadlines shape data centre capacity."
+    },
+    "de-DE": {
+      "status": "published",
+      "title": "Was Kapazität kostet",
+      "summary": "Wie Prozessortempo, Stromversorgung und Fristen die Kapazität eines Rechenzentrums bestimmen."
+    }
+  }
+}

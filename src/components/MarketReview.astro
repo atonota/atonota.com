@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro'
+import MarketCost from './MarketCost.astro'
+import { costs } from '../data/market-costs'
+import { reviews } from '../data/market-reviews'
+interface Props {
+  id: string
+  ctx: {
+    locale: string
+    page: (id: string) => string | null
+    records: { pages: { id: string }[] }
+    tr: (page: { id: string }) => { title: string }
+  }
+}
+
+const {id, ctx} = Astro.props
+const lang = ctx.locale === 'tr-TR' ? 0 : ctx.locale === 'de-DE' ? 2 : 1
+const copy = (tr: string, en: string, de: string) => [tr,en,de][lang]
+const field = id.startsWith('focus_')
+const current = reviews[id]
+const model = costs[id]
+const related = field
+  ? current.applications.map(({sector, scenario}) => ({target:sector, scenario}))
+  : Object.entries(reviews).flatMap(([target, record]) => record.applications
+      .filter(app => app.sector === id)
+      .map(({scenario}) => ({target, scenario})))
+const examples = related.flatMap(({target, scenario}) => {
+  const href = ctx.page(target)
+  const page = ctx.records.pages.find(record => record.id === target)
+  return href && page ? [{href, scenario, title:ctx.tr(page).title}] : []
+})
+const mode = ['focus_space', 'focus_quantum', 'focus_mobility', 'industry_logistics', 'focus_ads'].includes(id)
+  ? 'orbits'
+  : ['focus_chips', 'focus_centres', 'industry_manufacturing', 'focus_ai', 'focus_power', 'industry_construction', 'industry_property'].includes(id)
+    ? 'lattice' : 'stream'
+---
+<section class="section band" data-market aria-labelledby="market-question">
+  <div class="wrap">
+    <div class="chain">
+      <header>
+        <p class="eyebrow">{field ? copy('Teknoloji ve değer zinciri','Technology and value chain','Technologie und Wertschöpfung') : copy('İş akışı','Workflow','Arbeitsablauf')}</p>
+        <h2 id="market-question">{current.question[lang]}</h2>
+        <p class="thesis">{model.idea[lang]}</p>
+        <svg class="route" viewBox="0 0 360 112" fill="none" stroke="currentColor" aria-hidden="true">
+          {[0,1,2].map(n => (
+            <g transform={'translate('+(52+n*128)+' 56)'}>
+              {n < 2 && <path d="M37 0h54m-7 -5 7 5 -7 5" stroke-width="1.5" />}
+              <g class={'glyph glyph-'+n}>
+                {Array.from({length: 7}, (_,i) => mode === 'orbits' ?
+                  <ellipse rx={44-n*2} ry={14+i} transform={'rotate('+(i*24+n*40)+')'}/> :
+                  mode === 'lattice' ?
+                    <path d="M-41 0 0 -21 41 0 0 21Z" transform={'translate(0 '+((i-3)*(4+n))+')'} /> :
+                    <path d={'M-42 '+((i-3)*7)+' Q-18 '+((i-3)*20)+' 0 0T42 '+((3-i)*7)} transform={'rotate('+(n*28)+')'}/>
+                )}
+                <circle r="14" class="centre" stroke-width="2"/>
+                <circle r="5" fill="currentColor"/>
+              </g>
+            </g>
+          ))}
+        </svg>
+      </header>
+      <div class="stages">
+        {current.stages.map(({titles, texts}, index) => (
+          <details open={index === 0}>
+            <summary><span class="step">0{index+1}</span><span>{titles[lang]}</span><Icon name="chevron" class="chevron" /></summary>
+            <p>{texts[lang]}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <div class="considerations">
+      <div>
+        <h3>{field ? copy('Sermaye ihtiyacı','Capital requirements','Kapitalbedarf') : copy('Bütçe kararı','Budget decision','Budgetentscheidung')}</h3>
+        <p>{current.capital[lang]}</p>
+      </div>
+      <div>
+        <h3>{copy('Hangi risk gözden kaçabilir?','What risk might be overlooked?','Welches Risiko könnte unbemerkt bleiben?')}</h3>
+        <p>{current.risk[lang]}</p>
+      </div>
+    </div>
+    <MarketCost model={model} locale={ctx.locale} lang={lang}/>
+    {examples.length > 0 && <div class="connections">
+      <h3>{field ? copy('Sektörlere göre kullanım örnekleri','Illustrative uses by industry','Anwendungsbeispiele nach Branche') : copy('Yatırım alanlarından örnekler','Examples from investment areas','Beispiele aus den Anlageschwerpunkten')}</h3>
+      <ul role="list">
+        {examples.map(({href, title, scenario}) => (
+          <li>
+            <a class="more" href={href}><span>{title}</span><Icon name="arrow"/></a>
+            <p>{scenario[lang]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>}
+  </div>
+</section>
+<style>
+  [data-market] { overflow-wrap: anywhere; hyphens: auto; }
+  .wrap { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--sp-6); }
+  .chain, .considerations, li { display: grid; gap: var(--sp-4) var(--sp-7); grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--lab-comparison-min)),1fr)); }
+  .chain { align-items: start; }
+  h2, h3, ul, p { margin: 0; }
+  h2 { font-size: var(--fs-quote); }
+  .thesis { margin-block-start: var(--sp-4); }
+  .eyebrow, .step { color: var(--c-primary-ink); font-weight: var(--fw-strong); }
+  .eyebrow { margin-block-end: var(--sp-3); }
+  .route { display: block; width: min(100%,var(--lab-comparison-min)); color: var(--c-primary-ink); margin-block-start: var(--sp-4); }
+  .centre { fill: var(--c-surface-2); }
+  .glyph { opacity: .48; transition: transform var(--dur-slow) var(--ease), opacity var(--dur) var(--ease); }
+  .chain:has(details:nth-child(1)[open]) .glyph-0,
+  .chain:has(details:nth-child(2)[open]) .glyph-1,
+  .chain:has(details:nth-child(3)[open]) .glyph-2 { opacity: 1; transform: scale(1.12); }
+  details, li { border-block-start: var(--line-w) solid var(--c-line-strong); }
+  summary { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: var(--sp-2); align-items: center; padding-block: var(--sp-3); cursor: pointer; min-block-size: var(--hit); font-size: var(--fs-text); font-weight: var(--fw-strong); transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+  summary::-webkit-details-marker { display:none; }
+  summary:hover { background-color: var(--c-primary-soft); }
+  summary:active { background-color: var(--c-lab-press); }
+  .step { font-variant-numeric: tabular-nums; }
+  details p { padding-block: var(--sp-2) var(--sp-5); }
+  .considerations { background:var(--c-surface); padding:var(--sp-5); }
+  h3 + p { margin-block-start:var(--sp-3); }
+  ul { padding:0; margin-block-start:var(--sp-4); }
+  li { align-items: start; padding-block: var(--sp-4); row-gap: var(--sp-1); }
+  .more { justify-self: start; max-width:100%; white-space: normal; min-block-size:var(--hit); }
+  .more span { min-inline-size:0; }
+  @media (prefers-reduced-motion: reduce) {
+    .glyph { transition:none; }
+  }
+</style>

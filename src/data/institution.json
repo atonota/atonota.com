@@ -1,0 +1,392 @@
+{
+  "home": {
+    "links": [
+      "stewardship",
+      "vision",
+      "capital"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Bir ortaklığın zaman ufku",
+        "Her teknolojinin kendi takvimi vardır. Bir fabrikanın siparişlerini yeni bir yazılıma taşıması ile aynı fabrikanın üretim hattını yenilemesi çok farklı süreler gerektirir. Sermayenin ne zaman ve hangi amaçla kullanılacağına bu farkı gözeterek bakıyoruz.",
+        "İlk işaret",
+        "Bir müşterinin yerleşik işleyişini değiştirmesi için güçlü bir gerekçeye ihtiyacı vardır. Yeni çözümden beklenen faydayı değerlendirirken müşterinin bugün katlandığı maliyeti ve geçişte üstleneceği riski birlikte ele alıyoruz.",
+        "Büyümenin eşiği",
+        "İlk müşteriye sunulan çözümün başka bir kurumda kurulması bazen aylar sürer. Kurucularla, her kurulumda tekrarlanan emeği ve ölçek büyüdükçe hangi kararların değişeceğini inceliyoruz.",
+        "Ortaklığın sınırları",
+        "Girişimin yönünü kurucular belirler. Sermaye ortağı sıfatıyla odağımız, kaynakların hangi gelişmeyi mümkün kılacağı ve bu gelişmenin hangi bilgilerle izlenebileceğidir."
+      ],
+      "en-GB": [
+        "The horizon of a partnership",
+        "Each technology has its own timetable. Moving orders to new software and replacing a production line require very different commitments. Those differences inform when capital can help and what it should fund.",
+        "The first signal",
+        "A customer needs a reason to change an established practice. We consider the cost of the current process alongside the risk of switching.",
+        "The threshold for growth",
+        "Installing the same solution at a second company can take months. We examine which tasks recur with every installation and how decisions change at scale.",
+        "The limits of our role",
+        "Founders set the direction of their business. As shareholders, we consider what the capital will enable and how progress can be assessed."
+      ],
+      "de-DE": [
+        "Der Zeithorizont einer Beteiligung",
+        "Jede Technologie hat ihren eigenen Takt. Ein Werk stellt seine Auftragssoftware in einem anderen Zeitraum um als eine Fertigungslinie. Das prägt Zeitpunkt und Zweck des Kapitaleinsatzes.",
+        "Das erste Signal",
+        "Eine Umstellung braucht einen guten Grund. Wir betrachten die Kosten des bisherigen Verfahrens und die Risiken des Wechsels gemeinsam.",
+        "Die Schwelle zum Wachstum",
+        "Die Einführung beim zweiten Kunden kann Monate dauern. Mit den Gründern prüfen wir, welche Aufgaben sich wiederholen und was sich bei höherer Stückzahl ändert.",
+        "Die Grenzen unserer Rolle",
+        "Die Gründer bestimmen die Richtung. Als Gesellschafter fragen wir, welche Entwicklung das Kapital ermöglicht und wie sie sich beurteilen lässt."
+      ]
+    }
+  },
+  "about": {
+    "links": [
+      "investment_focus",
+      "group",
+      "stewardship"
+    ],
+    "copy": {
+      "tr-TR": [
+        "İstanbul’dan teknoloji girişimlerine",
+        "AtonotA Arge Teknolojileri A.Ş., teknoloji girişimlerine sermaye ortaklığı yoluyla katılan İstanbul merkezli bir şirkettir. Çalışmalarımızı birbirine bağlayan düşünce, teknik bilginin ekonomik bir değer kazanması için gereken zamanın ve kaynakların niteliğidir.",
+        "Neden bu kadar farklı alanlar?",
+        "Yeni bir işlemcinin ticari geleceği, enerji altyapısına ve üzerinde çalışacak yazılıma bağlıdır. Benzer biçimde, bir üretim tesisinin otomasyon kararı, tedarik zincirinin ne kadar esnek olduğunu da yansıtır. Birbirini etkileyen teknolojileri birlikte incelememizin nedeni bu bağımlılıklardır.",
+        "Kurucu ile sermaye ortağı",
+        "Bir şirketin müşterisiyle kurduğu ilişki, geliştirdiği teknik bilgi kadar kendine özgüdür. Bu birikimi taşıyan kurucu ekibin sorumluluğu, şirketin büyümesiyle devam eder. AtonotA’nın rolü, girişime pay karşılığında sermaye sağlayarak bu büyümeye katılmaktır.",
+        "Kamuya açık bilgiler",
+        "Şirket hakkında bilgi verirken bir teknolojiyi incelemek, bir girişimle görüşmek ve ortak olmak arasındaki ayrımı koruruz. Bir ortaklığın adı ve kapsamı ancak açıklanmasına izin verilen ölçüde portföye girer."
+      ],
+      "en-GB": [
+        "From Istanbul to technology ventures",
+        "AtonotA Arge Teknolojileri A.Ş. is an Istanbul company that takes equity stakes in technology ventures. Our work centres on the time and resources required to turn technical knowledge into economic value.",
+        "Why such different fields?",
+        "A processor depends on power infrastructure and software. A factory’s decision to automate also reflects its supply chain. These dependencies explain why we study technologies together.",
+        "Founders and shareholders",
+        "A company’s customer relationships are as distinctive as its technical knowledge. Founders carry that experience as they grow the business. AtonotA participates by providing equity capital.",
+        "Public information",
+        "We distinguish research, discussions and ownership. Each portfolio entry reflects the scope of the disclosure permitted by the parties."
+      ],
+      "de-DE": [
+        "Von Istanbul aus",
+        "Die AtonotA Arge Teknolojileri A.Ş. mit Sitz in Istanbul beteiligt sich an Technologieunternehmen. Uns beschäftigt, wie viel Zeit und welche Mittel technisches Wissen braucht, um wirtschaftlichen Wert zu schaffen.",
+        "Warum so viele Gebiete?",
+        "Ein Prozessor braucht Strom und Software. Die Automatisierung eines Werks hängt auch von seinen Lieferketten ab. Diese Zusammenhänge erklären, warum wir mehrere Technologien gemeinsam untersuchen.",
+        "Gründer und Gesellschafter",
+        "Kundenbeziehungen sind ebenso individuell wie technisches Wissen. Die Gründer tragen diese Erfahrung weiter. AtonotA beteiligt sich mit Eigenkapital am Wachstum.",
+        "Öffentliche Informationen",
+        "Wir unterscheiden zwischen Analyse, Gespräch und Beteiligung. Im Portfolio erscheinen nur Angaben, die zur Veröffentlichung freigegeben sind."
+      ]
+    }
+  },
+  "vision": {
+    "links": [
+      "focus_chips",
+      "focus_power",
+      "focus_biotech"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Bir sonraki yatırım dönemini düşünmek",
+        "Teknolojiye ilişkin beklentiler hızla değişirken bir üretim tesisinin, enerji bağlantısının ya da araştırma programının ömrü yıllara yayılabilir. Uzun vadeli bakışımız, bu iki takvim arasında kalıcı bir ihtiyacı ayırt etme çabasına dayanır.",
+        "Üretim kabiliyeti",
+        "Bir tasarımın farklı tesislerde aynı kaliteyle üretilebilmesi, teknik bilginin ekipler arasında aktarılmasına bağlıdır. Üretim yöntemini geliştiren girişimlerin sağladığı değeri, müşterilerinin hangi yeni işleri üstlenebildiği üzerinden düşünürüz.",
+        "Altyapının payı",
+        "Hesaplama talebi arttıkça elektriğin nerede ve hangi koşullarda sağlanacağı daha önemli hâle gelir. Yeni bir veri merkezini değerlendirirken şebeke kapasitesi, yazılım verimliliği ve donanım tercihi aynı kararın parçalarıdır.",
+        "Bilginin sürekliliği",
+        "Uzun soluklu araştırmalarda ilk sonucun ardından gelen doğrulama çalışmaları yıllar alabilir. İlk bulguyu değiştiren bir gözlem de değer taşır. Sermaye ihtiyacını incelerken bu öğrenme süresinin bütçede nasıl karşılandığına bakarız."
+      ],
+      "en-GB": [
+        "Looking beyond the next investment cycle",
+        "Expectations can shift rapidly while a plant, a grid connection or a research programme lasts for years. Our long view starts with the needs that endure across these different timescales.",
+        "Production capability",
+        "Reproducing a design across plants depends on transferring knowledge between teams. We ask what new orders a supplier’s technology lets its customers accept.",
+        "Infrastructure",
+        "Growing computing demand brings the conditions of power supply into focus. Grid capacity, software efficiency and hardware belong in the same decision.",
+        "Continuity of knowledge",
+        "Validation may take years. A finding that changes the initial conclusion has value too. We ask how the budget allows for that period of learning."
+      ],
+      "de-DE": [
+        "Über den nächsten Investitionszyklus hinaus",
+        "Erwartungen ändern sich schnell. Ein Werk, ein Netzanschluss oder ein Forschungsprogramm bleibt über Jahre bestehen. Unser Blick gilt dem Bedarf, der über diese Zeiträume hinweg Bestand hat.",
+        "Fertigungskompetenz",
+        "Gleichbleibende Qualität an mehreren Standorten erfordert Wissenstransfer. Welche neuen Aufträge kann ein Kunde dank der Technik übernehmen?",
+        "Infrastruktur",
+        "Mit dem Rechenbedarf wächst die Bedeutung der Stromversorgung. Netzkapazität, Software und Hardware gehören zur selben Entscheidung.",
+        "Wissen erhalten",
+        "Die Überprüfung eines Ergebnisses kann Jahre dauern. Auch ein widersprechender Befund hat Wert. Wir prüfen, wie das Budget diese Lernzeit berücksichtigt."
+      ]
+    }
+  },
+  "capital": {
+    "links": [
+      "impressum",
+      "portfolio",
+      "media"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Şirket bilgilerine erişim",
+        "Bir inceleme dosyası hazırlarken belgenin hangi tüzel kişiyi kapsadığını, hangi döneme ait olduğunu ve hangi amaçla kullanılacağını birlikte belirlemek gerekir. AtonotA hakkında yayımlanan bilgileri bu ayrımla okuyabilirsiniz.",
+        "Şirket kaydı",
+        "Ticari yazışmalarda şirketin tam unvanını ve kayıtlı adresini kullanın. Bir girişimin kendi adına düzenlediği belge, o girişime ilişkin bilgi verir. Çatı şirketin kimlik bilgilerini künye üzerinden kontrol edebilirsiniz.",
+        "Sermaye ilişkisi",
+        "Kamuya açıklanmış bir ortaklık için girişimin adı, duyurunun kapsamı ve ilgili tarih esas alınır. Bir işlemin büyüklüğünü, pay oranını veya bugünkü değerini belirlemek için bunların her biri hakkında ayrı ve açık bilgi gerekir.",
+        "Belge talebi",
+        "Talebinizin konusu bir yayının yeniden kullanımıysa hedef mecrayı ve kullanacağınız bölümü belirtin. Mali bir belge arıyorsanız ilgili dönemle şirketin unvanını yazmanız yeterlidir. Bir belgenin paylaşılabilmesi, yayımlama ve erişim izinlerine bağlıdır."
+      ],
+      "en-GB": [
+        "Finding company information",
+        "An investment file needs the legal entity, the period and the intended use of each document. These distinctions will help you read our disclosures.",
+        "Company record",
+        "Use the full registered name and address for correspondence. A document issued by a venture describes that venture. Check the parent company’s details in the legal notice.",
+        "Ownership",
+        "Start with the named venture, date and scope of an announcement. Deal size, ownership and current valuation each require separate evidence.",
+        "Document requests",
+        "For publication rights, specify the outlet and extract. For financial material, identify the reporting period and entity. Access depends on permission to release the document."
+      ],
+      "de-DE": [
+        "Unternehmensangaben finden",
+        "Für eine Prüfung zählen Rechtsträger, Zeitraum und Verwendungszweck jedes Dokuments. Diese Angaben helfen bei der Einordnung unserer Veröffentlichungen.",
+        "Firmendaten",
+        "Verwenden Sie für Schreiben die vollständige Firma und Anschrift. Ein Dokument der Beteiligungsgesellschaft finden Sie über deren Angaben im Impressum.",
+        "Eigentum",
+        "Beachten Sie Unternehmen, Datum und Umfang einer Mitteilung. Transaktionsvolumen, Anteil und heutiger Wert erfordern jeweils eigene Belege.",
+        "Dokumente anfragen",
+        "Nennen Sie bei Veröffentlichungen Medium und Auszug. Für Finanzunterlagen reichen Zeitraum und Rechtsträger zur Einordnung. Die Weitergabe hängt von der Freigabe ab."
+      ]
+    }
+  },
+  "portfolio": {
+    "links": [
+      "investment_focus",
+      "approach",
+      "capital"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Bir ortaklık kaydını okumak",
+        "Bir yatırımın kaydını okurken üç ayrı soruyu yanıtlamak gerekir. Girişim hangi pazarda çalışıyor, AtonotA’nın girişimle ilişkisi hangi tarihte başladı ve açıklama bugün hangi bilgileri doğruluyor?",
+        "Faaliyet alanı",
+        "Aynı alanda çalışan iki girişim çok farklı müşterilere hizmet verebilir. Bir robot kolu üreten şirket ile o kolun hareketlerini denetleyen yazılımı satan şirket aynı üretim hattında yer alır. Gelir kaynakları ve sermaye gereksinimleri farklıdır.",
+        "Ortaklık ilişkisi",
+        "Birlikte yürütülen deneme, tedarik sözleşmesi veya teknoloji kullanımı pay sahipliğini göstermez. Ortaklık değerlendirilirken ilişkinin niteliğini açıkça belirten şirket açıklamasını esas alırız.",
+        "Açıklamanın tarihi",
+        "Bir yatırım duyurusu, yapıldığı tarihteki işlemi anlatır. Sonraki bir sermaye artışı payların dağılımını değiştirebilir. Güncel bilgi talebinde duyurunun tarihini ve hangi bilgiyi doğrulamak istediğinizi belirtebilirsiniz."
+      ],
+      "en-GB": [
+        "Reading a portfolio entry",
+        "Three questions guide the reading of an investment record. Which market does the venture serve, when did the relationship begin and what does the disclosure establish today?",
+        "Business activity",
+        "An industrial arm manufacturer and its software supplier may work on the same line. Their sources of income and capital requirements differ.",
+        "Ownership",
+        "A pilot, supply agreement or technology licence alone says little about ownership. Look for an explicit statement of the relationship.",
+        "Disclosure date",
+        "An announcement describes a transaction at a point in time. Later funding rounds may alter ownership. Include the announcement date when requesting confirmation."
+      ],
+      "de-DE": [
+        "Eine Beteiligung einordnen",
+        "Welchen Markt bedient die Firma, wann begann die Beziehung und was belegt die Mitteilung heute? Diese Fragen helfen bei der Einordnung.",
+        "Geschäftstätigkeit",
+        "Ein Hersteller von Roboterarmen und sein Softwarelieferant arbeiten an derselben Anlage. Ertragsquellen und Kapitalbedarf unterscheiden sich.",
+        "Beteiligung",
+        "Ein Pilotprojekt oder Liefervertrag belegt keine Beteiligung. Maßgeblich ist eine ausdrückliche Angabe zum Verhältnis der Unternehmen.",
+        "Stichtag",
+        "Eine Mitteilung beschreibt einen Vorgang zu einem bestimmten Zeitpunkt. Spätere Finanzierungen können die Anteile ändern. Nennen Sie bei Rückfragen das Datum der Mitteilung."
+      ]
+    }
+  },
+  "work": {
+    "links": [
+      "journal",
+      "research",
+      "contact"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Birlikte çalışma kültürü",
+        "İyi bir değerlendirme metni, okurun yazara katılmasa bile aynı kaynaklardan hareketle kendi sonucuna varabilmesine imkân tanır. Teknoloji, işletme ve finans alanlarından gelen kişilerin ortak bir soruyu ele alabilmesinde bu açıklığı önemsiyoruz.",
+        "Teknik merak",
+        "Bir uzmanlık alanını tanıtırken en zor kavramı seçin ve onu ilk kez duyan bir yöneticiye açıklayın. Örneğin bir işlemcinin bellek ihtiyacını anlatırken, müşterinin teslim süresini nasıl etkilediğini de gösterebilirsiniz.",
+        "Fikir ayrılığı",
+        "Bir ekip çalışmasında iki görüşün ayrıldığı noktayı anlatmak, yalnızca sonucu paylaşmaktan daha çok şey gösterir. Hangi varsayımın değiştiğini ve hangi bilginin kararınızda etkili olduğunu açıklayın.",
+        "Çalışma örneklerinde gizlilik",
+        "Kendi katkınızı aktarmak için eski işvereninize veya müşterinize ait özel belgelere ihtiyacınız yoktur. Kamuya açık bir kaynaktan hareket edebilir, örnek bir durum kurabilir ve varsa ortak çalışmadaki rolünüzü açıklayabilirsiniz."
+      ],
+      "en-GB": [
+        "Working together",
+        "A good assessment lets readers reach their own conclusions from the same sources, even when they disagree with its author. That clarity helps people from engineering, operations and finance examine a question together.",
+        "Technical curiosity",
+        "Take a difficult concept and explain it to a manager encountering it for the first time. A processor’s memory requirements might matter because they affect delivery times.",
+        "Disagreement",
+        "Show where two views diverged in a team project. Explain which assumption changed and which information influenced your judgement.",
+        "Confidentiality in work samples",
+        "Describe your contribution without sharing private documents from employers or clients. Use public information or a hypothetical case and identify your part in any joint work."
+      ],
+      "de-DE": [
+        "Zusammenarbeit",
+        "Eine gute Analyse lässt auch bei abweichenden Meinungen eigene Schlüsse aus denselben Quellen zu. Das erleichtert die Zusammenarbeit zwischen Technik, Betrieb und Finanzen.",
+        "Technische Neugier",
+        "Erklären Sie einen schwierigen Begriff einem fachfremden Leser. Zeigen Sie etwa, wie der Speicherbedarf eines Prozessors die Lieferzeit beeinflusst.",
+        "Unterschiedliche Ansichten",
+        "Wo gingen die Ansichten im Team auseinander? Beschreiben Sie, welche Annahme sich änderte und was Ihr Urteil beeinflusste.",
+        "Vertrauliche Arbeitsproben",
+        "Verwenden Sie öffentliche Informationen oder ein fiktives Beispiel. Erläutern Sie Ihren Beitrag, ohne interne Dokumente früherer Arbeitgeber oder Kunden zu teilen."
+      ]
+    }
+  },
+  "stewardship": {
+    "links": [
+      "group",
+      "trust",
+      "contact"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Sorumluluğun izini sürmek",
+        "Bir kararın değerlendirilmesi için hangi bilgilerin o tarihte mevcut olduğunu bilmek gerekir. Kararla ilgili soruların doğru kuruma ulaşması, kararın kendisi kadar açık bir sorumluluk ayrımı gerektirir.",
+        "Yetkinin kapsamı",
+        "Bir girişimin günlük ticari işlemiyle çatı şirketin pay sahipliğine ilişkin kararı farklı kişileri ilgilendirir. Satış şartları, ürün yol haritası ve müşteri hizmetleri için girişimin kendi açıklamalarına başvurulmalıdır.",
+        "Bilginin sınırı",
+        "Bir işlemin kamuya açıklanan bölümü, tarafların birbirleriyle paylaştığı bütün kayıtları kapsamayabilir. Ticari bilgileri ve kişisel verileri korumak için başvurularda yalnızca konuyu belirlemeye yetecek ayrıntıya yer verilmesini isteriz.",
+        "Düzeltme ve güncellik",
+        "Bir şirket kaydında tutarsızlık gördüğünüzde sayfa adresi, ilgili ifade ve varsa tarihli birincil kaynak incelemeyi kolaylaştırır. Farklı tarihlere ait açıklamaların aynı dönemi kapsayıp kapsamadığını da belirtin."
+      ],
+      "en-GB": [
+        "Tracing responsibility",
+        "Assessing a decision requires knowing what information was available at the time. A clear division of responsibilities helps direct questions to the relevant organisation.",
+        "Authority",
+        "The venture addresses questions about commercial terms, product priorities and customer service. Ownership questions concern the shareholder.",
+        "Information boundaries",
+        "A disclosure may cover only part of the records exchanged between the parties. Include just enough detail to identify the subject and protect personal or commercial information.",
+        "Corrections",
+        "If you notice an inconsistency, include the page address, passage and dated primary source. Check whether the disclosures describe the same reporting period."
+      ],
+      "de-DE": [
+        "Verantwortung nachvollziehen",
+        "Für die Beurteilung einer Entscheidung zählt, welche Informationen damals vorlagen. Klare Zuständigkeiten helfen bei Rückfragen.",
+        "Befugnisse",
+        "Geschäftsbedingungen, Produktplanung und Kundenservice liegen beim jeweiligen Unternehmen. Fragen zur Beteiligung betreffen den Gesellschafter.",
+        "Grenzen der Auskunft",
+        "Eine Mitteilung enthält möglicherweise nur einen Teil der ausgetauschten Unterlagen. Beschränken Sie Ihre Angaben auf das für die Zuordnung Erforderliche.",
+        "Berichtigungen",
+        "Nennen Sie bei Unstimmigkeiten die Adresse der Seite, die Textstelle und eine datierte Quelle. Prüfen Sie, ob beide Angaben denselben Zeitraum betreffen."
+      ]
+    }
+  },
+  "approach": {
+    "links": [
+      "validation",
+      "pilot",
+      "metrics"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Sermayenin kullanım amacı",
+        "Bir girişimin ne kadar kaynağa ihtiyaç duyduğu, o kaynakla hangi belirsizliği gidereceğiyle birlikte anlam kazanır. Aynı tutar bir şirkete ilk üretim serisini tamamlamak, bir başkasına daha önce kurduğu sistemi ikinci bir pazara taşımak için gerekebilir.",
+        "Müşterinin bugünkü tercihi",
+        "Girişimin çözümü ortada yokken müşteri nasıl çalışıyordu? Ekiplerin alıştığı yöntem çoğu zaman birden fazla aracı ve bunların arasında elle yürütülen işleri içerir. Değişimin maliyeti bu bağlamda değerlendirilir.",
+        "Bir sonraki deneme",
+        "Sonucu önceden tanımlanmış küçük bir deneme, geniş bir uygulamaya geçmeden önce önemli bir soruyu açıklığa kavuşturabilir. İlk müşterinin hangi koşullarda denemeyi sürdüreceği ve hangi durumda bırakacağı özellikle değerlidir.",
+        "Kararı değiştiren bilgi",
+        "Bir görüşmede hem ilk beklentiyi destekleyen hem de onunla çelişen bulgulara yer vermek isteriz. Beklenen sonuç alınmadığında kaynakların nereye yönlendirileceği, planın değişen koşullara nasıl uyarlanabileceğini gösterir."
+      ],
+      "en-GB": [
+        "What capital enables",
+        "The amount a venture needs makes sense alongside the uncertainty it can resolve. The same sum might fund a first production run or a second market entry.",
+        "The customer’s current choice",
+        "How did the customer work before the proposed solution? Existing routines often combine several tools and manual steps. This is the context for the cost of switching.",
+        "The next trial",
+        "A small trial with a defined outcome can answer a critical question. Identify when the first customer would continue and when they would stop.",
+        "What changes the decision",
+        "Bring evidence that challenges the original expectation alongside supporting findings. How would the team redirect resources if the expected result failed to materialise?"
+      ],
+      "de-DE": [
+        "Was Kapital ermöglicht",
+        "Den Kapitalbedarf verstehen wir im Zusammenhang mit der offenen Frage. Derselbe Betrag kann eine erste Serie oder den Eintritt in einen weiteren Markt finanzieren.",
+        "Die heutige Wahl",
+        "Wie arbeitet der Kunde bisher? Gewohnte Abläufe verbinden oft mehrere Werkzeuge und manuelle Schritte. Daraus ergeben sich die Wechselkosten.",
+        "Der nächste Versuch",
+        "Ein kleiner Versuch mit klaren Kriterien kann eine wichtige Frage klären. Wann würde der erste Kunde weitermachen und wann abbrechen?",
+        "Was die Entscheidung ändert",
+        "Auch widersprüchliche Beobachtungen gehören ins Gespräch. Wie würde das Team die Mittel einsetzen, falls das erwartete Ergebnis ausbleibt?"
+      ]
+    }
+  },
+  "trust": {
+    "links": [
+      "privacy",
+      "open_source",
+      "contact"
+    ],
+    "copy": {
+      "tr-TR": [
+        "Bilgi paylaşırken",
+        "Bildirimin kapsamı, hangi kanaldan iletilmesi gerektiğini belirler. Bir destek talebi, kişisel verilerle ilgili bir başvuru ve güvenlik bildirimi farklı ayrıntılar gerektirir.",
+        "Kişisel bilgiler",
+        "Ekran görüntülerinde başka bir kişiye ait ad, adres ve hesap bilgilerini kapatın. Bir kaydın size ait olduğunu açıklamak için kimlik belgenizi ilk mesaja eklemeyin.",
+        "Özel bildirim",
+        "Güvenlik açısından hassas bir durumdan söz ederken sayfa adresi ve gözlem zamanı, konunun yerini belirlemeye yardımcı olur. Parola, oturum bilgisi veya erişim anahtarı göndermeyin. Herkese açık bir tartışmaya özel kayıt eklemeyin.",
+        "Destek talebi",
+        "Görüntüleme veya erişim sorunu için cihaz türünü, tarayıcıyı ve tamamlayamadığınız işlemi belirtin. Bir girişimin ürününe ilişkin destek talebini o ürünün kendi kanalına iletin."
+      ],
+      "en-GB": [
+        "Sharing information",
+        "A support request, a privacy enquiry and a security report require different information and channels.",
+        "Personal details",
+        "Redact other people’s names, addresses and account information from screenshots. Leave identity documents out of the first message.",
+        "Private reporting",
+        "The page address and time help identify a concern. Never send passwords, session data or access keys. Keep private records out of public discussions.",
+        "Support",
+        "For display or access issues, include your device type, browser and the action you could not complete. Contact the venture directly for product support."
+      ],
+      "de-DE": [
+        "Informationen teilen",
+        "Support, Datenschutz und Sicherheitsmeldungen erfordern unterschiedliche Angaben und Wege.",
+        "Personenbezogene Daten",
+        "Entfernen Sie fremde Namen, Adressen und Kontodaten aus Bildschirmfotos. Senden Sie beim ersten Kontakt keine Ausweiskopie.",
+        "Vertrauliche Meldung",
+        "Seitenadresse und Zeitpunkt helfen bei der Zuordnung. Senden Sie weder Passwörter noch Sitzungsdaten oder Zugangsschlüssel. Veröffentlichen Sie keine privaten Unterlagen.",
+        "Unterstützung",
+        "Bei Anzeigeproblemen helfen Gerätetyp, Browser und der betroffene Schritt. Für Produktfragen wenden Sie sich an das jeweilige Unternehmen."
+      ]
+    }
+  },
+  "group": {
+    "links": [
+      "about",
+      "partners",
+      "ecosystem"
+    ],
+    "copy": {
+      "tr-TR": [
+        "İlişkilerin kapsamı",
+        "Bir girişimin çatı şirketle ilişkisini anlamak için sermaye, sözleşme ve teknoloji bağlarını ayrı ayrı incelemek gerekir. Aynı şirketle birden fazla bağ kurulabilir. Bunların her biri farklı bir sorumluluk doğurur.",
+        "Pay sahipliği",
+        "Pay sahipliği, şirketin sermayesine katılımı ifade eder. Bir şirkette pay sahibi olunması, tüm ticari işlemlerinin çatı şirket tarafından yürütüldüğü anlamına gelmez. Satış ve hizmet ilişkilerinde sözleşmenin tarafı olan kurum esas alınır.",
+        "Ticari iş birliği",
+        "Ortak bir deneme yürüten iki ekip, sonuçların kimlerle paylaşılacağını ve denemenin nerede sona ereceğini birlikte belirleyebilir. Böyle bir çalışma, tarafların hissedarlık ilişkisi hakkında tek başına bilgi vermez.",
+        "Teknoloji kullanımı",
+        "Farklı şirketler aynı altyapıdan yararlanabilir. Bir ürün hakkında bilgi alırken teknolojiyi sağlayan kurumla müşteriye hizmeti sunan ekibi ayırmak gerekir. Sözleşme, hizmet ve veri sorumluluğu soruları ilgili kuruma yöneltilir."
+      ],
+      "en-GB": [
+        "Understanding relationships",
+        "Equity, contracts and technology can connect the same organisations in different ways. Each relationship carries distinct responsibilities.",
+        "Ownership",
+        "Holding shares does not imply handling every transaction. Check the contracting entity for sales and service questions.",
+        "Commercial collaboration",
+        "Teams conducting a trial can agree who may see the results and when the trial ends. Such work alone gives no indication of share ownership.",
+        "Technology",
+        "Separate companies may use the same infrastructure. Distinguish the provider of the technology from the team serving the customer."
+      ],
+      "de-DE": [
+        "Verbindungen einordnen",
+        "Kapital, Verträge und Technik können dieselben Unternehmen verbinden. Daraus entstehen jeweils andere Zuständigkeiten.",
+        "Eigentum",
+        "Eine Beteiligung umfasst nicht automatisch das Tagesgeschäft. Für Fragen zu Verkauf und Service zählt der Vertragspartner.",
+        "Zusammenarbeit",
+        "Zwei Teams können einen Versuch und den Zugang zu den Ergebnissen gemeinsam regeln. Daraus lässt sich keine Beteiligung ableiten.",
+        "Technik",
+        "Verschiedene Firmen nutzen mitunter dieselbe Infrastruktur. Unterscheiden Sie den Anbieter der Technik vom Team, das den Kunden betreut."
+      ]
+    }
+  }
+}

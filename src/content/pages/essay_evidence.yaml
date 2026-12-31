@@ -1,0 +1,22 @@
+{
+  "id": "essay_evidence",
+  "type": "page",
+  "owner": "company",
+  "translations": {
+    "tr-TR": {
+      "status": "published",
+      "title": "Bir bulgunun ömrü",
+      "summary": "Bir araştırma sonucunun değeri, hangi koşullarda geçerliliğini koruduğu anlaşıldıkça belirginleşir."
+    },
+    "en-GB": {
+      "status": "published",
+      "title": "The life of a finding",
+      "summary": "The value of a finding becomes clearer as we understand the conditions under which it holds."
+    },
+    "de-DE": {
+      "status": "published",
+      "title": "Die Aussagekraft eines Befunds",
+      "summary": "Der Wert einer Beobachtung zeigt sich darin, unter welchen Bedingungen sie Bestand hat."
+    }
+  }
+}

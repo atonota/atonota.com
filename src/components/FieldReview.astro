@@ -1,6 +1,7 @@
 ---
+import MarketReview from './MarketReview.astro'
 interface Props {
-  ctx: { locale: string }
+  ctx: import('astro').ComponentProps<typeof MarketReview>['ctx']
   id: string
 }
 const { ctx, id } = Astro.props
@@ -423,6 +424,7 @@ const t = labels[locale]
 const field = fields[id]
 const review = field?.[locale]
 ---
+{review && <MarketReview ctx={ctx} id={id} />}
 {review && (
   <section class="section field-review">
     <div class="wrap">

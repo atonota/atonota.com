@@ -9,10 +9,6 @@ translations:
     texts:
       content:
         checked: "Son kontrol"
-        filter: "Duruma göre süzün"
-        all: "Tümü"
-        development: "Geliştiriliyor"
-        planned: "Planlanıyor"
         access: "Bu ürün henüz kullanıma açık değil."
         definition: "Ürün planları ekiplerin ihtiyaçlarını örneklerle anlatır. Henüz kullanım veya kayıt imkânı yok."
         roadmap: "Ürün planlarını inceleyin"
@@ -23,10 +19,6 @@ translations:
     texts:
       content:
         checked: "Last checked"
-        filter: "Filter by stage"
-        all: "All"
-        development: "In development"
-        planned: "Planned"
         access: "This product is not yet available."
         definition: "These plans illustrate what teams might need. These plans are not open for use or registration."
         roadmap: "Explore product plans"
@@ -37,10 +29,6 @@ translations:
     texts:
       content:
         checked: "Zuletzt geprüft"
-        filter: "Nach Status filtern"
-        all: "Alle"
-        development: "In Entwicklung"
-        planned: "Geplant"
         access: "Dieses Produkt ist noch nicht verfügbar."
         definition: "Die Pläne veranschaulichen den Bedarf verschiedener Teams. Nutzung und Registrierung sind noch nicht möglich."
         roadmap: "Produktpläne ansehen"

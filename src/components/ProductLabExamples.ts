@@ -25,13 +25,12 @@ export function productExample(slug: string, lang: string): Example | undefined 
   const start = 'Başlangıç|Start|Start'
   const done = 'Tamamlandı|Complete|Erledigt'
   const waiting = 'Bekliyor|Pending|Ausstehend'
-  const ready = 'Hazır|Ready|Bereit'
   const approved = 'Onaylandı|Approved|Genehmigt'
   switch (slug) {
     case 'accounts-payable':
       return calc('Sipariş/Teslim/Fatura/Fark/Onay/İncelenecek belge|Order/Delivery/Invoice/Discrepancy/Approval/Document to review|Bestellung/Lieferung/Rechnung/Differenz/Freigabe/Zu prüfender Beleg', [8,9,10],
         n => [n + ' × AX4', '10 × AX4', String(n), '10', String(10-n),
-          n === 10 ? ready : 'Eksik teslim nedeniyle bekliyor|On hold due to incomplete delivery|Gesperrt wegen unvollständiger Lieferung',
+          n === 10 ? 'Teslimat tam|Delivered in full|Vollständig geliefert' : 'Eksik teslim nedeniyle bekliyor|On hold due to incomplete delivery|Gesperrt wegen unvollständiger Lieferung',
           n === 10 ? '—' : 'İrsaliye #42|Delivery note #42|Lieferschein #42'], 'match')
     case 'construction':
       return calc('Pencere genişliği/Yatay profil × 2/Dikey profil × 2/Toplam kesim/Etkilenen iş paketi/Açık saha sorusu|Window width/Horizontal × 2/Vertical × 2/Total cut length/Affected work package/Open site question|Fensterbreite/Querprofil × 2/Längsprofil × 2/Zuschnitt gesamt/Betroffenes Arbeitspaket/Offene Baustellenfrage', [90,120,150],
@@ -112,7 +111,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
     case 'customer-success':
       return demo('flow','Kurulum/İlerleme/Görev|Setup/Progress/Task|Einrichtung/Fortschritt/Aufgabe',
         row(start,'Ekibim|My team|Mein Team','2/3','Üye ekle|Add member|Mitglied hinzufügen'),
-        row('Ada’yı ekle|Add Ada|Ada hinzufügen',ready,'3/3','İlk toplantı|First meeting|Erstes Treffen'))
+        row('Ada’yı ekle|Add Ada|Ada hinzufügen','Kurulum tamamlandı|Setup complete|Einrichtung abgeschlossen','3/3','İlk toplantı|First meeting|Erstes Treffen'))
     case 'service-automation':
       return demo('chat','İleti/Konu/Yönlendirme|Message/Topic/Routing|Nachricht/Thema/Weiterleitung',
         row('Açık talep|Clear request|Klare Anfrage','Fatura kopyası|Invoice copy|Rechnungskopie','Fatura|Invoice|Rechnung','Belge arşivi|Archive|Archiv'),
@@ -122,7 +121,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         n=>[n===0?start:'F-21, '+euro(n),euro(600),euro(n),euro(n?600-n:0),euro(n?0:600)])
     case 'expenses':
       return demo('receipt','Taksi/Fiş/İnceleme|Taxi/Receipt/Review|Taxi/Beleg/Prüfung',
-        row(start,euro(32),'—',waiting),row('Fiş ekle|Attach receipt|Beleg hinzufügen',euro(32),'T-165 ('+euro(32)+')',ready))
+        row(start,euro(32),'—',waiting),row('Fiş ekle|Attach receipt|Beleg hinzufügen',euro(32),'T-165 ('+euro(32)+')','Fiş eklendi|Receipt attached|Beleg hinzugefügt'))
     case 'subscription-revenue':
       return calc('Paket/Aylık/Yıllık|Plan/Monthly/Annual|Tarif/Monat/Jahr',[20,45,75],
         n=>[n===20?'Solo':n===45?'Plus':'Pro',n===20?'Solo':n===45?'Plus':'Pro',euro(n),euro(n*12)])
@@ -132,7 +131,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Yinelenen yanıt|Duplicate response|Doppelte Antwort',approved,'2 (atlandı)|2 (skipped)|2 (ignoriert)',euro(45)))
     case 'sales-tax':
       return demo('receipt','Belge/Ülke/Durum|Document/Country/Status|Beleg/Land/Status',
-        row(start,'S-82','—',waiting),row('Ülke ekle|Add country|Land ergänzen','S-82','TR',ready))
+        row(start,'S-82','—',waiting),row('Ülke ekle|Add country|Land ergänzen','S-82','TR','Ülke eklendi|Country added|Land ergänzt'))
     case 'governance-risk-compliance':
       return demo('library','Kontrol/Kanıt/Tarih|Control/Evidence/Date|Kontrolle/Nachweis/Datum',
         row(start,'K-09','—','—'),row('Dayanağı aç|Show evidence|Nachweis öffnen','K-09','Erişim kaydı #18|Access log #18|Zugriffsprotokoll #18','12.06'))
@@ -147,7 +146,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('Satış|Sales|Vertrieb','P-85','Satış|Sales|Vertrieb','Can'),row('Destek|Support|Support','P-85','Destek|Support|Support','Ekin'))
     case 'payroll':
       return demo('match','Kayıt/Fazla mesai/Durum|Record/Overtime/Status|Eintrag/Überstunden/Status',
-        row(start,'P-85','—',waiting),row('Mesai ekle|Add overtime|Überstunden ergänzen','P-85','4 h',ready))
+        row(start,'P-85','—',waiting),row('Mesai ekle|Add overtime|Überstunden ergänzen','P-85','4 h','Süre eklendi|Hours added|Stunden erfasst'))
     case 'workforce-management':
       return demo('calendar','Ada/Ekin/Çakışma|Ada/Ekin/Overlap|Ada/Ekin/Überschneidung',
         row(start,`${t(hours(8,16))}, ${t(hours(12,20))}`,'—','4 h'),row('İkinci nöbeti Ekin’e ver|Assign second shift to Ekin|Zweite Schicht an Ekin geben',hours(8,16),hours(12,20),'0 h'))
@@ -162,7 +161,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('A','A','8','12','4'),row('B','B','16','12','0'))
     case 'edi':
       return demo('match','Gelen kod/Ürün kodu/Sipariş|Incoming code/Product code/Order|Eingangscode/Produktcode/Bestellung',
-        row(start,'AX-12','—',waiting),row('P-72 ile eşleştir|Match P-72|P-72 zuordnen','AX-12','P-72',ready))
+        row(start,'AX-12','—',waiting),row('P-72 ile eşleştir|Match P-72|P-72 zuordnen','AX-12','P-72','Kod eşleşti|Code matched|Code zugeordnet'))
     case 'field-service':
       return demo('calendar','Teknisyen/Uzaklık/Varış|Technician/Distance/Arrival|Fachkraft/Entfernung/Ankunft',
         row(start,'—','—',waiting),row('Can','Can','7 km','10:15'),row('Ada','Ada','2 km','10:05'))
@@ -207,7 +206,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row(start,'—','—','A1, A2, B1'),row('Fikirleri grupla|Group ideas|Ideen gruppieren','A1, A2','B1','—'))
     case 'web-content':
       return demo('mail','Site/Menü/Başlık/Bağlantı/Görsel açıklaması|Site/Menu/Title/Link/Alt text|Website/Menü/Titel/Link/Alternativtext',
-        row(start,'Luma','Ürünler|Products|Produkte','Katalog|Catalogue|Katalog','/luma','Ürün kataloğu|Product catalogue|Produktkatalog'),
+        row(start,'Luma','Ürünler|Products|Produkte','Katalog|Catalogue|Katalog','luma.example','Ürün kataloğu|Product catalogue|Produktkatalog'),
         row('Yeni koleksiyon|New collection|Neue Kollektion','Luma','Yeniler|New|Neu','Yaz koleksiyonu|Summer collection|Sommerkollektion','',''))
     case 'digital-assets':
       return demo('library','Mecra/Dosya/Boyut|Medium/File/Dimensions|Medium/Datei/Größe',
@@ -228,7 +227,7 @@ export function productExample(slug: string, lang: string): Example | undefined 
         row('B','B, 2026',hours(9,19),'19.00’da kapanır.|Closes at 7 pm.|Schließt um 19 Uhr.'))
     case 'ai-agents':
       return demo('flow','Yetki/Görev/Sonuç|Scope/Task/Result|Berechtigung/Aufgabe/Ergebnis',
-        row('Taslak|Draft|Entwurf','Yazma|Write|Schreiben','Taslak|Draft|Entwurf',ready),
+        row('Taslak|Draft|Entwurf','Yazma|Write|Schreiben','Taslak|Draft|Entwurf','Taslak oluşturuldu|Draft created|Entwurf erstellt'),
         row('Gönderim iste|Request sending|Versand anfordern','Yazma|Write|Schreiben','Gönderim|Send|Versand','Reddedildi|Denied|Abgelehnt'))
     case 'ai-media':
       return calc('Süre/Sahne/Kare (24 fps)|Duration/Scenes/Frames (24 fps)|Dauer/Szenen/Bilder (24 fps)',[6,12],

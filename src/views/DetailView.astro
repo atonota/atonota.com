@@ -87,7 +87,6 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
       {record.founded && <div><dt>{ctx.t('portfolio.founded')}</dt><dd>{record.founded}</dd></div>}
       {record.invested && <div><dt>{ctx.t('portfolio.invested')}</dt><dd>{monthYear(record.invested)}</dd></div>}
       {record.stake != null && <div><dt>{ctx.t('portfolio.stake')}</dt><dd>{ctx.number(record.stake / 100, { style: 'percent' })}</dd></div>}
-      <div><dt>{ctx.t('portfolio.stage')}</dt><dd>{tr.stage_label}</dd></div>
       {record.licence && <div><dt>{ctx.t('portfolio.licence')}</dt><dd>{record.licence}</dd></div>}
       {tr.hq && <div><dt>{ctx.t('portfolio.hq')}</dt><dd>{tr.hq}</dd></div>}
     </dl>

@@ -1,13 +1,19 @@
 ---
 import { productExample } from './ProductLabExamples'
+import ProductComparison from './ProductComparison.astro'
+import ProductSignal from './ProductSignal.astro'
+import { signalFor } from './productSignals'
+import { exceptions } from '../data/product-exceptions.mjs'
 
 interface Props {
   lang: string
   slug: string
-  tr: { title: string; scenario: string }
+  insight: string
 }
-const { lang, slug, tr } = Astro.props
+const { lang, slug, insight } = Astro.props
 const example = productExample(slug, lang)
+const signal = example && signalFor(slug,example,lang)
+const exception = exceptions[slug as keyof typeof exceptions][lang === 'de' ? 'de-DE' : lang === 'en' ? 'en-GB' : 'tr-TR']
 const t = (tr: string, en: string, de: string) => lang === 'de' ? de : lang === 'en' ? en : tr
 const editable = slug === 'email-marketing' || slug === 'web-content' || slug === 'graphic-design'
 const slider = ['calendar','drawing','ledger','bars','stock'].includes(example?.layout ?? '') && (example?.frames.length ?? 0) === 3
@@ -47,10 +53,10 @@ const summaries = example?.frames.map(({action,cells}) => {
 }) ?? []
 ---
 {example && (
-  <section class="section" data-product-lab={slug} aria-labelledby="sample-title">
+  <section class="section band" data-product-lab={slug} aria-labelledby="sample-title">
     <div class="wrap">
       <div class="lab-heading">
-        <h2 id="sample-title">{t('Örnek uygulama','Interactive example','Interaktives Beispiel')}: {tr.title}</h2>
+        <h2 id="sample-title">{t('Etkileşimli örnek','Interactive example','Interaktives Beispiel')}</h2>
         <p>{t('Örnek veriler. Değişiklikler kaydedilmez.', 'Sample data. Changes are not saved.', 'Beispieldaten. Änderungen werden nicht gespeichert.')}</p>
       </div>
       <product-lab data-layout={example.layout} data-empty={empty} data-reset={resetMessage} data-short={shortSubject}>
@@ -75,7 +81,8 @@ const summaries = example?.frames.map(({action,cells}) => {
                : <g class="lab-symbol"><rect x="19" y="34" width="58" height="42" rx="4"/><circle cx="60" cy="45" r="5"/><path d="M19 69l19-20 18 20 9-9 12 12"/></g>}
             </svg>
           </div>}
-          {(isData || isDocument || isNetwork || visual==='calendar' || visual==='chat') && (
+          {signal && <ProductSignal signal={signal} />}
+          {!signal && (isData || isDocument || isNetwork || visual==='calendar' || visual==='chat') && (
             <svg class="lab-diagram" viewBox="0 0 300 92" fill="none" stroke="currentColor" aria-hidden="true">
               <g class="lab-lines">
                 {Array.from({length:10},(_,i)=><path d={`M${15+i*30} 7v78`} stroke-dasharray="1 5"/>)}
@@ -152,14 +159,13 @@ const summaries = example?.frames.map(({action,cells}) => {
             </div>
           ))}
           </div>
-          <div class="lab-stack">
+          <div class="lab-stack sr-only">
             {summaries.map(({prefix,message}) => <p aria-hidden="true" data-summary={graphic ? prefix : ''}>{message}</p>)}
-            <p aria-hidden="true">{resetMessage}</p>
-            <p role="status" aria-atomic="true">{summaries[0].message}</p>
+            <p role="status" aria-atomic="true"></p>
           </div>
         </div>
       </product-lab>
-      <noscript>{t('Örneği değiştirmek için JavaScript’i açın.','Enable JavaScript to change the example.','Aktivieren Sie JavaScript, um das Beispiel zu ändern.')}</noscript>
+      <ProductComparison lang={lang} example={example} insight={insight} exception={exception} />
     </div>
   </section>
 )}
@@ -174,6 +180,14 @@ const summaries = example?.frames.map(({action,cells}) => {
       const inputs = this.querySelectorAll<HTMLInputElement>('[data-cell]')
       const status = this.querySelector<HTMLElement>('[role="status"]')!
       const summaries = this.querySelectorAll<HTMLElement>('[data-summary]')
+      const options = this.parentElement!.querySelectorAll<HTMLElement>('[data-comparison] [data-option]')
+      const readout = this.querySelector<HTMLElement>('[data-readings]')
+      const readings = JSON.parse(readout?.dataset.readings ?? '[]')
+      const sweep = this.querySelector<SVGElement>('[data-sweep]')
+      const needle = this.querySelector<SVGElement>('[data-needle]')
+      const ratios = sweep?.dataset.sweep?.split(',').map(Number)
+      const levels = Array.from(this.querySelectorAll<SVGElement>('[data-level]'))
+      const counts = levels[0]?.dataset.counts?.split(',').map(Number)
       let selected = 0
       let title = inputs[0]?.value
       const graphic = this.dataset.layout === 'poster'
@@ -199,6 +213,11 @@ const summaries = example?.frames.map(({action,cells}) => {
 
       const show = (index: number, reset = false) => {
         selected = index
+        if (readout) readout.textContent = readings[index]
+        if (sweep && ratios) sweep.style.strokeDashoffset = String(100 * (1-ratios[index]))
+        if (needle && ratios) needle.style.transform = 'rotate(' + 180 * ratios[index] + 'deg)'
+        if (counts) levels.forEach((level,i) => level.classList.toggle('lit',i < counts[index]))
+        options.forEach(option => option.setAttribute('aria-current', String(Number(option.dataset.option) === index)))
         this.querySelectorAll<SVGElement>('[data-mark]').forEach(mark =>
           mark.classList.toggle('active', Number(mark.dataset.mark) === index))
         frames.forEach((frame,i) => { frame.hidden = i !== index })
@@ -232,12 +251,14 @@ const summaries = example?.frames.map(({action,cells}) => {
 <style>
   [data-product-lab] { overflow-wrap:break-word;font-family:var(--font-sans);font-size:var(--fs-body); }
   .lab-heading {display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;justify-content:space-between}
-  .lab-heading h2 {margin:0;font-size:var(--fs-text)}
+  .lab-heading h2 {margin:0}
   .lab-heading p {margin:0;font-size:var(--fs-body)}
   .lab-heading p,dt {color:var(--c-ink-2)}
   product-lab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(var(--sp-4),3vw,var(--sp-6));align-items:start;color:var(--c-ink);padding-block:var(--sp-4)}
   .lab-tools,.lab-controls {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
   .lab-tools {container-type:inline-size}
+  product-lab:not([data-ready]) {grid-template-columns:minmax(0,1fr)}
+  product-lab:not([data-ready]) .lab-tools {display:none}
   .lab-controls {grid-auto-rows:1fr}
   @container (min-width:24rem) {
     .lab-controls:has(> :last-child:nth-child(2)) {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -263,7 +284,7 @@ const summaries = example?.frames.map(({action,cells}) => {
   .lab-preview {min-width:0;background:var(--c-surface);border:var(--line-w) solid var(--c-line);border-radius:var(--r-lg);padding:clamp(var(--r-md),2.4vw,var(--sp-6));font-variant-numeric:tabular-nums}
   .lab-preview p {margin:var(--sp-4) 0 0;color:var(--c-ink-2);font-size:var(--fs-body)}
   /* Inactive examples still size the shared row at every viewport and text scale. */
-  .lab-stack {display:grid;grid-template-columns:minmax(0,1fr)}
+  .lab-stack:not(.sr-only) {display:grid;grid-template-columns:minmax(0,1fr)}
   .lab-stack > * {grid-area:1/1;min-width:0}
   .lab-frame[hidden],.lab-stack p[aria-hidden=true] {visibility:hidden}
   .lab-frame[hidden] {display:block !important}

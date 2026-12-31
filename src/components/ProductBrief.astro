@@ -96,8 +96,7 @@ if (!example || !criterion) throw new Error('Eksik ürün örneği ' + group + '
 ---
 <section class="section brief">
   <div class="wrap">
-    <h2>{title} · {local('Değerlendirme örneği', 'Beispiel für die Prüfung', 'Example assessment')}</h2>
-    <p>{local('Ürün planlama aşamasında. Bu kurgusal örnek, henüz kullanıma açık olmayan ürün için önerilen bir ölçütü gösterir.', 'Das Produkt ist in Planung und noch nicht verfügbar. Dieses fiktive Beispiel zeigt ein mögliches Prüfkriterium.', 'This product is planned and not yet available. This fictional example illustrates a proposed acceptance criterion.')}</p>
+    <h2>{local('Değerlendirme örneği', 'Beispiel für die Prüfung', 'Example assessment')}</h2>
     <p class="brief__criterion">{criterion[lang]}</p>
     <h3>{example.heading}</h3>
     <ol class="brief__steps" data-group={group}>
@@ -113,7 +112,7 @@ if (!example || !criterion) throw new Error('Eksik ürün örneği ' + group + '
 <style>
   .brief { overflow-wrap: break-word; color: var(--c-ink); }
   .brief p, .brief dd { max-inline-size: 70ch; color: var(--c-ink-2); }
-  .brief .brief__criterion { font-size: var(--fs-h3); border-inline-start: .2em solid var(--c-primary-ink); padding-inline-start: var(--sp-4); margin-block: var(--sp-6); color: var(--c-ink); }
+  .brief .brief__criterion { font-size: var(--fs-lead); margin-block: var(--sp-6); color: var(--c-primary-ink); }
   .brief__steps, .brief__method { display: grid; gap: var(--sp-4); margin-block: var(--sp-4); padding: 0; }
   .brief__steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); }
   .brief__steps li { list-style-position: inside; border-block-start: thin solid var(--c-line); padding-block: var(--sp-3); }

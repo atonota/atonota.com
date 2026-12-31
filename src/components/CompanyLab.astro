@@ -118,10 +118,8 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
     const controls=[...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
     const panels=[...root.querySelectorAll<HTMLElement>('[data-pane]')];
     let choice=0;
-    let version=0;
     function select(i:number) {
       choice=i;
-      version++;
       notice.textContent='';
       controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
       panels.forEach((panel,j)=>{
@@ -162,37 +160,48 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
         select(0);
       });
     }
-    root.querySelectorAll<HTMLElement>('[data-copy]').forEach(button=>{
+  });
+</script>
+{(brand || data?.choices.some(item => item.copy)) && <script is:inline>
+  document.querySelectorAll('[data-company-lab]').forEach(root=>{
+    const notice=root.querySelector('[data-notice]');
+    let version=0;
+    root.querySelector('[data-pickers]')?.addEventListener('click',()=>version++);
+    root.querySelectorAll('[data-copy]').forEach(button=>{
       button.hidden=false;
       button.addEventListener('click',async ()=>{
         const id=++version;
-        const status=button.parentElement?.querySelector<HTMLElement>('[data-copy-status]') ?? notice;
+        const status=button.parentElement?.querySelector('[data-copy-status]') ?? notice;
         root.querySelectorAll('[data-copy-status]').forEach(el=>el.textContent='');
-        root.querySelectorAll<HTMLElement>('[data-copy-fallback]').forEach(el=>el.hidden=true);
+        root.querySelectorAll('[data-copy-fallback]').forEach(el=>el.hidden=true);
         status.textContent='';
         try{
-          await navigator.clipboard.writeText(button.dataset.copy!);
-          if(version===id) status.textContent=root.dataset.success!;
+          await navigator.clipboard.writeText(button.dataset.copy);
+          if(version===id) status.textContent=root.dataset.success;
         }catch{
           if(version===id) {
-            status.textContent=root.dataset.error!;
-            const fallback=button.parentElement?.querySelector<HTMLElement>('[data-copy-fallback]');
+            status.textContent=root.dataset.error;
+            const fallback=button.parentElement?.querySelector('[data-copy-fallback]');
             if(fallback) fallback.hidden=false;
           }
         }
       });
     });
-    const brand=root.querySelector<HTMLElement>('[data-brand]');
+  });
+</script>}
+{brand && <script is:inline>
+  document.querySelectorAll('[data-company-lab]').forEach(root=>{
+    const brand=root.querySelector('[data-brand]');
     if(brand){
       const updateLogo=()=>{
         const variant=brand.querySelector('[value="1"]:checked')?'dark':'light';
-        root.querySelectorAll<HTMLDetailsElement>('[name=lab-asset]').forEach(asset=>{
-          const image=asset.querySelector('img')!;
-          const size=asset.querySelector('summary span') as HTMLElement;
-          const href=image.dataset[variant]!;
+        root.querySelectorAll('[name=lab-asset]').forEach(asset=>{
+          const image=asset.querySelector('img');
+          const size=asset.querySelector('summary span');
+          const href=image.dataset[variant];
           if(image.getAttribute('src')!==href) image.src=href;
-          size.textContent=size.dataset[variant]!;
-          const link=root.querySelector<HTMLAnchorElement>(`[data-logo-download="${asset.dataset.format}"]`);
+          size.textContent=size.dataset[variant];
+          const link=root.querySelector(`[data-logo-download="${asset.dataset.format}"]`);
           if(link) link.href=href;
         });
       };
@@ -200,24 +209,29 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
       updateLogo();
       brand.hidden=false;
     }
-    const cookie=root.querySelector<HTMLElement>('[data-cookie]');
+  });
+</script>}
+{cookies && <script is:inline>
+  document.addEventListener('DOMContentLoaded',()=>{
+    const root=document.querySelector('[data-company-lab]');
+    const cookie=root.querySelector('[data-cookie]');
     if(cookie){
-      const settings=cookie.querySelector<HTMLButtonElement>('[data-settings]')!;
-      const undo=cookie.querySelector<HTMLButtonElement>('[data-undo]')!;
-      const options=[...document.querySelectorAll<HTMLInputElement>('[data-consent] input[data-category]')];
+      const settings=cookie.querySelector('[data-settings]');
+      const undo=cookie.querySelector('[data-undo]');
+      const options=[...document.querySelectorAll('[data-consent] input[data-category]')];
       let openedHere=false;
       const show=()=>{
-        const state=(window as any).consent;
+        const state=window.consent;
         if(!state) return;
         cookie.hidden=false;
-        cookie.querySelectorAll<HTMLElement>('[data-purpose]').forEach(target=>{
-          target.textContent=state.decided?(state[target.dataset.purpose!]?cookie.dataset.on!:cookie.dataset.off!):cookie.dataset.unset!;
+        cookie.querySelectorAll('[data-purpose]').forEach(target=>{
+          target.textContent=state.decided?(state[target.dataset.purpose]?cookie.dataset.on:cookie.dataset.off):cookie.dataset.unset;
         });
-        undo.hidden=options.every(option=>option.checked===state[option.dataset.category!]);
+        undo.hidden=options.every(option=>option.checked===state[option.dataset.category]);
       };
       options.forEach(option=>option.addEventListener('change',show));
       undo.addEventListener('click',()=>{
-        for(const option of options) option.checked=(window as any).consent[option.dataset.category!];
+        for(const option of options) option.checked=window.consent[option.dataset.category];
         show();
         settings.focus();
       });
@@ -229,14 +243,14 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
       show();
       settings.addEventListener('click',()=>{
         openedHere=true;
-        document.querySelector<HTMLButtonElement>('[data-consent-open]')?.click();
-        const button=document.querySelector<HTMLButtonElement>('[data-consent-action=settings]');
+        document.querySelector('[data-consent-open]')?.click();
+        const button=document.querySelector('[data-consent-action=settings]');
         if(button?.getAttribute('aria-expanded')==='false') button.click();
         button?.focus();
       });
     }
   });
-</script>
+</script>}
 <style>
   .company {overflow-wrap:break-word;}
   .company [data-reset] {background:transparent;}
