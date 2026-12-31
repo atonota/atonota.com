@@ -22,6 +22,8 @@ translations:
         title: "Kurgusal örnek"
         lead: "Bir satış ekibi yeni teklif aracını altı ay kullanır. Hangi tekliflerin hâlâ ayrı bir dosyada hazırlandığını araştırır."
         md: |
+          Bir fabrikada da benzer bir soru sorabiliriz. Çalışanlar kurumsal kaynak planlama (ERP) sistemini önce çay siparişi vererek tanır. Vardiya sırasında yedek parça gerektiğinde de aynı sistemi mi kullanıyorlar? Ekip, telefonla gelen taleplerin kaçını sonradan sisteme girdiğini kontrol eder.
+
           - [Bulut bilişim](/~page/focus_cloud)
           - [Bu alanda girişiminizi tanıtın](/~page/founders?focus=software)
           - [Yatırım alanlarına dönün](/~page/investment_focus#software)
@@ -41,6 +43,8 @@ translations:
         title: "Illustrative scenario"
         lead: "A sales team uses a quotation tool for six months. It checks which quotes still require a separate spreadsheet."
         md: |
+          A similar question arises in a factory. Staff first use the enterprise resource planning (ERP) system to order tea. Do they also use it when they need spare parts during a shift? The team checks how many requests it takes by phone and enters later.
+
           - [Cloud computing](/~page/focus_cloud)
           - [Introduce your venture in this field](/~page/founders?focus=software)
           - [Back to investment focus](/~page/investment_focus#software)
@@ -60,6 +64,8 @@ translations:
         title: "Fiktives Beispiel"
         lead: "Ein Vertriebsteam nutzt sechs Monate lang eine Angebotssoftware. Es untersucht, welche Angebote weiterhin in einer separaten Tabelle entstehen."
         md: |
+          Eine ähnliche Frage stellt sich in einer Fabrik. Die Belegschaft lernt das System zur Ressourcenplanung (ERP) zunächst über Teebestellungen kennen. Nutzt sie es auch, wenn während der Schicht Ersatzteile fehlen? Das Team prüft, wie viele telefonische Anfragen es nachträglich erfasst.
+
           - [Cloud-Computing](/~page/focus_cloud)
           - [Ihr Unternehmen in diesem Bereich vorstellen](/~page/founders?focus=software)
           - [Zurück zu den Schwerpunkten](/~page/investment_focus#software)

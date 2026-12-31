@@ -683,9 +683,9 @@ export const reviews: Record<string, MarketReview> = {
       {
         "sector": "industry_retail",
         "scenario": [
-          "Bir siparişin yarısı mağazada iade edilirse çevrim içi faturanın kalan kısmını kasa kaydıyla karşılaştırın.",
-          "When half an online order is returned in store, compare the remaining invoice with the till record.",
-          "Prüfen Sie bei Teilretouren im Laden die verbleibende Onlinerechnung anhand des Kassenbelegs."
+          "Yurt dışındaki bir müşteri internetten aldığı iki çift ayakkabıdan birini iade ediyor. Satıcıya ödenen tutar neden değişti? Sipariş numarasıyla iade tutarını, kur farkını ve pazar yeri kesintilerini ayrı ayrı kontrol edin.",
+          "An overseas customer returns one of two pairs of shoes bought online. Why has the seller’s payout changed? Use the order number to check the refund, exchange rate difference and marketplace fees separately.",
+          "Ein Kunde im Ausland schickt eines von zwei online bestellten Paaren Schuhe zurück. Warum ändert sich die Auszahlung an den Händler? Prüfen Sie Erstattung, Kursdifferenz und Marktplatzgebühren einzeln anhand der Bestellnummer."
         ]
       },
       {

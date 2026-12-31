@@ -21,6 +21,8 @@ translations:
         md: |-
           Ekipte kimin hangi işi yaptığını yazın. Ürünün çalışan ve planlanan bölümlerini ayırın. Her sonuç için ölçüm dönemini ve kaynağını kaydedin. Kaynakları kendi dosyanızda saklayın.
 
+          Yazılım ekibiniz büyüyorsa son sürümden bir örnek verin. Mesleğe yeni başlayan bir geliştirici hangi işi üstlendi? Kodu kim inceledi? Bir sorun çıktığında önceki sürüme dönme kararını kim verebilir?
+
           İleride ek belge gerekirse önce alıcıyı ve paylaşım iznini doğrulayın.
       example:
         title: Örnek kayıt
@@ -44,6 +46,8 @@ translations:
         md: |-
           Explain who does what. Separate working features from planned ones. Note the measurement period and source for each result. Keep the underlying records in your own files.
 
+          If your software team is growing, give an example from the latest release. What did a junior developer take on? Who reviewed the code? Who can decide to revert to the previous version if something goes wrong?
+
           If further documents are needed later, verify the recipient and permission to share them first.
       example:
         title: Sample entry
@@ -66,6 +70,8 @@ translations:
         title: Quellen festhalten
         md: |-
           Erläutern Sie, wer welche Aufgabe übernimmt. Trennen Sie verfügbare und geplante Funktionen. Notieren Sie für jedes Ergebnis Zeitraum und Quelle. Bewahren Sie die Belege intern auf.
+
+          Wenn Ihr Softwareteam wächst, nennen Sie ein Beispiel aus der jüngsten Version. Welche Aufgabe hat eine Berufseinsteigerin oder ein Berufseinsteiger übernommen? Wer hat den Code geprüft? Wer darf bei Problemen die Rückkehr zur vorherigen Version beschließen?
 
           Falls später weitere Unterlagen nötig sind, prüfen Sie zuerst Empfänger und Freigabe.
       example:
