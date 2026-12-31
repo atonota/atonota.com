@@ -20,23 +20,27 @@ translations:
   de-DE:
     status: published
     title: Technologie. Kapital. Partnerschaft.
-    summary: Als Kapitalpartner begleiten wir Technologieunternehmen von der Halbleitertechnik bis zur Biotechnologie beim Wachstum.
+    summary: AtonotA mit Sitz in Istanbul beteiligt sich an Technologieunternehmen von der Halbleitertechnik bis zur Biotechnologie.
     texts:
       hero:
         primary: Ihr Start-up vorstellen
         secondary: Unsere Bereiche
         about: Mehr über {{holding}}
       approach:
-        title: Messbarer Nutzen für Kunden
+        title: Der wirtschaftliche Wert technischer Fortschritte
         md: |-
-          Wir prüfen, welches Problem Ihr Produkt für Kunden löst. Bei einem neuen Prozessor vergleichen wir zum Beispiel den Energieverbrauch bei gleicher Rechenaufgabe.
+          Uns interessiert, welche Entscheidungen eine Technologie verändert. Kann ein Rechenzentrum mit dem vorhandenen Stromanschluss mehr Aufträge erledigen, lässt sich ein Neubau womöglich verschieben.
+
+          Im Gespräch mit Gründern verfolgen wir den Weg von der ersten Messung bis zur wirtschaftlichen Wirkung. Wir prüfen, wann ein Vorteil Bestand hat, wo er abnimmt und was zusätzliches Kapital bewirken kann.
 
           [Unser Ansatz](/~page/approach)
 
           [Unsere Beteiligungen](/~page/portfolio)
       founders:
-        title: Bereiten Sie Ihre Bewerbung vor
+        title: Das erste Gespräch mit Gründern
         md: |-
+          Beschreiben Sie die Arbeitsweise Ihrer Kunden, ihre Schwierigkeiten und den Beitrag Ihres Teams. Erläutern Sie, wofür Sie als Nächstes Kapital benötigen.
+
           Beantworten Sie fünf Fragen, um einen Entwurf zu erstellen. Prüfen Sie den Entwurf und senden Sie Ihre Bewerbung über Ihr eigenes E-Mail-Programm.
 
           [Ihr Start-up vorstellen](/~page/founders)
@@ -48,23 +52,27 @@ translations:
   en-GB:
     status: published
     title: Technology. Capital. Partnership.
-    summary: As capital partners, we help technology start-ups grow in fields from semiconductors to biotechnology.
+    summary: Based in Istanbul, AtonotA takes equity stakes in technology ventures from semiconductors to biotechnology.
     texts:
       hero:
         primary: Introduce your start-up
         secondary: Our focus
         about: More about {{holding}}
       approach:
-        title: Measurable benefits for customers
+        title: The economics of technical progress
         md: |-
-          We assess what problem your product solves for customers. For example, we compare how much energy different processors use for the same workload.
+          We look for the decisions a technology changes for its users. A data centre that can handle more work on the same grid connection may be able to postpone building another facility.
+
+          The decisions between a first measurement and a commercial outcome are central to our conversations with founders. We examine when an advantage persists, where it fades and what new capital could change.
 
           [Our approach](/~page/approach)
 
           [Our portfolio](/~page/portfolio)
       founders:
-        title: Prepare your application
+        title: A first conversation with founders
         md: |-
+          Describe your customer’s current process, the difficulty they face and what your team has changed. Explain how you would use capital for the next step.
+
           Answer five questions to draft your application. Review the draft and send it from your own email app.
 
           [Introduce your start-up](/~page/founders)
@@ -76,23 +84,27 @@ translations:
   tr-TR:
     status: published
     title: Teknoloji. Sermaye. Ortaklık.
-    summary: Yarı iletkenlerden biyoteknolojiye, teknoloji girişimlerinin büyümesine sermaye ortağı olarak katkı sağlıyoruz.
+    summary: İstanbul merkezli AtonotA, yarı iletkenlerden biyoteknolojiye uzanan geniş bir alanda teknoloji girişimlerine sermaye ortağı olur.
     texts:
       hero:
         primary: Girişiminizi tanıtın
         secondary: Alanlarımız
         about: "{{holding}} ile tanışın"
       approach:
-        title: Müşteri için ölçülebilir fayda
+        title: Teknik ilerlemenin ekonomik karşılığı
         md: |-
-          Ürününüzün müşterileriniz için hangi sorunu çözdüğünü inceliyoruz. Örneğin, farklı işlemcilerin aynı iş yükünde ne kadar enerji tükettiğini karşılaştırıyoruz.
+          Bir teknolojinin değerini, onu kullanan kurumun artık hangi kararları farklı verebildiğinde arıyoruz. Bir veri merkezinde aynı elektrik bağlantısıyla daha çok iş tamamlanabiliyorsa işletmeci yeni bir tesise duyacağı ihtiyacı erteleyebilir.
+
+          İlk ölçümle ticari sonuç arasında verilen kararlar, kurucu ekiple görüşmelerimizin merkezinde yer alır. Kazancın hangi koşullarda sürdüğünü, hangi ölçekte kaybolduğunu ve yeni sermayenin bu sınırı nasıl değiştirebileceğini inceliyoruz.
 
           [Yaklaşımımız](/~page/approach)
 
           [Portföyümüz](/~page/portfolio)
       founders:
-        title: Başvurunuzu hazırlayın
+        title: Kurucularla ilk görüşme
         md: |-
+          İlk mesajınızda müşterinizin bugün nasıl çalıştığını, hangi güçlükle karşılaştığını ve ekibinizin neyi değiştirdiğini anlatın. Bir sonraki adım için gereken sermayeyi hangi amaçla kullanacağınızı belirtin.
+
           Beş soruyu yanıtlayarak başvuru taslağınızı oluşturun. Taslağı kontrol edin ve başvurunuzu kendi e-posta uygulamanızdan gönderin.
 
           [Girişiminizi tanıtın](/~page/founders)

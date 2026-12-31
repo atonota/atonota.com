@@ -1,17 +1,19 @@
 ---
 // Three connected peaks share the horizon of the AtonotA mark.
 import { registryLabel } from '../lib/registry.mjs';
+import ParticleField from './ParticleField.astro';
 interface Props {
   ctx: any;
 
 }
 const { ctx } = Astro.props;
-const ridges = Array.from({ length: 41 }, (_, i) => i);
+const ridges = Array.from({ length: 13 }, (_, i) => i*3);
 const nodes = [[134, 212], [310, 63], [479, 166]];
 const destinations = ['approach', 'investment_focus', 'founders'];
 ---
 <div class="peak">
-<svg viewBox="0 0 600 460" fill="none" aria-hidden="true" focusable="false">
+<ParticleField locale={ctx.locale} scene="ridge">
+<svg class="contours" viewBox="0 0 600 460" fill="none" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="ridge" x1="0%" y1="0%" x2="95%" y2="35%">
       <stop stop-color="var(--c-primary)" stop-opacity=".08"/>
@@ -30,7 +32,7 @@ const destinations = ['approach', 'investment_focus', 'founders'];
     <path d="M22 320H578M300 180V438M79 240L521 400M79 400L521 240"/>
     {nodes.map(([x, y]) => <path d={`M${x} ${y}V350`} stroke-dasharray="3 5"/>)}
   </g>
-  <g stroke="url(#ridge)" stroke-width="1.25" stroke-linejoin="round">
+  <g class="ridges" stroke="url(#ridge)" stroke-width="1.25" stroke-linejoin="round">
     {ridges.map(i => (
       <path opacity={0.92 - i * .013} d={`M20 ${318+i}
         Q77 ${316+i} ${134+i*1.35} ${212+i*3}
@@ -47,6 +49,7 @@ const destinations = ['approach', 'investment_focus', 'founders'];
     </g>
   ))}
 </svg>
+</ParticleField>
 {destinations.map((id, i) => ctx.page(id) && (
   <a href={ctx.page(id)} style={`--x:${nodes[i][0] / 6}%; --y:${nodes[i][1] / 6}cqi`}>
     <span class="pin" aria-hidden="true">{ctx.number(i + 1)}</span>
@@ -68,7 +71,8 @@ const destinations = ['approach', 'investment_focus', 'founders'];
   @media (min-width: 56rem) {
     .peak { max-width: none; }
   }
-  svg { width: 100%; grid-column: 1 / -1; }
+  .contours { width: 100%; position: relative; pointer-events: none; }
+  :global(html.js) .ridges { opacity: .21; }
   a {
     display: flex;
     align-items: center;

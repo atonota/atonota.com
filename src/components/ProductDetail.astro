@@ -1,7 +1,11 @@
 ---
 import ProductWorkshop from './ProductWorkshop.astro';
+import ParticleField from './ParticleField.astro';
 import ProductBrief from './ProductBrief.astro';
 import ProductLab from './ProductLab.astro';
+import ProductInvestment from './ProductInvestment.astro';
+import { interpretations } from '../data/product-interpretations.mjs';
+import { criteria } from './productCriteria';
 import Breadcrumbs from './Breadcrumbs.astro';
 import Icon from './Icon.astro';
 import PhotoBand from './PhotoBand.astro';
@@ -18,27 +22,30 @@ const tr = ctx.tr(record);
 const copy = {
   'tr-TR': {
     example: 'Kurgusal iş akışı', related: 'İlgili ürün planları',
+    compare: 'İş akışlarını karşılaştırın', criterion: 'Önerilen ölçüt',
     learn: 'corecore platformunu inceleyin',
     contactText: `E-postanızın konusuna “${tr.title}” yazın. İş sürecinizden bir örnek paylaşabilirsiniz.`,
   },
   'en-GB': {
     example: 'Fictional workflow', related: 'Related product plans',
+    compare: 'Compare workflows', criterion: 'Suggested criterion',
     learn: 'Explore the corecore platform',
     contactText: `Use “${tr.title}” as your email subject. You can include an example from your work.`,
   },
   'de-DE': {
     example: 'Fiktiver Ablauf', related: 'Verwandte Produktpläne',
+    compare: 'Abläufe vergleichen', criterion: 'Vorgeschlagenes Kriterium',
     learn: 'Die Plattform corecore kennenlernen',
     contactText: `Schreiben Sie „${tr.title}“ in den Betreff Ihrer E-Mail. Ein Beispiel aus Ihrem Arbeitsalltag hilft uns, Ihren Bedarf zu verstehen.`,
   },
 };
 const locale = ctx.locale as keyof typeof copy;
 const labels = copy[locale];
+const criterionIndex = locale === 'tr-TR' ? 0 : locale === 'de-DE' ? 1 : 2;
 const status = ctx.tr(ctx.records.pages.find((page: any) => page.id === 'product_status'));
 const { group, related } = record.topic;
 const area = groups.find(g => g.id === group)!;
-const item = area.items.find(i => i.slug === tr.slug);
-const description = item && 'description' in item && item.description?.[locale];
+const insight = interpretations[tr.slug as keyof typeof interpretations];
 const others = related.map((id: string) => ctx.records.products.find((p: any) => p.id === id))
   .filter((p: any) => p?.translations[locale]?.status === 'published');
 const contact = ctx.page('contact');
@@ -50,18 +57,15 @@ const corecore = ctx.record('portfolio', 'corecore');
       <Breadcrumbs ctx={ctx} trail={trail} />
       <div class="product-intro">
         <div class="product-copy">
-          <p class="kicker">{status.texts.content.access}</p>
-          <h1 id="page-title">{tr.title}</h1>
-          {description && <p class="definition">{description}</p>}
-          <p class="section-lead">{tr.summary}</p>
-          <a class="more" href={ctx.page('product_status')}>
-            <span>{status.title}</span><Icon name="arrow" />
-          </a>
-          <a class="more" href={ctx.page('product_vision') + '#' + group}>
+          <a class="kicker more" href={ctx.page('product_vision') + '#' + group}>
             <span>{area.title[locale]}</span><Icon name="arrow" />
           </a>
+          <h1 id="page-title">{tr.title}</h1>
+          <p class="section-lead">{tr.summary}</p>
+          <p>{status.texts.content.access} <a href={ctx.page('product_status')}>{status.title}</a></p>
         </div>
         <!-- Each ring represents a product area. Highlight the current concept on its ring. -->
+        <ParticleField locale={ctx.locale} scene={`products/${record.id}`}>
         <svg class="orbits" viewBox="-200 -200 400 400" fill="none" aria-hidden="true" focusable="false">
           {groups.map((g, index) => {
             const radius = 178 - index * 18;
@@ -82,6 +86,7 @@ const corecore = ctx.record('portfolio', 'corecore');
             );
           })}
         </svg>
+        </ParticleField>
       </div>
     </div>
   </header>
@@ -97,22 +102,33 @@ const corecore = ctx.record('portfolio', 'corecore');
       </div>
     </div>
   </section>
-  <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} tr={tr} />
+  <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} insight={insight[locale]} />
   <ProductBrief ctx={ctx} record={record} />
   <ProductWorkshop ctx={ctx} record={record} />
+  <ProductInvestment ctx={ctx} group={group} focus={insight.focus} />
   {others.length > 0 && (
     <section class="section band" aria-labelledby="related-products">
       <div class="wrap">
         <h2 id="related-products">{labels.related}</h2>
         <ul class="link-list" role="list">
-          {others.map((other: any) => (
+          {others.map((other: any) => {
+            const linked = ctx.tr(other);
+            return (
             <li>
               <a class="link-row" href={ctx.record('products', other.id)}>
-                <span class="link-row-title"><span>{ctx.tr(other).title}</span><Icon name="arrow" /></span>
-                <span class="link-row-text">{ctx.tr(other).summary}</span>
+                <span class="link-row-title"><span>{linked.title}</span><Icon name="arrow" /></span>
               </a>
+              <p>{linked.summary}</p>
+              <details>
+                <summary>{labels.compare}<span class="sr-only"> {linked.title}</span></summary>
+                <h3>{linked.contactTitle}</h3>
+                <p>{linked.scenario}</p>
+                <h3>{labels.criterion}</h3>
+                <p>{criteria[linked.slug][criterionIndex]}</p>
+              </details>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>
@@ -166,10 +182,6 @@ const corecore = ctx.record('portfolio', 'corecore');
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .definition {
-    font-size: var(--fs-lead);
-  }
-
   .orbits {
     width: 100%;
     max-width: var(--sp-9);
@@ -199,9 +211,10 @@ const corecore = ctx.record('portfolio', 'corecore');
     font-size: var(--fs-h3);
   }
 
-  .link-row-text {
-    font-size: var(--fs-body);
-  }
+  .link-list p {color: var(--c-ink-2); max-inline-size:var(--text-max)}
+  .link-list h3 {font-size:var(--fs-text); margin-block:var(--sp-3) var(--sp-1)}
+  .link-list summary {min-height:var(--hit);cursor:pointer;padding-block:var(--sp-3);color:var(--c-primary-ink);font-weight:var(--fw-strong)}
+  .link-list summary:hover {text-decoration:underline}
 
   @media (width < 56rem) {
     .product-intro {
@@ -218,10 +231,6 @@ const corecore = ctx.record('portfolio', 'corecore');
       justify-self: start;
     }
 
-    .orbits {
-      grid-column: 2;
-      grid-row: 1;
-    }
   }
 
   @media (min-width: 56rem) {

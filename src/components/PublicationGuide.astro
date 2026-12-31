@@ -142,7 +142,7 @@ const date = new Intl.DateTimeFormat(ctx.locale, {dateStyle:'long', timeZone:'UT
                 <ul>
                   {group.items.map((item: any) => <li><a href={ctx.record("products","product-"+item.slug)}>{item[ctx.locale]}</a></li>)}
                 </ul>
-                <a href={ctx.page('product_vision')+'#'+group.id}>{group.title[ctx.locale]} · {t('Grubu inceleyin','Explore group','Gruppe ansehen')}</a>
+                <a href={ctx.page('product_vision')+'#'+group.id}>{group.title[ctx.locale]} <span>{t('Grubu inceleyin','Explore group','Gruppe ansehen')}</span></a>
               </details>
             ))}
           </div>
@@ -186,6 +186,8 @@ const date = new Intl.DateTimeFormat(ctx.locale, {dateStyle:'long', timeZone:'UT
 <style>
   .wrap { hyphens: auto; overflow-wrap: break-word; }
   .lead, .note, blockquote, li { max-inline-size: 74ch; }
+  details:not([open]) > :not(summary) { display:none; }
+  details a span { display:block; font-size:var(--fs-small); }
   .archive, .grid, .facts { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
   .archive { align-items: start; margin-block: var(--sp-5); }
   .archive > *, .grid > *, .pair > * span { min-inline-size: 0; }

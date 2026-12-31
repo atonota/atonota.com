@@ -2,6 +2,7 @@
 // The owner's information architecture (BILGI-MIMARISI.yaml, DIL-VE-GILT.md) adapted to a holding:
 // pages, portfolio, investor relations, press, careers and legal pages.
 // Pure data and URL helpers: Astro pages and the Node tests both import this file.
+import { JOURNAL } from './journal.mjs';
 import { FOCUS_PAGES } from './focus-registry.mjs';
 import { SITE_URL, SITE_BASE } from '../site.config.mjs';
 
@@ -19,6 +20,7 @@ export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
 export const PAGE_REGISTRY = {
   investment_focus: { 'de-DE': ['Unsere Bereiche', '/investitionsschwerpunkte'], 'en-GB': ['Our focus', '/investment-focus'], 'tr-TR': ['Alanlarımız', '/yatirim-alanlari'] },
   ...FOCUS_PAGES,
+  ...JOURNAL,
   home: { 'de-DE': ['Startseite', ''], 'en-GB': ['Home', ''], 'tr-TR': ['Ana sayfa', ''] },
   group: { 'de-DE': ['Gruppenstruktur', '/gruppe'], 'en-GB': ['Group structure', '/group'], 'tr-TR': ['Grup yapısı', '/grup-yapisi'] },
   stewardship: { 'de-DE': ['Verantwortung im Konzern', '/verantwortung-im-konzern'], 'en-GB': ['Governance', '/group-governance'], 'tr-TR': ['Yönetim ve sorumluluk', '/yonetim-ve-sorumluluk'] },
@@ -90,6 +92,7 @@ export const DETAIL_TEMPLATES = {
 
 /** Parent page of each registry page (for breadcrumbs); missing means the home page. */
 export const PAGE_PARENT = {
+  ...Object.fromEntries(Object.keys(JOURNAL).filter(id => id.startsWith('essay_')).map(id => [id, 'journal'])),
   ...Object.fromEntries(Object.keys(FOCUS_PAGES).map(id => [id, 'investment_focus'])),
   pitch: 'founder_library',
   pilot: 'founder_library',
@@ -119,13 +122,13 @@ export const HEADER_NAV = [
   { id: 'investors_menu', type: 'dropdown', label: 'footer.investment', pages: ['approach', 'investment_focus', 'portfolio', 'capital', 'investors', 'value_creation', 'reports', 'calendar', 'shareholders', 'presentations'] },
   { id: 'founders_menu', type: 'dropdown', label: 'nav.founders', pages: ['founders', 'founder_library', 'founder_faq', 'partners'] },
   { id: 'technology_menu', type: 'dropdown', label: 'footer.technology', pages: ['research', 'product_vision', 'product_status', 'ecosystem', 'sectors', 'cases', 'open_source', 'trust'] },
-  { id: 'media_menu', type: 'dropdown', label: 'nav.media', pages: ['media', 'developments', 'news'] },
+  { id: 'media_menu', type: 'dropdown', label: 'nav.media', pages: ['media', 'journal', 'developments', 'news'] },
 ];
 export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', intent: 'general' };
 
 /** Footer structure. Empty columns are removed. */
 export const FOOTER_COLUMNS = [
-  { label: 'footer.holding', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'media', 'developments', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
+  { label: 'footer.holding', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'media', 'journal', 'developments', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
   { label: 'footer.technology', pages: ['product_vision', 'product_status', 'ecosystem', 'sectors', 'cases', 'research', 'open_source', 'trust'] },
   { label: 'footer.investment', pages: ['approach', 'investment_focus', 'portfolio', 'founder_library', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
 ];
@@ -136,7 +139,7 @@ export const SITEMAP_GROUPS = [
   { id: 'holding', pages: ['home', 'group', 'about', 'vision', 'stewardship', 'work', 'leadership', 'governance', 'responsibility'] },
   { id: 'portfolio', pages: ['product_vision', 'product_status', 'ecosystem', 'sectors', 'industry_health', 'industry_education', 'industry_property', 'industry_construction', 'industry_nonprofit', 'industry_retail', 'industry_manufacturing', 'industry_logistics', 'cases', 'research', 'open_source', 'trust'] },
   { id: 'investors', pages: ['approach', 'investment_focus', ...Object.keys(FOCUS_PAGES), 'portfolio', 'founder_library', 'pitch', 'pilot', 'diligence', 'validation', 'metrics', 'founder_faq', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
-  { id: 'press', pages: ['media', 'developments', 'news', 'careers', 'contact'] },
+  { id: 'press', pages: ['media', ...Object.keys(JOURNAL), 'developments', 'news', 'careers', 'contact'] },
   { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },
 ];
 

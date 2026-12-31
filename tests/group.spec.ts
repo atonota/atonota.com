@@ -23,9 +23,8 @@ for(const locale of LOCALE_CODES){
   test('status, sectors and founder tools in '+locale,async({page})=>{
     await open(page,pathOf('pages','product_status',locale));
     await expect(page.locator('#planned li a')).toHaveCount(73);
-    await page.locator('label:has(input[name=stage][value=development])').click();
-    await expect(page.locator('#planned')).toBeHidden();
-    await page.locator('label:has(input[name=stage][value=planned])').click();
+    await expect(page.locator('input[name=stage]')).toHaveCount(0);
+    await expect(page.locator('#development')).toBeVisible();
     await expect(page.locator('#planned')).toBeVisible();
     await open(page,pathOf('pages','sectors',locale));
     expect(await page.locator('main a[href*="/portfo"]').count()).toBeGreaterThanOrEqual(15);

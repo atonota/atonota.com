@@ -30,8 +30,8 @@ for(const path of ['tr','tr/portfoy/crm','tr/portfoy/accounts-payable','tr/sekto
     const positions=await page.evaluate(async()=>{
       const results:string[]=[];
       let checked=0;
-      for(const root of document.querySelectorAll('.pickers,.lab-tools,[data-guide-lab] form,.stages>fieldset,[data-library] form,[data-vision-map]')){
-        const options=Array.from(root.querySelectorAll<HTMLElement>('[data-choice],[data-branch],input[type=radio]'))
+      for(const root of document.querySelectorAll('.pickers,.lab-tools,[data-guide-lab] form,[data-library],[data-vision-map]')){
+        const options=Array.from(root.querySelectorAll<HTMLElement>('[data-choice],[data-branch],[data-match] button,input[type=radio]'))
           .filter(el=>el.getClientRects().length&&!el.closest('details:not([open])'));
         const measure=()=>options.map(el=>{
           const {x,y,width,height}=(el.closest('label')??el).getBoundingClientRect();

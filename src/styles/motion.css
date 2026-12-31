@@ -248,7 +248,7 @@ html:has(.language-dialog[open]) .scrim {
 /* Content is visible by default. The start state applies only when the script has set
    html.reveal (JavaScript and IntersectionObserver present) and motion is welcome. */
 @media (prefers-reduced-motion: no-preference) {
-  html.reveal [data-reveal]:not([data-revealed]) {
+  html.reveal:not([data-still]) [data-reveal]:not([data-revealed], :focus-within) {
     opacity: 0;
     translate: 0 var(--reveal-rise);
   }
@@ -555,10 +555,164 @@ html:has(.language-dialog[open]) .scrim {
 
 /* Depth only on graphic planes. The individual translate property preserves SVG transforms. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  main [data-depth] { translate: 0 var(--depth-y, 0px); }
+  html:not([data-still]) main [data-depth] { translate: 0 var(--depth-y, 0px); }
   .orbits > g { transform-origin: center; animation: orbit-settle var(--dur-logo) var(--ease) backwards; }
   .orbits > g:nth-child(even) { animation-delay: var(--dur-fast); }
 }
+
+/* Preserve the same graphic and hit area when motion is disabled. */
+.field-stage {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  background: radial-gradient(ellipse closest-side, var(--field-wash), transparent);
+}
+.field-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--c-primary-ink);
+}
+.peak .field-stage {
+  --c-primary-ink: var(--hero-light);
+  --field-control: var(--hero-glow);
+  --field-control-press: var(--hero-base);
+}
+.peak canvas { color: var(--hero-light); }
+.field-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--hit);
+  height: var(--hit);
+  border: none;
+  background: transparent;
+  color: var(--c-primary-ink);
+  padding: 0;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.field-toggle:hover { background-color: var(--field-control); }
+.field-toggle:active { background-color: var(--field-control-press); }
+.field-toggle svg { pointer-events: none; }
+html:not(.js) :is(.field-toggle, .head-layout .field-stage),
+html[data-still] .field-toggle .stop,
+html:not([data-still]) .field-toggle .play { display: none; }
+.head-layout {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.head-layout .field-stage {
+  width: min(100%, var(--action-min));
+  aspect-ratio: 6 / 5;
+  justify-self: center;
+}
+.product-intro .field-stage {
+  grid-column: auto;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.product-intro canvas { opacity: .46; }
+.product-intro .orbits { position: relative; pointer-events: none; }
+.product-intro .field-toggle {
+  --c-focus: var(--c-inverse-focus);
+  --field-control: var(--c-inverse-2);
+  --field-control-press: var(--c-inverse-line);
+}
+@media (width < 56rem) {
+  .product-intro .field-stage {
+    grid-column: 2;
+    grid-row: 1;
+    padding-block-end: var(--hit);
+  }
+  .product-intro .field-stage canvas { height: auto; aspect-ratio: 1; }
+  .product-intro .field-toggle { top: auto; bottom: 0; right: auto; }
+}
+@media (min-width: 56rem) {
+  html.js .head-layout:has(.field-stage) {
+    grid-template-columns: minmax(0,1fr) var(--field-size);
+    gap: var(--sp-6);
+  }
+  .head-layout .field-stage { grid-column: 2; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-toggle { display: none; }
+  .product-intro .field-stage { padding-block-end: 0; }
+}
+html[data-still] *, html[data-still] *::before, html[data-still] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-still] .band-photo[data-near] .band-media {
+  position: absolute;
+  height: 100%;
+}
+html[data-still] .reading-progress { display: none; }
+html[data-still] :is(.hero-media,.page-head-media,.split-media) img.photo {
+  translate: none;
+}
+
+/* Native document navigation preserves the browser's history, forms and focus. */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still])::view-transition-old(root) {
+    animation: scene-out var(--dur-fast) var(--ease) both;
+  }
+  html:not([data-still])::view-transition-new(root) {
+    animation: scene-in var(--dur-fast) var(--ease) both;
+  }
+  html:not([data-still]) :is(.hero-copy h1 span, .page-head h1, .product-copy h1) {
+    animation: line-in var(--dur-slow) var(--ease) backwards;
+  }
+  html:not([data-still]) .hero-copy h1 span + span { animation-delay: var(--reveal-step); }
+  :is(.faq details[open] p, .tabs-on [role="tabpanel"]:not([hidden])) {
+    animation: line-in var(--dur) var(--ease) backwards;
+  }
+  .hero-about .icon, .field-toggle svg, .btn .icon {
+    transition: translate var(--dur) var(--ease), scale var(--dur-fast) var(--ease);
+  }
+  .hero-about:is(:hover, :focus-visible) .icon { translate: var(--sp-1) 0; }
+  .field-toggle:active svg, .btn:active .icon { scale: .86; }
+  .btn:hover .icon:not(.chevron) { transform: none; translate: var(--sp-1) 0; }
+  /* The controls themselves remain in place. Animate only the marks they control. */
+  .paths .detail strong > span[aria-hidden] {
+    display: inline-block;
+    transition: translate var(--dur) var(--ease);
+  }
+  .paths a:is(:hover, :focus-visible) .detail strong > span[aria-hidden] {
+    translate: var(--sp-1) 0;
+  }
+  [data-focus-orbit] [data-ray] g circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: scale var(--dur) var(--ease);
+  }
+  [data-focus-orbit]:has([aria-pressed=true]) [data-ray]:not(.dim) g circle { scale: 1.4; }
+  [data-focus-orbit] [data-ray].dim g circle { scale: .7; }
+  [data-focus-orbit] figcaption > div:not([inert]), .company [data-pane]:not([inert]) {
+    animation: line-in var(--dur) var(--ease) backwards;
+  }
+  .plot[data-revealed] .track > div {
+    transform-origin: left center;
+    animation: track-in var(--dur-logo) var(--ease) backwards;
+  }
+}
+@keyframes track-in { from { scale: 0 1; } }
+@keyframes line-in {
+  from { opacity: .5; translate: 0 var(--reveal-rise); }
+}
+@keyframes scene-in { from { opacity: 0; } }
+@keyframes scene-out { to { opacity: 0; } }
 @keyframes orbit-settle {
   from { transform: rotate(-12deg) scale(.92); opacity: .15; }
 }

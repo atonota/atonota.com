@@ -64,6 +64,7 @@ const theme = {
         d.classList.add('js');
         var choice = 'auto';
         try {
+          if (localStorage.getItem('atonota-still') === '1') d.setAttribute('data-still', '');
           var saved = localStorage.getItem('atonota-theme');
           if (saved === 'light' || saved === 'dark') choice = saved;
         } catch (e) {}
@@ -173,7 +174,7 @@ const theme = {
           bands.forEach(function (b) { near.observe(b); });
         }
         if ('IntersectionObserver' in window) {
-          var items = document.querySelectorAll('main :is(.grid, .stats, .steps, .pillars, .paths, .people, .bento, .quotes, .events, .icon-list, .facts, .branches) > *');
+          var items = document.querySelectorAll('main :is(.grid, .stats, .steps, .pillars, .paths, .people, .bento, .quotes, .events, .icon-list, .facts, .branches) > *, main .plot');
           var seen = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
               if (!e.isIntersecting) return;
@@ -336,39 +337,6 @@ const theme = {
         });
 
 
-        // Tabs (WAI-ARIA APG, automatic activation). Without JavaScript every panel is shown in
-        // order under its own heading; with it the tab list appears and one panel is visible.
-        Array.prototype.slice.call(document.querySelectorAll('[data-tabs]')).forEach(function (box) {
-          var list = box.querySelector('[role="tablist"]');
-          var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
-          var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-          panels.forEach(function (p, i) {
-            p.setAttribute('role', 'tabpanel');
-            p.setAttribute('aria-labelledby', tabs[i].id);
-            p.tabIndex = 0;
-          });
-          var select = function (i, focus) {
-            tabs.forEach(function (t, k) {
-              t.setAttribute('aria-selected', k === i ? 'true' : 'false');
-              t.tabIndex = k === i ? 0 : -1;
-              panels[k].hidden = k !== i;
-            });
-            if (focus) tabs[i].focus();
-          };
-          list.hidden = false;
-          box.classList.add('tabs-on');
-          select(0, false);
-          tabs.forEach(function (t, i) {
-            t.addEventListener('click', function () { select(i, false); });
-            t.addEventListener('keydown', function (e) {
-              var n = tabs.length;
-              var to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
-              if (to < 0) return;
-              e.preventDefault();
-              select(to, true);
-            });
-          });
-        });
 
         // Scroll boxes (tables) join the Tab order only while they really overflow.
         var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-box]'));
@@ -431,5 +399,42 @@ const theme = {
         }
       })();
     </script>
+    {ctx.route?.record?.sections?.some((s: {type: string}) => s.type === 'tabs') && (
+      <script is:inline>
+        // Tabs (WAI-ARIA APG, automatic activation). Without JavaScript every panel is shown in
+        // order under its own heading; with it the tab list appears and one panel is visible.
+        Array.prototype.slice.call(document.querySelectorAll('[data-tabs]')).forEach(function (box) {
+          var list = box.querySelector('[role="tablist"]');
+          var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+          var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+          panels.forEach(function (p, i) {
+            p.setAttribute('role', 'tabpanel');
+            p.setAttribute('aria-labelledby', tabs[i].id);
+            p.tabIndex = 0;
+          });
+          var select = function (i, focus) {
+            tabs.forEach(function (t, k) {
+              t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+              t.tabIndex = k === i ? 0 : -1;
+              panels[k].hidden = k !== i;
+            });
+            if (focus) tabs[i].focus();
+          };
+          list.hidden = false;
+          box.classList.add('tabs-on');
+          select(0, false);
+          tabs.forEach(function (t, i) {
+            t.addEventListener('click', function () { select(i, false); });
+            t.addEventListener('keydown', function (e) {
+              var n = tabs.length;
+              var to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+              if (to < 0) return;
+              e.preventDefault();
+              select(to, true);
+            });
+          });
+        });
+      </script>
+    )}
   </body>
 </html>

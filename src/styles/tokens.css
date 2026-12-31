@@ -44,6 +44,10 @@
   --hero-glow: rgb(29 185 146 / .21);
   --hero-title: clamp(2.25rem, 1.25rem + 3.35vw, 4.5rem);
   --hero-peak: 18rem;
+  --field-size: clamp(14rem, 26vw, 21rem);
+  --field-wash: color-mix(in srgb, var(--c-primary) 12%, transparent);
+  --field-control: color-mix(in srgb, var(--c-primary-ink) 12%, var(--c-bg));
+  --field-control-press: color-mix(in srgb, var(--c-primary-ink) 22%, var(--c-bg));
   --c-error: #b3261e;
   --c-error-soft: #fbe9e7;
   /* Form fields have their own surface: one step darker than page and card, never a "hole".
@@ -135,6 +139,10 @@
   --dur: 260ms;
   --dur-slow: 480ms;
   /* The logo plays once on load, about one second in all (WCAG 2.2.2 asks for 5 seconds or less). */
+  /* Milliseconds per radian and frame limits for the canvas renderer. */
+  --particle-phase-ms: 1850;
+  --particle-frame-ms: 32;
+  --particle-max-step-ms: 75;
   --dur-logo: 640ms;
   --logo-step: 45ms;
   /* Scroll parallax: the image is scaled so no edge shows and travels about 10 % of its mask. */

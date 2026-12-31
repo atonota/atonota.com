@@ -1,0 +1,111 @@
+---
+import type { CostModel } from '../data/market-costs'
+interface Props {
+  model: CostModel
+  locale: string
+  lang: 0 | 1 | 2
+}
+const { model, locale, lang } = Astro.props
+const { base, count, cost, planned, limited, unit, setting, delay } = model
+const copy = (tr: string, en: string, de: string) => [tr,en,de][lang]
+const amount = new Intl.NumberFormat(locale, { style:'currency', currency:'EUR', minimumFractionDigits:2 })
+const number = new Intl.NumberFormat(locale)
+const percent = new Intl.NumberFormat(locale, { style:'percent', maximumFractionDigits:1, signDisplay:'exceptZero' })
+const money = (value: number) => amount.format(value)
+const threshold = Math.ceil(cost * count / base)
+const reference = base / count
+const maximum = Math.max(reference, cost / limited, cost / planned)
+const width = (value:number) => value / maximum
+const scenarios = [
+  { id: 'planned', label: copy('Planlanan miktar', 'Planned volume', 'Geplante Menge'), total: planned },
+  { id: 'limited', label: copy('Düşük miktar', 'Lower volume', 'Geringere Menge'), total: limited },
+]
+const formula = (budget:number, total:number) => money(budget)+' ÷ '+number.format(total)
+---
+<section class="model" data-cost-model aria-labelledby="market-cost-title">
+  <header>
+    <p class="caption">{copy('Kurgusal maliyet hesabı', 'Illustrative cost calculation', 'Fiktive Kostenrechnung')}</p>
+    <h3 id="market-cost-title">{unit[lang]}</h3>
+    <p>{setting[lang]}</p>
+    <p>{copy('Örnekteki tutarlar piyasa fiyatı değildir. İki durumda da ikinci seçeneğin toplam gideri sabit kalır.', 'Figures are illustrative. The second option has the same total cost in both scenarios.', 'Die Zahlen sind fiktiv. Die Gesamtkosten der zweiten Variante bleiben in beiden Fällen gleich.')}</p>
+  </header>
+  <div class="experiment">
+    <fieldset>
+      <legend>{copy('İkinci seçeneğin miktarını seçin', 'Choose the volume for option two', 'Menge für die zweite Variante wählen')}</legend>
+      <div class="options">
+        {scenarios.map(({id, label, total}, index) =>
+          <label class="choice">
+            <input type="radio" name="market-volume" value={id} checked={index === 0}/>
+            <span>{label} ({number.format(total)})</span>
+          </label>
+        )}
+      </div>
+    </fieldset>
+    <div class="result">
+      <div>
+        <p>{copy('Mevcut birim maliyet','Current unit cost','Bisherige Stückkosten')}</p>
+        <span class="formula">{formula(base,count)}</span>
+        <strong>{money(reference)}</strong>
+        <div class="track" aria-hidden="true"><div style={'--proportion:'+width(reference)}></div></div>
+      </div>
+      <div>
+        <p>{copy('İkinci seçenekte birim maliyet','Unit cost for option two','Stückkosten der zweiten Variante')}</p>
+        <div class="variants" aria-live="polite" aria-atomic="true">
+          {scenarios.map(({id, total}) =>
+            <div data-cost-result={id}>
+              <span class="formula">{formula(cost,total)}</span>
+              <strong>{money(cost/total)}</strong>
+              <span>{copy('Mevcut maliyete göre değişim', 'Change from current cost', 'Änderung zum bisherigen Wert')} {percent.format(cost / total / reference - 1)}</span>
+            </div>
+          )}
+        </div>
+        <div class="track" aria-hidden="true"><div class="alternate" style={'--expected:'+width(cost/planned)+';--limited:'+width(cost/limited)}></div></div>
+      </div>
+    </div>
+    <p class="minimum">{copy(
+      'İkinci seçenekte mevcut birim maliyeti aşmamak için gereken en az miktar',
+      'Minimum volume for option two to match or beat the current unit cost',
+      'Mindestmenge für höchstens die bisherigen Stückkosten in Variante zwei'
+    )} <b>{number.format(threshold)}</b></p>
+  </div>
+  <div class="reason">
+    <h4>{copy('Miktar neden düşebilir?', 'What could reduce volume?', 'Warum könnte die Menge sinken?')}</h4>
+    <p>{delay[lang]}</p>
+  </div>
+</section>
+<style>
+  .model, header, .experiment, .result, .reason { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--sp-3); align-content: start; }
+  .model { gap: var(--sp-5) var(--sp-7); }
+  p, h3, h4, fieldset, legend { margin: 0; padding: 0; }
+  .caption, strong { color:var(--c-primary-ink); font-weight:var(--fw-strong); }
+  .experiment { background:var(--c-surface); padding:var(--sp-4); gap:var(--sp-5); font-variant-numeric:tabular-nums; }
+  fieldset { border:0; min-inline-size:0; }
+  legend { max-inline-size:100%; font-weight:var(--fw-strong); }
+  .options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--action-min)),1fr)); gap:var(--sp-2); margin-block-start:var(--sp-3); }
+  .choice { padding-block:var(--sp-2); transition:background-color var(--dur-fast) var(--ease); }
+  .choice span { min-inline-size:0; }
+  .choice:hover { background-color:var(--c-surface-2); }
+  .choice:has(:checked) { background-color:var(--c-primary-soft); }
+  .choice:active { background-color:var(--c-lab-press); }
+  .formula { color:var(--c-ink-2); }
+  strong { display:block; font-size:var(--fs-lead); }
+  .variants { display:grid; grid-template-columns:minmax(0,1fr); }
+  [data-cost-result] { grid-area:1 / 1; }
+  .experiment:has([value="planned"]:checked) [data-cost-result="limited"],
+  .experiment:has([value="limited"]:checked) [data-cost-result="planned"] { visibility:hidden; }
+  .track { margin-block-start:var(--sp-2); background:var(--c-surface-2); }
+  .track div { block-size:var(--sp-2); transform-origin:left; transform:scaleX(var(--proportion)); background:var(--c-ink-2); transition:transform var(--dur-slow) var(--ease); }
+  .track .alternate { --proportion:var(--expected); background:var(--c-primary-ink); }
+  .experiment:has([value="limited"]:checked) .alternate { --proportion:var(--limited); }
+  .minimum { border-block-start:var(--line-w) solid var(--c-line); padding-block-start:var(--sp-3); }
+  .minimum b { display:block; font-size:var(--fs-h3); }
+  h4 { font-size:var(--fs-text); }
+  @media(min-width:54rem) {
+    .model { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows:auto 1fr; }
+    .experiment { grid-column:2; grid-row:1 / 3; }
+    .reason { grid-column:1; grid-row:2; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .track div { transition:none; }
+  }
+</style>

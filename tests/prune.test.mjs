@@ -24,5 +24,8 @@ test('image files in _astro that no built file names are removed; used ones stay
 
 test('the built site ships no photo of a demo person or story (when a build exists)', { skip: !existsSync('dist/_astro') }, () => {
   const files = readdirSync('dist/_astro');
-  assert.deepEqual(files.filter((f) => /^(portrait|news|report|office)-/.test(f)), []);
+  // The Istanbul skyline is an editorial cityscape on About, not a purported office photo.
+  const skyline = /^office-istanbul\.[a-zA-Z0-9_-]+\.(avif|webp|jpg)$/;
+  assert.deepEqual(files.filter((f) => /^(portrait|news|report|office)-/.test(f) && !skyline.test(f)), []);
+  assert.ok(files.some(f => skyline.test(f)));
 });

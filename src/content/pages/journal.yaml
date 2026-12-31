@@ -1,0 +1,22 @@
+{
+  "id": "journal",
+  "type": "page",
+  "owner": "company",
+  "translations": {
+    "tr-TR": {
+      "status": "published",
+      "title": "İncelemeler",
+      "summary": "Teknoloji şirketlerinde büyümenin ekonomisini ele alan yazılar. Her incelemede bir yatırım sorusunu örnek hesapla sınayabilirsiniz."
+    },
+    "en-GB": {
+      "status": "published",
+      "title": "Perspectives",
+      "summary": "Essays on the economics of technology businesses. Each includes a calculation to explore an investment question."
+    },
+    "de-DE": {
+      "status": "published",
+      "title": "Analysen",
+      "summary": "Wie Technologieunternehmen wachsen. Zu jeder Analyse gehört ein Rechenbeispiel für eine Investitionsfrage."
+    }
+  }
+}

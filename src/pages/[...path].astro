@@ -70,7 +70,7 @@ const trail =
   noindex={!route.indexable}
   home={route.kind === 'page' && route.id === 'home'}
   language="ask"
-  reading={route.kind === 'detail' || !!route.record.legal}
+  reading={route.kind === 'detail' || !!route.record.legal || route.id.startsWith('essay_')}
   trail={trail.length ? trail : [{ label: tr.title, href: null }]}
 >
   {route.kind === 'page' ? <PageView ctx={ctx} record={route.record} trail={trail} /> : <DetailView ctx={ctx} route={route} trail={trail} />}

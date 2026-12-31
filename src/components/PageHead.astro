@@ -4,6 +4,7 @@
 // slot "first" stands right under the title (the e-mail address of the contact page).
 import Breadcrumbs from './Breadcrumbs.astro';
 import Photo from './Photo.astro';
+import ParticleField from './ParticleField.astro';
 interface Props {
   ctx: any;
   title: string;
@@ -15,15 +16,19 @@ interface Props {
   titleLang?: string;
 }
 const { ctx, title, lead, eyebrow, trail, image, where = 'page head', titleLang } = Astro.props;
+const sculpture = !/\/(privacy|terms|cookies|impressum|site_map|accessibility|thank_you)$/.test(where);
 ---
 <section class={`page-head${image ? ' page-head-photo' : ''}`} aria-labelledby="page-title">
-  <div class="wrap page-head-inner">
+  <div class="wrap head-layout">
+  <div class="page-head-inner">
     {trail && trail.length > 1 && <Breadcrumbs ctx={ctx} trail={trail} />}
     {eyebrow && <p class="kicker">{eyebrow}</p>}
     <h1 id="page-title" lang={titleLang}>{title}</h1>
     <slot name="first" />
     {lead && <p class="lead">{lead}</p>}
     <slot />
+  </div>
+  {sculpture && <ParticleField scene={where} locale={ctx.locale} />}
   </div>
   {image && (
     <div class="wrap page-head-media">

@@ -362,6 +362,7 @@ main:focus {
   padding-block: var(--sp-5);
 }
 
+.page-head + script + .section:not(.band, .band-ink, .section-cta, .section-quote),
 .page-head + .section:not(.band, .band-ink, .section-cta, .section-quote),
 .section:not(.band, .band-ink, .section-cta, .section-quote) + .section:not(.band, .band-ink, .section-cta, .section-quote) {
   padding-block-start: 0;

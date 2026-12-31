@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  lang: string
+  example: { labels: string[], frames: {action: string, cells: string[]}[] }
+  insight: string
+  exception: string
+}
+const {lang, example, insight, exception} = Astro.props
+const t = (tr:string, en:string, de:string) => lang === 'de' ? de : lang === 'en' ? en : tr
+const fields = example.labels.flatMap((label, index) => {
+  const values = example.frames.map(frame => frame.cells[index])
+  if (new Set(values).size < 2 || values.every((value,i) => value === example.frames[i].action)) return []
+  // Only measure plain quantities. Dates, identifiers and ranks are categorical.
+  const numbers = values.map(value => {
+    const quantity = value.replace(/[.,](?=\d{3}\b)/g,'').match(/^(\d+(?:[.,]\d+)?)\s*(€|%|cm|mm|ms|km|h|s|gün|days|Tage)$/)
+    return quantity && {value: Number(quantity[1].replace(',','.')), unit: quantity[2]}
+  })
+  const highest = numbers.every(n => n && n.unit === numbers[0]?.unit)
+    ? Math.max(...numbers.map(n => n!.value)) : 0
+  return [{label, values, ratios: highest ? numbers.map(n => n!.value / highest) : null}]
+})
+---
+<div class="comparison" data-comparison>
+  <div>
+    <h3>{t('Örnekte ne değişiyor?', 'What changes in the example?', 'Was ändert sich im Beispiel?')}</h3>
+    <p>{insight}</p>
+    <h3>{t('Koşullar değişirse','If circumstances change','Bei veränderten Bedingungen')}</h3>
+    <p>{exception}</p>
+  </div>
+  <div class="dimensions">
+    <h3>{t('Örnek değerleri karşılaştırın', 'Compare sample values', 'Beispielwerte vergleichen')}</h3>
+    {fields.map(({label,values,ratios},i) => (
+      <details open={i === fields.length - 1}>
+        <summary><span>{label}</span><Icon name="chevron" class="chevron" /></summary>
+        <ol role="list">
+          {values.map((value,index) => (
+            <li data-option={index} aria-current={index === 0 ? 'true' : 'false'}>
+              <span>{example.frames[index].action}</span>
+              <strong>{value || t('Eksik','Missing','Fehlt')}</strong>
+              {ratios && <i aria-hidden="true"><b style={`--ratio:${ratios[index]}`}></b></i>}
+            </li>
+          ))}
+        </ol>
+      </details>
+    ))}
+  </div>
+</div>
+<style>
+  .comparison {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-6);margin-block-start:var(--sp-5)}
+  .comparison p {font-size:var(--fs-lead);max-inline-size:var(--text-max);margin-block:var(--sp-3);color:var(--c-ink-2)}
+  .comparison p + h3 {margin-block-start:var(--sp-5)}
+  .comparison p + h3 + p {font-size:var(--fs-body)}
+  .dimensions h3 {margin-block-end:var(--sp-3)}
+  details {border-block-start:var(--line-w) solid var(--c-line)}
+  summary {display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-block-size:var(--hit);cursor:pointer;list-style:none;padding-block:var(--sp-2);color:var(--c-primary-ink);font-weight:var(--fw-strong)}
+  summary::-webkit-details-marker {display:none}
+  summary:hover {text-decoration:underline}
+  ol {display:grid;gap:var(--sp-1);padding:0;margin-block:0 var(--sp-3);list-style:none}
+  li {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3);background:var(--c-surface);font-variant-numeric:tabular-nums}
+  li>* {min-width:0;max-width:100%}
+  li[aria-current=true] {background:var(--c-primary-soft);color:var(--c-ink)}
+  li[aria-current=true] span {text-decoration:underline;text-underline-offset:var(--underline-offset)}
+  i {display:block;width:100%;background:var(--c-line)}
+  b {display:block;block-size:var(--sp-2);transform:scaleX(var(--ratio));transform-origin:left;background:var(--c-ink-2)}
+  li[aria-current=true] b {background:var(--c-primary-ink)}
+  @media(min-width:56rem) {
+    .comparison {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-8)}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    li,b {transition:background-color var(--dur) var(--ease)}
+  }
+</style>

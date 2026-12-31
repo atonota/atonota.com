@@ -9,12 +9,11 @@ const sitemap=path==='site-haritasi';
 const compare=path==='urun-durumu';
 const locale=ctx.locale as keyof typeof groups[number]['title'];
 const all=t('Tümü','All','Alle');
-const { development, planned, access } = ctx.tr(ctx.records.pages.find((page:any)=>page.id==='product_status')).texts.content;
+const { access } = ctx.tr(ctx.records.pages.find((page:any)=>page.id==='product_status')).texts.content;
 const words=t('müşteri takibi müşteri yönetimi','customer tracking customer management','kundenverfolgung kundenverwaltung');
-const filters=[all,development,planned];
-const stages=[...Object.entries(status.products).map(([id,p])=>({
+const stages=[...Object.keys(status.products).map((id)=>({
   title:ctx.tr(ctx.records.portfolio.find((r:any)=>r.id===id)).title,
-  id,href:ctx.record('portfolio',id),stage:1,group:'technology',summary:p.labels[locale]
+  id,href:ctx.record('portfolio',id),stage:1,group:'technology',summary:ctx.tr(ctx.records.portfolio.find((r:any)=>r.id===id)).summary
 })), ...groups.flatMap(group=>group.items.map(item=>({
   id:item.slug,title:item[locale],href:ctx.record('products','product-'+item.slug),stage:2,group:group.id,
   summary:ctx.tr(ctx.records.products.find((r:any)=>r.id==='product-'+item.slug)).summary
@@ -36,10 +35,6 @@ const synonyms=[
      <label for="lab-query">{sitemap?t('Başlık veya konu','Title or topic','Titel oder Thema'):t('Ürün adı veya ihtiyaç','Product or need','Produkt oder Bedarf')}</label>
      <input type="search" id="lab-query" autocomplete="off" placeholder={sitemap?t('Örnek: iş','Try jobs','Beispiel Jobs'):t('müşteri takibi','customer tracking','Kundenverwaltung')}/>
    </div>
-   {!sitemap && <fieldset class="chips">
-     <legend class="chips-legend">{t('Aşama','Stage','Phase')}</legend>
-     {filters.map((label,i)=><label class="chip-option"><input type="radio" name="lab-stage" value={i} checked={!i}/>{label}</label>)}
-   </fieldset>}
    {!sitemap && !compare && <details>
      <summary>{t('İş alanı','Business area','Bereich')}</summary>
      <fieldset class="chips">
@@ -56,7 +51,7 @@ const synonyms=[
    <a class="more" href="#lab-comparison">{t('Karşılaştırmaya git','Go to comparison','Zum Vergleich')}</a>
  </div>}
  {!sitemap && <ul role="list" class="matches">
-   {stages.map((s,i)=><li data-match data-phase={s.stage} data-group={s.group} data-label={s.title} data-summary={s.summary} hidden={i>=6}>
+   {stages.map((s,i)=><li data-match data-group={s.group} data-label={s.title} data-summary={s.summary} hidden={i>=6}>
      {compare?<button type="button" class="btn btn-secondary" aria-pressed="false"><span aria-hidden="true">✓</span><span>{s.title}</span></button>:<a class="more" href={s.href}>{s.title}</a>}
      {compare && <template>
        <article>
@@ -97,11 +92,10 @@ const synonyms=[
     let limit=6;
     function filter(){
       const words=normal(query.value).trim().split(/\s+/);
-      const stage=form.querySelector<HTMLInputElement>('[name=lab-stage]:checked')?.value;
       const area=form.querySelector<HTMLInputElement>('[name=lab-area]:checked')?.value;
       let count=0;
       for(const {node,search} of records){
-        const hit=words.every(word=>search.includes(word))&&(!stage||stage==='0'||node.dataset.phase===stage)&&(!area||node.dataset.group===area);
+        const hit=words.every(word=>search.includes(word))&&(!area||node.dataset.group===area);
         if(hit) count++;
         node.hidden=!hit||(!map&&count>limit);
       }

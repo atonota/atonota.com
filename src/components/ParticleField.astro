@@ -1,0 +1,153 @@
+---
+interface Props {
+  locale: string;
+  scene: string;
+}
+const { locale, scene } = Astro.props;
+const [pause, play] = ({
+  'de-DE': ['Animationen anhalten', 'Animationen starten'],
+  'tr-TR': ['Hareketi durdur', 'Hareketi başlat'],
+  'en-GB': ['Pause animations', 'Play animations'],
+} as Record<string, string[]>)[locale] ?? [];
+// A given page has the same sculpture in each translation.
+const seed = Array.from(scene).reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 0);
+const type = scene === 'ridge' ? 'ridge'
+  : /focus|research|ecosystem|about/.test(scene) ? 'globe'
+  : /industry|founder|group|approach|products/.test(scene) ? 'helix' : 'ribbon';
+---
+<div class="field-stage">
+  <canvas data-field={type} data-seed={seed} data-depth={type === 'ridge' ? 8 : 14} aria-hidden="true"></canvas>
+  <slot />
+  <button data-motion-toggle type="button" class="field-toggle">
+    <span class="stop sr-only">{pause}</span><span class="play sr-only">{play}</span>
+    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="currentColor">
+      <path class="stop" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+      <path class="play" d="M6 3l15 9-15 9Z"/>
+    </svg>
+  </button>
+</div>
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const control = document.querySelector('[data-motion-toggle]');
+    const canvas = document.querySelector('canvas[data-field]');
+    const brush = canvas.getContext('2d');
+    if (!brush) {control.hidden = true; return}
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const {sin, cos, exp, PI} = Math;
+    const form = canvas.dataset.field;
+    const terrain = form === 'ridge';
+    const seed = +canvas.dataset.seed;
+    let active = false, frame = 0, last = 0, time = 0, tilt = 0, target = 0;
+    const still = () => reduced.matches || root.hasAttribute('data-still');
+    control.onclick = () => {
+      root.toggleAttribute('data-still');
+      try { localStorage.setItem('atonota-still', still() ? '1' : '0'); } catch {}
+      refresh();
+    };
+    const height = terrain ? 460 : 400;
+    const width = terrain ? 600 : 480;
+    const count = terrain ? 124 : 96;
+    const rows = terrain ? 58 : 40;
+    // Sample one surface once. The eye moves in 3D while the pin plane stays fixed.
+    const points = [];
+    for (let j = 0; j <= rows; j++) {
+      const v = 2*j/rows-1;
+      for (let i = 0; i <= count; i++) {
+        const u = i/count;
+        const a = u*2*PI;
+        const b = v*PI;
+        let x,y,z;
+        if (terrain) {
+          x = 520*u-260;
+          z = 130*v;
+          const peak = (offset,spread) => exp(-(((x-offset)/spread)**2 + (v*2.7)**2));
+          y = 93 - 113*peak(-166,54) - 276*peak(10,65) - 166*peak(179,53)
+            + 9*sin(4*a+b)*sin(2*b);
+        } else if (form === 'globe') {
+          const r = 147+12*sin(5*a+seed+3*b)*cos(b/2);
+          x = r*cos(a)*cos(b/2);
+          y = r*sin(b/2);
+          z = r*sin(a)*cos(b/2);
+        } else if (form === 'helix') {
+          const t = a*1.5+seed+v*1.2;
+          x = 355*(u-.5);
+          y = 94*sin(t);
+          z = 94*cos(t);
+        } else {
+          const t = a*(1+seed%3)+seed;
+          const r = 125+53*v*cos(t);
+          x = r*cos(a);
+          y = r*sin(a);
+          z = 58*v*sin(t)+48*sin(3*a);
+        }
+        const edge = terrain ? (1-v**8)*(1-(2*u-1)**12) : 1;
+        points.push([x,y,z,edge]);
+      }
+    }
+    function draw() {
+      const angle = tilt + (terrain ? .08*sin(time) : form === 'helix' ? .55*sin(time) : time*.37+seed);
+      const c = cos(angle), s = sin(angle);
+      const pitch = terrain ? .58 : .56+.2*cos(time*.7);
+      const cp = cos(pitch), sp = sin(pitch);
+      brush.clearRect(0,0,width,height);
+      for (let n=0; n<points.length; n++) {
+        const [x,y,z,edge] = points[n];
+        const side = x*c+z*s;
+        const depth = z*c-x*s;
+        const f = 1/(1-(depth*cp-y*sp)/1250);
+        const px = width/2+side*f;
+        const py = height/2+(y*cp+depth*sp)*f;
+        const light = .5+.5*cos(.032*x+.047*z-time*2);
+        const size = f*(1.55 + light + (n%67===0 ? 1.65 : 0));
+        brush.globalAlpha = edge*Math.min(1, .24 + light*.38 + (f-.8)*.95);
+        brush.fillRect(px-size/2,py-size/2,size,size);
+      }
+    }
+    const tokens = getComputedStyle(root);
+    const timing = key => Number(tokens.getPropertyValue('--particle-'+key+'-ms'));
+    const phase = timing('phase'), interval = timing('frame'), maxStep = timing('max-step');
+    function tick(now) {
+      if (now-last >= interval) {
+        time += Math.min(maxStep,now-last)/phase;
+        tilt += (target-tilt)*.12;
+        last = now;
+        draw();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function refresh() {
+      cancelAnimationFrame(frame);
+      if (still()) target = tilt = 0;
+      if (!active || document.hidden) return;
+      const ratio = Math.min(2, devicePixelRatio)*canvas.clientWidth/width;
+      canvas.width = width*ratio;
+      canvas.height = height*ratio;
+      brush.scale(ratio,ratio);
+      const style = getComputedStyle(canvas);
+      const tint = brush.createLinearGradient(0,0,width/2,height);
+      tint.addColorStop(0,style.color);
+      tint.addColorStop(.68,style.getPropertyValue('--c-primary'));
+      tint.addColorStop(1,style.color);
+      brush.fillStyle = tint;
+      draw();
+      if (!still()) frame = requestAnimationFrame(tick);
+    }
+    const host = canvas.parentElement;
+    host.onpointermove = event => {
+      if (!still()) target = (event.clientX-host.getBoundingClientRect().left)/host.clientWidth-.5;
+    };
+    host.onpointerleave = () => {target = 0};
+    new ResizeObserver(refresh).observe(host);
+    new IntersectionObserver(([entry]) => {active = entry.isIntersecting; refresh()}).observe(host);
+    new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-theme']});
+    document.addEventListener('visibilitychange',refresh);
+    addEventListener('pageshow',event=>{
+      if (!event.persisted) return;
+      try {root.toggleAttribute('data-still',localStorage.getItem('atonota-still')==='1')} catch {}
+      refresh();
+    });
+    reduced.addEventListener('change',refresh);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refresh);
+  })();
+</script>

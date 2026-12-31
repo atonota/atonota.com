@@ -62,12 +62,6 @@ const founderHref = ctx.page('contact', { intent: 'founder' });
                   <dd>{ctx.number(r.stake / 100, { style: 'percent' })}</dd>
                 </div>
               )}
-              {tr.stage_label && (
-                <div>
-                  <dt>{ctx.t('portfolio.stage')}</dt>
-                  <dd>{tr.stage_label}</dd>
-                </div>
-              )}
               {r.licence && (
                 <div>
                   <dt>{ctx.t('portfolio.licence')}</dt>

@@ -1,6 +1,7 @@
 ---
+import MarketReview from './MarketReview.astro'
 interface Props {
-  ctx: { locale: string }
+  ctx: import('astro').ComponentProps<typeof MarketReview>['ctx']
   id: string
 }
 
@@ -206,6 +207,7 @@ const label = ['Kurgusal örnek', 'Illustrative example', 'Fiktives Beispiel'][l
 const caution = ['Dikkat edilecek nokta', 'What to watch for', 'Worauf Sie achten sollten'][language]
 ---
 
+{id.startsWith('industry_') && example && <MarketReview ctx={ctx} id={id} />}
 {example && (
   <section class="section" aria-labelledby={id + '-review'}>
     <div class="wrap">

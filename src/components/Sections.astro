@@ -1,10 +1,12 @@
 ---
+import Institution from './Institution.astro';
 import CompanyLab from './CompanyLab.astro';
 // Renders the `sections` list of a page record. Each section reads its text from the translation's
 // `texts` map in the page locale: texts[section.id] for the section, texts[item.id] for each item.
 // Section types and their fields are described in ICERIK.md (section "Bölüm türleri").
 import Icon from './Icon.astro';
 import Peak from './Peak.astro';
+import Journal from './Journal.astro';
 import HomePaths from './HomePaths.astro';
 import FocusMap from './FocusMap.astro';
 import ProductIndex from './ProductIndex.astro';
@@ -104,6 +106,8 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
       return (
         <>
           {record.id === 'home' && s.id === 'approach' && <HomePaths ctx={ctx} variant="start" />}
+          {record.id === 'home' && s.id === 'founders' && <Institution ctx={ctx} id="home" />}
+          {record.id === 'home' && s.id === 'founders' && <Journal ctx={ctx} id="home" />}
           <section class={cls} aria-labelledby={hid}>
             <div class="wrap statement">
               <h2 id={hid} class="statement-title">{head.title}</h2>

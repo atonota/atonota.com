@@ -1,4 +1,6 @@
 ---
+import Institution from '../components/Institution.astro';
+import Journal from '../components/Journal.astro';
 import CorporatePortrait from '../components/CorporatePortrait.astro';
 import PublicationGuide from '../components/PublicationGuide.astro';
 import VisitorNote from '../components/VisitorNote.astro';
@@ -49,15 +51,16 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
       <p>{tr.texts.content.checked} <time datetime={status.checkedAt}>{new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(status.checkedAt))}{lang === 'tr' && ' günü'}</time></p>
       <div class="actions">
         {ctx.records.portfolio.filter((p: any) => Object.hasOwn(status.products, p.id) && ctx.record('portfolio', p.id)).map((p: any) =>
-          <p><a class="more" href={ctx.record('portfolio', p.id)}>{ctx.tr(p).title}</a>: {ctx.tr(p).stage_label}</p>
+          <p><a class="more" href={ctx.record('portfolio', p.id)}>{ctx.tr(p).title}</a></p>
         )}
       </div>
     </>}
-    {record.id.startsWith('industry_') && <p>{tr.texts.example.title}. {{ tr: 'Ürün planlanıyor.', de: 'Das Produkt ist geplant.' }[lang as string] ?? 'The product is planned.'}</p>}
+    {record.id.startsWith('industry_') && <p>{tr.texts.example.title}. {{ tr: 'Örnekteki uygulama henüz kullanıma açık değil.', de: 'Die Anwendung aus dem Beispiel ist noch nicht verfügbar.' }[lang as string] ?? 'The application in this example is not yet available.'}</p>}
     {(record.id.startsWith('industry_') || record.id === 'product_vision') &&
       <a class="more" href={ctx.page('product_status')}>{record.id === 'product_vision' ? tr.texts.index.portfolio : productStatus.title}</a>}
   </PageHead>
 )}
+{!hero && <Institution ctx={ctx} id={record.id} />}
 {record.id === 'investment_focus' && <FocusMap ctx={ctx} directory />}
 {!hero && !record.legal && record.id !== 'trust' && (guide
   ? <GuideLab lang={lang} path={path} ctx={ctx} />
@@ -104,5 +107,6 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 {record.id.startsWith('focus_') && <FocusReference ctx={ctx} id={record.id} />}
 {["about","group","vision","stewardship","work","capital","partners","approach","portfolio"].includes(record.id) && <CorporatePortrait ctx={ctx} id={record.id} />}
 {["developments","media","product_vision","product_status","cases","sectors","research","open_source","ecosystem"].includes(record.id) && <PublicationGuide ctx={ctx} id={record.id} />}
+{record.id !== 'home' && <Journal ctx={ctx} id={record.id} />}
 <VisitorNote ctx={ctx} id={record.id} />
 <ReadingPaths ctx={ctx} id={record.id} />

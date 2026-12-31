@@ -95,8 +95,7 @@ const choices = [local('Bilgiyi doğruladım', 'Angaben bestätigt', 'I verified
 ---
 <section class="section workshop">
   <div class="wrap">
-    <h2>{title} · {local('Örnek olay', 'Fallbeispiel', 'Case study')}</h2>
-    <p>{local('Bu kurgusal örnekte önce neyi inceleyeceğinizi düşünün. Ardından seçenekleri açıp sonraki adımları karşılaştırın.', 'Was würden Sie in diesem fiktiven Fall zuerst prüfen? Öffnen Sie die Optionen und vergleichen Sie die nächsten Schritte.', 'What would you check first in this fictional case? Open the options to compare next steps.')}</p>
+    <h2>{local('Örnek olay', 'Fallbeispiel', 'Case study')}</h2>
     <dl>
       <dt>{question}</dt>
       <dd>
@@ -117,14 +116,15 @@ const choices = [local('Bilgiyi doğruladım', 'Angaben bestätigt', 'I verified
 </section>
 <style>
   .workshop { hyphens: auto; }
-  .workshop dl { margin-block: var(--sp-5); padding-inline-start: var(--sp-4); border-inline-start: var(--line-w) solid var(--c-primary-ink); }
+  .workshop dl { margin-block: var(--sp-5); }
   .workshop dt { font-size: var(--fs-h3); font-weight: var(--fw-strong); }
   .workshop dd { margin: 0; }
   .workshop p { max-inline-size: 68ch; color: var(--c-ink-2); }
   .workshop summary { cursor: pointer; min-block-size: var(--hit); padding-block: var(--sp-3); font-weight: var(--fw-strong); color: var(--c-primary-ink); }
   .workshop summary:hover { text-decoration: underline; }
   .workshop__options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20em),1fr)); gap: var(--sp-4); align-items: start; margin-block-start: var(--sp-4); }
-  .workshop__options details { min-inline-size: 0; padding-inline: var(--sp-4); border: var(--line-w) solid var(--c-line); }
-  .workshop__options details[open] { background: var(--c-surface); border-color: var(--c-primary-ink); }
+  .workshop__options details { min-inline-size: 0; padding-inline: var(--sp-4); background: var(--c-surface); transition: background-color var(--dur) var(--ease); }
+  .workshop__options details[open] { background: var(--c-primary-soft); }
+  @media (prefers-reduced-motion: reduce) { .workshop__options details { transition: none; } }
   .workshop details p { margin-block: 0 var(--sp-4); }
 </style>
