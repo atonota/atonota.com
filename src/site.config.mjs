@@ -13,7 +13,7 @@ export function normalizeBase(value) {
 /**
  * Search engine indexing switch. The owner turned indexing on on 26 December 2026: every company site
  * must be found by search engines and AI models. While it is true, only system pages (thank-you,
- * redirects, 404) say "noindex"; every other page may be indexed. Demo content never ships
+ * 404) say "noindex"; every other page may be indexed. Demo content never ships
  * (src/lib/demo.mjs), so only real content is indexed. The owner's earlier decision of
  * 1 December 2026 kept the switch off. SEARCH_INDEXING=false in the environment turns it off for one
  * build (used by the tests).

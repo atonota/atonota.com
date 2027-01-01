@@ -240,7 +240,7 @@ test('the root address sends visitors to the German home page without guessing',
   const home = localPath(DEFAULT_LOCALE, '');
   expect(doc).toContain(`<meta http-equiv="refresh" content="0; url=${home}">`);
   expect(doc).toContain(`<link rel="canonical" href="${abs(home)}">`);
-  expect(doc).toContain(`<meta name="robots" content="${robotsContent({ indexing: SEARCH_INDEXING, noindex: true })}">`);
+  expect(doc).toContain(`<meta name="robots" content="${robotsContent({ indexing: SEARCH_INDEXING, noindex: false })}">`);
   expect(doc).toContain(`href="${home}"`);
   expect(doc).not.toMatch(/navigator\.language|accept-language/i);
 });

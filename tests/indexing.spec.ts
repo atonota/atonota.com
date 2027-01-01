@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { BASE_URL } from '../playwright.config';
 import { SEARCH_INDEXING, SITE_BASE, SITE_URL } from '../src/site.config.mjs';
-import { CONTACT_CONTEXT_FIELDS } from '../src/lib/registry.mjs';
+import { CONTACT_CONTEXT_FIELDS, LOCALES } from '../src/lib/registry.mjs';
 import { robotsContent } from '../src/lib/seo.mjs';
 import { ROUTES } from './helpers';
 
@@ -45,6 +45,37 @@ test('every built page carries the robots and googlebot tags the indexing switch
     } else if (robots && ![robotsContent({ indexing: true, noindex: true }), robotsContent({ indexing: true, noindex: false })].includes(robots)) problems.push(`${where}: robots ${robots}`);
   }
   expect(pages.length).toBeGreaterThan(ROUTES.length);
+  expect(problems).toEqual([]);
+});
+
+// Google treats an instant meta refresh as a permanent redirect. A "noindex" next to it, or next to a canonical
+// link to another page, contradicts that: it blocks the page instead of passing it on to the German home page.
+test('the root address hands over to the German home page without a contradicting noindex', () => {
+  test.skip(!SEARCH_INDEXING, 'indexing is switched off');
+  const root = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const home = readFileSync(join(DIST, 'de.html'), 'utf8');
+  const title = (html: string) => html.match(/<title>([^<]+)<\/title>/)![1];
+  const description = (html: string) => html.match(/<meta name="description" content="([^"]+)">/)![1];
+  expect(root).not.toMatch(/<meta name="(robots|googlebot)" content="[^"]*(noindex|none)/);
+  expect(root).toContain('<meta http-equiv="refresh" content="0; url=/de">');
+  expect(root.match(/<link rel="canonical"[^>]*>/g)).toEqual(['<link rel="canonical" href="https://atonota.com/de">']);
+  // A search result or a shared link for the bare domain names the company, not the redirect.
+  expect(title(root)).toBe(title(home));
+  expect(description(root)).toBe(description(home));
+  // All four languages are plain links in the HTML.
+  const main = root.match(/<main[\s\S]*<\/main>/)![0];
+  for (const { code, prefix } of LOCALES) expect(main).toMatch(new RegExp(`<a [^>]*href="${prefix}"[^>]*hreflang="${code}"`));
+});
+
+test('no page combines noindex with a redirect or with a canonical link to another page', () => {
+  test.skip(!SEARCH_INDEXING, 'indexing is switched off');
+  const problems = walk(DIST)
+    .filter((f) => f.endsWith('.html'))
+    .filter((f) => {
+      const html = readFileSync(f, 'utf8');
+      return /<meta name="(robots|googlebot)" content="[^"]*noindex/.test(html) && /<meta http-equiv="refresh"|<link rel="canonical"/.test(html);
+    })
+    .map((f) => relative(DIST, f));
   expect(problems).toEqual([]);
 });
 

@@ -1,21 +1,26 @@
 ---
-// Root address: GitHub Pages cannot answer with a 301, so this page sends visitors to the
-// German home page with a meta refresh, a canonical link and a visible link (noindex).
+// Root address: GitHub Pages cannot answer with a 301, so this page hands visitors over to the German
+// home page with an instant meta refresh. Google treats that as a permanent redirect, and the canonical
+// link names the same target. No noindex here: it would block the page instead of passing it on.
+// Title and description are those of the home page, because a search result or a shared link may show
+// the bare domain. The links in the page lead to every language.
 // The inline script only follows a choice the visitor made earlier (stored on this device). It never
 // guesses: everyone else goes to the German home page, where the language window asks.
 import Base from '../layouts/Base.astro';
 import { loadSite } from '../lib/content';
 import { makeContext } from '../lib/context.mjs';
-import { DEFAULT_LOCALE, LOCALE_CODES, absolute, localPath } from '../lib/registry.mjs';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, absolute, localPath } from '../lib/registry.mjs';
 import { rootScript } from 'bulunabilirlik/language';
 
 const { records, routes } = await loadSite();
 const ctx = makeContext({ locale: DEFAULT_LOCALE, records, routes, route: null });
 const target = ctx.page('home');
 const homes = Object.fromEntries(LOCALE_CODES.map((code) => [code, localPath(code)]));
+const home = ctx.tr(records.pages.find((p: any) => p.id === 'home'));
+const others = LOCALES.filter((l) => l.code !== DEFAULT_LOCALE);
 const versions = routes.filter((r) => r.collection === 'pages' && r.id === 'home').map((r) => ({ locale: r.locale, path: r.path }));
 ---
-<Base ctx={ctx} title={ctx.t('redirect.title')} description={ctx.t('redirect.text')} alternates={[]} versions={versions} canonical={absolute(target)} noindex language="wait">
+<Base ctx={ctx} title={home.title} description={home.summary} alternates={[]} versions={versions} canonical={absolute(target)} home language="wait">
   <script is:inline slot="head" set:html={rootScript({ homes, defaultLocale: DEFAULT_LOCALE })} />
   <meta slot="head" http-equiv="refresh" content={`0; url=${target}`} />
   <section class="section" aria-labelledby="page-title">
@@ -23,7 +28,10 @@ const versions = routes.filter((r) => r.collection === 'pages' && r.id === 'home
       <div class="not-found">
         <h1 id="page-title">{ctx.t('redirect.title')}</h1>
         <p class="lead">{ctx.t('redirect.text')}</p>
-        <p><a class="btn btn-primary" href={target}>{ctx.t('redirect.link')}</a></p>
+        <div class="actions">
+          <a class="btn btn-primary" href={target} hreflang={DEFAULT_LOCALE}>{ctx.t('redirect.link')}</a>
+          {others.map((l) => <a class="btn btn-secondary" href={homes[l.code]} hreflang={l.code} lang={l.code}>{l.name}</a>)}
+        </div>
       </div>
     </div>
   </section>
