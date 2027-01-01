@@ -1,0 +1,269 @@
+---
+// One step of the workflow: who does what, and the small screen of the product at that moment.
+import { translator } from '../i18n/pick.mjs';
+import Icon from './Icon.astro';
+
+interface Row {
+  label: string;
+  value: string;
+  state: { name: string; icon: string; text: string } | null;
+  changed: boolean;
+  was: string | null;
+}
+interface Props {
+  locale: string;
+  /** Shown under the last step: the example is over. */
+  ending?: string;
+  step: { who: string; does: string; software: boolean; number: number; position: string; say: string; screen: { title: string }; rows: Row[] };
+}
+const { step, locale, ending } = Astro.props;
+const t = translator(locale);
+---
+<div class="step" data-step data-position={step.position} data-say={step.say}>
+  <p class="plain-only number">{t(`Adım ${step.number}`, `Step ${step.number}`, `Schritt ${step.number}`)}</p>
+  <div class="scene">
+    <div class="act">
+      <p class:list={['actor', { software: step.software }]}>
+        <span class="face"><Icon name={step.software ? 'screen' : 'person'} /></span>
+        <span><strong>{step.who}</strong>{step.software && <span class="role">{t('Bu adımı yazılım yapar.', 'The software does this step.', 'Diesen Schritt übernimmt die Software.')}</span>}</span>
+      </p>
+      <p class="does">{step.does}</p>
+      {ending && <p class="end" hidden>{ending}</p>}
+    </div>
+    <svg class="link" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1v20M6 15.5l6 6 6-6" /></svg>
+    <figure class="screen">
+      <figcaption><svg viewBox="0 0 34 8" aria-hidden="true" focusable="false" fill="currentColor"><circle cx="4" cy="4" r="3.5" /><circle cx="17" cy="4" r="3.5" /><circle cx="30" cy="4" r="3.5" /></svg><span>{step.screen.title}</span></figcaption>
+      <dl>
+        {step.rows.map((row) => (
+          <div class:list={['row', { changed: row.changed, [row.state?.name ?? 'plain']: true }]} data-row>
+            <dt>{row.label}</dt>
+            {row.changed && <dd class="tag">{t('Değişti', 'Changed', 'Geändert')}</dd>}
+            <dd class="value">{row.value}</dd>
+            {row.state && <dd class="state" data-state={row.state.name}><Icon name={row.state.icon} /><span>{row.state.text}</span></dd>}
+            {row.was && <dd class="was">{t(`Önce: ${row.was}`, `Before: ${row.was}`, `Vorher: ${row.was}`)}</dd>}
+          </div>
+        ))}
+      </dl>
+    </figure>
+  </div>
+</div>
+
+<style>
+  .step {
+    /* Signs and side padding follow the screen, not the text size, so large text keeps its room. */
+    --face: min(var(--control-h), 14vw);
+    --side: min(var(--sp-4), 5vw);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--sp-3);
+  }
+
+  .number {
+    color: var(--c-ink-2);
+    font-weight: var(--fw-strong);
+  }
+
+  /* While the script runs the bar above counts the steps. */
+  :global([data-ready]) .plain-only {
+    display: none;
+  }
+
+  .scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+
+  .act {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-3);
+  }
+
+  .actor {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .actor strong,
+  .role {
+    display: block;
+    line-height: 1.3;
+  }
+
+  .actor strong {
+    font-weight: var(--fw-strong);
+  }
+
+  .role,
+  .end {
+    color: var(--c-ink-2);
+  }
+
+  .face {
+    display: grid;
+    place-items: center;
+    inline-size: var(--face);
+    block-size: var(--face);
+    border-radius: var(--r-pill);
+    background: var(--c-primary-soft);
+    color: var(--c-primary-ink);
+  }
+
+  .software .face {
+    border-radius: var(--r-md);
+    background: var(--c-inverse);
+    color: var(--c-on-inverse);
+  }
+
+  .does {
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+  }
+
+  /* From the person to the screen that shows the work. */
+  .link {
+    inline-size: var(--sp-5);
+    block-size: var(--sp-5);
+    margin-inline-start: calc((var(--face) - var(--sp-5)) / 2);
+    color: var(--c-primary-ink);
+  }
+
+  .screen {
+    container-type: inline-size;
+    overflow: hidden;
+    align-self: start;
+    border: var(--line-w) solid var(--c-line-strong);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+
+  figcaption {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-2) var(--side);
+    background: var(--c-surface-3);
+    font-weight: var(--fw-strong);
+  }
+
+  figcaption svg {
+    inline-size: min(var(--sp-6), 9vw);
+    color: var(--c-ink-2);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-3);
+    padding: var(--sp-3) var(--side);
+  }
+
+  .row + .row {
+    border-block-start: var(--line-w) solid var(--c-line);
+  }
+
+  .changed {
+    background: var(--c-primary-soft);
+  }
+
+  .changed.stop {
+    background: var(--c-error-soft);
+  }
+
+  dt,
+  .was {
+    color: var(--c-ink-2);
+  }
+
+  dt,
+  .value {
+    grid-column: 1;
+  }
+
+  .tag,
+  .state {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .tag {
+    padding-inline: var(--sp-2);
+    border-radius: var(--r-sm);
+    background: var(--c-inverse);
+    color: var(--c-on-inverse);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+  }
+
+  .value {
+    font-size: var(--fs-text);
+    font-weight: var(--fw-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .state {
+    display: inline-flex;
+    align-self: start;
+    align-items: center;
+    gap: var(--sp-1);
+    font-weight: var(--fw-medium);
+  }
+
+  .state[data-state="ok"] {
+    color: var(--c-primary-ink);
+  }
+
+  .state[data-state="stop"] {
+    color: var(--c-error);
+  }
+
+  .was {
+    grid-column: 1 / -1;
+  }
+
+  /* Large text in a narrow screen: everything in one column. */
+  @container (width < 15rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .row > * {
+      grid-column: 1;
+      justify-self: start;
+      max-inline-size: 100%;
+    }
+
+    figcaption {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    figcaption svg {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .scene {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr);
+      gap: var(--sp-5);
+    }
+
+    .link {
+      margin-block-start: calc((var(--face) - var(--sp-5)) / 2);
+      margin-inline-start: 0;
+      transform: rotate(-90deg);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tag {
+      border: var(--line-w) solid CanvasText;
+    }
+  }
+</style>

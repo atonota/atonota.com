@@ -5,6 +5,9 @@ import ParticleField from './ParticleField.astro';
 import ProductBrief from './ProductBrief.astro';
 import ProductLab from './ProductLab.astro';
 import ProductInvestment from './ProductInvestment.astro';
+import ProductOverview from './ProductOverview.astro';
+import ProductFlow from './ProductFlow.astro';
+import { flows } from '../data/product-flows/index.mjs';
 import { interpretations } from '../data/product-interpretations.mjs';
 import { criteria } from './productCriteria';
 import Breadcrumbs from './Breadcrumbs.astro';
@@ -47,6 +50,8 @@ const status = ctx.tr(ctx.records.pages.find((page: any) => page.id === 'product
 const { group, related } = record.topic;
 const area = groups.find(g => g.id === group)!;
 const insight = interpretations[tr.slug as keyof typeof interpretations];
+const written = flows[tr.slug as keyof typeof flows];
+const product = written && pick(written, locale);
 const others = related.map((id: string) => ctx.records.products.find((p: any) => p.id === id))
   .filter((p: any) => p?.translations[locale]?.status === 'published');
 const contact = ctx.page('contact');
@@ -91,7 +96,12 @@ const corecore = ctx.record('portfolio', 'corecore');
       </div>
     </div>
   </header>
-    <section class="section" aria-labelledby="example">
+  {product && (
+    <ProductOverview copy={product} locale={locale}>
+      <ProductFlow flow={product.flow} locale={locale} />
+    </ProductOverview>
+  )}
+  <section class="section" aria-labelledby="example">
     <div class="wrap example-layout">
       <div>
         <h2 id="example">{labels.example}</h2>
