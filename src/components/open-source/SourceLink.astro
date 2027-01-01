@@ -1,0 +1,14 @@
+---
+// A link that leaves the site: its name, the outward arrow and a note for screen readers.
+// The arrow stands in the text, so it stays beside the last word when the name needs two lines.
+import Icon from '../Icon.astro';
+interface Props { ctx: any; href: string }
+const { ctx, href } = Astro.props;
+---
+<a class="more" href={href}><span class="name"><slot /><span class="tail">&nbsp;<Icon name="external" /></span></span><span class="sr-only">{ctx.t('meta.externalLink')}</span></a>
+<style>
+  .more { flex-wrap: nowrap; max-inline-size: 100%; }
+  .name { min-inline-size: 0; }
+  .tail { white-space: nowrap; }
+  .tail > :global(svg) { display: inline-block; vertical-align: middle; }
+</style>

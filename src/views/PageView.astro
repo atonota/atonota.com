@@ -24,6 +24,7 @@ import Toc from '../components/Toc.astro';
 import ProductVision from '../components/ProductVision.astro';
 import SectorPlans from '../components/SectorPlans.astro';
 import FounderDraft from '../components/FounderDraft.astro';
+import OpenSource from '../components/open-source/OpenSource.astro';
 import status from '../product-status.json';
 import ProductStatus from '../components/ProductStatus.astro';
 
@@ -77,6 +78,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
     </div>
   )
 }
+{record.id === 'open_source' && <OpenSource ctx={ctx} />}
 {
   toc.length > 1 ? (
     <div class="toc-layout">
@@ -100,7 +102,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 {record.id.startsWith('focus_') && <FocusConnections ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FocusReference ctx={ctx} id={record.id} />}
 {["about","group","vision","stewardship","work","capital","partners","approach","portfolio"].includes(record.id) && <CorporatePortrait ctx={ctx} id={record.id} />}
-{["developments","media","product_vision","product_status","cases","sectors","research","open_source","ecosystem"].includes(record.id) && <PublicationGuide ctx={ctx} id={record.id} />}
+{["developments","media","product_vision","product_status","cases","sectors","research","ecosystem"].includes(record.id) && <PublicationGuide ctx={ctx} id={record.id} />}
 {record.id !== 'home' && <Journal ctx={ctx} id={record.id} />}
 <VisitorNote ctx={ctx} id={record.id} />
 {record.id !== 'site_map' && <ReadingPaths ctx={ctx} id={record.id} />}

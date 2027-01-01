@@ -93,17 +93,6 @@ const guides: Record<string, Entry> = {
     example: t('Gruplar farklı kaynaklardan geldiyse farkı yalnız forma bağlamayın. Sonucu yeni bir grupla tekrar inceleyin.', 'If recruitment channels differed, the form alone may not explain the gap. Repeat the comparison with a new group.', 'Bei unterschiedlicher Rekrutierung kann der Unterschied weitere Ursachen haben. Wiederholen Sie den Vergleich mit einer neuen Gruppe.'),
     links: ['metrics','validation','cases']
   },
-  open_source: {
-    title: t('Katkı hazırlarken kaynak kontrolü', 'Checking sources before contributing', 'Quellen vor einem Beitrag prüfen'),
-    intro: t('Bir kurulum belgesinde eksik adım fark ettiğinizi düşünün. Değişikliği önermeden önce kaynağı, kullandığınız sürümü ve katkı yolunu netleştirin.', 'Imagine finding a missing step in an installation guide. Confirm the source, version and contribution route before proposing an edit.', 'Angenommen, in einer Installationsanleitung fehlt ein Schritt. Prüfen Sie vor einem Änderungsvorschlag Quelle, Version und Beitragsweg.'),
-    rows: [
-      [t('Proje kaynağı', 'Project source', 'Projektquelle'), t('Yayıncının bağlantısıyla proje deposunu eşleştirin. Benzer ad taşıyan bir kopyanın güncel olduğunu varsaymayın.', 'Match the repository to the publisher’s link. A similarly named copy may be out of date.', 'Vergleichen Sie das Projektarchiv mit dem Link des Herausgebers. Eine ähnlich benannte Kopie kann veraltet sein.')],
-      [t('Sürüm ve lisans', 'Version and licence', 'Version und Lizenz'), t('İncelediğiniz sürümü not edin. Lisans dosyasıyla katkı yönergesini o sürümde okuyun.', 'Record the version you reviewed. Read its licence file and contribution instructions.', 'Notieren Sie die geprüfte Version. Lesen Sie die zugehörige Lizenzdatei und die Beitragshinweise.')],
-      [t('Öneri metni', 'Suggested edit', 'Änderungsvorschlag'), t('Eksik adımın yerini ve beklenen sonucu yazın. Örnekte kişisel dizinleri ve hesap bilgilerini çıkarın.', 'Identify where the step belongs and the expected outcome. Remove personal paths and account details from the example.', 'Nennen Sie die Stelle und das erwartete Ergebnis. Entfernen Sie persönliche Verzeichnisse und Kontodaten aus dem Beispiel.')]
-    ],
-    example: t('Bir ürün planında adın geçmesi, kaynak kodunun açık olduğunu göstermez. İlgili projenin yayın ve lisans bilgilerini arayın.', 'A product plan alone does not establish that code is open source. Check the project’s release and licence information.', 'Ein Produktplan belegt keine offene Quellcodefreigabe. Prüfen Sie Veröffentlichung und Lizenz des Projekts.'),
-    links: ['product_status','trust','contact']
-  },
   ecosystem: {
     title: t('İş birliğinde tarafların katkısı', 'Contributions in a collaboration', 'Beiträge zur Zusammenarbeit'),
     intro: t('Kurgusal bir dağıtım denemesinde üç ekip aynı teslimat üzerinde çalışıyor. Her ekibin verdiği kararı ve paylaştığı bilgiyi ayrı kaydedin.', 'Three teams work on one delivery in a fictional distribution trial. Record each team’s decisions and the information it shares separately.', 'In einem fiktiven Verteiltest arbeiten drei Teams an einer Lieferung. Erfassen Sie für jedes Team die Entscheidungen und geteilten Angaben.'),
@@ -149,7 +138,7 @@ const date = ctx.locale === 'tr-TR' ? '28 Aralık 2026 Pazartesi günü' : new I
           </div>
         </div>
       )}
-      {id === 'open_source' || id === 'media' ? (
+      {id === 'media' ? (
         <div class="pub-steps">
           {guide.rows.map(([heading, body]) => (
             <details><summary>{heading}</summary><p>{body}</p></details>
