@@ -20,6 +20,8 @@ import MailLink from '../components/MailLink.astro';
 import DraftNotice from '../components/DraftNotice.astro';
 import Sections from '../components/Sections.astro';
 import SiteMapList from '../components/SiteMapList.astro';
+import TrustCentre from '../components/trust/TrustCentre.astro';
+import Icon from '../components/Icon.astro';
 import Toc from '../components/Toc.astro';
 import ProductVision from '../components/ProductVision.astro';
 import SectorPlans from '../components/SectorPlans.astro';
@@ -47,6 +49,10 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
   <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where}>
     {record.id === 'cookies' && <button class="btn btn-secondary" type="button" data-consent-policy hidden>{ctx.t('footer.cookieSettings')}</button>}
     {record.id === 'contact' && <MailLink slot="first" />}
+    {record.id === 'trust' && <div class="actions">
+      <a class="btn btn-primary" href="#evidence">{{ tr: 'Kanıtları inceleyin', de: 'Nachweise ansehen' }[lang as string] ?? 'See the evidence'}<Icon name="arrow-down" /></a>
+      <a class="btn btn-secondary" href="#report">{{ tr: 'Güvenlik açığı bildirin', de: 'Lücke melden' }[lang as string] ?? 'Report a vulnerability'}</a>
+    </div>}
     {record.id === 'product_status' && <>
       <p>{tr.texts.content.checked} <time datetime={status.checkedAt}>{new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(status.checkedAt))}{lang === 'tr' && ' günü'}</time></p>
       <div class="actions">
@@ -60,7 +66,8 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
       <a class="more" href={ctx.page('product_status')}>{record.id === 'product_vision' ? tr.texts.index.portfolio : productStatus.title}</a>}
   </PageHead>
 )}
-{!hero && <Institution ctx={ctx} id={record.id} />}
+{record.id === 'trust' && <TrustCentre ctx={ctx} record={record} />}
+{!hero && record.id !== 'trust' && <Institution ctx={ctx} id={record.id} />}
 {record.id === 'investment_focus' && <FocusMap ctx={ctx} directory />}
 {!hero && !record.legal && record.id !== 'trust' && (guide
   ? <GuideLab lang={lang} path={path} ctx={ctx} />
@@ -84,7 +91,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
   )
 }
 {
-  toc.length > 1 ? (
+  record.id === 'trust' ? null : toc.length > 1 ? (
     <div class="toc-layout">
       <Toc ctx={ctx} items={toc} />
       <div class="toc-body"><Sections ctx={ctx} record={record} where={where} /></div>
@@ -107,6 +114,6 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 {record.id.startsWith('focus_') && <FocusReference ctx={ctx} id={record.id} />}
 {["about","group","vision","stewardship","work","capital","partners","approach","portfolio"].includes(record.id) && <CorporatePortrait ctx={ctx} id={record.id} />}
 {["developments","media","product_vision","product_status","cases","sectors","research","open_source","ecosystem"].includes(record.id) && <PublicationGuide ctx={ctx} id={record.id} />}
-{record.id !== 'home' && <Journal ctx={ctx} id={record.id} />}
-<VisitorNote ctx={ctx} id={record.id} />
-<ReadingPaths ctx={ctx} id={record.id} />
+{!['home', 'trust'].includes(record.id) && <Journal ctx={ctx} id={record.id} />}
+{record.id !== 'trust' && <VisitorNote ctx={ctx} id={record.id} />}
+{record.id !== 'trust' && <ReadingPaths ctx={ctx} id={record.id} />}

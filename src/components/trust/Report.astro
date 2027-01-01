@@ -1,0 +1,37 @@
+---
+import MailLink from '../MailLink.astro';
+import { company } from '../../site.config.mjs';
+interface Props { ctx: any; record: any }
+const { ctx, record } = Astro.props;
+const { texts } = ctx.tr(record);
+const [before, after = ''] = texts.intro.lead.split(company.contact_channels.email);
+const items: string[] = record.sections.find((s: any) => s.id === 'report').items.map((i: any) => i.id);
+---
+<section class="section band-ink" id="report" aria-labelledby="report-title">
+  <div class="wrap report">
+    <div class="channel">
+      <h2 id="report-title">{texts.intro.title}</h2>
+      <p class="section-lead lead">{before}<MailLink inline />{after}</p>
+      <div class="prose" set:html={ctx.html(texts.intro.html, 'pages/trust')} />
+    </div>
+    <div class="content">
+      <h3>{texts.report.title}</h3>
+      <dl>{items.filter((id) => id !== 'omit').map((id) => <div><dt>{texts[id].title}</dt><dd>{texts[id].text}</dd></div>)}</dl>
+      <h3>{texts.omit.title}</h3>
+      <p>{texts.omit.text}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .report { display: grid; gap: var(--sp-7); }
+  .channel, .content { display: grid; gap: var(--sp-5); align-content: start; }
+  .lead { font-size: var(--fs-quote); line-height: 1.35; color: var(--c-ink); }
+  /* The address moves to the next line whole and breaks only when the line itself is too short. */
+  .lead :global(a) { display: inline-block; max-inline-size: 100%; }
+  .prose, .content p, dl { max-inline-size: var(--text-max); }
+  dl { display: grid; gap: var(--sp-4); }
+  dt { font-weight: var(--fw-medium); }
+  dd, .content p { color: var(--c-ink-2); }
+  .content h3 + p { margin-block-start: calc(-1 * var(--sp-2)); }
+  @media (min-width: 60rem) { .report { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-9); } }
+</style>

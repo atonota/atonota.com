@@ -1,0 +1,33 @@
+---
+import { translator } from '../../i18n/pick.mjs';
+import { ROLES } from '../../data/trust.mjs';
+import { say } from './say.mjs';
+import Icon from '../Icon.astro';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+---
+<section class="section band" id="roles" aria-labelledby="roles-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="roles-title">{t('Size uygun yol', 'The path for you', 'Der passende Weg für Sie')}</h2></div>
+    <div class="roles">
+      {ROLES.map((r) => (
+        <div class="role">
+          <h3>{say(r.name, ctx.locale)}</h3>
+          <p>{say(r.text, ctx.locale)}</p>
+          <ul role="list">
+            {r.links.map((l: any) => <li><a class="more" href={l.page ? ctx.page(l.page) : l.hash}>{say(l.name, ctx.locale)}<Icon name={l.page ? 'arrow' : ['#journey', '#evidence'].includes(l.hash) ? 'arrow-up' : 'arrow-down'} /></a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .roles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-7) var(--sp-6); }
+  .role { display: grid; gap: var(--sp-3); align-content: start; }
+  .role p { color: var(--c-ink-2); max-inline-size: var(--text-max); }
+  ul { list-style: none; }
+  @media (min-width: 40rem) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 70rem) { .roles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

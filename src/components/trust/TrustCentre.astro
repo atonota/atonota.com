@@ -1,0 +1,111 @@
+---
+// The trust centre. All claims, steps and sources are in the HTML (data: src/data/trust.mjs). The script
+// below shows one step at a time, narrows the evidence table and slides the ground of the choices.
+import Principles from './Principles.astro';
+import Journey from './Journey.astro';
+import Evidence from './Evidence.astro';
+import Roles from './Roles.astro';
+import Laws from './Laws.astro';
+import Report from './Report.astro';
+import Gaps from './Gaps.astro';
+interface Props { ctx: any; record: any }
+const { ctx, record } = Astro.props;
+---
+<div data-trust>
+  <Principles ctx={ctx} />
+  <Journey ctx={ctx} />
+  <Evidence ctx={ctx} />
+  <Roles ctx={ctx} />
+  <Laws ctx={ctx} />
+  <Report ctx={ctx} record={record} />
+  <Gaps ctx={ctx} />
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-trust]')!;
+  const one = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+  const every = <T extends HTMLElement>(selector: string) => Array.from(root.querySelectorAll<T>(selector));
+  const chosen = (name: string) => one<HTMLInputElement>(`input[name="${name}"]:checked`);
+
+  // The ground takes the place of the chosen option. The first placement and every resize happen at once.
+  const frames = every('[data-segmented]');
+  const place = (frame: HTMLElement, slide = false) => {
+    const option = frame.querySelector('input:checked')!.closest('label')!;
+    const ground = frame.querySelector<HTMLElement>('[data-ground]')!;
+    ground.toggleAttribute('data-ready', slide);
+    frame.toggleAttribute('data-placed', option.offsetWidth > 0);
+    ground.style.inlineSize = `${option.offsetWidth}px`;
+    ground.style.blockSize = `${option.offsetHeight}px`;
+    ground.style.transform = `translate(${option.offsetLeft}px, ${option.offsetTop}px)`;
+  };
+
+  // The journey.
+  const walk = one('[data-walk]');
+  const previous = one<HTMLButtonElement>('[data-previous]');
+  const next = one<HTMLButtonElement>('[data-next]');
+  const steps = () => every<HTMLInputElement>(`input[name="step-${chosen('scope').value}"]`);
+  const show = () => {
+    const scope = chosen('scope').value;
+    const list = steps();
+    const at = list.findIndex((input) => input.checked);
+    every('[data-journey]').forEach((el) => el.classList.toggle('current', el.dataset.journey === scope));
+    every(`[data-step^="${scope}-"]`).forEach((el, i) => el.classList.toggle('current', i === at));
+    previous.setAttribute('aria-disabled', String(at === 0));
+    next.setAttribute('aria-disabled', String(at === list.length - 1));
+  };
+  const move = (by: number) => {
+    const list = steps();
+    const at = list.findIndex((input) => input.checked) + by;
+    if (!list[at]) return;
+    list[at].checked = true;
+    place(list[at].closest<HTMLElement>('[data-segmented]')!, true);
+    show();
+    // On a phone the buttons stand under a long step: bring the start of the new one back into view.
+    const start = one(`[data-step="${chosen('scope').value}-${list[at].value}"]`);
+    if (start.getBoundingClientRect().top < 0) start.scrollIntoView({ block: 'start' });
+    const name = list[at].closest('label')!.textContent!.trim().replace(/^\d+\.\s*/, '');
+    one('[data-journey-note]').textContent = walk.dataset.note!.replace('{n}', String(at + 1)).replace('{all}', String(list.length)).replace('{name}', name);
+  };
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+
+  // The evidence.
+  const result = one('[data-result]');
+  const reset = one<HTMLButtonElement>('[data-evidence-reset]');
+  const narrow = () => {
+    const topic = chosen('topic').value;
+    const state = chosen('state').value;
+    let n = 0;
+    every('[data-claim]').forEach((row) => {
+      row.hidden = (topic !== 'all' && row.dataset.topic !== topic) || (state !== 'all' && row.dataset.state !== state);
+      if (!row.hidden) n += 1;
+    });
+    one('[data-evidence-note]').textContent = n ? result.dataset.some!.replace('{n}', String(n)) : result.dataset.empty!;
+    one('[data-evidence-table]').hidden = n === 0;
+    reset.hidden = topic === 'all' && state === 'all';
+  };
+  reset.addEventListener('click', () => {
+    for (const name of ['topic', 'state']) {
+      const first = one<HTMLInputElement>(`input[name="${name}"]`);
+      first.checked = true;
+      place(first.closest<HTMLElement>('[data-segmented]')!, true);
+    }
+    narrow();
+    chosen('topic').focus();
+  });
+
+  root.addEventListener('change', (event) => {
+    const input = event.target as HTMLInputElement;
+    place(input.closest<HTMLElement>('[data-segmented]')!, true);
+    if (input.name === 'topic' || input.name === 'state') narrow();
+    else show();
+  });
+
+  every('[data-segmented-set]').forEach((el) => { el.hidden = false; });
+  walk.hidden = false;
+  result.hidden = false;
+  show();
+  narrow();
+  frames.forEach((frame) => place(frame));
+  const observer = new ResizeObserver((entries) => entries.forEach((e) => place(e.target as HTMLElement)));
+  frames.forEach((frame) => observer.observe(frame));
+</script>

@@ -1,0 +1,15 @@
+---
+// The state of a claim: a word and a shape (full, half, empty circle), so colour is never the only sign.
+import { STATUSES } from '../../data/trust.mjs';
+import { say } from './say.mjs';
+interface Props { ctx: any; id: string }
+const { ctx, id } = Astro.props;
+const status = STATUSES.find((s) => s.id === id)!;
+---
+<span class:list={['state', id]} data-status={id}><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill={id === 'live' ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" />{id === 'building' && <path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" />}</svg>{say(status.name, ctx.locale)}</span>
+<style>
+  .state { display: inline-grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2); align-items: center; font-weight: var(--fw-medium); hyphens: manual; -webkit-hyphens: manual; }
+  .live { color: var(--c-primary-ink); }
+  .none { color: var(--c-ink-2); }
+  svg { inline-size: 1em; block-size: 1em; }
+</style>

@@ -1,0 +1,39 @@
+---
+// One choice from a few, inside one frame. The ground slides under the chosen option (TrustCentre.astro
+// places it). Radio buttons, so arrows, screen readers and forms of input work on their own. The control
+// only narrows what is already on the page: without JavaScript it stays hidden.
+interface Props { name: string; legend: string; options: { value: string; label: string }[]; columns: 'two' | 'four' | 'five' | 'list' }
+const { name, legend, options, columns } = Astro.props;
+---
+<fieldset class="choice-set" data-segmented-set hidden>
+  <legend>{legend}</legend>
+  <div class:list={['frame', columns]} data-segmented>
+    <span class="ground" data-ground aria-hidden="true"></span>
+    {options.map((o, i) => (
+      <label class="chip-option option"><input type="radio" name={name} value={o.value} checked={i === 0} autocomplete="off" /><span>{columns === 'list' && `${i + 1}. `}{o.label}</span></label>
+    ))}
+  </div>
+</fieldset>
+<style>
+  .choice-set { margin: 0; padding: 0; border: 0; min-inline-size: 0; container-type: inline-size; }
+  legend { padding: 0; margin-block-end: var(--sp-2); font-weight: var(--fw-medium); }
+  .frame { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; padding: var(--sp-1); border: var(--line-w) solid var(--c-line-strong); border-radius: var(--r-md); background: var(--c-surface); }
+  .ground { position: absolute; inset-block-start: 0; inset-inline-start: 0; border-radius: var(--r-sm); background: var(--c-inverse); pointer-events: none; }
+  .frame .option { display: flex; inline-size: 100%; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); background: transparent; hyphens: manual; -webkit-hyphens: manual; }
+  .frame .option:hover { background: var(--c-surface-2); }
+  .frame .option:has(input:checked), .frame .option:has(input:checked):hover { background: transparent; color: var(--c-on-inverse); }
+  /* Until the script has placed the ground, the chosen option carries its own. */
+  .frame:not([data-placed]) .option:has(input:checked) { background: var(--c-inverse); }
+  .list .option { justify-content: start; text-align: start; }
+  .option > span { min-inline-size: 0; overflow-wrap: break-word; }
+  @container (min-width: 17rem) { :is(.two, .four, .five) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container (min-width: 36rem) { .four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @container (min-width: 46rem) { .five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .ground[data-ready] { transition: transform var(--dur) var(--ease); }
+  }
+  /* System colours remove the ground: the chosen option carries its own. */
+  @media (forced-colors: active) {
+    .frame .option:has(input:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  }
+</style>

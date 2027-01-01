@@ -1,0 +1,51 @@
+---
+// The laws come from the privacy notice (src/content/pages/privacy.yaml), so the two pages cannot differ.
+import { translator } from '../../i18n/pick.mjs';
+import Status from './Status.astro';
+import Icon from '../Icon.astro';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+const { laws } = ctx.tr(ctx.records.pages.find((p: any) => p.id === 'privacy')).texts;
+const rules = [
+  [t('Olay', 'Event', 'Ereignis'), t('Örneğin bir sayfayı açarsınız ya da onayınızı değiştirirsiniz.', 'For example, you open a page or change your consent.', 'Sie öffnen zum Beispiel eine Seite oder ändern Ihre Einwilligung.')],
+  [t('Koşul', 'Condition', 'Bedingung'), t('Sistem bulunduğunuz yere, oradaki yasaya ve kararınıza bakacak.', 'The system will check where you are, the law there and your choice.', 'Das System prüft dann Ihren Standort, das dortige Gesetz und Ihre Entscheidung.')],
+  [t('Eylem', 'Action', 'Aktion'), t('Sistem size uygun bildirimi gösterecek ya da bir hizmeti kapalı tutacak.', 'The system will show the notice that fits or keep a service switched off.', 'Das System zeigt dann den passenden Hinweis oder lässt einen Dienst ausgeschaltet.')],
+];
+---
+<section class="section" id="laws" aria-labelledby="laws-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="laws-title">{t('Gizlilik yasaları', 'Privacy laws', 'Datenschutzgesetze')}</h2>
+      <p class="section-lead">{laws.text}</p>
+    </div>
+    <p class="table-hint" data-scroll-hint hidden>{ctx.t('table.scrollHint')}</p>
+    <div class="table-wrap" role="region" aria-labelledby="laws-caption" tabindex="0" data-scroll-box>
+      <table>
+        <caption id="laws-caption"><span>{t('Yasalar, kimleri kapsadıkları ve bugünkü durumları', 'Laws, the people they cover and where they stand', 'Gesetze, für wen sie gelten und ihr heutiger Stand')}</span></caption>
+        <thead><tr>{laws.head.map((h: string) => <th scope="col">{h.replace('?', '')}</th>)}</tr></thead>
+        <tbody>{laws.rows.map((row: string[]) => <tr>{row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note">{laws.note}</p>
+    <div class="rules">
+      <div class="intro">
+        <h3>{t('Konuma göre çalışan kurallar', 'Rules that follow your location', 'Regeln nach Ihrem Standort')}</h3>
+        <Status ctx={ctx} id="building" />
+        <p>{t('Gizlilik kuralını bulunduğunuz yere göre seçen bir sistem geliştiriyoruz. Sistem bu sitede henüz çalışmıyor. Bugün herkes için tek kural geçerlidir. Onayınız yoksa hiçbir ölçüm hizmeti yüklenmez.', 'We are developing a system that chooses the privacy rule according to where you are. It does not run on this site yet. Today one rule applies to everyone. Without your consent, no measurement service loads.', 'Wir entwickeln ein System, das die Datenschutzregel nach Ihrem Standort wählt. Auf dieser Website läuft es noch nicht. Heute gilt für alle eine Regel. Ohne Ihre Einwilligung lädt kein Messdienst.')}</p>
+        <a class="more" href={`${ctx.page('privacy')}#sec-rules`}>{t('Ayrıntıyı gizlilik bildiriminde okuyun', 'Read the details in the privacy notice', 'Zum Datenschutzhinweis')}<Icon name="arrow" /></a>
+      </div>
+      <ol>{rules.map(([name, text]) => <li><h4>{name}</h4><p>{text}</p></li>)}</ol>
+    </div>
+  </div>
+</section>
+<style>
+  .section-lead { max-inline-size: var(--text-max); font-size: var(--fs-lead); }
+  .note { margin-block: var(--sp-4) var(--sp-8); color: var(--c-ink-2); }
+  .rules, .intro, ol { display: grid; gap: var(--sp-5); align-content: start; }
+  .intro { justify-items: start; gap: var(--sp-3); }
+  .intro p { max-inline-size: var(--text-max); }
+  ol { padding-inline-start: var(--sp-5); }
+  ol p { color: var(--c-ink-2); margin-block-start: var(--sp-1); }
+  @media (min-width: 60rem) { .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); } }
+</style>
