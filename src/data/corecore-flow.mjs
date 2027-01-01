@@ -23,12 +23,12 @@ const flow = (w) => ({
 
 export const corecoreFlow = {
   'tr-TR': flow({
-    title: 'Deniz iki şirkette çalışıyor', story: 'Deniz iki şirkete danışmanlık veriyor. Kuzey Mobilya’da yönetici, Liman Kargo’da üye. İki şirket de aynı uygulamayı kullanıyor. Her şirkette bir çalışan izin istedi.',
+    title: 'Deniz iki şirkette çalışıyor', story: 'Deniz iki şirkete danışmanlık veriyor. Kuzey Mobilya’da yönetici, Liman Kargo’da üye. İki şirket de aynı uygulamayı kullanıyor. Her şirkette bir çalışan yıllık izin istedi.',
     signIn: 'Deniz tek hesapla giriş yapar ve iki şirketini görür.', companies: 'Deniz’in şirketleri', manager: 'Yönetici', member: 'Üye',
-    ask: 'Deniz, Liman Kargo’dan kendisi için izin ister.', company: 'Şirket', approval: 'Onay', waiting: 'Yöneticiyi bekliyor',
-    choose: 'Deniz bir şirket seçer', check: 'corecore, Deniz’in bu şirketteki yetkisine bakar.', role: 'Deniz’in rolü', approve: 'İzin onaylama', can: 'Onaylayabilir', cannot: 'Onaylayamaz',
-    approves: 'Deniz çalışanın izin talebini onaylar.', request: 'İzin talebi', approved: 'Onaylandı', otherCompany: 'Liman Kargo kayıtları', hidden: 'Görünmüyor',
-    ownOnly: 'Deniz burada yalnız kendi talebini görür.', own: 'Deniz’in izin talebi', visible: 'Görünüyor', others: 'Başka çalışanın talebi',
+    ask: 'Deniz, Liman Kargo’dan kendisi için yıllık izin ister.', company: 'Şirket', approval: 'Onay', waiting: 'Yöneticiyi bekliyor',
+    choose: 'Deniz bir şirket seçer', check: 'corecore, Deniz’in bu şirketteki yetkisine bakar.', role: 'Deniz’in rolü', approve: 'Yıllık izin onaylama', can: 'Onaylayabilir', cannot: 'Onaylayamaz',
+    approves: 'Deniz çalışanın yıllık izin talebini onaylar.', request: 'Yıllık izin talebi', approved: 'Onaylandı', otherCompany: 'Liman Kargo kayıtları', hidden: 'Görünmüyor',
+    ownOnly: 'Deniz burada yalnız kendi talebini görür.', own: 'Deniz’in yıllık izin talebi', visible: 'Görünüyor', others: 'Başka çalışanın talebi',
   }),
   'en-GB': flow({
     title: 'Deniz works with two companies', story: 'Deniz advises two companies. At Kuzey Mobilya, Deniz is a manager. At Liman Kargo, Deniz is a member. Both companies use the same application. One employee in each company has asked for leave.',

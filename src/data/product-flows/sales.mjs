@@ -138,7 +138,7 @@ export const sales = {
               { who: 'Okan Bey', does: 'Okan Bey numuneyi beğenir ve fiyat teklifi ister.', screen: { title: 'Satış fırsatı', rows: [['Numune', 'Beğenildi', 'ok'], ['Adım', 'Fiyat teklifi hazırlanacak', 'wait']] } },
             ] },
             { label: 'Kaydı okumadan arar ve fiyat söyler', steps: [
-              { who: 'Elif', does: 'Okan Bey numuneyi sorar. Elif bu sözü bilmiyor.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numune hâlâ gelmedi', 'stop'], ['Sonraki adım', 'Salı günkü iş yapılmadı', 'stop'], ['Sorumlu', 'Elif', 'plain']] } },
+              { who: 'Elif', does: 'Okan Bey çarşamba günü numuneyi sorar. Elif bu sözü bilmiyor.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numune hâlâ gelmedi', 'stop'], ['Sonraki adım', 'Salı günkü iş yapılmadı', 'stop'], ['Sorumlu', 'Elif', 'plain']] } },
               { who: 'Satış müdürü', does: 'Müdür geciken adımı listede görür ve Elif’i uyarır.', screen: { title: 'Geciken işler', rows: [['Okan Bey, numune', 'Bir gün gecikti', 'stop'], ['Yapılacak iş', 'Numuneyi bugün gönderin', 'wait']] } },
             ] },
           ],
@@ -175,7 +175,7 @@ export const sales = {
               { who: 'Okan', does: 'Okan likes the sample and asks for a quote.', screen: { title: 'Sales opportunity', rows: [['Sample', 'Liked', 'ok'], ['Step', 'Quote to be prepared', 'wait']] } },
             ] },
             { label: 'Calls without reading the record and names a price', steps: [
-              { who: 'Elif', does: 'Okan asks about the sample. Elif does not know about this promise.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Sample still has not come', 'stop'], ['Next step', 'Tuesday’s task was not done', 'stop'], ['Person in charge', 'Elif', 'plain']] } },
+              { who: 'Elif', does: 'On Wednesday Okan asks about the sample. Elif does not know about this promise.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Sample still has not come', 'stop'], ['Next step', 'Tuesday’s task was not done', 'stop'], ['Person in charge', 'Elif', 'plain']] } },
               { who: 'Sales manager', does: 'The manager sees the late step in the list and alerts Elif.', screen: { title: 'Late tasks', rows: [['Okan, sample', 'One day late', 'stop'], ['Next task', 'Send the sample today', 'wait']] } },
             ] },
           ],
@@ -212,7 +212,7 @@ export const sales = {
               { who: 'Okan', does: 'Okan gefällt das Muster und er bittet um ein Angebot.', screen: { title: 'Verkaufschance', rows: [['Muster', 'Gefällt', 'ok'], ['Schritt', 'Angebot wird vorbereitet', 'wait']] } },
             ] },
             { label: 'Ruft ohne Blick in den Eintrag an und nennt einen Preis', steps: [
-              { who: 'Elif', does: 'Okan fragt nach dem Muster. Elif weiß nichts von dieser Zusage.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Muster ist noch nicht da', 'stop'], ['Nächster Schritt', 'Aufgabe vom Dienstag ist offen', 'stop'], ['Zuständig', 'Elif', 'plain']] } },
+              { who: 'Elif', does: 'Am Mittwoch fragt Okan nach dem Muster. Elif weiß nichts von dieser Zusage.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Muster ist noch nicht da', 'stop'], ['Nächster Schritt', 'Aufgabe vom Dienstag ist offen', 'stop'], ['Zuständig', 'Elif', 'plain']] } },
               { who: 'Vertriebsleitung', does: 'Die Leitung sieht den verspäteten Schritt in der Liste und spricht Elif an.', screen: { title: 'Verspätete Aufgaben', rows: [['Okan, Muster', 'Einen Tag verspätet', 'stop'], ['Nächste Aufgabe', 'Muster heute senden', 'wait']] } },
             ] },
           ],

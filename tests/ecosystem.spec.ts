@@ -285,3 +285,31 @@ test('scenario: the steps behind an open approval say that they come later', asy
   await expect(page.locator('[data-eco-plan]')).toHaveAttribute('data-outcome', 'done');
   await expect(later.filter({ visible: true })).toHaveCount(0);
 });
+
+// The answer sticks to the lower edge on a phone. A focused choice must never lie below it (WCAG 2.4.11).
+for (const path of ['tr/ekosistem', 'de/oekosystem']) {
+  test(`the answer never covers the focused choice, /${path}`, async ({ page, browserName }) => {
+    const keys = tabKeys(browserName);
+    for (const [width, height] of [[320, 568], [640, 320]]) {
+      await page.setViewportSize({ width, height });
+      await open(page, path);
+      const covered = () => page.evaluate(() => {
+        const input = document.activeElement as HTMLInputElement;
+        if (!input.closest('.choices-column')) return null;
+        const label = input.closest('label')!.getBoundingClientRect();
+        const answer = document.querySelector('[data-plan-outcome]')!.getBoundingClientRect();
+        return Math.min(label.bottom, answer.bottom) - Math.max(label.top, answer.top) > 2 ? input.value : '';
+      });
+      await page.locator('input[name="eco-role"]').first().focus();
+      await page.keyboard.press(keys.next);
+      await page.keyboard.press(keys.prev);
+      for (let group = 0; group < 4; group += 1) {
+        for (let i = 0; i < 8; i += 1) {
+          await page.keyboard.press('ArrowDown');
+          expect(await covered()).toBe('');
+        }
+        await page.keyboard.press(keys.next);
+      }
+    }
+  });
+}

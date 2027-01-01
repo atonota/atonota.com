@@ -17,12 +17,12 @@ export function plan({ role, sector, country, job }) {
   const right = RIGHTS[role]?.[job] ?? RIGHTS[role]?.['*'];
   const work = [`job-${job}-1`, `sector-${sector}`, right === 'start' ? 'approval-wait' : 'approval-own', `job-${job}-2`, `job-${job}-3`, 'notice'];
   const law = [`country-${country}`, ...(country === 'ca' ? ['signal'] : []), 'measure'];
-  if (!right) return { outcome: 'stopped', steps: ['signin', 'company', `denied-${job}`], skipped: work.filter((key) => key !== 'approval-own'), rules: ['access-no', ...law] };
+  if (!right) return { outcome: 'stopped', steps: ['signin', 'company', `denied-${job}`], skipped: work, rules: ['access-no', ...law] };
   return {
     outcome: right === 'start' ? 'waiting' : 'done',
     steps: ['signin', 'company', `allowed-${job}`, ...work],
     skipped: [],
-    rules: ['access-yes', right === 'start' ? 'approve-other' : 'approve-own', `rule-${sector}`, ...law],
+    rules: ['access-yes', `rule-${sector}`, right === 'start' ? 'approve-other' : 'approve-own', ...law],
   };
 }
 

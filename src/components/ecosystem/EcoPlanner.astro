@@ -195,6 +195,11 @@ const later = (key: string) => (/^(job-.*-[23]|notice)$/.test(key) ? L(ui.later)
       z-index: 1;
     }
 
+    /* With the keyboard the focused choice could lie below the answer, so the answer stays in its place. */
+    :global(html[data-kbd]) .outcome {
+      position: static;
+    }
+
     .choices-column :global(input) {
       scroll-margin-block: var(--sp-10) 9rem;
     }
