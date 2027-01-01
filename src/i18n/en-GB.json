@@ -101,7 +101,7 @@
     "thesis": "In short",
     "links": "Websites and source code",
     "news": "News about {name}",
-    "ctaTitle": "Questions about {name}?",
+    "ctaTitle": "Write to us about {name}",
     "ctaText": "The contact page gives our e-mail address, our postal address and the public channels on GitHub.",
     "ctaButton": "Go to contact"
   },

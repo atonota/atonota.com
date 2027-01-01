@@ -31,8 +31,8 @@ for (const folder of Object.keys(PAGES)) {
     const text = (await page.locator('body').innerText()) + (await page.title());
     expect(text).not.toMatch(/idp[ -]pass/i);
     for (const id of SECTIONS) await expect(page.locator(`main h2#${id}`), id).toBeVisible();
-    // Headings, labels and sentences of the new parts are statements.
-    for (const part of await page.locator('[data-idpass-flow], .article').allInnerTexts()) expect(part).not.toContain('?');
+    // Headings, labels and sentences of the whole page are statements.
+    expect(await page.locator('main').innerText()).not.toContain('?');
     expect(await page.locator('main a[href*="idp-pass"]').count()).toBe(0);
   });
 }
@@ -113,8 +113,13 @@ for (const width of [320, 1366]) {
     // The first choice moves neither answer, so a second tap on the same place cannot hit the other one.
     const tops = () => labels.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top + scrollY)));
     const untouched = await tops();
+    const settled = () => frame.evaluate(async (el) => {
+      const thumb = el.querySelector('[data-thumb]')!;
+      thumb.getBoundingClientRect();
+      await Promise.all(thumb.getAnimations().map((move) => move.finished));
+    });
     await labels.nth(0).click();
-    await page.waitForTimeout(500);
+    await settled();
     expect(await tops()).toEqual(untouched);
     const place = () => frame.evaluate((el) => {
       const r = el.querySelector('[data-thumb]')!.getBoundingClientRect(), f = el.getBoundingClientRect();
@@ -123,22 +128,23 @@ for (const width of [320, 1366]) {
     const sizes = () => labels.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.x, r.width, r.height]; }));
     const from = await place();
     const before = await sizes();
-    const path = await frame.evaluate(async (el) => {
+    // The movement is stopped halfway, so the check does not depend on how many frames a busy machine draws.
+    const halfway = await frame.evaluate((el) => {
       const thumb = el.querySelector('[data-thumb]')!;
-      const out: number[] = [];
       (el.querySelectorAll('input')[1] as HTMLInputElement).click();
-      const end = performance.now() + 450;
-      while (performance.now() < end) {
-        await new Promise((r) => requestAnimationFrame(r));
-        const r = thumb.getBoundingClientRect(), f = el.getBoundingClientRect();
-        out.push(r.x - f.x + r.y - f.y);
-      }
-      return out;
+      thumb.getBoundingClientRect();
+      const moves = thumb.getAnimations();
+      for (const move of moves) { move.pause(); move.currentTime = Number(move.effect!.getComputedTiming().duration) / 2; }
+      const r = thumb.getBoundingClientRect(), f = el.getBoundingClientRect();
+      for (const move of moves) move.play();
+      return r.x - f.x + r.y - f.y;
     });
+    await settled();
     const to = await place();
     const a = from.x + from.y, b = to.x + to.y;
     expect(Math.abs(b - a)).toBeGreaterThan(30);
-    expect(path.some((p) => p > a + 3 && p < b - 3), `the background is seen between both places: ${path.map(Math.round)}`).toBe(true);
+    expect(halfway, 'the background is seen between both places').toBeGreaterThan(a + 3);
+    expect(halfway, 'the background is seen between both places').toBeLessThan(b - 3);
     expect(await sizes()).toEqual(before);
     // The background lies under the chosen label, and the frame holds both.
     const label = await labels.nth(1).evaluate((el) => { const r = el.getBoundingClientRect(), f = el.closest('[data-decision]')!.getBoundingClientRect(); return { x: r.x - f.x, y: r.y - f.y, w: r.width, h: r.height }; });

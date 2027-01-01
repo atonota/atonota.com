@@ -67,7 +67,7 @@ translations:
 
       ## Giriş ile yetki ayrı işlerdir
 
-      Oturum açmak, üye davet etmeye yetmez. Örneğin [{{corecore}}](/~portfolio/corecore) seçilen şirketteki davet yetkisini ayrıca kontrol eder. Yetkisi olmayan kişi oturum açabilir. Yeni üye davet edemez.
+      Giriş yapmak, üye davet etmeye yetmez. Örneğin [{{corecore}}](/~portfolio/corecore) seçilen şirketteki davet yetkisini ayrıca kontrol eder. Yetkisi olmayan kişi giriş yapabilir. Yeni üye davet edemez.
 
       [Davet örneğini inceleyin](/~page/research)
 

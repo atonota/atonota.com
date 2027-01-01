@@ -11,7 +11,7 @@ const ICONS: Record<string, string> = { ok: 'check', wait: 'info', stop: 'close'
 <div class="scene">
   <p>{step.does}</p>
   <dl class="screen">
-    <div class="title"><dt class="sr-only">{t('Ekran', 'Screen', 'Anzeige')}</dt><dd>{step.screen.title}</dd></div>
+    <div class="title"><dt class="sr-only">{t('Durum özeti', 'Summary of this moment', 'Stand in diesem Moment')}</dt><dd>{step.screen.title}</dd></div>
     {step.screen.rows.map(([label, value, state]) => (
       <div class="row"><dt>{label}</dt><dd data-state={state}>{ICONS[state] && <Icon name={ICONS[state]} size={16} />}{value}</dd></div>
     ))}
