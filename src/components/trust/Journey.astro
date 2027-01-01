@@ -1,0 +1,81 @@
+---
+import { translator } from '../../i18n/pick.mjs';
+import { CLAIMS, JOURNEYS } from '../../data/trust.mjs';
+import { say } from './say.mjs';
+import Segmented from './Segmented.astro';
+import Status from './Status.astro';
+import Proof from './Proof.astro';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+const claimOf = (id: string): any => CLAIMS.find((c) => c.id === id);
+---
+<section class="section band" id="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="journey-title">{t('Verinizin yolculuğu', 'The journey of your data', 'Der Weg Ihrer Daten')}</h2>
+      <p class="section-lead">{t('Bu site bugün açık. Ürünler ise geliştiriliyor. İkisini bu yüzden ayrı gösteriyoruz.', 'This website is open today. The products are still in development, so we show the two separately.', 'Diese Website ist heute verfügbar. Die Produkte sind in Entwicklung. Deshalb zeigen wir beides getrennt.')}</p>
+    </div>
+    <div class="scope"><Segmented name="scope" columns="two" legend={t('Yolculuğu seçin', 'Choose a journey', 'Weg auswählen')} options={JOURNEYS.map((j) => ({ value: j.id, label: say(j.name, ctx.locale) }))} /></div>
+    {JOURNEYS.map((j, n) => (
+      <div class:list={['journey', { current: n === 0 }]} data-journey={j.id}>
+        <h3>{say(j.name, ctx.locale)}</h3>
+        <div class="layout">
+          <Segmented name={`step-${j.id}`} columns="list" legend={t('Adımı seçin', 'Choose a step', 'Schritt auswählen')} options={j.steps.map((s) => ({ value: s.id, label: say(s.name, ctx.locale) }))} />
+          <div class="stack">
+            {j.steps.map((s, i) => {
+              const claim = claimOf(s.claim);
+              return (
+                <div class:list={['step', { current: i === 0 }]} data-step={`${j.id}-${s.id}`}>
+                  <h4>{i + 1}. {say(s.name, ctx.locale)}</h4>
+                  <dl>
+                    <div><dt>{t('Ne olur', 'What happens', 'Was geschieht')}</dt><dd>{say(s.what, ctx.locale)}</dd></div>
+                    <div><dt>{t('Nerede durur', 'Where it is kept', 'Wo es liegt')}</dt><dd>{say(s.where, ctx.locale)}</dd></div>
+                    <div><dt>{t('Kim görür', 'Who sees it', 'Wer es sieht')}</dt><dd>{say(s.who, ctx.locale)}</dd></div>
+                    <div><dt>{t('Ne yaptık', 'What we did', 'Was wir getan haben')}</dt><dd>{say(claim.text, ctx.locale)}</dd></div>
+                    <div><dt>{t('Sınırı', 'Its limit', 'Grenze')}</dt><dd>{say(claim.limit, ctx.locale)}</dd></div>
+                    <div><dt>{t('Durumu', 'Where it stands', 'Stand')}</dt><dd><Status ctx={ctx} id={claim.status} />{claim.proof && <Proof ctx={ctx} items={claim.proof} />}</dd></div>
+                  </dl>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    ))}
+    <div class="walk" data-walk hidden data-note={t('{n}. adım, toplam {all} adım: {name}', 'Step {n} of {all}: {name}', 'Schritt {n} von {all}: {name}')}>
+      <button type="button" class="btn btn-secondary" data-previous aria-disabled="true">{t('Önceki adım', 'Previous step', 'Vorheriger Schritt')}</button>
+      <button type="button" class="btn btn-primary" data-next aria-disabled="false">{t('Sonraki adım', 'Next step', 'Nächster Schritt')}</button>
+      <p class="sr-only" role="status" data-journey-note></p>
+    </div>
+  </div>
+</section>
+<style>
+  .section-lead { max-inline-size: var(--text-max); font-size: var(--fs-lead); }
+  .scope { max-inline-size: 30rem; margin-block-end: var(--sp-6); }
+  .journey { margin-block-end: var(--sp-7); }
+  .journey > h3 { font-size: var(--fs-quote); font-weight: var(--fw-book); margin-block-end: var(--sp-5); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-7); }
+  .step { min-inline-size: 0; scroll-margin-block-start: var(--sp-5); }
+  h4 { font-size: var(--fs-quote); font-weight: var(--fw-book); line-height: 1.15; margin-block-end: var(--sp-5); }
+  dl { display: grid; gap: var(--sp-4); }
+  dl > div { display: grid; gap: var(--sp-1); }
+  dt { color: var(--c-ink-2); font-weight: var(--fw-medium); }
+  dd { max-inline-size: var(--text-max); font-size: var(--fs-text); }
+  .walk { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--action-min)), 1fr)); gap: var(--sp-3); max-inline-size: calc(2 * var(--action-max) + var(--sp-3)); }
+  .walk [aria-disabled="true"] { background: transparent; border-color: var(--c-line); color: var(--c-ink-2); cursor: default; }
+  /* With the script one step shows at a time. All steps share one cell, so the height never changes. */
+  :global(html.js) .journey { margin-block-end: var(--sp-5); }
+  :global(html.js) .journey:not(.current) { display: none; }
+  :global(html.js) .journey > h3 { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :global(html.js) .step { grid-area: 1 / 1; transition: opacity var(--dur) var(--ease); }
+  :global(html.js) .step:not(.current) { opacity: 0; visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { :global(html.js) .step { transition: none; } }
+  @media (min-width: 40rem) { dl > div { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--sp-4); } }
+  @media (min-width: 60rem) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    :global(html.js) .layout { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--sp-8); }
+    :global(html.js) .walk { margin-inline-start: calc((100% - var(--sp-8)) * 2 / 7 + var(--sp-8)); }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+import { translator } from '../../i18n/pick.mjs';
+import { CHECKED, CLAIMS, SCOPES, STATUSES, TOPICS } from '../../data/trust.mjs';
+import { say } from './say.mjs';
+import Segmented from './Segmented.astro';
+import Status from './Status.astro';
+import Proof from './Proof.astro';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+const all = { value: 'all', label: t('Tümü', 'All', 'Alle') };
+const options = (list: any[]) => [all, ...list.map((o) => ({ value: o.id, label: say(o.name, ctx.locale) }))];
+---
+<section class="section" id="evidence" aria-labelledby="evidence-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="evidence-title">{t('Kanıt tablosu', 'Evidence table', 'Tabelle der Nachweise')}</h2>
+      <p class="section-lead">{t('Her satırda bir koruma var. Kanıt ve son denetim tarihi sağdaki sütunlardadır. Kaynak bağlantısı, incelediğimiz sürümün dosyasını açar.', 'Each row shows one protection. The evidence and the last review date are in the columns on the right. The source link opens the file in the version we reviewed.', 'Jede Zeile zeigt einen Schutz. Nachweis und Datum der letzten Prüfung stehen in den Spalten rechts. Der Link zur Quelle öffnet die Datei in der geprüften Version.')}</p>
+    </div>
+    <dl class="key">
+      {STATUSES.map((s) => <div><dt><Status ctx={ctx} id={s.id} /></dt><dd>{say(s.text, ctx.locale)}</dd></div>)}
+    </dl>
+    <p class="trial">{t('Ürün testlerinin çoğu gerçek sunucu yerine bir örneğini kullanır.', 'Most product tests use a stand-in for the real server.', 'Die meisten Produkttests nutzen einen Ersatz für den echten Server.')}</p>
+    <div class="filters">
+      <Segmented name="topic" columns="five" legend={t('Konu', 'Topic', 'Thema')} options={options(TOPICS)} />
+      <Segmented name="state" columns="four" legend={t('Durum', 'State', 'Stand')} options={options(STATUSES)} />
+    </div>
+    <div class="result" data-result hidden data-some={t('{n} kayıt gösteriliyor.', 'Records shown: {n}.', 'Angezeigte Einträge: {n}.')} data-empty={t('Bu seçimle eşleşen kayıt yok. Konuyu ya da durumu değiştirin.', 'No record matches this choice. Change the topic or the state.', 'Zu dieser Auswahl gibt es keinen Eintrag. Ändern Sie Thema oder Stand.')}>
+      <p role="status" data-evidence-note></p>
+      <button type="button" class="btn btn-secondary" data-evidence-reset hidden>{t('Bütün kayıtları göster', 'Show all records', 'Alle Einträge zeigen')}</button>
+    </div>
+    <div data-evidence-table>
+      <p class="table-hint" data-scroll-hint hidden>{ctx.t('table.scrollHint')}</p>
+      <div class="table-wrap" role="region" aria-labelledby="evidence-caption" tabindex="0" data-scroll-box>
+        <table>
+          <caption id="evidence-caption"><span>{t('Korumalar, durumları ve kaynakları', 'Protections, where they stand and their sources', 'Schutzmaßnahmen, ihr Stand und ihre Quellen')}</span></caption>
+          <thead>
+            <tr>
+              <th scope="col" class="what">{t('Koruma, durumu ve sınırı', 'Protection, state and limit', 'Schutz, Stand und Grenze')}</th>
+              <th scope="col" class="proof">{t('Kanıt', 'Evidence', 'Nachweis')}</th>
+              <th scope="col" class="date">{t('Son denetim', 'Last reviewed', 'Zuletzt geprüft')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CLAIMS.map((c: any) => (
+              <tr data-claim={c.id} data-topic={c.topic} data-state={c.status}>
+                <th scope="row"><span class="where">{say(TOPICS.find((x) => x.id === c.topic)!.name, ctx.locale)}, {say(SCOPES[c.scope as keyof typeof SCOPES], ctx.locale)}</span>{say(c.text, ctx.locale)}<Status ctx={ctx} id={c.status} /><span class="limit">{c.limit ? say(c.limit, ctx.locale) : t('Bu koruma henüz yok.', 'This protection does not exist yet.', 'Diesen Schutz gibt es noch nicht.')}</span></th>
+                <td class="sources">{c.proof ? <Proof ctx={ctx} items={c.proof} /> : t('Gösterecek kaynak yok.', 'There is no source to show.', 'Es gibt keine Quelle dazu.')}</td>
+                <td class="muted"><time datetime={CHECKED}>{ctx.date(CHECKED)}</time></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">{t('Bu sayfayı hazırlarken dosyaları ve testleri okuduk. Bu, bağımsız bir denetim değildir.', 'We read the files and the tests while preparing this page. This is not an independent audit.', 'Beim Erstellen dieser Seite haben wir Dateien und Tests gelesen. Eine unabhängige Prüfung ist das nicht.')}</p>
+  </div>
+</section>
+<style>
+  .section-lead { max-inline-size: var(--text-max); font-size: var(--fs-lead); }
+  .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--sp-5) var(--sp-6); margin-block-end: var(--sp-7); }
+  .key dd { color: var(--c-ink-2); margin-block-start: var(--sp-1); }
+  .trial { margin-block-end: var(--sp-6); color: var(--c-ink-2); max-inline-size: var(--measure); }
+  .filters { display: grid; gap: var(--sp-5); }
+  .result { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); min-block-size: calc(var(--hit) + 2 * var(--sp-4)); padding-block: var(--sp-4); }
+  .note { margin-block-start: var(--sp-5); color: var(--c-ink-2); max-inline-size: var(--measure); }
+  /* State and limit stand under their claim, so a phone shows all three before the table is scrolled. */
+  table { min-inline-size: 38rem; table-layout: fixed; }
+  .what { inline-size: 42%; }
+  .proof { inline-size: 38%; }
+  .date { inline-size: 20%; }
+  .limit { display: block; margin-block-start: var(--sp-2); color: var(--c-ink-2); font-weight: var(--fw-regular); }
+  tbody th :global([data-status]) { display: grid; margin-block-start: var(--sp-2); }
+  tbody th { line-height: 1.45; }
+  tbody :is(th, td) { padding-block: var(--sp-4); }
+  /* Link rows are as tall as a finger needs; the first one still lines up with the text beside it. */
+  .sources :global(.proofs) { margin-block: calc((1lh - var(--hit)) / 2); }
+  .where { display: block; margin-block-end: var(--sp-1); color: var(--c-ink-2); font-weight: var(--fw-regular); font-size: var(--fs-small); }
+  .muted { color: var(--c-ink-2); }
+</style>

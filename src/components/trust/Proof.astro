@@ -1,0 +1,24 @@
+---
+// The sources behind a claim. Every one opens: a file at the reviewed version, a page or a file of this site.
+import { PROOF_KINDS, proofHref } from '../../data/trust.mjs';
+import { SITE_BASE } from '../../site.config.mjs';
+import { translator } from '../../i18n/pick.mjs';
+import { say } from './say.mjs';
+import Icon from '../Icon.astro';
+interface Props { ctx: any; items: any[] }
+const { ctx, items } = Astro.props;
+// The linked documents are written in Turkish. Readers of the other languages see that before they open one.
+const turkish = translator(ctx.locale)('', ' (in Turkish)', ' (auf Türkisch)');
+const href = (p: any) => (p.page ? ctx.page(p.page) : p.file ? `${SITE_BASE}/${p.file}` : proofHref(p));
+---
+<ul role="list" class="proofs">
+  {items.map((p) => (
+    <li><a class="proof" href={href(p)}><span><span class="kind">{say(PROOF_KINDS[p.kind as keyof typeof PROOF_KINDS], ctx.locale)}:</span> {say(p.name, ctx.locale)}{p.kind === 'doc' && turkish}</span>{p.repo && <Icon name="external" />}</a></li>
+  ))}
+</ul>
+<style>
+  .proofs { list-style: none; display: grid; justify-items: start; }
+  .proof { display: inline-grid; grid-template-columns: minmax(0, max-content) auto; align-items: center; gap: var(--sp-2); min-block-size: var(--hit); min-inline-size: var(--hit); padding-block: var(--sp-1); line-height: 1.35; }
+  .kind { color: var(--c-ink-2); }
+  .proof :global(.icon) { inline-size: 1em; block-size: 1em; }
+</style>
