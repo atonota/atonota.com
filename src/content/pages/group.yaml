@@ -2,73 +2,285 @@ id: group
 type: page
 owner: company
 sections:
-  - id: company
+  - id: parent
+    type: facts
+  - id: pillars
+    type: bento
+    band: true
+    items:
+      - { id: legal_separation, icon: building }
+      - { id: founder_autonomy, icon: users }
+      - { id: capital_discipline, icon: scale }
+      - { id: data_isolation, icon: shield }
+  - id: matrix
+    type: table
+  - id: distinctions
     type: statement
-  - id: relationships
-    type: statement
+    band: true
+  - id: verification
+    type: steps
+    items:
+      - id: check_entity
+      - id: check_relationship
+      - id: check_channel
+  - id: faq
+    type: faq
+    band: true
+    items:
+      - id: q_contract
+      - id: q_products
+      - id: q_platform
+      - id: q_disclosure
 translations:
   de-DE:
     status: published
     title: Gruppenstruktur
-    summary: Die Holding beteiligt sich an Technologieunternehmen. Die Gründerinnen und Gründer führen ihre Unternehmen eigenständig.
+    summary: "{{company}} ist die Dachgesellschaft der Gruppe mit Sitz in Istanbul. Sie beteiligt sich mit Eigenkapital an rechtlich selbstständigen Technologieunternehmen, die von ihren Gründungsteams eigenständig geführt werden."
     texts:
-      company:
-        title: Die Holding und die Unternehmen der Gruppe
+      parent:
+        title: Eckdaten der Dachgesellschaft
+        text: Rechtliche Identität und organisatorische Einordnung der Muttergesellschaft für Geschäftspartner, Gründerteams und Investoren.
+        rows:
+          - ["Eingetragene Firma", "{{company}}"]
+          - ["Rechtsform", "Anonim Şirket (Aktiengesellschaft nach türkischem Recht)"]
+          - ["Sitz der Gesellschaft", "Başakşehir, Istanbul, Türkei"]
+          - ["Steueramt und Nummer", "{{tax_office}}, {{tax_number}}"]
+          - ["Kerntätigkeit", "Eigenkapitalbeteiligung an Technologieunternehmen und Verwaltung eigener Anteile"]
+          - ["Zentraler Kontakt", "{{email}}"]
+      pillars:
+        title: Grundprinzipien unserer Gruppenordnung
+        text: Vier verbindliche Regeln bestimmen das Verhältnis zwischen der Dachgesellschaft, den operativen Gesellschaften und der technischen Infrastruktur.
+      legal_separation:
+        title: Trennung der Rechtsträger
+        text: Jede Gesellschaft innerhalb der Gruppe besitzt eine eigene Rechtspersönlichkeit, eigene Bücher und eigene vertragliche Verpflichtungen. Verbindlichkeiten eines Unternehmens gehen nicht automatisch auf die Dachgesellschaft oder auf andere Unternehmen über.
+      founder_autonomy:
+        title: Operative Eigenständigkeit
+        text: Die Gründerinnen und Gründer verantworten Produktstrategie, Softwareentwicklung, Preisgestaltung, Teamaufbau und Kundenbeziehungen. Die Dachgesellschaft greift nicht in das Tagesgeschäft ein.
+      capital_discipline:
+        title: Langfristige Kapitalallokation
+        text: "{{holding}} konzentriert sich auf die Bereitstellung von Eigenkapital, die Prüfung wirtschaftlicher Meilensteine und die langfristige Begleitung auf Gesellschafterebene."
+      data_isolation:
+        title: Getrennte Daten- und Systemgrenzen
+        text: Gemeinsame Softwarearchitekturen wie {{corecore}} sehen je Unternehmen eine eigene Website und Datenbank vor. Eine Beteiligung führt niemals zur Zusammenlegung von Kundendatenbeständen.
+      matrix:
+        title: Zuständigkeits- und Vertragsmatrix
+        text: Übersicht darüber, welche Aufgaben bei der Dachgesellschaft liegen und welche Entscheidungen die jeweiligen Unternehmen selbst treffen.
+        caption: Verteilung von Entscheidungsbefugnis, Vertragspartei und Nachweisquellen in der Gruppe
+        head:
+          - "Aufgabenfeld"
+          - "Dachgesellschaft ({{holding}})"
+          - "Beteiligungsunternehmen"
+          - "Öffentliche Quelle"
+        rows:
+          - ["Kapitaleinsatz und Anteile", "Entscheidet über eigene Beteiligungen und Kapitalzusagen", "Plant den Mittelbedarf für Produkt und Betrieb", "Investitionsansatz und Portfolio"]
+          - ["Produktentwicklung und Betrieb", "Keine Steuerung von Funktionen oder Entwicklungszyklen", "Legt Produktplanung, Architektur und Support fest", "Produktstatus und Unternehmensangaben"]
+          - ["Kundenverträge und Rechnungen", "Nur Vertragspartei bei ausdrücklicher Nennung von {{company}}", "Schließt Verträge ab und stellt Rechnungen im eigenen Namen", "Impressum und jeweiliger Vertrag"]
+          - ["Lieferanten und Kooperationen", "Wählt nur Dienstleister für den eigenen Holdingbetrieb", "Verhandelt und unterzeichnet eigene Lieferverträge", "Technologieökosystem und Partnerseite"]
+          - ["Veröffentlichungen und Datenschutz", "Verantwortet diese Website und freigegebene Gruppenangaben", "Verantwortet eigene Dienste, Zusagen und Kundendaten", "Datenschutz und Sicherheitsmeldeweg"]
+        note: Maßgeblich für jedes Rechtsgeschäft ist ausschließlich der im Vertrag oder auf der Rechnung ausgewiesene Rechtsträger.
+      distinctions:
+        title: Produkte, Beteiligungen, Forschung und Lieferanten klar trennen
+        lead: Die Anzahl der auf dieser Website beschriebenen Produkte oder Technologiefelder lässt keinen Rückschluss auf die Anzahl der Tochtergesellschaften zu.
         md: |-
-          {{holding}} ist die Dachgesellschaft mit Sitz in Istanbul. Der vollständige Firmenname lautet {{company}}. Im [Impressum](/~page/impressum) finden Sie die Angaben zur Gesellschaft für Ihre Geschäftskorrespondenz.
+          Ein einzelnes Unternehmen kann mehrere Anwendungen unter verschiedenen Marken entwickeln. Ebenso trennen wir in unserer Kommunikation vier Sachverhalte konsequent voneinander.
 
-          Die Holding erwirbt Anteile an Technologieunternehmen. Die Gründerinnen und Gründer entscheiden weiterhin über das Tagesgeschäft. Sie legen mit ihren Teams fest, welche Produktfunktionen sie als Nächstes entwickeln und wie sie Kunden betreuen.
+          Im [Portfolio](/~page/portfolio) erscheinen ausschließlich Beteiligungen, deren Nennung von den beteiligten Parteien freigegeben wurde. Unter [Produktstatus](/~page/product_status) dokumentieren wir den Entwicklungsstand der Plattformen {{corecore}} und {{idpass}}, die derzeit entwickelt werden.
 
-          Im [Portfolio](/~page/portfolio) können Sie die veröffentlichten Angaben zu den einzelnen Unternehmen nachlesen. Achten Sie dabei auf den Namen der Gesellschaft und die Beschreibung der Beteiligung.
-      relationships:
-        title: Produkte, Beteiligungen und Lieferanten
-        md: |-
-          Ein Unternehmen kann mehrere Produkte unter verschiedenen Marken anbieten. Aus der Anzahl der Produkte lässt sich deshalb nicht auf die Anzahl der Beteiligungen schließen. Den aktuellen Stand eines einzelnen Angebots finden Sie unter [Produktstatus](/~page/product_status).
+          Die [15 Investitionsschwerpunkte](/~page/investment_focus) beschreiben Felder unserer technischen und wirtschaftlichen Analyse. Die [73 Produktpläne](/~page/product_vision) bilden den langfristigen Anwendungskatalog für {{corecore}}. Keines dieser Verzeichnisse stellt eine Liste bestehender Konzerngesellschaften dar.
 
-          Wenn Sie eine Rechnung prüfen, vergleichen Sie den Firmennamen auf der Rechnung mit Ihrem Vertrag. Der Produktname allein sagt Ihnen nicht, mit wem Sie den Vertrag geschlossen haben.
-
-          Fragen zu einzelnen Rechnungsposten richten Sie am besten an das ausstellende Unternehmen.
-
-          Im [Ökosystem](/~page/ecosystem) finden Sie auch Informationen zur Zusammenarbeit. Wer einem Unternehmen eine Dienstleistung liefert, erwirbt dadurch keine Anteile. Für die Zuordnung zählt die ausdrücklich beschriebene Geschäftsbeziehung.
+          Auch kommerzielle Zusammenarbeit im [Ökosystem](/~page/ecosystem) begründet keine Gesellschaftsanteile. Wer einem Unternehmen Infrastruktur oder Dienstleistungen liefert, wird dadurch weder Gesellschafter noch Konzernunternehmen.
+      verification:
+        title: So ordnen Sie Geschäftsvorgänge richtig zu
+        text: Drei Prüfschritte für Einkauf, Rechtsabteilungen, Kunden und Berichterstattung.
+      check_entity:
+        title: Eingetragenen Firmennamen abgleichen
+        text: Vergleichen Sie bei Verträgen und Rechnungen den vollständigen Namen der Gesellschaft inklusive Rechtsform mit den Angaben im Vertrag. Ein Produktname ersetzt keinen Rechtsträger.
+      check_relationship:
+        title: Art der Verbindung bestimmen
+        text: Prüfen Sie, ob es sich um eine veröffentlichte Kapitalbeteiligung, eine Plattform in Entwicklung oder eine rein vertragliche Lieferbeziehung handelt.
+      check_channel:
+        title: Zuständige Stelle direkt ansprechen
+        text: Richten Sie Fragen zu Rechnungen und Produktfunktionen an das ausstellende Unternehmen. Anliegen zur Dachgesellschaft senden Sie über die Kontaktangaben im Impressum.
+      faq:
+        title: Häufige Fragen zur Gruppenstruktur
+        text: Antworten zur rechtlichen Einordnung im Geschäftsverkehr.
+      q_contract:
+        title: Bindet der Vertrag eines Unternehmens auch andere Unternehmen der Gruppe?
+        text: Nein. Jedes Unternehmen handelt im eigenen Namen und auf eigene Rechnung. Vereinbarungen, Rabatte oder Leistungszusagen gelten nur für die Gesellschaft, die den Vertrag unterzeichnet hat.
+      q_products:
+        title: Bedeuten 73 geplante Produkte auch 73 einzelne Gesellschaften?
+        text: Nein. Die 73 Einträge beschreiben geplante Softwaremodule innerhalb der Produktvision von {{corecore}}. Sie sind weder eigenständige Firmen noch bereits verfügbare Produkte.
+      q_platform:
+        title: Teilen Unternehmen bei Nutzung derselben Plattform ihre Geschäftsdaten?
+        text: Nein. Das Architekturkonzept von {{corecore}} sieht für jedes Unternehmen eine getrennte Website und eine eigene Datenbank vor, damit Sicherung und Zugriff strikt getrennt bleiben.
+      q_disclosure:
+        title: Wo sehe ich, an welchen Unternehmen {{holding}} beteiligt ist?
+        text: Öffentlich freigegebene Beteiligungen stehen auf der Seite Portfolio. Fehlt dort ein Name, liegt entweder keine Beteiligung oder keine Freigabe zur Veröffentlichung vor.
   en-GB:
     status: published
     title: Group structure
-    summary: The holding company invests in technology ventures. Independent founders run each venture’s day-to-day operations.
+    summary: "{{company}} is the Istanbul-based parent holding company of the group. It takes equity stakes in legally independent technology ventures whose founders run day-to-day operations autonomously."
     texts:
-      company:
-        title: The holding company and the ventures
+      parent:
+        title: Parent company profile
+        text: Registered legal identity and institutional scope of the holding company for counterparties, founders and investors.
+        rows:
+          - ["Registered name", "{{company}}"]
+          - ["Legal form", "Anonim Şirket (joint-stock company under Turkish law)"]
+          - ["Registered seat", "Başakşehir, Istanbul, Türkiye"]
+          - ["Tax office and number", "{{tax_office}}, {{tax_number}}"]
+          - ["Core mandate", "Equity investment in technology ventures and stewardship of group shareholdings"]
+          - ["Formal correspondence", "{{email}}"]
+      pillars:
+        title: Four structural principles of the group
+        text: Clear boundaries govern how the parent holding company relates to operating ventures and shared technical architecture.
+      legal_separation:
+        title: Separate legal personality
+        text: Every company associated with the group maintains its own legal identity, accounting records and contractual obligations. Liabilities of one entity never transfer automatically to the parent company or sister ventures.
+      founder_autonomy:
+        title: Operational founder command
+        text: Founding teams direct product roadmaps, software engineering, pricing, hiring and customer support. The parent company acts as a shareholder rather than an operating manager.
+      capital_discipline:
+        title: Long-horizon capital allocation
+        text: "{{holding}} focuses on allocating equity capital, assessing economic milestones and supporting long-term resilience at the shareholder level."
+      data_isolation:
+        title: Isolated data and system boundaries
+        text: Shared software designs such as {{corecore}} specify a separate site and database per company. Equity ownership never merges customer databases across companies.
+      matrix:
+        title: Authority and contracting matrix
+        text: How governance, commercial contracting and operational responsibilities divide between the parent company and independent ventures.
+        caption: Division of decision authority, contracting party and verification sources across the group
+        head:
+          - "Domain"
+          - "Parent company ({{holding}})"
+          - "Operating venture"
+          - "Public reference"
+        rows:
+          - ["Capital allocation and equity", "Decides on its own equity stakes and capital commitments", "Defines operating budget and capital requirements", "Investment approach and portfolio"]
+          - ["Product roadmap and engineering", "Does not direct product features or release schedules", "Sets engineering priorities, architecture and customer support", "Product status and venture records"]
+          - ["Customer contracts and invoicing", "Contracting party only when {{company}} is explicitly named", "Executes agreements and issues invoices under its own legal name", "Legal notice and signed agreement"]
+          - ["Suppliers and commercial trials", "Appoints suppliers solely for holding company administration", "Selects vendors and signs commercial partnership terms independently", "Technology ecosystem and partners"]
+          - ["Public disclosure and data duties", "Responsible for this website and permitted group announcements", "Responsible for its own services, commitments and customer data", "Privacy notice and trust centre"]
+        note: In every commercial or legal transaction, the binding party is determined solely by the registered company name stated in the contract or invoice.
+      distinctions:
+        title: Distinguishing equity stakes, product plans, research and suppliers
+        lead: Counting products or research areas on this website will not tell you how many companies belong to the group.
         md: |-
-          {{holding}} is the group’s holding company, based in Istanbul. Its full registered name is {{company}}. You can find the company details for formal correspondence in the [legal notice](/~page/impressum).
+          A single legal entity may develop multiple software products under distinct brand names. Across our public records we maintain a strict distinction between four categories.
 
-          The holding company takes equity stakes in technology ventures. Each venture’s founders continue to lead its team. They decide which product features to develop next and how to support customers.
+          The [portfolio](/~page/portfolio) lists only equity investments that the parties have agreed to disclose publicly. Our [product status](/~page/product_status) page tracks the development state of {{corecore}} and {{idpass}}, both currently in development.
 
-          The [portfolio](/~page/portfolio) describes the investments we disclose publicly. Look for the company name and the description of the holding company’s stake when identifying a venture.
-      relationships:
-        title: Products, investments and suppliers
-        md: |-
-          One company can offer several products under different brand names. Counting products therefore tells you little about how many companies the group invests in. For information about a particular service, check its [product status](/~page/product_status).
+          Our [15 investment focus areas](/~page/investment_focus) define the technical domains we research. The [73 planned products](/~page/product_vision) represent the long-term enterprise application catalogue for {{corecore}}. Neither directory represents a list of incorporated subsidiaries.
 
-          If you are checking an invoice, compare the company name with the one in your agreement. The product name alone may not identify your contracting party.
-
-          The [ecosystem](/~page/ecosystem) also covers commercial relationships. Supplying a service to a venture does not give the supplier a stake in that business. Check how the parties describe their relationship before treating a supplier as an investor.
+          Commercial cooperation described in the [technology ecosystem](/~page/ecosystem) is also distinct from share ownership. Supplying services to a venture or integrating with an interface grants no equity stake in that business.
+      verification:
+        title: How to verify your contracting party
+        text: Three practical steps for enterprise customers, procurement teams, legal counsel and journalists.
+      check_entity:
+        title: Match the registered company name
+        text: Compare the full legal title and corporate form on an agreement or invoice with the legal entity you intend to deal with. A product brand name does not identify a legal person.
+      check_relationship:
+        title: Confirm the nature of the tie
+        text: Verify whether a reference describes a disclosed equity stake, a platform in development or an arm’s-length commercial integration.
+      check_channel:
+        title: Direct enquiries to the responsible entity
+        text: Send billing and product questions to the company named on your invoice or contract. Direct parent-company correspondence through the legal notice details.
+      faq:
+        title: Frequently asked questions on group structure
+        text: Clarifications on legal standing, data separation and public disclosures.
+      q_contract:
+        title: Does an agreement with one venture bind the holding company or other ventures?
+        text: No. Each company contracts in its own registered name. Commercial terms, warranties and service obligations apply solely to the legal entity that signed the contract.
+      q_products:
+        title: Do the 73 planned products correspond to 73 subsidiary companies?
+        text: No. Those 73 records form the planned software module catalogue within the {{corecore}} product vision. They are neither separate companies nor commercially active services today.
+      q_platform:
+        title: Does shared software architecture pool records across group companies?
+        text: No. The {{corecore}} architecture specifies a dedicated site and database for each company so backups and access controls remain strictly isolated.
+      q_disclosure:
+        title: Where can I verify confirmed equity investments by {{holding}}?
+        text: Confirmed investments with permission for public naming appear on the portfolio page. Absence from that page means either no investment exists or public disclosure has not been authorised.
   tr-TR:
     status: published
     title: Grup yapısı
-    summary: Çatı şirketi teknoloji girişimlerine sermaye ortağı olur. Her girişimin kurucuları günlük işleri bağımsız olarak yönetir.
+    summary: "{{company}}, grubun İstanbul merkezli çatı şirketidir. Ayrı tüzel kişiliğe sahip teknoloji girişimlerine sermaye ortağı olur. Her girişimin ürün, ekip ve müşteri süreçlerini kendi kurucuları bağımsız yönetir."
     texts:
-      company:
-        title: Çatı şirketi ve girişimler
+      parent:
+        title: Çatı şirket kimliği ve resmî kayıtlar
+        text: Ticari muhataplar, girişim kurucuları ve yatırımcılar için çatı şirketin doğrulanmış hukuki çerçevesi.
+        rows:
+          - ["Tam ticaret unvanı", "{{company}}"]
+          - ["Şirket türü", "Anonim şirket"]
+          - ["Kayıtlı merkez", "Başakşehir, İstanbul, Türkiye"]
+          - ["Vergi dairesi ve numarası", "{{tax_office}}, {{tax_number}}"]
+          - ["Ana faaliyet alanı", "Teknoloji girişimlerine sermaye ortaklığı ve pay sahipliği yönetimi"]
+          - ["Kurumsal yazışma adresi", "{{email}}"]
+      pillars:
+        title: Grup yapısını belirleyen dört temel ilke
+        text: Çatı şirket, bağımsız girişimler ve ortak teknoloji altyapısı arasındaki sınırlar dört açık kurala dayanır.
+      legal_separation:
+        title: Tüzel kişilik ayrılığı
+        text: Grupta yer alan her şirket kendi ticaret unvanı, muhasebe düzeni ve sözleşme yükümlülükleriyle ayrı bir tüzel kişidir. Bir şirketin borç veya taahhüdü kendiliğinden çatı şirkete ya da diğer girişimlere geçmez.
+      founder_autonomy:
+        title: Operasyonel kurucu bağımsızlığı
+        text: Ürün yol haritası, yazılım mimarisi, fiyatlandırma, işe alım ve müşteri desteği kararlarını girişimin kendi kurucu ekibi alır. Çatı şirket günlük işletme yönetimine müdahale etmez.
+      capital_discipline:
+        title: Uzun vadeli sermaye tahsisi
+        text: "{{holding}}, pay karşılığı sermaye sağlama, ekonomik dayanıklılığı izleme ve hissedar düzeyindeki kurumsal kararlara odaklanır."
+      data_isolation:
+        title: Veri ve altyapı ayrımı
+        text: "{{corecore}} mimarisinde her şirket için ayrı site ve ayrı veritabanı öngörülür. Sermaye ortaklığı veya ortak yazılım kullanımı, şirketlerin müşteri kayıtlarını tek havuzda birleştirmez."
+      matrix:
+        title: Yetki, sözleşme ve sorumluluk matrisi
+        text: Çatı şirket ile bağımsız girişimler arasındaki görev dağılımını beş temel başlıkta karşılaştırın.
+        caption: Grup içinde karar yetkisi, sözleşme tarafı ve doğrulama kaynakları tablosu
+        head:
+          - "Konu başlığı"
+          - "Çatı şirket ({{holding}})"
+          - "Bağımsız girişim"
+          - "Doğrulama kaynağı"
+        rows:
+          - ["Sermaye tahsisi ve paylar", "Kendi yatırım kararlarını ve pay sahipliğini yönetir", "İşletme bütçesini ve kaynak kullanım planını hazırlar", "Yatırım yaklaşımı ve portföy"]
+          - ["Ürün geliştirme ve teknik yön", "Özellik sırası veya yayın takvimi belirlemez", "Mühendislik önceliklerini, mimariyi ve desteği yönetir", "Ürün durumu ve girişim kayıtları"]
+          - ["Müşteri sözleşmesi ve fatura", "Yalnızca {{company}} unvanı yazan sözleşmelerin tarafıdır", "Kendi ticaret unvanıyla sözleşme imzalar ve fatura düzenler", "Künye ve imzalı sözleşme"]
+          - ["Tedarikçi ve ticari iş birliği", "Yalnızca çatı şirketin kendi idari tedarikçilerini seçer", "Kendi tedarikçilerini ve pilot çalışma şartlarını belirler", "Teknoloji ekosistemi ve iş ortakları"]
+          - ["Kamuyu aydınlatma ve veri", "Bu siteden ve izinli grup duyurularından sorumludur", "Kendi hizmetlerinden ve müşteri verilerinden sorumludur", "Gizlilik bildirimi ve güven merkezi"]
+        note: Her ticari işlemde bağlayıcı muhatap, sözleşmede veya faturada tam ticaret unvanı yer alan tüzel kişidir.
+      distinctions:
+        title: Ortaklıklar, ürün planları, araştırma alanları ve tedarikçilerin ayrımı
+        lead: Bu sitede yer alan ürün veya teknoloji başlıklarının sayısından hareketle grubun kaç şirkete ortak olduğu hesaplanamaz.
         md: |-
-          {{holding}}, grubun İstanbul merkezli çatı şirketidir. Şirketin tam ticaret unvanı {{company}} olarak geçer. Resmî yazışmalarınızda kullanacağınız şirket bilgilerini [künyede](/~page/impressum) bulabilirsiniz.
+          Tek bir şirket farklı markalar altında birden fazla yazılım veya hizmet geliştirebilir. Kamuya açık kayıtlarımızda birbiriyle karıştırılmaması gereken dört ayrı kategori bulunur.
 
-          Çatı şirketi, teknoloji girişimlerinin sermayesinde pay alır. Her girişimin kurucuları kendi ekiplerini yönetmeye devam eder. Ürüne hangi özelliklerin ekleneceğine ve müşterilere nasıl destek sunulacağına kurucular ekipleriyle birlikte karar verir.
+          [Portföy sayfasında](/~page/portfolio) yalnızca tarafların yayın izni verdiği sermaye ortaklıkları yer alır. [Ürün durumu sayfasında](/~page/product_status) ise geliştirme çalışmaları süren {{corecore}} ve {{idpass}} platformlarının güncel erişim aşaması izlenir.
 
-          [Portföyde](/~page/portfolio) kamuya açıklanan yatırımları inceleyebilirsiniz. Bir girişimin grupla ilişkisini belirlemek için şirket adına ve ortaklık açıklamasına bakın. Bu açıklama hangi şirkete yatırım yapıldığını anlamanıza yardımcı olur.
-      relationships:
-        title: Ürünler, ortaklıklar ve tedarikçiler
-        md: |-
-          Bir şirket farklı markalar altında birden fazla ürün sunabilir. Bu nedenle ürün sayısından hareketle grubun kaç şirkete ortak olduğunu belirleyemezsiniz. Belirli bir hizmetin güncel durumunu [ürün durumu sayfasından](/~page/product_status) inceleyebilirsiniz.
+          [15 yatırım alanı](/~page/investment_focus) teknik ve ekonomik araştırma yürüttüğümüz konuları tanımlar. [73 ürün planı](/~page/product_vision) ise {{corecore}} için tasarlanan uzun vadeli kurumsal uygulama kataloğudur. Bu iki dizin mevcut bağlı ortaklık listesi değildir.
 
-          Faturanızı kontrol ederken faturayı düzenleyen şirketin ticaret unvanını sözleşmenizdeki unvanla karşılaştırın. Ürünün adı tek başına sözleşmenin tarafı olan tüzel kişiyi belirlemeye yetmeyebilir. Faturayla ilgili sorularınızı belgeyi düzenleyen şirkete yöneltebilirsiniz.
-
-          [Ekosistem sayfasında](/~page/ecosystem) ticari iş birlikleri hakkında da bilgi bulabilirsiniz. Bir girişime hizmet sunan tedarikçi bu işlemle girişimin sermayesinde pay edinmez. İki şirketin adının aynı ürün sayfasında yer alması da ortaklık anlamına gelmez. İlişkinin kapsamını belirlemek için tarafların hangi işi birlikte yürüttüğüne bakın.
+          [Teknoloji ekosisteminde](/~page/ecosystem) anlatılan ticari çalışmalar da pay sahipliği doğurmaz. Bir girişime hizmet satan tedarikçi veya ortak deneme yürüten kurum, bu işlemle girişimin hissedarı haline gelmez.
+      verification:
+        title: Sözleşme ve yazışmalarda doğru muhatabı belirleme adımları
+        text: Müşteriler, satın alma birimleri, hukuk ekipleri ve basın mensupları için üç adımlı kontrol sırası.
+      check_entity:
+        title: Tam ticaret unvanını karşılaştırın
+        text: Fatura veya sözleşme üzerindeki tam şirket unvanını kendi anlaşmanızdaki tüzel kişiyle eşleştirin. Ürün veya marka adı tek başına sözleşme tarafını göstermez.
+      check_relationship:
+        title: İlişkinin niteliğini ayırın
+        text: İncelediğiniz kaydın açıklanmış bir sermaye ortaklığı mı, geliştirme aşamasındaki bir yazılım mı yoksa ticari bir iş birliği mi olduğunu ilgili sayfadan kontrol edin.
+      check_channel:
+        title: Sorunuzu doğrudan sorumlu kuruma iletin
+        text: Fatura kalemleri ve ürün desteği için belgeyi düzenleyen şirkete yazın. Çatı şirketi ilgilendiren resmî başvurular için künyedeki kayıtları kullanın.
+      faq:
+        title: Grup yapısı hakkında sık sorulan sorular
+        text: Tüzel kişilik sınırları, veri ayrımı ve kamusal açıklamalar hakkında temel yanıtlar.
+      q_contract:
+        title: Bir girişimle imzalanan sözleşme çatı şirketi veya diğer girişimleri bağlar mı?
+        text: Hayır. Her şirket kendi ticaret unvanıyla işlem yapar. Bir girişimin verdiği fiyat, teslim veya hizmet taahhüdü yalnızca sözleşmeyi imzalayan şirketi bağlar.
+      q_products:
+        title: Sitedeki 73 ürün planı grupta 73 ayrı şirket bulunduğu anlamına mı gelir?
+        text: Hayır. Bu 73 başlık, {{corecore}} ürün vizyonundaki planlı kurumsal yazılım konularını listeler. Bunlar ayrı şirket değildir ve henüz kullanıma açılmış hizmetleri göstermez.
+      q_platform:
+        title: Aynı yazılım altyapısını kullanmak şirketlerin verilerini birleştirir mi?
+        text: Hayır. {{corecore}} mimarisi her şirket için ayrı bir site ve ayrı bir veritabanı öngörür. Böylece yedekleme ve erişim yetkisi şirket bazında ayrılır.
+      q_disclosure:
+        title: "{{holding}} tarafından yatırım yapılan şirketleri nereden doğrulayabilirim?"
+        text: Tarafların açıklama izni verdiği yatırımlar yalnızca portföy sayfasında yayımlanır. Bir şirketin orada yer almaması ortaklık bulunmadığını veya yayın izni olmadığını gösterir.

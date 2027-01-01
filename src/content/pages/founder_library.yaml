@@ -3,86 +3,230 @@ type: page
 owner: company
 image: head-investors
 sections:
-  - id: method
-    type: statement
-  - id: example
-    type: statement
+  - id: guides_grid
+    type: cards
+    items:
+      - { id: card_validation, target: /~page/validation, icon: people }
+      - { id: card_pilot, target: /~page/pilot, icon: target }
+      - { id: card_metrics, target: /~page/metrics, icon: chart }
+      - { id: card_diligence, target: /~page/diligence, icon: doc }
+      - { id: card_pitch, target: /~page/pitch, icon: compass }
+      - { id: card_faq, target: /~page/founder_faq, icon: mail }
+  - id: sequence
+    type: steps
     band: true
+    items:
+      - id: step_observe
+      - id: step_trial
+      - id: step_measure
+      - id: step_present
+  - id: matrix
+    type: table
   - id: template
     type: statement
+    band: true
 translations:
   tr-TR:
     status: published
     title: Kurucu rehberleri
-    summary: Kurucular için hazırlanan altı rehber, ilk müşteri görüşmesinden yatırım sunumuna uzanan süreçte alınacak kararları ele alıyor.
+    summary: "İlk müşteri görüşmesinden saha pilotuna, tekrar kullanım ölçümlerinden yatırım sunumuna uzanan altı uygulamalı rehber ile girişiminizin teknik ve ticari kanıtlarını yapılandırın."
     texts:
-      method:
-        title: Müşteriyi tanıyın
-        md: |-
-          [Yatırım alanlarımızı](/~page/investment_focus) inceleyin. Teknolojinizi hangi koşullarda sınayabileceğinizi yazın.
-
-          [Müşteri görüşmesinde](/~page/validation) en son yaşanan sorunu sorun. Örneğin bir depoda son sayım hatasının nasıl bulunduğunu öğrenin.
-
-          Çözümünüzü tek depoda denemek için [pilot proje planını](/~page/pilot) kullanın.
-      example:
-        title: Sonuçları anlatın
-        md: |
-          [Erken aşama ölçümleriyle](/~page/metrics) kaç ekibin ürünü tekrar kullandığını hesaplayın.
-
-          Bulgularınızı [yatırım sunumuna](/~page/pitch) ekleyin. Henüz ölçmediğiniz sonuçları ayrıca belirtin.
+      guides_grid:
+        title: Altı uygulamalı kurucu rehberi
+        text: Her rehber etkileşimli bir çalışma aracı, kurgusal hesap örneği ve doğrudan kopyalanabilir karar şablonu içerir.
+      card_validation:
+        title: Müşteri görüşmeleri
+        text: Yönlendirici sorular sormadan müşterinin son yaşadığı engeli, bekleme süresini ve geçici çözüm maliyetini çıkarın.
+        cta: Görüşme rehberini açın
+      card_pilot:
+        title: Pilot proje planı
+        text: Tek bir görev, net başlangıç ölçümü, süre sınırı ve açık durdurma kuralıyla karar üreten saha denemesi kurun.
+        cta: Pilot planını inceleyin
+      card_metrics:
+        title: Erken aşama ölçümleri
+        text: Sabit başlangıç gruplarında ilk değer anını ve ikinci hafta geri dönüş oranını paydasıyla birlikte hesaplayın.
+        cta: Ölçüm aracını açın
+      card_diligence:
+        title: Tanışma için bilgi dosyası
+        text: Gizli müşteri verilerini ifşa etmeden ekip rollerini, çalışan özellikleri ve kaynaklı sonuçları tek dosyada toplayın.
+        cta: Bilgi dosyası rehberi
+      card_pitch:
+        title: Yatırım sunumu hazırlama
+        text: Müşterinin bugünkü işleyişini, ürünün değiştirdiği adımı ve sermayenin açacağı eşiği üç yalın bölümde anlatın.
+        cta: Sunum taslağını görün
+      card_faq:
+        title: Kurucu soruları
+        text: Satış öncesi başvuru, ölçülmemiş varsayımların yazımı ve başvuru gönderim süreci hakkındaki yanıtları inceleyin.
+        cta: Yanıtları okuyun
+      sequence:
+        title: Hangi sırayla ilerlemelisiniz?
+        text: Girişiminizin bulunduğu aşamaya göre kanıt zincirini dört adımda tamamlayın.
+      step_observe:
+        title: Sorunu yaşanmış olaydan doğrulayın
+        text: Ürünü göstermeden önce müşterinin işi en son nasıl yaptığını ve nerede zaman kaybettiğini kayıt altına alın.
+      step_trial:
+        title: Tek bir sahada sınırlı deneme kurun
+        text: Tüm şirketi değiştirmeye çalışmak yerine tek görevde öncesi ve sonrası farkını ölçebileceğiniz iki veya dört haftalık pilot tasarlayın.
+      step_measure:
+        title: Tekrar kullanımı aynı grupta izleyin
+        text: Yeni kayıtlarla eski kullanıcıları karıştırmadan aynı başlangıç grubunun ikinci ve sonraki haftalarda ürünü kullanmaya devam edip etmediğini ölçün.
+      step_present:
+        title: Bilinenleri ve açık soruları ayırarak başvurun
+        text: Bilgi dosyanızda ve sunumunuzda ölçtüğünüz sonuçları kaynaklarıyla yazın, henüz sınamadığınız varsayımları gizlemeden belirtin.
+      matrix:
+        title: Rehberlere göre beklenen çıktı ve sık yapılan hatalar
+        text: İlk yatırım görüşmesi öncesinde dosyanızı kontrol etmek için özet tablo.
+        caption: Altı kurucu rehberinin yanıtladığı temel sorular, somut çıktılar ve kaçınılacak hatalar
+        head:
+          - "Rehber"
+          - "Yanıtlanan soru"
+          - "Hazırlanacak somut çıktı"
+          - "Kaçınılacak hata"
+        rows:
+          - ["Müşteri görüşmeleri", "Sorun gerçekten maliyet yaratıyor mu?", "Tarihli son olay ve karşı örnek notu", "Görüşme isteğini kesin satış saymak"]
+          - ["Pilot proje planı", "Çözüm sahada süreyi veya hatayı düşürüyor mu?", "Başlangıç değeri, hedef ve durdurma şartı", "Bitiş tarihi ve karar sahibi olmayan deneme"]
+          - ["Erken aşama ölçümleri", "Kullanıcı ilk denemeden sonra dönüyor mu?", "Sabit başlangıç grubu tekrar kullanım oranı", "Ekip içi testleri müşteri kullanımına katmak"]
+          - ["Bilgi dosyası", "İddialar hangi kayda dayanıyor?", "Kişisel veriden arındırılmış tek sayfa özet", "İzinsiz müşteri adı ve sözleşme paylaşmak"]
+          - ["Yatırım sunumu", "Sermaye hangi belirsizliği çözecek?", "Üç bölümlü sorun, kanıt ve bütçe anlatısı", "Dayanaksız beş yıllık gelir eğrileri"]
+        note: Tüm rehberlerin hazır olması zorunlu değildir. Bulunduğunuz aşamanın kanıtını dürüstçe sunmanız yeterlidir.
       template:
-        title: İlk mesajı hazırlayın
-        md: |
-          [Tanışma dosyanızı](/~page/diligence) düzenleyin. Göndermeden önce [kurucu sorularına](/~page/founder_faq) göz atın.
-
-          [Girişim başvurusunu hazırlayın](/~page/founders)
+        title: Yatırım alanlarımızı inceleyin ve başvurunuzu oluşturun
+        lead: Teknolojinizin hangi ekonomik darboğazla kesiştiğini kontrol ettikten sonra beş soruluk özetinizi hazırlayabilirsiniz.
+        md: |-
+          Beş eksendeki teknik incelemelerimizi [yatırım alanlarımız](/~page/investment_focus) sayfasında görebilir, doğrudan [girişim başvurusu](/~page/founders) aracına geçebilir veya aşağıdaki çalışma notu formunu kullanabilirsiniz.
   en-GB:
     status: published
     title: Founder guides
-    summary: Six guides for founders examine the decisions that shape a venture, from the first customer interview to an investment presentation.
+    summary: "Six practical guides with interactive tools, worked calculations and copy-ready outlines to structure your venture’s customer and technical evidence."
     texts:
-      method:
-        title: Get to know your customers
-        md: |-
-          Explore our [investment focus](/~page/investment_focus). Describe the conditions under which you could test your technology.
-
-          In a [customer interview](/~page/validation), ask about the last time the problem occurred. For example, how did a warehouse team spot its last stock count error?
-
-          Use the [pilot plan](/~page/pilot) to try your solution in one warehouse.
-      example:
-        title: Explain the results
-        md: |
-          Use [early-stage metrics](/~page/metrics) to count the teams that came back.
-
-          Include the findings in your [investor pitch](/~page/pitch). Identify what you have yet to measure.
+      guides_grid:
+        title: Six practical guides for founders
+        text: Each guide pairs an interactive working model with concrete operational examples and a concise template.
+      card_validation:
+        title: Customer interviews
+        text: Uncover how a customer handled their most recent operational bottleneck, waiting time and workaround cost without leading questions.
+        cta: Open interview guide
+      card_pilot:
+        title: Pilot project plan
+        text: Design a time-bounded single-task trial with a baseline reading, clear target metric and an agreed stop rule.
+        cta: Review pilot plan
+      card_metrics:
+        title: Early-stage metrics
+        text: Track repeat weekly value actions within a fixed starting cohort alongside sample size and observation dates.
+        cta: Open metrics guide
+      card_diligence:
+        title: Briefing pack
+        text: Assemble team roles, live versus planned features and dated source records on one page without exposing confidential data.
+        cta: View briefing pack guide
+      card_pitch:
+        title: Investor pitch
+        text: Connect the customer’s current workflow, the step your product changes and the milestone new capital funds across three sections.
+        cta: See pitch outline
+      card_faq:
+        title: Founder FAQ
+        text: Read direct answers on applying pre-revenue, framing untested assumptions and keeping full control of your email draft.
+        cta: Read founder FAQ
+      sequence:
+        title: Recommended preparation sequence
+        text: Build a verifiable evidence trail in four stages matched to your venture’s maturity.
+      step_observe:
+        title: Ground the problem in a real incident
+        text: Record step by step how customers last completed the job and where delays occurred before demonstrating your product.
+      step_trial:
+        title: Run a bounded single-site trial
+        text: Test one repeatable task over two to four weeks against a measured baseline rather than attempting an open-ended rollout.
+      step_measure:
+        title: Follow repeat usage in a fixed cohort
+        text: Separate returning first-week teams from newly added sign-ups so retention reflects genuine recurring utility.
+      step_present:
+        title: Separate measured facts from open questions
+        text: Attribute every reported figure to its timeframe and source while naming the uncertainties new capital will test next.
+      matrix:
+        title: Expected deliverables and common pitfalls by guide
+        text: A quick self-check table before sharing an introductory briefing.
+        caption: Core questions, concrete outputs and pitfalls to avoid across the six founder guides
+        head:
+          - "Guide"
+          - "Core question"
+          - "Concrete output"
+          - "Pitfall to avoid"
+        rows:
+          - ["Customer interviews", "Does the problem impose real workflow cost?", "Dated incident log plus counter-example", "Counting polite interest as a confirmed sale"]
+          - ["Pilot project plan", "Does the product improve speed or error rates?", "Baseline, target, duration and stop rule", "Running an open-ended trial with no owner"]
+          - ["Early-stage metrics", "Do teams return after initial use?", "Fixed-cohort repeat-action ratio", "Mixing internal staff tests into customer counts"]
+          - ["Briefing pack", "Which source backs each headline figure?", "Redacted one-page operational summary", "Sharing client names or contracts without consent"]
+          - ["Investor pitch", "Which milestone will new funding unlock?", "Three-part workflow, proof and capital brief", "Unanchored multi-year revenue projections"]
+        note: You do not need every stage completed before writing, as honest clarity on your current stage is what counts.
       template:
-        title: Draft your first message
-        md: |
-          Prepare a [briefing pack](/~page/diligence) and check the [founder questions](/~page/founder_faq) before sending.
-
-          [Prepare your application](/~page/founders)
+        title: Match your work to our focus fields and introduce your start-up
+        lead: Check how your technology relates to our 15 focus domains, then draft your introduction.
+        md: |-
+          Explore technical bottlenecks on [our investment focus](/~page/investment_focus), open [founder applications](/~page/founders) for the five-question builder or send a working note through the form below.
   de-DE:
     status: published
     title: Leitfäden für Gründerinnen und Gründer
-    summary: Sechs Leitfäden begleiten Gründerinnen und Gründer bei Entscheidungen vom ersten Kundengespräch bis zur Präsentation vor Investoren.
+    summary: "Sechs praxisnahe Leitfäden mit interaktiven Werkzeugen, Rechenbeispielen und Vorlagen zur klaren Aufbereitung Ihrer technischen und wirtschaftlichen Belege."
     texts:
-      method:
-        title: Kunden verstehen
-        md: |-
-          Lesen Sie unsere [Investitionsschwerpunkte](/~page/investment_focus). Beschreiben Sie mögliche Testbedingungen für Ihre Technologie.
-
-          Fragen Sie im [Kundengespräch](/~page/validation) nach dem letzten Vorfall. Wie hat ein Lagerteam beispielsweise den letzten Zählfehler entdeckt?
-
-          Nutzen Sie den [Pilotplan](/~page/pilot) für einen Versuch in einem Lager.
-      example:
-        title: Ergebnisse erklären
-        md: |
-          Berechnen Sie mit [Kennzahlen für die Frühphase](/~page/metrics), wie viele Teams zurückkehren.
-
-          Zeigen Sie die Ergebnisse in Ihrer [Präsentation für Investoren](/~page/pitch). Benennen Sie noch offene Fragen.
+      guides_grid:
+        title: Sechs praxisnahe Gründungsleitfäden
+        text: Jeder Leitfaden verbindet ein interaktives Arbeitsmodell mit konkreten Beispielen und einer direkt nutzbaren Vorlage.
+      card_validation:
+        title: Kundengespräche
+        text: Erfassen Sie den letzten konkreten Vorfall, Wartezeiten und Behelfslösungen Ihrer Kunden ohne suggestive Fragen.
+        cta: Gesprächsleitfaden öffnen
+      card_pilot:
+        title: Pilotprojekt planen
+        text: Definieren Sie eine einzelne Aufgabe, Ausgangswert, Laufzeit, Zielgröße und eine klare Abbruchregel für Ihren Praxistest.
+        cta: Pilotleitfaden lesen
+      card_metrics:
+        title: Kennzahlen der Frühphase
+        text: Berechnen Sie die wiederholte Nutzung innerhalb einer festen Startgruppe mitsamt Gruppengröße und Zeitraum.
+        cta: Kennzahlen prüfen
+      card_diligence:
+        title: Unterlagen zum Kennenlernen
+        text: Fassen Sie Teamrollen, verfügbare Funktionen und datierte Quellen ohne vertrauliche Kundendaten übersichtlich zusammen.
+        cta: Unterlagenleitfaden
+      card_pitch:
+        title: Präsentation für Investoren
+        text: Gliedern Sie bisherigen Kundenablauf, gemessene Veränderung und den Zweck neuen Kapitals in drei klare Abschnitte.
+        cta: Präsentationsvorlage
+      card_faq:
+        title: Häufige Fragen
+        text: Antworten zu Anfragen vor ersten Umsätzen, offenen Messpunkten und dem Versand Ihrer Zusammenfassung.
+        cta: Antworten ansehen
+      sequence:
+        title: Empfohlene Reihenfolge der Vorbereitung
+        text: Vier aufeinander aufbauende Schritte vom ersten Gespräch bis zur strukturierten Vorstellung.
+      step_observe:
+        title: Problem am konkreten Vorfall prüfen
+        text: Dokumentieren Sie den tatsächlichen Ablauf und Zeitverlust beim letzten Auftreten, bevor Sie Ihre eigene Lösung vorführen.
+      step_trial:
+        title: Abgegrenzten Pilotversuch aufsetzen
+        text: Erproben Sie eine klar umrissene Aufgabe über zwei bis vier Wochen gegen einen gemessenen Ausgangswert.
+      step_measure:
+        title: Wiederkehr in fester Kohorte messen
+        text: Trennen Sie wiederkehrende Teams der ersten Woche strikt von später hinzugekommenen Neuanmeldungen.
+      step_present:
+        title: Belege und offene Annahmen trennen
+        text: Verknüpfen Sie jede Zahl mit Zeitraum und Quelle und benennen Sie offen, welche Frage das gesuchte Kapital klären soll.
+      matrix:
+        title: Erwartete Ergebnisse und typische Fehler je Leitfaden
+        text: Übersicht zur Selbstprüfung vor dem ersten Investorengespräch.
+        caption: Leitfragen, konkrete Ergebnisse und vermeidbare Fehler über alle sechs Leitfäden
+        head:
+          - "Leitfaden"
+          - "Leitfrage"
+          - "Konkretes Ergebnis"
+          - "Typischer Fehler"
+        rows:
+          - ["Kundengespräche", "Verursacht das Problem realen Aufwand?", "Datierte Vorfallsnotiz samt Gegenbeispiel", "Höfliches Interesse als Verkauf werten"]
+          - ["Pilotprojekt", "Senkt die Lösung Zeitbedarf oder Fehler?", "Ausgangswert, Ziel, Dauer und Stoppregel", "Versuch ohne Enddatum und Entscheidungsrolle"]
+          - ["Kennzahlen", "Nutzen Teams das Produkt dauerhaft weiter?", "Rückkehrquote einer festen Startgruppe", "Eigene Teamtests in Kundenzahlen einrechnen"]
+          - ["Unterlagen", "Aus welcher Quelle stammt jede Zahl?", "Anonymisierte Ein-Seiten-Übersicht", "Kundennamen oder Verträge ungefragt teilen"]
+          - ["Präsentation", "Welchen Schritt finanziert das Kapital?", "Dreiteilige Darstellung zu Problem, Beleg und Ziel", "Unbelegte mehrjährige Umsatzprognosen"]
+        note: Nicht jeder Schritt muss bereits abgeschlossen sein, entscheidend ist die ehrliche Einordnung Ihres aktuellen Stands.
       template:
-        title: Erste Nachricht schreiben
-        md: |
-          Erstellen Sie Ihre [Unterlagen zum Kennenlernen](/~page/diligence). Lesen Sie vor dem Versand die [häufigen Fragen](/~page/founder_faq).
-
-          [Anfrage vorbereiten](/~page/founders)
+        title: Technologiefelder abgleichen und Anfrage erstellen
+        lead: Prüfen Sie die Verbindung zu unseren 15 Schwerpunkten und bereiten Sie anschließend Ihre Vorstellung vor.
+        md: |-
+          Vergleichen Sie unsere Analysen unter [Investitionsschwerpunkte](/~page/investment_focus), öffnen Sie die [Anfrage für Start-ups](/~page/founders) oder senden Sie direkt unten eine Arbeitsnotiz.

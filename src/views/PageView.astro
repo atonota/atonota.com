@@ -1,10 +1,16 @@
 ---
 import Institution from '../components/Institution.astro';
+import GroupArchitecture from '../components/GroupArchitecture.astro';
+import ResearchWorkbench from '../components/ResearchWorkbench.astro';
+import FocusBlueprint from '../components/FocusBlueprint.astro';
+import MissionForm from '../components/MissionForm.astro';
 import Journal from '../components/Journal.astro';
 import CorporatePortrait from '../components/CorporatePortrait.astro';
 import PublicationGuide from '../components/PublicationGuide.astro';
 import VisitorNote from '../components/VisitorNote.astro';
 import ReadingPaths from '../components/ReadingPaths.astro';
+import { company } from '../site.config.mjs';
+import { translator } from '../i18n/pick.mjs';
 import { PAGE_REGISTRY, PAGE_PARENT } from '../lib/registry.mjs';
 import FieldReview from '../components/FieldReview.astro';
 import IndustryReview from '../components/IndustryReview.astro';
@@ -34,9 +40,13 @@ interface Props {
 }
 const { ctx, record, trail } = Astro.props;
 const tr = ctx.tr(record);
+const t = translator(ctx.locale);
 const lang = ctx.locale.slice(0, 2);
 const path = PAGE_REGISTRY[record.id]?.['tr-TR'][1].slice(1) ?? '';
 const guide = ['sectors', 'founder_library'].includes(PAGE_PARENT[record.id] ?? record.id);
+const hasMissionForm =
+  record.id.startsWith('focus_') ||
+  ['capital', 'partners', 'portfolio', 'approach', 'founder_library', 'pilot', 'diligence', 'validation', 'metrics', 'founder_faq', 'pitch'].includes(record.id);
 const productStatus = ctx.tr(ctx.records.pages.find((page: any) => page.id === 'product_status'));
 const where = `pages/${record.id}`;
 const hero = record.sections?.[0]?.type === 'hero';
@@ -47,6 +57,52 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
   <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where}>
     {record.id === 'cookies' && <button class="btn btn-secondary" type="button" data-consent-policy hidden>{ctx.t('footer.cookieSettings')}</button>}
     {record.id === 'contact' && <MailLink slot="first" />}
+    {record.id === 'group' && (
+      <div class="actions">
+        <a class="btn btn-secondary" href={ctx.page('impressum')}>{ctx.tr(ctx.records.pages.find((page: any) => page.id === 'impressum')).title}</a>
+        <a class="btn btn-secondary" href={ctx.page('portfolio')}>{ctx.tr(ctx.records.pages.find((page: any) => page.id === 'portfolio')).title}</a>
+      </div>
+    )}
+    {record.id === 'about' && (
+      <div class="actions">
+        <a class="btn btn-secondary" href={ctx.page('group')}>{ctx.tr(ctx.records.pages.find((page: any) => page.id === 'group')).title}</a>
+        <a class="btn btn-secondary" href={ctx.page('approach')}>{ctx.tr(ctx.records.pages.find((page: any) => page.id === 'approach')).title}</a>
+      </div>
+    )}
+    {record.id === 'work' && (
+      <dl class="facts">
+        {[
+          [t('Ekip yapısı', 'Team composition', 'Teamgröße'), t(`İstanbul merkezli ${ctx.number(9)} kişilik disiplinler arası ekip`, `${ctx.number(9)} specialists based in Istanbul`, `${ctx.number(9)} Fachkräfte in Istanbul`)],
+          [t('Uzmanlık alanları', 'Disciplines', 'Disziplinen'), t('Yazılım, DevOps, araştırma, kullanıcı deneyimi, çevik koçluk ve görsel üretim', 'Software, infrastructure, research, UX, agile coaching and cinematography', 'Software, Infrastruktur, Forschung, UX, Agile Begleitung und Bildgestaltung')],
+          [t('Açık pozisyon durumu', 'Open vacancies', 'Stellenangebote'), t('Şu anda ilan bulunmuyor, çalışma örneğiyle tanışma başvurusu açık', 'No advertised roles at present, speculative introductions welcome', 'Derzeit keine offenen Ausschreibungen, Initiativvorstellung möglich')],
+        ].map(([term, desc]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{desc}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    {record.id === 'research' && (
+      <>
+        <dl class="facts">
+          {[
+            [t('Ar-Ge tüzel kişiliği', 'Research entity', 'Trägergesellschaft'), company.legal_company_name],
+            [t('Sistem mimarileri', 'System architectures', 'Systemarchitekturen'), t('corecore ve idp pass (geliştiriliyor)', 'corecore and idp pass (in development)', 'corecore und idp pass (in Entwicklung)')],
+            [t('Araştırma kapsamı', 'Analytical breadth', 'Analysebreite'), t(`${ctx.number(5)} eksende ${ctx.number(15)} teknoloji alanı`, `${ctx.number(15)} technology fields across ${ctx.number(5)} axes`, `${ctx.number(15)} Technologiefelder auf ${ctx.number(5)} Achsen`)],
+          ].map(([term, desc]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd>{desc}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="actions">
+          <a class="btn btn-secondary" href={ctx.page('open_source')}>{ctx.tr(ctx.records.pages.find((page: any) => page.id === 'open_source')).title}</a>
+          <a class="btn btn-secondary" href={ctx.page('investment_focus')}>{ctx.tr(ctx.records.pages.find((page: any) => page.id === 'investment_focus')).title}</a>
+        </div>
+      </>
+    )}
     {record.id === 'product_status' && <>
       <p>{tr.texts.content.checked} <time datetime={status.checkedAt}>{new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(status.checkedAt))}{lang === 'tr' && ' günü'}</time></p>
       <div class="actions">
@@ -58,8 +114,33 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
     {record.id.startsWith('industry_') && <p>{tr.texts.example.title}. {{ tr: 'Örnekteki uygulama henüz kullanıma açık değil.', de: 'Die Anwendung aus dem Beispiel ist noch nicht verfügbar.' }[lang as string] ?? 'The application in this example is not yet available.'}</p>}
     {(record.id.startsWith('industry_') || record.id === 'product_vision') &&
       <a class="more" href={ctx.page('product_status')}>{record.id === 'product_vision' ? tr.texts.index.portfolio : productStatus.title}</a>}
+    {hasMissionForm && !record.id.startsWith('focus_') && (
+      <div class="actions">
+        <a class="btn btn-primary" href="#mission-form">
+          {t('İletişim formuna inin', 'Jump to enquiry form', 'Zum Anfrageformular')}
+        </a>
+        {record.id !== 'founders' && (
+          <a class="btn btn-secondary" href={ctx.page(record.id === 'capital' ? 'impressum' : record.id === 'partners' ? 'open_source' : 'founders')}>
+            {ctx.tr(ctx.records.pages.find((page: any) => page.id === (record.id === 'capital' ? 'impressum' : record.id === 'partners' ? 'open_source' : 'founders'))).title}
+          </a>
+        )}
+      </div>
+    )}
+    {record.id.startsWith('focus_') && (
+      <div class="actions">
+        <a class="btn btn-primary" href="#mission-form">
+          {t('Bu alanda başvuru veya not iletin', 'Submit enquiry in this field', 'Vorhaben in diesem Feld senden')}
+        </a>
+        <a class="btn btn-secondary" href={ctx.page('investment_focus')}>
+          {ctx.tr(ctx.records.pages.find((page: any) => page.id === 'investment_focus')).title}
+        </a>
+      </div>
+    )}
   </PageHead>
 )}
+{record.id === 'group' && <GroupArchitecture ctx={ctx} />}
+{record.id === 'research' && <ResearchWorkbench ctx={ctx} />}
+{record.id === 'work' && <Sections ctx={ctx} record={{ ...record, sections: (record.sections ?? []).filter((s: any) => ['team', 'disciplines'].includes(s.id)) }} where={where} />}
 {!hero && <Institution ctx={ctx} id={record.id} />}
 {record.id === 'investment_focus' && <FocusMap ctx={ctx} directory />}
 {!hero && !record.legal && record.id !== 'trust' && (guide
@@ -89,8 +170,13 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
       <Toc ctx={ctx} items={toc} />
       <div class="toc-body"><Sections ctx={ctx} record={record} where={where} /></div>
     </div>
+  ) : record.id === 'work' ? (
+    <Sections ctx={ctx} record={{ ...record, sections: (record.sections ?? []).filter((s: any) => !['team', 'disciplines'].includes(s.id)) }} where={where} />
   ) : record.id === 'founder_faq' ? (
-    <div data-faq-fallback><Sections ctx={ctx} record={record} where={where} /></div>
+    <>
+      <div data-faq-fallback><Sections ctx={ctx} record={{ ...record, sections: (record.sections ?? []).filter((s: any) => ['method', 'example', 'template'].includes(s.id)) }} where={where} /></div>
+      <Sections ctx={ctx} record={{ ...record, sections: (record.sections ?? []).filter((s: any) => !['method', 'example', 'template'].includes(s.id)) }} where={where} />
+    </>
   ) : (
     <Sections ctx={ctx} record={record} where={where} />
   )
@@ -103,10 +189,12 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 {record.id === 'site_map' && <SiteMapList ctx={ctx} record={record} />}
 {(record.id.startsWith('industry_') || ['pitch','pilot','validation','diligence','metrics','founder_faq'].includes(record.id)) && <IndustryReview ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FieldReview ctx={ctx} id={record.id} />}
+{record.id.startsWith('focus_') && <FocusBlueprint ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FocusConnections ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FocusReference ctx={ctx} id={record.id} />}
-{["about","group","vision","stewardship","work","capital","partners","approach","portfolio"].includes(record.id) && <CorporatePortrait ctx={ctx} id={record.id} />}
+{["about","vision","stewardship","work","capital","partners","approach"].includes(record.id) && <CorporatePortrait ctx={ctx} id={record.id} />}
 {["developments","media","product_vision","product_status","cases","sectors","research","open_source","ecosystem"].includes(record.id) && <PublicationGuide ctx={ctx} id={record.id} />}
+{hasMissionForm && <MissionForm ctx={ctx} id={record.id} />}
 {record.id !== 'home' && <Journal ctx={ctx} id={record.id} />}
 <VisitorNote ctx={ctx} id={record.id} />
 <ReadingPaths ctx={ctx} id={record.id} />

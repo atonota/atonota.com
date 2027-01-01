@@ -10,76 +10,187 @@ sections:
     band: true
   - id: template
     type: statement
+  - id: topics_faq
+    type: faq
+    items:
+      - id: fq_stage
+      - id: fq_fields
+      - id: fq_privacy
+      - id: fq_control
+      - id: fq_coinvest
+      - id: fq_feedback
+  - id: readiness
+    type: table
+    band: true
 translations:
   tr-TR:
     status: published
     title: Kurucuların sık sorduğu sorular
-    summary: İlk başvurunun kapsamı, henüz ölçülmemiş sonuçların nasıl ifade edileceği ve başvurunun iletilmesi hakkında kurucuların sorularını yanıtlıyoruz.
+    summary: "İlk başvurunun kapsamı, satış öncesi teknik kanıtların nasıl yazılacağı, gizlilik sınırları ve ortaklık sonrası kurucu bağımsızlığı hakkında temel yanıtlar."
     texts:
       method:
         title: İlk mesajıma ne yazmalıyım?
-        md: Önce [yatırım alanlarımızı](/~page/investment_focus) inceleyin. Girişiminizin adını ve kimin hangi sorununu çözdüğünüzü yazın. Teknik denemenizi, ilerlemenizi ve sermaye ihtiyacınızı açıklayın. Gizli bilgi eklemeyin.
+        md: |-
+          Önce [yatırım alanlarımızı](/~page/investment_focus) inceleyin ve teknolojinizin alanını seçin. Girişiminizin adını ve çözdüğünüz somut müşteri sorununu yazın. Yaptığınız teknik veya saha denemesini kısaca özetleyin. Yeni sermayeyle ulaşmak istediğiniz doğrulama eşiğini belirtin. İlk mesaja gizli sözleşme veya kişisel veri eklemeyin.
       example:
         title: Henüz satışım yoksa ne yazabilirim?
-        md: |
-          Gerçekleştirdiğiniz görüşmeleri veya denemeleri anlatın. Örneğin “Dört atölyeyle görüştük. İkisi örnek ekranı denedi. Henüz satış yapmadık.”
+        md: |-
+          Tamamladığınız müşteri görüşmelerini, laboratuvar ölçümlerini veya sınırlı saha denemelerini sayıları ve koşullarıyla anlatın. Örneğin “Dört üretim atölyesiyle görüştük. İkisi örnek planlama ekranını kendi sipariş listesiyle denedi. Henüz ticari satış yapmadık.”
 
-          Talebinizi şu cümleyle tamamlayabilirsiniz. “[Hedef] için [destek] arıyoruz.”
+          Talebinizi şu yalın cümleyle bağlayabilirsiniz. “[Somut doğrulama hedefi] aşamasını tamamlamak için [sermaye desteği] arıyoruz.”
       template:
-        title: Özeti hazırladığımda başvurum gider mi?
-        md: |
-          Hayır. Özet tarayıcınızda hazırlanır. E-posta uygulamanızda alıcıyı ve metni kontrol edip gönderin. Uygulama açılmazsa özeti kopyalayın. Başvuru sayfasındaki adrese kendiniz e-posta yazın.
+        title: Özeti hazırladığımda başvurum otomatik gider mi?
+        md: |-
+          Hayır. Başvuru özeti yalnızca kendi tarayıcınızda hazırlanır ve hiçbir sunucuya kendiliğinden gönderilmez. E-posta uygulamanızda alıcı adresini ve metni son kez kontrol edip kendiniz gönderirsiniz. Uygulama otomatik açılmazsa özeti kopyalayıp kendi posta kutunuzdan gönderebilirsiniz.
 
-          Başvuru göndermek yatırım veya ortaklık garantisi vermez.
-
-          [Tüm kurucu rehberleri](/~page/founder_library)
-
-          [Girişim başvurusunu hazırlayın](/~page/founders)
+          Başvuru göndermek yatırım veya ortaklık taahhüdü doğurmaz. [Tüm kurucu rehberlerine](/~page/founder_library) göz atabilir veya [girişim başvurunuzu](/~page/founders) hazırlayabilirsiniz.
+      topics_faq:
+        title: Değerlendirme ve ortaklık süreci hakkında detaylı sorular
+        text: Kurucuların tanışma öncesinde en sık sorduğu altı kurumsal ve operasyonel konu.
+      fq_stage:
+        title: Çok erken aşamadaki iki kişilik bir mühendislik ekibi başvurabilir mi?
+        text: Evet. Ekip büyüklüğünden veya cirodan çok çözülen teknik kısıtın önemine, ilk gözlemlerinizin tutarlılığına ve bir sonraki doğrulama bütçesinin gerçekçiliğine bakarız.
+      fq_fields:
+        title: Girişimimiz 15 yatırım alanından birden fazlasına dokunuyorsa hangisini seçmeliyiz?
+        text: Müşterinizin satın alma kararını doğrudan belirleyen birincil darboğaz alanını seçin. Bağlantılı ikinci alanı sorun açıklamanızın içinde bir cümleyle belirtebilirsiniz.
+      fq_privacy:
+        title: Fikri mülkiyetimizi korumak için ilk başvuruda teknik detayı nasıl dengelemeliyiz?
+        text: Gizli üretim reçetesini veya kaynak kodunu paylaşmadan sistemin girdisini, çıktısını, test koşullarını ve mevcut yönteme göre ölçülen birim farkını anlatmanız yeterlidir.
+      fq_control:
+        title: Yatırım sonrasında AtonotA şirketin günlük yönetimine katılır mı?
+        text: Hayır. AtonotA sermaye ortağı olarak hissedar düzeyinde kalır. Ürün yol haritası, teknik mimari, işe alım ve müşteri sözleşmeleri bağımsız olarak kurucular tarafından yönetilir.
+      fq_coinvest:
+        title: Başka yatırımcıların da katıldığı bir yatırım turunu değerlendiriyor musunuz?
+        text: Evet. Uzun vadeli sermaye ufkunu ve kurucu bağımsızlığı ilkesini paylaşan diğer yatırımcılarla aynı turda yer alabiliriz.
+      fq_feedback:
+        title: Henüz ölçmediğimiz metrikler varsa boş mu bırakmalıyız?
+        text: Tahmini rakam uydurmak yerine hangi ölçümün henüz yapılmadığını ve o ölçümü hangi deneyle elde etmeyi planladığınızı açıkça yazın.
+      readiness:
+        title: Başvuru öncesi hızlı kontrol tablosu
+        text: Gönderim düğmesine basmadan önce beş temel noktayı doğrulayın.
+        caption: Girişim başvurusu öncesinde içerik ve gizlilik kontrol listesi
+        head:
+          - "Kontrol kalemi"
+          - "Hazır görünüm"
+          - "Düzeltilmesi gereken durum"
+          - "İlgili rehber"
+        rows:
+          - ["Müşteri sorunu", "Kimin hangi adımda ne kaybettiği somut yazılmış", "Herkesin ihtiyacı olan genel pazar sloganı", "Müşteri görüşmeleri"]
+          - ["Kanıt ve dönem", "Sayıların ölçüm tarihi ve koşulu belirtilmiş", "Dönemi ve paydası belirsiz yüzdeler", "Erken aşama ölçümleri"]
+          - ["Gizlilik temizliği", "Müşteri adları ve kişisel veriler çıkarılmış", "İzinsiz şirket unvanları veya özel bağlantılar", "Bilgi dosyası"]
+          - ["Sermaye amacı", "Bütçenin açacağı somut doğrulama adımı yazılı", "Yalnızca genel büyüme ve pazarlama ifadesi", "Yatırım sunumu"]
+        note: Sorunuz bu listede yer almıyorsa hemen aşağıdaki kurucu notu formunu kullanarak doğrudan iletebilirsiniz.
   en-GB:
     status: published
     title: Frequently asked questions for founders
-    summary: Answers for founders preparing an initial proposal, describing results they have yet to measure and sending their completed application.
+    summary: "Direct answers on initial application scope, describing pre-revenue technical evidence, protecting confidentiality and preserving founder autonomy."
     texts:
       method:
         title: What goes in my first message?
-        md: First check our [investment focus](/~page/investment_focus). Name your start-up and explain whose problem you solve. Describe your tests, progress and funding needs. Avoid confidential details.
+        md: |-
+          Start by checking [our investment focus](/~page/investment_focus) to see how your work connects with our 15 technology domains. Then state your start-up’s name, whose operational constraint you solve, what test or observation backs your approach, progress to date and the milestone new funding would unlock. Leave out confidential contracts and personal client data.
       example:
         title: What if I have no sales yet?
-        md: |
-          Describe interviews or trials you have completed. For example, “We interviewed four workshops. Two tried a sample screen. We have no sales yet.”
+        md: |-
+          Describe completed customer interviews, bench measurements or bounded trials along with sample sizes and conditions. For example, “We interviewed four workshops. Two tested a sample scheduling screen on their own job lists. We have no commercial sales yet.”
 
-          Close with a request. “We are looking for [support] to reach [goal].”
+          Close with a clear request: “We seek [capital amount] to complete [validation milestone].”
       template:
-        title: Does preparing the summary send it?
-        md: |
-          No. Your browser prepares the summary. Check the recipient and text in your email app before sending. If the app fails to open, copy the summary. Email it to the address on the application page.
+        title: Does preparing the summary send it automatically?
+        md: |-
+          No. Your browser builds the summary locally and transmits nothing on its own. Review the recipient and body inside your email client before sending, or copy the summary manually into webmail.
 
-          Sending an application does not guarantee investment or a partnership.
-
-          [All founder guides](/~page/founder_library)
-
-          [Prepare your application](/~page/founders)
+          Submitting an application creates no guarantee of investment or partnership. Browse [all founder guides](/~page/founder_library) or [prepare your application](/~page/founders).
+      topics_faq:
+        title: Detailed questions on evaluation and partnership
+        text: Six operational and governance questions founders frequently ask before getting in touch.
+      fq_stage:
+        title: Can a two-person pre-revenue engineering team apply?
+        text: Yes. We care about the significance of the bottleneck addressed, the honesty of initial test data and a realistic budget for the next validation gate rather than headcount.
+      fq_fields:
+        title: Which area should we pick if our venture spans two technology fields?
+        text: Choose the primary bottleneck that drives your customer’s buying decision and mention the adjacent dependency briefly in your problem summary.
+      fq_privacy:
+        title: How do we demonstrate technical depth without revealing trade secrets?
+        text: Describe system inputs, measured outputs, test conditions and delta over baseline practice without disclosing unpatented formulas or private source code.
+      fq_control:
+        title: Does {{holding}} take operational control after investing?
+        text: No. We participate strictly as an equity shareholder while founding teams direct product strategy, engineering, hiring and customer contracts independently.
+      fq_coinvest:
+        title: Do you participate in rounds alongside co-investors?
+        text: Yes. We can invest alongside institutional or angel co-investors aligned on long-horizon capital and founder operational autonomy.
+      fq_feedback:
+        title: How should we handle metrics we have not measured yet?
+        text: Never pad gaps with guesses. State clearly what remains unmeasured today and how your planned trial will capture that evidence.
+      readiness:
+        title: Pre-submission readiness checklist
+        text: Verify four practical points before sending your introduction email.
+        caption: Pre-submission check across problem clarity, evidence, confidentiality and capital purpose
+        head:
+          - "Check item"
+          - "Ready to send"
+          - "Needs revision"
+          - "Related guide"
+        rows:
+          - ["Customer friction", "Names the role, step and cost of current workaround", "Broad TAM slogan with no workflow owner", "Customer interviews"]
+          - ["Dated evidence", "Includes sample size, timeframe and test conditions", "Standalone percentages with no denominator", "Early-stage metrics"]
+          - ["Redaction", "Client names and personal data removed", "Unauthorised customer logos or private links", "Briefing pack"]
+          - ["Capital milestone", "Ties requested sum to a testable validation gate", "Vague mention of general scaling", "Investor pitch"]
+        note: Have another question? Use the founder working note form directly below.
   de-DE:
     status: published
     title: Häufige Fragen zur Gründung
-    summary: Antworten auf häufige Fragen zur ersten Vorstellung, zum Umgang mit noch fehlenden Messwerten und zum Versand der Anfrage.
+    summary: "Antworten zum Umfang der ersten Vorstellung, zu Belegen vor ersten Umsätzen, zum Schutz vertraulicher Daten und zur Eigenständigkeit nach einer Beteiligung."
     texts:
       method:
         title: Was gehört in die erste Nachricht?
-        md: Prüfen Sie zunächst unsere [Investitionsschwerpunkte](/~page/investment_focus). Nennen Sie Ihr Start-up und das Problem, das Sie für wen lösen. Beschreiben Sie Tests, Fortschritte und Kapitalbedarf. Lassen Sie vertrauliche Angaben weg.
+        md: |-
+          Prüfen Sie zunächst unsere [Investitionsschwerpunkte](/~page/investment_focus). Nennen Sie anschließend den Namen Ihres Start-ups, welches konkrete Problem Sie für wen lösen, welche Messung oder Beobachtung Ihren Ansatz stützt, Ihren bisherigen Stand und welchen Meilenstein neues Kapital ermöglichen soll. Lassen Sie vertrauliche Verträge und Kundendaten weg.
       example:
         title: Was schreibe ich ohne erste Verkäufe?
-        md: |
-          Berichten Sie über Gespräche oder Versuche. Ein Beispiel lautet „Wir haben vier Werkstätten befragt. Zwei haben einen ersten Entwurf ausprobiert. Bisher haben wir nichts verkauft.“
+        md: |-
+          Schildern Sie geführte Kundengespräche, Labormessungen oder erste Praxistests samt Fallzahl und Rahmenbedingungen. Ein Beispiel lautet „Wir haben vier Werkstätten befragt. Zwei haben einen ersten Planungsentwurf mit eigenen Aufträgen erprobt. Bisher liegt noch kein Verkauf vor.“
 
-          Schließen Sie mit „Für [Ziel] suchen wir [Unterstützung].“
+          Schließen Sie klar ab mit „Für [konkreten Prüfschritt] suchen wir [Kapitalbedarf].“
       template:
         title: Wird die Zusammenfassung automatisch verschickt?
-        md: |
-          Nein. Ihr Browser erstellt die Zusammenfassung. Prüfen Sie Empfänger und Text vor dem Versand im E-Mail-Programm. Öffnet es sich nicht, kopieren Sie den Text. Schreiben Sie an die Adresse auf der Anfrageseite.
+        md: |-
+          Nein. Ihr Browser erstellt den Entwurf ausschließlich lokal und versendet nichts automatisch. Prüfen Sie Empfänger und Text in Ihrem E-Mail-Programm oder kopieren Sie den Text manuell in Ihr Webmail-Postfach.
 
-          Eine Anfrage garantiert weder eine Beteiligung noch eine Partnerschaft.
-
-          [Alle Gründungsleitfäden](/~page/founder_library)
-
-          [Anfrage vorbereiten](/~page/founders)
+          Eine Anfrage begründet keine Zusage für eine Beteiligung. Sehen Sie [alle Gründungsleitfäden](/~page/founder_library) an oder wechseln Sie zur [Anfrage für Start-ups](/~page/founders).
+      topics_faq:
+        title: Weiterführende Fragen zu Prüfung und Partnerschaft
+        text: Sechs häufige Fragen von Gründungsteams vor dem ersten Austausch.
+      fq_stage:
+        title: Können sich auch kleine Technikteams vor ersten Umsätzen vorstellen?
+        text: Ja. Entscheidend sind die Relevanz des technischen Engpasses, nachvollziehbare erste Versuchsdaten und ein realistischer Budgetplan für den nächsten Meilenstein.
+      fq_fields:
+        title: Welches Feld wählen wir, wenn unser Vorhaben zwei Technologiefelder berührt?
+        text: Wählen Sie das Feld mit dem primären Kaufgrund Ihrer Kunden und erwähnen Sie die angrenzende Abhängigkeit kurz in Ihrer Problembeschreibung.
+      fq_privacy:
+        title: Wie belegen wir technische Tiefe ohne Preisgabe von Geschäftsgeheimnissen?
+        text: Beschreiben Sie Eingangsgrößen, gemessene Ergebnisse, Versuchsbedingungen und den Unterschied zum bisherigen Verfahren ohne ungeschützte Rezepturen oder Quellcode.
+      fq_control:
+        title: Greift {{holding}} nach einer Beteiligung in das Tagesgeschäft ein?
+        text: Nein. Wir beteiligen uns als Gesellschafter mit Eigenkapital, während Produktstrategie, Technik, Personal und Kundengeschäft eigenständig beim Gründungsteam bleiben.
+      fq_coinvest:
+        title: Beteiligen Sie sich auch gemeinsam mit weiteren Investoren an einer Runde?
+        text: Ja. Wir können gemeinsam mit weiteren Investoren investieren, die einen langfristigen Horizont und die Eigenständigkeit des Gründungsteams teilen.
+      fq_feedback:
+        title: Wie gehen wir mit Kennzahlen um, die wir noch nicht gemessen haben?
+        text: Schätzen Sie fehlende Werte nicht, sondern benennen Sie offen, welche Messung noch aussteht und wie der geplante Versuch sie erhebt.
+      readiness:
+        title: Kurzprüfung vor dem Versand
+        text: Vier Punkte zur Selbstkontrolle vor dem Absenden Ihrer Vorstellung.
+        caption: Checkliste zu Problembeschreibung, Nachweisen, Vertraulichkeit und Kapitalzweck
+        head:
+          - "Prüfpunkt"
+          - "Versandbereit"
+          - "Überarbeitungsbedarf"
+          - "Passender Leitfaden"
+        rows:
+          - ["Kundenproblem", "Rolle, Arbeitsschritt und Kosten des Behelfs benannt", "Allgemeines Marktversprechen ohne konkreten Ablauf", "Kundengespräche"]
+          - ["Datierte Belege", "Fallzahl, Zeitraum und Testbedingungen angegeben", "Prozentwerte ohne Grundgesamtheit", "Kennzahlen"]
+          - ["Vertraulichkeit", "Kundennamen und Personendaten entfernt", "Ungefragte Firmennamen oder interne Links", "Unterlagen"]
+          - ["Kapitalziel", "Betrag mit prüfbarem Meilenstein verknüpft", "Unbestimmte Angaben zu allgemeinem Wachstum", "Präsentation"]
+        note: Offene Einzelfragen können Sie direkt über das Formular unten auf dieser Seite vorbereiten.

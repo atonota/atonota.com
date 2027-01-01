@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+import { getFocusBlueprint } from '../data/focus-blueprints';
+
+interface Props {
+  ctx: any;
+  id: string;
+}
+
+const { ctx, id } = Astro.props;
+const bp = getFocusBlueprint(id, ctx.locale);
+const uid = id.replace(/[^a-z0-9]/gi, '-');
+---
+{bp && (
+  <>
+    <section class="section band" aria-labelledby={`${uid}-pillars-title`}>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">{bp.axisLabel}</p>
+          <h2 id={`${uid}-pillars-title`}>{bp.pillarsTitle}</h2>
+          <p class="section-lead">{bp.pillarsLead}</p>
+        </div>
+        <ul class="bento" role="list">
+          {bp.pillars.map((pillar) => (
+            <li class="pillar">
+              <span class="pillar-icon"><Icon name={pillar.icon} /></span>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby={`${uid}-tabs-title`}>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id={`${uid}-tabs-title`}>{bp.tabsTitle}</h2>
+          <p class="section-lead">{bp.tabsLead}</p>
+        </div>
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-labelledby={`${uid}-tabs-title`} hidden>
+            {bp.tabs.map((tab, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${uid}-${i}`}
+                aria-controls={`panel-${uid}-${i}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+              >
+                {tab.title}
+              </button>
+            ))}
+          </div>
+          {bp.tabs.map((tab, i) => (
+            <div class="tab-panel" id={`panel-${uid}-${i}`} data-tab-panel>
+              <h3 class="tab-heading">{tab.title}</h3>
+              <div class="prose">
+                {tab.paragraphs.map((p) => <p>{p}</p>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby={`${uid}-matrix-title`}>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id={`${uid}-matrix-title`}>{bp.matrixTitle}</h2>
+          <p class="section-lead">{bp.matrixLead}</p>
+        </div>
+        <p class="table-hint" data-scroll-hint hidden>{ctx.t('table.scrollHint')}</p>
+        <div class="table-wrap" role="region" aria-labelledby={`${uid}-matrix-caption`} tabindex="0" data-scroll-box>
+          <table>
+            <caption id={`${uid}-matrix-caption`}><span>{bp.matrixCaption}</span></caption>
+            <thead>
+              <tr>
+                {bp.matrixHead.map((h) => <th scope="col">{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {bp.matrixRows.map((row) => (
+                <tr>
+                  {row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby={`${uid}-faq-title`}>
+      <div class="wrap faq-layout">
+        <div class="section-head">
+          <h2 id={`${uid}-faq-title`}>{bp.faqTitle}</h2>
+          <p class="section-lead">{bp.faqLead}</p>
+        </div>
+        <div class="faq">
+          {bp.faqs.map((item) => (
+            <details>
+              <summary>
+                <span>{item.q}</span>
+                <Icon name="chevron" class="chevron" />
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </>
+)}

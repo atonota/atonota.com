@@ -46,6 +46,14 @@ const when = (value: string) => {
   if (/^\d{4}$/.test(v)) return v;
   return new Intl.DateTimeFormat(ctx.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${v}-01T00:00:00Z`));
 };
+const initials = (name: string) =>
+  String(name ?? '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => [...part][0]?.toLocaleUpperCase(ctx.locale) ?? '')
+    .join('');
 const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : '');
 ---
 {
@@ -246,12 +254,16 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
             {groups.map((g: string | null) => (
               <div class="people-group">
                 {g && head.groups?.[g] && <h3 class="group-title">{head.groups[g]}</h3>}
-                <ul class="people" role="list">
+                <ul class:list={['people', { 'people-cards': s.items.some((p: any) => !p.photo) }]} role="list">
                   {s.items
                     .filter((p: any) => !g || p.group === g)
                     .map((p: any) => (
-                      <li class="person">
-                        <Photo ctx={ctx} id={p.photo} preset="portrait" decorative where={where} />
+                      <li class:list={['person', { 'person-card': !p.photo }]}>
+                        {p.photo ? (
+                          <Photo ctx={ctx} id={p.photo} preset="portrait" decorative where={where} />
+                        ) : (
+                          <span class="person-monogram" aria-hidden="true">{initials(p.name)}</span>
+                        )}
                         <div class="person-text">
                           <p class="person-name">{p.name}</p>
                           <p class="person-role">{text(p.id).role}</p>
@@ -590,7 +602,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
     }
 
     if (s.type === 'cta') {
-      const href = s.target ? ctx.page(s.target, s.intent ? { intent: s.intent } : undefined) : null;
+      const href = s.fragment ? `#${s.fragment}` : s.target ? ctx.page(s.target, s.intent ? { intent: s.intent } : undefined) : null;
       return href ? <PhotoBand ctx={ctx} headingId={hid} title={head.title} text={head.text} button={head.button} href={href} contact={head.contact ? { label: head.contact, href: ctx.page('contact', { intent: 'general' }) } : undefined} photo={s.photo} align={s.align} stat={head.stat_value ? { value: head.stat_value, label: head.stat_label } : undefined} quote={head.quote ? { text: head.quote, by: head.quote_by } : undefined} where={where} /> : null;
     }
 
@@ -599,6 +611,29 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
 }
 
 <style>
+  .people-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col-min-card)), 1fr));
+    gap: var(--sp-5);
+  }
+  .person-card {
+    padding: var(--sp-5);
+    border-radius: var(--r-lg);
+    background: var(--c-surface);
+    gap: var(--sp-3);
+  }
+  .band .person-card {
+    background: var(--c-surface);
+  }
+  .person-monogram {
+    display: inline-grid;
+    place-items: center;
+    width: var(--control-h);
+    height: var(--control-h);
+    border-radius: var(--r-md);
+    background: var(--c-primary-soft);
+    color: var(--c-primary-ink);
+    font-weight: var(--fw-strong);
+  }
   .company-register {
     grid-template-columns: minmax(0, 1fr);
   }

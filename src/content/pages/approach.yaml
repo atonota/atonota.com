@@ -5,96 +5,268 @@ sections:
   - id: intro
     type: statement
   - id: questions
-    type: icons
+    type: bento
     band: true
     items:
-      - { id: need, icon: growth }
-      - { id: solution, icon: code }
-      - { id: fit, icon: key }
+      - { id: need, icon: target }
+      - { id: switching, icon: layers }
+      - { id: solution, icon: chart }
+      - { id: fit, icon: growth }
+  - id: stages
+    type: steps
+    items:
+      - id: step_baseline
+      - id: step_test
+      - id: step_scale
+      - id: step_capital
+  - id: comparison
+    type: table
+    band: true
   - id: connect
     type: statement
+  - id: faq
+    type: faq
+    band: true
+    items:
+      - id: q_stage
+      - id: q_board
+      - id: q_negative
+      - id: q_horizon
 translations:
   tr-TR:
     status: published
     title: Yaklaşımımız
-    summary: "Kurucularla iki konuyu ele alırız. Ürün müşterinin çalışma biçimini nasıl değiştiriyor? Sermaye hangi adımı mümkün kılıyor?"
+    summary: "Kurucularla görüşmelerimiz iki temel soruya odaklanır. Geliştirdiğiniz teknoloji müşterinin hangi ekonomik kararını değiştiriyor ve sağlanacak sermaye hangi belirsizliği ortadan kaldırıyor?"
     texts:
       intro:
-        title: Ürün günlük kullanımda nasıl çalışıyor?
-        lead: Bir ekibin üretim hattındaki kusurlu parçaları tanıyan bir kamera geliştirdiğini düşünelim.
+        title: Teknik ilerlemeden günlük işletme kararına
+        lead: Bir ekibin üretim bandındaki kusurlu parçaları görüntü işlemeyle ayıran bir sistem geliştirdiğini düşünelim.
         md: |-
-          Hat hızlandığında kamera kaç kusurlu parçayı gözden kaçırıyor? Kaç sağlam parçayı kusurlu sayıyor? Bu iki sonucu mevcut yöntemle karşılaştırırız. Yatırımla ekip, aynı sonuçları başka bir üretim hattında da alıp alamayacağını sınayabilir.
+          Bant hızlandığında sistem kaç kusurlu parçayı gözden kaçırıyor ve kaç sağlam parçayı hatalı sayarak hattı gereksiz durduruyor? Bu iki oranı müşterinin bugün kullandığı kontrol yöntemiyle eşit koşullarda karşılaştırırız. Sağlanacak sermaye, ekibin aynı doğruluğu farklı ışık ve titreşim koşullarına sahip ikinci bir tesiste kurulum süresini uzatmadan tekrarlayıp tekrarlayamayacağını sınamasını sağlar.
 
-          [Alanlarımız](/~page/investment_focus)
+          Değerlendirmelerimizi tekil ürün vaatlerinden çok fiziksel, yazılımsal ve ekonomik darboğazların kesişiminde yürütürüz. Hangi teknolojileri bu bakışla incelediğimizi [Alanlarımız](/~page/investment_focus) sayfasında görebilirsiniz.
       questions:
-        title: Yatırım kararında neye bakıyoruz?
-        text: Ekibin ölçtüğü sonuçları ve henüz sınamadığı varsayımları ayrı değerlendiriyoruz.
+        title: Yatırım kararında incelediğimiz dört temel boyut
+        text: Ölçülmüş saha sonuçlarını, geçiş maliyetlerini ve henüz sınanmamış varsayımları ayrı başlıklar halinde ele alırız.
       need:
-        title: Müşterinin ihtiyacı
-        text: Müşterinin bugün kullandığı yöntemi ve bu yöntemin nerede yetersiz kaldığını anlamak istiyoruz.
+        title: Müşterinin bugünkü maliyeti
+        text: Müşteri ürününüz yokken bu işi hangi araçlarla ve kaç insan saatiyle çözüyor? Mevcut yöntemin hangi ölçekte tıkandığını somut olarak anlamak isteriz.
+      switching:
+        title: Geçiş ve kurulum sürtünmesi
+        text: Yeni bir sistemin teknik olarak daha hızlı olması yetmez. Veri taşıma, eğitim, sertifikasyon ve mevcut iş akışını bozma riski gerçek benimsenme hızını belirler.
       solution:
-        title: Kurucuların kararları
-        text: Bir denemeden sonra üründe neyi değiştirdiğiniz ve neden o yolu seçtiğiniz ilgimizi çekiyor.
+        title: Deneme sonrası ürün kararları
+        text: İlk saha veya laboratuvar denemesinde beklediğinizden farklı ne çıktı ve bu bulgu üzerine mimaride neyi değiştirdiniz? Öğrenme hızınız en güçlü göstergedir.
       fit:
-        title: Sermayenin rolü
-        text: Yatırımın hangi adımı mümkün kılacağını ve o adımın sonucunu nasıl ölçeceğinizi konuşuyoruz.
+        title: Sermayenin çözeceği belirsizlik
+        text: Talep edilen kaynağın hangi somut doğrulama kapısını açacağını, kaç aylık öğrenme süresi sağlayacağını ve sonucun nasıl ölçüleceğini konuşuruz.
+      stages:
+        title: Bir yatırım tezini birlikte nasıl sınıyoruz?
+        text: Kurucu ekiple ilk tanışmadan ortaklık kararına uzanan dört analitik adım.
+      step_baseline:
+        title: Mevcut işleyişi ve birim ölçütü tanımlama
+        text: Hız veya toplam ciro yerine tamamlanan sağlam parça, zamanında yanıtlanan sorgu veya mutabakatı kapanan sipariş gibi gerçek birim ölçütü seçeriz.
+      step_test:
+        title: Eşit koşullarda öncesi ve sonrası kıyası
+        text: Aynı zaman dilimi ve aynı iş yükü altında eski yöntemle yeni çözümün tüm yan giderlerini yan yana koyarız.
+      step_scale:
+        title: İkinci müşteride tekrarlanabilirlik
+        text: İlk müşteride kurucunun bizzat çözdüğü adımların ikinci ve üçüncü kurulumda ürünleşip ürünleşmediğini inceleriz.
+      step_capital:
+        title: Plan beklenen sonucu vermezse B planı
+        text: Kritik bir deney olumsuz çıktığında kaynağın ve ekibin hangi alternatif yola yönlendirileceğini yatırım öncesinde açıkça konuşuruz.
+      comparison:
+        title: Karar değiştiren kanıt ile yanıltıcı göstergenin farkı
+        text: İnceleme dosyalarında ağırlık verdiğimiz veriler ile tek başına yetersiz kalan başlıklar.
+        caption: Yatırım değerlendirmesinde aranan somut kanıtlar ve tek başına yanıltıcı göstergeler
+        head:
+          - "İncelenen boyut"
+          - "Kararı destekleyen somut kanıt"
+          - "Tek başına yanıltıcı gösterge"
+          - "Birlikte sorduğumuz soru"
+        rows:
+          - ["Müşteri talebi", "Geçiş maliyetine katlanıp düzenli kullanan ekip kaydı", "Bağlayıcı olmayan iyi niyet mektubu veya bekleme listesi", "Müşteri eski aracını gerçekten kapattı mı?"]
+          - ["Teknik üstünlük", "Gerçek yük, gürültü ve hata altında uçtan uca birim değer", "İdeal laboratuvar koşulunda tekil tepe hız ölçümü", "Yanlış alarm ve bakım yükü hesaba dahil mi?"]
+          - ["Ölçeklenme", "İkinci kurulumda düşen mühendislik ve devreye alma saati", "Kurucunun elle yürüttüğü tek vitrin proje", "Onuncu müşteride hangi adım darboğaza girer?"]
+          - ["Sermaye verimi", "Belirli bir teknik riski kapatan aşamalı bütçe", "Varsayımları gizlenmiş beş yıllık doğrusal büyüme grafiği", "Hangi bulgu bu bütçe planını değiştirir?"]
+        note: Erken aşamada tüm yanıtların hazır olması beklenmez ancak bilinenlerle varsayımların dürüstçe ayrılması beklenir.
       connect:
-        title: Girişiminizi tanıtın
-        lead: İlk mesajınızda gizli belge paylaşmayın.
-        md: "[Başvuru taslağınızı hazırlayın](/~page/founders). Teknik iş birliği için [iş ortaklığı seçeneklerini](/~page/partners) inceleyin."
+        title: Hazırlık rehberleri ve başvuru yolları
+        lead: İlk mesajınızda gizli müşteri belgeleri veya ticari sırlar paylaşmadan argümanınızı yapılandırabilirsiniz.
+        md: |-
+          Müşteri görüşmesi, pilot deneme planı ve erken aşama tekrar kullanım hesabı için [kurucu rehberlerimizi](/~page/founder_library) kullanabilirsiniz. Girişiminizi tanıtmak için [girişim başvurusu](/~page/founders) aracını açabilir veya hemen aşağıdaki ön değerlendirme formunu doldurabilirsiniz.
+
+          Sermaye ortaklığı yerine teknik entegrasyon veya araştırma çalışması öneriyorsanız [iş ortakları](/~page/partners) sayfasını inceleyin.
+      faq:
+        title: Yatırım yaklaşımımız hakkında sık sorulan sorular
+        text: Sektör kapsamı, zaman ufku ve yatırım sonrası kurucu rolü hakkında açıklamalar.
+      q_stage:
+        title: Yalnızca gelir üreten girişimleri mi değerlendiriyorsunuz?
+        text: Hayır. Gelir öncesi aşamada da laboratuvar veya saha denemesiyle anlamlı bir teknik darboğazı çözdüğünü gösteren ve bir sonraki doğrulama adımını net bütçeleyen ekipleri inceleriz.
+      q_board:
+        title: Yatırım yaptığınız girişimlerde günlük ürün kararlarına müdahale ediyor musunuz?
+        text: Hayır. AtonotA sermaye ortağı olarak pay sahipliği ve uzun vadeli kaynak tahsisi düzeyinde kalır. Ürün, ekip ve müşteri kararlarını kurucular yönetir.
+      q_negative:
+        title: Denemelerde başarısız olan adımları paylaşmak başvuruyu zayıflatır mı?
+        text: Tam tersine güçlendirir. Çalışmayan bir varsayımı erken tespit edip ürünü veriye göre değiştiren ekipler çok daha sağlam karar disiplini gösterir.
+      q_horizon:
+        title: Neden hem yazılım hem yarı iletken veya enerji gibi uzun soluklu alanlara bakıyorsunuz?
+        text: Yazılımın ekonomik verimi çoğu zaman altındaki işlemci, veri merkezi ve enerji kapasitesiyle sınırlıdır. Bu katmanları birlikte anlamak daha doğru sermaye ufku kurmamızı sağlar.
   en-GB:
     status: published
     title: Our approach
-    summary: "Our discussions with founders centre on two questions. How does the product change the way customers work? What would capital make possible?"
+    summary: "Our conversations with founders focus on two questions. Which concrete economic decision does your technology change for customers, and which uncertainty will new equity capital resolve?"
     texts:
       intro:
-        title: How does the product perform in daily use?
-        lead: Imagine a team building a camera that spots faulty parts on a production line.
+        title: From technical capability to daily operational decisions
+        lead: Imagine a team building a vision system that spots defective parts on a production line.
         md: |-
-          As the line speeds up, how many defects does the camera miss? How many good parts does it flag? We compare both figures with the current method. Investment could help the team test whether the results hold on a second production line.
+          As line speed increases, how many defects does the camera miss, and how many sound parts does it falsely reject, halting the line unnecessarily? We compare both rates against the customer’s existing inspection method under identical conditions. New capital might enable the team to prove those results hold on a second facility with different lighting and vibration without weeks of manual retuning.
 
-          [Our focus](/~page/investment_focus)
+          We evaluate ventures at the intersection of engineering limits and unit economics. Explore the 15 domains we study through this lens on [Our focus](/~page/investment_focus).
       questions:
-        title: What shapes our investment decisions?
-        text: We distinguish between what the team has measured and what it still needs to test.
+        title: Four dimensions that shape our investment decisions
+        text: We separate measured field observations, customer switching friction and untested assumptions.
       need:
-        title: Customer need
-        text: We want to understand how customers do the job today and where that approach falls short.
+        title: Cost of the status quo
+        text: How do customers solve the problem today across existing tools and manual hours, and at what scale does their current routine break?
+      switching:
+        title: Switching and deployment friction
+        text: Raw speed rarely wins alone. Data migration, training, safety sign-off and rollback risk govern real-world adoption timelines.
       solution:
-        title: Founders’ decisions
-        text: We’re interested in what you changed after a test and why.
+        title: Product decisions after testing
+        text: What surprised you during your first trial, and what did you change in the architecture afterward? Iteration rigour is a decisive signal.
       fit:
-        title: Use of capital
-        text: We discuss what investment would let you do next and how you would measure the outcome.
+        title: Uncertainty resolved by capital
+        text: We align on the specific validation gate new funding unlocks, the learning runway it buys and how the outcome will be measured.
+      stages:
+        title: How we test an investment thesis together
+        text: Four analytical steps from initial introduction to an equity partnership decision.
+      step_baseline:
+        title: Fix the operational unit measure
+        text: Instead of headline speed or gross volume, we anchor on cost per accepted part, timely response or fully reconciled order.
+      step_test:
+        title: Side-by-side comparison under equal conditions
+        text: Existing practice and the proposed solution are compared over the same timeframe including setup, maintenance and error handling.
+      step_scale:
+        title: Second-customer repeatability
+        text: We examine which tasks required founder heroics on customer one and how the product simplifies deployment on customer two.
+      step_capital:
+        title: Contingency when assumptions shift
+        text: Before committing capital, we discuss openly how the team would redirect resources if a key experiment yields a contrary finding.
+      comparison:
+        title: Decision-grade evidence versus vanity indicators
+        text: What carries weight in our review compared with headline metrics that conceal operational friction.
+        caption: Comparison of decision-grade evidence and misleading standalone indicators
+        head:
+          - "Dimension"
+          - "Decision-grade evidence"
+          - "Misleading standalone metric"
+          - "Question we examine together"
+        rows:
+          - ["Customer pull", "Cohort bearing switching costs and repeating weekly tasks", "Non-binding letters of intent or passive waitlist counts", "Did the customer retire their previous workaround?"]
+          - ["Technical edge", "End-to-end unit performance under real load and noise", "Single peak benchmark under ideal laboratory conditions", "Are false positives and maintenance hours counted?"]
+          - ["Scalability", "Falling engineering hours between deployment one and three", "One bespoke showcase project run manually by founders", "Which step bottlenecks first at customer ten?"]
+          - ["Capital efficiency", "Stage-gated budget retiring a named technical risk", "Linear five-year revenue projections hiding core assumptions", "Which experimental finding would alter this budget?"]
+        note: Early-stage ventures need not have every answer settled, provided measured facts and open assumptions are separated honestly.
       connect:
-        title: Introduce your start-up
-        lead: Please leave confidential documents out of your first message.
-        md: "[Draft your application](/~page/founders). For technical collaboration, explore [partnerships](/~page/partners)."
+        title: Founder guides and introduction routes
+        lead: Structure your case clearly without sending confidential client files or trade secrets in an initial message.
+        md: |-
+          Use our [founder guides](/~page/founder_library) to structure customer interviews, pilot trials and cohort metrics. You can prepare a five-question submission on [founder applications](/~page/founders) or use the pre-application form directly below.
+
+          For technical integrations or research collaboration without equity investment, visit [partnerships](/~page/partners).
+      faq:
+        title: Frequently asked questions on our approach
+        text: Clarifications on venture stage, operational governance, negative test results and long timelines.
+      q_stage:
+        title: Do you only consider revenue-generating companies?
+        text: No. Pre-revenue teams with clear experimental evidence on a meaningful bottleneck and a realistic budget for their next validation gate are equally welcome.
+      q_board:
+        title: Does {{holding}} take over day-to-day product decisions after investing?
+        text: No. We act strictly as an equity shareholder focused on capital stewardship, while founders lead product, team and customer operations.
+      q_negative:
+        title: Does sharing a failed trial hypothesis weaken an application?
+        text: Quite the opposite. Teams that spot a disproved assumption early and adapt their design based on evidence demonstrate exceptional discipline.
+      q_horizon:
+        title: Why examine enterprise software alongside semiconductors, power and biotech?
+        text: Software economics increasingly depend on underlying compute, grid power and physical validation bottlenecks. Studying them together sharpens capital horizons.
   de-DE:
     status: published
     title: Unser Ansatz
-    summary: "Im Gespräch mit Gründungsteams stehen zwei Fragen im Mittelpunkt. Wie verändert das Produkt den Arbeitsalltag der Kunden? Was ermöglicht zusätzliches Kapital?"
+    summary: "Im Gespräch mit Gründungsteams stehen zwei Fragen im Mittelpunkt. Welche wirtschaftliche Entscheidung verändert Ihre Technologie beim Kunden, und welche offene Frage klärt zusätzliches Eigenkapital?"
     texts:
       intro:
-        title: Wie bewährt sich das Produkt im Alltag?
-        lead: Nehmen wir an, ein Team entwickelt eine Kamera, die fehlerhafte Teile am Fließband erkennt.
+        title: Vom technischen Fortschritt zur betrieblichen Entscheidung
+        lead: Stellen wir uns ein Team vor, das eine Kamera zur Erkennung fehlerhafter Bauteile am Fließband entwickelt.
         md: |-
-          Wie viele Fehler übersieht die Kamera, wenn das Band schneller läuft? Wie viele einwandfreie Teile stuft sie als fehlerhaft ein? Wir vergleichen beide Werte mit denen des bisherigen Verfahrens. Mit zusätzlichem Kapital könnte das Team die Ergebnisse an einer zweiten Linie überprüfen.
+          Wie viele Fehler übersieht das System bei höherem Bandtempo, und wie viele einwandfreie Teile sortiert es fälschlich aus? Wir vergleichen beide Quoten unter gleichen Bedingungen mit dem bisherigen Prüfverfahren. Neues Kapital kann dem Team ermöglichen zu prüfen, ob dieselbe Genauigkeit auch an einer zweiten Linie mit anderen Licht- und Vibrationsverhältnissen ohne wochenlange Nacharbeit erreicht wird.
 
-          [Unsere Bereiche](/~page/investment_focus)
+          Wir betrachten Vorhaben dort, wo technische Grenzen und Stückkosten unmittelbar aufeinandertreffen. Welche 15 Gebiete wir so untersuchen, zeigen [Unsere Bereiche](/~page/investment_focus).
       questions:
-        title: Was zählt für unsere Investitionsentscheidung?
-        text: Wir unterscheiden zwischen den Messwerten des Teams und den Annahmen, die es noch prüfen möchte.
+        title: Vier Dimensionen unserer Beteiligungsprüfung
+        text: Wir trennen gemessene Praxiswerte, Umstellungsaufwand beim Kunden und noch ungeprüfte Annahmen.
       need:
-        title: Kundenbedarf
-        text: Wir möchten verstehen, wie Kunden die Aufgabe heute lösen und wo sie an Grenzen stoßen.
+        title: Kosten des bisherigen Ablaufs
+        text: Mit welchen Werkzeugen und welchem Zeitaufwand löst der Kunde die Aufgabe heute, und ab welcher Größenordnung stößt er an Grenzen?
+      switching:
+        title: Umstellungs- und Einführungsaufwand
+        text: Ein Geschwindigkeitsvorteil auf dem Papier reicht selten aus. Datenmigration, Schulung, Zertifizierung und Ausfallrisiken bestimmen die reale Einführung.
       solution:
-        title: Entscheidungen des Teams
-        text: Uns interessiert, was Sie nach einem Test am Produkt geändert haben und warum.
+        title: Produktentscheidungen nach Tests
+        text: Welcher Befund aus dem ersten Versuch hat Sie überrascht, und was haben Sie daraufhin technisch geändert? Lerngeschwindigkeit ist ein starkes Signal.
       fit:
-        title: Einsatz des Kapitals
-        text: Wir besprechen, welchen Schritt eine Investition ermöglichen würde und wie Sie das Ergebnis messen würden.
+        title: Rolle des neuen Kapitals
+        text: Wir klären, welchen konkreten Prüfschritt das Kapital ermöglicht, welchen Lernzeitraum es finanziert und woran das Ergebnis gemessen wird.
+      stages:
+        title: Wie wir eine Investitionsthese gemeinsam prüfen
+        text: Vier analytische Schritte vom Erstkontakt bis zur Beteiligungsentscheidung.
+      step_baseline:
+        title: Betriebliche Einheit festlegen
+        text: Statt reiner Spitzenwerte wählen wir Kosten je abgenommenem Bauteil, fristgerechter Antwort oder vollständig abgeglichener Bestellung als Maßstab.
+      step_test:
+        title: Vergleich unter identischen Bedingungen
+        text: Bisherige Arbeitsweise und neue Lösung werden über denselben Zeitraum inklusive Rüst-, Wartungs- und Fehlerkosten gegenübergestellt.
+      step_scale:
+        title: Wiederholbarkeit beim zweiten Kunden
+        text: Wir prüfen, welche Schritte beim ersten Kunden noch Handarbeit des Gründungsteams verlangten und was beim zweiten Kunden bereits im Produkt gelöst ist.
+      step_capital:
+        title: Handlungsplan bei abweichenden Befunden
+        text: Schon vor einer Zusage besprechen wir offen, wie das Team Mittel umlenkt, falls ein wichtiges Experiment anders ausfällt als erwartet.
+      comparison:
+        title: Entscheidungsrelevante Belege gegenüber Scheinkennzahlen
+        text: Welche Daten in unserer Prüfung Gewicht haben und welche Spitzenwerte allein wenig aussagen.
+        caption: Gegenüberstellung belastbarer Entscheidungsbelege und unvollständiger Einzelkennzahlen
+        head:
+          - "Prüffeld"
+          - "Belastbarer Nachweis"
+          - "Allein trügerische Kennzahl"
+          - "Gemeinsame Prüffrage"
+        rows:
+          - ["Kundennachfrage", "Kundengruppe, die Umstellungsaufwand trägt und wöchentlich aktiv bleibt", "Unverbindliche Absichtserklärungen oder Wartelisten", "Hat der Kunde den bisherigen Behelf tatsächlich abgelöst?"]
+          - ["Technischer Vorsprung", "Stückleistung im Gesamtsystem unter realer Last und Störung", "Einzelner Spitzenwert unter idealen Laborbedingungen", "Sind Fehlalarme und Wartungsstunden eingerechnet?"]
+          - ["Skalierbarkeit", "Sinkender Einrichtaufwand vom ersten zum dritten Kunden", "Ein manuell betreutes Vorzeigeprojekt des Gründungsteams", "Welcher Schritt wird beim zehnten Kunden zum Engpass?"]
+          - ["Kapitaleffizienz", "Phasenbudget zur Klärung eines benannten technischen Risikos", "Lineare Fünfjahreskurven mit verdeckten Annahmen", "Welcher Messbefund würde diesen Budgetplan ändern?"]
+        note: In frühen Phasen müssen nicht alle Antworten vorliegen, solange Messwerte und offene Annahmen sauber getrennt sind.
       connect:
-        title: Stellen Sie Ihr Start-up vor
-        lead: Bitte senden Sie in der ersten Nachricht keine vertraulichen Unterlagen.
-        md: "[Anfrage vorbereiten](/~page/founders). Informationen zur technischen Zusammenarbeit finden Sie unter [Partnerschaften](/~page/partners)."
+        title: Leitfäden zur Vorbereitung und Kontaktwege
+        lead: Strukturieren Sie Ihr Vorhaben ohne vertrauliche Kundenunterlagen oder Geschäftsgeheimnisse im ersten Schreiben.
+        md: |-
+          Nutzen Sie unsere [Gründungsleitfäden](/~page/founder_library) für Kundengespräche, Pilotpläne und frühe Kennzahlen. Ihre Vorstellung erstellen Sie über [Anfrage für Start-ups](/~page/founders) oder direkt im Vorabformular unten auf dieser Seite.
+
+          Für technische Zusammenarbeit ohne Kapitalbeteiligung informieren Sie sich unter [Partnerschaften](/~page/partners).
+      faq:
+        title: Häufige Fragen zu unserem Investitionsansatz
+        text: Antworten zu Unternehmensphasen, operativer Eigenständigkeit und unserem Zeithorizont.
+      q_stage:
+        title: Prüfen Sie ausschließlich Unternehmen mit laufenden Umsätzen?
+        text: Nein. Auch vor ersten Umsätzen betrachten wir Teams, die einen relevanten Engpass durch Versuche belegen und den nächsten Prüfschritt realistisch kalkulieren.
+      q_board:
+        title: Greift {{holding}} nach einer Beteiligung in Produktentscheidungen ein?
+        text: Nein. Wir agieren als Eigenkapitalpartner auf Gesellschafterebene, während Produkt, Team und Kundengeschäft beim Gründungsteam bleiben.
+      q_negative:
+        title: Schadet es einer Anfrage, wenn ein früherer Test eine Annahme widerlegt hat?
+        text: Im Gegenteil. Wer eine widerlegte Annahme früh erkennt und das Produkt anhand von Daten anpasst, zeigt hohe Entscheidungsqualität.
+      q_horizon:
+        title: Warum betrachten Sie Software gemeinsam mit Halbleitern, Energie und Biotechnologie?
+        text: Wirtschaftliche Softwareleistung hängt zunehmend von Prozessoren, Stromnetzen und physischen Prüfzyklen ab. Die gemeinsame Analyse schärft unseren Zeithorizont.

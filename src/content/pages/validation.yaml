@@ -4,85 +4,253 @@ owner: company
 image: head-investors
 sections:
   - id: method
-    type: statement
-  - id: example
-    type: statement
+    type: steps
+    items:
+      - id: step_hypothesis
+      - id: step_incident
+      - id: step_workaround
+      - id: step_counter
+  - id: questions_table
+    type: table
     band: true
+  - id: example
+    type: tabs
+    items:
+      - id: tab_delay
+      - id: tab_approval
+      - id: tab_smooth
   - id: template
     type: statement
+    band: true
+  - id: faq
+    type: faq
+    items:
+      - id: q_count
+      - id: q_demo
+      - id: q_hypothetical
 translations:
   tr-TR:
     status: published
     title: Müşteri görüşmesi
-    summary: Müşterinin son karşılaştığı sorunu nasıl çözdüğü, yeni bir ürüne duyulan ihtiyacı anlamak için güçlü bir başlangıç noktasıdır.
+    summary: "Müşterinin gelecekte ne satın alacağına dair tahmini değil, son karşılaştığı sorunu hangi adımlarla ve ne kadar sürede çözdüğü gerçek ihtiyacı gösterir."
     texts:
       method:
-        title: Son olayı sorun
-        md: |-
-          Varsayımınızı önceden yazın. Görüşmede bu varsayımla çelişen bir olay da sorun. Görüşmeyi satış olarak saymayın.
-
-          “Bu işi en son ne zaman yaptınız?” diye başlayın. Adımları sırayla anlattırın. Nerede beklediklerini ve kimden yardım aldıklarını sorun. Ürününüzü görüşmenin sonunda gösterin.
+        title: Yanıltmayan müşteri görüşmesi için dört adım
+        text: Nazik övgüler yerine karar değiştiren operasyonel gerçekleri ortaya çıkaran görüşme sırası.
+      step_hypothesis:
+        title: Varsayımınızı görüşmeden önce yazın
+        text: Müşterinin hangi adımda zaman veya para kaybettiğine dair tahmininizi görüşme başlamadan kağıda dökün ki doğrulama yanlılığını fark edebilin.
+      step_incident:
+        title: Genel görüş değil son yaşanmış olayı sorun
+        text: Genellikle ne yaparsınız yerine bu işi en son ne zaman yaptınız sorusuyla başlayın ve o günkü somut adımları kronolojik dinleyin.
+      step_workaround:
+        title: Bekleme noktalarını ve geçici çözümleri izleyin
+        text: Kişinin hangi belgede takıldığını, kimden onay beklediğini ve sorunu aşmak için hangi ek tabloyu veya telefonu kullandığını kaydedin.
+      step_counter:
+        title: Varsayımınızla çelişen karşı örneği isteyin
+        text: Aynı görevin hiç takılmadan sorunsuz tamamlandığı son örneği de sorarak engelin hangi koşulda ortaya çıktığını netleştirin.
+      questions_table:
+        title: Yönlendiren soru ile kanıt üreten sorunun farkı
+        text: Görüşmede kullandığınız kelimeler alacağınız yanıtın güvenilirliğini doğrudan belirler.
+        caption: Yanıltıcı yönlendirici sorular ile yaşanmış olayı ortaya çıkaran açık soruların karşılaştırması
+        head:
+          - "Araştırılan konu"
+          - "Yönlendiren zayıf soru"
+          - "Kanıt üreten açık soru"
+          - "Kaydedilecek somut veri"
+        rows:
+          - ["Zaman kaybı", "Bu işlemi hızlandıran bir yazılım ister miydiniz?", "Son iade işleminde hangi adım sizi en çok bekletti?", "Adım adı ve ölçülen dakika"]
+          - ["Sorun sıklığı", "Bu sorun sürekli başınıza geliyor mu?", "Geçen hafta tamamladığınız işlerin kaçında bu durum yaşandı?", "Pay ve paydalı olay sıklığı"]
+          - ["Mevcut maliyet", "Böyle bir ürüne ayda ne kadar ödersiniz?", "Bu sorunu çözmek için bugün hangi araçları ve kaç kişiyi kullanıyorsunuz?", "Mevcut araç ve işçilik yükü"]
+          - ["Karar yetkisi", "Ürünü beğenirseniz hemen başlar mısınız?", "Ekibinizde son kullandığınız yazılımı devreye alma kararını kim onayladı?", "Bütçe ve güvenlik onay zinciri"]
+        note: Bir kişinin görüşmeyi kabul etmesi veya fikri beğenmesi ticari sipariş ya da ön talep sayılmaz.
       example:
-        title: Örnek görüşme
-        md: |
-          Bir mağaza sorumlusu “İadeler çok sürüyor” diyor. “Son iadede hangi adım sizi bekletti?” diye sorun. Fişi bulmak on dakika sürdüyse bunu kaydedin. Diğer iadelerin de böyle sürdüğünü varsaymayın.
+        title: Üç farklı görüşme gözlemi ve doğru yorum sınırı
+        text: Aynı cümleden acele genelleme çıkarmak yerine bağlamı nasıl ayıracağınızı inceleyin.
+      tab_delay:
+        title: Operasyonel gecikme örneği
+        md: |-
+          Bir mağaza sorumlusu iadelerin çok uzun sürdüğünü söylediğinde hemen kendi ekranınızı açmayın. Son iadede hangi adımda beklediğini sorun.
+
+          Kağıt fişi arşivden bulmak on dakika sürdüyse yalnızca bu olayı kaydedin. Dijital faturalı iadelerin de aynı süreyi aldığını varsaymayın ve bir sonraki örnekte fatura türünü ayrıca sorun.
+      tab_approval:
+        title: Onay ve devir darboğazı
+        md: |-
+          Atölye şefi üretimin geciktiğini söylediğinde gecikmenin makineden mi yoksa bilgi beklemekten mi kaynaklandığını ayırın.
+
+          Satış ekibinden ölçü onayı gelene kadar kesim başlamıyorsa sorun üretim hızında değil, ekipler arası bilgi devrindedir. Yanlış adımı hızlandıran yazılım toplam teslim süresini kısaltmaz.
+      tab_smooth:
+        title: Sorunsuz karşı örnek
+        md: |-
+          Görüşmenin sonunda aynı işin hiçbir engel çıkmadan tamamlandığı son günü anlattırın.
+
+          Standart siparişler iki dakikada biterken yalnızca özel ölçülü siparişler kırk dakika sürüyorsa ürününüzün gerçek hedefi tüm siparişler değil, istisna akışıdır.
       template:
-        title: Görüşme notu
-        md: |
-          [Görev] sırasında [engel] çıktı. [Kişinin rolü] bunu [yöntem] ile çözdü. Son ayda [sayı] kez tekrarlandı.
+        title: Yapılandırılmış görüşme notu şablonu
+        lead: Ürününüzü her zaman görüşmenin en sonunda, geçmiş olayı dinlemeyi bitirdikten sonra gösterin.
+        md: |-
+          [Tarih] görüşmesinde [kişinin rolü], [görev] sırasında [somut engel] yaşandığını aktardı. Ekip bunu bugün [mevcut yöntem] ile çözüyor. Son bir ayda [toplam iş] içinden [sayı] kez tekrarlandı.
 
-          Sıklık bilinmiyorsa boş bırakın. Sonraki görüşmede engelin yaşanmadığı bir örnek isteyin.
-
-          [Tüm kurucu rehberleri](/~page/founder_library)
-
-          [Girişim başvurusunu hazırlayın](/~page/founders)
+          Sıklık hatırlanmıyorsa tahmin yazmak yerine boş bırakın. Hazırlığınıza [tüm kurucu rehberleriyle](/~page/founder_library) devam edebilir veya [girişim başvurunuzu](/~page/founders) oluşturabilirsiniz.
+      faq:
+        title: Müşteri görüşmeleri hakkında sık sorulan sorular
+        text: Görüşme adedi, ürün gösterimi ve varsayımsal yanıtlar hakkında açıklamalar.
+      q_count:
+        title: İlk örüntüyü görmek için kaç müşteri görüşmesi yeterlidir?
+        text: Aynı rolde çalışan sekiz ile on iki kişiyle yapılan derinlikli son olay görüşmesi, genellikle ana darboğazları ve yanlış varsayımları görünür kılmaya başlar.
+      q_demo:
+        title: Neden ürünü görüşmenin başında göstermemeliyiz?
+        text: Başta ekran gösterdiğinizde katılımcı kendi gerçek iş akışını anlatmak yerine sizin ekranınız hakkındaki nazik yorumlara geçer ve gerçek darboğaz gizli kalır.
+      q_hypothetical:
+        title: Katılımcı yakın zamanda yaşanmış bir örnek hatırlamıyorsa bu ne anlama gelir?
+        text: Sorunun o müşteri segmentinde nadir yaşandığına veya öncelikli olmadığına işaret edebilir. Varsayımsal yanıtları yaşanmış olay kayıtlarından mutlaka ayrı tutun.
   en-GB:
     status: published
     title: Customer interviews
-    summary: How a customer dealt with a recent problem provides a starting point for understanding whether a new product would meet a real need.
+    summary: "What a customer predicts they might buy matters far less than how they actually resolved their most recent operational bottleneck and what that workaround cost."
     texts:
       method:
-        title: Ask about the last incident
-        md: |-
-          Write down your assumption first. Ask for a case that contradicts it. Do not count an interview as a sale.
-
-          Start with “When did you last do this?” Ask for each step in order. Where did they have to wait? Who helped them? Save your product demonstration for the end.
+        title: Four steps for unbiased customer discovery
+        text: Extract concrete workflow evidence rather than polite compliments.
+      step_hypothesis:
+        title: Write your assumption down beforehand
+        text: Record where you believe time or money is lost prior to the call so confirmation bias cannot rewrite your hypothesis mid-conversation.
+      step_incident:
+        title: Anchor on the most recent real incident
+        text: Ask when they last performed the task rather than what they usually do, then trace the actual chronological steps of that specific day.
+      step_workaround:
+        title: Map handoffs, waits and workarounds
+        text: Note which document stalled progress, whose sign-off they waited on and what spreadsheet or phone call patched the gap.
+      step_counter:
+        title: Ask for a smooth counter-example
+        text: Request the last occasion when the same task completed effortlessly to isolate the exact condition triggering the bottleneck.
+      questions_table:
+        title: Leading prompts versus evidence-producing questions
+        text: Phrasing determines whether you collect actionable data or social politeness.
+        caption: Comparison between leading interview prompts and neutral incident-based questions
+        head:
+          - "Topic"
+          - "Weak leading question"
+          - "Open evidence question"
+          - "Fact to record"
+        rows:
+          - ["Time lost", "Would you like a tool that speeds this up?", "On your last return, which step kept you waiting longest?", "Named step and elapsed minutes"]
+          - ["Frequency", "Does this issue happen all the time?", "Out of the jobs completed last week, how many hit this snag?", "Numerator and denominator count"]
+          - ["Current spend", "How much would you pay monthly for our app?", "Which tools and how many staff hours handle this workaround today?", "Existing tool and labour cost"]
+          - ["Buying path", "If we build this, will you sign up?", "Who approved the last operational tool your team rolled out?", "Budget and security sign-off chain"]
+        note: Taking a discovery call or praising a mockup never counts as commercial demand or a committed order.
       example:
-        title: Sample conversation
-        md: |
-          A shop manager says returns take too long. Ask “What held you up on the last return?” If finding the receipt took ten minutes, record that. Other returns may take less time.
+        title: Three interview scenarios and their interpretation limits
+        text: Avoid over-generalising from a single statement by separating operational context.
+      tab_delay:
+        title: Operational delay case
+        md: |-
+          When a store manager says returns take forever, resist opening your demo. Ask what held up the most recent return.
+
+          If locating a paper receipt took ten minutes, record that specific cause. Do not assume digital-receipt orders suffer the same delay until checked separately.
+      tab_approval:
+        title: Cross-team handoff snag
+        md: |-
+          When a workshop lead reports late jobs, separate machine speed from waiting on upstream information.
+
+          If cutting waits two days for sales to confirm room dimensions, accelerating workshop scheduling alone will leave delivery times unchanged.
+      tab_smooth:
+        title: Friction-free counter-case
+        md: |-
+          Close by asking about the last job that sailed through without a hitch.
+
+          Discovering that standard orders finish in two minutes while custom orders take forty reveals that your real opportunity sits in exception handling.
       template:
-        title: Interview note
-        md: |
-          During [task], [obstacle] came up. The [role] used [method] to resolve it. It happened [count] times last month.
+        title: Structured interview note outline
+        lead: Save any product walkthrough for the final minutes after historical workflow facts are captured.
+        md: |-
+          On [date], [participant role] hit [specific obstacle] during [task] and resolved it using [current workaround]. Over the past month it occurred in [count] out of [total] cases.
 
-          Leave unknown counts blank. Next time, ask for an example where the obstacle never arose.
-
-          [All founder guides](/~page/founder_library)
-
-          [Prepare your application](/~page/founders)
+          Leave unverified counts blank rather than guessing. Continue through [all founder guides](/~page/founder_library) or [prepare your application](/~page/founders).
+      faq:
+        title: Frequently asked questions on customer interviews
+        text: Practical answers on sample size, showing demos and handling hypothetical answers.
+      q_count:
+        title: How many interviews are needed before clear patterns emerge?
+        text: Eight to twelve incident-focused conversations within one well-defined job role typically expose recurring bottlenecks and false assumptions.
+      q_demo:
+        title: Why hold back our product demo until the end of the call?
+        text: Showing screens upfront shifts participants into critiquing button layouts politely instead of revealing how their daily workflow actually breaks.
+      q_hypothetical:
+        title: What if someone cannot recall a recent instance of the problem?
+        text: That absence is valuable evidence that the pain may be infrequent in their segment. Log hypothetical opinions separately from lived incidents.
   de-DE:
     status: published
     title: Kundengespräche
-    summary: Wie ein Kunde ein konkretes Problem zuletzt gelöst hat, gibt erste Hinweise auf den tatsächlichen Bedarf an einem neuen Produkt.
+    summary: "Nicht unverbindliche Kaufabsichten, sondern die konkreten Schritte und Kosten beim zuletzt aufgetretenen Problem zeigen den echten Bedarf an einer neuen Lösung."
     texts:
       method:
-        title: Nach dem letzten Vorfall fragen
-        md: |-
-          Halten Sie vorab Ihre Annahme fest. Fragen Sie auch nach einem Gegenbeispiel. Zählen Sie ein Gespräch nicht als Verkauf.
-
-          Beginnen Sie mit „Wann haben Sie das zuletzt gemacht?“ Lassen Sie sich die Schritte beschreiben. Wo mussten Sie warten? Wer half Ihnen? Zeigen Sie Ihr Produkt zum Schluss.
+        title: Vier Schritte für belastbare Kundengespräche
+        text: So gewinnen Sie überprüfbare Einblicke in reale Arbeitsabläufe statt höflicher Zustimmung.
+      step_hypothesis:
+        title: Eigene Annahme vorab schriftlich festhalten
+        text: Notieren Sie vor dem Gespräch, an welcher Stelle Sie Zeit- oder Kostenverlust vermuten, um Ihre These ehrlich prüfen zu können.
+      step_incident:
+        title: Nach dem letzten konkreten Vorfall fragen
+        text: Fragen Sie nicht nach dem üblichen Vorgehen, sondern nach dem letzten konkreten Mal, und lassen Sie sich den Ablauf Schritt für Schritt schildern.
+      step_workaround:
+        title: Wartezeiten und Behelfslösungen erfassen
+        text: Halten Sie fest, welche Information fehlte, auf wessen Freigabe gewartet wurde und welche Hilfstabelle zum Einsatz kam.
+      step_counter:
+        title: Gezielt nach einem reibungslosen Gegenbeispiel fragen
+        text: Erkundigen Sie sich auch nach einem Fall ohne jedes Hindernis, um die genauen Auslöser des Engpasses einzugrenzen.
+      questions_table:
+        title: Suggestivfragen gegenüber offenen Nachweisfragen
+        text: Die Fragestellung entscheidet unmittelbar über den Wert der Antworten.
+        caption: Gegenüberstellung suggestiver Fragen und offener Fragen zu realen Vorfällen
+        head:
+          - "Prüfpunkt"
+          - "Schwache Suggestivfrage"
+          - "Offene Nachweisfrage"
+          - "Zu erfassende Angabe"
+        rows:
+          - ["Zeitverlust", "Wäre eine schnellere Software für Sie hilfreich?", "Welcher Schritt hat Sie bei der letzten Rückgabe am längsten aufgehalten?", "Benannter Schritt und Minuten"]
+          - ["Häufigkeit", "Kommt dieses Problem ständig bei Ihnen vor?", "Bei wie vielen Vorgängen der letzten Woche trat dieser Fall auf?", "Verhältnis aus Treffern und Gesamtzahl"]
+          - ["Heutiger Aufwand", "Was würden Sie monatlich für unser Werkzeug zahlen?", "Welche Hilfsmittel und wie viele Arbeitsstunden nutzen Sie heute dafür?", "Bestehende Werkzeuge und Zeitaufwand"]
+          - ["Entscheidungsweg", "Würden Sie unser Produkt sofort einsetzen?", "Wer hat das letzte neue Arbeitswerkzeug in Ihrem Bereich freigegeben?", "Beteiligte Stellen für Budget und Prüfung"]
+        note: Ein freundliches Gespräch oder Lob für einen Entwurf ersetzt weder Bestellung noch Zahlungsbereitschaft.
       example:
-        title: Beispielgespräch
-        md: |
-          Eine Filialleiterin findet, dass Rückgaben lange dauern. Fragen Sie „Was hat Sie bei der letzten Rückgabe aufgehalten?“ Dauerte die Belegsuche zehn Minuten, halten Sie das fest. Andere Rückgaben können schneller gehen.
+        title: Drei Gesprächsbeobachtungen und ihre Einordnung
+        text: Warum genaue Rahmenbedingungen vor voreiligen Verallgemeinerungen schützen.
+      tab_delay:
+        title: Verzögerung im Ablauf
+        md: |-
+          Klagt eine Filialleitung über langsame Rückgaben, zeigen Sie noch keine Folien. Fragen Sie nach dem konkreten Zeitfresser beim letzten Fall.
+
+          Dauerte die Suche nach dem Papierbeleg zehn Minuten, gilt dieser Befund zunächst nur für Papierbelege. Prüfen Sie digitale Belege gesondert.
+      tab_approval:
+        title: Warten zwischen Abteilungen
+        md: |-
+          Meldet eine Werkstatt späte Fertigstellung, trennen Sie Bearbeitungszeit an der Maschine von Wartezeiten auf Angaben anderer Teams.
+
+          Wartet der Zuschnitt zwei Tage auf bestätigte Maße aus dem Vertrieb, löst eine reine Werkstattplanung die Verzögerung nicht.
+      tab_smooth:
+        title: Reibungsloses Gegenbeispiel
+        md: |-
+          Fragen Sie zum Schluss nach dem letzten Auftrag, der völlig problemlos durchlief.
+
+          Dauern Standardaufträge zwei Minuten und Sondermaße vierzig Minuten, liegt der eigentliche Hebel in der Ausnahmebehandlung.
       template:
-        title: Gesprächsnotiz
-        md: |
-          Bei [Aufgabe] trat [Hindernis] auf. [Rolle] löste das Problem mit [Methode]. Im letzten Monat kam es [Anzahl] Mal vor.
+        title: Vorlage für strukturierte Gesprächsnotizen
+        lead: Zeigen Sie Ihr eigenes Produkt erst ganz am Ende, nachdem der reale Ablauf vollständig aufgenommen ist.
+        md: |-
+          Am [Datum] trat bei [Rolle] während [Aufgabe] folgendes [Hindernis] auf und wurde per [Behelf] gelöst. Im letzten Monat geschah dies bei [Anzahl] von [Gesamtzahl] Vorgängen.
 
-          Lassen Sie unbekannte Zahlen offen. Fragen Sie beim nächsten Gespräch, wann die Aufgabe ohne Hindernis gelang.
-
-          [Alle Gründungsleitfäden](/~page/founder_library)
-
-          [Anfrage vorbereiten](/~page/founders)
+          Lassen Sie unbekannte Häufigkeiten offen statt zu schätzen. Nutzen Sie [alle Gründungsleitfäden](/~page/founder_library) oder wechseln Sie zur [Anfrage für Start-ups](/~page/founders).
+      faq:
+        title: Häufige Fragen zu Kundengesprächen
+        text: Hinweise zu Gesprächsanzahl, Produktvorführung und Vermutungen.
+      q_count:
+        title: Wie viele Gespräche braucht es für erste belastbare Muster?
+        text: Acht bis zwölf konkrete Vorfallsgespräche mit Personen in derselben Funktion machen wiederkehrende Engpässe meist deutlich sichtbar.
+      q_demo:
+        title: Warum sollte der eigene Prototyp erst am Schluss gezeigt werden?
+        text: Eine frühe Vorführung lenkt das Gespräch auf höfliche Meinungen zur Oberfläche statt auf die tatsächlichen Kosten des heutigen Ablaufs.
+      q_hypothetical:
+        title: Was bedeutet es, wenn sich niemand an einen aktuellen Vorfall erinnert?
+        text: Das deutet oft darauf hin, dass das Problem in dieser Zielgruppe selten drängt. Trennen Sie Vermutungen strikt von erlebten Fällen.

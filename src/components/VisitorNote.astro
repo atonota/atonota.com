@@ -39,7 +39,15 @@ const guides: Record<string,string[]> = {
  impressum:[
  t('Kurumsal yazışma','Business correspondence','Geschäftskorrespondenz'),
  t('Muhatap şirketin tam ticaret unvanı, yazışma konusu ve varsa önceki yazının tarihi.','Full registered company name, subject and date of any earlier correspondence.','Vollständige Firma, Betreff und gegebenenfalls Datum des bisherigen Schriftwechsels.'),
- t('Bir ürün sözleşmesiyle ilgili yazışmalarda sözleşmede adı geçen şirketi kontrol edin.','For a product contract, check which company is named in the agreement.','Prüfen Sie bei einem Produktvertrag die dort genannte Vertragspartei.')]
+ t('Bir ürün sözleşmesiyle ilgili yazışmalarda sözleşmede adı geçen şirketi kontrol edin.','For a product contract, check which company is named in the agreement.','Prüfen Sie bei einem Produktvertrag die dort genannte Vertragspartei.')],
+ group:[
+ t('Sözleşme ve fatura muhatabı kontrolü','Verifying your contracting entity','Vertragspartner und Rechnungssteller prüfen'),
+ t('Sözleşme veya faturadaki tam ticaret unvanı, vergi numarası ve ilgili hizmetin ürün durumu kaydı.','Full registered company title on the agreement or invoice, tax number and product status entry.','Vollständiger Firmenname auf Vertrag oder Rechnung, Steuernummer und Eintrag im Produktstatus.'),
+ t('Marka veya ürün adının çatı şirketle aynı tüzel kişilik olduğunu varsaymadan imzacı unvanı doğrulayın.','Confirm the signatory legal entity rather than assuming a product brand refers to the parent company.','Prüfen Sie den unterzeichnenden Rechtsträger, statt vom Produktnamen auf die Dachgesellschaft zu schließen.')],
+ research:[
+ t('Teknik bulgu ve araştırma notu paylaşımı','Sharing a technical note or finding','Technische Hinweise und Forschungsnotizen teilen'),
+ t('İncelenen depo veya sayfa adresi, ölçüm koşulları, kullanılan sürüm ve yeniden üretim adımları.','Repository or page URL, measurement conditions, reviewed version and steps to reproduce.','Adresse des Repositories oder der Seite, Messbedingungen, geprüfte Version und Schritte zur Nachstellung.'),
+ t('Güvenlik açığı içeren bulgularda herkese açık kayıt açmayın ve özel bildirim kanalını kullanın.','For security vulnerabilities, avoid public issue trackers and use the private reporting channel.','Nutzen Sie bei Sicherheitslücken keine öffentlichen Ticketlisten, sondern den vertraulichen Meldeweg.')]
 }
 const note=guides[id]
 ---

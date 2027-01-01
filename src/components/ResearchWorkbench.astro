@@ -1,0 +1,694 @@
+---
+import Icon from './Icon.astro';
+import { pick } from '../i18n/pick.mjs';
+import { company, site } from '../site.config.mjs';
+
+interface Props {
+  ctx: any;
+}
+
+const { ctx } = Astro.props;
+
+interface Track {
+  code: string;
+  badge: string;
+  title: string;
+  focus: string;
+  lead: string;
+  questionLabel: string;
+  question: string;
+  methodLabel: string;
+  method: string;
+  boundaryLabel: string;
+  boundary: string;
+  links: { label: string; href: string }[];
+}
+
+const content: Record<
+  'tr-TR' | 'en-GB' | 'de-DE',
+  {
+    kicker: string;
+    title: string;
+    lead: string;
+    pickerLabel: string;
+    diagramNote: string;
+    tracks: Track[];
+  }
+> = {
+  'tr-TR': {
+    kicker: 'Ar-Ge ve mühendislik programı',
+    title: 'Sistem mimarisinden teknoloji ekonomisine dört araştırma ekseni',
+    lead: `${company.legal_company_name} bünyesindeki araştırma ve geliştirme çalışmaları, çok şirketli yazılımlarda veri ayrımını, açık standartlı kimlik doğrulamayı, altyapı darboğazlarını ve sınanabilir kanıt yöntemlerini bir arada ele alır.`,
+    pickerLabel: 'İncelenecek Ar-Ge eksenini seçin',
+    diagramNote: 'Her eksende araştırma sorusunu, doğrulama ölçütünü ve kapsam sınırını inceleyebilirsiniz.',
+    tracks: [
+      {
+        code: '01',
+        badge: 'Veri ve sistem mimarisi',
+        title: 'Şirket Başına Ayrı Veritabanı İzolasyonu',
+        focus: `${site.corecore.name} çok şirketli platform mimarisi`,
+        lead: 'Ortak tabloda tutulan çok şirketli sistemlerde yedekleme, taşıma ve erişim hatası risklerini azaltmak üzere şirket başına ayrı site ve veritabanı mimarisi araştırılır.',
+        questionLabel: 'Araştırma sorusu ve teknik problem',
+        question: 'Aynı uygulama yazılımını kullanan yüzlerce şirketin verisi, yedekleme ve geri yükleme sırasında başka bir şirketin kayıtlarına hiç dokunmadan nasıl ayrılabilir?',
+        methodLabel: 'Mimari yaklaşım ve doğrulama ölçütü',
+        method: 'Her şirket için ayrı çalışma alanı ve ayrı veritabanı tanımlanır. Yedek alma, şema güncelleme ve erişim denetimi tek şirket sınırında sınanır.',
+        boundaryLabel: 'Geliştirme durumu ve kapsam sınırı',
+        boundary: `${site.corecore.name} mimarisi geliştirme aşamasındadır. Tasarım belgelerinin açık olması canlı ticari hizmetin başladığı anlamına gelmez.`,
+        links: [
+          { label: `${site.corecore.name} profilini açın`, href: ctx.record('portfolio', 'corecore') },
+          { label: 'Ürün durumunu kontrol edin', href: ctx.page('product_status') },
+        ],
+      },
+      {
+        code: '02',
+        badge: 'Kimlik ve yetki güvenliği',
+        title: 'Açık Standartlı Kimlik ve Bağlam Ayrımı',
+        focus: `${site.idpass.name} kimlik doğrulama katmanı`,
+        lead: 'Kullanıcının kim olduğunu doğrulayan oturum katmanı ile bir şirkette hangi işlemi yapabileceğini belirleyen yetki katmanı birbirinden ayrılır.',
+        questionLabel: 'Araştırma sorusu ve teknik problem',
+        question: 'Birden fazla şirkette görev alan aynı kullanıcı tek hesapla çalışırken, bir şirketteki yönetici yetkisinin diğer şirkete sızması nasıl engellenir?',
+        methodLabel: 'Mimari yaklaşım ve doğrulama ölçütü',
+        method: `${site.idpass.name} yalnızca kimliği açık kimlik doğrulama protokolü OpenID Connect ile doğrular. Hedef uygulama her şirket değişiminde üyelik ve işlem iznini bağımsız kontrol eder.`,
+        boundaryLabel: 'Geliştirme durumu ve kapsam sınırı',
+        boundary: `${site.idpass.name} geliştirme aşamasındadır ve canlı üretim kullanımına henüz açılmamıştır. Güvenlik bildirimleri özel kanaldan kabul edilir.`,
+        links: [
+          { label: `${site.idpass.name} profilini açın`, href: ctx.record('portfolio', 'idp-pass') },
+          { label: 'Güven merkezini inceleyin', href: ctx.page('trust') },
+        ],
+      },
+      {
+        code: '03',
+        badge: 'Teknoloji ekonomisi',
+        title: 'Donanım, Enerji ve Yazılım Bağımlılıkları',
+        focus: '5 eksende 15 teknoloji alanında darboğaz incelemesi',
+        lead: 'Yarı iletken üretimi, veri merkezi elektriği, bulut altyapısı, endüstriyel otomasyon ve biyoteknoloji alanlarındaki fiziksel ve ekonomik kısıtlar birlikte modellenir.',
+        questionLabel: 'Araştırma sorusu ve teknik problem',
+        question: 'Bir teknolojideki hız veya maliyet iyileştirmesi, elektrik şebekesi, tedarik süresi ya da geçiş maliyeti hesaba katıldığında müşterinin kararını gerçekten değiştirir mi?',
+        methodLabel: 'Mimari yaklaşım ve doğrulama ölçütü',
+        method: 'Mevcut işleyiş ile yeni çözüm aynı zaman dilimi, aynı kurulum kapsamı ve toplam geçiş maliyeti üzerinden birincil kaynaklarla karşılaştırılır.',
+        boundaryLabel: 'Geliştirme durumu ve kapsam sınırı',
+        boundary: '15 teknoloji alanında yayımlanan incelemeler araştırma kapsamını gösterir ve tamamlanmış yatırım işlemi kanıtı sayılmaz.',
+        links: [
+          { label: '15 teknoloji alanını inceleyin', href: ctx.page('investment_focus') },
+          { label: 'İnceleme yazılarını okuyun', href: ctx.page('journal') },
+        ],
+      },
+      {
+        code: '04',
+        badge: 'İnsan odaklı doğrulama',
+        title: 'Sınanabilir Kanıt, Erişilebilirlik ve Açık Kaynak',
+        focus: 'Tekrarlanabilir ölçüm ve kapsayıcı arayüz mühendisliği',
+        lead: 'Arayüz kararları, doküman kalitesi ve açık kaynak çıktıları klavye erişimi, bilişsel yük ve bağımsız yeniden test ölçütleriyle denetlenir.',
+        questionLabel: 'Araştırma sorusu ve teknik problem',
+        question: 'Karmaşık kurumsal akışlar dar ekranda, büyütülmüş metinle ve yalnızca klavye kullanan bir çalışan için hata riski yaratmadan nasıl sadeleştirilir?',
+        methodLabel: 'Mimari yaklaşım ve doğrulama ölçütü',
+        method: '320 piksel genişlik, yüzde iki yüz metin büyütme, görünür odak çizgisi ve açık hata kurtarma adımları otomatik tarayıcı testleriyle doğrulanır.',
+        boundaryLabel: 'Geliştirme durumu ve kapsam sınırı',
+        boundary: 'Açık depolardaki kod ve belgeler kendi lisans koşullarıyla yayımlanır. Üçüncü taraf kaynaklar ayrı belirtilir.',
+        links: [
+          { label: 'Açık kaynak çalışmalarımız', href: ctx.page('open_source') },
+          { label: 'Erişilebilirlik yaklaşımımız', href: ctx.page('accessibility') },
+        ],
+      },
+    ],
+  },
+  'en-GB': {
+    kicker: 'R&D and engineering programme',
+    title: 'Four research tracks from systems architecture to technology economics',
+    lead: `Research and development at ${company.legal_company_name} combines multi-company data isolation, open-standard identity security, infrastructure bottleneck analysis and reproducible verification.`,
+    pickerLabel: 'Select an R&D track to inspect',
+    diagramNote: 'Select any track to review its core research question, verification method and scope limits.',
+    tracks: [
+      {
+        code: '01',
+        badge: 'Data and systems architecture',
+        title: 'Database-Per-Company Isolation',
+        focus: `${site.corecore.name} multi-company platform architecture`,
+        lead: 'We research dedicated site-and-database isolation per company to reduce backup filtering errors, schema coupling and cross-tenant blast radius.',
+        questionLabel: 'Research question and technical problem',
+        question: 'How can hundreds of companies run the same application logic while allowing one company’s records to be backed up, restored or migrated without touching another’s?',
+        methodLabel: 'Architectural approach and verification',
+        method: 'Each company receives an isolated site context and database boundary. Backup integrity, schema upgrades and access checks are tested at single-company granularity.',
+        boundaryLabel: 'Development state and scope limit',
+        boundary: `${site.corecore.name} remains in active development. Publishing architectural specifications does not mean live commercial onboarding is open.`,
+        links: [
+          { label: `View ${site.corecore.name} profile`, href: ctx.record('portfolio', 'corecore') },
+          { label: 'Check product status', href: ctx.page('product_status') },
+        ],
+      },
+      {
+        code: '02',
+        badge: 'Identity and permission security',
+        title: 'Open-Standard Identity and Context Separation',
+        focus: `${site.idpass.name} authentication layer`,
+        lead: 'Separating authentication of who signed in from authorisation of which actions are permitted inside a specific company.',
+        questionLabel: 'Research question and technical problem',
+        question: 'When one person works across multiple companies under a single account, how do we prevent administrative rights in one company from leaking into another?',
+        methodLabel: 'Architectural approach and verification',
+        method: `${site.idpass.name} verifies identity via OpenID Connect, while the consuming application independently verifies company membership and task-level permissions on every switch.`,
+        boundaryLabel: 'Development state and scope limit',
+        boundary: `${site.idpass.name} is currently in development and not yet open for production use. Security findings follow our private reporting channel.`,
+        links: [
+          { label: `View ${site.idpass.name} profile`, href: ctx.record('portfolio', 'idp-pass') },
+          { label: 'Visit the trust centre', href: ctx.page('trust') },
+        ],
+      },
+      {
+        code: '03',
+        badge: 'Technology economics',
+        title: 'Hardware, Power and Software Coupling',
+        focus: 'Bottleneck analysis across 15 fields in 5 axes',
+        lead: 'Modelling physical and economic constraints across semiconductor manufacturing, data-centre grid capacity, cloud software, industrial robotics and biotechnology.',
+        questionLabel: 'Research question and technical problem',
+        question: 'Does a claimed gain in speed or unit cost still change a customer’s decision once grid limits, deployment lead times and switching costs are counted?',
+        methodLabel: 'Architectural approach and verification',
+        method: 'Existing workflows and proposed technologies are compared over identical operating periods, full transition costs and dated primary sources.',
+        boundaryLabel: 'Development state and scope limit',
+        boundary: 'Published research across 15 technology fields defines analytical scope and never implies a completed investment transaction.',
+        links: [
+          { label: 'Explore 15 technology fields', href: ctx.page('investment_focus') },
+          { label: 'Read analytical essays', href: ctx.page('journal') },
+        ],
+      },
+      {
+        code: '04',
+        badge: 'Human-centred verification',
+        title: 'Falsifiable Evidence, Accessibility and Open Source',
+        focus: 'Reproducible testing and inclusive interface engineering',
+        lead: 'Auditing enterprise workflows, technical documentation and open repositories against keyboard operability, cognitive load and independent retest criteria.',
+        questionLabel: 'Research question and technical problem',
+        question: 'How can dense operational workflows remain clear and error-resistant at 320 CSS px width, 200% text enlargement and keyboard-only navigation?',
+        methodLabel: 'Architectural approach and verification',
+        method: 'Reflow at 320 px, 200% text zoom, non-enclosing high-contrast focus bars and explicit error recovery are verified through automated browser suites.',
+        boundaryLabel: 'Development state and scope limit',
+        boundary: 'Public repositories and documentation ship under explicit open licences, with third-party material credited separately.',
+        links: [
+          { label: 'Open-source repositories', href: ctx.page('open_source') },
+          { label: 'Accessibility statement', href: ctx.page('accessibility') },
+        ],
+      },
+    ],
+  },
+  'de-DE': {
+    kicker: 'Programm für Forschung und Entwicklung',
+    title: 'Vier Forschungsachsen von der Systemarchitektur bis zur Technologieökonomie',
+    lead: `Forschung und Entwicklung bei der ${company.legal_company_name} verbinden mandantengetrennte Datenhaltung, offene Identitätsstandards, Engpassanalysen für Infrastrukturen und reproduzierbare Prüfverfahren.`,
+    pickerLabel: 'Forschungsachse zur Prüfung auswählen',
+    diagramNote: 'Wählen Sie eine Achse, um Forschungsfrage, Prüfmethode und Geltungsgrenzen einzusehen.',
+    tracks: [
+      {
+        code: '01',
+        badge: 'Daten- und Systemarchitektur',
+        title: 'Eigene Datenbank je Unternehmen',
+        focus: `${site.corecore.name} Plattformarchitektur`,
+        lead: 'Untersuchung getrennter Websites und Datenbanken je Unternehmen, um Risiken bei Datensicherung, Migration und Zugriffssteuerung zu begrenzen.',
+        questionLabel: 'Forschungsfrage und technisches Problem',
+        question: 'Wie nutzen zahlreiche Unternehmen dieselbe Anwendungslogik, während Sicherung und Wiederherstellung eines Mandanten keinerlei fremde Datensätze berühren?',
+        methodLabel: 'Architekturansatz und Prüfgröße',
+        method: 'Jedes Unternehmen erhält eine eigene Laufzeitumgebung und Datenbankgrenze. Sicherungen, Schemawechsel und Berechtigungen werden je Einzelmandant geprüft.',
+        boundaryLabel: 'Entwicklungsstand und Abgrenzung',
+        boundary: `${site.corecore.name} befindet sich in Entwicklung. Öffentliche Architekturunterlagen bedeuten noch keinen geöffneten Livebetrieb.`,
+        links: [
+          { label: `Profil von ${site.corecore.name}`, href: ctx.record('portfolio', 'corecore') },
+          { label: 'Produktstatus prüfen', href: ctx.page('product_status') },
+        ],
+      },
+      {
+        code: '02',
+        badge: 'Identitäts- und Zugriffssicherheit',
+        title: 'Offene Identitätsstandards und Kontexttrennung',
+        focus: `${site.idpass.name} Authentifizierungsschicht`,
+        lead: 'Strikte Trennung zwischen der Bestätigung einer Identität und den konkreten Handlungsrechten innerhalb eines ausgewählten Unternehmens.',
+        questionLabel: 'Forschungsfrage und technisches Problem',
+        question: 'Wie lässt sich verhindern, dass Verwaltungsrechte aus einem Unternehmen auf ein zweites Unternehmen übergreifen, wenn dieselbe Person ein einziges Konto nutzt?',
+        methodLabel: 'Architekturansatz und Prüfgröße',
+        method: `${site.idpass.name} bestätigt die Identität über OpenID Connect. Die Zielanwendung prüft Mitgliedschaft und Einzelberechtigung bei jedem Wechsel gesondert.`,
+        boundaryLabel: 'Entwicklungsstand und Abgrenzung',
+        boundary: `${site.idpass.name} wird derzeit entwickelt und ist noch nicht produktiv nutzbar. Sicherheitshinweise nimmt der vertrauliche Meldeweg entgegen.`,
+        links: [
+          { label: `Profil von ${site.idpass.name}`, href: ctx.record('portfolio', 'idp-pass') },
+          { label: 'Vertrauenszentrum öffnen', href: ctx.page('trust') },
+        ],
+      },
+      {
+        code: '03',
+        badge: 'Technologieökonomie',
+        title: 'Wechselwirkung von Hardware, Energie und Software',
+        focus: 'Engpassanalyse in 15 Technologiefeldern auf 5 Achsen',
+        lead: 'Gemeinsame Modellierung technischer und wirtschaftlicher Grenzen von Halbleiterfertigung und Stromnetzen bis zu Unternehmenssoftware und Biotechnologie.',
+        questionLabel: 'Forschungsfrage und technisches Problem',
+        question: 'Verändert ein gemessener Geschwindigkeits- oder Kostenvorteil die Entscheidung eines Kunden auch dann noch, wenn Netzanschluss, Lieferzeit und Wechselkosten einfließen?',
+        methodLabel: 'Architekturansatz und Prüfgröße',
+        method: 'Bisheriger Betrieb und neue Lösung werden über identische Zeiträume, vollständige Umstellungskosten und datierte Primärquellen verglichen.',
+        boundaryLabel: 'Entwicklungsstand und Abgrenzung',
+        boundary: 'Analysen zu 15 Technologiefeldern beschreiben unseren Forschungsrahmen und belegen keine vollzogene Beteiligung.',
+        links: [
+          { label: '15 Technologiefelder ansehen', href: ctx.page('investment_focus') },
+          { label: 'Analysen und Beiträge lesen', href: ctx.page('journal') },
+        ],
+      },
+      {
+        code: '04',
+        badge: 'Menschzentrierte Prüfung',
+        title: 'Überprüfbare Belege, Barrierefreiheit und Open Source',
+        focus: 'Reproduzierbare Messungen und inklusive Oberflächenentwicklung',
+        lead: 'Prüfung komplexer Arbeitsabläufe, technischer Dokumentation und offener Quelltexte anhand von Tastaturbedienung, kognitiver Last und Wiederholbarkeit.',
+        questionLabel: 'Forschungsfrage und technisches Problem',
+        question: 'Wie bleiben anspruchsvolle Fachabläufe bei 320 Pixel Breite, zweihundert Prozent Schriftgröße und reiner Tastaturnutzung übersichtlich und fehlertolerant?',
+        methodLabel: 'Architekturansatz und Prüfgröße',
+        method: 'Umbruch bei 320 Pixel, Schriftvergrößerung, kontraststarke Fokuslinien und klare Fehlerbehebung werden automatisiert im Browser geprüft.',
+        boundaryLabel: 'Entwicklungsstand und Abgrenzung',
+        boundary: 'Offene Quelltexte und Dokumentationen unterliegen klaren Lizenzen, während Drittquellen getrennt ausgewiesen werden.',
+        links: [
+          { label: 'Open-Source-Projekte', href: ctx.page('open_source') },
+          { label: 'Erklärung zur Barrierefreiheit', href: ctx.page('accessibility') },
+        ],
+      },
+    ],
+  },
+};
+
+const copy = pick(content, ctx.locale);
+---
+<section class="section band-ink research-workbench" aria-labelledby="research-workbench-title" data-research-workbench>
+  <div class="wrap">
+    <div class="wb-head">
+      <div>
+        <p class="kicker">{copy.kicker}</p>
+        <h2 id="research-workbench-title">{copy.title}</h2>
+      </div>
+      <p class="section-lead">{copy.lead}</p>
+    </div>
+
+    <div class="wb-grid">
+      <div class="wb-selector">
+        <div class="wb-schematic" aria-hidden="true">
+          <svg viewBox="0 0 360 220" fill="none" focusable="false" aria-hidden="true">
+            <g class="wb-node selected" data-wb-node="0">
+              <rect x="20" y="18" width="148" height="78" rx="8" class="wb-fill" stroke="currentColor" stroke-width="1.6" />
+              <rect x="34" y="34" width="52" height="46" rx="4" stroke="currentColor" stroke-width="1.4" />
+              <rect x="98" y="34" width="56" height="46" rx="4" stroke="currentColor" stroke-width="1.4" />
+              <path d="M92 28V86" stroke="currentColor" stroke-dasharray="3 3" />
+            </g>
+            <g class="wb-node" data-wb-node="1">
+              <rect x="192" y="18" width="148" height="78" rx="8" class="wb-fill" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="232" cy="57" r="18" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="232" cy="57" r="6" fill="currentColor" />
+              <path d="M258 49H320M258 65H304" stroke="currentColor" stroke-width="1.8" />
+            </g>
+            <path class="wb-wire selected" data-wb-wire="0" d="M168 57H192" stroke="currentColor" stroke-width="1.8" />
+            <path class="wb-wire" data-wb-wire="1" d="M94 96V124M266 96V124" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4" />
+            <g class="wb-node" data-wb-node="2">
+              <rect x="20" y="124" width="148" height="78" rx="8" class="wb-fill" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="62" cy="163" r="20" stroke="currentColor" stroke-dasharray="3 4" />
+              <circle cx="62" cy="163" r="8" stroke="currentColor" stroke-width="1.5" />
+              <path d="M94 148H150M94 163H138M94 178H126" stroke="currentColor" stroke-width="1.8" />
+            </g>
+            <g class="wb-node" data-wb-node="3">
+              <rect x="192" y="124" width="148" height="78" rx="8" class="wb-fill" stroke="currentColor" stroke-width="1.6" />
+              <path d="M214 165L228 179L256 149" stroke="currentColor" stroke-width="2.2" />
+              <path d="M270 154H322M270 170H308" stroke="currentColor" stroke-width="1.8" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="wb-note" data-wb-note hidden>{copy.diagramNote}</p>
+
+        <div class="wb-controls" role="tablist" aria-orientation="vertical" aria-label={copy.pickerLabel} data-wb-controls hidden>
+          {copy.tracks.map((track, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`research-track-tab-${index}`}
+              class="wb-btn"
+              data-wb-btn={index}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`research-track-panel-${index}`}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <span class="wb-code" aria-hidden="true">{track.code}</span>
+              <span class="wb-label">
+                <span class="wb-title">{track.title}</span>
+                <span class="wb-badge">{track.badge}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="wb-panels" id="research-track-panels">
+        {copy.tracks.map((track, index) => (
+          <div class="wb-card" id={`research-track-panel-${index}`} data-wb-panel={index}>
+            <header class="wb-card-head">
+              <p class="wb-eyebrow">
+                <span class="wb-num">{track.code}</span>
+                <span>{track.badge}</span>
+              </p>
+              <h3>{track.title}</h3>
+              <p class="wb-focus">{track.focus}</p>
+              <p class="wb-lead">{track.lead}</p>
+            </header>
+
+            <dl class="wb-matrix">
+              <div>
+                <dt>{track.questionLabel}</dt>
+                <dd>{track.question}</dd>
+              </div>
+              <div>
+                <dt>{track.methodLabel}</dt>
+                <dd>{track.method}</dd>
+              </div>
+              <div>
+                <dt>{track.boundaryLabel}</dt>
+                <dd>{track.boundary}</dd>
+              </div>
+            </dl>
+
+            <ul class="wb-links" role="list">
+              {track.links.map((link) => (
+                <li>
+                  <a class="more" href={link.href}>
+                    <span>{link.label}</span>
+                    <Icon name="arrow" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-research-workbench]').forEach((root) => {
+    const controlsWrap = root.querySelector<HTMLElement>('[data-wb-controls]');
+    const note = root.querySelector<HTMLElement>('[data-wb-note]');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-wb-btn]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-wb-panel]')];
+    const nodes = [...root.querySelectorAll<SVGGElement>('[data-wb-node]')];
+    const wires = [...root.querySelectorAll<SVGPathElement>('[data-wb-wire]')];
+    if (!controlsWrap || !buttons.length || !panels.length) return;
+
+    panels.forEach((panel, i) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', buttons[i].id);
+    });
+
+    function select(index: number, moveFocus = false) {
+      buttons.forEach((btn, i) => {
+        const active = i === index;
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        panel.inert = i !== index;
+      });
+      nodes.forEach((node, i) => {
+        node.classList.toggle('selected', i === index);
+        node.classList.toggle('muted', i !== index);
+      });
+      wires.forEach((wire, i) => {
+        wire.classList.toggle('selected', i === 0 ? index <= 1 : index >= 1);
+      });
+      if (moveFocus) buttons[index].focus();
+    }
+
+    select(0);
+    controlsWrap.hidden = false;
+    if (note) note.hidden = false;
+
+    buttons.forEach((btn, i) => {
+      btn.addEventListener('click', () => select(i));
+      btn.addEventListener('keydown', (event) => {
+        let next = -1;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (i + 1) % buttons.length;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (i - 1 + buttons.length) % buttons.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = buttons.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          select(next, true);
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .research-workbench {
+    overflow-wrap: break-word;
+  }
+
+  .wb-head {
+    display: grid;
+    gap: var(--sp-5);
+    margin-block-end: var(--sp-7);
+  }
+
+  .wb-head h2 {
+    margin-block-start: var(--sp-2);
+  }
+
+  .wb-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: start;
+  }
+
+  .wb-selector {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .wb-schematic {
+    padding: var(--sp-4);
+    border-radius: var(--r-lg);
+    background: var(--c-inverse-2);
+    color: var(--c-inverse-link);
+  }
+
+  .wb-schematic svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .wb-fill {
+    fill: var(--c-inverse);
+    transition: fill var(--dur) var(--ease);
+  }
+
+  .wb-node {
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .wb-node.muted {
+    opacity: 0.48;
+  }
+
+  .wb-node.selected .wb-fill {
+    fill: var(--c-inverse-2);
+  }
+
+  .wb-wire {
+    opacity: 0.45;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .wb-wire.selected {
+    opacity: 1;
+  }
+
+  .wb-note {
+    color: var(--c-on-inverse-2);
+    font-size: var(--fs-small);
+  }
+
+  .wb-controls {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  .wb-btn {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-3);
+    align-items: start;
+    width: 100%;
+    min-height: var(--hit);
+    padding: var(--sp-3) var(--sp-4);
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--c-inverse-2);
+    color: var(--c-on-inverse);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .wb-btn:hover {
+    background: var(--c-inverse-line);
+  }
+
+  .wb-btn:hover:not([aria-selected="true"]) :is(.wb-code, .wb-badge) {
+    color: var(--c-on-inverse);
+  }
+
+  .research-workbench .wb-btn[aria-selected="true"],
+  .research-workbench .wb-btn[aria-selected="true"]:focus-visible,
+  :global(html[data-kbd]) .research-workbench .wb-btn[aria-selected="true"]:focus {
+    --c-focus: var(--c-on-inverse);
+    background: var(--c-inverse-selected);
+    color: var(--c-on-inverse);
+  }
+
+  .wb-code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-strong);
+    font-variant-numeric: tabular-nums;
+    padding-block-start: var(--sp-1);
+    color: var(--c-inverse-link);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .wb-btn[aria-selected="true"] .wb-code {
+    color: var(--c-on-inverse);
+  }
+
+  .wb-label {
+    display: grid;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .wb-title {
+    font-weight: var(--fw-strong);
+    line-height: var(--lh-chip);
+  }
+
+  .wb-badge {
+    font-size: var(--fs-small);
+    color: var(--c-on-inverse-2);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .wb-btn[aria-selected="true"] .wb-badge {
+    color: var(--c-on-inverse);
+  }
+
+  .wb-panels {
+    display: grid;
+    gap: var(--sp-5);
+    min-width: 0;
+  }
+
+  :global(html.js) .wb-grid:has([data-wb-controls]:not([hidden])) .wb-panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  :global(html.js) .wb-grid:has([data-wb-controls]:not([hidden])) .wb-card {
+    grid-area: 1 / 1;
+  }
+
+  .wb-panels [inert] {
+    visibility: hidden;
+  }
+
+  .wb-card {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-5);
+    padding: var(--sp-6);
+    border-radius: var(--r-lg);
+    background: var(--c-inverse-2);
+    color: var(--c-on-inverse);
+  }
+
+  .wb-card-head {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  .wb-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+    color: var(--c-inverse-link);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+  }
+
+  .wb-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wb-focus {
+    color: var(--c-inverse-link);
+    font-weight: var(--fw-medium);
+  }
+
+  .wb-lead {
+    color: var(--c-on-inverse-2);
+    max-width: var(--measure);
+  }
+
+  .wb-matrix {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .wb-matrix > div {
+    display: grid;
+    gap: var(--sp-2);
+    padding-block-start: var(--sp-4);
+    border-block-start: var(--line-w) solid var(--c-inverse-line);
+  }
+
+  .wb-matrix dt {
+    color: var(--c-on-inverse);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-strong);
+  }
+
+  .wb-matrix dd {
+    color: var(--c-on-inverse-2);
+  }
+
+  .wb-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+    padding-block-start: var(--sp-3);
+    border-block-start: var(--line-w) solid var(--c-inverse-line);
+  }
+
+  .wb-links .more {
+    color: var(--c-inverse-link);
+  }
+
+  .wb-links .more:hover {
+    color: var(--c-on-inverse);
+  }
+
+  @media (min-width: 56rem) {
+    .wb-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--sp-8);
+      align-items: end;
+    }
+
+    .wb-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--sp-7);
+    }
+  }
+</style>

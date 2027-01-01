@@ -2,91 +2,239 @@ id: about
 type: page
 owner: company
 sections:
+  - id: profile
+    type: facts
   - id: intro
     type: statement
+  - id: principles
+    type: bento
+    band: true
+    items:
+      - { id: long_horizon, icon: compass }
+      - { id: founder_led, icon: users }
+      - { id: evidence_based, icon: chart }
+      - { id: clear_records, icon: shield }
   - id: decisions
     type: statement
+  - id: scope
+    type: table
+    band: true
   - id: governance
     type: statement
 translations:
   de-DE:
     status: published
     title: Über {{holding}}
-    summary: "{{holding}} ist eine Beteiligungsgesellschaft mit Sitz in Istanbul. Sie beteiligt sich an Technologieunternehmen. Die Gründungsteams führen ihre Unternehmen eigenständig."
+    summary: "{{holding}} ist eine in Istanbul ansässige Beteiligungs- und Dachgesellschaft. Wir beteiligen uns mit Eigenkapital an Technologieunternehmen mit langfristigem Entwicklungsbedarf, während die Gründungsteams ihre Unternehmen eigenständig führen."
     texts:
+      profile:
+        title: Unternehmensprofil im Überblick
+        text: Bestätigte Grunddaten zur rechtlichen Einheit, zum Tätigkeitsschwerpunkt und zur Arbeitsweise von {{holding}}.
+        rows:
+          - ["Eingetragene Gesellschaft", "{{company}}"]
+          - ["Rechtsform und Sitz", "Aktiengesellschaft mit Sitz in Başakşehir, Istanbul"]
+          - ["Tätigkeitsfeld", "Eigenkapitalbeteiligung an Technologieunternehmen"]
+          - ["Untersuchungsrahmen", "15 Technologiefelder auf fünf zusammenhängenden Achsen"]
+          - ["Rollenverständnis", "Gesellschafterin ohne Eingriff in das operative Tagesgeschäft"]
+          - ["Veröffentlichungsprinzip", "Trennung von Forschung, Softwareentwicklung und freigegebenen Beteiligungen"]
       intro:
-        title: Unsere Rolle als Beteiligungsgesellschaft
+        title: Unsere Aufgabe als Beteiligungsgesellschaft
+        lead: Technischer Fortschritt entfaltet wirtschaftliche Wirkung erst dann, wenn Kapitalhorizont und Entwicklungszeit zueinander passen.
         md: |-
-          {{company}} ist eine Beteiligungsgesellschaft mit Sitz in Istanbul. {{holding}} stellt Technologieunternehmen Kapital bereit und erhält dafür Anteile am jeweiligen Unternehmen.
+          {{company}} stellt Technologieunternehmen von Istanbul aus Eigenkapital bereit und erwirbt im Gegenzug Anteile am jeweiligen Unternehmen. Unser Blick gilt Vorhaben, bei denen fundierte Technik auf reale betriebliche Entscheidungen trifft, etwa bei Rechenzentren, Stromnetzen, Halbleitern, Unternehmenssoftware oder Biotechnologie.
 
-          Die Beteiligungsgesellschaft konzentriert sich auf ihre Aufgaben als Gesellschafterin. Softwareentwicklung und Produktmanagement liegen beim jeweiligen Unternehmen. Wenn Sie Fragen zu einem Produkt haben, wenden Sie sich direkt an das zuständige Team.
+          Als Dachgesellschaft konzentrieren wir uns konsequent auf unsere Aufgaben als Gesellschafterin. Wir prüfen, welches wirtschaftliche Hindernis eine Technologie beseitigt, welche Umstellungskosten Kunden tragen und welchen Entwicklungsschritt neues Kapital tatsächlich ermöglicht.
 
-          [Unser Ansatz](/~page/approach) erläutert, wie wir mögliche Beteiligungen beurteilen.
+          Softwareentwicklung, Produktgestaltung und Kundenbetreuung verbleiben vollständig beim jeweiligen Unternehmen. Bei Fragen zu einer Anwendung wenden Sie sich direkt an das verantwortliche Produktteam. Wie wir Vorhaben fachlich prüfen, lesen Sie unter [unserem Investitionsansatz](/~page/approach).
+      principles:
+        title: Grundsätze unserer Arbeit
+        text: Vier Maßstäbe leiten unsere Prüfungen, Beteiligungsgespräche und öffentlichen Mitteilungen.
+      long_horizon:
+        title: Geduldiger Zeithorizont
+        text: Infrastruktur, Fertigungskapazitäten und anspruchsvolle Software reifen nicht in wenigen Wochen. Wir richten unsere Kapitalzusagen an realistischen Einführungs- und Lernzyklen aus.
+      founder_led:
+        title: Eigenständigkeit der Gründerteams
+        text: Wer ein Produkt mit Kunden aufgebaut hat, kennt dessen technische und wirtschaftliche Details am besten. Gründungsteams behalten vor und nach einer Beteiligung die operative Führung.
+      evidence_based:
+        title: Nachweise statt Schlagworte
+        text: Wir vergleichen jede neue Lösung unter gleichen Rahmenbedingungen mit der bisherigen Arbeitsweise des Kunden und benennen auch Beobachtungen, die gegen eine Annahme sprechen.
+      clear_records:
+        title: Verlässliche Abgrenzung
+        text: Öffentliche Aussagen unterscheiden strikt zwischen allgemeiner Technologieanalyse, laufender Softwareentwicklung und tatsächlich abgeschlossenen sowie freigegebenen Beteiligungen.
       decisions:
-        title: Wer trifft welche Entscheidungen?
+        title: Klare Grenze zwischen Kapitalallokation und Betriebsführung
+        lead: Wir entscheiden über den Einsatz unseres Kapitals, während Gründerinnen und Gründer über Produkt, Team und Marktauftritt ihres Unternehmens entscheiden.
         md: |-
-          Wir entscheiden, an welchen Unternehmen wir uns beteiligen. Die Gründerinnen und Gründer führen das Tagesgeschäft. Sie setzen die Prioritäten für ihre Teams und entscheiden, wie sie ihre Produkte weiterentwickeln.
+          Auf Ebene der Dachgesellschaft beurteilen wir Beteiligungsmöglichkeiten, begleiten langfristige Finanzierungsfragen und verwalten unsere eigenen Gesellschaftsanteile. Jedes Unternehmen im Umfeld der Gruppe behält dabei seine eigene Entscheidungsordnung.
 
-          Auch nach unserer Beteiligung bleiben die Gründerinnen und Gründer für die Kundenbeziehungen zuständig. Unter [Unternehmensführung und Verantwortung](/~page/stewardship) erfahren Sie mehr über die Aufgaben der Beteiligungsgesellschaft.
+          Die Gründungsteams legen fest, welche Funktionen sie als Nächstes entwickeln, wie sie Verträge gestalten und wie sie ihre Kunden im Alltag unterstützen. Wenn ein Softwareanbieter beispielsweise die Einführung beim zweiten Unternehmenskunden vereinfacht, entscheidet das Team vor Ort, ob es dafür das Produkt anpasst oder zusätzliche Fachkräfte einstellt.
+
+          Auch nach einer Beteiligung liegt die Verantwortung für laufende Kundenbeziehungen beim jeweiligen Unternehmen. Einzelheiten zu Zuständigkeiten und Meldewegen erläutert die Seite [Unternehmensführung und Verantwortung](/~page/stewardship).
+      scope:
+        title: Wie unsere öffentlichen Verzeichnisse zu lesen sind
+        text: Vier Begriffe auf dieser Website erfüllen unterschiedliche Zwecke und dürfen nicht gleichgesetzt werden.
+        caption: Abgrenzung zwischen Technologiefeldern, Portfolioangaben, Plattformen in Entwicklung und Produktkatalog
+        head:
+          - "Verzeichnis"
+          - "Was es beschreibt"
+          - "Was es ausdrücklich nicht belegt"
+          - "Weiterführende Seite"
+        rows:
+          - ["15 Technologiefelder", "Themen unserer technischen und wirtschaftlichen Investitionsanalyse", "Keine Aussage über 15 bestehende Beteiligungen", "Investitionsschwerpunkte"]
+          - ["Portfolio", "Beteiligungen mit ausdrücklicher Freigabe zur öffentlichen Nennung", "Keine vollständige Liste vertraulicher Gespräche oder Konditionen", "Portfolio"]
+          - ["{{corecore}} und {{idpass}}", "Softwarearchitekturen der Gruppe im Entwicklungsstadium", "Noch kein geöffneter produktiver Betrieb oder Zahlungsverkehr", "Produktstatus"]
+          - ["73 Produktpläne", "Langfristiger Modulkatalog innerhalb der {{corecore}} Produktvision", "Keine 73 eigenständigen Tochtergesellschaften", "Produktvision"]
+        note: Jede Statusangabe stützt sich auf das dokumentierte Prüfdatum im Produktstatus und im Impressum.
       governance:
-        title: Technologiefelder, Beteiligungen und Pläne der Gruppe
+        title: Veröffentlichungsdisziplin, Aufbau der Gruppe und Kontaktwege
+        lead: Vertrauen im Kapital- und Technologiegeschäft entsteht durch überprüfbare Angaben und nachvollziehbare Grenzen.
         md: |-
-          Wir befassen uns mit 15 Technologiefeldern. Diese Zahl beschreibt die Bandbreite unseres Interesses. Sie sagt nichts darüber aus, an wie vielen Unternehmen wir beteiligt sind.
+          Die Untersuchung von [15 Technologiefeldern](/~page/investment_focus) zeigt die fachliche Breite unserer Arbeit, weil Fortschritte bei Prozessoren, Energieversorgung und Software voneinander abhängen. Eine veröffentlichte Analyse ersetzt jedoch niemals eine Transaktionsmitteilung.
 
-          In unseren Angaben zum Portfolio finden Sie die öffentlich bekannt gegebenen Beteiligungen. Die Pläne der Gruppe beschreiben mögliche künftige Entwicklungen. Sie belegen keine abgeschlossene Investition.
+          Angaben zu Beteiligungen erscheinen im [Portfolio](/~page/portfolio) erst nach ausdrücklicher Zustimmung der Beteiligten. Den rechtlichen und organisatorischen Aufbau erläutern wir unter [Gruppenstruktur](/~page/group). Vollständige Gesellschaftsangaben für den formellen Schriftverkehr stehen im [Impressum](/~page/impressum).
 
-          Informationen zum Aufbau der Gruppe finden Sie unter [Gruppenstruktur](/~page/group). Das [Impressum](/~page/impressum) enthält den vollständigen Firmennamen und die Kontaktdaten.
+          Gründungsteams können ihr Vorhaben über die Seite [Start-up vorstellen](/~page/founders) strukturieren. Für allgemeine Anfragen und Hinweise steht die [Kontaktseite](/~page/contact) bereit.
   en-GB:
     status: published
     title: About {{holding}}
-    summary: "{{holding}} is an Istanbul-based holding company that takes equity stakes in technology ventures. Founders run their businesses independently."
+    summary: "{{holding}} is an Istanbul-based technology investment and holding company. We take equity stakes in ventures tackling long-horizon technical challenges while founding teams run their businesses independently."
     texts:
+      profile:
+        title: Institutional profile at a glance
+        text: Verified corporate facts covering legal identity, mandate and governance principles at {{holding}}.
+        rows:
+          - ["Registered company", "{{company}}"]
+          - ["Legal form and seat", "Joint-stock company registered in Başakşehir, Istanbul"]
+          - ["Primary activity", "Equity investment in technology ventures"]
+          - ["Research coverage", "15 technology fields across five connected axes"]
+          - ["Governance stance", "Shareholder stewardship without operational micro-management"]
+          - ["Disclosure standard", "Strict separation of research, software in development and permitted portfolio records"]
       intro:
-        title: Our role as a holding company
+        title: Why {{holding}} exists as a holding company
+        lead: Technical breakthroughs create durable economic value only when capital horizons match real engineering and adoption timelines.
         md: |-
-          {{company}} is a holding company based in Istanbul. {{holding}} provides capital to technology ventures in exchange for a share in each business.
+          Operating from Istanbul, {{company}} provides equity capital to technology ventures in exchange for a shareholding in each business. We focus on domains where deep engineering alters concrete economic decisions, spanning semiconductors, power infrastructure, data centres, enterprise software and biotechnology.
 
-          The holding company acts as a shareholder. Each venture takes responsibility for software development and product management. If you have a question about a product, please contact the team that develops it.
+          As a parent holding company, we concentrate strictly on the responsibilities of an equity partner. We examine what operational constraint a technology removes, what switching costs customers face and which specific uncertainty new capital will resolve.
 
-          [Our approach](/~page/approach) explains how we assess potential investments.
+          Software engineering, product management and customer delivery belong entirely to each operating company. For questions about an individual product, contact the team building it. You can read how we evaluate technical and commercial evidence in [our investment approach](/~page/approach).
+      principles:
+        title: Principles that guide our work
+        text: Four commitments shape how we evaluate technologies, partner with founders and publish corporate information.
+      long_horizon:
+        title: Patient capital horizon
+        text: Grid connections, manufacturing capability and enterprise software architectures take years to mature. We align capital commitments with realistic deployment and validation cycles.
+      founder_led:
+        title: Founder operational autonomy
+        text: The team working closest to customers understands product trade-offs best. Founders retain authority over teams, roadmaps and commercial relationships before and after we invest.
+      evidence_based:
+        title: Falsifiable evidence over hype
+        text: We compare new solutions against a customer’s existing workflow under equivalent conditions, giving equal weight to observations that challenge an initial thesis.
+      clear_records:
+        title: Disciplined public boundaries
+        text: Our disclosures separate research theses, platforms in development and confirmed equity stakes so readers never mistake a plan for a completed transaction.
       decisions:
-        title: Who makes which decisions?
+        title: Where shareholder stewardship ends and venture leadership begins
+        lead: We decide where to commit our capital, while founders decide how to build their products, lead their teams and serve their customers.
         md: |-
-          We decide which ventures to invest in. The founders run each business independently. They set priorities for their teams and decide how to develop their products.
+          At the holding level, we assess prospective equity partnerships, review long-term funding milestones and steward our own shareholdings. Every company connected with the group preserves its own operational governance.
 
-          The founders also remain responsible for customer relationships after we invest. You can read more about our responsibilities as a shareholder in [Governance and responsibility](/~page/stewardship).
+          Founders determine feature priorities, commercial terms and customer support standards with their teams. When an enterprise software team prepares its second customer deployment, for instance, the founders decide whether to invest in product configuration tools or expand specialist implementation staff.
+
+          Customer relationships remain with the venture throughout our partnership. To review how shareholder duties and reporting channels are organised, visit [Corporate governance and responsibility](/~page/stewardship).
+      scope:
+        title: How to read our public directories
+        text: Four distinct concepts appear across this website, each serving a separate informational purpose.
+        caption: Distinction between research fields, disclosed investments, platforms in development and planned software modules
+        head:
+          - "Directory"
+          - "What it represents"
+          - "What it does not establish"
+          - "Reference page"
+        rows:
+          - ["15 technology fields", "Domains of ongoing technical and economic investment research", "Does not indicate 15 completed company investments", "Investment focus"]
+          - ["Portfolio records", "Equity stakes published with explicit permission from the parties", "Not an exhaustive list of confidential holdings or deal terms", "Portfolio"]
+          - ["{{corecore}} and {{idpass}}", "Software architectures currently in active development", "Not yet open for live commercial registration or billing", "Product status"]
+          - ["73 planned products", "Long-term application module catalogue for {{corecore}}", "Does not represent 73 separate subsidiary companies", "Product vision"]
+        note: Availability and corporate statements are anchored to the verification dates recorded in product status and the legal notice.
       governance:
-        title: Technology interests, investments and group plans
+        title: Disclosure standards, group organisation and direct contact
+        lead: Credibility in technology investment rests on verifiable statements and explicit limits on what public records claim.
         md: |-
-          We consider investments across 15 areas of technology. This figure describes the breadth of our interests. It does not indicate how many companies we hold shares in.
+          Studying [15 areas of technology](/~page/investment_focus) reflects how closely compute hardware, energy capacity and enterprise software depend on one another. Publishing research on a field, however, never implies an announced transaction there.
 
-          Our portfolio disclosures identify the investments we have made public. Group plans describe possible future developments. A plan alone does not confirm that an investment has taken place.
+          Confirmed investments enter our [portfolio](/~page/portfolio) only within the scope permitted for public release. You can examine the four-tier legal and technical structure on [Group structure](/~page/group), and verify registered company particulars in the [Legal notice](/~page/impressum).
 
-          [Group structure](/~page/group) explains how the group is organised. You can find our registered company name and contact details in the [Legal notice](/~page/impressum).
+          Founders preparing an introduction can draft a structured note on [Introduce your start-up](/~page/founders). For corporate or editorial enquiries, visit [Contact](/~page/contact).
   tr-TR:
     status: published
     title: "{{holding}} hakkında"
-    summary: "{{holding}} İstanbul merkezli bir çatı şirkettir. Teknoloji girişimlerine sermaye ortağı olur. Girişimleri kendi kurucuları yönetir."
+    summary: "{{holding}}, İstanbul merkezli bir teknoloji yatırım ve çatı şirketidir. Uzun vadeli mühendislik birikimi gerektiren girişimlere sermaye ortağı olur. Girişimlerin ürün, ekip ve müşteri kararlarını kendi kurucuları bağımsız yönetir."
     texts:
+      profile:
+        title: Kurumsal kimlik özeti
+        text: "{{holding}} hakkında doğrulanmış hukuki kimlik, faaliyet alanı ve yönetişim ilkeleri."
+        rows:
+          - ["Tam ticaret unvanı", "{{company}}"]
+          - ["Hukuki yapı ve merkez", "Başakşehir, İstanbul merkezli anonim şirket"]
+          - ["Ana faaliyet konusu", "Teknoloji girişimlerine sermaye ortaklığı"]
+          - ["Araştırma kapsamı", "5 birbiriyle ilişkili eksende 15 teknoloji alanı"]
+          - ["Yönetişim yaklaşımı", "Operasyonel yönetime karışmayan hissedar sorumluluğu"]
+          - ["Kamuyu aydınlatma kuralı", "Araştırma, yazılım geliştirme ve izinli yatırım kayıtlarının ayrımı"]
       intro:
-        title: Çatı şirket olarak rolümüz
+        title: Çatı şirket olarak varlık nedenimiz
+        lead: Teknik ilerlemenin kalıcı ekonomik değere dönüşmesi, sermaye ufkunun gerçek geliştirme ve benimsenme süreleriyle uyumlu olmasına bağlıdır.
         md: |-
-          {{company}}, merkezi İstanbul’da bulunan bir çatı şirkettir. {{holding}} teknoloji girişimlerine sermaye sağlar ve karşılığında bu şirketlerde pay sahibi olur.
+          Merkezi İstanbul’da bulunan {{company}}, teknoloji girişimlerine sermaye sağlar ve karşılığında ilgili şirkette pay sahibi olur. Odağımızda yarı iletkenlerden enerji ve veri merkezi altyapısına, kurumsal yazılımlardan biyoteknolojiye uzanan ve müşterinin somut ekonomik kararlarını değiştiren alanlar yer alır.
 
-          Şirketin faaliyet alanı sermaye ortaklığıdır. Yazılım geliştirme ve ürün yönetimi ilgili girişimin sorumluluğundadır. Bir ürün hakkında bilgi almak için doğrudan o ürünü geliştiren ekiple iletişime geçebilirsiniz.
+          Çatı şirket olarak görevimiz sermaye ortaklığıyla tanımlanır. Bir teknolojinin hangi işletme kısıtını çözdüğünü, müşterinin geçiş sırasında hangi maliyeti üstlendiğini ve sağlanacak kaynağın hangi teknik veya ticari belirsizliği gidereceğini inceleriz.
 
-          Yatırım fırsatlarını nasıl değerlendirdiğimizi [Yaklaşımımız](/~page/approach) sayfasında inceleyebilirsiniz.
+          Yazılım geliştirme, ürün yönetimi ve müşteri operasyonları ilgili girişimin kendi sorumluluğundadır. Bir ürün hakkında bilgi almak için doğrudan o ürünü geliştiren ekibe başvurabilirsiniz. Değerlendirme ölçütlerimizi [yatırım yaklaşımımız](/~page/approach) sayfasında ayrıntılı olarak açıklıyoruz.
+      principles:
+        title: Çalışma ve ortaklık ilkelerimiz
+        text: Teknoloji incelemelerimizi, kurucu görüşmelerimizi ve kamuya açık yayınlarımızı dört temel ilke yönlendirir.
+      long_horizon:
+        title: Uzun vadeli sermaye disiplini
+        text: Elektrik şebekesi kapasitesi, üretim yetkinliği ve kurumsal yazılım mimarileri birkaç ayda olgunlaşmaz. Sermaye tahsisini gerçek doğrulama ve yaygınlaşma takvimlerine göre ele alırız.
+      founder_led:
+        title: Kurucu bağımsızlığına saygı
+        text: Müşteriyle doğrudan çalışan kurucu ekip, üründeki teknik ve ticari dengeleri en yakından bilen taraftır. Yatırım öncesinde ve sonrasında ekip ile ürün yönetimi kurucularda kalır.
+      evidence_based:
+        title: Sınanabilir kanıt odağı
+        text: Yeni bir çözümü müşterinin mevcut işleyişiyle eşit koşullarda karşılaştırırız. İlk beklentiyi destekleyen gözlemler kadar o beklentiyle çelişen bulgulara da karar sürecinde yer veririz.
+      clear_records:
+        title: Sınırları açık kamusal kayıt
+        text: Bir teknoloji alanını araştırmak, yazılım geliştirmek ve bir girişime ortak olmak farklı aşamalardır. Kamusal metinlerimizde planları tamamlanmış yatırım gibi sunmayız.
       decisions:
-        title: Hangi kararı kim alır?
+        title: Sermaye tahsisi ile girişim yönetiminin sınırı
+        lead: Hangi girişime yatırım yapacağımıza biz karar veririz. Ürünün nasıl geliştirileceğine ve müşteriye nasıl hizmet sunulacağına kurucular karar verir.
         md: |-
-          {{holding}} hangi girişimlere ortak olacağına karar verir. Her girişimin günlük işlerini kendi kurucuları yönetir. Kurucular ekiplerinin çalışma önceliklerini belirler. Ürünlerini hangi yönde geliştireceklerine de kendileri karar verirler.
+          Çatı şirket düzeyinde yatırım fırsatlarını değerlendirir, uzun vadeli sermaye ihtiyacını inceler ve kendi pay sahipliğimizi yönetiriz. Gruptaki her şirket kendi iç karar düzenini ve tüzel kişilik sınırını korur.
 
-          Ortaklık başladıktan sonra da müşterilerle ilişkileri yürütme sorumluluğu kurucularda kalır. Sermaye ortağı olarak üstlendiğimiz görevleri [Yönetim ve sorumluluk](/~page/stewardship) sayfasında bulabilirsiniz.
+          Kurucular ekiplerinin çalışma önceliklerini, ürün yol haritasını, ticari sözleşme koşullarını ve müşteri desteğini bağımsız biçimde yürütür. Örneğin kurumsal yazılım geliştiren bir ekip ikinci müşterisinde kurulum süresini kısaltmak istediğinde, ürünü sadeleştirmek ile kurulum ekibini büyütmek arasındaki tercihi kendi kurucuları yapar.
+
+          Ortaklık kurulduktan sonra da müşteri ilişkilerinin sahibi girişimin kendi yönetimidir. Hissedar sorumluluğumuzun sınırlarını ve bildirim kanallarını [kurumsal yönetim ve sorumluluk](/~page/stewardship) sayfasında inceleyebilirsiniz.
+      scope:
+        title: Kamuya açık dizinlerimizi nasıl okumalısınız?
+        text: Sitedeki dört temel kavram birbirinden farklı faaliyet düzeylerini anlatır ve birbirinin yerine kullanılmaz.
+        caption: Araştırma alanları, portföy kayıtları, geliştirilen platformlar ve ürün planları arasındaki farklar
+        head:
+          - "Kayıt dizini"
+          - "Neyi ifade eder?"
+          - "Neyi kanıtlamaz?"
+          - "İlgili sayfa"
+        rows:
+          - ["15 teknoloji alanı", "Teknik ve ekonomik yatırım araştırması yürüttüğümüz konular", "15 ayrı şirkete yatırım yapıldığını göstermez", "Yatırım alanları"]
+          - ["Portföy açıklamaları", "Tarafların açık yayın izniyle duyurulan sermaye ortaklıkları", "Gizli görüşmelerin tamamını veya sözleşme şartlarını içermez", "Portföy"]
+          - ["{{corecore}} ve {{idpass}}", "Geliştirme aşamasındaki kimlik ve iş yazılımı mimarileri", "Canlı kayıt veya ticari satışın açıldığını göstermez", "Ürün durumu"]
+          - ["73 ürün planı", "{{corecore}} ürün vizyonundaki uzun vadeli uygulama kataloğu", "73 ayrı bağlı şirket bulunduğu anlamına gelmez", "Ürün vizyonu"]
+        note: Ürün erişim bilgileri ve kurumsal kayıtlar, ürün durumu ile künye sayfalarındaki kontrol tarihlerine dayanır.
       governance:
-        title: Teknoloji alanları, yatırımlar ve grup planları
+        title: Yayın ilkeleri, grup mimarisi ve doğrudan iletişim
+        lead: Teknoloji yatırımlarında güven, doğrulanabilir kayıtlara ve kapsamı net çizilmiş açıklamalara dayanır.
         md: |-
-          {{holding}} yatırım fırsatlarını 15 teknoloji alanında değerlendirir. Bu sayı şirketin ilgi alanlarının kapsamını gösterir. Her alanda ayrı bir ortaklık bulunduğu anlamına gelmez.
+          Yatırım fırsatlarını [15 teknoloji alanında](/~page/investment_focus) birlikte incelememizin nedeni, işlemci mimarisi, enerji arzı ve yazılım verimliliği gibi alanların birbirini doğrudan etkilemesidir. Buna karşılık bir alanda araştırma yayımlamamız, o alanda tamamlanmış bir ortaklık bulunduğu anlamına gelmez.
 
-          Kamuya duyurduğumuz ortaklıkları portföy açıklamalarımızda bulabilirsiniz. Grup planları ise gelecekte atmayı düşündüğümüz adımları anlatır. Bir girişimin planlarda yer alması, o girişime yatırım yaptığımız anlamına gelmez.
+          Kamuya açıklanan yatırımlar yalnızca izin kapsamı doğrultusunda [portföyde](/~page/portfolio) yer alır. Çatı şirket, bağımsız girişimler ve yazılım katmanlarının nasıl ayrıldığını [grup yapısı](/~page/group) sayfasında görebilirsiniz. Tam ticaret unvanımız ve resmî adresimiz [künye](/~page/impressum) kaydındadır.
 
-          Grubun nasıl örgütlendiğini [Grup yapısı](/~page/group) sayfasında inceleyebilirsiniz. Şirketin tam ticaret unvanı ve iletişim bilgileri [Künye](/~page/impressum) sayfasında yer alır.
+          Girişiminizi tanıtmak için [girişim başvurusu](/~page/founders) taslağını kullanabilir, kurumsal sorularınız için [iletişim](/~page/contact) sayfasından bize ulaşabilirsiniz.
