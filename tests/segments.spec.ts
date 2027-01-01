@@ -328,7 +328,6 @@ test('system colours mark the chosen option and the keyboard focus', async ({ pa
 
 // The same frame on the other pages: company example, guide example, guide filter and market example.
 for (const [name, path, selector] of [
-  ['the role in the product overview', 'tr/portfoy/corecore', '.segments:has([name=lab-role])'],
   ['the choices of the group page', 'tr/grup-yapisi', '[data-company-lab] .segments:has([data-choice])'],
   ['a guide', 'tr/kurucu-rehberleri/pilot-proje', '[data-guide-lab] .segments'],
   ['the guide filter', 'tr/kurucu-rehberleri', '.segments:has([name=filter])'],
@@ -351,16 +350,8 @@ for (const [name, path, selector] of [
   });
 }
 
-test('the two roles stand side by side on a small phone', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 800 });
-  await open(page, 'tr/portfoy/corecore');
-  const m = await measure(page.locator('.segments:has([name=lab-role])'));
-  expect(m.rows).toBe(1);
-});
-
 test('the reset button brings the ground of a radio group back', async ({ page }) => {
   for (const [path, selector, reset] of [
-    ['tr/portfoy/corecore', '.segments:has([name=lab-role])', '[data-pickers] [data-reset]'],
     ['tr/kurucu-rehberleri', '.segments:has([name=filter])', '[data-guide-lab] [data-reset]'],
   ] as const) {
     await open(page, path);

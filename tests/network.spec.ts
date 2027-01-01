@@ -9,7 +9,7 @@ const BUDGET = { js: 10 * 1024, css: 30 * 1024, font: 90 * 1024, html: 40 * 1024
 const origin = new URL(BASE_URL).origin;
 
 for (const width of [320, 1366]) {
-  for (const path of live(['de', 'de/portfolio/corecore', 'en-gb/contact', 'tr/haberler', 'de/investor-relations/berichte', 'tr/hakkimizda', 'tr/ekosistem', 'tr/kullanim-ornekleri'])) {
+  for (const path of live(['de', 'de/portfolio/corecore', 'en-gb/contact', 'tr/haberler', 'de/investor-relations/berichte', 'tr/hakkimizda', 'tr/ekosistem', 'tr/kullanim-ornekleri', 'de/branchen', 'de/portfolio/crm', 'tr/portfoy/idpass', 'tr/guven-merkezi', 'tr/acik-kaynak'])) {
     test(`network /${path} at ${width}: local only, no failures, within budget`, async ({ browser }, testInfo) => {
       // A cold, isolated context: no cache and no service worker.
       const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
@@ -45,7 +45,8 @@ for (const width of [320, 1366]) {
         html: sum('document'),
         js: sum('script') + (inline.js ? gzipSync(Buffer.from(inline.js)).length : 0),
         css: sum('stylesheet') + (inline.css ? gzipSync(Buffer.from(inline.css)).length : 0),
-        font: sum('font'),
+        // WebKit reports a preloaded font twice: each file counts once.
+        font: [...new Map(rows.filter((r) => r.type === 'font').map((r) => [r.url, r.size])).values()].reduce((s, size) => s + size, 0),
       };
       const note = `html ${(used.html / 1024).toFixed(1)} KB, js ${(used.js / 1024).toFixed(1)} KB, css ${(used.css / 1024).toFixed(1)} KB, fonts ${(used.font / 1024).toFixed(1)} KB, requests ${requested.length}`;
       testInfo.annotations.push({ type: 'budget', description: note });

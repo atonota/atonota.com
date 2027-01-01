@@ -16,7 +16,7 @@ translations:
     summary: Ekosistemde ortak bir hesap, ortak bir platform ve 73 ürün planı var. Aşağıda parçaları seçebilir, kendi senaryonuzu kurabilir ve örnek işleri deneyebilirsiniz.
     texts:
       boundary:
-        title: Her şirketin kaydı ayrı durur
+        title: Her şirketin kaydı ayrı duracak
         md: "{{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Amaç, bir şirketin yedeğini diğer şirketlerin kayıtlarına başvurmadan alabilmek. Tam ayrılık yalnız şirkete özel kurulumda geçerlidir. Bunu gerçek sunucuda henüz denemedik. [Veri ayrımı üzerine araştırma](/~page/research)."
       docs:
         title: Teknik belgeler
@@ -24,16 +24,16 @@ translations:
       network:
         title: Ortak hesap, platform ve uygulamanın işleri
         md: |-
-          Kimlik hizmeti işlemi kimin başlattığını doğrular. Platform farklı uygulamaların yararlandığı ortak hizmetleri sunar. Uygulama ise kullanıcının yapmak istediği işe ait adımları gösterir.
+          {{idpass}} giriş yapan kişinin kim olduğunu doğrular. {{corecore}} bu kişinin seçtiği şirketteki yetkisine bakar. Uygulama da yapılacak işin adımlarını gösterir.
 
-          Örneğin bir çalışan satın alma talebi oluştururken kurumsal hesabıyla oturum açar. Uygulamada talep ayrıntılarını girer. Platformun ortak bildirim hizmeti talebi inceleyecek kişiye haber verebilir.
+          Örneğin bir çalışan satın alma talebi oluştururken kurumsal hesabıyla oturum açar. Uygulamada talep ayrıntılarını girer. {{corecore}} içindeki ortak bildirim hizmeti talebi inceleyecek kişiye haber verebilir.
   en-GB:
     status: published
     title: Technology ecosystem
     summary: The ecosystem has one shared account, one shared platform and 73 planned products. Explore its parts below, build your own scenario and try the examples.
     texts:
       boundary:
-        title: Each company’s records stay separate
+        title: Each company’s records are meant to stay separate
         md: The {{corecore}} design calls for a separate site and database per company. The aim is to back up one company’s records independently of the others. Full separation applies only to an installation dedicated to one company. We have not tested it on a real server yet. [Research on data separation](/~page/research).
       docs:
         title: Technical documentation
@@ -41,16 +41,16 @@ translations:
       network:
         title: How identity, platforms and applications work together
         md: |-
-          An identity service verifies who starts a task. A platform provides shared services to several applications. The application guides the user through the task itself.
+          {{idpass}} verifies who signs in. {{corecore}} checks what this person may do in the selected company. The application shows the steps of the task.
 
-          For example, an employee signs in with a company account to request a purchase. The employee enters the details in the application. The platform’s shared notification service can then alert the reviewer.
+          For example, an employee signs in with a company account to request a purchase. The employee enters the details in the application. The shared notification service in {{corecore}} can then alert the reviewer.
   de-DE:
     status: published
     title: Technologieökosystem
     summary: Das Ökosystem umfasst ein gemeinsames Konto, eine gemeinsame Plattform und 73 geplante Produkte. Erkunden Sie die Teile, erstellen Sie ein Szenario und testen Sie die Beispiele.
     texts:
       boundary:
-        title: Firmendaten bleiben getrennt
+        title: Firmendaten sollen getrennt bleiben
         md: Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll sich der Datenbestand eines Unternehmens unabhängig sichern lassen. Die volle Trennung gilt nur für eine Installation, die einem einzigen Unternehmen gehört. Auf einem echten Server haben wir sie noch nicht getestet. [Forschung zur Datentrennung](/~page/research).
       docs:
         title: Technische Dokumentation
@@ -58,6 +58,6 @@ translations:
       network:
         title: Wie Identität, Plattform und Anwendung zusammenspielen
         md: |-
-          Der Identitätsdienst prüft, wer einen Vorgang startet. Die Plattform stellt gemeinsame Dienste für mehrere Anwendungen bereit. Die Anwendung führt Nutzer durch die einzelnen Schritte.
+          {{idpass}} prüft, wer sich anmeldet. {{corecore}} prüft, was diese Person im gewählten Unternehmen darf. Die Anwendung zeigt die einzelnen Schritte der Aufgabe.
 
           Für einen Einkaufsantrag meldet sich eine Mitarbeiterin zum Beispiel mit ihrem Firmenkonto an. In der Anwendung trägt sie die Angaben zum Einkauf ein. Der Benachrichtigungsdienst der Plattform kann dann die zuständige Person informieren.

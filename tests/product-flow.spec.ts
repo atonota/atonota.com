@@ -2,10 +2,11 @@
 // the visitor walks through step by step with one decision, and what the product will and will not do.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { corecoreFlow } from '../src/data/corecore-flow.mjs';
 import { flows } from '../src/data/product-flows/index.mjs';
 import { pick } from '../src/i18n/pick.mjs';
 import { LOCALE_CODES } from '../src/lib/registry.mjs';
-import { ROUTES, focusIndicatorProblem, open, pageOverflow, rel, smallText, tabKeys } from './helpers';
+import { ROUTES, focusIndicatorProblem, open, pageOverflow, pathOf, rel, smallText, tabKeys } from './helpers';
 
 type Row = [label: string, value: string, state: string];
 type Step = { who: string; does: string; screen: { title: string; rows: Row[] } };
@@ -403,3 +404,23 @@ test('with forced colours the chosen option still stands out', async ({ page, br
   await expect(flow.locator('input:checked')).toBeFocused();
   expect(await flow.locator('label:has(input:checked)').evaluate((el) => [getComputedStyle(el).outlineStyle, getComputedStyle(el).outlineWidth])).toEqual(['solid', '2px']);
 });
+
+for (const locale of LOCALE_CODES) {
+  test(`corecore: the same person may approve leave in one company and not in the other, ${locale}`, async ({ page }) => {
+    const copy = pick(corecoreFlow, locale);
+    for (const width of [320, 1366]) {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page, pathOf('portfolio', 'corecore', locale));
+      const flow = flowOf(page);
+      for (const _ of copy.steps) await flow.locator('[data-next]').click();
+      for (const [i, option] of copy.choice.options.entries()) {
+        await flow.locator('label').nth(i).click();
+        const [, [label, value, state]] = option.steps[0].screen.rows;
+        const row = shown(flow).locator('[data-row]').nth(1);
+        await expect(row.locator('dt')).toHaveText(label);
+        await expect(row).toContainText(value);
+        expect(state).toBe(i ? 'stop' : 'ok');
+      }
+    }
+  });
+}

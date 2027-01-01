@@ -11,7 +11,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "Mit {{corecore}} sollen Unternehmen in einer gemeinsamen Anwendung ihre Daten und Zugriffsrechte getrennt verwalten können."
+    summary: "{{corecore}} entsteht, damit mehrere Unternehmen dieselbe Anwendung nutzen können. Jedes Unternehmen soll seine Daten und Rechte selbst verwalten."
     tagline: "Daten und Rechte je Unternehmen"
     sector: "Anwendungsplattform"
     body: |
@@ -39,7 +39,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "With {{corecore}}, companies using the same application would manage their records and access rights independently."
+    summary: "{{corecore}} is being developed so that several companies can use the same application. Each company will manage its own data and permissions."
     tagline: "Data and access management for each company"
     sector: "Application platform"
     body: |
@@ -67,7 +67,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "{{corecore}} ile aynı uygulamayı kullanan şirketlerin verilerini ve erişim yetkilerini bağımsız yönetmesi hedefleniyor."
+    summary: "{{corecore}}, birden çok şirketin aynı uygulamayı kullanması için geliştiriliyor. Her şirket kendi verisini ve yetkilerini ayrı yönetecek."
     tagline: "Şirketlere özgü veri ve yetki yönetimi"
     sector: "Uygulama altyapısı"
     body: |

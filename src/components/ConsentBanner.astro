@@ -171,9 +171,9 @@ const policy = ctx.page('cookies');
       var parts = [], range = document.createRange(), walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
       while (walk.nextNode()) {
         range.selectNodeContents(walk.currentNode);
-        Array.prototype.forEach.call(range.getClientRects(), function (r) { parts.push([r.top, r.bottom]); });
+        [...range.getClientRects()].forEach(function (r) { parts.push([r.top, r.bottom]); });
       }
-      var cats = Array.prototype.map.call(rows, function (row) {
+      var cats = [...rows].map(function (row) {
         var n = name(row), t = rect(row.querySelector('.switch-track'));
         parts.push([Math.min(n.top, t.top), Math.max(n.bottom, t.bottom)]);
         return [n.top, Math.max(rect(row.querySelector('.switch-note')).bottom, t.bottom)];
@@ -230,10 +230,12 @@ const policy = ctx.page('cookies');
       }, { passive: true });
     });
     body.addEventListener('focusin', function () { if (!settings.hidden) { release(); mark(); } });
+    var unfold = function (open) {
+      settings.hidden = btn('save').hidden = !open;
+      btn('settings').setAttribute('aria-expanded', String(open));
+    };
     var fold = function () {
-      settings.hidden = true;
-      btn('save').hidden = true;
-      btn('settings').setAttribute('aria-expanded', 'false');
+      unfold(false);
       release();
       mark();
       before = null;
@@ -315,16 +317,12 @@ const policy = ctx.page('cookies');
     btn('settings').addEventListener('click', function () {
       if (!shown) return;
       var open = settings.hidden;
-      settings.hidden = !open;
-      btn('settings').setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn('save').hidden = !open;
+      unfold(open);
       reveal(open);
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && shown && !settings.hidden) {
-        settings.hidden = true;
-        btn('save').hidden = true;
-        btn('settings').setAttribute('aria-expanded', 'false');
+        unfold(false);
         reveal(false);
         btn('settings').focus();
       }

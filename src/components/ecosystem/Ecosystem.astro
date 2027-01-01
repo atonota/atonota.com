@@ -175,8 +175,10 @@ const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZon
 <Sections ctx={ctx} record={only('docs')} where={where} />
 
 <script>
-  // Option frames, examples and the product list. Map and planner keep their own scripts:
+  // Option frames, examples, the product list and the scenario builder. The map keeps its own script:
   // in one script they would pass the size up to which Astro writes scripts into the page.
+  import { plan } from '../../lib/ecosystem.mjs';
+
   const $ = <T extends HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
   const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
   const value = (name: string) => $<HTMLInputElement>(`input[name="eco-${name}"]:checked`).value;
@@ -185,14 +187,10 @@ const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZon
   // The chosen ground of every option frame.
   const place = (frame: HTMLElement) => {
     const label = frame.querySelector('input:checked')?.parentElement;
-    if (!label) return frame.removeAttribute('data-ready');
-    const thumb = $('[data-thumb]', frame);
-    thumb.style.width = `${label.offsetWidth}px`;
-    thumb.style.height = `${label.offsetHeight}px`;
-    thumb.style.transform = `translate(${label.offsetLeft}px, ${label.offsetTop}px)`;
-    frame.toggleAttribute('data-ready', label.offsetWidth > 0);
+    frame.toggleAttribute('data-ready', !!label?.offsetWidth);
+    if (label) $('[data-thumb]', frame).style.cssText = `width:${label.offsetWidth}px;height:${label.offsetHeight}px;transform:translate(${label.offsetLeft}px,${label.offsetTop}px)`;
   };
-  const resize = new ResizeObserver((entries) => new Set(entries.map((entry) => entry.target.closest<HTMLElement>('[data-slide]')!)).forEach(place));
+  const resize = new ResizeObserver(() => $$('[data-slide]').forEach(place));
   for (const frame of $$('[data-slide]')) {
     for (const label of $$('label', frame)) resize.observe(label);
     resize.observe(frame);
@@ -211,20 +209,20 @@ const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZon
     const choose = () => branches.forEach((branch, i) => on(branch, options[i].checked));
     const back = $('[data-back]', item);
     const closeChoice = () => {
-      for (const option of options) option.checked = false;
+      options.forEach((option) => (option.checked = false));
       place($('[data-slide]', choice));
       choose();
       on(choice, false);
     };
     back.addEventListener('click', () => {
-      const shown = steps.filter((step) => step.hasAttribute('data-on'));
+      const shown = $$('[data-step][data-on]', item);
       // The last step and the decision appear together, so they also leave together.
       closeChoice();
       on(shown.at(-1)!, false);
       if (shown.length === 2) next.focus();
     });
     next.addEventListener('click', () => {
-      const hidden = steps.filter((step) => !step.hasAttribute('data-on'));
+      const hidden = $$('[data-step]:not([data-on])', item);
       on(hidden[0], true);
       if (hidden.length > 1) return;
       on(choice, true);
@@ -242,11 +240,33 @@ const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZon
   const list = $('[data-eco-products]');
   list.addEventListener('change', () => {
     const area = value('area');
-    const groups = $$('[data-group]', list);
     list.dataset.area = area;
-    groups.forEach((group) => on(group, area === 'all' || group.dataset.group === area));
+    $$('[data-group]', list).forEach((group) => on(group, area === 'all' || group.dataset.group === area));
     const count = $('[role="status"]', list);
-    count.textContent = groups.find((group) => group.dataset.group === area)?.dataset.count ?? count.dataset.all!;
+    count.textContent = list.querySelector<HTMLElement>(`[data-group="${area}"]`)?.dataset.count ?? count.dataset.all!;
+  });
+
+  // Scenario builder
+  const planner = $('[data-eco-plan]');
+  const copy = (key: string) => $(`[data-plan-source] [data-key="${key}"]`, planner).cloneNode(true) as HTMLElement;
+  const element = (tag: string, textContent: string) => Object.assign(document.createElement(tag), { textContent });
+  planner.addEventListener('change', () => {
+    const result = plan({ role: value('role'), sector: value('sector'), country: value('country'), job: value('job') });
+    const list = $('[data-plan-steps]', planner);
+    const steps = result.steps.map(copy);
+    const skipped = result.skipped.map((key: string) => {
+      const item = copy(key);
+      item.dataset.skipped = '';
+      item.replaceChildren($('a', item), element('p', list.dataset.skipText!));
+      return item;
+    });
+    planner.dataset.outcome = result.outcome;
+    const answer = $('[data-plan-answer]', planner);
+    answer.textContent = answer.dataset[result.outcome]!;
+    $('[data-plan-choice]', planner).textContent = $$('input:checked', planner).map((input) => input.parentElement!.textContent!.trim()).join(', ');
+    list.replaceChildren(...steps, ...skipped);
+    $('[data-plan-rules]', planner).replaceChildren(...result.rules.map(copy));
+    $('[data-plan-parts]', planner).replaceChildren(...[...new Set(steps.map((step) => $('a', step).textContent!))].map((name) => element('li', name)));
   });
 </script>
 <style>

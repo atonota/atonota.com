@@ -11,6 +11,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
   const field = (name:string) => form.elements.namedItem(name) as HTMLInputElement
   const normalize = (text:string) => text.toLocaleLowerCase(locale).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i')
   const selected = () => [...form.querySelectorAll<HTMLInputElement>('input[type=radio]:checked')]
+  const answerHash = () => '#answer-'+selected()[0].value
   const parcel = form.querySelector<HTMLElement>('[data-parcel]')
   function render(){
     const choices = selected()
@@ -70,18 +71,14 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
     render()
   }
   copy?.addEventListener('click',async ()=>{
-    const address = new URL(location.pathname,location.origin)
-    address.hash='answer-'+selected()[0].value
-    try {
-      await navigator.clipboard.writeText(address.href)
-      if (address.hash==='#answer-'+selected()[0].value) note!.textContent=note!.dataset.copied!
-    } catch {
-      if (address.hash==='#answer-'+selected()[0].value) note!.textContent=note!.dataset.error+': '+address.href
-    }
+    const hash = answerHash()
+    const address = location.origin+location.pathname+hash
+    const message = await Promise.resolve().then(()=>navigator.clipboard.writeText(address)).then(()=>note!.dataset.copied!,()=>note!.dataset.error+': '+address)
+    if (hash===answerHash()) note!.textContent=message
   })
   form.addEventListener('submit',event=>event.preventDefault())
   form.addEventListener('input',()=>{
-    if (copy) history.replaceState(history.state,'','#answer-'+selected()[0].value)
+    if (copy) history.replaceState(history.state,'',answerHash())
     render()
   })
   if (filter) form.addEventListener('click',event=>{

@@ -182,9 +182,9 @@ const theme = {
               seen.unobserve(e.target);
             });
           }, { rootMargin: '0px 0px -5% 0px' });
-          Array.prototype.forEach.call(items, function (el) {
+          [...items].forEach(function (el) {
             if (el.getBoundingClientRect().top < innerHeight) return;
-            var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+            var i = [...el.parentElement.children].indexOf(el);
             el.style.setProperty('--reveal-i', String(i % 6));
             el.setAttribute('data-reveal', '');
             seen.observe(el);
@@ -193,7 +193,7 @@ const theme = {
         }
         var toc = document.querySelector('[data-toc]');
         if (toc) {
-          var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+          var links = [...toc.querySelectorAll('a[href^="#"]')];
           var mark = function (id) {
             links.forEach(function (l) {
               if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'location');
@@ -216,8 +216,8 @@ const theme = {
         var fit = function () {
           fitting = false;
           var marked = document.querySelectorAll('[data-fit]');
-          Array.prototype.forEach.call(marked, function (el) { el.removeAttribute('data-fit'); });
-          Array.prototype.forEach.call(document.querySelectorAll(TEXT), function (el) {
+          [...marked].forEach(function (el) { el.removeAttribute('data-fit'); });
+          [...document.querySelectorAll(TEXT)].forEach(function (el) {
             if (el.clientWidth > 1 && el.scrollWidth > el.clientWidth + 1) el.setAttribute('data-fit', '');
           });
         };
@@ -234,7 +234,7 @@ const theme = {
           void logo.offsetWidth;
           logo.setAttribute('data-logo-play', '');
         };
-        var logos = Array.prototype.slice.call(document.querySelectorAll('[data-logo]'));
+        var logos = [...document.querySelectorAll('[data-logo]')];
         logos.forEach(function (logo) {
           var host = logo.closest('a') || logo.parentElement;
           if (logo.getAttribute('data-logo') === 'view' && 'IntersectionObserver' in window) {
@@ -286,18 +286,17 @@ const theme = {
         }
 
         // Disclosure buttons: the main menu and every dropdown. State changes at once.
-        var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-disclosure]'));
+        var buttons = [...document.querySelectorAll('[data-disclosure]')];
         var panelOf = function (b) { return document.getElementById(b.getAttribute('aria-controls')); };
         // The main menu panel stays in the layout on wide screens, so it uses data-open;
         // dropdown lists use the hidden attribute.
         var isMenu = function (b) { return b.getAttribute('data-disclosure') === 'menu'; };
         var setOpen = function (b, open) {
-          b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          b.setAttribute('aria-expanded', String(open));
           var p = panelOf(b);
           if (!p) return;
           if (isMenu(b)) {
-            if (open) p.setAttribute('data-open', '');
-            else p.removeAttribute('data-open');
+            p.toggleAttribute('data-open', open);
           } else p.hidden = !open;
         };
         // Dropdowns are never nested, so opening one closes the others; the main menu stays open.
@@ -339,7 +338,7 @@ const theme = {
 
 
         // Scroll boxes (tables) join the Tab order only while they really overflow.
-        var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-box]'));
+        var boxes = [...document.querySelectorAll('[data-scroll-box]')];
         var fit = function () {
           boxes.forEach(function (b) {
             var wide = b.scrollWidth > b.clientWidth + 1;
@@ -375,10 +374,9 @@ const theme = {
           var measure = function () {
             if (row.scrollWidth > row.clientWidth + 1) return header.setAttribute('data-compact', '');
             // The navigation sits in a shrinking grid track: it does not fit when it reaches its neighbours.
-            var parts = ['.brand', '.nav-main', '.lang-group', '.theme-toggle', '.header-cta']
-              .map(function (q) { return row.querySelector(q); })
-              .filter(function (el) { return el && el.getBoundingClientRect().width > 0; })
-              .map(function (el) { return el.getBoundingClientRect(); });
+            var parts = [...row.querySelectorAll('.brand, .nav-main, .lang-group, .theme-toggle, .header-cta')]
+              .map(function (el) { return el.getBoundingClientRect(); })
+              .filter(function (r) { return r.width; });
             for (var i = 1; i < parts.length; i++) {
               if (parts[i].left < parts[i - 1].right - 1) return header.setAttribute('data-compact', '');
             }
@@ -407,9 +405,9 @@ const theme = {
       <script is:inline>
         // Tabs (WAI-ARIA APG, automatic activation). Without JavaScript every panel is shown in
         // order under its own heading; with it the tab list appears and one panel is visible.
-        Array.prototype.slice.call(document.querySelectorAll('[data-tabs]')).forEach(function (box) {
+        [...document.querySelectorAll('[data-tabs]')].forEach(function (box) {
           var list = box.querySelector('[role="tablist"]');
-          var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+          var tabs = [...list.querySelectorAll('[role="tab"]')];
           var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
           panels.forEach(function (p, i) {
             p.setAttribute('role', 'tabpanel');

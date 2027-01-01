@@ -138,7 +138,7 @@ export const sales = {
               { who: 'Okan Bey', does: 'Okan Bey numuneyi beğenir ve fiyat teklifi ister.', screen: { title: 'Satış fırsatı', rows: [['Numune', 'Beğenildi', 'ok'], ['Adım', 'Fiyat teklifi hazırlanacak', 'wait']] } },
             ] },
             { label: 'Kaydı okumadan arar ve fiyat söyler', steps: [
-              { who: 'Elif', does: 'Okan Bey numuneyi sorar. Elif bu sözü bilmiyordur.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numune hâlâ gelmedi', 'stop'], ['Sonraki adım', 'Salı günkü iş yapılmadı', 'stop'], ['Sorumlu', 'Elif', 'ok']] } },
+              { who: 'Elif', does: 'Okan Bey numuneyi sorar. Elif bu sözü bilmiyor.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numune hâlâ gelmedi', 'stop'], ['Sonraki adım', 'Salı günkü iş yapılmadı', 'stop'], ['Sorumlu', 'Elif', 'ok']] } },
               { who: 'Satış müdürü', does: 'Müdür geciken adımı listede görür ve Elif’i uyarır.', screen: { title: 'Geciken işler', rows: [['Okan Bey, numune', 'Bir gün gecikti', 'stop'], ['Yapılacak iş', 'Numuneyi bugün gönderin', 'wait']] } },
             ] },
           ],

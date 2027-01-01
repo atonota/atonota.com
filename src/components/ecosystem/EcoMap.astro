@@ -110,21 +110,19 @@ const byId = Object.fromEntries(parts.map((part: any) => [part.id, part]));
 <script>
   const $ = <T extends HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
   const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
-  const on = (el: Element, state: boolean) => el.toggleAttribute('data-on', state);
 
   // Map
   const map = $('[data-eco-map]');
   const nodes = $$('[data-node]', map);
   const nodeButton = (id: string) => $(`[data-node="${id}"] > button`, map);
-  const svg = $<HTMLElement>('svg', map);
   const light = (ids: string[]) => {
     for (const node of nodes) node.toggleAttribute('data-linked', ids.includes(node.dataset.node!));
     for (const line of $$<SVGElement>('[data-line]', map)) {
       const ends = line.dataset.line!.split(' ');
       const lit = ends.includes(open) && ends.some((id) => ids.includes(id));
-      on(line, lit);
+      line.toggleAttribute('data-on', lit);
       // The lit lines lie above the others where they share a gap.
-      if (lit) svg.append(line);
+      if (lit) line.parentNode!.append(line);
     }
   };
   let open = 'corecore';

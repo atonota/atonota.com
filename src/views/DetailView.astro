@@ -1,6 +1,5 @@
 ---
 import ReadingPaths from '../components/ReadingPaths.astro';
-import CompanyLab from '../components/CompanyLab.astro';
 // A detail record: a portfolio company, a news item, a report or a job.
 // Every detail page links back to its listing page; relations are shown in both directions
 // (a portfolio company lists its news, a news item names its companies).
@@ -13,6 +12,8 @@ import IdpassDetail from '../components/IdpassDetail.astro';
 import { idpassPage } from '../data/idpass.mjs';
 import { pick, translator } from '../i18n/pick.mjs';
 import ProductOverview from '../components/ProductOverview.astro';
+import ProductFlow from '../components/ProductFlow.astro';
+import { corecoreFlow } from '../data/corecore-flow.mjs';
 import { platformFacts } from '../data/platform-facts.mjs';
 import productStatus from '../product-status.json';
 import Icon from '../components/Icon.astro';
@@ -151,8 +152,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
   </div>
 </PageHead>
   {detailed && <IdpassFlow ctx={ctx} record={record} />}
-  {collection === 'portfolio' && !detailed && <CompanyLab lang={locale.slice(0, 2)} path={'portfoy/' + record.id} ctx={ctx} record={record} />}
-  {overview && <ProductOverview copy={overview} locale={locale} />}
+  {overview && <ProductOverview copy={overview} locale={locale}><ProductFlow flow={pick(corecoreFlow, locale)} locale={locale} /></ProductOverview>}
 
 {blocks?.before && <Sections ctx={ctx} record={blocks.before} where={where} />}
 

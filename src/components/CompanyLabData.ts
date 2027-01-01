@@ -41,9 +41,6 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
   const sales = t('Satış','Sales','Vertrieb');
   const stock = t('Depo','Warehouse','Lager');
   const team = t('Ekip üyesi','Team member','Teammitglied');
-  const manager = t('Yönetici','Manager','Leitung');
-  const order = t('Sipariş','Order','Bestellung');
-  const leave = t('İzin talebi','Leave request','Urlaubsantrag');
   const repo = (id:string, suffix='') => id === 'core' ? link('corecore',site.corecore.repoUrl+suffix) : link('idpass',site.idpass.repoUrl+suffix);
   const product = (slug:string) => {
     const item = ctx.records.products.find((r:any)=>r.id==='product-'+slug);
@@ -94,10 +91,6 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
     case 'iletisim': return {style:'register',title:t('E-posta konusunu seçin','Choose an email subject','E-Mail-Betreff wählen'),choices:[
       [t('Basın','Press','Presse'),'media'],[t('Yatırım','Investment','Investition'),'approach'],[t('Teknik soru','Technical question','Technische Frage'),'open_source'],[security,'trust']
     ].map(([label,id])=>({label,body:label+': '+site.productName,copy:company.contact_channels.email,links:[mail(label+': '+site.productName),page(id)]}))};
-    case 'portfoy/corecore': return {style:'map',title:t('Uygulama ve yetki','Application and permission','Anwendung und Berechtigung'),note:example,sub:[team,manager],choices:[
-      {label:order,body:t('corecore şirket üyeliğini denetler. Ekip siparişi hazırlar.','corecore checks membership. The team prepares the order.','corecore prüft die Mitgliedschaft. Das Team erfasst die Bestellung.'),detail:t('corecore şirket yetkisini denetler. Yönetici siparişi onaylayabilir.','corecore checks company permissions. The manager can approve the order.','corecore prüft Rechte im Unternehmen. Die Leitung kann die Bestellung freigeben.'),links:[product('erp')]},
-      {label:leave,body:t('Şirket üyeliği doğrulanınca kendi talebinizi yazabilirsiniz.','Verified company membership lets you draft your own request.','Nach Prüfung der Mitgliedschaft können Sie einen eigenen Antrag stellen.'),detail:t('corecore şirket yetkisini denetler. Yönetici ekip taleplerini görebilir.','corecore checks company permissions. The manager can view team requests.','corecore prüft die Berechtigung. Die Leitung sieht Anträge des Teams.'),links:[product('core-hr')]}
-    ]};
     case 'urun-vizyonu': return {style:'map',title:t('Bağlantılı alanlar','Connected areas','Verbundene Bereiche'),choices:groups.map(group=>{
       const locale = ctx.locale as keyof typeof group.title;
       const topic = ctx.records.products.find((r:any)=>r.id==='product-'+group.items[0].slug);

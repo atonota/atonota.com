@@ -86,40 +86,6 @@ const choices = (list: any[]) => list.map((item) => ({ value: item.id, label: L(
     </div>
   </details>
 </div>
-<script>
-  import { plan } from '../../lib/ecosystem.mjs';
-
-  const $ = <T extends HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
-  const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
-  const value = (name: string) => $<HTMLInputElement>(`input[name="eco-${name}"]:checked`).value;
-
-  // Scenario builder
-  const planner = $('[data-eco-plan]');
-  const copy = (key: string) => $(`[data-plan-source] [data-key="${key}"]`, planner).cloneNode(true) as HTMLElement;
-  const element = (tag: string, text: string) => {
-    const item = document.createElement(tag);
-    item.textContent = text;
-    return item;
-  };
-  planner.addEventListener('change', () => {
-    const result = plan({ role: value('role'), sector: value('sector'), country: value('country'), job: value('job') });
-    const list = $('[data-plan-steps]', planner);
-    const steps = result.steps.map(copy);
-    const skipped = result.skipped.map((key: string) => {
-      const item = copy(key);
-      item.dataset.skipped = '';
-      item.replaceChildren($('a', item), element('p', list.dataset.skipText!));
-      return item;
-    });
-    planner.dataset.outcome = result.outcome;
-    const answer = $('[data-plan-answer]', planner);
-    answer.textContent = answer.dataset[result.outcome]!;
-    $('[data-plan-choice]', planner).textContent = $$('input:checked', planner).map((input) => input.parentElement!.textContent!.trim()).join(', ');
-    list.replaceChildren(...steps, ...skipped);
-    $('[data-plan-rules]', planner).replaceChildren(...result.rules.map(copy));
-    $('[data-plan-parts]', planner).replaceChildren(...[...new Set(steps.map((step) => $('a', step).textContent!))].map((name) => element('li', name)));
-  });
-</script>
 <style>
   .planner {
     container: planner / inline-size;
