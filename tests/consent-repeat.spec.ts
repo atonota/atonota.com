@@ -58,7 +58,10 @@ async function expectOneDecision(page: Page, way: Way, url: string) {
   expect(await page.evaluate(() => (window as any).count), 'announced once').toBe(1);
 }
 
-const PRESSES = {
+/** Below the half second after which a click counts as a new one (PAUSE in ConsentBanner.astro). */
+const BURST_GAP = 450;
+
+const PRESSES: Record<string, (page: Page, way: Way) => Promise<number | void>> = {
   'Enter held down': async (page: Page, way: Way) => {
     await action(page, way).focus();
     for (let i = 0; i < 8; i++) {
@@ -79,10 +82,15 @@ const PRESSES = {
   'a burst of clicks': async (page: Page, way: Way) => {
     await action(page, way).scrollIntoViewIfNeeded();
     const box = (await action(page, way).boundingBox())!;
+    let longest = 0;
+    let before = Date.now();
     for (let i = 0; i < 14; i++) {
       await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      if (i) longest = Math.max(longest, Date.now() - before);
+      before = Date.now();
       await page.waitForTimeout(25);
     }
+    return longest;
   },
   'clicks on the leaving banner': async (page: Page, way: Way) => {
     await page.evaluate(() => document.documentElement.style.setProperty('--dur-slow', '4s'));
@@ -100,7 +108,7 @@ const PRESSES = {
     await action(page, 'accept').evaluate((b: HTMLElement) => b.focus());
     expect(await page.evaluate(() => !!document.activeElement!.closest('#consent')), 'no focus in the leaving banner').toBe(false);
   },
-} as const;
+};
 
 for (const [width, height] of [[320, 568], [1366, 768]] as const) {
   for (const from of ['first visit', 'footer'] as const) {
@@ -109,9 +117,18 @@ for (const [width, height] of [[320, 568], [1366, 768]] as const) {
         for (const [name, press] of Object.entries(PRESSES)) {
           test(`${width} x ${height}, ${from}, settings ${settings ? 'open' : 'folded'}, ${way}: ${name}`, async ({ page }) => {
             await page.setViewportSize({ width, height });
-            await start(page, from, settings, way);
-            const url = page.url();
-            await press(page, way);
+            // A slow machine can stall between two clicks. After half a second the site rightly takes the next
+            // click for a new one, so such a run was no burst: it starts again, at most three times.
+            let url = '';
+            let longest = 0;
+            for (let attempt = 0; attempt < 3; attempt += 1) {
+              if (attempt) await page.evaluate((k) => localStorage.removeItem(k), CONSENT_KEY);
+              await start(page, from, settings, way);
+              url = page.url();
+              longest = (await press(page, way)) ?? 0;
+              if (longest < BURST_GAP) break;
+            }
+            expect(longest, 'the clicks came as one burst').toBeLessThan(BURST_GAP);
             await expectOneDecision(page, way, url);
           });
         }

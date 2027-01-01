@@ -472,6 +472,7 @@ const review = field && pick(field, ctx.locale)
   .ledger p { border-block-start: var(--line-w) solid var(--c-line); margin-block-start: var(--sp-4); padding-block-start: var(--sp-4); font-weight: var(--fw-strong); }
   .pair, .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--sp-4); }
   .paths { padding: 0; list-style-position: inside; }
-  .paths li { margin: 0; padding: var(--sp-4); border: var(--line-w) solid var(--c-line); }
+  /* Unlike the linked tiles in .paths, these items contain plain text. */
+  .paths li { display: block; margin: 0; padding: var(--sp-4); border: var(--line-w) solid var(--c-line); }
   .pair p { border-block-start: calc(2 * var(--line-w)) solid var(--c-primary-ink); padding-block-start: var(--sp-3); }
 </style>

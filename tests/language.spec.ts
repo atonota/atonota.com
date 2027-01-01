@@ -427,8 +427,9 @@ test('touch: tap a language and confirm; every target has the full hit size @tou
 
 // 479 to 481 px: both sides of the 30rem limit of the low-screen layout.
 for (const [width, height, scale] of [[320, 568, 100], [320, 568, 200], [360, 640, 100], [375, 667, 100], [390, 844, 100], [479, 320, 100], [480, 320, 100], [481, 320, 100], [568, 320, 100], [568, 320, 200], [768, 1024, 100], [1366, 900, 100]] as const) {
-  test(`${width} x ${height} at ${scale} % text: everything can be reached, nothing overflows, no small text`, async ({ browser }) => {
-    for (const locale of ['de-DE', 'en-GB', 'en-US', 'tr-TR'] as const) {
+  // One test per language: four visits in one test are too long for a slow CI machine.
+  for (const locale of ['de-DE', 'en-GB', 'en-US', 'tr-TR'] as const) {
+    test(`${width} x ${height} at ${scale} % text, ${locale}: everything can be reached, nothing overflows, no small text`, async ({ browser }) => {
       const { context, page } = await visit(browser, '/', { locale, viewport: { width, height } });
       await expectWindow(page, locale);
       await page.evaluate((s) => { document.documentElement.style.fontSize = `${s}%`; }, scale);
@@ -464,8 +465,8 @@ for (const [width, height, scale] of [[320, 568, 100], [320, 568, 200], [360, 64
       const small = await dialog(page).locator('.choice, button').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().width < 43.5).length);
       expect(small).toBe(0);
       await context.close();
-    }
-  });
+    });
+  }
 }
 
 test('axe finds nothing in the open window, light and dark', async ({ browser }) => {

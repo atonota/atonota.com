@@ -88,11 +88,12 @@ test('at 320 the open language menu stays inside the screen, also with enlarged 
   await answerLanguage(page);
   for (const l of LOCALES) {
     for (const size of [16, 32]) {
+      // Linux WebKit has no dictionary: the page sets the class itself there, and the test leaves it on.
       for (const noDictionary of [false, true]) {
         const where = `${l.code}, text ${size}px, no dictionary ${noDictionary}`;
         await open(page, pathOf('pages', 'home', l.code));
         await page.evaluate((px) => { document.documentElement.style.fontSize = `${px}px`; }, size);
-        await page.evaluate((on) => { document.documentElement.classList.toggle('no-hyphenation', on); }, noDictionary);
+        await page.evaluate((on) => { if (on) document.documentElement.classList.add('no-hyphenation'); }, noDictionary);
         await page.locator('.nav-toggle').click();
         await page.locator('.lang-btn').click();
         await expect(page.locator('#dd-language')).toBeVisible();
