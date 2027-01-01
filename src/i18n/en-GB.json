@@ -101,7 +101,7 @@
     "thesis": "In short",
     "links": "Websites and source code",
     "news": "News about {name}",
-    "ctaTitle": "Questions about {name}?",
+    "ctaTitle": "Write to us about {name}",
     "ctaText": "The contact page gives our e-mail address, our postal address and the public channels on GitHub.",
     "ctaButton": "Go to contact"
   },
@@ -301,7 +301,9 @@
     "text": "You are being taken to the German home page.",
     "link": "Go to the German home page",
     "movedText": "This job advert has a new address.",
-    "movedLink": "Go to the job advert"
+    "movedLink": "Go to the job advert",
+    "pageText": "This page has a new address.",
+    "pageLink": "Go to the new address"
   },
   "toc": {
     "title": "On this page"

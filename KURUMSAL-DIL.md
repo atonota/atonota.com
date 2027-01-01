@@ -36,7 +36,7 @@ Her paragraf tek bir düşünceyi ilerletsin. Kısa bir tespitin ardından gerek
 | Kimlik doğrulama | Authentication | Authentifizierung |
 | Erişim yetkisi | Access right | Zugriffsrecht |
 
-AtonotA, corecore ve idp pass yazımlarını bütün dillerde koruyun. Türkçe ana metindeki karar ve örneği önce netleştirin. İngilizcede doğal bir iş dili, Almancada resmî hitap kullanın. Tarih, miktar, örnek, sorumlu taraf ve ürün durumu üç dilde de eşleşsin. Teknik varsayılan dil Almanca olarak kalır.
+AtonotA, corecore ve idpass yazımlarını bütün dillerde koruyun. Türkçe ana metindeki karar ve örneği önce netleştirin. İngilizcede doğal bir iş dili, Almancada resmî hitap kullanın. Tarih, miktar, örnek, sorumlu taraf ve ürün durumu üç dilde de eşleşsin. Teknik varsayılan dil Almanca olarak kalır.
 
 ## Doğruluk ve yayın
 

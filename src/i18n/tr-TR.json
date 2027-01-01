@@ -101,7 +101,7 @@
     "thesis": "Kısaca",
     "links": "Siteler ve kaynak kodu",
     "news": "{name} ile ilgili haberler",
-    "ctaTitle": "{name} hakkında sorunuz mu var?",
+    "ctaTitle": "{name} hakkında bize yazın",
     "ctaText": "İletişim sayfasında e-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar yazılıdır.",
     "ctaButton": "İletişim sayfasına gidin"
   },
@@ -301,7 +301,9 @@
     "text": "Almanca ana sayfaya yönlendiriliyorsunuz.",
     "link": "Almanca ana sayfaya gidin",
     "movedText": "Bu iş ilanının adresi değişti.",
-    "movedLink": "İş ilanına gidin"
+    "movedLink": "İş ilanına gidin",
+    "pageText": "Bu sayfanın adresi değişti.",
+    "pageLink": "Yeni adrese gidin"
   },
   "toc": {
     "title": "Bu sayfada"

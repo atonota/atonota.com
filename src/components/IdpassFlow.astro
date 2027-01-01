@@ -1,0 +1,219 @@
+---
+// The worked example on the idpass page. The visitor walks through it step by step, makes one decision and
+// sees what follows. Without JavaScript every step and both outcomes stand below each other.
+import { translator } from '../i18n/pick.mjs';
+import { idpassPage } from '../data/idpass.mjs';
+import IdpassScene from './IdpassScene.astro';
+
+interface Props { ctx: any; record: any }
+const { ctx, record } = Astro.props;
+const t = translator(ctx.locale);
+const { flow } = idpassPage(t);
+---
+<section class="section section-tight" data-idpass-flow aria-labelledby="idpass-flow">
+  <div class="wrap">
+    <p class="status">{ctx.tr(record).stage_label}</p>
+    <div class="section-head">
+      <h2 id="idpass-flow">{flow.title}</h2>
+      <p class="section-lead">{flow.story}</p>
+    </div>
+    <div class="stage">
+      <ol class="rail" data-rail hidden>
+        {flow.stops.map((name: string, i: number) => (
+          <li aria-current={i === 0 ? 'step' : undefined}><span class="number" aria-hidden="true">{i + 1}</span><span>{name}</span></li>
+        ))}
+      </ol>
+      {flow.steps.map((step: any, i: number) => (
+        <div class="stop" data-stop={i}>
+          <h3 tabindex="-1">{flow.stops[i]}</h3>
+          <IdpassScene ctx={ctx} step={step} />
+        </div>
+      ))}
+      <div class="stop" data-stop={flow.steps.length}>
+        <h3 id="idpass-decision" tabindex="-1">{flow.choice.title}</h3>
+        <p class="hint" data-script hidden>{flow.choice.hint}</p>
+        <div class="decision" role="radiogroup" aria-labelledby="idpass-decision" data-decision hidden>
+          <span class="thumb" data-thumb aria-hidden="true"></span>
+          {flow.choice.options.map((option: any, i: number) => (
+            <label class="chip-option"><input type="radio" name="idpass-decision" value={i} autocomplete="off" /><span class="mark" aria-hidden="true"></span>{option.label}</label>
+          ))}
+        </div>
+        <div data-outcomes aria-live="polite">
+          {flow.choice.options.map((option: any, i: number) => (
+            <div class="outcome" data-outcome={i}>
+              <h4>{option.label}</h4>
+              {option.steps.map((step: any) => <IdpassScene ctx={ctx} step={step} />)}
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="sr-only" role="status" data-said></p>
+      <div class="controls" data-controls hidden>
+        <button type="button" class="btn btn-secondary" data-back hidden>{t('Geri', 'Back', 'Zurück')}</button>
+        <button type="button" class="btn btn-primary" data-next>{t('Devam', 'Continue', 'Weiter')}</button>
+        <button type="button" class="btn btn-secondary" data-restart hidden>{t('Başa dön', 'Start over', 'Neu beginnen')}</button>
+      </div>
+    </div>
+    <p class="footnote">{flow.note}</p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-idpass-flow]');
+  if (root) {
+    const one = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const stops = Array.from(root.querySelectorAll<HTMLElement>('[data-stop]'));
+    const rail = Array.from(one('rail').children);
+    const outcomes = Array.from(root.querySelectorAll<HTMLElement>('[data-outcome]'));
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-decision] input'));
+    let at = 0;
+    const show = () => {
+      stops.forEach((stop, i) => { stop.hidden = i !== at; });
+      rail.forEach((item, i) => (i === at ? item.setAttribute('aria-current', 'step') : item.removeAttribute('aria-current')));
+      const last = at === stops.length - 1;
+      one('back').hidden = at === 0;
+      one('next').hidden = last;
+      one('restart').hidden = !last;
+    };
+    const decide = () => {
+      outcomes.forEach((outcome, i) => { outcome.hidden = !inputs[i].checked; });
+    };
+    const go = (to: number, button?: HTMLElement) => {
+      at = to;
+      show();
+      // The pressed button may have gone: the heading of the new step takes the focus.
+      // Otherwise the focus stays on the button and the new step is read out.
+      const heading = stops[at].querySelector<HTMLElement>('h3')!;
+      const moves = button?.hidden;
+      one('said').textContent = moves ? '' : `${heading.textContent}. ${stops[at].querySelector('p')!.textContent}`;
+      if (moves) heading.focus({ preventScroll: true });
+      const top = one('rail').getBoundingClientRect().top;
+      const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (top < header) one('rail').scrollIntoView({ block: 'start' });
+    };
+    one('next').addEventListener('click', () => go(at + 1, one('next')));
+    one('back').addEventListener('click', () => go(at - 1, one('back')));
+    one('restart').addEventListener('click', () => {
+      inputs.forEach((input) => { input.checked = false; });
+      decide();
+      go(0, one('restart'));
+    });
+    inputs.forEach((input) => input.addEventListener('change', decide));
+    for (const name of ['rail', 'script', 'decision', 'controls']) one(name).hidden = false;
+    root.toggleAttribute('data-on', true);
+    decide();
+    show();
+  }
+</script>
+
+<style>
+  .status { margin-block-end: var(--sp-5); font-weight: var(--fw-strong); }
+  .stage {
+    display: grid;
+    gap: var(--sp-5);
+    padding: var(--sp-4);
+    border-radius: var(--r-lg);
+    background: var(--c-surface-2);
+  }
+  .stage > * { min-inline-size: 0; }
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    scroll-margin-block-start: var(--sp-4);
+  }
+  .rail li {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-1) var(--sp-2);
+    color: var(--c-ink-2);
+    font-size: var(--fs-small);
+    line-height: var(--lh-chip);
+    transition: color var(--dur) var(--ease);
+  }
+  .rail li > span { min-inline-size: 0; }
+  .number {
+    display: grid;
+    place-items: center;
+    inline-size: var(--sp-6);
+    block-size: var(--sp-6);
+    border-radius: var(--r-pill);
+    background: var(--c-surface-3);
+    font-weight: var(--fw-strong);
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .rail [aria-current='step'] { color: var(--c-ink); font-weight: var(--fw-strong); }
+  .rail [aria-current='step'] .number { background: var(--c-primary-ink); color: var(--c-bg); }
+  .stop { display: grid; gap: var(--sp-4); }
+  .stop + .stop { margin-block-start: var(--sp-4); }
+  [data-on] .stop { margin-block-start: 0; }
+  .stop h3 { font-size: var(--fs-h3); }
+  .hint { color: var(--c-ink-2); }
+  [data-outcomes], .outcome { display: grid; gap: var(--sp-5); min-inline-size: 0; }
+  .outcome h4 { font-size: var(--fs-body); font-weight: var(--fw-strong); }
+  /* The choice itself already carries these words. */
+  [data-on] .outcome h4 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [data-on] :is(.outcome, .stop):not([hidden]) { animation: idpass-appear var(--dur) var(--ease); }
+  @keyframes idpass-appear { from { opacity: 0; } to { opacity: 1; } }
+  /* One frame holds both answers. The chosen background slides between two equally large places. */
+  .decision {
+    position: relative;
+    display: grid;
+    grid-auto-rows: 1fr;
+    isolation: isolate;
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+  .decision .chip-option {
+    justify-content: start;
+    min-inline-size: 0;
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-md);
+    background: transparent;
+    font-weight: var(--fw-medium);
+    text-align: start;
+    overflow-wrap: break-word;
+  }
+  .decision .chip-option:hover { color: var(--c-primary-ink); }
+  .decision .chip-option:has(input:checked) { color: var(--c-on-inverse); }
+  .mark {
+    flex: none;
+    inline-size: var(--sp-4);
+    block-size: var(--sp-4);
+    margin-inline-end: var(--sp-3);
+    border: 2px solid currentcolor;
+    border-radius: var(--r-pill);
+  }
+  .chip-option:has(input:checked) .mark { background: currentcolor; box-shadow: inset 0 0 0 3px var(--c-inverse); }
+  .thumb {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 50%;
+    border-radius: var(--r-md);
+    background: var(--c-inverse);
+    opacity: 0;
+    transition: transform var(--dur) var(--ease), opacity var(--dur-fast) var(--ease);
+  }
+  .decision:has(input:checked) .thumb { opacity: 1; }
+  .decision:has(label:last-child input:checked) .thumb { transform: translateY(100%); }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+  .footnote { margin-block-start: var(--sp-4); }
+  @media (min-width: 48rem) {
+    .stage { padding: var(--sp-6); }
+    .rail li { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+    .decision { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .decision .chip-option { justify-content: center; text-align: center; }
+    .thumb { block-size: 100%; inset-inline-end: 50%; }
+    .decision:has(label:last-child input:checked) .thumb { transform: translateX(100%); }
+  }
+  @media (forced-colors: active) {
+    .thumb { background: Highlight; forced-color-adjust: none; }
+    .decision .chip-option:has(input:checked) { color: HighlightText; forced-color-adjust: none; }
+  }
+</style>

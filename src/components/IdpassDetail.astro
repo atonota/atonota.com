@@ -1,0 +1,167 @@
+---
+// The detailed sections of the idpass page, inside the article of the detail view.
+// Each item says how far it is: written, needs a service, or only tested so far.
+import { translator } from '../i18n/pick.mjs';
+import { idpassPage } from '../data/idpass.mjs';
+import { site } from '../site.config.mjs';
+import Icon from './Icon.astro';
+
+interface Props { ctx: any; record: any; toc: { id: string; label: string }[] }
+const { ctx, record, toc } = Astro.props;
+const t = translator(ctx.locale);
+const { labels, sections } = idpassPage(t);
+const names: Record<string, string> = Object.fromEntries(labels.items.map((l: any) => [l.id, l.label]));
+const repo = site.idpass.repoUrl;
+const links = [
+  { href: repo, label: t('Kaynak kodunu inceleyin', 'View the source code', 'Quellcode ansehen') },
+  { href: `${repo}/blob/main/LICENSE`, label: t('Lisans metnini okuyun', 'Read the licence text', 'Lizenztext lesen') },
+  { href: `${repo}#readme`, label: t('Kurulum belgesini okuyun', 'Read the setup guide', 'Einrichtung nachlesen') },
+  { href: `${repo}/releases`, label: t('Sürümleri görün', 'See the releases', 'Versionen ansehen') },
+];
+// The connector is a third-party package whose name the site does not show; the documentation names it.
+const code = `import { Idpass } from '@atonota/idpass'
+import { BrowserNavigator } from '@atonota/idpass/browser'
+
+// ${t('Kimlik sunucusuna bağlanan parça', 'The connector to the identity server', 'Der Baustein zum Identitätsserver')}
+import { connector } from './connector.js'
+
+const auth = new Idpass(connector, {
+  returnTo: 'http://localhost:5173/',
+  navigate: new BrowserNavigator().navigate,
+})
+
+auth.subscribe((state) => console.log(state.status))
+await auth.start()
+
+// ${t('Giriş düğmesine basılınca', 'When the sign-in button is pressed', 'Beim Klick auf die Anmeldung')}
+const signInButton = document.querySelector('#sign-in')
+signInButton.addEventListener('click', () => auth.login())`;
+---
+<details class="jump" data-jump>
+  <summary>{ctx.t('toc.title')}<Icon name="chevron" /></summary>
+  <ol role="list">{toc.map((entry) => <li><a href={`#${entry.id}`}>{entry.label}</a></li>)}</ol>
+</details>
+
+<slot />
+
+<div class="labels">
+  <h2 id="labels">{labels.title}</h2>
+  <p>{labels.text}</p>
+  <dl>
+    {labels.items.map((l: any) => <div><dt><span class="tag" data-tag={l.id}>{l.label}</span></dt><dd>{l.text}</dd></div>)}
+  </dl>
+</div>
+
+{sections.map((s: any) => (
+  <section class="part" aria-labelledby={s.id}>
+    <h2 id={s.id}>{s.title}</h2>
+    {s.stage && <p class="lead">{ctx.tr(record).stage_label}</p>}
+    {s.lead && <p class="lead">{s.lead}</p>}
+    {s.items && (
+      <ul class="items" role="list">
+        {s.items.map((i: any) => (
+          <li>
+            <div class="item-head">
+              <h3>{i.title}</h3>
+              {i.state && <span class="tag" data-tag={i.state}>{names[i.state]}</span>}
+            </div>
+            <p>{i.text}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+    {s.steps && <ol class="steps-list">{s.steps.map((step: string) => <li>{step}</li>)}</ol>}
+    {s.code && (
+      <pre class="code" tabindex="0" role="region" aria-label={t('Bağlama örneği', 'Connection example', 'Beispiel für die Anbindung')}><code>{code}</code></pre>
+    )}
+    {s.note && <p class="note">{s.note}</p>}
+    {(s.links || s.code) && (
+      <ul class="sources" role="list">
+        {(s.links ? links.slice(0, 2) : links.slice(2)).map((l) => (
+          <li><a class="more" href={ctx.external(l.href)}>{l.label}<Icon name="external" /><span class="sr-only">{ctx.t('meta.externalLink')}</span></a></li>
+        ))}
+      </ul>
+    )}
+  </section>
+))}
+
+<style>
+  /* The jump list stands in for the side column until there is room for one. */
+  .jump { margin-block-end: var(--sp-6); border-radius: var(--r-md); background: var(--c-surface-2); }
+  .jump summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    min-block-size: var(--hit);
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-md);
+    font-weight: var(--fw-strong);
+    list-style: none;
+    cursor: pointer;
+  }
+  .jump summary::-webkit-details-marker { display: none; }
+  .jump summary :global(svg) { flex: none; transition: transform var(--dur) var(--ease); }
+  .jump[open] summary :global(svg) { transform: rotate(180deg); }
+  .jump ol { margin: 0; padding: 0 var(--sp-4) var(--sp-3); list-style: none; }
+  /* Closed means no box at all, so hidden links never count as lying on the text below. */
+  .jump:not([open]) ol { display: none; }
+  .jump a { display: flex; align-items: center; min-block-size: var(--hit); }
+  @media (min-width: 64rem) { .jump { display: none; } }
+
+  .labels { display: grid; gap: var(--sp-4); max-inline-size: var(--text-max); margin-block-start: var(--sp-7); }
+  .labels h2 { font-size: var(--fs-quote); }
+  .labels dl { display: grid; gap: var(--sp-3); margin: 0; }
+  .labels dl > div { display: grid; gap: var(--sp-1); }
+  .labels dd { margin: 0; color: var(--c-ink-2); }
+
+  .tag {
+    display: inline-block;
+    padding: var(--sp-1) var(--sp-3);
+    border-radius: var(--r-pill);
+    background: var(--c-surface-3);
+    color: var(--c-ink);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-chip);
+  }
+  .tag[data-tag='code'] { background: var(--c-primary-soft); color: var(--c-primary-ink); }
+
+  .part { max-inline-size: var(--text-max); margin-block-start: var(--sp-8); }
+  .part h2 { font-size: var(--fs-quote); }
+  .lead { margin-block-start: var(--sp-4); font-size: var(--fs-text); }
+  .items { margin: var(--sp-5) 0 0; padding: 0; list-style: none; }
+  .items li { padding-block: var(--sp-4); border-block-start: var(--line-w) solid var(--c-line); }
+  .item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
+  .item-head h3 { min-inline-size: 0; font-size: var(--fs-text); font-weight: var(--fw-strong); }
+  .items p { margin-block-start: var(--sp-2); color: var(--c-ink-2); }
+  .steps-list { display: grid; gap: var(--sp-2); margin: var(--sp-5) 0 0; padding-inline-start: var(--sp-5); }
+  .code {
+    margin-block-start: var(--sp-4);
+    padding: var(--sp-4);
+    overflow-x: auto;
+    border-radius: var(--r-md);
+    background: var(--c-surface-2);
+    line-height: var(--lh-body);
+    tab-size: 2;
+  }
+  .note { margin-block-start: var(--sp-4); color: var(--c-ink-2); }
+  .sources { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+</style>
+
+<style is:global>
+  [data-jump] ~ .prose h2 { font-size: var(--fs-quote); font-weight: var(--fw-book); }
+  /* Sixteen entries are taller than a small laptop screen: the side column scrolls inside itself. */
+  @media (max-width: 63.99rem) {
+    .article-layout:has([data-jump]) .toc { display: none; }
+  }
+  @media (min-width: 64rem) {
+    .article-layout:has([data-jump]) .article-aside {
+      max-block-size: calc(100dvh - 7rem);
+      overflow-y: auto;
+      padding-block-end: var(--sp-7);
+      /* The fading edge shows that the list goes on. At its end only the empty room fades. */
+      mask-image: linear-gradient(to top, transparent, black var(--sp-7));
+    }
+  }
+</style>

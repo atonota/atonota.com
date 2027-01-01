@@ -2,25 +2,26 @@ id: idp-pass
 type: portfolio_company
 owner: product-team
 order: 2
+old_slugs: { de-DE: idp-pass, en-GB: idp-pass, en-US: idp-pass, tr-TR: idp-pass }
 website: "{{idpass_url}}"
 links:
   - { id: link-site, url: "{{idpass_url}}" }
 translations:
   de-DE:
     status: published
-    title: idp pass
-    slug: idp-pass
+    title: idpass
+    slug: idpass
     summary: "Mit {{idpass}} soll ein Konto für die Anmeldung bei mehreren Anwendungen genügen. Jede Anwendung legt ihre eigenen Zugriffsregeln fest."
     tagline: "Ein Konto für mehrere Anwendungen"
     sector: "Anmeldung und Identität"
     body: |
-      ## So soll die Anmeldung funktionieren
+      ## Ablauf der Anmeldung
 
-      Mit {{idpass}} sollen Beschäftigte für mehrere Anwendungen dasselbe Konto nutzen können. In diesem Modell erhält jede Anwendung die Bestätigung der Identität über den Standard OpenID Connect.
+      Mit {{idpass}} sollen Beschäftigte für mehrere Anwendungen dasselbe Konto nutzen können. Jede Anwendung erfährt, dass die Person geprüft wurde. Dafür dient OpenID Connect. Dieser verbreitete Standard meldet einer Anwendung die Anmeldung.
 
-      ## Darf jedes angemeldete Mitglied andere einladen?
+      ## Anmeldung und Berechtigung sind getrennt
 
-      Nein. Im Beispiel prüft [{{corecore}}](/~portfolio/corecore) die Einladungsrechte für das gewählte Unternehmen gesondert. Wer diese Berechtigung nicht hat, kann sich anmelden, aber niemanden einladen.
+      Nicht jede angemeldete Person darf andere einladen. Im Beispiel prüft [{{corecore}}](/~portfolio/corecore) die Einladungsrechte für das gewählte Unternehmen gesondert. Wer diese Berechtigung nicht hat, kann sich anmelden, aber niemanden einladen.
 
       [Einladungsbeispiel ansehen](/~page/research)
 
@@ -31,19 +32,19 @@ translations:
         text: Produkt, Funktionen und Dokumentation von {{idpass}}.
   en-GB:
     status: published
-    title: idp pass
-    slug: idp-pass
+    title: idpass
+    slug: idpass
     summary: "With {{idpass}}, people would use one account to sign in to several applications. Each application sets its own rules for access."
     tagline: "One account across applications"
     sector: "Sign-in and identity"
     body: |
-      ## How sign-in would work
+      ## How sign-in works
 
-      Employees would sign in with their {{idpass}} account. In this design, each application receives confirmation of identity via the OpenID Connect standard.
+      Employees would sign in with their {{idpass}} account. Each application is told that the person has been verified. This uses OpenID Connect, a common standard for reporting a sign-in to an application.
 
-      ## Can everyone who signs in invite members?
+      ## Signing in and permission are separate
 
-      No. In this example [{{corecore}}](/~portfolio/corecore) checks invitation permissions separately for the selected company. Someone without that permission can sign in but cannot invite new members.
+      Signing in does not mean that someone may invite others. In this example [{{corecore}}](/~portfolio/corecore) checks invitation permissions separately for the selected company. Someone without that permission can sign in but cannot invite new members.
 
       [Explore the invitation example](/~page/research)
 
@@ -54,19 +55,19 @@ translations:
         text: Product, features and documentation of {{idpass}}.
   tr-TR:
     status: published
-    title: idp pass
-    slug: idp-pass
+    title: idpass
+    slug: idpass
     summary: "{{idpass}} ile birden fazla uygulamada tek hesapla oturum açılması hedefleniyor. Hangi işlemlere izin verileceğini her uygulama kendi kurallarına göre belirler."
     tagline: "Birden çok uygulama için tek hesap"
     sector: "Giriş ve kimlik"
     body: |
-      ## Oturum açma nasıl işleyecek?
+      ## Girişin işleyişi
 
-      Bu örnekte çalışan farklı uygulamalarda aynı {{idpass}} hesabıyla oturum açar. Uygulamalar kimlik doğrulama sonucunu OpenID Connect standardı üzerinden alır.
+      Çalışanın bütün uygulamalara aynı {{idpass}} hesabıyla girmesi hedefleniyor. {{idpass}} her uygulamaya kişinin doğrulandığını bildirir. Bunun için OpenID Connect kullanılır. Bu, girişi uygulamaya bildiren ortak bir yöntemdir.
 
-      ## Oturum açan herkes üye davet edebilir mi?
+      ## Giriş ile yetki ayrı işlerdir
 
-      Hayır. Örneğin [{{corecore}}](/~portfolio/corecore) seçilen şirketteki davet yetkisini ayrıca kontrol eder. Yetkisi olmayan kişi oturum açabilir. Yeni üye davet edemez.
+      Giriş yapmak, üye davet etmeye yetmez. Örneğin [{{corecore}}](/~portfolio/corecore) seçilen şirketteki davet yetkisini ayrıca kontrol eder. Yetkisi olmayan kişi giriş yapabilir. Yeni üye davet edemez.
 
       [Davet örneğini inceleyin](/~page/research)
 

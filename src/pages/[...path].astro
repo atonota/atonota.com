@@ -5,25 +5,22 @@ import DetailView from '../views/DetailView.astro';
 import { loadSite } from '../lib/content';
 import { makeContext } from '../lib/context.mjs';
 import { alternatesOf } from '../lib/site-data.mjs';
-import { DETAIL_TEMPLATES, LOCALE_CODES, PAGE_PARENT, absolute, detailPath, localPath, registryLabel } from '../lib/registry.mjs';
+import { DETAIL_TEMPLATES, PAGE_PARENT, absolute, detailPath, localPath, registryLabel } from '../lib/registry.mjs';
 import { SITE_BASE, company } from '../site.config.mjs';
 
 export async function getStaticPaths() {
-  const { records, routes } = await loadSite();
+  const { routes } = await loadSite();
   const pages = routes.map((route) => ({ params: { path: route.path.slice(SITE_BASE.length + 1) }, props: { route, legacy: null } }));
-  // A renamed job keeps its old address as a small redirect page (old_slugs on the record).
+  // A renamed detail record keeps its old address as a small redirect page (old_slugs on the record).
   const taken = new Set(routes.map((r) => r.path));
   const legacy = [];
-  for (const record of records.jobs) {
-    for (const locale of LOCALE_CODES) {
-      const old = record.old_slugs?.[locale];
-      const route = routes.find((r) => r.collection === 'jobs' && r.id === record.id && r.locale === locale);
-      if (!old || !route) continue;
-      const path = localPath(locale, detailPath('jobs', old, locale));
-      if (taken.has(path)) continue;
-      taken.add(path);
-      legacy.push({ params: { path: path.slice(SITE_BASE.length + 1) }, props: { route, legacy: { target: route.path } } });
-    }
+  for (const route of routes) {
+    const old = route.kind === 'detail' && route.record.old_slugs?.[route.locale];
+    if (!old) continue;
+    const path = localPath(route.locale, detailPath(route.collection, old, route.locale));
+    if (taken.has(path)) continue;
+    taken.add(path);
+    legacy.push({ params: { path: path.slice(SITE_BASE.length + 1) }, props: { route, legacy: { target: route.path } } });
   }
   return [...pages, ...legacy];
 }
@@ -32,6 +29,7 @@ const { route, legacy } = Astro.props;
 const { records, routes } = await loadSite();
 const ctx = makeContext({ locale: route.locale, records, routes, route });
 const tr = ctx.tr(route.record);
+const moved = route.collection === 'jobs' ? 'redirect.moved' : 'redirect.page';
 const versions = routes.filter((r) => r.collection === route.collection && r.id === route.id).map((r) => ({ locale: r.locale, path: r.path }));
 const alternates = route.indexable ? alternatesOf(routes, route.collection, route.id) : [];
 const canonical = route.indexable ? absolute(route.path) : undefined;
@@ -47,14 +45,14 @@ const trail =
     : [crumb('home'), ...chain(DETAIL_TEMPLATES[route.template].parent).map(crumb), { label: tr.title, href: null }];
 ---
 {legacy ? (
-  <Base ctx={ctx} title={`${ctx.t('redirect.movedLink')}: ${tr.title}`} description={ctx.t('redirect.movedText')} alternates={[]} versions={versions} canonical={absolute(legacy.target)} noindex>
+  <Base ctx={ctx} title={`${ctx.t(`${moved}Link`)}: ${tr.title}`} description={ctx.t(`${moved}Text`)} alternates={[]} versions={versions} canonical={absolute(legacy.target)} noindex>
     <meta slot="head" http-equiv="refresh" content={`0; url=${legacy.target}`} />
     <section class="section" aria-labelledby="page-title">
       <div class="wrap">
         <div class="not-found">
           <h1 id="page-title">{tr.title}</h1>
-          <p class="lead">{ctx.t('redirect.movedText')}</p>
-          <p><a class="btn btn-primary" href={legacy.target}>{ctx.t('redirect.movedLink')}</a></p>
+          <p class="lead">{ctx.t(`${moved}Text`)}</p>
+          <p><a class="btn btn-primary" href={legacy.target}>{ctx.t(`${moved}Link`)}</a></p>
         </div>
       </div>
     </section>

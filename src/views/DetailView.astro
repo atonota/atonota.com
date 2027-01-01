@@ -8,6 +8,10 @@ import CompanyLab from '../components/CompanyLab.astro';
 // with a small section list built from the record.
 import PageHead from '../components/PageHead.astro';
 import ProductDetail from '../components/ProductDetail.astro';
+import IdpassFlow from '../components/IdpassFlow.astro';
+import IdpassDetail from '../components/IdpassDetail.astro';
+import { idpassPage } from '../data/idpass.mjs';
+import { translator } from '../i18n/pick.mjs';
 import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import Form from '../components/Form.astro';
@@ -76,6 +80,12 @@ const BANDS: Record<string, { intent: string; photos: string[] }> = {
 };
 // The headings of the article body form the "On this page" list in the side column.
 const tocItems = [...String(tr.body_html ?? '').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], label: m[2].replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') }));
+// The idpass page has detailed sections of its own below the article text; the list names them too.
+const detailed = collection === 'portfolio' && record.id === 'idp-pass';
+if (detailed) {
+  const page = idpassPage(translator(locale));
+  tocItems.push({ id: 'labels', label: page.labels.title }, ...page.sections.map((s: any) => ({ id: s.id, label: s.title })));
+}
 const bandPhoto = BANDS[collection]?.photos.find((id) => id !== record.image);
 const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page('contact', { intent: BANDS[collection].intent }), key: `detail.band.${collection}` } : null;
 ---
@@ -124,6 +134,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
     {listing && <a class="btn btn-secondary" href={listing}>{ctx.t(`detail.back.${collection}`)}</a>}
   </div>
 </PageHead>
+  {detailed && <IdpassFlow ctx={ctx} record={record} />}
   {collection === 'portfolio' && <CompanyLab lang={locale.slice(0, 2)} path={'portfoy/' + record.id} ctx={ctx} record={record} />}
 
 {blocks?.before && <Sections ctx={ctx} record={blocks.before} where={where} />}
@@ -149,7 +160,11 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
 <div class="section">
   <div class="wrap article-layout">
     <article class="article">
-      <div class="prose prose-article" set:html={html(tr.body_html)} />
+      {detailed ? (
+        <IdpassDetail ctx={ctx} record={record} toc={tocItems}><div class="prose prose-article" set:html={html(tr.body_html)} /></IdpassDetail>
+      ) : (
+        <div class="prose prose-article" set:html={html(tr.body_html)} />
+      )}
     </article>
     <aside class="article-aside" aria-label={ctx.t('detail.aside')}>
       <Toc ctx={ctx} items={tocItems} />
