@@ -22,7 +22,7 @@ const withProduct = t('Bu ürünle', 'With this product', 'Mit diesem Produkt');
 <section class="section" aria-labelledby="flow-who">
   <div class="wrap">
       <h2 id="flow-who">{t('İşi kolaylaşacak kişiler', 'People whose work gets easier', 'Menschen, deren Arbeit leichter wird')}</h2>
-      <ul class="people-list" role="list" aria-labelledby="flow-who">
+      <ul class="icon-list people-list" role="list" aria-labelledby="flow-who">
         {copy.who.map(({ role, gain }) => (
           <li><Icon name="person" /><div><strong>{role}</strong><p>{gain}</p></div></li>
         ))}
