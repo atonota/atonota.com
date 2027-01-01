@@ -61,7 +61,7 @@ translations:
         text: "{{holding}} konzentriert sich auf die Bereitstellung von Eigenkapital, die Prüfung wirtschaftlicher Meilensteine und die langfristige Begleitung auf Gesellschafterebene."
       data_isolation:
         title: Getrennte Daten- und Systemgrenzen
-        text: Gemeinsame Softwarearchitekturen wie {{corecore}} sehen je Unternehmen eine eigene Website und Datenbank vor. Eine Beteiligung führt niemals zur Zusammenlegung von Kundendatenbeständen.
+        text: Bei {{corecore}} hängt das von der Installation ab. Mit eigener Installation soll ein Unternehmen eine eigene Website und Datenbank haben. Teilen sich mehrere Unternehmen eine Installation, sind ihre Daten nicht vollständig getrennt. Die volle Trennung haben wir auf einem echten Server noch nicht getestet. Eine Beteiligung allein legt keine Kundendaten zusammen.
       matrix:
         title: Zuständigkeits- und Vertragsmatrix
         text: Übersicht darüber, welche Aufgaben bei der Dachgesellschaft liegen und welche Entscheidungen die jeweiligen Unternehmen selbst treffen.
@@ -145,7 +145,7 @@ translations:
         text: "{{holding}} focuses on allocating equity capital, assessing economic milestones and supporting long-term resilience at the shareholder level."
       data_isolation:
         title: Isolated data and system boundaries
-        text: Shared software designs such as {{corecore}} specify a separate site and database per company. Equity ownership never merges customer databases across companies.
+        text: With {{corecore}} this depends on the installation. A company with its own installation will have a separate site and database. If several companies share one installation, their data is not fully separate. We have not tested full separation on a real server yet. Owning a stake does not by itself merge customer records.
       matrix:
         title: Authority and contracting matrix
         text: How governance, commercial contracting and operational responsibilities divide between the parent company and independent ventures.
@@ -280,7 +280,7 @@ translations:
         text: Hayır. Bu 73 başlık, {{corecore}} ürün vizyonundaki planlı kurumsal yazılım konularını listeler. Bunlar ayrı şirket değildir ve henüz kullanıma açılmış hizmetleri göstermez.
       q_platform:
         title: Aynı yazılım altyapısını kullanmak şirketlerin verilerini birleştirir mi?
-        text: Hayır. {{corecore}} mimarisi her şirket için ayrı bir site ve ayrı bir veritabanı öngörür. Böylece yedekleme ve erişim yetkisi şirket bazında ayrılır.
+        text: Bu, kuruluma bağlıdır. Kendi kurulumu olan şirketin sitesi ve veritabanı ayrı olacak. Birkaç şirket aynı kurulumu paylaşırsa verileri tam ayrılmaz. Tam ayrılığı gerçek sunucuda henüz denemedik. Ortaklık tek başına müşteri kayıtlarını birleştirmez.
       q_disclosure:
         title: "{{holding}} tarafından yatırım yapılan şirketleri nereden doğrulayabilirim?"
         text: Tarafların açıklama izni verdiği yatırımlar yalnızca portföy sayfasında yayımlanır. Bir şirketin orada yer almaması ortaklık bulunmadığını veya yayın izni olmadığını gösterir.

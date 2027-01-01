@@ -134,10 +134,10 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
         },
         {
           label:t('2. Şirket ve veri sınırı','2. Tenant boundary','2. Mandantengrenze'),
-          body:t('corecore mimarisi seçilen şirketin ayrı çalışma alanını ve yalnızca o şirkete ait veritabanını belirler.','The corecore design resolves the selected company’s dedicated site and isolated database.','Das Konzept von corecore ordnet die Anfrage der eigenen Website und Datenbank des gewählten Unternehmens zu.'),
+          body:t('corecore seçilen şirketi belirler ve kişinin o şirkete üye olup olmadığını kontrol eder.','corecore identifies the selected company and checks whether the person is a member.','corecore bestimmt das gewählte Unternehmen und prüft, ob die Person dort Mitglied ist.'),
           columns:[
-            [t('İzolasyon birimi','Isolation unit','Isolationseinheit'),t('Her şirket için ayrı site ve ayrı veritabanı öngörülür.','Each company is designed to run on a separate site and database.','Je Unternehmen sind eine eigene Website und eine getrennte Datenbank vorgesehen.')],
-            [t('Operasyonel sonuç','Operational effect','Betriebliche Wirkung'),t('Bir şirketin yedeği alınırken başka şirketlerin kayıtlarını ayıklamak gerekmez.','Backing up one company requires no filtering out of another company’s records.','Bei einer Datensicherung müssen keine fremden Unternehmensdaten herausgefiltert werden.')]
+            [t('İzolasyon birimi','Isolation unit','Isolationseinheit'),t('Kendi kurulumu olan şirketin sitesi ve veritabanı ayrı olacak. Birkaç şirket aynı kurulumu paylaşırsa verileri tam ayrılmaz.','A company with its own installation will have a separate site and database. If several companies share one installation, their data is not fully separate.','Mit eigener Installation soll ein Unternehmen eine eigene Website und Datenbank haben. Teilen sich mehrere Unternehmen eine Installation, sind ihre Daten nicht vollständig getrennt.')],
+            [t('Operasyonel sonuç','Operational effect','Betriebliche Wirkung'),t('Kendi kurulumu olan şirketin yedeğinde başka şirketin kaydı olmaz.','With its own installation, a company’s backup holds no records of another company.','Mit eigener Installation enthält die Datensicherung keine Daten anderer Unternehmen.')]
           ],
           links:[core,page('product_status')]
         },

@@ -124,7 +124,7 @@ export function idpassPage(t) {
         { id: 'code', label: t('Kodda var', 'In the code', 'Im Code'), text: t('Özellik yazıldı. Ürün canlı kullanıma henüz açılmadı.', 'The feature is written. The product is not open for live use yet.', 'Die Funktion ist geschrieben. Das Produkt ist noch nicht für den produktiven Einsatz freigegeben.') },
         { id: 'extra', label: t('Ek hizmet ister', 'Needs a service', 'Braucht einen Dienst'), text: t('Kodu var. Kurumun ayrıca bir hizmet ya da hesap bağlaması gerekir.', 'The code exists. The organisation also has to connect a service or an account.', 'Der Code ist da. Die Organisation muss zusätzlich einen Dienst oder ein Konto verbinden.') },
         { id: 'trial', label: t('Denemede', 'In testing', 'Im Test'), text: t('Yalnız deneme ortamında çalıştı.', 'It has only run in a test environment.', 'Sie lief bisher nur in einer Testumgebung.') },
-        { id: 'none', label: t('Henüz yok', 'Not available yet', 'Noch nicht vorhanden'), text: t('Bu iş henüz yapılmadı.', 'This work has not been done yet.', 'Diese Arbeit steht noch aus.') },
+        { id: 'none', label: t('Henüz yok', 'Not available yet', 'Noch nicht vorhanden'), text: t('Bu özellik henüz kullanılamıyor.', 'This feature cannot be used yet.', 'Diese Funktion ist noch nicht nutzbar.') },
       ],
     },
 

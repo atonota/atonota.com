@@ -13,7 +13,7 @@ translations:
   tr-TR:
     status: published
     title: Teknoloji ekosistemi
-    summary: Ekosistemde ortak bir hesap, ortak bir platform ve 73 ürün planı var. Aşağıda parçaları seçebilir, kendi senaryonuzu kurabilir ve örnek işleri deneyebilirsiniz.
+    summary: Ekosistemde ortak bir hesap, ortak bir platform ve 73 ürün planı var. Parçaları seçebilir, kendi senaryonuzu kurabilir ve örnek işleri deneyebilirsiniz.
     texts:
       boundary:
         title: Her şirketin kaydı ayrı duracak
@@ -30,7 +30,7 @@ translations:
   en-GB:
     status: published
     title: Technology ecosystem
-    summary: The ecosystem has one shared account, one shared platform and 73 planned products. Explore its parts below, build your own scenario and try the examples.
+    summary: The ecosystem has one shared account, one shared platform and 73 planned products. Explore its parts, build your own scenario and try the examples.
     texts:
       boundary:
         title: Each company’s records are meant to stay separate

@@ -85,7 +85,7 @@ const content: Record<
         authorityLabel: 'Karar ve temsil yetkisi',
         authority: `${site.idpass.name} oturum açan kullanıcının kimliğini doğrular. ${site.corecore.name} mimarisi ise şirket üyeliğini ve uygulama içi işlem yetkisini denetler.`,
         boundaryLabel: 'Sözleşme ve sorumluluk sınırı',
-        boundary: `${site.corecore.name} tasarımında her şirket için ayrı site ve ayrı veritabanı öngörülür. Aynı altyapıyı kullanmak iki şirketin kayıtlarını veya ortaklık yapısını birleştirmez.`,
+        boundary: `Kendi kurulumu olan şirketin sitesi ve veritabanı ayrı olacak. Birkaç şirket aynı kurulumu paylaşırsa verileri tam ayrılmaz. Aynı altyapıyı kullanmak ortaklık yapısını değiştirmez.`,
         recordLabel: 'Doğrulama kaydı',
         recordText: 'Her iki platform da geliştirme aşamasındadır ve canlı ticari kayıt henüz açık değildir.',
         links: [
@@ -162,7 +162,7 @@ const content: Record<
         authorityLabel: 'Decision and representation authority',
         authority: `${site.idpass.name} verifies the identity of a user signing in. The ${site.corecore.name} design governs company membership and task-level permissions within applications.`,
         boundaryLabel: 'Contractual and legal boundary',
-        boundary: `The ${site.corecore.name} architecture specifies a separate site and database per company. Sharing technical infrastructure never merges company records or equity ownership.`,
+        boundary: `A company with its own installation will have a separate site and database. If several companies share one installation, their data is not fully separate. Sharing technology does not change who owns a company.`,
         recordLabel: 'Verification record',
         recordText: 'Both platforms remain in development and are not yet open for commercial registration.',
         links: [
@@ -239,7 +239,7 @@ const content: Record<
         authorityLabel: 'Entscheidungs- und Vertretungsbefugnis',
         authority: `${site.idpass.name} prüft die Identität bei der Anmeldung. Das Konzept von ${site.corecore.name} regelt Unternehmensmitgliedschaft und Berechtigungen je Vorgang.`,
         boundaryLabel: 'Vertrags- und Haftungsgrenze',
-        boundary: `Die Architektur von ${site.corecore.name} sieht je Unternehmen eine eigene Website und Datenbank vor. Gemeinsame Technik verbindet weder Datenbestände noch Eigentumsverhältnisse.`,
+        boundary: `Mit eigener Installation soll ein Unternehmen eine eigene Website und Datenbank haben. Teilen sich mehrere Unternehmen eine Installation, sind ihre Daten nicht vollständig getrennt. Gemeinsame Technik ändert nichts an den Eigentumsverhältnissen.`,
         recordLabel: 'Prüfungsgrundlage',
         recordText: 'Beide Plattformen befinden sich in Entwicklung und sind noch nicht für den produktiven Betrieb geöffnet.',
         links: [
