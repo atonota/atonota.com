@@ -301,7 +301,9 @@
     "text": "You are being taken to the German home page.",
     "link": "Go to the German home page",
     "movedText": "This job advert has a new address.",
-    "movedLink": "Go to the job advert"
+    "movedLink": "Go to the job advert",
+    "pageText": "This page has a new address.",
+    "pageLink": "Go to the new address"
   },
   "toc": {
     "title": "On this page"

@@ -1,6 +1,6 @@
 # atonota.com
 
-Bu depo AtonotA Arge Teknolojileri A.Ş. şirketinin sitesidir. Şirket corecore ve idp pass ürünlerini geliştirir. Site Astro ile üretilir. Site GitHub Pages üzerinde `https://atonota.com` adresinde yayımlanır. Adres alan adının köküdür.
+Bu depo AtonotA Arge Teknolojileri A.Ş. şirketinin sitesidir. Şirket corecore ve idpass ürünlerini geliştirir. Site Astro ile üretilir. Site GitHub Pages üzerinde `https://atonota.com` adresinde yayımlanır. Adres alan adının köküdür.
 
 Site arama motorlarına ve yapay zekâ araçlarına açıktır. Bu, site sahibinin 26 Aralık 2026 Cumartesi günkü kararıdır. Bunu `src/site.config.mjs` dosyasındaki `SEARCH_INDEXING` ayarı belirler. Ayrıntı `ICERIK.md` dosyasındadır.
 

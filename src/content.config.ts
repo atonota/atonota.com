@@ -20,6 +20,8 @@ const record = {
   order: z.number().optional(),
   demo: z.boolean().optional(),
   image: z.string().optional(),
+  // A renamed detail record keeps its old address per language as a small redirect page.
+  old_slugs: z.object({ 'de-DE': z.string(), 'en-GB': z.string(), 'en-US': z.string(), 'tr-TR': z.string() }).partial().optional(),
   translations: z.object({ 'de-DE': translation, 'en-GB': translation, 'en-US': translation, 'tr-TR': translation }),
 };
 
@@ -33,11 +35,10 @@ export const collections = {
   portfolio: make('portfolio', { website: z.string().url(), founded: z.number().optional(), invested: isoDate.optional(), stake: z.number().optional(), licence: z.string().optional() }),
   news: make('news', { kind: z.enum(['press', 'news', 'ir']), date: isoDate, company_ids: z.array(z.string()).optional() }),
   reports: make('reports', { kind: z.enum(['annual', 'interim', 'esg', 'presentation']), date: isoDate }),
-  // Job titles name level + discipline + role (IS-ILANI-ADLARI.md); a renamed job keeps its old address.
+  // Job titles name level + discipline + role (IS-ILANI-ADLARI.md); a renamed job keeps its old address in old_slugs.
   jobs: make('jobs', {
     team: z.string(),
     location: z.string(),
     level: z.enum(['junior', 'mid', 'senior', 'lead']),
-    old_slugs: z.object({ 'de-DE': z.string(), 'en-GB': z.string(), 'en-US': z.string(), 'tr-TR': z.string() }).partial().optional(),
   }),
 };

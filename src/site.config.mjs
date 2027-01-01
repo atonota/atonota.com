@@ -51,7 +51,7 @@ export const site = {
 
   // Portfolio companies and their real public sites.
   corecore: { name: 'corecore', devUrl: 'https://corecore.dev', appUrl: 'https://corecore.app', repoUrl: `${githubOrgUrl}/corecore` },
-  idpass: { name: 'idp pass', url: 'https://idpass.dev', repoUrl: `${githubOrgUrl}/idpass` },
+  idpass: { name: 'idpass', url: 'https://idpass.dev', repoUrl: `${githubOrgUrl}/idpass` },
 
   githubOrg,
   githubOrgUrl,

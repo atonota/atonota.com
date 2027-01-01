@@ -7,7 +7,7 @@ Bu belge site sahibi için yazıldı. Belge, sitedeki metinleri nasıl değişti
 Her sayfa ve her kayıt tek bir dosyadır. Dosyalar `src/content` klasöründedir.
 
 - `pages` klasöründe sabit sayfalar durur. Ana sayfa, hakkımızda, iletişim ve yasal sayfalar buradadır.
-- `portfolio` klasöründe şirketin ürünleri durur. Bugün iki ürün var: corecore ve idp pass.
+- `portfolio` klasöründe şirketin ürünleri durur. Bugün iki ürün var: corecore ve idpass.
 - `news` klasöründe haberler ve basın bültenleri durur.
 - `reports` klasöründe raporlar ve sunumlar durur.
 - `jobs` klasöründe iş ilanları durur.

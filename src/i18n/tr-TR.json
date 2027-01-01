@@ -301,7 +301,9 @@
     "text": "Almanca ana sayfaya yönlendiriliyorsunuz.",
     "link": "Almanca ana sayfaya gidin",
     "movedText": "Bu iş ilanının adresi değişti.",
-    "movedLink": "İş ilanına gidin"
+    "movedLink": "İş ilanına gidin",
+    "pageText": "Bu sayfanın adresi değişti.",
+    "pageLink": "Yeni adrese gidin"
   },
   "toc": {
     "title": "Bu sayfada"

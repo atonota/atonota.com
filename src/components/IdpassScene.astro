@@ -1,0 +1,37 @@
+---
+// One moment of the worked example: what happens, and what idpass records at that point.
+import { translator } from '../i18n/pick.mjs';
+import Icon from './Icon.astro';
+
+interface Props { ctx: any; step: { does: string; screen: { title: string; rows: string[][] } } }
+const { ctx, step } = Astro.props;
+const t = translator(ctx.locale);
+const ICONS: Record<string, string> = { ok: 'check', wait: 'info', stop: 'close' };
+---
+<div class="scene">
+  <p>{step.does}</p>
+  <dl class="screen">
+    <div class="title"><dt class="sr-only">{t('Ekran', 'Screen', 'Anzeige')}</dt><dd>{step.screen.title}</dd></div>
+    {step.screen.rows.map(([label, value, state]) => (
+      <div class="row"><dt>{label}</dt><dd data-state={state}>{ICONS[state] && <Icon name={ICONS[state]} size={16} />}{value}</dd></div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .scene { display: grid; gap: var(--sp-4); align-items: start; min-inline-size: 0; }
+  p { max-inline-size: var(--measure); font-size: var(--fs-text); }
+  .screen { margin: 0; overflow: hidden; border-radius: var(--r-md); background: var(--c-surface); }
+  dd { margin: 0; }
+  .title { padding: var(--sp-3) var(--sp-4); background: var(--c-surface-3); font-weight: var(--fw-strong); }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1) var(--sp-4); padding: var(--sp-3) var(--sp-4); }
+  .row + .row { border-block-start: var(--line-w) solid var(--c-line); }
+  .row dt { color: var(--c-ink-2); }
+  .row dd { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); }
+  .row dd :global(svg) { flex: none; }
+  [data-state='ok'] { color: var(--c-primary-ink); }
+  [data-state='stop'] { color: var(--c-error); }
+  @media (min-width: 48rem) {
+    .scene { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); }
+  }
+</style>
