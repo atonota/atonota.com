@@ -66,10 +66,10 @@ export const site = {
   asOf: '2026-12-28',
 };
 
-/** The registered address as the owner gave it (26 December 2026). `country` is the ISO 3166-1 code. */
+/** The registered address as the owner gave it (26 December 2026), without the name of the office provider (owner, 2 January 2027). `country` is the ISO 3166-1 code. */
 const POSTAL_ADDRESS = {
   street:
-    'Woop Point Hazır Ofis Hizmetleri A.Ş. Deposite Şubesi, İkitelli OSB Mah., Giyim Sanatkarları 1A Blok Sk., Giyim Sanatkarları Tic. Merkezi 1A Blok No:1 A-Blok 1B023',
+    'Deposite Şubesi, İkitelli OSB Mah., Giyim Sanatkarları 1A Blok Sk., Giyim Sanatkarları Tic. Merkezi 1A Blok No:1 A-Blok 1B023',
   postal_code: '34490',
   locality: 'Başakşehir',
   region: 'İstanbul',
