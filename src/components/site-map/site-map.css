@@ -1,0 +1,544 @@
+/* The visitor's site map. Widths depend on the room in the page column, so large text falls back to the
+   narrow layout by itself. */
+.site-map {
+  --map-picker: 20rem;
+  --map-info: 21rem;
+  --map-segment: 8.25rem;
+  --map-gap: var(--sp-6);
+  --map-number: 2.25rem;
+}
+
+html:not(.js) .js-only {
+  display: none;
+}
+
+.site-map > .wrap > h2 {
+  font-size: var(--fs-quote);
+}
+
+.site-map > .wrap > h2 + .section-note,
+.site-map > .wrap > h2 + :not(.section-note) {
+  margin-block-start: var(--sp-3);
+}
+
+.section-note,
+.site-map .count {
+  color: var(--c-ink-2);
+}
+
+.site-map .count {
+  font-size: var(--fs-small);
+}
+
+/* ---------- One frame, sliding surface ---------- */
+
+.seg-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.seg-field legend {
+  margin-block-end: var(--sp-2);
+  padding: 0;
+  font-weight: var(--fw-medium);
+}
+
+.seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--map-segment)), 1fr));
+  padding: var(--sp-1);
+  border: var(--line-w) solid var(--c-field-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+
+.seg .thumb {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-radius: var(--r-sm);
+  background: var(--c-inverse);
+}
+
+.seg[data-placed] .thumb {
+  transition:
+    transform var(--dur) var(--ease),
+    width var(--dur) var(--ease),
+    height var(--dur) var(--ease);
+}
+
+.seg .chip-option {
+  min-width: 0;
+  padding: var(--sp-2);
+  border-radius: var(--r-sm);
+}
+
+.seg .chip-option:not(:has(input:checked)) {
+  background: transparent;
+}
+
+.seg .chip-option:not(:has(input:checked)):hover {
+  background: var(--c-surface-2);
+}
+
+/* Until the script has placed the sliding surface, the chosen option carries its own. */
+.seg .chip-option:has(input:checked):hover {
+  background: var(--c-inverse);
+}
+
+.seg[data-placed] .chip-option:has(input:checked) {
+  background: transparent;
+  transition: none;
+}
+
+.column .chip-option {
+  justify-content: start;
+  text-align: start;
+  padding-inline: var(--sp-3);
+}
+
+/* System colours remove the sliding surface: the chosen option carries the system selection colour. */
+@media (forced-colors: active) {
+  .seg[data-seg] .chip-option:has(input:checked) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :is(html[data-kbd], html:not(.js)) .seg .chip-option:has(input:focus-visible) {
+    outline: var(--focus-outline) solid CanvasText;
+  }
+}
+
+/* ---------- Paths ---------- */
+
+.site-map > .wrap {
+  container: site-map / inline-size;
+}
+
+.paths-layout {
+  display: grid;
+  gap: var(--sp-5) var(--map-gap);
+  margin-block-start: var(--sp-5);
+}
+
+.path-panels {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-7);
+}
+
+/* Until the script has read the address, only the first path shows, so nothing jumps. */
+html.js .path-panels:not([data-ready]) .path-panel ~ .path-panel {
+  display: none;
+}
+
+.path-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-4);
+  margin-block-end: var(--sp-4);
+}
+
+.path-head h3 {
+  font-size: var(--fs-h3);
+}
+
+.path-steps {
+  list-style: none;
+  display: grid;
+}
+
+.path-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--map-number) minmax(0, 1fr);
+  gap: 0 var(--sp-4);
+  padding-block-end: var(--sp-5);
+}
+
+/* The line that leads from one number to the next. */
+.path-steps > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--map-number) 0;
+  inset-inline-start: calc(var(--map-number) / 2);
+  width: var(--line-w);
+  background: var(--c-line-strong);
+}
+
+.path-number {
+  display: grid;
+  place-items: center;
+  width: var(--map-number);
+  height: var(--map-number);
+  border-radius: var(--r-pill);
+  background: var(--c-primary-soft);
+  color: var(--c-ink);
+  font-weight: var(--fw-strong);
+}
+
+.path-task {
+  padding-block-start: var(--sp-1);
+  font-weight: var(--fw-medium);
+}
+
+.path-summary {
+  grid-column: 2;
+  max-width: var(--measure);
+  color: var(--c-ink-2);
+}
+
+@container site-map (min-width: 52rem) {
+  .paths-layout {
+    grid-template-columns: var(--map-picker) minmax(0, 1fr);
+  }
+
+  html:not(.js) .paths-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .column .seg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container site-map (min-width: 62rem) {
+  .path-steps > li {
+    grid-template-columns: var(--map-number) minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .path-summary {
+    grid-column: 3;
+    padding-block-start: var(--sp-1);
+  }
+}
+
+/* ---------- Search, filters and the line above the list ---------- */
+
+.tools {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.search-field input {
+  max-width: var(--measure);
+}
+
+.search-field input::-webkit-search-cancel-button {
+  appearance: none;
+  /* The mark is small, the area that takes the press is not. */
+  width: var(--hit);
+  height: 1.5rem;
+  margin-inline-end: calc(-1 * var(--sp-3));
+  background:
+    linear-gradient(45deg, transparent 45%, currentcolor 45% 55%, transparent 55%) center / 1rem 1rem no-repeat,
+    linear-gradient(-45deg, transparent 45%, currentcolor 45% 55%, transparent 55%) center / 1rem 1rem no-repeat;
+  cursor: pointer;
+}
+
+.filter-toggle {
+  justify-self: start;
+}
+
+.filter-toggle[data-active] {
+  border-color: var(--c-primary-ink);
+  background: var(--c-primary-soft);
+}
+
+.filter-toggle[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.filters {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.filter-toggle[aria-expanded="false"] + .filters {
+  display: none;
+}
+
+@container site-map (min-width: 44rem) {
+  .site-map .tools .filter-toggle {
+    display: none;
+  }
+
+  .filter-toggle[aria-expanded="false"] + .filters {
+    display: grid;
+  }
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-5);
+  margin-block: var(--sp-5) var(--sp-4);
+}
+
+.bar-status {
+  font-weight: var(--fw-medium);
+}
+
+.bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+html:not(.js) .bar-actions {
+  display: none;
+}
+
+/* ---------- Map ---------- */
+
+.area {
+  position: relative;
+}
+
+.part {
+  border-block-start: var(--line-w) solid var(--c-line-strong);
+  padding-block-end: var(--sp-4);
+}
+
+.part:not([open]) {
+  padding-block-end: 0;
+}
+
+/* Closed content takes no place, so it is never measured or reached. */
+:is(.part, .group):not([open]) > :not(summary) {
+  display: none;
+}
+
+.part-head,
+.group-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--hit);
+  list-style: none;
+  cursor: pointer;
+}
+
+:is(.part-head, .group-head)::-webkit-details-marker {
+  display: none;
+}
+
+:is(.part-head, .group-head):hover :is(h3, h4) {
+  color: var(--c-primary-ink);
+}
+
+.part-head {
+  padding-block: var(--sp-3);
+}
+
+.part-head h3 {
+  font-size: var(--fs-h3);
+}
+
+.part-text {
+  margin-block-end: var(--sp-3);
+  color: var(--c-ink-2);
+}
+
+.group {
+  border-block-start: var(--line-w) solid var(--c-line);
+}
+
+.group-head {
+  padding-block: var(--sp-2);
+}
+
+.group-head h4 {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+}
+
+.rows {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0 var(--sp-6);
+  padding-block-end: var(--sp-3);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  border-radius: var(--r-sm);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  min-width: var(--hit);
+  color: var(--c-ink);
+  text-decoration: none;
+}
+
+.map-link:hover {
+  color: var(--c-primary-ink);
+  text-decoration: underline;
+}
+
+.row-more {
+  min-height: var(--hit);
+  min-width: var(--hit);
+  padding-inline: var(--sp-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-primary-ink);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.row-more:hover {
+  background: var(--c-surface-2);
+}
+
+/* The surface reaches out to the side, so the name keeps its place. */
+[data-current] > .row {
+  margin-inline-start: calc(-1 * var(--sp-3));
+  max-width: none;
+  background: var(--c-surface-3);
+}
+
+[data-current] > .row .row-more:hover {
+  background: transparent;
+}
+
+[data-current] > .row .map-link {
+  padding-inline-start: var(--sp-3);
+}
+
+html.js .rows > li:not([data-current]) > .info {
+  display: none;
+}
+
+.info {
+  padding-block-end: var(--sp-3);
+  color: var(--c-ink-2);
+}
+
+html.js .info {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+  margin-block: var(--sp-2) var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+
+.info-title {
+  color: var(--c-ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+}
+
+.info-label {
+  margin-block-start: var(--sp-2);
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+}
+
+.info-related {
+  list-style: none;
+  display: grid;
+}
+
+.info-related .map-link {
+  color: var(--c-primary-ink);
+}
+
+@container site-map (min-width: 62rem) {
+  html.js [data-tree],
+  html.js .empty {
+    margin-inline-end: calc(var(--map-info) + var(--map-gap));
+  }
+
+  html.js .info {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: var(--info-top, 0);
+    width: var(--map-info);
+    margin: 0;
+    padding: var(--sp-5);
+  }
+}
+
+/* ---------- Results ---------- */
+
+.results {
+  list-style: none;
+  display: grid;
+}
+
+.results > li {
+  display: grid;
+  gap: var(--sp-1) var(--map-gap);
+  padding: var(--sp-3);
+  border-block-start: var(--line-w) solid var(--c-line);
+}
+
+/* The focused result is also the chosen one, whichever key or pointer brought the visitor there. */
+.results > li:focus-within {
+  background: var(--c-surface-3);
+}
+
+.results .map-link {
+  font-weight: var(--fw-medium);
+}
+
+.result-place,
+.result-summary {
+  color: var(--c-ink-2);
+}
+
+.result-place {
+  font-size: var(--fs-small);
+}
+
+.result-place span + span::before {
+  content: "/";
+  margin-inline: var(--sp-2);
+  color: var(--c-line-strong);
+}
+
+@container site-map (min-width: 44rem) {
+  .results > li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+
+  .result-summary {
+    padding-block-start: var(--sp-2);
+  }
+}
+
+.empty {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.empty ul {
+  list-style: none;
+}
+
+.empty-title {
+  font-weight: var(--fw-medium);
+}
+
+.empty .map-link {
+  color: var(--c-primary-ink);
+}

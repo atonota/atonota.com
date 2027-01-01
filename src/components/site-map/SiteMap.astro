@@ -1,0 +1,130 @@
+---
+// The visitor's site map: what you want to do (ordered steps), then every page with search, filters and
+// summaries. All links stand in the HTML; client.ts only adds choosing, searching and filtering.
+import './site-map.css';
+import { translator } from '../../i18n/pick.mjs';
+import { KINDS, PATHS, ROLES } from '../../data/site-paths.mjs';
+import { buildMap, pagesOf } from './map.mjs';
+import Icon from '../Icon.astro';
+import Rows from './Rows.astro';
+import Segment from './Segment.astro';
+
+interface Props { ctx: any; record: any }
+const { ctx, record } = Astro.props;
+const { locale } = ctx;
+const t = translator(locale);
+const texts = ctx.tr(record).texts;
+const map = buildMap(ctx.routes, locale);
+const pages = pagesOf(map);
+const byKey = new Map(pages.map((p: any) => [p.key, p]));
+const name = (x: any) => x[locale];
+const steps = (n: number) => t(`${n} adım`, `${n} steps`, `${n} Schritte`);
+// Message patterns for the script; "{count}" is filled in there.
+const pattern = (key: string, n: number) => ctx.tp(key, n).replace(String(n), '{count}');
+const all = { id: '', label: t('Tümü', 'All', 'Alle') };
+const summary = t('Özet', 'Summary', 'Kurzinfo');
+---
+<section class="section section-tight site-map" aria-labelledby="paths-title" data-site-map>
+  <div class="wrap">
+    <h2 id="paths-title">{t('Yapmak istediğiniz işi seçin', 'Choose what you want to do', 'Wählen Sie Ihr Anliegen')}</h2>
+    <p class="section-note">{t('Size sırayla hangi sayfaları açacağınızı gösterelim.', 'We will show you which pages to open, in order.', 'Wir zeigen Ihnen, welche Seiten Sie der Reihe nach öffnen.')}</p>
+    <div class="paths-layout">
+      <div class="js-only"><Segment name="task" legend={t('Yapmak istediğiniz iş', 'What you want to do', 'Ihr Anliegen')} options={PATHS.map((p: any) => ({ id: p.id, label: name(p) }))} column /></div>
+      <div class="path-panels">
+        <p class="sr-only" role="status" data-path-status></p>
+        {PATHS.map((path: any) => (
+          <article class="path-panel" data-path={path.id} aria-labelledby={`path-${path.id}`}>
+            <div class="path-head">
+              <h3 id={`path-${path.id}`}>{name(path)}</h3>
+              <p class="count">{steps(path.steps.length)}</p>
+            </div>
+            <ol class="path-steps" role="list">
+              {path.steps.map((s: any, i: number) => {
+                const page: any = byKey.get(s.to);
+                return (
+                  <li>
+                    <span class="path-number" aria-hidden="true">{i + 1}</span>
+                    <div class="path-do">
+                      <p class="path-task">{name(s)}</p>
+                      <a class="more" href={page.href}>{page.title}<Icon name="arrow" /></a>
+                    </div>
+                    <p class="path-summary">{page.summary}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="section section-tight site-map"
+  aria-labelledby="all-pages"
+  data-site-map="pages"
+  data-total={pattern('sitemap.total', pages.length)}
+  data-one={pattern('sitemap.count', 1)}
+  data-other={pattern('sitemap.count', 2)}
+  data-related-title={t('İlgili sayfalar', 'Related pages', 'Verwandte Seiten')}
+  data-open-page={t('Sayfayı aç', 'Open page', 'Seite öffnen')}
+>
+  <div class="wrap">
+    <h2 id="all-pages" tabindex="-1">{t('Bütün sayfalar', 'All pages', 'Alle Seiten')}</h2>
+    <form class="tools js-only" role="search" data-search>
+      <div class="field search-field">
+        <label for="site-query">{t('Sayfa arayın', 'Search for a page', 'Seite suchen')}</label>
+        {/* The masks keep the typed text out of the measurement services, also after consent. */}
+        <input class="ym-disable-keys" data-clarity-mask="true" type="search" id="site-query" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder=" " aria-describedby="site-query-hint" />
+        <p class="hint" id="site-query-hint">{t('Başlık, konu veya kısaltma yazın. Örneğin CRM yazabilirsiniz.', 'Type a title, a topic or an abbreviation, for example CRM.', 'Geben Sie einen Titel, ein Thema oder eine Abkürzung ein, zum Beispiel CRM.')}</p>
+      </div>
+      <button class="btn btn-secondary filter-toggle" type="button" aria-expanded="false" aria-controls="site-filters" data-filter-toggle>{t('Süzgeçler', 'Filters', 'Filter')}<Icon name="chevron" class="chevron" /></button>
+      <div class="filters" id="site-filters">
+        <Segment name="type" legend={t('Sayfa türü', 'Page type', 'Seitentyp')} options={[all, ...KINDS.map((k: any) => ({ id: k.id, label: name(k) }))]} />
+        <Segment name="role" legend={t('Kimin için', 'Who it is for', 'Für wen')} options={[all, ...ROLES.map((r: any) => ({ id: r.id, label: name(r) }))]} />
+      </div>
+    </form>
+    <div class="bar">
+      <p class="bar-status" role="status" data-status>{ctx.tp('sitemap.total', pages.length)}</p>
+      <div class="bar-actions js-only">
+        <button class="btn btn-secondary" type="button" data-clear hidden>{t('Süzgeçleri temizle', 'Clear filters', 'Filter zurücksetzen')}</button>
+        <button class="btn btn-secondary" type="button" data-open-all>{t('Hepsini aç', 'Open all', 'Alle öffnen')}</button>
+        <button class="btn btn-secondary" type="button" data-close-all>{t('Hepsini kapat', 'Close all', 'Alle schließen')}</button>
+      </div>
+    </div>
+    <div class="area" data-area>
+      <div data-tree>
+        {map.map((part: any) => (
+          <details class="part" open>
+            <summary class="part-head"><h3>{part.title ?? texts[`group-${part.id}`]?.title ?? part.id}</h3><span class="count" data-total-count={part.count}>{ctx.tp('sitemap.count', part.count)}</span><Icon name="chevron" class="chevron" /></summary>
+            {texts[`group-${part.id}`]?.text && <p class="part-text">{texts[`group-${part.id}`].text}</p>}
+            {part.pages.length > 0 && <Rows pages={part.pages} label={summary} />}
+            {part.groups.map((g: any) => (
+              <details class="group">
+                <summary class="group-head"><h4>{g.title}</h4><span class="count" data-total-count={g.pages.length}>{ctx.tp('sitemap.count', g.pages.length)}</span><Icon name="chevron" class="chevron" /></summary>
+                <Rows pages={g.pages} label={summary} />
+              </details>
+            ))}
+          </details>
+        ))}
+      </div>
+      <ol class="results" role="list" data-results hidden></ol>
+      <div class="empty" data-empty hidden>
+        <p data-none="search">{t('Aramanıza uyan sayfa bulunamadı.', 'No page matches your search.', 'Zu Ihrer Suche gibt es keine Seite.')}</p>
+        <p data-none="filter" hidden>{t('Seçiminize uyan sayfa bulunamadı.', 'No page matches your choice.', 'Zu Ihrer Auswahl gibt es keine Seite.')}</p>
+        <div data-suggestions hidden>
+          <p class="empty-title">{t('Yakın sayfalar', 'Close matches', 'Ähnliche Seiten')}</p>
+          <ul role="list"></ul>
+        </div>
+        <div class="bar-actions">
+          <button class="btn btn-secondary" type="button" data-clear hidden>{t('Süzgeçleri temizle', 'Clear filters', 'Filter zurücksetzen')}</button>
+          <a class="btn btn-secondary" href={ctx.page('contact')}>{t('Bize yazın', 'Write to us', 'Schreiben Sie uns')}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import './client';
+</script>

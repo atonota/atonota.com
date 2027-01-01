@@ -5,60 +5,78 @@ translations:
   de-DE:
     status: published
     title: Sitemap
-    summary: Die Themenübersicht von {{holding}} führt zu Unternehmensinformationen, Forschung, Investitionen, Produktplänen, Branchenbeispielen und Leitfäden.
+    summary: "Wählen Sie Ihr Anliegen, suchen Sie nach einem Titel oder öffnen Sie ein Thema. Zu jeder Seite sehen Sie eine kurze Zusammenfassung."
     texts:
       group-holding:
         title: Unternehmen
         text: Unternehmensprofil, Gruppenstruktur, Unternehmensführung und Karriere.
-      group-portfolio:
-        title: Technologie
-        text: Produktstatus, Branchenbeispiele, Forschung und Sicherheit.
+      group-products:
+        title: Produkte
+        text: Produkte in Entwicklung und geplante Produkte, nach Arbeitsbereichen geordnet.
+      group-technology:
+        title: Technologie und Branchen
+        text: Branchenbeispiele, Forschung, Quellcode und Sicherheit.
       group-investors:
-        title: Investitionen und Gründungsteams
-        text: Investitionsschwerpunkte, Portfolio, Investorenprofil, Anfragen und Leitfäden für Gründungsteams.
+        title: Investitionen
+        text: Investitionsansatz, Investitionsbereiche, Portfolio und Informationen für Investoren.
+      group-founders:
+        title: Gründungsteams und Partner
+        text: Anfragen von Gründungsteams, Leitfäden und Zusammenarbeit.
       group-press:
         title: Publikationen und Kontakt
-        text: Markendateien, Neuigkeiten und Kontaktadressen.
+        text: Markendateien, Neuigkeiten, Analysen und Kontaktadressen.
       group-legal:
         title: Rechtliches
         text: Impressum, Datenschutz, Cookies, Nutzungsbedingungen und unsere Erklärung zur Barrierefreiheit.
   en-GB:
     status: published
     title: Sitemap
-    summary: Explore {{holding}} by subject, from the group and our research and investment approach to product plans, industry examples and guides for founders.
+    summary: "Choose what you want to do, search for a title or open a topic. Every page comes with a short summary."
     texts:
       group-holding:
         title: Company
         text: Company profile, group structure, governance and careers.
-      group-portfolio:
-        title: Technology
-        text: Product status, industry examples, research and security.
+      group-products:
+        title: Products
+        text: Products in development and planned products, arranged by area of work.
+      group-technology:
+        title: Technology and industries
+        text: Industry examples, research, source code and security.
       group-investors:
-        title: Investment and founders
-        text: Investment focus, portfolio, investor information, applications and founder guides.
+        title: Investment
+        text: Investment approach, investment areas, portfolio and investor information.
+      group-founders:
+        title: Founders and partners
+        text: Funding applications, founder guides and partnerships.
       group-press:
         title: Publications and contact
-        text: Brand assets, updates and contact details.
+        text: Brand assets, updates, perspectives and contact details.
       group-legal:
         title: Legal
         text: Legal notice, privacy, cookies, terms of use and our accessibility statement.
   tr-TR:
     status: published
     title: Site haritası
-    summary: "{{holding}} hakkında kurumsal bilgiler, araştırma ve yatırım yaklaşımımız, ürün planları, sektör örnekleri ve kurucu rehberleri konu başlıklarına göre sıralanır."
+    summary: "Yapmak istediğiniz işi seçin, bir başlık arayın veya konuları açın. Her sayfanın kısa bir özeti vardır."
     texts:
       group-holding:
         title: Kurumsal
         text: Şirket, grup yapısı, yönetim ve kariyer.
-      group-portfolio:
-        title: Teknoloji
-        text: Ürünlerin durumu, sektör örnekleri, araştırma ve güvenlik.
+      group-products:
+        title: Ürünler
+        text: Geliştirilen ürünler ve iş alanlarına göre ayrılmış ürün planları.
+      group-technology:
+        title: Teknoloji ve sektörler
+        text: Sektör örnekleri, araştırma, kaynak kod ve güvenlik.
       group-investors:
-        title: Yatırım ve kurucular
-        text: Yatırım alanları, portföy, yatırımcı profili, girişim başvurusu ve kurucu rehberleri.
+        title: Yatırım
+        text: Yatırım yaklaşımı, yatırım alanları, portföy ve yatırımcı bilgileri.
+      group-founders:
+        title: Kurucular ve iş ortakları
+        text: Girişim başvurusu, kurucu rehberleri ve iş birliği.
       group-press:
         title: Yayınlar ve iletişim
-        text: Marka dosyaları, gelişmeler ve iletişim adresleri.
+        text: Marka dosyaları, gelişmeler, incelemeler ve iletişim adresleri.
       group-legal:
         title: Yasal bilgiler
         text: Künye, gizlilik, çerezler, kullanım koşulları ve erişilebilirlik beyanımız.

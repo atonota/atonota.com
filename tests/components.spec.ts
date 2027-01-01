@@ -111,35 +111,24 @@ test.describe('filter chips without JavaScript', () => {
 });
 
 test.describe('sitemap page', () => {
-  test('groups have headings, descriptions and counts that match their links, in every language', async ({ page }) => {
+  test('parts have headings, descriptions and counts that match their links, in every language', async ({ page }) => {
     for (const locale of LOCALE_CODES) {
       await open(page, pathOf('pages', 'site_map', locale));
-      const groups = page.locator('main .sitemap-group');
-      // Groups without a published page disappear (the investor group holds only demo pages today).
-      expect(await groups.count(), locale).toBeGreaterThanOrEqual(4);
+      const parts = page.locator('[data-tree] .part');
+      expect(await parts.count(), locale).toBeGreaterThanOrEqual(5);
       let sum = 0;
-      for (const g of await groups.all()) {
-        await expect(g.locator('h2')).toHaveCount(1);
-        await expect(g.locator('.sitemap-text')).not.toBeEmpty();
-        const links = await g.locator('a.map-link').count();
-        const count = Number(((await g.locator('.sitemap-count').innerText()).match(/\d+/) ?? ['-1'])[0]);
-        expect(count, `${locale}: count of ${await g.locator('h2').innerText()}`).toBe(links);
+      for (const part of await parts.all()) {
+        await expect(part.locator('h3')).toHaveCount(1);
+        await expect(part.locator('.part-text')).not.toBeEmpty();
+        const links = await part.locator('[data-page]').count();
+        const count = Number(((await part.locator('.part-head .count').first().innerText()).match(/\d+/) ?? ['-1'])[0]);
+        expect(count, `${locale}: count of ${await part.locator('h3').innerText()}`).toBe(links);
         sum += links;
       }
-      const total = Number(((await page.locator('main .sitemap-total').innerText()).match(/\d+/) ?? ['-1'])[0]);
+      const total = Number(((await page.locator('[data-status]').innerText()).match(/\d+/) ?? ['-1'])[0]);
       expect(total, `${locale}: total`).toBe(sum);
     }
   });
-
-  for (const [width, many] of [[1366, true], [320, false]] as const) {
-    test(`the sitemap shows ${many ? 'several columns' : 'one column'} at ${width} px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await open(page, 'de/sitemap');
-      const columns = await page.locator('main .sitemap-grid > .sitemap-group').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().left))).size);
-      if (many) expect(columns).toBeGreaterThanOrEqual(2);
-      else expect(columns).toBe(1);
-    });
-  }
 });
 
 test.describe('tabs', () => {

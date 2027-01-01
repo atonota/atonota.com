@@ -1,0 +1,15 @@
+---
+// One frame with single-choice options. The surface behind the chosen option slides (client.ts moves it).
+interface Props { name: string; legend: string; options: { id: string; label: string }[]; column?: boolean }
+const { name, legend, options, column = false } = Astro.props;
+---
+<fieldset class:list={['seg-field', { column }]}>
+  {/* The column of paths stands under a heading that already says this. */}
+  <legend class:list={{ 'sr-only': column }}>{legend}</legend>
+  <div class="seg" data-seg>
+    <span class="thumb" aria-hidden="true"></span>
+    {options.map((o, i) => (
+      <label class="chip-option"><input type="radio" name={name} value={o.id} checked={i === 0} autocomplete="off" /><span>{o.label}</span></label>
+    ))}
+  </div>
+</fieldset>

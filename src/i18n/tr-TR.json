@@ -281,8 +281,8 @@
   },
   "sitemap": {
     "total": {
-      "one": "Türkçe {count} sayfa",
-      "other": "Türkçe {count} sayfa"
+      "one": "Türkçe sitede {count} sayfa var.",
+      "other": "Türkçe sitede {count} sayfa var."
     },
     "count": {
       "one": "{count} sayfa",
