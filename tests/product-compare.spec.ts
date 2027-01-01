@@ -214,3 +214,32 @@ test('the ready pairs and the way back to the products are one press away', asyn
   await page.locator('a[href="#compare-pairs"]').click();
   await expect(page.locator('[data-pair]').first()).toBeInViewport();
 });
+
+test('two products of one area still differ in the summary', async ({ page }) => {
+  await open(page, pair('erp', 'accounting'));
+  const sides = page.locator('[data-sides] > div');
+  const points = [await sides.nth(0).locator('li').allInnerTexts(), await sides.nth(1).locator('li').allInnerTexts()];
+  for (const list of points) expect(list.length).toBeGreaterThan(0);
+  expect(points[0]).not.toEqual(points[1]);
+});
+
+for (const moves of [true, false]) {
+  test(`a shared link ${moves ? 'leaves a reader alone who already scrolls' : 'opens at the comparison'}, slow page`, async ({ page }) => {
+    await open(page, status('tr-TR'));
+    let release = () => {};
+    const held = new Promise<void>((done) => { release = done; });
+    await page.route('**/slow.png', async (route) => { await held; await route.abort(); });
+    await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const img = new Image(); img.src = '/slow.png'; document.body.append(img); }));
+    await page.goto('/' + pair('crm', 'erp'), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator(table)).toBeVisible();
+    if (moves) {
+      await page.keyboard.press('Shift');
+      await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
+    }
+    release();
+    await page.waitForLoadState('load');
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    if (moves) expect(await page.evaluate(() => scrollY)).toBe(600);
+    else await expect(page.locator('#lab-comparison')).toBeInViewport();
+  });
+}

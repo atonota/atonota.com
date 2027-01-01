@@ -180,6 +180,8 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
         if(own.length) points.push(fill(copy.who,{x:list.format(own)}));
         const offers=(p.rows.who?names(p,'features'):[]).filter(name=>!offered.includes(name));
         if(offers.length) points.push(fill(copy.features,{x:list.format(offers)}));
+        // Without the full text the expected result is what tells two products apart.
+        if(!p.rows.who && p.rows.after) points.push(p.rows.after[0].filter(Boolean).join(': '));
         if(only('status')) points.push(p.rows.status[0][1]);
         if(p.rows.limits) points.push(p.rows.limits[0][1]);
         // A text that is not written yet is no difference, so the summary says so.
@@ -284,7 +286,7 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
     find('[data-jump]').addEventListener('click',event=>{event.preventDefault();go();});
     find('[data-copy-link]').addEventListener('click',async()=>{
       try{
-        await navigator.clipboard.writeText(location.href);
+        await navigator.clipboard.writeText(location.href.split('#')[0]);
         note.textContent=copy.copied;
       }catch{note.textContent=copy.failed;}
     });
@@ -305,7 +307,12 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
     if(a) languages();
     // A shared link opens at the comparison. Going back keeps the reader's own place.
     const visit=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined;
-    if(b && !location.hash && visit?.type==='navigate') window.addEventListener('load',()=>requestAnimationFrame(()=>heading.scrollIntoView({block:'start',behavior:'instant'})),{once:true});
+    if(b && !location.hash && visit?.type==='navigate'){
+      // A reader who already moves through the page while it loads is left alone.
+      let moved=false;
+      for(const type of ['wheel','touchstart','pointerdown','keydown']) window.addEventListener(type,()=>{moved=true;},{once:true,passive:true});
+      window.addEventListener('load',()=>requestAnimationFrame(()=>{if(!moved) heading.scrollIntoView({block:'start',behavior:'instant'});}),{once:true});
+    }
   });
 </script>
 <style>
@@ -365,7 +372,7 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
     .slot[data-filled] .slot-label {position:absolute;inline-size:1px;overflow:hidden;clip-path:inset(50%);}
     .slot[data-filled] .slot-name {grid-column:1 / span 2;}
   }
-  .slot-name {min-inline-size:0;color:var(--c-ink-2);line-height:var(--lh-chip);overflow-wrap:break-word;}
+  .slot-name {min-inline-size:0;padding-block:var(--sp-1);color:var(--c-ink-2);line-height:var(--lh-chip);overflow-wrap:break-word;}
   .slot[data-filled] .slot-name {font-weight:var(--fw-strong);color:var(--c-ink);}
   .slot button {
     grid-column:3;
