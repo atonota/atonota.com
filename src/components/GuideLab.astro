@@ -77,7 +77,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
           {[t('İlk hafta paylaşan ekipler','Teams sharing in week one','Teams mit Bericht in Woche eins'),
             t('Aynı gruptan ikinci hafta paylaşanlar','Teams from that group sharing in week two','Davon erneut aktiv in Woche zwei')].map((label,i)=>
             <label>{label}<input type="number" name={'count'+i} min="0" max="999999" step="1" required value={i?6:12} aria-describedby="rate"/></label>)}
-          <label class="choice"><input type="checkbox" name="lock"/>{t('İlk grubu sabitle','Lock the first group','Erste Gruppe fixieren')}</label>
+          <label class="choice"><input type="checkbox" name="lock"/>{t('İlk grubu sabitleyin','Lock the first group','Erste Gruppe fixieren')}</label>
         </>}
         {checklist && <fieldset>
           <legend>{t('Güncel başlıkları işaretleyin','Mark up-to-date sections','Aktuelle Abschnitte markieren')}</legend>
@@ -108,7 +108,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
         </>}
         {pilot && <dl>
           <div><dt>1. {t('Başlangıç','Baseline','Start')}</dt><dd>{t('Depoda tek ürünlü sipariş başına 12 dakika','Warehouse: 12 minutes per single-item order','Lager: 12 Minuten pro Einzelartikelauftrag')}</dd></div>
-          <div><dt>2. {t('Ölçüm','Measure','Messung')}</dt><dd>{t('Yeni listeyle hedef','Target with new list','Ziel mit neuer Liste')} <strong class="target" data-selection="0"></strong> min</dd></div>
+          <div><dt>2. {t('Ölçüm','Measure','Messung')}</dt><dd>{t('Yeni listeyle hedef','Target with new list','Ziel mit neuer Liste')} <strong class="target" data-selection="0"></strong> {t('dakika','min','Min.')}</dd></div>
           <div><dt>3. {t('Karar haftası','Decision week','Entscheidungswoche')} <span data-selection="1"></span></dt>
             <dd class="alternatives">{stop.map((rule,i)=><span data-when={'..'+i}>{review} {rule}</span>)}</dd></div>
         </dl>}
@@ -134,8 +134,8 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
           </div>)}</div>}
       </div>
       <div class="actions">
-        {faq && <button type="button" class="btn btn-primary" data-copy>{t('Yanıt adresini kopyala','Copy answer link','Antwortlink kopieren')}</button>}
-        <button type="reset" data-reset class="btn btn-secondary">{t('Sıfırla','Reset','Zurücksetzen')}</button>
+        {faq && <button type="button" class="btn btn-primary" data-copy>{t('Yanıt adresini kopyalayın','Copy answer link','Antwortlink kopieren')}</button>}
+        <button type="reset" data-reset class="btn btn-secondary">{t('Sıfırlayın','Reset','Zurücksetzen')}</button>
         {faq && <p role="status" data-copied={t('Adres kopyalandı.','Link copied.','Link kopiert.')} data-error={t('Adresi elle kopyalayın','Copy the link manually','Link manuell kopieren')}></p>}
       </div>
     </form>
