@@ -109,9 +109,9 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
         },
         {
           label:t('Araştırma ve mühendislik','Research and engineering','Forschung und Technik'),
-          body:t('Çok şirketli veri izolasyonu, açık kimlik standartları ve 15 teknoloji alanındaki ekonomik darboğazlar Ar-Ge gündemimizi oluşturur.','Multi-company data isolation, open identity standards and bottlenecks across 15 technology fields shape our R&D agenda.','Mandantengetrennte Datenhaltung, offene Identitätsstandards und Engpässe in 15 Technologiefeldern prägen unsere Forschung.'),
+          body:t('Veri ayrımı, açık kimlik standartları ve 15 teknoloji alanındaki ekonomik darboğazlar Ar-Ge gündemimizi oluşturur.','Data separation, open identity standards and bottlenecks across 15 technology fields shape our R&D agenda.','Datentrennung, offene Identitätsstandards und Engpässe in 15 Technologiefeldern prägen unsere Forschung.'),
           columns:[
-            [t('Teknik odak','Technical focus','Technischer Fokus'),t('Şirket başına ayrı veritabanı tasarımı ve bağlama duyarlı yetki denetimi.','Database-per-company architecture and context-bound permission checks.','Datenbanktrennung je Unternehmen und kontextgebundene Berechtigungsprüfung.')],
+            [t('Teknik odak','Technical focus','Technischer Fokus'),t('Şirketlerin kayıtlarını ayırmak ve kişinin yetkisini her işlemde kontrol etmek.','Keeping company records apart and checking permissions for every action.','Firmendaten trennen und Rechte bei jedem Vorgang prüfen.')],
             [t('Açık kaynaklar','Open sources','Offene Quellen'),t('Mimari belgeleri, açık depoları ve güvenli bildirim kanalını inceleyin.','Review architectural documentation, public repositories and private reporting.','Prüfen Sie Architekturdokumente, öffentliche Repositories und den Sicherheitsmeldeweg.')]
           ],
           links:pages('research','open_source','investment_focus')
@@ -136,16 +136,16 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
           label:t('2. Şirket ve veri sınırı','2. Tenant boundary','2. Mandantengrenze'),
           body:t('corecore seçilen şirketi belirler ve kişinin o şirkete üye olup olmadığını kontrol eder.','corecore identifies the selected company and checks whether the person is a member.','corecore bestimmt das gewählte Unternehmen und prüft, ob die Person dort Mitglied ist.'),
           columns:[
-            [t('İzolasyon birimi','Isolation unit','Isolationseinheit'),t('Kendi kurulumu olan şirketin sitesi ve veritabanı ayrı olacak. Birkaç şirket aynı kurulumu paylaşırsa verileri tam ayrılmaz.','A company with its own installation will have a separate site and database. If several companies share one installation, their data is not fully separate.','Mit eigener Installation soll ein Unternehmen eine eigene Website und Datenbank haben. Teilen sich mehrere Unternehmen eine Installation, sind ihre Daten nicht vollständig getrennt.')],
-            [t('Operasyonel sonuç','Operational effect','Betriebliche Wirkung'),t('Kendi kurulumu olan şirketin yedeğinde başka şirketin kaydı olmaz.','With its own installation, a company’s backup holds no records of another company.','Mit eigener Installation enthält die Datensicherung keine Daten anderer Unternehmen.')]
+            [t('Hedef','Aim','Ziel'),t('Şirketlerin kayıtlarını birbirinden ayırmak.','Keeping the records of companies apart.','Die Daten der Unternehmen voneinander trennen.')],
+            [t('Beklenen yarar','Expected benefit','Erwarteter Nutzen'),t('Bir şirketin yedeği tek başına alınabilecek.','One company can then be backed up on its own.','Ein Unternehmen lässt sich dann einzeln sichern.')]
           ],
           links:[core,page('product_status')]
         },
         {
           label:t('3. İşlem yetkisi','3. Action permission','3. Vorgangsberechtigung'),
-          body:t('Uygulama, kullanıcının o şirkette ilgili adımı başlatma veya onaylama iznini işlem anında ayrıca denetler.','The application checks separately whether the user holds permission for that specific action in that company.','Die Anwendung prüft gesondert, ob die Person genau diesen Schritt im gewählten Unternehmen ausführen darf.'),
+          body:t('corecore, kişinin o şirkette bu işi yapma iznini her işlemde ayrıca kontrol eder.','corecore checks separately whether the person may take that step in that company.','corecore prüft gesondert, ob die Person genau diesen Schritt im gewählten Unternehmen ausführen darf.'),
           columns:[
-            [t('Bağlam ayrımı','Context separation','Kontexttrennung'),t('Bir şirketteki yönetici yetkisi, aynı kullanıcının ikinci şirketindeki rolüne taşınmaz.','Administrative rights in one company never carry over to a second company.','Verwaltungsrechte aus einem Unternehmen gelten nicht in einem zweiten Unternehmen.')],
+            [t('Bağlam ayrımı','Context separation','Kontexttrennung'),t('Bir şirketteki yönetici yetkisi, aynı kullanıcının ikinci şirketindeki rolüne taşınmaz.','Administrative rights in one company are not meant to apply in a second company.','Verwaltungsrechte aus einem Unternehmen gelten nicht in einem zweiten Unternehmen.')],
             [t('Açık inceleme','Open inspection','Offene Prüfung'),t('Tasarım ilkelerini ve kaynak kodlarını açık kaynak sayfasından inceleyin.','Inspect design contracts and source repositories on the open-source page.','Prüfen Sie Entwurfsprinzipien und Quelltexte auf der Open-Source-Seite.')]
           ],
           links:pages('open_source','trust')

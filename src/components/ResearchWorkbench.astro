@@ -45,14 +45,14 @@ const content: Record<
       {
         code: '01',
         badge: 'Veri ve sistem mimarisi',
-        title: 'Şirket Başına Ayrı Veritabanı İzolasyonu',
+        title: 'Şirketlerin kayıtlarını ayırmak',
         focus: `${site.corecore.name} çok şirketli platform mimarisi`,
-        lead: 'Ortak tabloda tutulan çok şirketli sistemlerde yedekleme, taşıma ve erişim hatası risklerini azaltmak üzere şirket başına ayrı site ve veritabanı mimarisi araştırılır.',
-        questionLabel: 'Araştırma sorusu ve teknik problem',
+        lead: 'Bir şirketin yedeğini ve kayıtlarını, öbür şirketlere dokunmadan yönetmenin yolunu arıyoruz.',
+        questionLabel: 'Araştırma sorumuz',
         question: 'Aynı uygulama yazılımını kullanan yüzlerce şirketin verisi, yedekleme ve geri yükleme sırasında başka bir şirketin kayıtlarına hiç dokunmadan nasıl ayrılabilir?',
-        methodLabel: 'Mimari yaklaşım ve doğrulama ölçütü',
-        method: 'Her şirket için ayrı çalışma alanı ve ayrı veritabanı tanımlanır. Yedek alma, şema güncelleme ve erişim denetimi tek şirket sınırında sınanır.',
-        boundaryLabel: 'Geliştirme durumu ve kapsam sınırı',
+        methodLabel: 'Nasıl çalışıyoruz ve neyi deniyoruz?',
+        method: 'Yedek almayı, güncellemeyi ve erişim denetimini her şirket için ayrı ayrı deneriz. Bu denemeler bugün örnek sunucuda çalışıyor.',
+        boundaryLabel: 'Bugünkü durum ve sınırlar',
         boundary: `${site.corecore.name} mimarisi geliştirme aşamasındadır. Tasarım belgelerinin açık olması canlı ticari hizmetin başladığı anlamına gelmez.`,
         links: [
           { label: `${site.corecore.name} profilini açın`, href: ctx.record('portfolio', 'corecore') },
@@ -65,11 +65,11 @@ const content: Record<
         title: 'Açık Standartlı Kimlik ve Bağlam Ayrımı',
         focus: `${site.idpass.name} kimlik doğrulama katmanı`,
         lead: 'Kullanıcının kim olduğunu doğrulayan oturum katmanı ile bir şirkette hangi işlemi yapabileceğini belirleyen yetki katmanı birbirinden ayrılır.',
-        questionLabel: 'Araştırma sorusu ve teknik problem',
+        questionLabel: 'Araştırma sorumuz',
         question: 'Birden fazla şirkette görev alan aynı kullanıcı tek hesapla çalışırken, bir şirketteki yönetici yetkisinin diğer şirkete sızması nasıl engellenir?',
-        methodLabel: 'Mimari yaklaşım ve doğrulama ölçütü',
-        method: `${site.idpass.name} yalnızca kimliği açık kimlik doğrulama protokolü OpenID Connect ile doğrular. Hedef uygulama her şirket değişiminde üyelik ve işlem iznini bağımsız kontrol eder.`,
-        boundaryLabel: 'Geliştirme durumu ve kapsam sınırı',
+        methodLabel: 'Nasıl çalışıyoruz ve neyi deniyoruz?',
+        method: `${site.idpass.name} yalnız kişinin kim olduğunu doğrular. Bunun için OpenID Connect adlı açık yöntemi kullanır. ${site.corecore.name} her şirket değişiminde üyeliği ve işlem iznini yeniden kontrol eder.`,
+        boundaryLabel: 'Bugünkü durum ve sınırlar',
         boundary: `${site.idpass.name} geliştirme aşamasındadır ve canlı üretim kullanımına henüz açılmamıştır. Güvenlik bildirimleri özel kanaldan kabul edilir.`,
         links: [
           { label: `${site.idpass.name} profilini açın`, href: ctx.record('portfolio', 'idp-pass') },
@@ -82,11 +82,11 @@ const content: Record<
         title: 'Donanım, Enerji ve Yazılım Bağımlılıkları',
         focus: '5 eksende 15 teknoloji alanında darboğaz incelemesi',
         lead: 'Yarı iletken üretimi, veri merkezi elektriği, bulut altyapısı, endüstriyel otomasyon ve biyoteknoloji alanlarındaki fiziksel ve ekonomik kısıtlar birlikte modellenir.',
-        questionLabel: 'Araştırma sorusu ve teknik problem',
+        questionLabel: 'Araştırma sorumuz',
         question: 'Bir teknolojideki hız veya maliyet iyileştirmesi, elektrik şebekesi, tedarik süresi ya da geçiş maliyeti hesaba katıldığında müşterinin kararını gerçekten değiştirir mi?',
-        methodLabel: 'Mimari yaklaşım ve doğrulama ölçütü',
+        methodLabel: 'Nasıl çalışıyoruz ve neyi deniyoruz?',
         method: 'Mevcut işleyiş ile yeni çözüm aynı zaman dilimi, aynı kurulum kapsamı ve toplam geçiş maliyeti üzerinden birincil kaynaklarla karşılaştırılır.',
-        boundaryLabel: 'Geliştirme durumu ve kapsam sınırı',
+        boundaryLabel: 'Bugünkü durum ve sınırlar',
         boundary: '15 teknoloji alanında yayımlanan incelemeler araştırma kapsamını gösterir ve tamamlanmış yatırım işlemi kanıtı sayılmaz.',
         links: [
           { label: '15 teknoloji alanını inceleyin', href: ctx.page('investment_focus') },
@@ -99,11 +99,11 @@ const content: Record<
         title: 'Sınanabilir Kanıt, Erişilebilirlik ve Açık Kaynak',
         focus: 'Tekrarlanabilir ölçüm ve kapsayıcı arayüz mühendisliği',
         lead: 'Arayüz kararları, doküman kalitesi ve açık kaynak çıktıları klavye erişimi, bilişsel yük ve bağımsız yeniden test ölçütleriyle denetlenir.',
-        questionLabel: 'Araştırma sorusu ve teknik problem',
+        questionLabel: 'Araştırma sorumuz',
         question: 'Karmaşık kurumsal akışlar dar ekranda, büyütülmüş metinle ve yalnızca klavye kullanan bir çalışan için hata riski yaratmadan nasıl sadeleştirilir?',
-        methodLabel: 'Mimari yaklaşım ve doğrulama ölçütü',
+        methodLabel: 'Nasıl çalışıyoruz ve neyi deniyoruz?',
         method: '320 piksel genişlik, yüzde iki yüz metin büyütme, görünür odak çizgisi ve açık hata kurtarma adımları otomatik tarayıcı testleriyle doğrulanır.',
-        boundaryLabel: 'Geliştirme durumu ve kapsam sınırı',
+        boundaryLabel: 'Bugünkü durum ve sınırlar',
         boundary: 'Açık depolardaki kod ve belgeler kendi lisans koşullarıyla yayımlanır. Üçüncü taraf kaynaklar ayrı belirtilir.',
         links: [
           { label: 'Açık kaynak çalışmalarımız', href: ctx.page('open_source') },
@@ -115,20 +115,20 @@ const content: Record<
   'en-GB': {
     kicker: 'R&D and engineering programme',
     title: 'Four research tracks from systems architecture to technology economics',
-    lead: `Research and development at ${company.legal_company_name} combines multi-company data isolation, open-standard identity security, infrastructure bottleneck analysis and reproducible verification.`,
+    lead: `Research and development at ${company.legal_company_name} combines data separation, open-standard identity security, infrastructure bottleneck analysis and reproducible verification.`,
     pickerLabel: 'Select an R&D track to inspect',
     diagramNote: 'Select any track to review its core research question, verification method and scope limits.',
     tracks: [
       {
         code: '01',
         badge: 'Data and systems architecture',
-        title: 'Database-Per-Company Isolation',
+        title: 'Keeping company records apart',
         focus: `${site.corecore.name} multi-company platform architecture`,
-        lead: 'We research dedicated site-and-database isolation per company to reduce backup filtering errors, schema coupling and cross-tenant blast radius.',
+        lead: 'We are looking for a way to manage one company’s backups and records without touching those of others.',
         questionLabel: 'Research question and technical problem',
         question: 'How can hundreds of companies run the same application logic while allowing one company’s records to be backed up, restored or migrated without touching another’s?',
         methodLabel: 'Architectural approach and verification',
-        method: 'Each company receives an isolated site context and database boundary. Backup integrity, schema upgrades and access checks are tested at single-company granularity.',
+        method: 'We test backups, updates and access checks separately for each company. Today these tests run on stand-in servers.',
         boundaryLabel: 'Development state and scope limit',
         boundary: `${site.corecore.name} remains in active development. Publishing architectural specifications does not mean live commercial onboarding is open.`,
         links: [
@@ -145,7 +145,7 @@ const content: Record<
         questionLabel: 'Research question and technical problem',
         question: 'When one person works across multiple companies under a single account, how do we prevent administrative rights in one company from leaking into another?',
         methodLabel: 'Architectural approach and verification',
-        method: `${site.idpass.name} verifies identity via OpenID Connect, while the consuming application independently verifies company membership and task-level permissions on every switch.`,
+        method: `${site.idpass.name} verifies only the identity, using OpenID Connect. ${site.corecore.name} checks membership and permission again on every switch of company.`,
         boundaryLabel: 'Development state and scope limit',
         boundary: `${site.idpass.name} is currently in development and not yet open for production use. Security findings follow our private reporting channel.`,
         links: [
@@ -192,20 +192,20 @@ const content: Record<
   'de-DE': {
     kicker: 'Programm für Forschung und Entwicklung',
     title: 'Vier Forschungsachsen von der Systemarchitektur bis zur Technologieökonomie',
-    lead: `Forschung und Entwicklung bei der ${company.legal_company_name} verbinden mandantengetrennte Datenhaltung, offene Identitätsstandards, Engpassanalysen für Infrastrukturen und reproduzierbare Prüfverfahren.`,
+    lead: `Forschung und Entwicklung bei der ${company.legal_company_name} verbinden Datentrennung, offene Identitätsstandards, Engpassanalysen für Infrastrukturen und reproduzierbare Prüfverfahren.`,
     pickerLabel: 'Forschungsachse zur Prüfung auswählen',
     diagramNote: 'Wählen Sie eine Achse, um Forschungsfrage, Prüfmethode und Geltungsgrenzen einzusehen.',
     tracks: [
       {
         code: '01',
         badge: 'Daten- und Systemarchitektur',
-        title: 'Eigene Datenbank je Unternehmen',
+        title: 'Firmendaten trennen',
         focus: `${site.corecore.name} Plattformarchitektur`,
-        lead: 'Untersuchung getrennter Websites und Datenbanken je Unternehmen, um Risiken bei Datensicherung, Migration und Zugriffssteuerung zu begrenzen.',
+        lead: 'Wir suchen einen Weg, Sicherungen und Daten eines Unternehmens zu verwalten, ohne andere zu berühren.',
         questionLabel: 'Forschungsfrage und technisches Problem',
         question: 'Wie nutzen zahlreiche Unternehmen dieselbe Anwendungslogik, während Sicherung und Wiederherstellung eines Mandanten keinerlei fremde Datensätze berühren?',
         methodLabel: 'Architekturansatz und Prüfgröße',
-        method: 'Jedes Unternehmen erhält eine eigene Laufzeitumgebung und Datenbankgrenze. Sicherungen, Schemawechsel und Berechtigungen werden je Einzelmandant geprüft.',
+        method: 'Wir testen Sicherung, Aktualisierung und Zugriff für jedes Unternehmen einzeln. Diese Tests laufen heute auf Ersatzservern.',
         boundaryLabel: 'Entwicklungsstand und Abgrenzung',
         boundary: `${site.corecore.name} befindet sich in Entwicklung. Öffentliche Architekturunterlagen bedeuten noch keinen geöffneten Livebetrieb.`,
         links: [
@@ -222,7 +222,7 @@ const content: Record<
         questionLabel: 'Forschungsfrage und technisches Problem',
         question: 'Wie lässt sich verhindern, dass Verwaltungsrechte aus einem Unternehmen auf ein zweites Unternehmen übergreifen, wenn dieselbe Person ein einziges Konto nutzt?',
         methodLabel: 'Architekturansatz und Prüfgröße',
-        method: `${site.idpass.name} bestätigt die Identität über OpenID Connect. Die Zielanwendung prüft Mitgliedschaft und Einzelberechtigung bei jedem Wechsel gesondert.`,
+        method: `${site.idpass.name} bestätigt die Identität über OpenID Connect. ${site.corecore.name} prüft Mitgliedschaft und Rechte bei jedem Wechsel des Unternehmens erneut.`,
         boundaryLabel: 'Entwicklungsstand und Abgrenzung',
         boundary: `${site.idpass.name} wird derzeit entwickelt und ist noch nicht produktiv nutzbar. Sicherheitshinweise nimmt der vertrauliche Meldeweg entgegen.`,
         links: [
@@ -671,7 +671,15 @@ const copy = pick(content, ctx.locale);
     border-block-start: var(--line-w) solid var(--c-inverse-line);
   }
 
+  /* A long German word wraps inside its link at large text sizes. */
+  .wb-links li,
+  .wb-links span {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .wb-links .more {
+    max-width: 100%;
     color: var(--c-inverse-link);
   }
 

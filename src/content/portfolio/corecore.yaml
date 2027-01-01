@@ -19,7 +19,7 @@ translations:
 
       ## Eine Anwendung für mehrere Unternehmen
 
-      Zwei Unternehmen können dieselbe Anwendung nutzen und unterschiedliche Zugriffsregeln benötigen. Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll jedes seine Mitgliedschaften und Rechte eigenständig verwalten können. Die volle Trennung gilt nur für eine Installation, die einem einzigen Unternehmen gehört. Auf einem echten Server haben wir sie noch nicht getestet.
+      Zwei Unternehmen können dieselbe Anwendung nutzen und unterschiedliche Zugriffsregeln benötigen. Jedes Unternehmen soll seine Mitglieder und Rechte selbst verwalten.
 
       [{{idpass}}](/~portfolio/idp-pass) bestätigt, wer die Person ist. {{corecore}} prüft ihre Rechte.
 
@@ -45,7 +45,7 @@ translations:
 
       ## One application, separate companies
 
-      Two companies using the same application may need different access rules. The {{corecore}} architecture calls for a separate site and database for each company so that each can manage its own memberships and permissions. Full separation applies only to an installation dedicated to one company. We have not tested it on a real server yet.
+      Two companies using the same application may need different access rules. Each company will manage its own members and permissions.
 
       [{{idpass}}](/~portfolio/idp-pass) verifies who the person is. {{corecore}} checks what they may do.
 
@@ -71,7 +71,7 @@ translations:
 
       ## Uygulama ile şirket arasındaki fark
 
-      Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. {{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Bu yapıda her şirket kendi üyeliklerini ve işlem yetkilerini yönetebilir. Tam ayrılık yalnız şirkete özel kurulumda geçerlidir. Bunu gerçek sunucuda henüz denemedik.
+      Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. Her şirket kendi üyelerini ve yetkilerini yönetebilecek.
 
       Kişinin kim olduğunu [{{idpass}}](/~portfolio/idp-pass) doğrular. {{corecore}} kişinin yetkisini kontrol eder.
 

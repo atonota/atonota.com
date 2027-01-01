@@ -264,7 +264,7 @@ export const REPOSITORIES = [
   {
     title: ['Ürünlerin temeli', 'Product foundation', 'Grundlage der Produkte'],
     items: [
-      { repo: 'corecore', text: ['Şirket hesapları, ayrı veritabanları, üyelikler ve yetkiler.', 'Company accounts, separate databases, membership and permissions.', 'Firmenkonten, getrennte Datenbanken, Mitgliedschaften und Berechtigungen.'] },
+      { repo: 'corecore', text: ['Şirket hesapları, veri ayrımı, üyelikler ve yetkiler.', 'Company accounts, data separation, membership and permissions.', 'Firmenkonten, Datentrennung, Mitgliedschaften und Berechtigungen.'] },
       { repo: 'corecore-web', text: ['{{corecore}} için yönetim paneli.', 'The management panel for {{corecore}}.', 'Die Verwaltungsoberfläche für {{corecore}}.'] },
       { repo: 'idpass', text: ['{{idpass}} ürününün kodu. Uygulamalarda ortak giriş, hesap kurtarma ve kimlik doğrulama.', 'The code of {{idpass}}. Shared sign-in, account recovery and identity verification for applications.', 'Der Code von {{idpass}}. Gemeinsame Anmeldung, Kontowiederherstellung und Identitätsprüfung für Anwendungen.'] },
     ],

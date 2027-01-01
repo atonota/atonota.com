@@ -8,6 +8,7 @@ import { site, company, SITE_BASE } from '../site.config.mjs';
 import statusSource from '../product-status.json' with { type: 'json' };
 import { withoutDemo } from '../lib/demo.mjs';
 import { withAmerican } from '../i18n/american.mjs';
+import { separation } from '../data/separation.mjs';
 
 const status = withAmerican(statusSource);
 
@@ -16,6 +17,9 @@ export const TOKENS = {
   corecore: site.corecore.name,
   idpass: site.idpass.name,
   corecore_dev: site.corecore.devUrl,
+  separation_tr: separation['tr-TR'],
+  separation_en: separation['en-GB'],
+  separation_de: separation['de-DE'],
   corecore_app: site.corecore.appUrl,
   idpass_url: site.idpass.url,
   corecore_repo: site.corecore.repoUrl,

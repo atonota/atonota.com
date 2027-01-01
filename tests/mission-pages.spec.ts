@@ -264,6 +264,8 @@ test('group architecture, R&D workbench and primary buttons maintain >= 3:1 inte
       await page.keyboard.press('Tab');
       const selected = page.locator(`${btnSel}[aria-selected="true"]`).first();
       await selected.focus();
+      // The theme change fades the colours; measure after it, as the checks below do.
+      await page.waitForTimeout(220);
       const { innerContrast, outerContrast } = await selected.evaluate((el, containerSel) => {
         const parse = (c: string) => (c.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
         const lum = ([r, g, b]: number[]) => {

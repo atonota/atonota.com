@@ -96,7 +96,10 @@ test('leadership cards and quotes show portraits; the decorative ones are hidden
   for (const path of withPeople.slice(0, 4)) {
     await open(page, path);
     const portraits = page.locator('main :is(.person, .quote figcaption) img');
-    expect(await portraits.count(), path).toBeGreaterThan(0);
+    // A person without a photo shows initials instead; the full name stands beside them.
+    const initials = page.locator('main .person-monogram');
+    expect((await portraits.count()) + (await initials.count()), path).toBeGreaterThan(0);
+    for (const hidden of await initials.evaluateAll((els) => els.map((e) => e.getAttribute('aria-hidden')))) expect(hidden, path).toBe('true');
     for (const alt of await portraits.evaluateAll((els) => els.map((e) => e.getAttribute('alt')))) expect(alt, path).toBe('');
   }
 });

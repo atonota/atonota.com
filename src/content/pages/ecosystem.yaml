@@ -16,8 +16,8 @@ translations:
     summary: Ekosistemde ortak bir hesap, ortak bir platform ve 73 ürün planı var. Parçaları seçebilir, kendi senaryonuzu kurabilir ve örnek işleri deneyebilirsiniz.
     texts:
       boundary:
-        title: Her şirketin kaydı ayrı duracak
-        md: "{{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Amaç, bir şirketin yedeğini diğer şirketlerin kayıtlarına başvurmadan alabilmek. Tam ayrılık yalnız şirkete özel kurulumda geçerlidir. Bunu gerçek sunucuda henüz denemedik. [Veri ayrımı üzerine araştırma](/~page/research)."
+        title: Şirketlerin kayıtlarını ayırmayı hedefliyoruz
+        md: "{{separation_tr}} Amaç, bir şirketin yedeğini diğer şirketlerin kayıtlarına başvurmadan alabilmek. [Veri ayrımı üzerine araştırma](/~page/research)."
       docs:
         title: Teknik belgeler
         md: "[{{idpass}} ile giriş]({{idpass_url}}) ve [{{corecore}} mimarisi]({{corecore_dev}}) hakkında bilgi alın. İş uygulamaları için [ürün durumunu](/~page/product_status) kontrol edin."
@@ -34,7 +34,7 @@ translations:
     texts:
       boundary:
         title: Each company’s records are meant to stay separate
-        md: The {{corecore}} design calls for a separate site and database per company. The aim is to back up one company’s records independently of the others. Full separation applies only to an installation dedicated to one company. We have not tested it on a real server yet. [Research on data separation](/~page/research).
+        md: "{{separation_en}} The aim is to back up one company’s records independently of the others. [Research on data separation](/~page/research)."
       docs:
         title: Technical documentation
         md: Read about [signing in with {{idpass}}]({{idpass_url}}) and [{{corecore}} architecture]({{corecore_dev}}). Check [product status](/~page/product_status) for business applications.
@@ -51,7 +51,7 @@ translations:
     texts:
       boundary:
         title: Firmendaten sollen getrennt bleiben
-        md: Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll sich der Datenbestand eines Unternehmens unabhängig sichern lassen. Die volle Trennung gilt nur für eine Installation, die einem einzigen Unternehmen gehört. Auf einem echten Server haben wir sie noch nicht getestet. [Forschung zur Datentrennung](/~page/research).
+        md: "{{separation_de}} So soll sich der Datenbestand eines Unternehmens unabhängig sichern lassen. [Forschung zur Datentrennung](/~page/research)."
       docs:
         title: Technische Dokumentation
         md: Lesen Sie mehr über die [Anmeldung mit {{idpass}}]({{idpass_url}}) und die [Architektur von {{corecore}}]({{corecore_dev}}). Im [Produktstatus](/~page/product_status) finden Sie den Stand der Geschäftsanwendungen.

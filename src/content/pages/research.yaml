@@ -43,11 +43,11 @@ translations:
         title: Dört Ar-Ge çalışma alanımız
         text: Yazılım mimarisi mühendisliği ile yatırım araştırmalarımız birbirini besleyen dört teknik alanda yürütülür.
       isolation:
-        title: Veritabanı düzeyinde şirket izolasyonu
-        text: Çok şirketli kurumsal yazılımlarda yedekleme, şema göçü ve erişim sınırı hatalarını azaltmak için şirket başına ayrı site ve veritabanı mimarisi geliştiriyoruz.
+        title: Şirketlerin kayıtlarını ayırmak
+        text: "Bir şirketin yedeğini, öbür şirketlerin kayıtlarına dokunmadan almayı araştırıyoruz."
       identity:
         title: Açık standartlı kimlik ve yetki ayrımı
-        text: Oturum doğrulamasını açık kimlik doğrulama protokolü OpenID Connect ile merkezileştiririz. Şirket içi işlem izinlerini ise uygulama katmanında bağlama göre ayrı denetleriz.
+        text: "{{idpass}} kişinin kim olduğunu doğrulayacak. Bunun için OpenID Connect adlı açık yöntemi kullanıyoruz. {{corecore}} ise kişinin o şirketteki üyeliğini ve iznini kontrol edecek."
       economics:
         title: Altyapı ve birim ekonomi modellemesi
         text: Yarı iletken, elektrik şebekesi, veri merkezi, endüstriyel robotik ve biyoteknoloji alanlarında fiziksel kapasite kısıtlarının birim maliyete etkisini inceliyoruz.
@@ -62,7 +62,7 @@ translations:
         text: "{{idpass}} oturum açan kişinin kimliğini doğrular. Uygulama, doğrulanmış kimlik bilgisini OpenID Connect açık standardı üzerinden alır ancak bu adımda hiçbir şirket verisine erişim açılmaz."
       membership:
         title: Şirket ve veritabanı bağlamı ({{corecore}})
-        text: "Kullanıcı işlem yapacağı şirketi seçtiğinde {{corecore}} kişinin o şirkette aktif üyeliği bulunduğunu doğrular ve isteği yalnızca ilgili şirketin veritabanı sınırına yönlendirir."
+        text: "Kişi işlem yapacağı şirketi seçer. {{corecore}} kişinin o şirkete üye olup olmadığını kontrol eder. Amaç, üye olmayan kişiye o şirketin kayıtlarını göstermemektir."
       action:
         title: İşlem düzeyinde yetki denetimi
         text: "{{corecore}} kullanıcının seçili şirkette üye davet etme iznini ayrıca kontrol eder. Kullanıcının başka bir şirkette yönetici olması bu şirkette yetki doğurmaz."
@@ -83,11 +83,11 @@ translations:
         note: Araştırma çıktıları karar kalitesini artırmak için üretilir ve açıklanmış yatırım işlemi kanıtı yerine geçmez.
       data:
         title: Şirket verilerinin ayrılması neden kritik bir Ar-Ge konusudur?
-        lead: "{{corecore}} mimarisi, her şirket için ayrı bir çalışma sitesi ve ayrı bir veritabanı öngörür."
+        lead: "{{separation_tr}}"
         md: |-
           Geleneksel ortak tablolu yazılımlarda tüm müşterilerin kayıtları tek veritabanında satır düzeyinde ayrılır. Bu yaklaşımda tek bir şirketin geçmiş tarihli yedeğini geri yüklemek veya veri taşınabilirliği sağlamak için diğer şirketlerin kayıtlarını ayıklayan karmaşık sorgular gerekir.
 
-          Şirket başına ayrı veritabanı yaklaşımında ise yedekleme, şema bakımı ve erişim sınırı doğrudan veritabanı düzeyinde tanımlanır. Bu tasarımın teknik sözleşmelerini [{{corecore}} geliştirici belgelerinde]({{corecore_dev}}) inceleyebilir, platformların güncel geliştirme aşamasını [ürün durumu sayfasından](/~page/product_status) takip edebilirsiniz.
+          Ayrı veritabanında ise amaç, bir şirketin yedeğini tek başına almaktır. Bu tasarımın ayrıntılarını [{{corecore}} geliştirici belgelerinde]({{corecore_dev}}) inceleyebilir, platformların güncel geliştirme aşamasını [ürün durumu sayfasından](/~page/product_status) takip edebilirsiniz.
       source:
         title: Açık kaynak depoları, teknik belgeler ve güvenli bildirim
         lead: Araştırma çıktılarımızı incelenebilir kod, açık teknik sözleşmeler ve sorumlu güvenlik kanallarıyla destekliyoruz.
@@ -98,7 +98,7 @@ translations:
   en-GB:
     status: published
     title: R&D and technical research
-    summary: "Research and development at {{company}} examines database-per-company software isolation, open-standard identity security, inclusive interface engineering and economic bottlenecks across 15 technology fields."
+    summary: "Research and development at {{company}} looks at data separation, secure open identity and accessible interfaces. We also study economic bottlenecks in 15 technology fields."
     texts:
       method:
         title: Research methodology and evidence discipline
@@ -111,11 +111,11 @@ translations:
         title: Four core R&D domains
         text: Systems engineering and technology investment analysis reinforce one another across four technical pillars.
       isolation:
-        title: Database-level company isolation
-        text: Designing dedicated site-and-database boundaries per company to eliminate cross-tenant filtering risks during backups, restores and schema migrations.
+        title: Keeping company records apart
+        text: "We study how to back up one company’s records without touching those of others."
       identity:
         title: Open-standard identity and context separation
-        text: Verifying identity through OpenID Connect while enforcing company membership and task-level permissions independently inside each consuming application.
+        text: "{{idpass}} will confirm who the person is, using the open method OpenID Connect. {{corecore}} will check the person’s membership and permission in that company."
       economics:
         title: Infrastructure and unit-economics modelling
         text: Analysing how physical constraints in semiconductors, power grids, data centres, robotics and biotechnology shape real customer unit costs.
@@ -130,10 +130,10 @@ translations:
         text: "{{idpass}} verifies who signed in and passes the authenticated identity through the OpenID Connect open standard, granting zero company data access at this stage."
       membership:
         title: Company and database context ({{corecore}})
-        text: "Once the user selects a company, {{corecore}} verifies active membership there and routes the request strictly to that company’s isolated database context."
+        text: "The person selects a company. {{corecore}} checks whether the person is a member there. The aim is that people who are not members do not see that company’s records."
       action:
         title: Action-level permission check
-        text: "{{corecore}} checks separately whether the user holds invitation rights in that specific company. Administrative rights in another company never carry over."
+        text: "{{corecore}} checks separately whether the user may invite members in that company. Being an administrator in another company is not meant to give any rights here."
       standards:
         title: R&D evaluation and verification matrix
         text: Four verification gates applied across our software architecture specifications and technology field reviews.
@@ -151,11 +151,11 @@ translations:
         note: Research outputs support technical and capital decisions and never serve as confirmation of an investment transaction.
       data:
         title: Why separating company databases is a foundational R&D problem
-        lead: "The {{corecore}} architecture specifies a dedicated site and database for every company."
+        lead: "{{separation_en}}"
         md: |-
           In conventional shared-table multi-tenant software, records belonging to all customers sit together in shared tables separated only by row filters. Restoring one company’s historical backup or exporting its full state requires intricate filtering across other customers’ records.
 
-          With a database-per-company design, backup, schema maintenance and access boundaries align directly with a single legal organisation. You can inspect these technical contracts in the [{{corecore}} developer documentation]({{corecore_dev}}) and check current availability on [product status](/~page/product_status).
+          With separate databases, the aim is to back up one company on its own. You can read the details in the [{{corecore}} developer documentation]({{corecore_dev}}) and check current availability on [product status](/~page/product_status).
       source:
         title: Open-source repositories, technical specifications and private reporting
         lead: We pair our technical research with inspectable source code, explicit architecture contracts and responsible disclosure channels.
@@ -166,7 +166,7 @@ translations:
   de-DE:
     status: published
     title: Forschung und technische Entwicklung
-    summary: "Forschung und Entwicklung bei der {{company}} verbinden mandantengetrennte Datenbankarchitekturen, offene Identitätsstandards, barrierefreie Oberflächenentwicklung und Engpassanalysen in 15 Technologiefeldern."
+    summary: "Forschung und Entwicklung bei der {{company}} befassen sich mit Datentrennung, offenen Identitätsstandards und barrierefreien Oberflächen. Dazu kommen wirtschaftliche Engpässe in 15 Technologiefeldern."
     texts:
       method:
         title: Forschungsmethodik und Belegdisziplin
@@ -179,11 +179,11 @@ translations:
         title: Vier Schwerpunkte unserer Forschungsarbeit
         text: Systemarchitektur und Technologieanalyse greifen in vier technischen Arbeitsfeldern ineinander.
       isolation:
-        title: Mandantentrennung auf Datenbankebene
-        text: Entwurf eigener Websites und Datenbanken je Unternehmen, um Fehlerquellen bei Datensicherung, Migration und Zugriffssteuerung systematisch zu begrenzen.
+        title: Firmendaten trennen
+        text: "Wir untersuchen, wie sich die Daten eines Unternehmens sichern lassen, ohne andere zu berühren."
       identity:
         title: Offene Identitätsstandards und Kontexttrennung
-        text: Authentifizierung über OpenID Connect bei strikt getrennter Prüfung von Unternehmensmitgliedschaft und Einzelrechten in der jeweiligen Anwendung.
+        text: "{{idpass}} soll bestätigen, wer die Person ist. Dafür nutzen wir das offene Verfahren OpenID Connect. {{corecore}} soll Mitgliedschaft und Rechte im jeweiligen Unternehmen prüfen."
       economics:
         title: Infrastruktur- und Stückkostenmodelle
         text: Untersuchung physischer Kapazitätsgrenzen in Halbleiterfertigung, Stromnetzen, Rechenzentren, Robotik und Biotechnologie sowie ihrer Wirkung auf Stückkosten.
@@ -198,7 +198,7 @@ translations:
         text: "{{idpass}} bestätigt die Identität der angemeldeten Person über den offenen Standard OpenID Connect, ohne damit bereits Zugriff auf Firmendaten freizugeben."
       membership:
         title: Unternehmens- und Datenbankkontext ({{corecore}})
-        text: "Nach Auswahl des Unternehmens prüft {{corecore}} die aktive Mitgliedschaft und leitet den Vorgang ausschließlich an die Datenbank dieses Unternehmens weiter."
+        text: "Die Person wählt ein Unternehmen. {{corecore}} prüft, ob sie dort Mitglied ist. Ziel ist, dass andere Personen die Daten dieses Unternehmens nicht sehen."
       action:
         title: Berechtigung für den konkreten Schritt
         text: "{{corecore}} prüft gesondert, ob die Person in diesem Unternehmen Mitglieder einladen darf. Rechte aus einem anderen Unternehmen werden nicht übertragen."
@@ -219,11 +219,11 @@ translations:
         note: Forschungsergebnisse dienen der fundierten technischen und wirtschaftlichen Beurteilung und belegen keine vollzogene Beteiligung.
       data:
         title: Warum getrennte Unternehmensdatenbanken ein zentrales Forschungsthema sind
-        lead: "Die Architektur von {{corecore}} sieht für jedes Unternehmen eine eigene Website und eine eigene Datenbank vor."
+        lead: "{{separation_de}}"
         md: |-
           In herkömmlichen Mandantensystemen mit gemeinsamen Tabellen liegen Datensätze vieler Kunden nebeneinander und werden nur über Zeilenfilter getrennt. Die Wiederherstellung eines historischen Stands oder ein vollständiger Datenexport für ein einzelnes Unternehmen erfordert dann komplexe Filterabläufe über fremde Bestände hinweg.
 
-          Mit einer eigenen Datenbank je Unternehmen folgen Sicherung, Schemawartung und Zugriffsgrenzen unmittelbar der rechtlichen Einheit. Die technischen Grundlagen lesen Sie in der [Entwicklerdokumentation von {{corecore}}]({{corecore_dev}}), den aktuellen Stand im [Produktstatus](/~page/product_status).
+          Mit getrennten Datenbanken soll sich ein Unternehmen einzeln sichern lassen. Die Einzelheiten lesen Sie in der [Entwicklerdokumentation von {{corecore}}]({{corecore_dev}}), den aktuellen Stand im [Produktstatus](/~page/product_status).
       source:
         title: Offene Quelltexte, technische Dokumentation und vertrauliche Meldungen
         lead: Unsere Forschungsarbeit stützt sich auf einsehbare Quelltexte, nachvollziehbare Spezifikationen und geschützte Meldewege.
