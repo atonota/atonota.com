@@ -15,6 +15,8 @@ translations:
     tagline: "Ein Konto für mehrere Anwendungen"
     sector: "Anmeldung und Identität"
     body: |
+      {{holding}} investiert seit Dezember 2025 in {{idpass}}.
+
       ## Ablauf der Anmeldung
 
       Mit {{idpass}} sollen Beschäftigte für mehrere Anwendungen dasselbe Konto nutzen können. Jede Anwendung erfährt, dass die Person geprüft wurde. Dafür dient OpenID Connect. Dieser verbreitete Standard meldet einer Anwendung die Anmeldung.
@@ -38,6 +40,8 @@ translations:
     tagline: "One account across applications"
     sector: "Sign-in and identity"
     body: |
+      {{holding}} has been an investor in {{idpass}} since December 2025.
+
       ## How sign-in works
 
       Employees would sign in with their {{idpass}} account. Each application is told that the person has been verified. This uses OpenID Connect, a common standard for reporting a sign-in to an application.
@@ -61,6 +65,8 @@ translations:
     tagline: "Birden çok uygulama için tek hesap"
     sector: "Giriş ve kimlik"
     body: |
+      {{holding}}, Aralık 2025’ten beri {{idpass}} yatırımcısıdır.
+
       ## Girişin işleyişi
 
       Çalışanın bütün uygulamalara aynı {{idpass}} hesabıyla girmesi hedefleniyor. {{idpass}} her uygulamaya kişinin doğrulandığını bildirir. Bunun için OpenID Connect kullanılır. Bu, girişi uygulamaya bildiren ortak bir yöntemdir.

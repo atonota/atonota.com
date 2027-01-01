@@ -3,86 +3,233 @@ type: page
 owner: company
 image: head-investors
 sections:
-  - id: method
-    type: statement
-  - id: example
-    type: statement
+  - id: pillars
+    type: bento
+    items:
+      - { id: m_action, icon: check }
+      - { id: m_cohort, icon: users }
+      - { id: m_denom, icon: chart }
+      - { id: m_labfield, icon: compass }
+  - id: cohort_table
+    type: table
     band: true
+  - id: method
+    type: steps
+    items:
+      - id: step_define
+      - id: step_clean
+      - id: step_pending
   - id: template
     type: statement
+    band: true
+  - id: faq
+    type: faq
+    items:
+      - id: q_cumulative
+      - id: q_hardware
+      - id: q_zero
 translations:
   tr-TR:
     status: published
     title: Erken aşama ölçümleri
-    summary: İlk kullanımdan sonra kaç ekip geri dönüyor? Erken aşamada bu oranı yorumlayabilmek için ölçüm dönemini ve ekip sayısını birlikte görmek gerekir.
+    summary: "İlk denemeden sonra kaç ekip geri dönüp ürünü yeniden kullanıyor? Erken aşamada bir oranın anlam taşıması için başlangıç grubu büyüklüğünü, ölçüm dönemini ve eylem tanımını birlikte görmek gerekir."
     texts:
+      pillars:
+        title: Erken aşama ölçümlerinde dört temel kural
+        text: Küçük örneklemlerde yanıltıcı büyüme grafikleri yerine karar kalitesi üreten dört ilke.
+      m_action:
+        title: Değer üreten tekil işlem
+        text: Sayfa görüntüleme veya oturum açma yerine rapor paylaşma, sipariş kapama veya ölçüm kaydetme gibi gerçek iş çıktısını sayın.
+      m_cohort:
+        title: Sabit başlangıç grubu takibi
+        text: İlk hafta aktif olan ekipleri sabitleyin ve ikinci hafta yalnızca o gruptan kaçının geri döndüğünü izleyin. Yeni gelenleri paya eklemeyin.
+      m_denom:
+        title: Pay ve paydanın birlikte yazımı
+        text: Yüzde elli tekrar oranı tek başına eksik bilgidir. Altı bölü on iki ile elli bölü yüz çok farklı olgunluk düzeylerini anlatır.
+      m_labfield:
+        title: Laboratuvar ile saha koşulu ayrımı
+        text: Donanım ve derin teknolojide sabit sıcaklıktaki tezgah testi sonuçlarını gerçek saha değişkenlerinden her zaman ayrı raporlayın.
+      cohort_table:
+        title: Örnek başlangıç grubu hesabı ve yorum sınırları
+        text: Yirmi kayıtlı ekipten oluşan kurgusal bir yazılım başlangıcının iki haftalık izleme tablosu.
+        caption: Haftalık başlangıç grubu adımları, hesaplama biçimi ve doğru yorumlama kuralları
+        head:
+          - "Ölçüm adımı"
+          - "Gözlenen sayı"
+          - "Oran hesabı"
+          - "Doğru yorum sınırı"
+        rows:
+          - ["1. hafta kayıt olan ekipler", "20 ayrı müşteri ekibi", "Başlangıç tabanı", "Ekip içi deneme hesapları bu sayıya dahil edilmez"]
+          - ["1. hafta ilk raporu paylaşanlar", "20 ekipten 12 ekip", "12 ÷ 20 = %60", "Kurulumu aşıp ilk iş değerine ulaşan kesimi gösterir"]
+          - ["2. hafta aynı gruptan tekrar paylaşanlar", "İlk 12 ekipten 6 ekip", "6 ÷ 12 = %50", "2. hafta yeni kaydolan ekipler bu hesaba karıştırılmaz"]
+          - ["Henüz kapanmamış 3. hafta", "Ölçüm devam ediyor", "Hesaplanmadı", "Tamamlanmamış hafta düşük oran gibi raporlanmaz"]
+        note: Her ekip bir hafta içinde on rapor paylaşsa bile haftalık ekip tutundurma hesabında bir kez sayılır.
       method:
-        title: Kullanımı tanımlayın
-        md: |
-          Ürünün değerini gösteren bir işlem seçin. Örneğin bir raporu paylaşmak bu işlem olabilir. Her ekibi haftada bir kez sayın. İkinci hafta aynı grubu izleyin.
-      example:
-        title: Örnek hesap
-        md: |-
-          İlk hafta kaydolan 20 ekipten 12’si rapor paylaştı. İlk paylaşım oranı 12 / 20 = %60. Bu 12 ekibin 6’sı ikinci hafta yeniden paylaşım yaptı. Tekrar kullanma oranı 6 / 12 = %50.
-
-          Kurgusal donanım örneği. Satış öncesinde bir ekip bir hafta boyunca on sensörü aynı sıcaklıkta denedi. Sekizi hedeflenen hata sınırında kaldı. Saha koşullarındaki sonuç henüz bilinmiyor.
+        title: Haftalık ölçüm notunu hazırlamanın üç adımı
+        text: Yatırım görüşmesinde birkaç saniyede doğrulanabilen temiz ölçüm düzeni.
+      step_define:
+        title: Birimi ve zaman penceresini sabitleyin
+        text: Kullanıcı mı yoksa şirket ekibi mi saydığınızı ve haftalık mı aylık mı izlediğinizi baştan seçip değiştirmeyin.
+      step_clean:
+        title: İç testleri ve tek seferlik kurulumları ayıklayın
+        text: Kurucuların kendi hesaplarını ve müşteri adına sizin elle bastığınız deneme işlemlerini gerçek müşteri kullanımından çıkarın.
+      step_pending:
+        title: Eksik veya sıfır tabanlı dönemleri açık yazın
+        text: İlk hafta işlem sıfırsa tekrar oranı tanımsızdır. Gözlem penceresi henüz dolmadıysa sonucu ölçüm sürüyor olarak etiketleyin.
       template:
-        title: Haftalık ölçüm notu
-        md: |
-          [Dönem] içinde [sayı] ekip kaydoldu. [Sayı] ekip [işlem] yaptı. Bunların [sayı] kadarı sonraki hafta işlemi tekrarladı.
+        title: Yazılım ve donanım için ölçüm özeti örnekleri
+        lead: Hem yazılım başlangıç gruplarında hem fiziksel sistem testlerinde ölçüm koşulunu rakamın yanına yazın.
+        md: |-
+          Kurgusal donanım örneği. İlk satış öncesinde bir ekip on algılayıcı üniteyi sabit laboratuvar sıcaklığında yedi gün çalıştırdı ve sekiz ünite hedeflenen hata payı içinde kaldı. Değişken saha sıcaklığındaki performans ise bir sonraki denemenin konusudur.
 
-          İlk hafta hiç paylaşım yoksa tekrar oranı hesaplanamaz. İkinci hafta bitmediyse sonucu “ölçüm sürüyor” diye belirtin.
+          Yazılı özet şablonu olarak şu kalıbı kullanabilirsiniz. “[Tarih aralığı] içinde [sayı] bağımsız ekip kaydoldu, [sayı] ekip [değer eylemi] tamamladı ve bunların [sayı] kadarı izleyen hafta aynı işlemi tekrarladı.”
 
-          [Tüm kurucu rehberleri](/~page/founder_library)
-
-          [Girişim başvurusunu hazırlayın](/~page/founders)
+          Diğer konular için [tüm kurucu rehberlerine](/~page/founder_library) dönebilir veya [girişim başvurunuzu](/~page/founders) hazırlayabilirsiniz.
+      faq:
+        title: Erken aşama ölçümleri hakkında sık sorulan sorular
+        text: Kümülatif grafikler, donanım doğrulamaları ve küçük sayılar hakkında yanıtlar.
+      q_cumulative:
+        title: Toplam kayıtlı kullanıcı grafiği neden tek başına yeterli değildir?
+        text: Kümülatif grafikler ürünü terk eden kullanıcıları gizlediği için her zaman yukarı gider. Dönemsel aktif başlangıç grubu tablosu gerçek tutunmayı gösterir.
+      q_hardware:
+        title: Henüz kullanıcısı olmayan derin teknoloji girişimleri ne ölçmelidir?
+        text: Tekrarlanan test çevrimlerindeki hata payını, kalibrasyon kararlılığını, birim enerji veya malzeme tüketimini ve hedeflenen endüstriyel kabul eşiğini paylaşmalıdır.
+      q_zero:
+        title: Yalnızca üç kurumsal müşterimiz varsa geri dönüş oranı yerine ne yazmalıyız?
+        text: Yüzde hesabı yerine her bir müşterinin anonim sektörünü, kaç haftadır aktif çalıştığını ve haftalık tamamladığı işlem sayısını doğrudan yazmak çok daha anlamlıdır.
   en-GB:
     status: published
     title: Early-stage metrics
-    summary: How many teams return after their first visit? In the early stages, the size of the group and the observation period give a return rate its meaning.
+    summary: "How many teams return after their first week to complete a real task again? Cohort size, observation window and action definition give early retention figures their meaning."
     texts:
+      pillars:
+        title: Four rules for honest early-stage metrics
+        text: Replace vanity growth charts with measurements that support sound product and capital decisions.
+      m_action:
+        title: Value-delivering core action
+        text: Count actions that complete real work, such as publishing a report or reconciling an order, rather than passive page views or logins.
+      m_cohort:
+        title: Fixed starting cohort
+        text: Lock the group active in week one and measure how many of those exact teams return in week two without blending in new sign-ups.
+      m_denom:
+        title: Explicit numerator and denominator
+        text: Writing 6 of 12 teams carries very different statistical weight from 50 of 100, even though both equal 50%.
+      m_labfield:
+        title: Separate lab bench from field data
+        text: For hardware and deep-tech teams, report controlled laboratory endurance runs separately from variable real-world field environments.
+      cohort_table:
+        title: Worked cohort table and interpretation boundaries
+        text: How a fictional twenty-team software cohort is tracked cleanly across two weeks.
+        caption: Weekly cohort stages, ratio arithmetic and guardrails against misreading
+        head:
+          - "Cohort stage"
+          - "Observed count"
+          - "Calculation"
+          - "Interpretation boundary"
+        rows:
+          - ["Week 1 registered teams", "20 distinct client teams", "Starting base", "Internal founder and staff test accounts are excluded"]
+          - ["Week 1 completed first share", "12 of 20 teams", "12 ÷ 20 = 60%", "Measures activation across onboarding into initial value"]
+          - ["Week 2 repeat sharers from group", "6 of those 12 teams", "6 ÷ 12 = 50%", "New teams joining in week 2 are tracked in a separate cohort"]
+          - ["Incomplete Week 3 window", "Observation in progress", "Not yet computed", "Never report an open week as a drop in retention"]
+        note: Count each active team once per week for cohort retention, tracking volume per team as a separate intensity metric.
       method:
-        title: Define usage
-        md: |
-          Choose an action that delivers value, such as sharing a report. Count each team once per week. Follow the same group in week two.
-      example:
-        title: Worked example
-        md: |-
-          Of 20 teams that registered in week one, 12 shared a report that week. The first share rate was 12 / 20 = 60%. Six of those 12 teams shared again in week two. Repeat usage was 6 / 12 = 50%.
-
-          Fictional hardware example. Before the first sale, a team tested ten sensors at a constant temperature for a week. Eight stayed within the target error range. Field performance remains unknown.
+        title: Three steps to prepare a clean metrics note
+        text: Keep early numbers effortless for an investor or co-founder to verify.
+      step_define:
+        title: Fix the unit and time window
+        text: Decide upfront whether you count individual users or company teams across weekly or monthly windows, and hold that definition steady.
+      step_clean:
+        title: Strip internal tests and assisted clicks
+        text: Exclude founder test accounts and actions performed manually by your own onboarding staff on a client’s behalf.
+      step_pending:
+        title: Mark zero bases and open periods clearly
+        text: If week-one completions equal zero, repeat rate is undefined. Mark unfinished follow-up weeks explicitly as measurement in progress.
       template:
-        title: Weekly note
-        md: |
-          In [period], [count] teams registered. [Count] teams completed [action]. Of those, [count] repeated it the following week.
+        title: Worked software and hardware reporting examples
+        lead: Pair every performance figure with the exact environment and duration under which it was recorded.
+        md: |-
+          Fictional hardware example. Ahead of commercial sales, a team ran ten sensing modules at constant laboratory temperature for seven days, with eight remaining inside target error tolerances while variable field testing remains ahead.
 
-          If nobody shared in week one, the repeat rate is undefined. If week two is incomplete, mark the result as pending.
+          For software cohorts, use a clear sentence structure: “During [period], [count] independent teams registered, [count] completed [core action] and [count] of that group repeated the action the following week.”
 
-          [All founder guides](/~page/founder_library)
-
-          [Prepare your application](/~page/founders)
+          Browse [all founder guides](/~page/founder_library) or move on to [prepare your application](/~page/founders).
+      faq:
+        title: Frequently asked questions on early metrics
+        text: Clarifications on cumulative charts, deep-tech benchmarks and small B2B client counts.
+      q_cumulative:
+        title: Why are cumulative sign-up charts unhelpful in an application?
+        text: Cumulative lines only ever slope upward even if every user churns after day one. Period cohort tables show real operational staying power.
+      q_hardware:
+        title: What metrics should pre-commercial deep-tech teams report?
+        text: Report repeatability across test cycles, calibration drift, energy or reagent consumption per unit output and distance to industrial acceptance thresholds.
+      q_zero:
+        title: What if we serve only three enterprise pilot clients so far?
+        text: Skip percentages altogether and describe each anonymised client’s sector, active weeks in production and weekly tasks completed.
   de-DE:
     status: published
     title: Kennzahlen für die Frühphase
-    summary: Wie viele Teams kehren nach der ersten Nutzung zurück? Gerade am Anfang sind die Gruppengröße und der Beobachtungszeitraum für die Einordnung entscheidend.
+    summary: "Wie viele Teams kehren nach der ersten Nutzung zurück und erledigen erneut eine echte Aufgabe? Gruppengröße, Zeitraum und Handlungsdefinition geben Quoten in der Frühphase erst Aussagekraft."
     texts:
+      pillars:
+        title: Vier Grundregeln für ehrliche Frühphasen-Kennzahlen
+        text: So vermeiden Sie Scheingrafiken und gewinnen belastbare Entscheidungsgrundlagen.
+      m_action:
+        title: Wertstiftende Kernhandlung
+        text: Zählen Sie abgeschlossene Arbeitsschritte wie geteilte Berichte oder abgeglichene Aufträge statt bloßer Seitenaufrufe.
+      m_cohort:
+        title: Feste Startgruppe verfolgen
+        text: Betrachten Sie in Woche zwei ausschließlich jene Teams, die bereits in Woche eins aktiv waren, getrennt von Neuzugängen.
+      m_denom:
+        title: Zähler und Nenner stets nennen
+        text: Sechs von zwölf Teams bedeutet eine andere Reife als fünfzig von hundert, obwohl beide Werte fünfzig Prozent ergeben.
+      m_labfield:
+        title: Laborwerte von Felddaten trennen
+        text: Weisen Sie bei Hardware und Forschung Prüfläufe unter konstanten Laborbedingungen strikt getrennt vom Praxiseinsatz aus.
+      cohort_table:
+        title: Beispiel einer Kohortenrechnung und Auslegungsgrenzen
+        text: Nachvollziehbare Zwei-Wochen-Auswertung am Beispiel von zwanzig registrierten Teams.
+        caption: Stufen einer Wochenkohorte, Berechnungsweg und Grenzen der Interpretation
+        head:
+          - "Stufe"
+          - "Beobachtete Zahl"
+          - "Berechnung"
+          - "Auslegungsgrenze"
+        rows:
+          - ["Registrierte Teams in Woche 1", "20 externe Kundenteams", "Ausgangsgruppe", "Interne Testkonten des eigenen Teams sind abgezogen"]
+          - ["Erster geteilter Bericht in Woche 1", "12 von 20 Teams", "12 ÷ 20 = 60 %", "Zeigt den erfolgreichen Einstieg bis zum ersten Nutzwert"]
+          - ["Erneute Freigabe derselben Gruppe in Woche 2", "6 dieser 12 Teams", "6 ÷ 12 = 50 %", "Neuanmeldungen aus Woche 2 bilden eine eigene Kohorte"]
+          - ["Laufende Woche 3", "Messung dauert an", "Noch offen", "Unvollständige Wochen nicht als Rückgang ausweisen"]
+        note: Für die Rückkehrquote zählt jedes aktive Team einmal pro Woche, während die Nutzungsmenge je Team getrennt betrachtet wird.
       method:
-        title: Nutzung definieren
-        md: |
-          Wählen Sie eine nützliche Handlung wie das Teilen eines Berichts. Zählen Sie jedes Team pro Woche einmal. Beobachten Sie in Woche zwei dieselbe Gruppe.
-      example:
-        title: Rechenbeispiel
-        md: |-
-          In Woche eins registrierten sich 20 Teams. Davon teilten 12 einen Bericht. Die erste Quote beträgt 12 / 20 = 60 %. Sechs dieser zwölf Teams teilten in Woche zwei erneut einen Bericht. Die Quote für wiederholte Nutzung beträgt 6 / 12 = 50 %.
-
-          Fiktives Hardwarebeispiel. Vor dem ersten Verkauf testete ein Team zehn Sensoren eine Woche bei konstanter Temperatur. Acht blieben innerhalb der Fehlertoleranz. Ergebnisse aus dem Feld fehlen noch.
+        title: Drei Schritte zur klaren Kennzahlennotiz
+        text: So bereiten Sie Nutzungs- und Messdaten prüfbar für Gespräche auf.
+      step_define:
+        title: Einheit und Zeitfenster konstant halten
+        text: Legen Sie fest, ob Einzelpersonen oder Unternehmensteams pro Woche oder Monat gezählt werden, und behalten Sie den Maßstab bei.
+      step_clean:
+        title: Eigene Tests konsequent bereinigen
+        text: Rechnen Sie Konten des Gründungsteams sowie stellvertretend durch Ihr Personal ausgeführte Klicks aus den Kundenzahlen heraus.
+      step_pending:
+        title: Leere Startwerte und offene Zeiträume kennzeichnen
+        text: Ohne aktive Teams in Woche eins ist keine Rückkehrquote berechenbar. Laufende Zeiträume werden als noch nicht abgeschlossen markiert.
       template:
-        title: Wochennotiz
-        md: |
-          Im Zeitraum [Zeitraum] registrierten sich [Anzahl] Teams. [Anzahl] Teams führten [Handlung] aus. Davon wiederholten [Anzahl] die Handlung in der Folgewoche.
+        title: Formulierungsbeispiele für Software und Hardware
+        lead: Ergänzen Sie jeden Messwert um Zeitraum, Fallzahl und Umgebungsbedingung.
+        md: |-
+          Fiktives Hardwarebeispiel. Vor dem ersten Verkauf prüfte ein Team zehn Sensormodule sieben Tage lang bei konstanter Labortemperatur, wobei acht innerhalb der Zieltoleranz blieben und Feldtests unter schwankender Temperatur als nächster Schritt anstehen.
 
-          Ohne erste Freigabe lässt sich die zweite Quote nicht berechnen. Läuft Woche zwei noch, vermerken Sie „Messung läuft“.
+          Als Wochennotiz eignet sich folgende Form: „Im Zeitraum [Zeitraum] registrierten sich [Anzahl] unabhängige Teams, [Anzahl] führten [Kernhandlung] aus und [Anzahl] davon wiederholten den Vorgang in der Folgewoche.“
 
-          [Alle Gründungsleitfäden](/~page/founder_library)
-
-          [Anfrage vorbereiten](/~page/founders)
+          Lesen Sie [alle Gründungsleitfäden](/~page/founder_library) oder wechseln Sie direkt zur [Anfrage für Start-ups](/~page/founders).
+      faq:
+        title: Häufige Fragen zu Kennzahlen in der Frühphase
+        text: Hinweise zu Summenkurven, technischen Prüfständen und kleinen Kundenzahlen.
+      q_cumulative:
+        title: Warum sagen kumulierte Anmeldekurven allein wenig aus?
+        text: Summenkurven steigen selbst dann weiter, wenn sämtliche frühen Nutzer das Produkt längst verlassen haben. Kohortentabellen zeigen reale Bindung.
+      q_hardware:
+        title: Welche Kennzahlen sind für Forschungsteams vor dem Markteintritt sinnvoll?
+        text: Dokumentieren Sie Wiederholgenauigkeit über Testläufe, Kalibrierstabilität, Energie- oder Materialeinsatz je Einheit und den Abstand zur Industrieanforderung.
+      q_zero:
+        title: Wie berichten wir sinnvoll bei erst drei Unternehmenskunden?
+        text: Verzichten Sie auf Prozentangaben und schildern Sie für jeden anonymisierten Kunden Branche, aktive Betriebswochen und erledigte Vorgänge.

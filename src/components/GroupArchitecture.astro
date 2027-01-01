@@ -1,0 +1,695 @@
+---
+import Icon from './Icon.astro';
+import { pick } from '../i18n/pick.mjs';
+import { company, site } from '../site.config.mjs';
+
+interface Props {
+  ctx: any;
+}
+
+const { ctx } = Astro.props;
+
+interface Tier {
+  code: string;
+  badge: string;
+  title: string;
+  entity: string;
+  lead: string;
+  authorityLabel: string;
+  authority: string;
+  boundaryLabel: string;
+  boundary: string;
+  recordLabel: string;
+  recordText: string;
+  links: { label: string; href: string }[];
+}
+
+const content: Record<
+  'tr-TR' | 'en-GB' | 'de-DE',
+  {
+    kicker: string;
+    title: string;
+    lead: string;
+    pickerLabel: string;
+    diagramNote: string;
+    tiers: Tier[];
+  }
+> = {
+  'tr-TR': {
+    kicker: 'Kurumsal grup mimarisi',
+    title: 'Dört katmanda yetki, mülkiyet ve sorumluluk sınırları',
+    lead: `${company.legal_company_name} çatısı altındaki yapı, sermaye sahipliğini, bağımsız girişim yönetimini, ortak yazılım mimarisini ve uzun vadeli araştırma kapsamını birbirinden ayırır.`,
+    pickerLabel: 'İncelenecek grup katmanını seçin',
+    diagramNote: 'Bir katman seçerek hukuki konumu, karar yetkisini ve sözleşme sınırını karşılaştırın.',
+    tiers: [
+      {
+        code: '01',
+        badge: 'Çatı tüzel kişilik',
+        title: 'Çatı Şirket ve Sermaye Tahsisi',
+        entity: `${company.legal_company_name} (Başakşehir, İstanbul)`,
+        lead: 'Grubun sermaye tahsisini, pay sahipliği kararlarını ve kurumsal yayın ilkelerini yürüten İstanbul merkezli anonim şirkettir.',
+        authorityLabel: 'Karar ve temsil yetkisi',
+        authority: 'Hangi teknoloji girişimlerine sermaye ortağı olunacağına, kendi paylarına ilişkin işlemlere ve çatı şirket adına yapılacak kamusal açıklamalara karar verir.',
+        boundaryLabel: 'Sözleşme ve sorumluluk sınırı',
+        boundary: 'Girişimlerin müşterileriyle yaptığı satış veya abonelik sözleşmelerinin kendiliğinden tarafı olmaz. Yalnızca kendi ticaret unvanıyla imzaladığı sözleşmelerden sorumludur.',
+        recordLabel: 'Doğrulama kaydı',
+        recordText: 'Vergi dairesi, vergi numarası ve kayıtlı merkez adresi resmî künye kaydında yayımlanır.',
+        links: [
+          { label: 'Künye kaydını açın', href: ctx.page('impressum') },
+          { label: 'Kurumsal yönetim ve sorumluluk', href: ctx.page('stewardship') },
+        ],
+      },
+      {
+        code: '02',
+        badge: 'Sermaye ortaklığı katmanı',
+        title: 'Bağımsız Teknoloji Girişimleri',
+        entity: 'Ayrı tüzel kişiliğe sahip girişim şirketleri',
+        lead: `${site.holdingName} tarafından sermayesine katılınan her girişim, kendi yönetim organları ve kurucu liderliğiyle çalışan bağımsız bir şirkettir.`,
+        authorityLabel: 'Karar ve temsil yetkisi',
+        authority: 'Kurucu ekipler ürün yol haritasını, mühendislik önceliklerini, fiyatlandırmayı, işe alımları ve müşteri desteğini bağımsız olarak yönetir.',
+        boundaryLabel: 'Sözleşme ve sorumluluk sınırı',
+        boundary: 'Müşteri sözleşmeleri, faturalar, hizmet seviyesi taahhütleri ve tedarik anlaşmaları ilgili girişimin kendi ticaret unvanı altında kurulur. Bir girişimin kararı diğerini bağlamaz.',
+        recordLabel: 'Doğrulama kaydı',
+        recordText: 'Ortaklık ilişkileri yalnızca tarafların açık yayın izni çerçevesinde portföyde yer alır.',
+        links: [
+          { label: 'Portföy açıklamalarını inceleyin', href: ctx.page('portfolio') },
+          { label: 'Yatırım yaklaşımımız', href: ctx.page('approach') },
+        ],
+      },
+      {
+        code: '03',
+        badge: 'Ortak yazılım mimarisi',
+        title: 'Kimlik ve Platform Altyapısı',
+        entity: `${site.idpass.name} ve ${site.corecore.name} (geliştiriliyor)`,
+        lead: 'Kimlik doğrulama ve çok şirketli iş yazılımı katmanları ayrı teknik mimariler olarak geliştirilir ve dış girişim yatırımlarından ayrı izlenir.',
+        authorityLabel: 'Karar ve temsil yetkisi',
+        authority: `${site.idpass.name} oturum açan kullanıcının kimliğini doğrular. ${site.corecore.name} mimarisi ise şirket üyeliğini ve uygulama içi işlem yetkisini denetler.`,
+        boundaryLabel: 'Sözleşme ve sorumluluk sınırı',
+        boundary: `${site.corecore.name} tasarımında her şirket için ayrı site ve ayrı veritabanı öngörülür. Aynı altyapıyı kullanmak iki şirketin kayıtlarını veya ortaklık yapısını birleştirmez.`,
+        recordLabel: 'Doğrulama kaydı',
+        recordText: 'Her iki platform da geliştirme aşamasındadır ve canlı ticari kayıt henüz açık değildir.',
+        links: [
+          { label: 'Güncel ürün durumunu kontrol edin', href: ctx.page('product_status') },
+          { label: 'Teknoloji ekosistemini inceleyin', href: ctx.page('ecosystem') },
+        ],
+      },
+      {
+        code: '04',
+        badge: 'Kapsam ve plan sınırı',
+        title: 'Araştırma Alanları ve Ürün Planları',
+        entity: '15 teknoloji alanı ve 73 ürün planı (tüzel kişilik değildir)',
+        lead: 'Yatırım araştırması yürütülen teknoloji alanları ile uzun vadeli yazılım kataloğu, grup bünyesindeki şirket sayısını göstermez.',
+        authorityLabel: 'Karar ve temsil yetkisi',
+        authority: 'Yatırım ekibi 5 eksende 15 teknoloji alanında teknik ve ekonomik inceleme yürütür. Ürün kataloğu ise 8 alanda 73 kurumsal yazılım konusunu tanımlar.',
+        boundaryLabel: 'Sözleşme ve sorumluluk sınırı',
+        boundary: 'Bir alanın veya ürün planının sitede yer alması, o alanda tamamlanmış bir yatırım işlemi bulunduğu ya da hizmetin satışa açıldığı anlamına gelmez.',
+        recordLabel: 'Doğrulama kaydı',
+        recordText: 'Araştırma kapsamı ile ürün kataloğu ayrı dizinlerde tarihli olarak yayımlanır.',
+        links: [
+          { label: '15 yatırım alanını görün', href: ctx.page('investment_focus') },
+          { label: '73 ürün planını inceleyin', href: ctx.page('product_vision') },
+        ],
+      },
+    ],
+  },
+  'en-GB': {
+    kicker: 'Corporate group architecture',
+    title: 'Ownership, authority and legal boundaries across four layers',
+    lead: `The structure under ${company.legal_company_name} separates parent-level capital allocation, independent venture operations, shared software architecture and long-term research scope.`,
+    pickerLabel: 'Select a group layer to inspect',
+    diagramNote: 'Select any layer to compare its legal standing, decision authority and contractual boundary.',
+    tiers: [
+      {
+        code: '01',
+        badge: 'Parent legal entity',
+        title: 'Holding Company and Capital Allocation',
+        entity: `${company.legal_company_name} (Başakşehir, Istanbul)`,
+        lead: 'The Istanbul-registered joint-stock parent company responsible for capital allocation, equity ownership decisions and group-level public disclosures.',
+        authorityLabel: 'Decision and representation authority',
+        authority: 'Decides which technology ventures receive equity capital, manages its own shareholdings and approves statements published on behalf of the parent company.',
+        boundaryLabel: 'Contractual and legal boundary',
+        boundary: 'Does not automatically become a party to customer or supplier agreements signed by portfolio ventures. Bears contractual liability only where named as the contracting legal entity.',
+        recordLabel: 'Verification record',
+        recordText: 'Registered address, tax office and tax number are published in the formal legal notice.',
+        links: [
+          { label: 'View legal notice', href: ctx.page('impressum') },
+          { label: 'Corporate governance and responsibility', href: ctx.page('stewardship') },
+        ],
+      },
+      {
+        code: '02',
+        badge: 'Equity ownership layer',
+        title: 'Independent Technology Ventures',
+        entity: 'Separately incorporated operating companies',
+        lead: `Each venture in which ${site.holdingName} holds equity operates as a distinct legal entity led by its own founders and management team.`,
+        authorityLabel: 'Decision and representation authority',
+        authority: 'Founding teams retain operational command over product roadmaps, engineering priorities, pricing, recruitment and customer support.',
+        boundaryLabel: 'Contractual and legal boundary',
+        boundary: 'Customer contracts, invoices, service commitments and supplier arrangements are executed under each venture’s own registered company name. One venture’s decision never binds another.',
+        recordLabel: 'Verification record',
+        recordText: 'Equity relationships appear in the portfolio strictly within the scope of explicit disclosure permissions.',
+        links: [
+          { label: 'Review portfolio disclosures', href: ctx.page('portfolio') },
+          { label: 'Our investment approach', href: ctx.page('approach') },
+        ],
+      },
+      {
+        code: '03',
+        badge: 'Shared software architecture',
+        title: 'Identity and Platform Infrastructure',
+        entity: `${site.idpass.name} and ${site.corecore.name} (in development)`,
+        lead: 'Authentication and multi-company application platform layers are developed as dedicated technical architectures, tracked separately from external venture investments.',
+        authorityLabel: 'Decision and representation authority',
+        authority: `${site.idpass.name} verifies the identity of a user signing in. The ${site.corecore.name} design governs company membership and task-level permissions within applications.`,
+        boundaryLabel: 'Contractual and legal boundary',
+        boundary: `The ${site.corecore.name} architecture specifies a separate site and database per company. Sharing technical infrastructure never merges company records or equity ownership.`,
+        recordLabel: 'Verification record',
+        recordText: 'Both platforms remain in development and are not yet open for commercial registration.',
+        links: [
+          { label: 'Check current product status', href: ctx.page('product_status') },
+          { label: 'Explore the technology ecosystem', href: ctx.page('ecosystem') },
+        ],
+      },
+      {
+        code: '04',
+        badge: 'Scope and planning ring-fence',
+        title: 'Research Fields and Planned Products',
+        entity: '15 technology fields and 73 planned products (not legal entities)',
+        lead: 'Investment research theses and the long-term software catalogue define intellectual and product scope rather than the number of group subsidiaries.',
+        authorityLabel: 'Decision and representation authority',
+        authority: 'The investment team examines technical and economic evidence across 15 technology fields in 5 axes, while the product catalogue defines 73 enterprise software topics across 8 areas.',
+        boundaryLabel: 'Contractual and legal boundary',
+        boundary: 'Listing a technology field or planned product confirms neither a completed equity transaction in that field nor commercial availability of an application.',
+        recordLabel: 'Verification record',
+        recordText: 'Research fields and planned products are maintained in separate dated public directories.',
+        links: [
+          { label: 'Explore all 15 investment fields', href: ctx.page('investment_focus') },
+          { label: 'Browse 73 planned products', href: ctx.page('product_vision') },
+        ],
+      },
+    ],
+  },
+  'de-DE': {
+    kicker: 'Architektur der Unternehmensgruppe',
+    title: 'Eigentum, Entscheidungsbefugnis und rechtliche Grenzen auf vier Ebenen',
+    lead: `Die Struktur unter der ${company.legal_company_name} trennt Kapitalallokation der Dachgesellschaft, eigenständige Führung der Beteiligungen, gemeinsame Softwarearchitektur und langfristigen Forschungsumfang.`,
+    pickerLabel: 'Gruppenebene zur Prüfung auswählen',
+    diagramNote: 'Wählen Sie eine Ebene, um Rechtsstellung, Entscheidungsbefugnis und Vertragsgrenzen zu vergleichen.',
+    tiers: [
+      {
+        code: '01',
+        badge: 'Dachgesellschaft',
+        title: 'Holding und Kapitalallokation',
+        entity: `${company.legal_company_name} (Başakşehir, Istanbul)`,
+        lead: 'Die in Istanbul eingetragene Aktiengesellschaft verantwortet Kapitalallokation, Beteiligungsentscheidungen und öffentliche Mitteilungen auf Gruppenebene.',
+        authorityLabel: 'Entscheidungs- und Vertretungsbefugnis',
+        authority: 'Entscheidet über Eigenkapitalbeteiligungen an Technologieunternehmen, verwaltet die eigenen Gesellschaftsanteile und gibt Mitteilungen im Namen der Dachgesellschaft frei.',
+        boundaryLabel: 'Vertrags- und Haftungsgrenze',
+        boundary: 'Wird nicht automatisch Vertragspartei von Kunden- oder Lieferantenverträgen einzelner Beteiligungen. Maßgeblich ist ausschließlich der im jeweiligen Vertrag genannte Rechtsträger.',
+        recordLabel: 'Prüfungsgrundlage',
+        recordText: 'Anschrift, Steueramt und Steuernummer sind im Impressum vollständig ausgewiesen.',
+        links: [
+          { label: 'Angaben im Impressum prüfen', href: ctx.page('impressum') },
+          { label: 'Unternehmensführung und Verantwortung', href: ctx.page('stewardship') },
+        ],
+      },
+      {
+        code: '02',
+        badge: 'Beteiligungsebene',
+        title: 'Eigenständige Technologieunternehmen',
+        entity: 'Rechtlich selbstständige Betriebsgesellschaften',
+        lead: `Jedes Unternehmen, an dem sich ${site.holdingName} beteiligt, agiert als eigener Rechtsträger unter der Leitung seines Gründungsteams.`,
+        authorityLabel: 'Entscheidungs- und Vertretungsbefugnis',
+        authority: 'Die Gründungsteams bestimmen Produktplanung, technische Prioritäten, Preisgestaltung, Personalaufbau und Kundenbetreuung eigenständig.',
+        boundaryLabel: 'Vertrags- und Haftungsgrenze',
+        boundary: 'Kundenverträge, Rechnungen, Leistungszusagen und Einkauf laufen unter dem eingetragenen Firmennamen des jeweiligen Unternehmens. Entscheidungen eines Unternehmens binden kein anderes.',
+        recordLabel: 'Prüfungsgrundlage',
+        recordText: 'Beteiligungen werden im Portfolio nur im Rahmen ausdrücklicher Veröffentlichungsfreigaben genannt.',
+        links: [
+          { label: 'Veröffentlichtes Portfolio ansehen', href: ctx.page('portfolio') },
+          { label: 'Unser Investitionsansatz', href: ctx.page('approach') },
+        ],
+      },
+      {
+        code: '03',
+        badge: 'Gemeinsame Softwarearchitektur',
+        title: 'Identitäts- und Plattforminfrastruktur',
+        entity: `${site.idpass.name} und ${site.corecore.name} (in Entwicklung)`,
+        lead: 'Authentifizierung und mandantenfähige Anwendungsplattform entstehen als eigene technische Architekturen und werden getrennt von externen Beteiligungen geführt.',
+        authorityLabel: 'Entscheidungs- und Vertretungsbefugnis',
+        authority: `${site.idpass.name} prüft die Identität bei der Anmeldung. Das Konzept von ${site.corecore.name} regelt Unternehmensmitgliedschaft und Berechtigungen je Vorgang.`,
+        boundaryLabel: 'Vertrags- und Haftungsgrenze',
+        boundary: `Die Architektur von ${site.corecore.name} sieht je Unternehmen eine eigene Website und Datenbank vor. Gemeinsame Technik verbindet weder Datenbestände noch Eigentumsverhältnisse.`,
+        recordLabel: 'Prüfungsgrundlage',
+        recordText: 'Beide Plattformen befinden sich in Entwicklung und sind noch nicht für den produktiven Betrieb geöffnet.',
+        links: [
+          { label: 'Aktuellen Produktstatus prüfen', href: ctx.page('product_status') },
+          { label: 'Technologieökosystem ansehen', href: ctx.page('ecosystem') },
+        ],
+      },
+      {
+        code: '04',
+        badge: 'Abgrenzung von Forschung und Planung',
+        title: 'Technologiefelder und Produktpläne',
+        entity: '15 Technologiefelder und 73 Produktpläne (keine Rechtsträger)',
+        lead: 'Untersuchte Technologiefelder und der langfristige Softwarekatalog beschreiben den fachlichen Rahmen, nicht die Anzahl von Tochtergesellschaften.',
+        authorityLabel: 'Entscheidungs- und Vertretungsbefugnis',
+        authority: 'Das Investmentteam analysiert technische und wirtschaftliche Nachweise in 15 Feldern auf 5 Achsen. Der Produktkatalog gliedert 73 geplante Anwendungen in 8 Bereiche.',
+        boundaryLabel: 'Vertrags- und Haftungsgrenze',
+        boundary: 'Die Darstellung eines Feldes oder Produktplans belegt weder eine vollzogene Beteiligung noch die kommerzielle Verfügbarkeit einer Software.',
+        recordLabel: 'Prüfungsgrundlage',
+        recordText: 'Forschungsfelder und Produktkatalog werden in getrennten Verzeichnissen dokumentiert.',
+        links: [
+          { label: 'Alle 15 Technologiefelder', href: ctx.page('investment_focus') },
+          { label: '73 geplante Produkte prüfen', href: ctx.page('product_vision') },
+        ],
+      },
+    ],
+  },
+};
+
+const copy = pick(content, ctx.locale);
+---
+<section class="section band-ink group-architecture" aria-labelledby="group-architecture-title" data-group-architecture>
+  <div class="wrap">
+    <div class="arch-head">
+      <div>
+        <p class="kicker">{copy.kicker}</p>
+        <h2 id="group-architecture-title">{copy.title}</h2>
+      </div>
+      <p class="section-lead">{copy.lead}</p>
+    </div>
+
+    <div class="arch-grid">
+      <div class="arch-selector">
+        <div class="arch-schematic" aria-hidden="true">
+          <svg viewBox="0 0 360 220" fill="none" focusable="false" aria-hidden="true">
+            <g class="arch-node selected" data-arch-node="0">
+              <rect x="86" y="14" width="188" height="40" rx="8" class="node-fill" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="110" cy="34" r="7" fill="currentColor" />
+              <path d="M128 30H248M128 39H208" stroke="currentColor" stroke-width="2" />
+            </g>
+            <path class="arch-link selected" data-arch-wire="1" d="M145 54V82H96V96" stroke="currentColor" stroke-width="1.6" />
+            <path class="arch-link" data-arch-wire="2" d="M215 54V82H264V96" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4" />
+            <g class="arch-node" data-arch-node="1">
+              <rect x="18" y="96" width="154" height="44" rx="8" class="node-fill" stroke="currentColor" stroke-width="1.6" />
+              <rect x="32" y="110" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5" />
+              <rect x="54" y="110" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5" />
+              <path d="M80 114H156M80 123H134" stroke="currentColor" stroke-width="1.8" />
+            </g>
+            <g class="arch-node" data-arch-node="2">
+              <rect x="188" y="96" width="154" height="44" rx="8" class="node-fill" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="212" cy="118" r="9" stroke="currentColor" stroke-width="1.5" />
+              <path d="M230 114H324M230 123H298" stroke="currentColor" stroke-width="1.8" />
+            </g>
+            <path d="M18 156H342" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 5" />
+            <g class="arch-node" data-arch-node="3">
+              <rect x="36" y="170" width="288" height="36" rx="8" class="node-fill" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" />
+              <circle cx="62" cy="188" r="5" fill="currentColor" />
+              <circle cx="80" cy="188" r="5" stroke="currentColor" stroke-width="1.5" />
+              <path d="M98 184H300M98 193H242" stroke="currentColor" stroke-width="1.8" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="arch-note" data-arch-note hidden>{copy.diagramNote}</p>
+
+        <div class="tier-controls" role="tablist" aria-orientation="vertical" aria-label={copy.pickerLabel} data-tier-controls hidden>
+          {copy.tiers.map((tier, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`group-tier-tab-${index}`}
+              class="tier-btn"
+              data-tier-btn={index}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`group-tier-panel-${index}`}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <span class="tier-code" aria-hidden="true">{tier.code}</span>
+              <span class="tier-label">
+                <span class="tier-title">{tier.title}</span>
+                <span class="tier-badge">{tier.badge}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="tier-panels" id="group-tier-panels">
+        {copy.tiers.map((tier, index) => (
+          <div class="tier-card" id={`group-tier-panel-${index}`} data-tier-panel={index}>
+            <header class="tier-card-head">
+              <p class="tier-eyebrow">
+                <span class="tier-num">{tier.code}</span>
+                <span>{tier.badge}</span>
+              </p>
+              <h3>{tier.title}</h3>
+              <p class="tier-entity">{tier.entity}</p>
+              <p class="tier-lead">{tier.lead}</p>
+            </header>
+
+            <dl class="tier-matrix">
+              <div>
+                <dt>{tier.authorityLabel}</dt>
+                <dd>{tier.authority}</dd>
+              </div>
+              <div>
+                <dt>{tier.boundaryLabel}</dt>
+                <dd>{tier.boundary}</dd>
+              </div>
+              <div>
+                <dt>{tier.recordLabel}</dt>
+                <dd>{tier.recordText}</dd>
+              </div>
+            </dl>
+
+            <ul class="tier-links" role="list">
+              {tier.links.map((link) => (
+                <li>
+                  <a class="more" href={link.href}>
+                    <span>{link.label}</span>
+                    <Icon name="arrow" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-group-architecture]').forEach((root) => {
+    const controlsWrap = root.querySelector<HTMLElement>('[data-tier-controls]');
+    const note = root.querySelector<HTMLElement>('[data-arch-note]');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-tier-btn]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-tier-panel]')];
+    const nodes = [...root.querySelectorAll<SVGGElement>('[data-arch-node]')];
+    const wires = [...root.querySelectorAll<SVGPathElement>('[data-arch-wire]')];
+    if (!controlsWrap || !buttons.length || !panels.length) return;
+
+    panels.forEach((panel, i) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', buttons[i].id);
+    });
+
+    function select(index: number, moveFocus = false) {
+      buttons.forEach((btn, i) => {
+        const active = i === index;
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        panel.inert = i !== index;
+      });
+      nodes.forEach((node, i) => {
+        node.classList.toggle('selected', i === index);
+        node.classList.toggle('muted', i !== index);
+      });
+      wires.forEach((wire) => {
+        const target = Number(wire.dataset.archWire);
+        wire.classList.toggle('selected', index === 0 || index === target);
+      });
+      if (moveFocus) buttons[index].focus();
+    }
+
+    select(0);
+    controlsWrap.hidden = false;
+    if (note) note.hidden = false;
+
+    buttons.forEach((btn, i) => {
+      btn.addEventListener('click', () => select(i));
+      btn.addEventListener('keydown', (event) => {
+        let next = -1;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (i + 1) % buttons.length;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (i - 1 + buttons.length) % buttons.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = buttons.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          select(next, true);
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .group-architecture {
+    overflow-wrap: break-word;
+  }
+
+  .arch-head {
+    display: grid;
+    gap: var(--sp-5);
+    margin-block-end: var(--sp-7);
+  }
+
+  .arch-head h2 {
+    margin-block-start: var(--sp-2);
+  }
+
+  .arch-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: start;
+  }
+
+  .arch-selector {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .arch-schematic {
+    padding: var(--sp-4);
+    border-radius: var(--r-lg);
+    background: var(--c-inverse-2);
+    color: var(--c-inverse-link);
+  }
+
+  .arch-schematic svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .node-fill {
+    fill: var(--c-inverse);
+    transition: fill var(--dur) var(--ease);
+  }
+
+  .arch-node {
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .arch-node.muted {
+    opacity: 0.48;
+  }
+
+  .arch-node.selected .node-fill {
+    fill: var(--c-inverse-2);
+  }
+
+  .arch-link {
+    opacity: 0.45;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .arch-link.selected {
+    opacity: 1;
+  }
+
+  .arch-note {
+    color: var(--c-on-inverse-2);
+    font-size: var(--fs-small);
+  }
+
+  .tier-controls {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  .tier-btn {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-3);
+    align-items: start;
+    width: 100%;
+    min-height: var(--hit);
+    padding: var(--sp-3) var(--sp-4);
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--c-inverse-2);
+    color: var(--c-on-inverse);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .tier-btn:hover {
+    background: var(--c-inverse-line);
+  }
+
+  .tier-btn:hover:not([aria-selected="true"]) :is(.tier-code, .tier-badge) {
+    color: var(--c-on-inverse);
+  }
+
+  .group-architecture .tier-btn[aria-selected="true"],
+  .group-architecture .tier-btn[aria-selected="true"]:focus-visible,
+  :global(html[data-kbd]) .group-architecture .tier-btn[aria-selected="true"]:focus {
+    --c-focus: var(--c-on-inverse);
+    background: var(--c-inverse-selected);
+    color: var(--c-on-inverse);
+  }
+
+  .tier-code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-strong);
+    font-variant-numeric: tabular-nums;
+    padding-block-start: var(--sp-1);
+    color: var(--c-inverse-link);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .tier-btn[aria-selected="true"] .tier-code {
+    color: var(--c-on-inverse);
+  }
+
+  .tier-label {
+    display: grid;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .tier-title {
+    font-weight: var(--fw-strong);
+    line-height: var(--lh-chip);
+  }
+
+  .tier-badge {
+    font-size: var(--fs-small);
+    color: var(--c-on-inverse-2);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .tier-btn[aria-selected="true"] .tier-badge {
+    color: var(--c-on-inverse);
+  }
+
+  .tier-panels {
+    display: grid;
+    gap: var(--sp-5);
+    min-width: 0;
+  }
+
+  :global(html.js) .arch-grid:has([data-tier-controls]:not([hidden])) .tier-panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  :global(html.js) .arch-grid:has([data-tier-controls]:not([hidden])) .tier-card {
+    grid-area: 1 / 1;
+  }
+
+  .tier-panels [inert] {
+    visibility: hidden;
+  }
+
+  .tier-card {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-5);
+    padding: var(--sp-6);
+    border-radius: var(--r-lg);
+    background: var(--c-inverse-2);
+    color: var(--c-on-inverse);
+  }
+
+  .tier-card-head {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  .tier-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+    color: var(--c-inverse-link);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+  }
+
+  .tier-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tier-entity {
+    color: var(--c-inverse-link);
+    font-weight: var(--fw-medium);
+  }
+
+  .tier-lead {
+    color: var(--c-on-inverse-2);
+    max-width: var(--measure);
+  }
+
+  .tier-matrix {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .tier-matrix > div {
+    display: grid;
+    gap: var(--sp-2);
+    padding-block-start: var(--sp-4);
+    border-block-start: var(--line-w) solid var(--c-inverse-line);
+  }
+
+  .tier-matrix dt {
+    color: var(--c-on-inverse);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-strong);
+  }
+
+  .tier-matrix dd {
+    color: var(--c-on-inverse-2);
+  }
+
+  .tier-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+    padding-block-start: var(--sp-3);
+    border-block-start: var(--line-w) solid var(--c-inverse-line);
+  }
+
+  .tier-links .more {
+    color: var(--c-inverse-link);
+  }
+
+  .tier-links .more:hover {
+    color: var(--c-on-inverse);
+  }
+
+  @media (min-width: 56rem) {
+    .arch-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--sp-8);
+      align-items: end;
+    }
+
+    .arch-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--sp-7);
+    }
+  }
+</style>

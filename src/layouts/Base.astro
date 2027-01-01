@@ -401,7 +401,7 @@ const theme = {
         }
       })();
     </script>
-    {ctx.route?.record?.sections?.some((s: {type: string}) => s.type === 'tabs') && (
+    {(ctx.route?.record?.sections?.some((s: {type: string}) => s.type === 'tabs') || ctx.route?.id?.startsWith('focus_')) && (
       <script is:inline>
         // Tabs (WAI-ARIA APG, automatic activation). Without JavaScript every panel is shown in
         // order under its own heading; with it the tab list appears and one panel is visible.

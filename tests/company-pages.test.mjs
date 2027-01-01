@@ -21,7 +21,9 @@ for (const locale of LOCALE_CODES) {
     const portfolio = page('portfolio');
     const {texts, summary} = portfolio.translations[locale];
     assert.equal(portfolio.sections[0].id, 'disclosure');
-    assert.doesNotMatch(JSON.stringify({texts,summary}), /corecore|idpass|73/);
+    assert.doesNotMatch(JSON.stringify({texts,summary}), /73/);
+    assert.match(texts.disclosure.md, /December 2025|Dezember 2025|Aralık 2025/);
+    for (const slug of ['corecore', 'idp-pass']) assert.ok(texts.disclosure.md.includes('/~portfolio/' + slug));
     assert.match(texts.disclosure.md, /\/~page\/approach/);
     const details = withAmerican(parse(readFileSync(new URL('../src/content/portfolio/corecore.yaml', import.meta.url), 'utf8')));
     const {body} = details.translations[locale];

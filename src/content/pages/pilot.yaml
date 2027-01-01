@@ -4,79 +4,232 @@ owner: company
 image: head-investors
 sections:
   - id: method
-    type: statement
-  - id: example
-    type: statement
+    type: steps
+    items:
+      - id: step_task
+      - id: step_baseline
+      - id: step_stop
+      - id: step_owner
+  - id: matrix
+    type: table
     band: true
+  - id: example
+    type: bento
+    items:
+      - { id: role_ops, icon: layers }
+      - { id: role_team, icon: code }
+      - { id: role_buyer, icon: check }
   - id: template
     type: statement
+    band: true
+  - id: faq
+    type: faq
+    items:
+      - id: q_paid
+      - id: q_small
+      - id: q_scope
 translations:
   tr-TR:
     status: published
     title: "Pilot proje planı"
-    summary: "Pilot projenin değeri, sınırlı bir denemenin sonunda hangi kararın alınabileceğine bağlıdır. Kapsam, süre ve ölçütler müşteriyle birlikte belirlenir."
+    summary: "Pilot projenin değeri, sınırlı bir denemenin sonunda hangi somut kararın alınabileceğine bağlıdır. Kapsam, başlangıç ölçümü, durdurma şartı ve karar sahibi başlamadan önce müşteriyle birlikte yazılır."
     texts:
       method:
-        title: "Tek bir iş seçin"
-        md: |
-          İşi bugün nasıl yaptığınızı ölçün. Deneme boyunca aynı tür işleri karşılaştırın. Sonuçları kimin kaydedeceğini ve denemeyi kimin durdurabileceğini yazın.
+        title: "Karar üreten bir pilotu kurmanın dört adımı"
+        text: "Ucu açık ücretsiz denemeler yerine iki tarafın da zamanını koruyan yazılı bir sınama çerçevesi kurun."
+      step_task:
+        title: "Tek ve tekrarlanan bir görev seçin"
+        text: "Tüm departmanı dönüştürmek yerine haftada onlarca kez tekrarlanan tek ürünlü sipariş hazırlama veya talep yönlendirme gibi dar bir işlem belirleyin."
+      step_baseline:
+        title: "Mevcut durumu başlamadan ölçün"
+        text: "Yeni aracı devreye almadan önce aynı görevin bugün ortalama kaç dakika sürdüğünü ve kaç hata ürettiğini mevcut kayıtlardan çıkarın."
+      step_stop:
+        title: "Açık durdurma ve geri dönüş kuralı koyun"
+        text: "Hata oranı yükselirse veya işlem süresi uzarsa denemeyi kimin durduracağını ve eski işleyişe nasıl dönüleceğini baştan tanımlayın."
+      step_owner:
+        title: "Karar gününü ve sorumluyu sabitleyin"
+        text: "Deneme bittiğinde sonuçları kimin inceleyeceğini ve hedef tutarsa bir sonraki ticari adımın ne olacağını ilk günden takvime bağlayın."
+      matrix:
+        title: "İyi tanımlanmış pilot ile belirsiz denemenin farkı"
+        text: "Deneme başlamadan önce dört temel koşulun yazılı olup olmadığını kontrol edin."
+        caption: "Yapılandırılmış pilot proje ile belirsiz ürün denemesinin karşılaştırması"
+        head:
+          - "Boyut"
+          - "Karar üreten pilot planı"
+          - "Belirsiz ürün denemesi"
+          - "Sonuca etkisi"
+        rows:
+          - ["Başlangıç verisi", "Son iki haftadaki benzer işlerin ölçülmüş ortalaması", "Tahmini veya ölçülmemiş genel izlenim", "İyileşmenin kanıtlanabilmesi"]
+          - ["Kapsam ve süre", "Tek görev, sabit ekip ve 2 ile 4 hafta arası takvim", "Sürekli yeni özellik eklenen açık uçlu kullanım", "Karşılaştırılabilir temiz örneklem"]
+          - ["Güvenlik sınırı", "Hata artışında aynı gün eski listeye dönüş planı", "Sorun çıktığında belirsiz müdahale sırası", "Müşteri operasyonunun korunması"]
+          - ["Bitiş kararı", "Hedef sağlanırsa geçilecek sözleşme veya genişleme adımı", "Deneme sonunda yeniden sıfırdan toplantı arama", "Satış döngüsünün öngörülebilirliği"]
+        note: "Örneklem sayısı beklenenden düşük kalırsa başarı ilan etmek yerine kaç ek gözlem gerektiğini rapora yazın."
       example:
-        title: "Örnek deneme"
-        md: |
-          Bir depo ekibi sipariş başına ortalama 12 dakika harcıyor. İki hafta boyunca tek ürünlü siparişlerde yeni listeyi deniyor. Hedef, hata oranını artırmadan süreyi 9 dakikaya indirmek. Hatalar artarsa ekip eski listeye dönüyor.
+        title: "İki haftalık depo pilotunda görev dağılımı"
+        text: "Sipariş hazırlama süresini 12 dakikadan 9 dakikaya indirmeyi sınayan kurgusal denemede üç rolün sorumluluğu."
+      role_ops:
+        title: "Saha sorumlusu"
+        text: "Tek ürünlü siparişleri ayırır, vardiya sonundaki tamamlama süresini ve iade veya düzeltme sayısını günlük olarak kaydeder."
+      role_team:
+        title: "Girişim uygulama ekibi"
+        text: "Deneme süresince kapsamı değiştirmeden yalnızca kurulum hatasını izler ve saha ekibinin takıldığı ekran adımlarını not eder."
+      role_buyer:
+        title: "Karar verici yönetici"
+        text: "İkinci haftanın sonunda hata oranı artmadan 9 dakika hedefine ulaşılıp ulaşılmadığını inceler ve yaygınlaştırma kararını verir."
       template:
-        title: "Plan taslağı"
-        md: |
-          [Ekip], [süre] boyunca [işi] deneyecek. Başlangıç değeri [değer], hedef [hedef]. [Koşul] gerçekleşirse [sorumlu] denemeyi durduracak.
+        title: "Kopyalanabilir pilot mutabakat taslağı"
+        lead: "Tek sayfalık pilot özetinizi müşteriyle ve yatırım başvurunuzda aynı netlikle paylaşabilirsiniz."
+        md: |-
+          [Ekip], [süre] boyunca yalnızca [tanımlı görevi] deneyecek. Mevcut başlangıç değeri [değer], hedeflenen sonuç [hedef] düzeyidir. Deneme sırasında [durdurma koşulu] görülürse [sorumlu kişi] çalışmayı durdurup önceki düzene dönecek.
 
-          Süre sonunda [karar sahibi] sonuçları inceleyecek. Veri azsa hangi ek ölçüme ihtiyaç olduğunu yazın.
+          [Tarih] itibarıyla [karar sahibi] kayıtları inceleyecek. Örneklem yetersiz kalırsa hangi ek ölçümün yapılacağı yazılı olarak eklenecek.
 
-          [Tüm kurucu rehberleri](/~page/founder_library)
-
-          [Girişim başvurusunu hazırlayın](/~page/founders)
+          Diğer hazırlık adımları için [tüm kurucu rehberlerine](/~page/founder_library) dönebilir veya [girişim başvurunuzu](/~page/founders) oluşturabilirsiniz.
+      faq:
+        title: "Pilot projeler hakkında sık sorulan sorular"
+        text: "Ücretlendirme, düşük veri hacmi ve kapsam değişikliği hakkında pratik yanıtlar."
+      q_paid:
+        title: "Pilot çalışma ücretli mi yoksa ücretsiz mi olmalıdır?"
+        text: "Ücret veya sembolik bedelden daha kritik olan şey müşterinin saha zamanı, veri kaydı ve karar toplantısı taahhüdü vermesidir. Ücretli pilot bütçe sahipliğini ayrıca doğrular."
+      q_small:
+        title: "Deneme süresinde yeterli sayıda işlem gerçekleşmezse ne yapılmalı?"
+        text: "Küçük sayılardan abartılı yüzde çıkarmayın. Gerçekleşen işlem adedini olduğu gibi yazın ve anlamlı karşılaştırma için gereken ek süreyi belirtin."
+      q_scope:
+        title: "Müşteri pilot ortasında yeni özellik isterse eklenmeli mi?"
+        text: "Mevcut ölçümü bozacak değişiklikleri pilot bitimine erteleyin. Yeni talebi ikinci aşama notu olarak kaydetmek ilk denemenin kanıt değerini korur."
   en-GB:
     status: published
     title: "Pilot project plan"
-    summary: "A pilot is useful when it informs a decision. The customer and the team agree on scope, timing and the evidence they will use to decide what follows."
+    summary: "A pilot creates value only when it informs a clear decision at the end. Scope, baseline measurement, stop rules and the decision owner are agreed in writing with the customer before starting."
     texts:
       method:
-        title: "Choose one task"
-        md: |
-          Measure how the team works today. Compare similar tasks during the trial. Name the people who will record results and who can stop the trial.
+        title: "Four steps to design a decision-grade pilot"
+        text: "Replace open-ended free trials with a bounded framework that protects both teams’ operational time."
+      step_task:
+        title: "Isolate one repeatable task"
+        text: "Select a high-frequency task such as single-item order picking or support ticket triage rather than overhauling an entire department."
+      step_baseline:
+        title: "Measure the current baseline first"
+        text: "Record average completion minutes and error counts from recent historical logs before introducing the new workflow."
+      step_stop:
+        title: "Set an explicit stop and rollback rule"
+        text: "Agree upfront who halts the trial and restores the previous checklist if errors climb or processing slows down."
+      step_owner:
+        title: "Fix the review date and decision owner"
+        text: "Schedule the final review on day one and state what commercial step follows if target criteria are met."
+      matrix:
+        title: "Structured pilot charter versus an unfocused trial"
+        text: "Verify four essential elements before a customer trial goes live."
+        caption: "Comparison between a decision-grade pilot plan and an open-ended software trial"
+        head:
+          - "Element"
+          - "Decision-grade pilot"
+          - "Unfocused trial"
+          - "Impact on outcome"
+        rows:
+          - ["Baseline record", "Measured average from comparable tasks over prior weeks", "Rough verbal impression with no log", "Establishes verifiable delta"]
+          - ["Scope and window", "Single workflow, fixed team and 2 to 4 week schedule", "Rolling feature requests with no end date", "Keeps sample comparable"]
+          - ["Safety guardrail", "Same-day rollback trigger if error rates rise", "Unclear escalation when exceptions occur", "Protects live customer operations"]
+          - ["Closing decision", "Pre-agreed rollout or contract step if target holds", "Searching for a sponsor after the trial ends", "Predictable commercial progression"]
+        note: "When transaction volume during the window turns out smaller than expected, report raw counts rather than inflated percentages."
       example:
-        title: "Example trial"
-        md: |
-          A warehouse team averages 12 minutes per order. It tries a new checklist on single-item orders for two weeks. The aim is nine minutes without a higher error rate. If errors increase, the team restores the previous checklist.
+        title: "Role division in a two-week warehouse pilot"
+        text: "How responsibilities divide across three roles in a trial targeting nine minutes per single-item order."
+      role_ops:
+        title: "Site operations lead"
+        text: "Routes eligible single-item orders to the trial flow and logs daily completion times alongside picking corrections."
+      role_team:
+        title: "Venture implementation team"
+        text: "Keeps trial scope frozen, monitors technical stability and notes steps where operators hesitate without altering the test mid-run."
+      role_buyer:
+        title: "Decision-making sponsor"
+        text: "Reviews week-two completion and error records against the nine-minute target to authorise broader rollout or stop."
       template:
-        title: "Plan outline"
-        md: |
-          [Team] will try [task] for [duration]. The starting value is [value]. The target is [target]. If [condition] occurs, [owner] will stop the trial.
+        title: "Copy-ready pilot charter outline"
+        lead: "Use the same concise charter to align with a customer sponsor and to summarise trial design in an application."
+        md: |-
+          [Team] will run [defined task] for [duration]. The measured starting baseline is [value] and the target is [target]. If [stop condition] occurs, [owner] will halt the trial and revert to the prior routine.
 
-          [Decision maker] will review the results at the end. If evidence is limited, specify what else to measure.
+          On [date], [decision maker] will review the logged outcomes. If sample volume remains limited, record what additional observations are needed.
 
-          [All founder guides](/~page/founder_library)
-
-          [Prepare your application](/~page/founders)
+          Return to [all founder guides](/~page/founder_library) or proceed to [prepare your application](/~page/founders).
+      faq:
+        title: "Frequently asked questions on pilot trials"
+        text: "Practical guidance on paid pilots, small sample counts and mid-trial feature requests."
+      q_paid:
+        title: "Should early enterprise pilots be paid or free?"
+        text: "Committed operator time, baseline data access and a scheduled sponsor review matter most, while a paid fee additionally validates budget ownership."
+      q_small:
+        title: "What if fewer cases occur during the trial window than planned?"
+        text: "Report exact numerator and denominator counts honestly and note the extended window needed before drawing firm conclusions."
+      q_scope:
+        title: "Should we build extra features requested mid-pilot?"
+        text: "Log new requests for phase two while keeping the active pilot workflow stable so before-and-after measurements remain valid."
   de-DE:
     status: published
     title: "Pilotprojekt planen"
-    summary: "Ein Pilotprojekt schafft eine Entscheidungsgrundlage. Gemeinsam legen Kunde und Projektteam Umfang, Laufzeit und Kriterien für das weitere Vorgehen fest."
+    summary: "Ein Pilotprojekt ist dann wertvoll, wenn an seinem Ende eine klare Entscheidung steht. Umfang, Ausgangswert, Abbruchregel und Entscheidungsrolle werden vor Beginn gemeinsam festgelegt."
     texts:
       method:
-        title: "Eine Aufgabe auswählen"
-        md: |
-          Messen Sie den bisherigen Ablauf. Vergleichen Sie im Versuch gleichartige Aufgaben. Legen Sie fest, wer Ergebnisse erfasst und wer den Versuch stoppen darf.
+        title: "In vier Schritten zum entscheidungsfähigen Pilotversuch"
+        text: "Ein klar begrenzter Versuchsplan schützt den laufenden Betrieb und liefert belastbare Vergleichswerte."
+      step_task:
+        title: "Eine einzelne, wiederkehrende Aufgabe wählen"
+        text: "Begrenzen Sie den Versuch auf einen häufigen Vorgang wie Einzelartikelaufträge oder Ticketzuordnung statt auf eine ganze Abteilung."
+      step_baseline:
+        title: "Bisherigen Ausgangswert vorab messen"
+        text: "Erfassen Sie durchschnittliche Bearbeitungszeit und Fehlerquote des heutigen Verfahrens anhand realer Protokolle vor Versuchsbeginn."
+      step_stop:
+        title: "Klare Abbruch- und Rückkehrregel definieren"
+        text: "Legen Sie vorab fest, wer den Test bei steigender Fehlerquote beendet und wie sofort zum bisherigen Ablauf zurückgekehrt wird."
+      step_owner:
+        title: "Auswertungstermin und Entscheider benennen"
+        text: "Terminieren Sie die Abschlussprüfung vor dem Start und halten Sie fest, welcher Schritt bei erreichtem Ziel folgt."
+      matrix:
+        title: "Strukturierter Pilotplan gegenüber unverbindlichem Test"
+        text: "Vier Merkmale entscheiden darüber, ob ein Versuch verwertbare Belege liefert."
+        caption: "Vergleich zwischen einem klar abgegrenzten Pilotprojekt und einem offenen Produkttest"
+        head:
+          - "Merkmal"
+          - "Entscheidungsfähiger Pilot"
+          - "Offener Produkttest"
+          - "Wirkung auf das Ergebnis"
+        rows:
+          - ["Ausgangswert", "Gemessener Durchschnitt vergleichbarer Vorgänge der Vorwochen", "Ungefähre Schätzung ohne Messprotokoll", "Nachweisbare Veränderung"]
+          - ["Umfang und Dauer", "Eine Aufgabe, festes Team und 2 bis 4 Wochen Laufzeit", "Laufend wechselnde Wünsche ohne Endtermin", "Saubere Vergleichbarkeit"]
+          - ["Betriebsschutz", "Sofortige Rückkehr zum alten Ablauf bei mehr Fehlern", "Unklare Zuständigkeit bei Störungen", "Sicherheit im Tagesgeschäft"]
+          - ["Folgeschritt", "Vorab benannter Ausbau- oder Vertragsentscheid", "Suche nach Zuständigen erst nach Testende", "Planbarer Vertriebsverlauf"]
+        note: "Bleibt die Fallzahl im Testzeitraum gering, nennen Sie die exakten Stückzahlen statt überhöhter Prozentwerte."
       example:
-        title: "Beispiel aus dem Lager"
-        md: |
-          Ein Lagerteam braucht im Schnitt zwölf Minuten pro Bestellung. Zwei Wochen lang testet es eine neue Liste für Bestellungen mit einem Artikel. Das Ziel sind neun Minuten bei höchstens gleicher Fehlerquote. Steigt die Quote, nutzt das Team wieder die alte Liste.
+        title: "Rollenverteilung in einem zweiwöchigen Lagerpiloten"
+        text: "Aufgaben dreier Rollen beim Versuch, die Auftragszeit von zwölf auf neun Minuten zu senken."
+      role_ops:
+        title: "Schicht- oder Lagerleitung"
+        text: "Wählt passende Einzelaufträge aus und protokolliert täglich Bearbeitungsdauer sowie nachträgliche Korrekturen."
+      role_team:
+        title: "Einführungsteam des Start-ups"
+        text: "Hält den Funktionsumfang während des Tests stabil, überwacht den Betrieb und dokumentiert Bedienhürden ohne Eingriff in die Messung."
+      role_buyer:
+        title: "Verantwortliche Entscheidungsstelle"
+        text: "Prüft nach zwei Wochen Zeitbedarf und Fehlerquote gegen das Neun-Minuten-Ziel und entscheidet über die Einführung."
       template:
-        title: "Planvorlage"
-        md: |
-          [Team] erprobt [Aufgabe] für [Dauer]. Der Ausgangswert ist [Wert], das Ziel [Zielwert]. Bei [Bedingung] beendet [Person] den Versuch.
+        title: "Direkt nutzbare Planvorlage"
+        lead: "Mit dieser Kurzstruktur stimmen Sie den Versuch sowohl mit Kunden als auch in Ihrer Vorstellung klar ab."
+        md: |-
+          [Team] erprobt [definierte Aufgabe] für [Dauer]. Der gemessene Ausgangswert liegt bei [Wert], das Ziel bei [Zielwert]. Tritt [Abbruchbedingung] ein, beendet [Person] den Versuch und stellt den bisherigen Ablauf wieder her.
 
-          [Verantwortliche Person] prüft zum Schluss die Ergebnisse. Bei zu wenigen Daten halten Sie die fehlenden Messungen fest.
+          Am [Datum] prüft [verantwortliche Person] die Protokolle. Bei geringer Fallzahl wird der fehlende Messumfang ausdrücklich festgehalten.
 
-          [Alle Gründungsleitfäden](/~page/founder_library)
-
-          [Anfrage vorbereiten](/~page/founders)
+          Zurück zu [allen Gründungsleitfäden](/~page/founder_library) oder weiter zur [Anfrage für Start-ups](/~page/founders).
+      faq:
+        title: "Häufige Fragen zur Pilotplanung"
+        text: "Hinweise zu Vergütung, kleinen Stichproben und Änderungswünschen während des Tests."
+      q_paid:
+        title: "Sollte ein Pilotprojekt vergütet oder kostenlos durchgeführt werden?"
+        text: "Entscheidend sind verbindliche Arbeitszeit, Datenzugang und ein fester Entscheidungstermin beim Kunden. Ein Kostenbeitrag bestätigt zusätzlich die Budgetverantwortung."
+      q_small:
+        title: "Was tun, wenn im Testzeitraum weniger Vorgänge anfallen als geplant?"
+        text: "Weisen Sie Zähler und Nenner offen aus und benennen Sie den nötigen Zusatzzeitraum, statt aus wenigen Fällen sichere Schlüsse zu ziehen."
+      q_scope:
+        title: "Sollen neue Funktionswünsche noch während des laufenden Piloten eingebaut werden?"
+        text: "Erfassen Sie Zusatzwünsche für einen zweiten Abschnitt, damit die Vergleichbarkeit der laufenden Messung erhalten bleibt."

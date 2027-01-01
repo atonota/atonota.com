@@ -4,105 +4,230 @@ owner: company
 sections:
   - id: method
     type: statement
+  - id: pillars
+    type: bento
+    band: true
+    items:
+      - { id: isolation, icon: layers }
+      - { id: identity, icon: lock }
+      - { id: economics, icon: chart }
+      - { id: human_ux, icon: eye }
   - id: case
     type: steps
     items:
       - id: login
       - id: membership
       - id: action
+  - id: standards
+    type: table
+    band: true
   - id: data
     type: statement
-    band: true
   - id: source
     type: statement
+    band: true
 translations:
   tr-TR:
     status: published
-    title: Araştırma
-    summary: Araştırma yöntemimiz bir soruyu tanımlamak, karşılaştırılabilir kanıtları incelemek ve belirsiz kalan noktaları ayırmakla başlar.
+    title: Ar-Ge ve teknik araştırma
+    summary: "{{company}} bünyesindeki Ar-Ge çalışmaları veri ayrımı, açık kimlik güvenliği ve kapsayıcı arayüzler üzerine odaklanır. Ekibimiz 15 teknoloji alanındaki ekonomik darboğazları kanıta dayalı yöntemlerle inceler."
     texts:
-      case:
-        title: Bir çalışan ekip arkadaşı davet etmek istediğinde
-        text: Bu örnekte iki ürünün sorumlulukları üç adımda ayrılıyor.
-      login:
-        title: Kim giriş yaptı?
-        text: "{{idpass}} kişinin kimliğini doğrular. Uygulama bu bilgiyi OpenID Connect adlı açık standart üzerinden alır."
-      membership:
-        title: Hangi şirkette?
-        text: "{{corecore}} kişinin seçtiği şirkette üyeliği olup olmadığını denetler."
-      action:
-        title: Davete yetkisi var mı?
-        text: "{{corecore}} kişinin o şirkette üye davet etme iznini ayrıca denetler."
-      data:
-        title: Şirket verilerinin ayrılması
-        lead: "{{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor."
-        md: Aynı uygulamayı kullanan iki şirket düşünün. Birinin verilerini yedeklerken diğerinin kayıtlarını ayıklamak gerekmez. [{{corecore}} mimarisini inceleyin]({{corecore_dev}}).
-      source:
-        title: Kodu ve belgeleri inceleyin
-        md: "[{{idpass}} belgelerinde]({{idpass_url}}) uygulamaların nasıl bağlandığını okuyun. İki ürünün koduna [açık kaynak sayfasından](/~page/open_source) ulaşabilirsiniz."
       method:
-        title: Araştırma sorusundan sonuca
+        title: Araştırma yöntemimiz ve kanıt disiplini
+        lead: İyi bir teknik araştırma yalnızca neyin çalıştığını değil, hangi koşul değiştiğinde sonucun geçersiz kalacağını da açıkça ortaya koyar.
         md: |-
-          Önce kimin hangi kararı vereceğini ve hangi bilginin bu kararı değiştirebileceğini belirleriz. Ardından kaynakların tarihini, kapsamını ve ölçüm koşullarını karşılaştırırız.
+          Her araştırma dosyamız kimin hangi kararı vereceğini ve hangi somut bulgunun bu kararı değiştirebileceğini tanımlamakla başlar. Ardından birincil kaynakların yayın tarihini, ölçüm koşullarını, örneklem sınırını ve kapsam dışı bırakılan maliyet kalemlerini karşılaştırırız.
 
-          Örneğin iki maliyet tahmini farklı kullanım sürelerine dayanıyorsa toplam bedeller yanıltıcı olabilir. Karşılaştırma için ortak bir dönem seçeriz. Eksik verileri, varsayımları ve doğrudan gözlemleri ayrı ayrı belirtiriz.
+          Örneğin iki altyapı veya yazılım yaklaşımı farklı kullanım dönemlerine dayanıyorsa yalnızca başlangıç tutarlarını kıyaslamak yanıltıcı sonuç üretir. Karşılaştırma için ortak bir işletme dönemi seçer, kurulum ve geçiş yükünü hesaba dahil ederiz. Doğrudan ölçülen gözlemleri, çalışma varsayımlarını ve henüz doğrulanmamış belirsizlikleri her raporda ayrı başlıklar altında tutarız.
+      pillars:
+        title: Dört Ar-Ge çalışma alanımız
+        text: Yazılım mimarisi mühendisliği ile yatırım araştırmalarımız birbirini besleyen dört teknik alanda yürütülür.
+      isolation:
+        title: Veritabanı düzeyinde şirket izolasyonu
+        text: Çok şirketli kurumsal yazılımlarda yedekleme, şema göçü ve erişim sınırı hatalarını azaltmak için şirket başına ayrı site ve veritabanı mimarisi geliştiriyoruz.
+      identity:
+        title: Açık standartlı kimlik ve yetki ayrımı
+        text: Oturum doğrulamasını açık kimlik doğrulama protokolü OpenID Connect ile merkezileştiririz. Şirket içi işlem izinlerini ise uygulama katmanında bağlama göre ayrı denetleriz.
+      economics:
+        title: Altyapı ve birim ekonomi modellemesi
+        text: Yarı iletken, elektrik şebekesi, veri merkezi, endüstriyel robotik ve biyoteknoloji alanlarında fiziksel kapasite kısıtlarının birim maliyete etkisini inceliyoruz.
+      human_ux:
+        title: Bilişsel ergonomi ve erişilebilir arayüzler
+        text: Kurumsal ekranları 320 piksel dar görünüm, yüzde iki yüz metin büyütme, klavye odağı ve düşük hata olasılığı ölçütleriyle tasarlayıp otomatik testlerle sınıyoruz.
+      case:
+        title: "Mimari doğrulama örneği: Çok şirketli ortamda ekip daveti"
+        text: Kimlik doğrulama ile uygulama içi yetkilendirmenin üç adımda nasıl ayrıldığını gösteren uçtan uca senaryo.
+      login:
+        title: Kimlik doğrulama ({{idpass}})
+        text: "{{idpass}} oturum açan kişinin kimliğini doğrular. Uygulama, doğrulanmış kimlik bilgisini OpenID Connect açık standardı üzerinden alır ancak bu adımda hiçbir şirket verisine erişim açılmaz."
+      membership:
+        title: Şirket ve veritabanı bağlamı ({{corecore}})
+        text: "Kullanıcı işlem yapacağı şirketi seçtiğinde {{corecore}} kişinin o şirkette aktif üyeliği bulunduğunu doğrular ve isteği yalnızca ilgili şirketin veritabanı sınırına yönlendirir."
+      action:
+        title: İşlem düzeyinde yetki denetimi
+        text: "{{corecore}} kullanıcının seçili şirkette üye davet etme iznini ayrıca kontrol eder. Kullanıcının başka bir şirkette yönetici olması bu şirkette yetki doğurmaz."
+      standards:
+        title: Ar-Ge değerlendirme ve doğrulama matrisi
+        text: Teknik mimari kararlarında ve teknoloji alanı incelemelerinde uyguladığımız dört aşamalı kalite kontrol çerçevesi.
+        caption: Araştırma aşamalarına göre incelenen sorular, aranan kanıtlar ve yorum sınırları
+        head:
+          - "Araştırma aşaması"
+          - "Temel soru"
+          - "Aranan teknik kanıt"
+          - "Yanıltıcı yorum sınırı"
+        rows:
+          - ["Problem ve kısıt tanımı", "Mevcut yöntem hangi ölçekte veya adımda tıkanıyor?", "Zaman, hata oranı veya kaynak tüketimi kaydı", "Tekil gözlem genel pazar kuralı sayılamaz"]
+          - ["Mimari sınır tasarımı", "Hata veya yetki sızıntısı hangi sınırda durduruluyor?", "Şirket bazlı veri, oturum ve izin ayrımı sözleşmesi", "Mimari belge canlı hizmet güvencesi değildir"]
+          - ["Eşit koşullu kıyaslama", "Yeni çözüm geçiş maliyetinden sonra avantajını koruyor mu?", "Aynı dönem ve aynı iş yükünde ölçülmüş birim değer", "Farklı dönemlere ait toplamlar doğrudan kıyaslanamaz"]
+          - ["Açık doğrulama ve yeniden test", "Başka bir uzman aynı veriden aynı sonuca ulaşabiliyor mu?", "Açık kaynak depo, tarihli kaynak ve otomatik test", "Deneysel bulgu ticari satış vaadi olarak sunulamaz"]
+        note: Araştırma çıktıları karar kalitesini artırmak için üretilir ve açıklanmış yatırım işlemi kanıtı yerine geçmez.
+      data:
+        title: Şirket verilerinin ayrılması neden kritik bir Ar-Ge konusudur?
+        lead: "{{corecore}} mimarisi, her şirket için ayrı bir çalışma sitesi ve ayrı bir veritabanı öngörür."
+        md: |-
+          Geleneksel ortak tablolu yazılımlarda tüm müşterilerin kayıtları tek veritabanında satır düzeyinde ayrılır. Bu yaklaşımda tek bir şirketin geçmiş tarihli yedeğini geri yüklemek veya veri taşınabilirliği sağlamak için diğer şirketlerin kayıtlarını ayıklayan karmaşık sorgular gerekir.
+
+          Şirket başına ayrı veritabanı yaklaşımında ise yedekleme, şema bakımı ve erişim sınırı doğrudan veritabanı düzeyinde tanımlanır. Bu tasarımın teknik sözleşmelerini [{{corecore}} geliştirici belgelerinde]({{corecore_dev}}) inceleyebilir, platformların güncel geliştirme aşamasını [ürün durumu sayfasından](/~page/product_status) takip edebilirsiniz.
+      source:
+        title: Açık kaynak depoları, teknik belgeler ve güvenli bildirim
+        lead: Araştırma çıktılarımızı incelenebilir kod, açık teknik sözleşmeler ve sorumlu güvenlik kanallarıyla destekliyoruz.
+        md: |-
+          Uygulamaların açık standartlarla kimlik katmanına nasıl bağlandığını [{{idpass}} teknik belgelerinde]({{idpass_url}}) okuyabilirsiniz. Geliştirilen yazılım bileşenlerinin kaynak kodlarına ve lisans bilgilerine [açık kaynak sayfasından](/~page/open_source) ulaşabilirsiniz.
+
+          Sektörel ve ekonomik araştırma yazılarımızı [incelemeler dizininde](/~page/journal) yayımlıyoruz. Kod veya mimari belgelerde güvenlik açısından hassas bir bulgu tespit ederseniz herkese açık kayıt açmak yerine [güven merkezindeki özel bildirim kanalını](/~page/trust) kullanın.
   en-GB:
     status: published
-    title: Research
-    summary: Our research starts with a question, a comparison of the available evidence and a review of remaining uncertainties.
+    title: R&D and technical research
+    summary: "Research and development at {{company}} examines database-per-company software isolation, open-standard identity security, inclusive interface engineering and economic bottlenecks across 15 technology fields."
     texts:
-      case:
-        title: When an employee invites a colleague
-        text: This example shows how the two products divide the work.
-      login:
-        title: Who signed in?
-        text: "{{idpass}} verifies the person’s identity. The application receives that information through OpenID Connect, an open standard."
-      membership:
-        title: Which company?
-        text: "{{corecore}} checks whether the person belongs to the selected company."
-      action:
-        title: Can they invite others?
-        text: "{{corecore}} checks separately whether the person may invite members to that company."
-      data:
-        title: Separating company records
-        lead: The {{corecore}} architecture calls for a separate site and database for each company.
-        md: Consider two companies using the same application. Backing up one database requires no filtering of the other company’s records. [Explore the {{corecore}} architecture]({{corecore_dev}}).
-      source:
-        title: Explore code and documentation
-        md: Read how applications connect in the [{{idpass}} documentation]({{idpass_url}}). Find both repositories on our [open source page](/~page/open_source).
       method:
-        title: From research question to conclusion
+        title: Research methodology and evidence discipline
+        lead: Rigorous technical research defines not only how a system works, but also which changed assumption would invalidate the conclusion.
         md: |-
-          We first identify who faces a decision and which information could change it. We then compare the dates, scope and measurement conditions of the sources.
+          Every research dossier begins by identifying who faces an operational or investment decision and which empirical finding could alter that choice. We then compare publication dates, measurement conditions, sample limits and omitted cost items across primary sources.
 
-          For example, two cost estimates may cover different periods of use. Comparing their totals could be misleading. We choose a common period and distinguish missing information, assumptions and direct observations.
+          When two infrastructure or software designs cover different operating periods, comparing headline totals can mislead decision makers. We align comparisons to a shared timeframe and include deployment and switching effort. Direct observations, working assumptions and unresolved uncertainties are recorded separately in every review.
+      pillars:
+        title: Four core R&D domains
+        text: Systems engineering and technology investment analysis reinforce one another across four technical pillars.
+      isolation:
+        title: Database-level company isolation
+        text: Designing dedicated site-and-database boundaries per company to eliminate cross-tenant filtering risks during backups, restores and schema migrations.
+      identity:
+        title: Open-standard identity and context separation
+        text: Verifying identity through OpenID Connect while enforcing company membership and task-level permissions independently inside each consuming application.
+      economics:
+        title: Infrastructure and unit-economics modelling
+        text: Analysing how physical constraints in semiconductors, power grids, data centres, robotics and biotechnology shape real customer unit costs.
+      human_ux:
+        title: Cognitive ergonomics and accessible interfaces
+        text: Engineering enterprise workflows for 320 px reflow, 200% text enlargement, non-enclosing keyboard focus indicators and low operational error rates.
+      case:
+        title: "Architectural walkthrough: Multi-company colleague invitation"
+        text: How authentication, tenant routing and action authorisation stay strictly separated across three steps.
+      login:
+        title: Identity verification ({{idpass}})
+        text: "{{idpass}} verifies who signed in and passes the authenticated identity through the OpenID Connect open standard, granting zero company data access at this stage."
+      membership:
+        title: Company and database context ({{corecore}})
+        text: "Once the user selects a company, {{corecore}} verifies active membership there and routes the request strictly to that company’s isolated database context."
+      action:
+        title: Action-level permission check
+        text: "{{corecore}} checks separately whether the user holds invitation rights in that specific company. Administrative rights in another company never carry over."
+      standards:
+        title: R&D evaluation and verification matrix
+        text: Four verification gates applied across our software architecture specifications and technology field reviews.
+        caption: Research stages, core questions, required technical evidence and interpretation boundaries
+        head:
+          - "Research stage"
+          - "Core question"
+          - "Required technical evidence"
+          - "Boundary against misreading"
+        rows:
+          - ["Problem framing", "At which step or scale does current practice break down?", "Measured latency, error rate or resource consumption", "A single case does not establish market-wide prevalence"]
+          - ["Boundary architecture", "Where is a fault or privilege leak contained?", "Explicit isolation contract for data, session and permissions", "An architecture spec is not a live service warranty"]
+          - ["Equivalent comparison", "Does the gain survive full switching and setup costs?", "Unit figures measured over an identical period and workload", "Headline totals from unequal periods cannot be compared"]
+          - ["Open verification", "Can an independent peer reproduce the reasoning?", "Public repository, dated primary source and automated tests", "Experimental evidence is not a commercial sales offer"]
+        note: Research outputs support technical and capital decisions and never serve as confirmation of an investment transaction.
+      data:
+        title: Why separating company databases is a foundational R&D problem
+        lead: "The {{corecore}} architecture specifies a dedicated site and database for every company."
+        md: |-
+          In conventional shared-table multi-tenant software, records belonging to all customers sit together in shared tables separated only by row filters. Restoring one company’s historical backup or exporting its full state requires intricate filtering across other customers’ records.
+
+          With a database-per-company design, backup, schema maintenance and access boundaries align directly with a single legal organisation. You can inspect these technical contracts in the [{{corecore}} developer documentation]({{corecore_dev}}) and check current availability on [product status](/~page/product_status).
+      source:
+        title: Open-source repositories, technical specifications and private reporting
+        lead: We pair our technical research with inspectable source code, explicit architecture contracts and responsible disclosure channels.
+        md: |-
+          Read how applications integrate through open standards in the [{{idpass}} documentation]({{idpass_url}}), and inspect public repositories and licences on our [open source page](/~page/open_source).
+
+          Long-form economic and technical essays appear in our [perspectives index](/~page/journal). If you discover a security-sensitive issue in code or specifications, please report it privately through our [trust centre](/~page/trust) rather than a public issue tracker.
   de-DE:
     status: published
-    title: Forschung
-    summary: Unsere Forschung beginnt mit einer Frage, dem Vergleich verfügbarer Belege und der Prüfung offener Punkte.
+    title: Forschung und technische Entwicklung
+    summary: "Forschung und Entwicklung bei der {{company}} verbinden mandantengetrennte Datenbankarchitekturen, offene Identitätsstandards, barrierefreie Oberflächenentwicklung und Engpassanalysen in 15 Technologiefeldern."
     texts:
-      case:
-        title: Eine Mitarbeiterin möchte einen Kollegen einladen
-        text: Das Beispiel zeigt, wie die beiden Produkte die Aufgaben aufteilen.
-      login:
-        title: Wer meldet sich an?
-        text: "{{idpass}} bestätigt die Identität. Die Anwendung erhält diese Information über den offenen Standard OpenID Connect."
-      membership:
-        title: Welche Firma?
-        text: "{{corecore}} prüft die Mitgliedschaft in der ausgewählten Firma."
-      action:
-        title: Darf sie andere einladen?
-        text: "{{corecore}} prüft gesondert, ob die Mitarbeiterin in dieser Firma Mitglieder einladen darf."
-      data:
-        title: Trennung der Unternehmensdaten
-        lead: Die Architektur von {{corecore}} sieht für jedes Unternehmen eine eigene Website und Datenbank vor.
-        md: Zwei Firmen nutzen dieselbe Anwendung. Bei einer Datensicherung für eine Firma müssen keine fremden Datensätze herausgefiltert werden. [Architektur von {{corecore}} ansehen]({{corecore_dev}}).
-      source:
-        title: Code und Dokumentation
-        md: Die [Dokumentation von {{idpass}}]({{idpass_url}}) erklärt, wie Anwendungen sich verbinden. Beide Projekte finden Sie auf unserer [Open-Source-Seite](/~page/open_source).
       method:
-        title: Von der Forschungsfrage zur Schlussfolgerung
+        title: Forschungsmethodik und Belegdisziplin
+        lead: Belastbare technische Forschung zeigt nicht nur, was funktioniert, sondern auch, unter welcher veränderten Annahme ein Ergebnis nicht mehr trägt.
         md: |-
-          Zunächst klären wir, wer eine Entscheidung trifft und welche Informationen sie beeinflussen könnten. Dann vergleichen wir Datum, Umfang und Messbedingungen der Quellen.
+          Jede Untersuchung beginnt mit der Frage, wer welche Entscheidung zu treffen hat und welcher überprüfbare Befund diese Entscheidung verändern könnte. Anschließend vergleichen wir Datum, Messbedingungen, Stichprobengrenzen und ausgeklammerte Kostenbestandteile der Primärquellen.
 
-          Zwei Kostenschätzungen können sich zum Beispiel auf unterschiedliche Nutzungszeiten beziehen. Ein Vergleich der Gesamtsummen könnte dann täuschen. Wir wählen einen gemeinsamen Zeitraum und unterscheiden zwischen fehlenden Angaben, Annahmen und direkten Beobachtungen.
+          Beziehen sich zwei Infrastruktur- oder Softwarekonzepte auf unterschiedliche Nutzungszeiträume, führt ein reiner Summenvergleich leicht in die Irre. Wir legen einen gemeinsamen Betrachtungszeitraum zugrunde und beziehen Einführungs- sowie Wechselaufwand ein. Direkte Messungen, Arbeitsannahmen und offene Punkte werden getrennt ausgewiesen.
+      pillars:
+        title: Vier Schwerpunkte unserer Forschungsarbeit
+        text: Systemarchitektur und Technologieanalyse greifen in vier technischen Arbeitsfeldern ineinander.
+      isolation:
+        title: Mandantentrennung auf Datenbankebene
+        text: Entwurf eigener Websites und Datenbanken je Unternehmen, um Fehlerquellen bei Datensicherung, Migration und Zugriffssteuerung systematisch zu begrenzen.
+      identity:
+        title: Offene Identitätsstandards und Kontexttrennung
+        text: Authentifizierung über OpenID Connect bei strikt getrennter Prüfung von Unternehmensmitgliedschaft und Einzelrechten in der jeweiligen Anwendung.
+      economics:
+        title: Infrastruktur- und Stückkostenmodelle
+        text: Untersuchung physischer Kapazitätsgrenzen in Halbleiterfertigung, Stromnetzen, Rechenzentren, Robotik und Biotechnologie sowie ihrer Wirkung auf Stückkosten.
+      human_ux:
+        title: Kognitive Ergonomie und Barrierefreiheit
+        text: Entwicklung fachlicher Oberflächen für 320 Pixel Breite, zweihundert Prozent Schriftgröße, klare Tastaturfokuslinien und geringe Fehlerraten.
+      case:
+        title: "Architekturbeispiel: Einladung in einer Mandantenumgebung"
+        text: Wie Anmeldung, Unternehmenszuordnung und Einzelberechtigung in drei klar getrennten Schritten geprüft werden.
+      login:
+        title: Identitätsbestätigung ({{idpass}})
+        text: "{{idpass}} bestätigt die Identität der angemeldeten Person über den offenen Standard OpenID Connect, ohne damit bereits Zugriff auf Firmendaten freizugeben."
+      membership:
+        title: Unternehmens- und Datenbankkontext ({{corecore}})
+        text: "Nach Auswahl des Unternehmens prüft {{corecore}} die aktive Mitgliedschaft und leitet den Vorgang ausschließlich an die Datenbank dieses Unternehmens weiter."
+      action:
+        title: Berechtigung für den konkreten Schritt
+        text: "{{corecore}} prüft gesondert, ob die Person in diesem Unternehmen Mitglieder einladen darf. Rechte aus einem anderen Unternehmen werden nicht übertragen."
+      standards:
+        title: Prüf- und Bewertungsmatrix in Forschung und Entwicklung
+        text: Vier Prüfstufen für unsere Architekturentwürfe und Technologieanalysen.
+        caption: Forschungsphasen, Leitfragen, erforderliche Nachweise und Grenzen der Auslegung
+        head:
+          - "Forschungsphase"
+          - "Leitfrage"
+          - "Erforderlicher Nachweis"
+          - "Grenze der Auslegung"
+        rows:
+          - ["Problemabgrenzung", "Wo stößt das bisherige Verfahren messbar an Grenzen?", "Zeitbedarf, Fehlerquote oder Ressourcenverbrauch", "Einzelfall belegt noch keine marktweite Regel"]
+          - ["Architekturgrenzen", "An welcher Grenze wird ein Fehler oder Rechteübergriff gestoppt?", "Vertraglich definierte Daten-, Sitzungs- und Rechtetrennung", "Architekturkonzept ersetzt keine Betriebszusage"]
+          - ["Vergleich unter gleichen Bedingungen", "Bleibt der Vorteil nach Umstellungskosten bestehen?", "Stückwerte über gleichen Zeitraum und gleiche Last", "Summen ungleicher Zeiträume sind nicht vergleichbar"]
+          - ["Offene Nachprüfbarkeit", "Kann eine unabhängige Fachperson den Schluss nachvollziehen?", "Offenes Repository, datierte Quelle und automatisierte Tests", "Forschungsbefund ist kein kommerzielles Verkaufsangebot"]
+        note: Forschungsergebnisse dienen der fundierten technischen und wirtschaftlichen Beurteilung und belegen keine vollzogene Beteiligung.
+      data:
+        title: Warum getrennte Unternehmensdatenbanken ein zentrales Forschungsthema sind
+        lead: "Die Architektur von {{corecore}} sieht für jedes Unternehmen eine eigene Website und eine eigene Datenbank vor."
+        md: |-
+          In herkömmlichen Mandantensystemen mit gemeinsamen Tabellen liegen Datensätze vieler Kunden nebeneinander und werden nur über Zeilenfilter getrennt. Die Wiederherstellung eines historischen Stands oder ein vollständiger Datenexport für ein einzelnes Unternehmen erfordert dann komplexe Filterabläufe über fremde Bestände hinweg.
+
+          Mit einer eigenen Datenbank je Unternehmen folgen Sicherung, Schemawartung und Zugriffsgrenzen unmittelbar der rechtlichen Einheit. Die technischen Grundlagen lesen Sie in der [Entwicklerdokumentation von {{corecore}}]({{corecore_dev}}), den aktuellen Stand im [Produktstatus](/~page/product_status).
+      source:
+        title: Offene Quelltexte, technische Dokumentation und vertrauliche Meldungen
+        lead: Unsere Forschungsarbeit stützt sich auf einsehbare Quelltexte, nachvollziehbare Spezifikationen und geschützte Meldewege.
+        md: |-
+          Wie Anwendungen über offene Standards angebunden werden, erläutert die [Dokumentation von {{idpass}}]({{idpass_url}}). Quelltexte und Lizenzangaben beider Vorhaben finden Sie auf unserer [Open-Source-Seite](/~page/open_source).
+
+          Vertiefende wirtschaftliche und technische Beiträge erscheinen in unseren [Analysen](/~page/journal). Sicherheitsrelevante Hinweise zu Code oder Spezifikationen übermitteln Sie bitte vertraulich über das [Vertrauenszentrum](/~page/trust) statt über öffentliche Ticketlisten.

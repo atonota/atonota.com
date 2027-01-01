@@ -2,84 +2,282 @@ id: work
 type: page
 owner: company
 sections:
+  - id: team
+    type: people
+    band: true
+    groups:
+      - engineering
+      - research
+      - operations
+      - strategy
+    items:
+      - { id: bora_aydeger, name: "Bora Aydeğer", group: engineering }
+      - { id: ali_bal, name: "Ali Bal", group: engineering }
+      - { id: ahmet_seker, name: "Ahmet Şeker", group: engineering }
+      - { id: huseyin_cengis, name: "Hüseyin Cengis", group: engineering }
+      - { id: huseyin_celik, name: "Hüseyin Çelik", group: research }
+      - { id: tolga_aksen, name: "Tolga Akşen", group: research }
+      - { id: ozan_aktas, name: "Ozan Aktaş", group: operations }
+      - { id: azra_binbasioglu, name: "Azra Binbaşıoğlu", group: operations }
+      - { id: osman_kumral, name: "Osman Kumral", group: operations }
+      - { id: ismail_karaca, name: "İsmail Karaca", group: strategy }
+  - id: disciplines
+    type: bento
+    items:
+      - { id: sys_eng, icon: code }
+      - { id: tech_ux, icon: compass }
+      - { id: agile_ops, icon: layers }
+      - { id: visual_doc, icon: eye }
   - id: focus
     type: steps
+    band: true
     items:
       - id: problem
       - id: decision
       - id: evidence
   - id: contact
     type: statement
-    band: true
   - id: code
     type: statement
+    band: true
 translations:
   tr-TR:
     status: published
     title: Ekip ve kariyer
-    summary: "{{holding}} ekibinin odağında teknoloji girişimlerine yatırım var. Şu anda yayımlanmış bir açık pozisyonumuz bulunmuyor."
+    summary: "{{holding}} ekibi yazılım geliştirme, altyapı mühendisliği, teknoloji ve kullanıcı deneyimi araştırması, çevik çalışma ve görsel üretim disiplinlerini İstanbul’da bir araya getirir."
     texts:
+      team:
+        title: "{{holding}} ekibi"
+        text: Mühendislik, araştırma, operasyon ve görsel anlatım alanlarında birlikte çalışan uzman kadromuz.
+        groups:
+          engineering: Yazılım ve altyapı mühendisliği
+          research: Araştırma ve kullanıcı deneyimi
+          operations: Çevik çalışma, yönetim ve görsel üretim
+          strategy: Mentörlük ve yatırım
+      ismail_karaca:
+        role: Mentör ve yatırımcı
+        text: Aralık 2025’ten beri {{holding}} bünyesinde girişimcilik, teknoloji ve grup stratejisi üzerine çalışıyor.
+      bora_aydeger:
+        role: Yazılım Geliştirici
+        text: Çok şirketli uygulama mimarileri, servis katmanları ve açık kaynak bileşenlerin geliştirilmesi üzerine çalışır.
+      ali_bal:
+        role: Yazılım Geliştirici
+        text: Web arayüzleri, bileşen bütünlüğü, erişilebilir etkileşim akışları ve uygulama geliştirme süreçlerinde görev alır.
+      ahmet_seker:
+        role: Yazılım Geliştirici
+        text: Veri modelleri, uygulama mantığı, otomatik test senaryoları ve yazılım kalitesi doğrulamaları üzerinde çalışır.
+      huseyin_cengis:
+        role: DevOps Mühendisi
+        text: Dağıtım otomasyonu, ortam ayrımı, yedekleme güvenilirliği ve sürekli doğrulama altyapısını yönetir.
+      huseyin_celik:
+        role: Araştırmacı
+        text: Teknoloji alanlarındaki teknik darboğazları, birincil kaynakları ve karşılaştırmalı ekonomik verileri inceler.
+      tolga_aksen:
+        role: Kullanıcı Deneyimi Araştırmacısı
+        text: Görev akışlarını, bilişsel yükü, bulunabilirliği ve farklı ekran koşullarındaki kullanım kanıtlarını araştırır.
+      ozan_aktas:
+        role: Çevik Koç
+        text: Disiplinler arası ekip ritmini, teslim netliğini, geri bildirim döngülerini ve karar şeffaflığını destekler.
+      azra_binbasioglu:
+        role: Yönetici Adayı
+        text: Kurumsal koordinasyon, araştırma dosyalarının takibi ve operasyonel süreçlerin düzenlenmesinde görev alır.
+      osman_kumral:
+        role: Görüntü Yönetmeni
+        text: Kurumsal belgesel anlatımı, görsel dil bütünlüğünü ve ürün ile araştırma içeriklerinin görüntü üretimini yönetir.
+      disciplines:
+        title: Disiplinler bir arada nasıl çalışır?
+        text: Teknik doğruluk, kullanıcı kanıtı ve anlaşılır anlatım aynı çalışma düzeninin birbirini tamamlayan parçalarıdır.
+      sys_eng:
+        title: Yazılım ve altyapı bütünlüğü
+        text: Uygulama kodu ile dağıtım altyapısı birlikte tasarlanır. Şirket başına veri ayrımı ve otomatik doğrulama ilk günden sürece dahildir.
+      tech_ux:
+        title: Teknik ve kullanıcı araştırması
+        text: Bir teknolojinin sistem düzeyindeki maliyeti ile gerçek kullanıcının ekranda yaşadığı güçlük aynı araştırma masasında değerlendirilir.
+      agile_ops:
+        title: Yalıtılmış değil şeffaf koordinasyon
+        text: Çevik çalışma ve operasyon takibi, ekiplerin birbirini beklediği noktaları erken görünür kılar ve yazılı karar kaydı üretir.
+      visual_doc:
+        title: Kanıta dayalı görsel anlatım
+        text: Görsel üretim süsleme amacı taşımaz. Teknik mimariyi ve kurumsal çalışmaları açık ve yanıltmayan bir dille belgelemeye odaklanır.
       focus:
         title: Bir çalışmanın ardındaki kararlar
-        text: Bir projedeki sorumluluğunuzu en iyi, verdiğiniz kararlar ve sonuçları anlatır.
+        text: Gerek günlük işlerimizde gerek adaylarla tanışma görüşmelerimizde bir projeyi üç adım üzerinden değerlendiririz.
       problem:
-        title: İhtiyaç
-        text: Önce sorunu kimin yaşadığını ve mevcut çözümün hangi koşullarda yetersiz kaldığını belirleriz.
+        title: İhtiyaç ve kısıt
+        text: Önce sorunu kimin yaşadığını, mevcut yöntemin hangi koşullarda yetersiz kaldığını ve değişimin maliyetini belirleriz.
       decision:
-        title: Karar
-        text: Seçenekleri ve her seçeneğin sonucunu karşılaştırırız. Kararı kimin vereceğini açıkça belirtiriz.
+        title: Seçenek ve karar
+        text: En az iki gerçekçi seçeneği aynı ölçütlerle karşılaştırır, kabul edilen ödünleşimi ve kararı alan sorumluyu açıkça yazarız.
       evidence:
-        title: Kanıt
-        text: Kararı destekleyen gözlemleri varsayımlardan ayırırız. Sonucu değiştirebilecek eksik bilgileri kaydederiz.
+        title: Gözlem ve belirsizlik
+        text: Doğrudan ölçülen bulguları varsayımlardan ayırırız. Sonucu değiştirebilecek eksik bilgileri gizlemeden kaydederiz.
       contact:
-        title: Kariyer hakkında yazın
-        md: "[{{email}}](mailto:{{email}}) adresine “Kariyer” konusuyla yazabilirsiniz. İlgi alanınızı belirtin. İsterseniz herkese açık bir çalışma bağlantısı ekleyin. İlk mesajda kimlik belgesi göndermeyin."
+        title: Kariyer ve tanışma başvuruları
+        lead: Şu anda yayımlanmış bir açık pozisyon ilanımız bulunmuyor ancak disiplinlerimize katkı sunacak uzmanlarla tanışmaya açığız.
+        md: |-
+          [{{email}}](mailto:{{email}}) adresine “Kariyer” konusuyla yazabilirsiniz. Mesajınızda çalışma alanınızı, çözmekten keyif aldığınız bir teknik veya araştırma problemini ve varsa herkese açık bir çalışma bağlantınızı paylaşın.
+
+          İlk iletide kimlik belgesi, özel müşteri verisi veya eski işvereninize ait gizli doküman göndermeyin. Kendi katkınızı ekip sonucundan ayırarak anlatmanız değerlendirmeyi kolaylaştırır.
       code:
-        title: Yatırım odağımız
-        md: "[Yatırım alanlarımızı](/~page/investment_focus) ve [yatırım yaklaşımımızı](/~page/approach) inceleyin."
+        title: Araştırma ve yatırım çalışmalarımızı inceleyin
+        md: "Ekibimizin teknik gündemini [Ar-Ge sayfasında](/~page/research) ve [açık kaynak çalışmalarımızda](/~page/open_source), sermaye tahsisi bakışımızı ise [yatırım alanlarımız](/~page/investment_focus) ile [yatırım yaklaşımımız](/~page/approach) sayfalarında inceleyebilirsiniz."
   en-GB:
     status: published
     title: Team and careers
-    summary: The team at {{holding}} focuses on investing in technology start-ups. There are currently no advertised vacancies.
+    summary: "Based in Istanbul, the {{holding}} team brings together software engineering, infrastructure, technology and UX research, agile delivery and visual production."
     texts:
+      team:
+        title: "The {{holding}} team"
+        text: Specialists collaborating across engineering, research, operations and visual documentation.
+        groups:
+          engineering: Software and infrastructure engineering
+          research: Research and user experience
+          operations: Agile practice, management and visual production
+          strategy: Mentoring and investment
+      ismail_karaca:
+        role: Mentor and investor
+        text: Since December 2025, he has focused on entrepreneurship, technology and group strategy at {{holding}}.
+      bora_aydeger:
+        role: Software Developer
+        text: Works on multi-company application architectures, service layers and open-source software components.
+      ali_bal:
+        role: Software Developer
+        text: Focuses on web interfaces, component consistency, accessible interaction flows and application delivery.
+      ahmet_seker:
+        role: Software Developer
+        text: Works on data models, application logic, automated test suites and software verification.
+      huseyin_cengis:
+        role: DevOps Engineer
+        text: Manages deployment automation, environment isolation, backup reliability and continuous verification pipelines.
+      huseyin_celik:
+        role: Researcher
+        text: Examines technical bottlenecks, dated primary sources and comparative economic evidence across technology fields.
+      tolga_aksen:
+        role: UX Researcher
+        text: Investigates task workflows, cognitive load, findability and empirical usability across screen conditions.
+      ozan_aktas:
+        role: Agile Coach
+        text: Supports cross-functional team cadence, delivery clarity, feedback loops and transparent decision records.
+      azra_binbasioglu:
+        role: Management Trainee
+        text: Contributes to corporate coordination, research dossier tracking and structured operational workflows.
+      osman_kumral:
+        role: Director of Photography
+        text: Leads visual storytelling, documentary clarity and moving-image production for institutional and technical work.
+      disciplines:
+        title: How our disciplines collaborate
+        text: Systems rigour, empirical user evidence and clear communication reinforce one another in our daily work.
+      sys_eng:
+        title: Software and infrastructure unity
+        text: Application code and deployment isolation evolve together so per-company database boundaries and automated checks hold from day one.
+      tech_ux:
+        title: Technical and user research together
+        text: System-level unit economics and the practical friction a person faces on screen are examined side by side.
+      agile_ops:
+        title: Transparent coordination
+        text: Agile practice and operational tracking surface cross-team dependencies early and preserve written reasoning behind decisions.
+      visual_doc:
+        title: Evidence-led visual craft
+        text: Visual production serves comprehension rather than decoration, documenting technical architecture and corporate work accurately.
       focus:
         title: The decisions behind a project
-        text: The decisions you made and their consequences illustrate your contribution to a project.
+        text: Both in our internal work and when reviewing candidate samples, we look at three connected steps.
       problem:
-        title: Need
-        text: We identify who faces the problem and when the current solution falls short.
+        title: Need and constraint
+        text: We identify who experiences the problem, under which conditions current practice falls short and what switching costs apply.
       decision:
-        title: Decision
-        text: We compare the options and their consequences, then identify who makes the decision.
+        title: Option and trade-off
+        text: We compare realistic options against shared criteria, state the accepted trade-off and name who holds the decision.
       evidence:
-        title: Evidence
-        text: We distinguish observations from assumptions and record gaps that could change the conclusion.
+        title: Evidence and open gaps
+        text: We separate direct measurements from assumptions and record missing information that could alter the conclusion.
       contact:
-        title: Career enquiries
-        md: Email [{{email}}](mailto:{{email}}) with “Careers” in the subject line. Tell us what interests you. You can include a public link to your work. Please leave identity documents out of your first message.
+        title: Career enquiries and introductions
+        lead: There are currently no advertised vacancies, though we welcome thoughtful introductions from practitioners across our disciplines.
+        md: |-
+          Email [{{email}}](mailto:{{email}}) with “Careers” in the subject line. Outline your area of focus, a technical or research problem you have worked through and, if available, a public link to your work.
+
+          Please omit identity documents, personal third-party records and confidential material belonging to employers or clients. Distinguishing your individual contribution from the wider team outcome helps us read your sample clearly.
       code:
-        title: Our investment focus
-        md: Explore our [investment focus](/~page/investment_focus) and [approach](/~page/approach).
+        title: Explore our research and investment work
+        md: "Review our technical agenda on [R&D](/~page/research) and [open source](/~page/open_source), alongside our [investment focus](/~page/investment_focus) and [investment approach](/~page/approach)."
   de-DE:
     status: published
     title: Team und Karriere
-    summary: Das Team von {{holding}} konzentriert sich auf Investitionen in Technologie-Start-ups. Derzeit sind keine Stellen ausgeschrieben.
+    summary: "In Istanbul vereint das Team von {{holding}} Software- und Infrastrukturentwicklung, Technologie- und UX-Forschung, agile Zusammenarbeit sowie visuelle Produktion."
     texts:
+      team:
+        title: "Das Team von {{holding}}"
+        text: Unsere Fachkräfte in Technik, Forschung, Organisation und visueller Dokumentation.
+        groups:
+          engineering: Software- und Infrastrukturentwicklung
+          research: Forschung und Nutzererfahrung
+          operations: Agile Begleitung, Management und Bildgestaltung
+          strategy: Mentoring und Investitionen
+      ismail_karaca:
+        role: Mentor und Investor
+        text: Seit Dezember 2025 befasst er sich bei {{holding}} mit Unternehmertum, Technologie und Gruppenstrategie.
+      bora_aydeger:
+        role: Softwareentwickler
+        text: Arbeitet an mandantengetrennten Anwendungsarchitekturen, Dienstschichten und offenen Softwarekomponenten.
+      ali_bal:
+        role: Softwareentwickler
+        text: Entwickelt Weboberflächen, konsistente Komponenten, barrierefreie Interaktionsabläufe und Anwendungsfunktionen.
+      ahmet_seker:
+        role: Softwareentwickler
+        text: Bearbeitet Datenmodelle, Anwendungslogik, automatisierte Prüfabläufe und Qualitätssicherung in der Softwareentwicklung.
+      huseyin_cengis:
+        role: DevOps-Ingenieur
+        text: Verantwortet Bereitstellungsautomatisierung, Umgebungstrennung, Datensicherung und kontinuierliche Prüfinfrastruktur.
+      huseyin_celik:
+        role: Forscher
+        text: Untersucht technische Engpässe, datierte Primärquellen und vergleichende Wirtschaftsdaten in Technologiefeldern.
+      tolga_aksen:
+        role: UX-Forscher
+        text: Erforscht Aufgabenabläufe, kognitive Belastung, Auffindbarkeit und Nutzungserfahrungen unter verschiedenen Bildschirmbedingungen.
+      ozan_aktas:
+        role: Agile Coach
+        text: Begleitet die bereichsübergreifende Zusammenarbeit, klare Lieferziele, Rückkopplungsschleifen und nachvollziehbare Entscheidungen.
+      azra_binbasioglu:
+        role: Management Trainee
+        text: Unterstützt Unternehmensorganisation, Koordination von Forschungsunterlagen und strukturierte Betriebsabläufe.
+      osman_kumral:
+        role: Kameramann und Bildgestaltung
+        text: Verantwortet visuelle Dokumentation, gestalterische Konsistenz und Bewegtbildproduktion für Unternehmens- und Forschungsthemen.
+      disciplines:
+        title: Wie unsere Disziplinen zusammenwirken
+        text: Technische Sorgfalt, empirische Nutzungsbefunde und klare Darstellung greifen im Arbeitsalltag ineinander.
+      sys_eng:
+        title: Einheit von Software und Infrastruktur
+        text: Anwendungscode und Betriebsumgebung entstehen gemeinsam, damit Mandantentrennung und automatisierte Prüfungen durchgängig greifen.
+      tech_ux:
+        title: Technologie- und UX-Forschung im Verbund
+        text: Systemische Wirtschaftlichkeit und konkrete Hürden in der Bedienung werden gemeinsam untersucht und gegeneinander abgewogen.
+      agile_ops:
+        title: Transparente Abstimmung
+        text: Agile Arbeitsweisen machen Abhängigkeiten zwischen Fachbereichen früh sichtbar und sichern schriftlich dokumentierte Entscheidungen.
+      visual_doc:
+        title: Sachliche visuelle Dokumentation
+        text: Bildgestaltung dient der Verständlichkeit technischer und unternehmerischer Zusammenhänge statt bloßer Dekoration.
       focus:
         title: Entscheidungen hinter einem Projekt
-        text: Ihre Entscheidungen und deren Folgen zeigen, welchen Beitrag Sie zu einem Projekt geleistet haben.
+        text: Sowohl in unserer eigenen Arbeit als auch bei Arbeitsproben betrachten wir drei aufeinander aufbauende Schritte.
       problem:
-        title: Bedarf
-        text: Wir klären, wen das Problem betrifft und wann die bisherige Lösung an ihre Grenzen stößt.
+        title: Bedarf und Grenze
+        text: Wir klären, wen ein Problem betrifft, wann das bisherige Verfahren nicht mehr ausreicht und welcher Umstellungsaufwand entsteht.
       decision:
-        title: Entscheidung
-        text: Wir vergleichen die Optionen und ihre Folgen und benennen die zuständige Person.
+        title: Abwägung und Entscheidung
+        text: Wir vergleichen realistische Optionen anhand gemeinsamer Maßstäbe, benennen Zielkonflikte und halten die zuständige Stelle fest.
       evidence:
-        title: Belege
-        text: Wir trennen Beobachtungen von Annahmen und erfassen Informationslücken, die das Ergebnis beeinflussen könnten.
+        title: Belege und offene Fragen
+        text: Wir trennen gemessene Beobachtungen von Annahmen und dokumentieren Wissenslücken, die das Ergebnis verändern könnten.
       contact:
-        title: Fragen zur Karriere
-        md: Schreiben Sie an [{{email}}](mailto:{{email}}) mit dem Betreff „Karriere“. Nennen Sie Ihr Interessengebiet. Gerne können Sie eine öffentliche Arbeitsprobe verlinken. Schicken Sie bitte keine Ausweisdokumente mit.
+        title: Initiativvorstellung und Karrierefragen
+        lead: Derzeit sind keine offenen Stellen ausgeschrieben, wir freuen uns jedoch über fachlich fundierte Vorstellungen aus unseren Arbeitsgebieten.
+        md: |-
+          Schreiben Sie an [{{email}}](mailto:{{email}}) mit dem Betreff „Karriere“. Beschreiben Sie Ihr Fachgebiet, eine technische oder analytische Fragestellung aus Ihrer Praxis und verlinken Sie gerne eine öffentliche Arbeitsprobe.
+
+          Bitte senden Sie im ersten Schreiben keine Ausweisdokumente, personenbezogenen Daten Dritter oder vertraulichen Unterlagen früherer Arbeitgeber. Erläutern Sie Ihren eigenen Beitrag getrennt vom gesamten Teamergebnis.
       code:
-        title: Unsere Investitionsschwerpunkte
-        md: Lesen Sie mehr über unsere [Investitionsschwerpunkte](/~page/investment_focus) und unseren [Ansatz](/~page/approach).
+        title: Unsere Forschungs- und Investitionsthemen
+        md: "Einblicke in unsere technische Arbeit finden Sie unter [Forschung](/~page/research) und [Open Source](/~page/open_source), unsere Kapitalperspektive unter [Investitionsschwerpunkte](/~page/investment_focus) und [unserem Ansatz](/~page/approach)."

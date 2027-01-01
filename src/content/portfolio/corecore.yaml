@@ -15,6 +15,8 @@ translations:
     tagline: "Daten und Rechte je Unternehmen"
     sector: "Anwendungsplattform"
     body: |
+      {{holding}} investiert seit Dezember 2025 in {{corecore}}.
+
       ## Eine Anwendung für mehrere Unternehmen
 
       Zwei Unternehmen können dieselbe Anwendung nutzen und unterschiedliche Zugriffsregeln benötigen. Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll jedes seine Mitgliedschaften und Rechte eigenständig verwalten können. Die volle Trennung gilt nur für eine Installation, die einem einzigen Unternehmen gehört. Auf einem echten Server haben wir sie noch nicht getestet.
@@ -39,6 +41,8 @@ translations:
     tagline: "Data and access management for each company"
     sector: "Application platform"
     body: |
+      {{holding}} has been an investor in {{corecore}} since December 2025.
+
       ## One application, separate companies
 
       Two companies using the same application may need different access rules. The {{corecore}} architecture calls for a separate site and database for each company so that each can manage its own memberships and permissions. Full separation applies only to an installation dedicated to one company. We have not tested it on a real server yet.
@@ -63,6 +67,8 @@ translations:
     tagline: "Şirketlere özgü veri ve yetki yönetimi"
     sector: "Uygulama altyapısı"
     body: |
+      {{holding}}, Aralık 2025’ten beri {{corecore}} yatırımcısıdır.
+
       ## Uygulama ile şirket arasındaki fark
 
       Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. {{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Bu yapıda her şirket kendi üyeliklerini ve işlem yetkilerini yönetebilir. Tam ayrılık yalnız şirkete özel kurulumda geçerlidir. Bunu gerçek sunucuda henüz denemedik.

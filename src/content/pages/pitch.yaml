@@ -4,79 +4,207 @@ owner: company
 image: head-investors
 sections:
   - id: method
-    type: statement
+    type: steps
+    items:
+      - id: slide_problem
+      - id: slide_change
+      - id: slide_evidence
+      - id: slide_capital
+  - id: comparison
+    type: table
+    band: true
   - id: example
     type: statement
-    band: true
   - id: template
     type: statement
+    band: true
+  - id: faq
+    type: faq
+    items:
+      - id: q_slides
+      - id: q_tam
+      - id: q_forecast
 translations:
   tr-TR:
     status: published
     title: Yatırım sunumu hazırlama
-    summary: Bir yatırım sunumunun temelinde üç soru yer alır. Müşteri hangi sorunla karşılaşıyor? Ürün neyi değiştiriyor? Yatırım hangi hedefe hizmet edecek?
+    summary: "Güçlü bir yatırım sunumu üç soruyu kanıtlarıyla yanıtlar. Müşteri bugün hangi darboğaza katlanıyor, ürününüz hangi adımı değiştiriyor ve talep edilen sermaye hangi doğrulama eşiğini açıyor?"
     texts:
       method:
-        title: Sunumu üç bölüme ayırın
-        md: |
-          Önce müşteriyi ve bugün kullandığı yöntemi anlatın. Ardından ürününüzle aynı işi gösterin. Son bölümde ekibinizin deneyimini ve bir sonraki hedefini açıklayın.
+        title: Sunumu dört net bölüme ayırın
+        text: Uzun pazar tarihçeleri yerine doğrudan müşterinin kararını ve birim ekonomiyi merkeze alın.
+      slide_problem:
+        title: Müşterinin bugünkü iş akışı ve maliyeti
+        text: Hedef kullanıcının bu işi ürününüz olmadan hangi adımlarla yaptığını, nerede beklediğini ve hatanın neye mal olduğunu somut bir örnekle gösterin.
+      slide_change:
+        title: Ürünün değiştirdiği tekil adım
+        text: Soyut mimari şemalar yerine aynı işin ürününüzle nasıl kısaldığını, hangi manuel devrin kalktığını ve kurulum için ne gerektiğini anlatın.
+      slide_evidence:
+        title: Ölçülmüş sonuçlar ve açık varsayımlar
+        text: Deneme dönemini, katılan ekip sayısını ve gözlenen farkı paydasıyla yazın. Henüz ölçülmemiş tahminleri gerçekleşmiş veriyle karıştırmayın.
+      slide_capital:
+        title: Ekip sorumluluğu ve sermayenin hedefi
+        text: Kurucuların bu sorunu çözmeye neden uygun olduğunu ve yatırım tutarının hangi somut teknik veya ticari kapıyı açacağını bağlayın.
+      comparison:
+        title: Sunumda güçlü iddia ile doğrulanamaz vaadin farkı
+        text: Dinleyicinin toplantı sırasında kaynak üzerinden teyit edebileceği ifadeler kurun.
+        caption: Yatırım sunumunda doğrulanabilir ifadeler ile zayıf genel iddiaların karşılaştırması
+        head:
+          - "Sunum bölümü"
+          - "Doğrulanabilir güçlü ifade"
+          - "Zayıf genel iddia"
+          - "Dinleyicinin sorusu"
+        rows:
+          - ["Sorun tanımı", "Servis ekipleri randevu teyidi için günde 40 telefon açıyor", "Sektörde dijitalleşme eksikliği çok büyük", "Müşteri bugün buna ne harcıyor?"]
+          - ["Deneme sonucu", "Mart ayında 30 müşteriden 18 kişi bağlantıdan saat seçti", "Kullanıcılar arayüzümüzü çok sevdi", "Kalan 12 kişi nerede takıldı?"]
+          - ["Birim ekonomi", "Kurulum süresi üçüncü müşteride 14 saatten 4 saate indi", "Yazılımımız sınırsız ölçeklenebilir yapıda", "Onuncu kurulumda kim ne yapacak?"]
+          - ["Sermaye kullanımı", "İki yeni sahada 8 haftalık doğrulama ve sertifikasyon bütçesi", "Pazar liderliği için agresif büyüme yatırımı", "Beklenen sonuç çıkmazsa plan nedir?"]
+        note: Tahmin ettiğiniz bir etkiyi sunarken başına tahmin notu düşüp hangi ölçütle sınayacağınızı belirtin.
       example:
-        title: Örnek sunum
+        title: Gerçekle tahmini ayıran örnek anlatım
+        lead: "Kurgusal örnek. Servis ekipleri randevuları telefonla teyit ediyor ve aracımız müşteriye doğrudan saat seçme bağlantısı gönderiyor."
         md: |-
-          Kurgusal örnek. “Servis ekipleri randevuları telefonla teyit ediyor. Aracımız müşteriye saat seçme bağlantısı gönderiyor. Denemede 30 müşteriden 18’i saat seçti. Yatırımı iki yeni serviste deneme yapmak için kullanmak istiyoruz.”
+          Denemede 30 müşteriden 18’i bağlantıyı kullanarak saat seçti. Sağlanacak sermayeyi iki farklı servis merkezinde aynı denemeyi yürütmek için kullanmak istiyoruz.
 
-          Tahmin. Telefon görüşmeleri azalabilir. Bunu sınamak için deneme öncesi ve sonrası arama sayılarını karşılaştırın.
+          Tahmin sınırı. Telefon trafiğinin azalmasını bekliyoruz ancak bunu doğrulamak için ikinci denemede öncesi ve sonrası toplam arama sayılarını aynı hafta bazında karşılaştıracağız.
       template:
-        title: Kısa sunum taslağı
-        md: |
-          [Müşteri] bugün [işi] böyle yapıyor. [Ürün] ile [adım] değişiyor. [Dönem] içinde [sonucu] ölçtük. Ekibimiz [deneyime] sahip. [Hedef] için [destek] arıyoruz.
+        title: Kısa sunum özeti kalıbı
+        lead: Sunum göndermeden önce argümanınızın tek paragrafta ayakta durup durmadığını bu kalıpla sınayın.
+        md: |-
+          [Müşteri rolü] bugün [görevi] [mevcut yöntemle] yürütüyor ve [kısıtla] karşılaşıyor. [Ürünümüz] [değişen adımı] dönüştürüyor. [Tarih aralığında] [örneklem büyüklüğü] üzerinde [sonucu] ölçtük. Ekibimiz [ilgili deneyime] sahip ve [somut eşik] için [sermaye tutarı] arıyoruz.
 
-          [Tüm kurucu rehberleri](/~page/founder_library)
-
-          [Girişim başvurusunu hazırlayın](/~page/founders)
+          Diğer adımlar için [tüm kurucu rehberlerine](/~page/founder_library) dönebilir veya [girişim başvurunuzu](/~page/founders) oluşturabilirsiniz.
+      faq:
+        title: Yatırım sunumu hakkında sık sorulan sorular
+        text: Slayt sayısı, pazar büyüklüğü tahminleri ve finansal projeksiyonlar hakkında yanıtlar.
+      q_slides:
+        title: İlk görüşme öncesinde tam sunum dosyası göndermek zorunlu mu?
+        text: Hayır. Girişim başvurusu sayfasındaki beş soruluk yazılı özet ilk değerlendirme için tam sunum dosyasından daha hızlı ve yeterlidir.
+      q_tam:
+        title: Küresel milyar dolarlık pazar büyüklüğü slaytlarına nasıl bakıyorsunuz?
+        text: Yukarıdan aşağıya genel pazar raporları yerine hedeflediğiniz ilk müşteri grubunun sayısı ve müşteri başına gerçekçi birim gelir hesabınız çok daha açıklayıcıdır.
+      q_forecast:
+        title: Beş yıllık gelir tablosu yerine ne görmek istersiniz?
+        text: Önümüzdeki 12 ile 24 ay boyunca sermayenin hangi teknik ve ticari kilometre taşlarına harcanacağını ve birim maliyetin hangi varsayımla düşeceğini görmek isteriz.
   en-GB:
     status: published
     title: Preparing an investor pitch
-    summary: An investment presentation addresses three questions. What problem does the customer face? What changes with the product? What would the investment fund?
+    summary: "An effective investment presentation answers three questions with verifiable evidence: what bottleneck customers endure today, which step your product changes and what milestone new capital funds."
     texts:
       method:
-        title: Use three sections
-        md: |
-          Describe the customer and their current approach. Show the same task with your product. Close with the team’s experience and next goal.
+        title: Structure your presentation around four clear blocks
+        text: Put customer workflow economics and empirical proof ahead of broad industry preambles.
+      slide_problem:
+        title: Current workflow and status-quo cost
+        text: Show step by step how the target buyer handles the task without you, where delays accumulate and what errors cost.
+      slide_change:
+        title: Specific step your product changes
+        text: Walk through the same task using your product, clarifying which manual handoff disappears and what setup requires.
+      slide_evidence:
+        title: Measured results separated from forecasts
+        text: State trial dates, sample size and observed delta clearly while labelling unmeasured projections explicitly as hypotheses to test.
+      slide_capital:
+        title: Team ownership and capital milestone
+        text: Connect your team’s hands-on background to the exact technical or commercial gate the requested capital unlocks.
+      comparison:
+        title: Verifiable pitch statements versus generic claims
+        text: Frame every key slide around statements a listener can check against underlying logs.
+        caption: Comparison between verifiable operational claims and vague presentation slogans
+        head:
+          - "Section"
+          - "Verifiable statement"
+          - "Weak generic claim"
+          - "Question it invites"
+        rows:
+          - ["Problem", "Service desks place 40 daily calls to confirm bookings", "The sector suffers from low digital transformation", "What does the workaround cost today?"]
+          - ["Trial proof", "In March, 18 of 30 clients booked slots via our link", "Early users love the seamless experience", "Where did the remaining 12 drop off?"]
+          - ["Unit economics", "Setup dropped from 14 hours to 4 hours by client three", "Our software architecture scales infinitely", "Who handles setup at client ten?"]
+          - ["Use of funds", "Eight-week validation across two multi-branch sites", "Fuel aggressive market leadership growth", "What changes if the trial underperforms?"]
+        note: Whenever you state an expected downstream benefit, label it as a forecast and name the measurement that will test it.
       example:
-        title: Sample pitch
+        title: Separating measured outcome from forecast
+        lead: "Fictional example. Service teams confirm appointments by phone, whereas our tool sends a direct time-slot link."
         md: |-
-          Fictional example. “Service teams confirm appointments by phone. Our tool sends a booking link. In a trial, 18 out of 30 customers picked a time. We seek capital to run trials at two more sites.”
+          In an initial trial, 18 out of 30 customers selected a slot online. We seek equity capital to run controlled trials across two multi-site service operators.
 
-          Forecast. Call volume may fall. Compare call counts before and after the trial to test this.
+          Forecast boundary. Inbound phone volume should decline, which we will test by comparing weekly call logs before and during the second trial.
       template:
-        title: Short pitch outline
-        md: |
-          [Customer] currently handles [task] this way. [Product] changes [step]. We measured [result] during [period]. Our team has experience in [field]. We seek [support] to reach [goal].
+        title: One-paragraph pitch stress test
+        lead: Test whether your narrative stands cleanly in a single paragraph before designing slides.
+        md: |-
+          [Customer role] currently handles [task] via [workaround], running into [constraint]. [Product] changes [specific step]. During [period] we measured [result] across [sample]. Our team brings experience in [domain] and seeks [capital] to reach [milestone].
 
-          [All founder guides](/~page/founder_library)
-
-          [Prepare your application](/~page/founders)
+          Return to [all founder guides](/~page/founder_library) or proceed to [prepare your application](/~page/founders).
+      faq:
+        title: Frequently asked questions on investor pitches
+        text: Guidance on slide decks, top-down TAM figures and multi-year financial models.
+      q_slides:
+        title: Do we need a polished slide deck before reaching out?
+        text: No. A clear five-question written summary via our founder application tool is completely sufficient for an initial review.
+      q_tam:
+        title: How do you view top-down billion-pound market-size slides?
+        text: Bottom-up counts of reachable target buyers multiplied by realistic unit economics tell us far more than generic analyst totals.
+      q_forecast:
+        title: What financial detail matters more than five-year revenue curves?
+        text: A transparent 12-to-24-month milestone budget showing key cost drivers and the assumptions behind unit-cost improvements.
   de-DE:
     status: published
     title: Präsentation für Investoren
-    summary: Drei Fragen prägen eine Investorenpräsentation. Welches Problem hat die Kundschaft? Was ändert das Produkt? Welches Ziel ermöglicht die Investition?
+    summary: "Eine überzeugende Präsentation beantwortet drei Fragen mit prüfbaren Belegen: Welchen Engpass trägt der Kunde heute, welchen Schritt verändert Ihr Produkt und welchen Meilenstein finanziert das Kapital?"
     texts:
       method:
-        title: Drei Abschnitte vorbereiten
-        md: |
-          Beschreiben Sie die Kundengruppe und den heutigen Ablauf. Zeigen Sie dieselbe Aufgabe mit Ihrem Produkt. Erläutern Sie die Erfahrung des Teams und das nächste Ziel.
+        title: Vier klare Abschnitte statt langer Vorreden
+        text: Stellen Sie reale Kundenabläufe und Stückkosten in den Mittelpunkt Ihrer Darstellung.
+      slide_problem:
+        title: Heutiger Ablauf und reale Kosten
+        text: Zeigen Sie konkret, wie die Zielgruppe die Aufgabe bisher löst, wo Wartezeiten entstehen und was Fehler kosten.
+      slide_change:
+        title: Konkrete Veränderung durch Ihr Produkt
+        text: Stellen Sie dieselbe Aufgabe mit Ihrer Lösung dar, einschließlich wegfallender Zwischenschritte und nötigem Einrichtaufwand.
+      slide_evidence:
+        title: Gemessene Werte getrennt von Prognosen
+        text: Nennen Sie Zeitraum, Fallzahl und gemessenen Effekt und kennzeichnen Sie noch ungeprüfte Erwartungen offen als Prognose.
+      slide_capital:
+        title: Teamerfahrung und Ziel des Kapitals
+        text: Verbinden Sie die fachliche Erfahrung Ihres Teams direkt mit dem Entwicklungs- oder Marktschritt, den das Kapital ermöglicht.
+      comparison:
+        title: Überprüfbare Aussagen gegenüber allgemeinen Schlagworten
+        text: Formulieren Sie Kernaussagen so, dass sie sich unmittelbar an Messprotokollen prüfen lassen.
+        caption: Vergleich zwischen überprüfbaren Aussagen und unscharfen Präsentationsbehauptungen
+        head:
+          - "Abschnitt"
+          - "Überprüfbare Aussage"
+          - "Unscharfe Behauptung"
+          - "Anschlussfrage im Gespräch"
+        rows:
+          - ["Problem", "Serviceteams führen täglich 40 Telefonate zur Terminbestätigung", "Die Branche hat großen Nachholbedarf bei Digitalisierung", "Was kostet der heutige Behelf?"]
+          - ["Testergebnis", "Im März wählten 18 von 30 Kunden ihren Termin per Link", "Die Rückmeldungen zur Oberfläche sind durchweg begeistert", "Warum brachen die übrigen 12 ab?"]
+          - ["Stückkosten", "Einrichtzeit sank bis zum dritten Kunden von 14 auf 4 Stunden", "Unsere Plattform skaliert ohne jede Grenze", "Wer übernimmt die Einrichtung beim zehnten Kunden?"]
+          - ["Mittelverwendung", "Achtwöchige Erprobung und Zertifizierung an zwei Standorten", "Kapital für schnellen Ausbau der Marktführung", "Was geschieht bei abweichendem Testergebnis?"]
+        note: Kennzeichnen Sie erwartete Folgewirkungen ausdrücklich als Prognose samt geplanter Messmethode.
       example:
-        title: Beispiel für einen Einstieg
+        title: Beispiel für die Trennung von Messwert und Prognose
+        lead: "Fiktives Beispiel. Serviceteams bestätigen Termine telefonisch, während unser Werkzeug einen direkten Auswahl-Link versendet."
         md: |-
-          Fiktives Beispiel. „Serviceteams bestätigen Termine telefonisch. Unser Werkzeug verschickt einen Buchungslink. Im Versuch wählten 18 von 30 Kunden einen Termin. Mit dem Kapital wollen wir zwei weitere Standorte testen.“
+          Im ersten Versuch wählten 18 von 30 Kunden ihren Termin online. Mit dem gesuchten Kapital möchten wir den Ablauf an zwei größeren Standorten erproben.
 
-          Prognose. Die Zahl der Anrufe könnte sinken. Vergleichen Sie dazu die Anrufzahlen vor und nach dem Versuch.
+          Prognosegrenze. Wir erwarten weniger Telefonate und prüfen dies im zweiten Versuch durch Vergleich der wöchentlichen Anrufzahlen vor und während der Einführung.
       template:
-        title: Kurzvorlage
-        md: |
-          [Kundengruppe] erledigt [Aufgabe] bisher so. [Produkt] verändert [Schritt]. Im Zeitraum [Zeitraum] haben wir [Ergebnis] gemessen. Unser Team kennt sich mit [Gebiet] aus. Für [Ziel] suchen wir [Unterstützung].
+        title: Ein-Absatz-Prüfung Ihrer Kernaussage
+        lead: Prüfen Sie vor der Foliengestaltung, ob Ihr Vorhaben in einem einzigen klaren Absatz trägt.
+        md: |-
+          [Kundengruppe] erledigt [Aufgabe] heute über [bisherigen Behelf] und stößt dabei auf [Engpass]. [Produkt] verändert [konkreten Schritt]. Im Zeitraum [Zeitraum] haben wir bei [Fallzahl] folgendes [Ergebnis] gemessen. Unser Team bringt Erfahrung in [Fachgebiet] mit und sucht [Kapital] für [Meilenstein].
 
-          [Alle Gründungsleitfäden](/~page/founder_library)
-
-          [Anfrage vorbereiten](/~page/founders)
+          Zurück zu [allen Gründungsleitfäden](/~page/founder_library) oder weiter zur [Anfrage für Start-ups](/~page/founders).
+      faq:
+        title: Häufige Fragen zur Investorenpräsentation
+        text: Hinweise zu Foliensätzen, Marktgrößen und mehrjährigen Finanzplänen.
+      q_slides:
+        title: Ist vor dem ersten Kontakt ein ausgearbeiteter Foliensatz erforderlich?
+        text: Nein. Die schriftliche Zusammenfassung über unsere fünf Fragen auf der Anfrageseite genügt für die erste fachliche Prüfung vollkommen.
+      q_tam:
+        title: Welchen Stellenwert haben globale Milliarden-Marktschätzungen?
+        text: Eine nachvollziehbare Rechnung aus konkret erreichbaren Zielkunden und realistischen Stückerlösen hilft wesentlich weiter als pauschale Branchenstudien.
+      q_forecast:
+        title: Was ist hilfreicher als eine lineare Fünfjahres-Umsatzkurve?
+        text: Ein transparenter Meilensteinplan für 12 bis 24 Monate, der wesentliche Kostenblöcke und die Annahmen hinter sinkenden Stückkosten offenlegt.

@@ -131,7 +131,7 @@ test('legal and detail pages list their sections and mark the one being read', a
   expect(box!.y).toBeLessThan(300);
 
   // A product page has several sections, so its side column lists them.
-  await open(page, pathOf('portfolio', 'corecore', 'en-GB'));
+  await open(page, pathOf('portfolio', 'idp-pass', 'en-GB'));
   await expect(page.locator('aside nav.toc')).toHaveCount(1);
 });
 

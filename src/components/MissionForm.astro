@@ -1,0 +1,492 @@
+---
+import MailLink from './MailLink.astro';
+import Icon from './Icon.astro';
+import { translator } from '../i18n/pick.mjs';
+import { company } from '../site.config.mjs';
+
+interface Props {
+  ctx: any;
+  id: string;
+}
+
+const { ctx, id } = Astro.props;
+const t = translator(ctx.locale);
+
+const isFocus = id.startsWith('focus_');
+const isGuide = ['founder_library', 'pilot', 'diligence', 'validation', 'metrics', 'founder_faq', 'pitch'].includes(id);
+const pageRecord = ctx.records.pages.find((p: any) => p.id === id);
+const pageTitle = pageRecord ? ctx.tr(pageRecord).title : id;
+
+type Preset = {
+  kicker: string;
+  title: string;
+  lead: string;
+  subject: string;
+  topicLegend: string;
+  topics: string[];
+  orgLabel: string;
+  contextLabel: string;
+  detailLabel: string;
+  privacyNote: string;
+  secondaryLink?: { label: string; href: string };
+};
+
+function buildPreset(): Preset {
+  if (id === 'capital') {
+    return {
+      kicker: t('Yatırımcı ilişkileri formu', 'Investor relations form', 'Formular für Investor Relations'),
+      title: t('Kurumsal kayıt ve yatırımcı bilgi talebi oluşturun', 'Prepare an investor relations or document request', 'Investoren- oder Dokumentenanfrage vorbereiten'),
+      lead: t('Tüzel kişiyi ve talep kapsamını seçin. Başvuru taslağınızı tarayıcınızda hemen oluşturun.', 'Specify the legal entity, reporting period and scope of information to prepare a structured investor enquiry.', 'Geben Sie Rechtsträger, Zeitraum und Informationsumfang an, um eine strukturierte Anfrage zu erstellen.'),
+      subject: t('Yatırımcı ilişkileri ve belge talebi', 'Investor relations and document enquiry', 'Investor Relations und Dokumentenanfrage'),
+      topicLegend: t('Talebinizin konusu', 'Enquiry category', 'Art Ihrer Anfrage'),
+      topics: [
+        t('Kurumsal kimlik ve kayıt doğrulaması', 'Corporate record verification', 'Prüfung von Unternehmensangaben'),
+        t('Açıklanan portföy kaydı hakkında bilgi', 'Question on disclosed portfolio entry', 'Frage zu veröffentlichten Beteiligungen'),
+        t('Ortak yatırım ve kurumsal tanışma', 'Co-investment and institutional introduction', 'Co-Investment und institutioneller Austausch'),
+        t('Yayın ve alıntı izni talebi', 'Publication and citation permission', 'Freigabe für Veröffentlichung oder Zitat'),
+      ],
+      orgLabel: t('Kurumunuz ve göreviniz', 'Your organisation and role', 'Ihre Organisation und Funktion'),
+      contextLabel: t('İlgili şirket unvanı, sayfa adresi veya dönem', 'Relevant legal entity, page URL or period', 'Betroffener Rechtsträger, Seitenadresse oder Zeitraum'),
+      detailLabel: t('Talep ettiğiniz belge veya doğrulama sorusu', 'Document requested or verification question', 'Gesuchte Unterlage oder Prüfungsfrage'),
+      privacyNote: t('İlk iletide kimlik belgesi, gizli sözleşme veya üçüncü kişilere ait özel veri paylaşmayın.', 'Omit identity documents, confidential contracts and third-party personal data from your initial message.', 'Senden Sie in der ersten Nachricht keine Ausweise, vertraulichen Verträge oder Daten Dritter.'),
+      secondaryLink: { label: t('Resmî künye kaydını görüntüleyin', 'View legal notice details', 'Angaben im Impressum prüfen'), href: ctx.page('impressum') },
+    };
+  }
+  if (id === 'partners') {
+    return {
+      kicker: t('İş ortaklığı öneri formu', 'Partnership proposal form', 'Formular für Kooperationsvorschläge'),
+      title: t('Teknik veya ticari iş birliği önerinizi yapılandırın', 'Structure a technical or commercial partnership proposal', 'Technischen oder geschäftlichen Kooperationsvorschlag erstellen'),
+      lead: t('Ortak hedefi ve beklenen çıktıyı yazın. İş birliği önerinizi hazır taslağa dönüştürün.', 'Outline the shared objective, each team’s expected contribution and the measurable outcome of your proposal.', 'Beschreiben Sie das gemeinsame Ziel, die Beiträge beider Seiten und das angestrebte Ergebnis.'),
+      subject: t('İş ortaklığı önerisi', 'Partnership proposal', 'Kooperationsvorschlag'),
+      topicLegend: t('İş birliği modeli', 'Collaboration model', 'Form der Zusammenarbeit'),
+      topics: [
+        t('Kimlik ve platform entegrasyonu', 'Identity and platform integration', 'Identitäts- und Plattformanbindung'),
+        t('Sınırlı kapsamlı saha ve pilot denemesi', 'Bounded field or pilot trial', 'Abgegrenzter Praxis- oder Pilottest'),
+        t('Açık kaynak kod ve belge katkısı', 'Open-source code and documentation', 'Open-Source-Code und Dokumentation'),
+        t('Araştırma ve teknik doğrulama alışverişi', 'Research and technical verification exchange', 'Forschungs- und Prüfungszusammenarbeit'),
+      ],
+      orgLabel: t('Kuruluşunuz ve ekip rolünüz', 'Your organisation and team role', 'Ihre Organisation und Rolle im Team'),
+      contextLabel: t('İlgili sistem, depo veya uygulama alanı', 'Relevant system, repository or application domain', 'Betroffenes System, Repository oder Anwendungsfeld'),
+      detailLabel: t('Her tarafın katkısı ve ilk denemenin başarı ölçütü', 'Each party’s contribution and trial success measure', 'Beiträge beider Seiten und Erfolgskriterium des ersten Schritts'),
+      privacyNote: t('Ticari iş birliği önerisi pay sahipliği kurmaz. Yalnızca kamuya açık veya paylaşım izni bulunan teknik bilgileri ekleyin.', 'A commercial collaboration implies no equity stake. Share only public or cleared technical details.', 'Eine Kooperation begründet keine Kapitalbeteiligung. Teilen Sie nur freigegebene technische Angaben.'),
+      secondaryLink: { label: t('Açık kaynak depolarını inceleyin', 'Explore open-source repositories', 'Open-Source-Projekte ansehen'), href: ctx.page('open_source') },
+    };
+  }
+  if (id === 'portfolio') {
+    return {
+      kicker: t('Portföy doğrulama formu', 'Portfolio enquiry form', 'Formular für Portfolioanfragen'),
+      title: t('Yayımlanan ortaklık kayıtları hakkında soru iletin', 'Submit an enquiry on disclosed portfolio records', 'Anfrage zu veröffentlichten Portfolioangaben stellen'),
+      lead: t('Yayımlanan ortaklık kayıtları için kapsam seçin. Doğrulama talebinizi buradan hazırlayın.', 'Prepare a verification request regarding disclosure scope, announcement dates or public references.', 'Erstellen Sie eine Rückfrage zu Veröffentlichungsumfang, Mitteilungsdatum oder Referenzangaben.'),
+      subject: t('Portföy kaydı sorgusu', 'Portfolio disclosure enquiry', 'Anfrage zu Portfolioangaben'),
+      topicLegend: t('Sorgu kapsamı', 'Verification topic', 'Gegenstand der Anfrage'),
+      topics: [
+        t('Açıklanan ortaklık bilgisinin teyidi', 'Confirmation of disclosed shareholding note', 'Bestätigung veröffentlichter Beteiligungsangaben'),
+        t('Duyuru tarihi ve kapsam sınırı sorgusu', 'Announcement date and disclosure boundary', 'Mitteilungsdatum und Umfang der Freigabe'),
+        t('Basın ve kurumsal alıntı kontrolü', 'Editorial and press reference check', 'Redaktionelle Quellenprüfung'),
+      ],
+      orgLabel: t('Kurumunuz veya yayın mecrası', 'Your organisation or publication', 'Ihre Organisation oder Ihr Medium'),
+      contextLabel: t('İncelenen şirket adı veya duyuru tarihi', 'Reviewed company name or disclosure date', 'Geprüfter Firmenname oder Datum der Mitteilung'),
+      detailLabel: t('Doğrulamak istediğiniz ifade ve kullanım amacı', 'Statement you wish to verify and intended context', 'Zu prüfende Aussage und Verwendungszweck'),
+      privacyNote: t('Yayın izni bulunmayan gizli görüşmeler veya sözleşme hükümleri hakkında kamusal teyit verilmez.', 'Confidential discussions and unapproved deal terms cannot be confirmed publicly.', 'Zu vertraulichen Gesprächen oder nicht freigegebenen Vertragsbedingungen erfolgt keine öffentliche Auskunft.'),
+      secondaryLink: { label: t('Girişiminizi tanıtmak için başvuru sayfasına gidin', 'Looking for funding? Go to founder applications', 'Kapitalsuche? Zur Anfrage für Start-ups'), href: ctx.page('founders') },
+    };
+  }
+  if (id === 'approach') {
+    return {
+      kicker: t('Yatırım değerlendirme iletişimi', 'Investment approach enquiry', 'Kontakt zum Investitionsansatz'),
+      title: t('Yatırım ölçütlerimizle ilgili ön görüşme notu hazırlayın', 'Draft a pre-application note on your technical evidence', 'Vorabnotiz zu technischen Nachweisen und Kapitalziel erstellen'),
+      lead: t('Müşterinizin bugünkü maliyetini ve ölçümünüzü özetleyin. Sermaye hedefinizi belirterek bize ulaşın.', 'Summarise your customer’s current workflow cost, your empirical observations and the milestone new capital would unlock.', 'Fassen Sie bisherige Arbeitsweise der Kunden, Ihre Messwerte und den nächsten Entwicklungsschritt mit neuem Kapital zusammen.'),
+      subject: t('Yatırım yaklaşımı ve ön değerlendirme', 'Investment approach and venture note', 'Investitionsansatz und Vorabvorstellung'),
+      topicLegend: t('Görüşmek istediğiniz odak', 'Primary discussion focus', 'Schwerpunkt Ihres Anliegens'),
+      topics: [
+        t('Müşteri geçiş maliyeti ve saha kanıtı', 'Customer switching cost and field evidence', 'Wechselkosten und Nachweise aus der Praxis'),
+        t('İkinci müşteri ve ölçeklenme darboğazı', 'Second-customer deployment bottleneck', 'Engpässe bei der Einführung beim zweiten Kunden'),
+        t('Uzun vadeli Ar-Ge ve doğrulama bütçesi', 'Long-horizon R&D and validation budget', 'Langfristiges Forschungs- und Prüfungsbudget'),
+      ],
+      orgLabel: t('Girişiminizin adı ve rolünüz', 'Venture name and your role', 'Name Ihres Start-ups und Ihre Rolle'),
+      contextLabel: t('Faaliyet alanı ve mevcut aşama', 'Technology domain and current stage', 'Technologiefeld und aktueller Stand'),
+      detailLabel: t('Ölçtüğünüz sonuç, açık kalan belirsizlik ve sermaye hedefi', 'Measured result, remaining uncertainty and capital goal', 'Gemessenes Ergebnis, offene Frage und Kapitalziel'),
+      privacyNote: t('İlk mesajda müşteri isimlerini, ticari sırları ve gizli sözleşmeleri paylaşmayın.', 'Leave customer names, trade secrets and confidential contracts out of your first message.', 'Nennen Sie in der ersten Nachricht keine Kundennamen, Geschäftsgeheimnisse oder vertraulichen Verträge.'),
+      secondaryLink: { label: t('Beş soruluk tam girişim başvurusunu açın', 'Open the five-question founder application', 'Vollständige Start-up-Anfrage öffnen'), href: ctx.page('founders') },
+    };
+  }
+  if (isGuide) {
+    return {
+      kicker: t('Kurucu çalışma notu formu', 'Founder working note form', 'Formular für Gründerunterlagen'),
+      title: t(`${pageTitle} kapsamında çalışma notunuzu iletin`, `Send a founder note based on ${pageTitle}`, `Arbeitsnotiz zum Thema ${pageTitle} senden`),
+      lead: t('Ölçüm veya pilot planınızı kısaca yazın. Çalışma notunuzu e-posta taslağına dönüştürün.', 'Turn your pilot outline, metric cohort or briefing summary from this guide into a structured email draft.', 'Wandeln Sie Ihren Pilotplan, Ihre Kennzahlenübersicht oder Ihre Gesprächsnotiz direkt in einen E-Mail-Entwurf um.'),
+      subject: `${pageTitle} - ${t('Kurucu notu', 'Founder note', 'Gründernotiz')}`,
+      topicLegend: t('Hazırlık aşamanız', 'Current preparation stage', 'Aktueller Vorbereitungsschritt'),
+      topics: [
+        t('Müşteri görüşmesi ve sorun doğrulaması', 'Customer interviews and problem evidence', 'Kundengespräche und Problemnachweis'),
+        t('Sınırlı kapsamlı pilot proje planı', 'Bounded pilot trial plan', 'Abgegrenzter Pilotprojektplan'),
+        t('Başlangıç grubu ve tekrar kullanım ölçümleri', 'Cohort and repeat-usage metrics', 'Kohorten- und Nutzungszahlen'),
+        t('İlk tanışma dosyası ve yatırım sunumu', 'First meeting pack and investor pitch', 'Gesprächsunterlagen und Präsentation'),
+      ],
+      orgLabel: t('Girişiminizin adı', 'Start-up name', 'Name Ihres Start-ups'),
+      contextLabel: t('Ölçüm dönemi ve incelenen müşteri görevi', 'Measurement period and customer workflow', 'Messzeitraum und untersuchte Kundenaufgabe'),
+      detailLabel: t('Gözleminiz, karşılaştığınız sınır ve aradığınız sermaye desteği', 'Your observation, identified limitation and capital request', 'Ihre Beobachtung, erkannte Grenze und Kapitalbedarf'),
+      privacyNote: t('Örneklerinizden gerçek müşteri unvanlarını ve kişisel bilgileri çıkararak gönderin.', 'Remove real client names and personal identifiers from your examples before sending.', 'Entfernen Sie vor dem Versand echte Kundennamen und personenbezogene Angaben.'),
+      secondaryLink: { label: t('Tam girişim başvurusuna geçin', 'Proceed to full founder application', 'Zur vollständigen Start-up-Anfrage'), href: ctx.page('founders') },
+    };
+  }
+  if (isFocus) {
+    const areaKey = id.slice('focus_'.length);
+    return {
+      kicker: t(`${pageTitle} iletişim formu`, `${pageTitle} enquiry form`, `Kontaktformular ${pageTitle}`),
+      title: t(`${pageTitle} alanında girişiminizi veya araştırma notunuzu iletin`, `Introduce a venture or research note in ${pageTitle}`, `Vorhaben oder Forschungsnotiz im Bereich ${pageTitle} vorstellen`),
+      lead: t('Teknik bulgunuzu ve saha kısıtınızı özetleyin. Sermaye ihtiyacınız için taslak oluşturun.', 'Prepare a structured introduction covering your technical evidence, operational bottleneck or capital requirement in this field.', 'Erstellen Sie eine strukturierte Vorstellung zu Ihren Messwerten, Engpässen oder Ihrem Kapitalbedarf in diesem Feld.'),
+      subject: `${pageTitle} - ${t('Girişim ve araştırma iletişimi', 'Venture and research enquiry', 'Start-up- und Forschungsanfrage')}`,
+      topicLegend: t('İletişim amacınız', 'Purpose of contact', 'Anlass Ihrer Nachricht'),
+      topics: [
+        t('Bu alanda faaliyet gösteren girişim tanıtımı', 'Venture seeking equity investment in this field', 'Vorstellung eines Start-ups auf Kapitalsuche'),
+        t('Birim ekonomi veya teknik darboğaz bulgusu', 'Technical bottleneck or unit-economics note', 'Hinweis zu technischen Engpässen oder Stückkosten'),
+        t('Altyapı ve pilot doğrulama görüşmesi', 'Infrastructure or pilot validation discussion', 'Gespräch zu Infrastruktur oder Piloterprobung'),
+      ],
+      orgLabel: t('Girişim veya kurum adı', 'Venture or organisation name', 'Name des Start-ups oder der Organisation'),
+      contextLabel: t('Mevcut doğrulama aşaması ve karşılaştırma ölçütü', 'Current validation stage and baseline measure', 'Aktueller Prüfstand und Vergleichsmaßstab'),
+      detailLabel: t('Çözdüğünüz kısıt, elinizdeki kanıt ve bir sonraki adım için kaynak ihtiyacı', 'Constraint addressed, supporting evidence and capital needed for the next step', 'Gelöster Engpass, vorhandene Belege und Mittelbedarf für den nächsten Schritt'),
+      privacyNote: t('Taslak tarayıcınızda üretilir. Gizli müşteri sözleşmelerini ve ticari sırları ilk mesaja eklemeyin.', 'Your draft is created locally in the browser. Keep confidential client contracts and trade secrets out of the first email.', 'Der Entwurf entsteht lokal im Browser. Fügen Sie keine vertraulichen Verträge oder Geschäftsgeheimnisse bei.'),
+      secondaryLink: { label: t('Bu alan seçili olarak beş soruluk başvuru aracını açın', 'Open the five-question founder tool pre-filled for this area', 'Fünf-Fragen-Anfrage für dieses Feld öffnen'), href: ctx.page('founders', { focus: areaKey }) },
+    };
+  }
+  return {
+    kicker: t('Kurumsal iletişim formu', 'Corporate enquiry form', 'Kontaktformular'),
+    title: t('Yapılandırılmış e-posta taslağı hazırlayın', 'Prepare a structured email enquiry', 'Strukturierten E-Mail-Entwurf erstellen'),
+    lead: t('Sorunuzu ve ilgili tüzel kişiyi belirtin. E-posta uygulamanız için hazır ileti oluşturun.', 'Specify your question and relevant legal entity to generate a ready-to-send message for your email client.', 'Formulieren Sie Ihr Anliegen für einen versandfertigen Entwurf in Ihrem E-Mail-Programm.'),
+    subject: `${pageTitle} - AtonotA`,
+    topicLegend: t('Konu başlığı', 'Topic', 'Thema'),
+    topics: [
+      t('Kurumsal bilgi ve doğrulama', 'Corporate information', 'Unternehmensauskunft'),
+      t('Girişim ve yatırım iletişimi', 'Venture and investment', 'Start-up und Beteiligung'),
+      t('Teknik ve araştırma sorusu', 'Technical and research', 'Technik und Forschung'),
+    ],
+    orgLabel: t('Kurumunuz', 'Your organisation', 'Ihre Organisation'),
+    contextLabel: t('İlgili sayfa veya dönem', 'Relevant page or period', 'Betroffene Seite oder Zeitraum'),
+    detailLabel: t('Mesajınız', 'Your message', 'Ihre Nachricht'),
+    privacyNote: t('İlk mesajda kimlik belgesi veya gizli veri göndermeyin.', 'Do not include identity documents or confidential data in your first message.', 'Senden Sie keine Ausweisdokumente oder vertraulichen Daten.'),
+  };
+}
+
+const preset = buildPreset();
+const uid = `mf-${id.replace(/[^a-z0-9]/gi, '-')}`;
+const mailBase = `mailto:${company.contact_channels.email}?subject=${encodeURIComponent(preset.subject)}`;
+
+const ui = {
+  requiredNote: t('İşaretli alanları doldurun ve ileti taslağınızı oluşturun. Hiçbir veri sunucuya otomatik gönderilmez.', 'Complete the fields below to generate your message locally. No data is transmitted automatically to any server.', 'Füllen Sie die Felder aus, um Ihren Entwurf lokal zu erstellen. Es werden keine Daten automatisch übertragen.'),
+  nameLabel: t('Adınız ve soyadınız', 'Your full name', 'Ihr vollständiger Name'),
+  emailLabel: t('Yanıt alacağınız e-posta adresi', 'Reply email address', 'Ihre E-Mail-Adresse für Rückantworten'),
+  reqTag: t('(zorunlu)', '(required)', '(Pflichtfeld)'),
+  errRequired: t('Lütfen bu alanı doldurun.', 'Please complete this field.', 'Bitte füllen Sie dieses Feld aus.'),
+  errEmail: t('Geçerli bir e-posta adresi yazın.', 'Enter a valid email address.', 'Geben Sie eine gültige E-Mail-Adresse ein.'),
+  errSummaryOne: t('Lütfen 1 alanı kontrol edin:', 'Please check 1 entry:', 'Bitte prüfen Sie 1 Eingabe:'),
+  errSummaryMany: t('Lütfen {n} alanı kontrol edin:', 'Please check {n} entries:', 'Bitte prüfen Sie {n} Eingaben:'),
+  submitBtn: t('İletişim taslağını oluşturun', 'Prepare message draft', 'Nachrichtenentwurf erstellen'),
+  resetBtn: t('Formu temizleyin', 'Clear form', 'Formular leeren'),
+  previewLabel: t('Hazırlanan ileti özeti', 'Prepared message summary', 'Vorbereiteter Nachrichtenentwurf'),
+  checkNote: t('İletiniz henüz gönderilmedi. E-posta uygulamanızda alıcıyı ve metni kontrol ederek gönderin.', 'Your message has not been sent yet. Review the recipient and body in your email app before sending.', 'Ihre Nachricht wurde noch nicht gesendet. Prüfen Sie Empfänger und Text in Ihrem E-Mail-Programm.'),
+  openMail: t('E-posta uygulamasında açın', 'Open in email app', 'Im E-Mail-Programm öffnen'),
+  copyBtn: t('Metni kopyalayın', 'Copy message text', 'Text kopieren'),
+  editBtn: t('Bilgileri düzenleyin', 'Edit entries', 'Angaben bearbeiten'),
+  copiedMsg: t('İleti metni panoya kopyalandı.', 'Message copied to clipboard.', 'Nachricht in die Zwischenablage kopiert.'),
+  failedMsg: t('Otomatik kopyalanamadı. Özeti seçip kopyalayın.', 'Automatic copy unavailable. Select and copy the text.', 'Kopieren nicht möglich. Markieren und kopieren Sie den Text.'),
+  fallbackNoJs: t('Form taslağı tarayıcı betiğiyle çalışır. Doğrudan yukarıdaki e-posta adresine konu başlığını belirterek yazabilirsiniz.', 'Interactive draft generation runs in your browser. Without scripts, email the address above directly with your subject line.', 'Die Entwurfserstellung läuft im Browser. Ohne Skripte schreiben Sie direkt an die genannte E-Mail-Adresse.'),
+};
+---
+<section class="section band mission-form-section" id="mission-form" aria-labelledby={`${uid}-title`} data-mission-form>
+  <div class="wrap form-layout">
+    <div class="form-intro">
+      <p class="kicker">{preset.kicker}</p>
+      <h2 id={`${uid}-title`}>{preset.title}</h2>
+      <p>{preset.lead}</p>
+      <MailLink />
+      <p class="hint">{preset.privacyNote}</p>
+      {preset.secondaryLink && (
+        <p>
+          <a class="more" href={preset.secondaryLink.href}>
+            <span>{preset.secondaryLink.label}</span>
+            <Icon name="arrow" />
+          </a>
+        </p>
+      )}
+      <noscript><p class="hint">{ui.fallbackNoJs}</p></noscript>
+    </div>
+
+    <div>
+      <form
+        class="form"
+        id={uid}
+        data-mf-form
+        data-err-one={ui.errSummaryOne}
+        data-err-many={ui.errSummaryMany}
+        novalidate
+        autocomplete="off"
+        hidden
+      >
+        <p class="hint">{ui.requiredNote}</p>
+
+        <div class="form-errors" role="group" aria-labelledby={`${uid}-errors-title`} tabindex="-1" data-mf-errors hidden>
+          <h3 class="form-errors-title" id={`${uid}-errors-title`} data-mf-errors-title></h3>
+          <ul data-mf-errors-list></ul>
+        </div>
+
+        <fieldset class="field field-choice">
+          <legend>{preset.topicLegend} <span class="req">{ui.reqTag}</span></legend>
+          <div class="choices">
+            {preset.topics.map((topic, index) => (
+              <label class="choice">
+                <input
+                  type="radio"
+                  name={`${uid}-topic`}
+                  value={topic}
+                  checked={index === 0}
+                  data-mf-topic
+                />
+                <span>{topic}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="field" data-mf-box data-err-req={ui.errRequired}>
+          <label for={`${uid}-name`}>{ui.nameLabel} <span class="req">{ui.reqTag}</span></label>
+          <input
+            id={`${uid}-name`}
+            type="text"
+            placeholder=" "
+            maxlength="120"
+            required
+            aria-describedby={`${uid}-name-err`}
+            data-mf-input
+            data-label={ui.nameLabel}
+          />
+          <p class="field-error" id={`${uid}-name-err`} hidden></p>
+        </div>
+
+        <div class="field" data-mf-box data-err-req={ui.errRequired} data-err-type={ui.errEmail}>
+          <label for={`${uid}-email`}>{ui.emailLabel} <span class="req">{ui.reqTag}</span></label>
+          <input
+            id={`${uid}-email`}
+            type="email"
+            placeholder=" "
+            maxlength="140"
+            spellcheck="false"
+            required
+            aria-describedby={`${uid}-email-err`}
+            data-mf-input
+            data-label={ui.emailLabel}
+          />
+          <p class="field-error" id={`${uid}-email-err`} hidden></p>
+        </div>
+
+        <div class="field" data-mf-box data-err-req={ui.errRequired}>
+          <label for={`${uid}-org`}>{preset.orgLabel} <span class="req">{ui.reqTag}</span></label>
+          <input
+            id={`${uid}-org`}
+            type="text"
+            placeholder=" "
+            maxlength="140"
+            required
+            aria-describedby={`${uid}-org-err`}
+            data-mf-input
+            data-label={preset.orgLabel}
+          />
+          <p class="field-error" id={`${uid}-org-err`} hidden></p>
+        </div>
+
+        <div class="field" data-mf-box data-err-req={ui.errRequired}>
+          <label for={`${uid}-context`}>{preset.contextLabel} <span class="req">{ui.reqTag}</span></label>
+          <input
+            id={`${uid}-context`}
+            type="text"
+            placeholder=" "
+            maxlength="180"
+            required
+            aria-describedby={`${uid}-context-err`}
+            data-mf-input
+            data-label={preset.contextLabel}
+          />
+          <p class="field-error" id={`${uid}-context-err`} hidden></p>
+        </div>
+
+        <div class="field" data-mf-box data-err-req={ui.errRequired}>
+          <label for={`${uid}-detail`}>{preset.detailLabel} <span class="req">{ui.reqTag}</span></label>
+          <textarea
+            id={`${uid}-detail`}
+            rows="4"
+            placeholder=" "
+            maxlength="900"
+            required
+            aria-describedby={`${uid}-detail-err`}
+            data-mf-input
+            data-label={preset.detailLabel}
+          ></textarea>
+          <p class="field-error" id={`${uid}-detail-err`} hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">{ui.submitBtn}</button>
+          <button type="reset" class="btn btn-secondary" data-mf-reset>{ui.resetBtn}</button>
+        </div>
+      </form>
+
+      <div class="form" data-mf-preview hidden>
+        <div class="field">
+          <label for={`${uid}-summary`}>{ui.previewLabel}</label>
+          <textarea id={`${uid}-summary`} rows="11" readonly aria-describedby={`${uid}-check`} data-mf-body></textarea>
+        </div>
+        <p id={`${uid}-check`} class="hint">{ui.checkNote}</p>
+        <div class="actions">
+          <a class="btn btn-primary" data-mf-mail={mailBase}>{ui.openMail}</a>
+          <button type="button" class="btn btn-secondary" data-mf-copy data-copied={ui.copiedMsg} data-failed={ui.failedMsg}>{ui.copyBtn}</button>
+          <button type="button" class="btn btn-secondary" data-mf-edit>{ui.editBtn}</button>
+        </div>
+        <p role="status" data-mf-status></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mission-form]').forEach((section) => {
+    const form = section.querySelector<HTMLFormElement>('[data-mf-form]');
+    const preview = section.querySelector<HTMLElement>('[data-mf-preview]');
+    if (!form || !preview) return;
+
+    const boxes = [...form.querySelectorAll<HTMLElement>('[data-mf-box]')];
+    const errorBox = form.querySelector<HTMLElement>('[data-mf-errors]')!;
+    const errorTitle = form.querySelector<HTMLElement>('[data-mf-errors-title]')!;
+    const errorList = form.querySelector<HTMLUListElement>('[data-mf-errors-list]')!;
+    const summaryArea = preview.querySelector<HTMLTextAreaElement>('[data-mf-body]')!;
+    const mailLink = preview.querySelector<HTMLAnchorElement>('[data-mf-mail]')!;
+    const copyBtn = preview.querySelector<HTMLButtonElement>('[data-mf-copy]')!;
+    const editBtn = preview.querySelector<HTMLButtonElement>('[data-mf-edit]')!;
+    const statusEl = preview.querySelector<HTMLElement>('[data-mf-status]')!;
+    const topicLegend = form.querySelector('fieldset legend')?.firstChild?.textContent?.trim() ?? '';
+
+    function checkBox(box: HTMLElement): string {
+      const input = box.querySelector<HTMLInputElement | HTMLTextAreaElement>('[data-mf-input]')!;
+      const val = input.value.trim();
+      let msg = '';
+      if (!val) {
+        msg = box.dataset.errReq ?? '';
+      } else if (input instanceof HTMLInputElement && input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        msg = box.dataset.errType ?? box.dataset.errReq ?? '';
+      }
+      const errEl = box.querySelector<HTMLElement>('.field-error')!;
+      errEl.textContent = msg;
+      errEl.hidden = !msg;
+      if (msg) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      return msg;
+    }
+
+    function renderErrorSummary(): number {
+      errorList.textContent = '';
+      const activeFailures: { input: HTMLElement; msg: string }[] = [];
+      boxes.forEach((box) => {
+        const input = box.querySelector<HTMLElement>('[data-mf-input]')!;
+        const errEl = box.querySelector<HTMLElement>('.field-error')!;
+        if (input.hasAttribute('aria-invalid') && errEl.textContent) {
+          activeFailures.push({ input, msg: errEl.textContent });
+        }
+      });
+      if (!activeFailures.length) {
+        errorTitle.textContent = '';
+        errorBox.hidden = true;
+        return 0;
+      }
+      const tpl = activeFailures.length === 1 ? form!.dataset.errOne! : form!.dataset.errMany!;
+      errorTitle.textContent = tpl.replace('{n}', String(activeFailures.length));
+      activeFailures.forEach(({ input, msg }) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${input.id}`;
+        const label = input.dataset.label?.trim();
+        a.textContent = label ? `${label}: ${msg}` : msg;
+        a.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          input.focus();
+        });
+        li.appendChild(a);
+        errorList.appendChild(li);
+      });
+      errorBox.hidden = false;
+      return activeFailures.length;
+    }
+
+    boxes.forEach((box) => {
+      const input = box.querySelector<HTMLElement>('[data-mf-input]')!;
+      input.addEventListener('input', () => {
+        if (input.hasAttribute('aria-invalid')) {
+          checkBox(box);
+          if (!errorBox.hidden) renderErrorSummary();
+        }
+      });
+    });
+
+    form.addEventListener('reset', () => {
+      errorBox.hidden = true;
+      errorTitle.textContent = '';
+      errorList.textContent = '';
+      boxes.forEach((box) => {
+        const input = box.querySelector<HTMLElement>('[data-mf-input]')!;
+        const errEl = box.querySelector<HTMLElement>('.field-error')!;
+        input.removeAttribute('aria-invalid');
+        errEl.textContent = '';
+        errEl.hidden = true;
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      boxes.forEach((box) => {
+        checkBox(box);
+      });
+
+      if (renderErrorSummary() > 0) {
+        errorBox.focus();
+        return;
+      }
+
+      errorBox.hidden = true;
+      const selectedTopic = form.querySelector<HTMLInputElement>('[data-mf-topic]:checked')?.value ?? '';
+      const lines = [
+        topicLegend ? `${topicLegend}\n${selectedTopic}` : selectedTopic,
+        ...boxes.map((box) => {
+          const input = box.querySelector<HTMLInputElement | HTMLTextAreaElement>('[data-mf-input]')!;
+          return `${input.dataset.label}\n${input.value.trim()}`;
+        }),
+      ].filter(Boolean);
+
+      summaryArea.value = lines.join('\n\n');
+      mailLink.href = `${mailLink.dataset.mfMail}&body=${encodeURIComponent(summaryArea.value.replaceAll('\n', '\r\n'))}`;
+      statusEl.textContent = '';
+      form.hidden = true;
+      preview.hidden = false;
+      summaryArea.focus();
+    });
+
+    editBtn.addEventListener('click', () => {
+      preview.hidden = true;
+      mailLink.removeAttribute('href');
+      form.hidden = false;
+      boxes[0]?.querySelector<HTMLElement>('[data-mf-input]')?.focus();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      statusEl.textContent = '';
+      try {
+        await navigator.clipboard.writeText(summaryArea.value);
+        statusEl.textContent = copyBtn.dataset.copied ?? '';
+      } catch {
+        if (preview.hidden) return;
+        summaryArea.focus();
+        summaryArea.select();
+        statusEl.textContent = copyBtn.dataset.failed ?? '';
+      }
+    });
+
+    form.hidden = false;
+  });
+</script>

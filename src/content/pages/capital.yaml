@@ -4,105 +4,271 @@ owner: company
 sections:
   - id: profile
     type: facts
+  - id: pillars
+    type: bento
+    band: true
+    items:
+      - { id: patient_equity, icon: scale }
+      - { id: legal_ringfence, icon: building }
+      - { id: dated_records, icon: doc }
+      - { id: direct_verification, icon: shield }
+  - id: records
+    type: table
+  - id: process
+    type: steps
+    band: true
+    items:
+      - id: step_entity
+      - id: step_purpose
+      - id: step_release
   - id: scope
     type: statement
+  - id: faq
+    type: faq
     band: true
-  - id: contact
-    type: statement
+    items:
+      - id: q_coinvest
+      - id: q_unlisted
+      - id: q_liability
+      - id: q_reuse
 translations:
   tr-TR:
     status: published
     title: Yatırımcılar için
-    summary: "İstanbul merkezli {{holding}}, teknoloji girişimlerine yatırım yapar. Yatırımcı ilişkileri kapsamında şirket bilgilerini paylaşır ve belge taleplerini yanıtlarız."
+    summary: "İstanbul merkezli {{company}}, uzun vadeli teknik birikim gerektiren teknoloji girişimlerine sermaye ortağı olur. Sermaye muhatapları ve ortak yatırımcılar için kurumsal kayıtlarımızı, kamuyu aydınlatma sınırlarımızı ve belge başvuru düzenimizi bu sayfada bulabilirsiniz."
     texts:
       profile:
-        title: Şirket profili
+        title: Kurumsal kayıt ve şirket özeti
+        text: Yatırımcı incelemeleri ve resmî yazışmalar için doğrulanmış temel tüzel kişilik bilgileri.
         rows:
-          - - Ticari unvan
-            - "{{company}}"
-          - - Merkez
-            - İstanbul, Türkiye
+          - ["Tam ticaret unvanı", "{{company}}"]
+          - ["Hukuki statü", "Anonim şirket"]
+          - ["Kayıtlı merkez", "Başakşehir, İstanbul, Türkiye"]
+          - ["Vergi dairesi ve numarası", "{{tax_office}}, {{tax_number}}"]
+          - ["Faaliyet modeli", "Teknoloji girişimlerine doğrudan özkaynak ortaklığı"]
+          - ["Resmî iletişim kanalı", "{{email}}"]
+      pillars:
+        title: Sermaye yönetimi ve kamuyu aydınlatma ilkelerimiz
+        text: Yatırımcılar, eş yatırımcılar ve kurumsal paydaşlarla ilişkilerimizi dört temel kural şekillendirir.
+      patient_equity:
+        title: Uzun vadeli özkaynak ortaklığı
+        text: Yatırım kararlarımızı kısa vadeli piyasa dalgalarına göre değil, teknolojinin müşteride yarattığı ölçülebilir ekonomik dönüşüm ve kurulum takvimine göre kurarız.
+      legal_ringfence:
+        title: Tüzel kişilik bazında sorumluluk ayrımı
+        text: Çatı şirket ile yatırım yapılan girişimler ayrı tüzel kişilerdir. Her şirketin bilanço, sözleşme ve operasyonel yükümlülüğü kendi tüzel kişiliğiyle sınırlıdır.
+      dated_records:
+        title: Tarihli ve izinli açıklama disiplini
+        text: Bir ortaklık duyurusu yayımlandığı tarihteki doğrulanmış durumu gösterir. Pay oranı, yatırım tutarı ve şirket adı ayrı yayın izinlerine tabidir.
+      direct_verification:
+        title: Tahmine yer bırakmayan kaynak yapısı
+        text: Araştırma alanlarımızı, geliştirme aşamasındaki yazılımları ve tamamlanmış yatırımları ayrı dizinlerde tutarak paydaşların kayıtları karıştırmasını önleriz.
+      records:
+        title: Kurumsal bilgi ve belge erişim matrisi
+        text: İnceleme dosyanızda ihtiyaç duyabileceğiniz kayıt türlerinin kapsamı ve doğrulama adresleri.
+        caption: Kayıt türlerine göre kapsanan tüzel kişi, yayın sınırı ve erişim kanalı
+        head:
+          - "Kayıt türü"
+          - "Kapsadığı taraf"
+          - "Kamuya açık kapsam"
+          - "Doğrulama sayfası"
+        rows:
+          - ["Şirket kimliği ve vergi kaydı", "{{company}}", "Unvan, adres, vergi dairesi ve vergi numarası", "Künye"]
+          - ["Grup ve yetki mimarisi", "Çatı şirket ve girişim sınırı", "Karar yetkisi, sözleşme tarafı ve veri ayrımı kuralları", "Grup yapısı"]
+          - ["Açıklanan sermaye ortaklıkları", "Yayın izni bulunan girişimler", "Şirket faaliyeti ve izin verilen ortaklık açıklaması", "Portföy"]
+          - ["Teknoloji yatırım tezleri", "5 eksende 15 teknoloji alanı", "Ekonomik gerekçe, teknik darboğaz ve birincil kaynak", "Alanlarımız"]
+          - ["Kurumsal marka ve basın kiti", "{{holding}} görsel ve metin varlıkları", "Onaylı tanıtım metni, vektörel logolar ve kullanım izni", "Basın ve marka"]
+        note: Sitede yer alan hiçbir içerik sermaye piyasası aracı halka arzı veya yatırım tavsiyesi niteliği taşımaz.
+      process:
+        title: Belge ve doğrulama talebi nasıl yürütülür?
+        text: Kurumsal inceleme, eş yatırım tanışması veya yayın teyidi için üç adımlı başvuru sırası.
+      step_entity:
+        title: Tüzel kişiyi ve dönemi tanımlayın
+        text: Talebinizin çatı şirket olan {{company}} kaydına mı yoksa belirli bir tarihli duyuruya mı ait olduğunu açıkça belirtin.
+      step_purpose:
+        title: Kullanım amacını ve mecrayı yazın
+        text: Kurumsal inceleme, ortak yatırım değerlendirmesi veya basın alıntısı amaçlarından hangisi için belge aradığınızı paylaşın.
+      step_release:
+        title: İzin kontrolü ve yazılı yanıt
+        text: Talep edilen bilginin gizlilik ve üçüncü taraf yayın izinleri kontrol edilerek kurumsal e-posta üzerinden tarihli yanıt verilir.
       scope:
-        title: Yayımlanan bilgiler
+        title: Yatırım değerlendirme çerçevemiz ve bağlantılı kaynaklar
+        lead: Bir girişimin sermaye ihtiyacını, o kaynağın hangi teknik veya ticari belirsizliği ortadan kaldıracağıyla birlikte okuruz.
         md: |-
-          Bir yatırımın gerekçesini, teknolojinin müşteriye sağladığı fayda ve ekibin sermayeyle ulaşabileceği sonuç üzerinden değerlendiririz.
+          Fırsatları nasıl değerlendirdiğimizi [yatırım yaklaşımımız](/~page/approach) sayfasında, kamuya açık ortaklık kayıtlarını [portföyde](/~page/portfolio) ve kurumsal kimlik dosyalarını [basın ve marka merkezinde](/~page/media) inceleyebilirsiniz. Resmî tebligat ve unvan bilgileri [künyede](/~page/impressum) yer alır.
 
-          Açıklama izni verilen yatırımlar portföyde yer alır. Şirket tanıtımı ve logo dosyaları basın bölümündedir.
-
-          [Şirket tanıtımı ve marka paketi](/~page/media)
-
-          [Yatırım yaklaşımı](/~page/approach)
-
-          [Açıklanan yatırımlar](/~page/portfolio)
-      contact:
-        title: Yatırımcı ilişkileri ve belge talepleri
-        md: |-
-          [{{email}}](mailto:{{email}}?subject=Yat%C4%B1r%C4%B1mc%C4%B1%20ili%C5%9Fkileri) adresine kurumunuzu, belge adını ve ilgili dönemi yazın. Ticaret unvanı ve adres için [künyeyi](/~page/impressum) inceleyin.
-
-          Belgenin adını bilmiyorsanız hangi bilgiyi aradığınızı anlatın. Belirli bir açıklamaya atıfta bulunuyorsanız sayfa adresini ekleyin. İlk mesajınızda kişisel belge veya gizli şirket bilgisi paylaşmayın.
-
-          Girişiminiz için yatırım arıyorsanız [girişim başvurusunu](/~page/founders) kullanın. Burada ekibinizin ilerlemesini ve sermaye ihtiyacını özetleyebilirsiniz.
+          Girişiminiz için sermaye ortaklığı arıyorsanız yatırımcı belge kanalı yerine aşağıdaki formun yanındaki bağlantıdan [girişim başvurusu](/~page/founders) akışını kullanabilirsiniz.
+      faq:
+        title: Yatırımcılar ve kurumsal muhataplar için sık sorulan sorular
+        text: Eş yatırım, kamusal açıklama sınırları ve belge doğrulama hakkında temel yanıtlar.
+      q_coinvest:
+        title: Ortak yatırım yapan kurumlarla nasıl tanışıyorsunuz?
+        text: Teknoloji alanlarımızda uzun vadeli özkaynak yaklaşımını paylaşan kurumsal yatırımcılar, sayfadaki yatırımcı ilişkileri formu üzerinden odak alanlarını belirterek tanışma talebi iletebilir.
+      q_unlisted:
+        title: Portföy sayfasında yer almayan bir ortaklık hakkında teyit veriliyor mu?
+        text: Hayır. Tarafların kamuya açıklama izni vermediği yatırımlar veya devam eden görüşmeler hakkında üçüncü kişilere doğrulama yapılmaz.
+      q_liability:
+        title: Bir girişimin ticari borç veya sözleşmesinden çatı şirket sorumlu tutulabilir mi?
+        text: Her girişim ayrı bir tüzel kişiliktir. Yükümlülükler yalnızca ilgili sözleşmede imzacı olarak yer alan şirketi bağlar.
+      q_reuse:
+        title: Araştırma yazılarını ve grup şemalarını kaynak göstererek kullanabilir miyiz?
+        text: Kamuya açık kurumsal metinlerimiz kaynak ve tarih belirtilerek alıntılanabilir. Kapsamlı yeniden basım veya marka kullanımı için basın sayfasındaki kuralları inceleyin.
   en-GB:
     status: published
     title: For investors
-    summary: "Based in Istanbul, {{holding}} invests in technology start-ups. We provide company information and respond to requests for documents."
+    summary: "Based in Istanbul, {{company}} takes long-horizon equity stakes in technology ventures. Review our corporate identity records, disclosure boundaries and structured investor enquiry process."
     texts:
       profile:
-        title: Company profile
+        title: Corporate register and institutional summary
+        text: Verified legal entity particulars for institutional counterparties, co-investors and formal correspondence.
         rows:
-          - - Registered name
-            - "{{company}}"
-          - - Headquarters
-            - Istanbul, Türkiye
+          - ["Registered company name", "{{company}}"]
+          - ["Legal form", "Anonim Şirket (joint-stock company under Turkish law)"]
+          - ["Registered seat", "Başakşehir, Istanbul, Türkiye"]
+          - ["Tax office and number", "{{tax_office}}, {{tax_number}}"]
+          - ["Operating mandate", "Direct equity investment in technology ventures"]
+          - ["Formal enquiry address", "{{email}}"]
+      pillars:
+        title: Capital stewardship and disclosure principles
+        text: Four rules govern how we allocate equity capital and communicate with institutional stakeholders.
+      patient_equity:
+        title: Long-horizon equity alignment
+        text: Capital commitments follow engineering validation and customer switching timelines rather than short-term market sentiment.
+      legal_ringfence:
+        title: Entity-level legal ring-fencing
+        text: The parent holding company and operating ventures are separate legal entities, each carrying its own balance sheet and contractual duties.
+      dated_records:
+        title: Permissioned, dated disclosures
+        text: Every announcement reflects verified facts on its publication date. Company naming, deal size and equity stake each require separate consent.
+      direct_verification:
+        title: Unambiguous directory separation
+        text: Research theses, platforms in development and disclosed equity holdings live in distinct directories so records are never conflated.
+      records:
+        title: Corporate information and document access matrix
+        text: Scope and verification routes for corporate records commonly referenced in due diligence files.
+        caption: Corporate record categories, covered entities, public scope and verification pages
+        head:
+          - "Record category"
+          - "Entity covered"
+          - "Publicly available scope"
+          - "Verification page"
+        rows:
+          - ["Registered identity and tax record", "{{company}}", "Full legal name, registered seat, tax office and tax number", "Legal notice"]
+          - ["Group governance architecture", "Parent and venture boundaries", "Decision authority, contracting entity and data isolation rules", "Group structure"]
+          - ["Disclosed equity holdings", "Ventures cleared for naming", "Business activity and authorised description of the shareholding", "Portfolio"]
+          - ["Technology investment theses", "15 fields across 5 axes", "Economic rationale, technical bottleneck and dated primary source", "Our focus"]
+          - ["Corporate profile and brand assets", "{{holding}} media materials", "Approved boilerplate, vector marks and usage permissions", "Press and brand"]
+        note: Nothing on this website constitutes a public offer of securities or investment advice.
+      process:
+        title: How document and verification requests work
+        text: Three clear steps for institutional enquiries, co-investor introductions and citation checks.
+      step_entity:
+        title: Name the legal entity and period
+        text: Specify whether your question concerns {{company}} directly or a dated announcement regarding a disclosed venture.
+      step_purpose:
+        title: State the intended use
+        text: Clarify whether you are preparing an institutional review, a co-investment introduction or an editorial publication check.
+      step_release:
+        title: Permission check and written reply
+        text: We verify third-party confidentiality and release permissions before replying in writing with dated confirmation.
       scope:
-        title: Published information
+        title: Our evaluation framework and related directories
+        lead: We evaluate every funding requirement alongside the specific technical or commercial uncertainty that capital will resolve.
         md: |-
-          We assess the value a technology creates for customers and what the team could achieve with new capital.
+          Examine our decision criteria in [our approach](/~page/approach), review confirmed disclosures in the [portfolio](/~page/portfolio) and access approved company assets in the [press and brand centre](/~page/media). Full statutory details stand in the [legal notice](/~page/impressum).
 
-          The portfolio covers investments cleared for disclosure. Our press materials include a company profile and logo files.
-
-          [Company profile and brand kit](/~page/media)
-
-          [Investment approach](/~page/approach)
-
-          [Disclosed investments](/~page/portfolio)
-      contact:
-        title: Investor relations and document requests
-        md: |-
-          Email [{{email}}](mailto:{{email}}?subject=Investor%20relations) with your organisation, the document name and the relevant period. See our [legal notice](/~page/impressum) for our registered name and address.
-
-          If you do not know the document’s name, describe the information you need. Include the page address if your enquiry concerns a specific announcement. Leave personal documents and confidential company information out of your first message.
-
-          If you are seeking investment, use the [start-up application](/~page/founders) to describe your team’s progress and funding needs.
+          Founders seeking equity capital for their own start-up should use [founder applications](/~page/founders) rather than the investor document channel.
+      faq:
+        title: Frequently asked questions for investors
+        text: Clarifications on co-investment dialogue, non-public holdings and legal boundaries.
+      q_coinvest:
+        title: How do co-investors initiate an introduction with {{holding}}?
+        text: Institutional investors sharing a long-horizon approach across our 15 technology fields can submit a structured introduction using the investor form below.
+      q_unlisted:
+        title: Can you confirm holdings that do not appear on the portfolio page?
+        text: No. Where parties have not authorised public naming, or where discussions remain confidential, we provide no external confirmation.
+      q_liability:
+        title: Do commercial liabilities of a venture transfer to the holding company?
+        text: Each venture is a distinct incorporated company. Contractual and commercial obligations bind only the signatory legal entity.
+      q_reuse:
+        title: May researchers or journalists cite your technology analyses?
+        text: Public analyses may be cited with clear attribution and review date. For broader reproduction or logo use, consult our press and brand guidelines.
   de-DE:
     status: published
     title: Für Investoren
-    summary: "{{holding}} investiert von Istanbul aus in Technologieunternehmen. Wir geben Auskunft zum Unternehmen und beantworten Anfragen zu Unterlagen."
+    summary: "Die {{company}} mit Sitz in Istanbul geht langfristige Eigenkapitalbeteiligungen an Technologieunternehmen ein. Hier finden Sie unsere Unternehmensdaten, Veröffentlichungsgrenzen und den strukturierten Weg für Dokumentenanfragen."
     texts:
       profile:
-        title: Unternehmensprofil
+        title: Unternehmensregister und Eckdaten
+        text: Bestätigte Angaben zum Rechtsträger für institutionelle Gesprächspartner, Co-Investoren und formellen Schriftverkehr.
         rows:
-          - - Firma
-            - "{{company}}"
-          - - Sitz
-            - Istanbul, Türkei
+          - ["Eingetragene Firma", "{{company}}"]
+          - ["Rechtsform", "Anonim Şirket (Aktiengesellschaft nach türkischem Recht)"]
+          - ["Eingetragener Sitz", "Başakşehir, Istanbul, Türkei"]
+          - ["Steueramt und Steuernummer", "{{tax_office}}, {{tax_number}}"]
+          - ["Geschäftsauftrag", "Direkte Eigenkapitalbeteiligung an Technologieunternehmen"]
+          - ["Formeller Kontakt", "{{email}}"]
+      pillars:
+        title: Grundsätze für Kapitaleinsatz und Veröffentlichung
+        text: Vier verbindliche Leitlinien prägen den Umgang mit unseren Beteiligungen und institutionellen Anfragen.
+      patient_equity:
+        title: Langfristiger Eigenkapitalhorizont
+        text: Unsere Zusagen orientieren sich an realen Entwicklungs- und Einführungszyklen statt an kurzfristigen Marktschwankungen.
+      legal_ringfence:
+        title: Rechtliche Trennung je Gesellschaft
+        text: Dachgesellschaft und Beteiligungen sind getrennte Rechtsträger mit jeweils eigener Bilanz und eigener Vertragsverantwortung.
+      dated_records:
+        title: Datierte und freigegebene Mitteilungen
+        text: Jede Angabe beschreibt den geprüften Stand zum Stichtag. Firmenname, Betrag und Beteiligungsquote erfordern gesonderte Freigaben.
+      direct_verification:
+        title: Klare Trennung der Verzeichnisse
+        text: Forschungsfelder, Software in Entwicklung und freigegebene Beteiligungen werden getrennt geführt, um Fehlschlüsse auszuschließen.
+      records:
+        title: Übersicht zu Unternehmensangaben und Unterlagen
+        text: Umfang und Fundstellen öffentlicher Nachweise für Prüfungsunterlagen.
+        caption: Dokumentkategorien, betroffene Rechtsträger, öffentlicher Umfang und Prüfseiten
+        head:
+          - "Kategorie"
+          - "Betroffener Rechtsträger"
+          - "Öffentlich einsehbarer Umfang"
+          - "Prüfseite"
+        rows:
+          - ["Firmendaten und Steuernummer", "{{company}}", "Vollständige Firma, Anschrift, Steueramt und Steuernummer", "Impressum"]
+          - ["Gruppen- und Zuständigkeitsordnung", "Holding und Beteiligungsgrenzen", "Entscheidungsbefugnis, Vertragspartei und Datentrennung", "Gruppenstruktur"]
+          - ["Freigegebene Beteiligungen", "Zur Nennung freigegebene Unternehmen", "Geschäftstätigkeit und autorisierte Beteiligungsangabe", "Portfolio"]
+          - ["Technologische Investitionsthesen", "15 Felder auf 5 Achsen", "Wirtschaftliche Begründung, Engpass und datierte Primärquelle", "Unsere Bereiche"]
+          - ["Unternehmensprofil und Markenmaterial", "{{holding}} Pressematerial", "Freigegebene Kurzbeschreibung, Logos und Nutzungsrahmen", "Presse und Marke"]
+        note: Die Inhalte dieser Website stellen weder ein Wertpapierangebot noch eine Anlageberatung dar.
+      process:
+        title: Ablauf einer Dokumenten- oder Prüfanfrage
+        text: Drei Schritte für institutionelle Rückfragen, Co-Investment-Gespräche und Quellenprüfungen.
+      step_entity:
+        title: Rechtsträger und Zeitraum benennen
+        text: Geben Sie an, ob Ihre Anfrage die {{company}} selbst oder eine datierte Mitteilung zu einer Beteiligung betrifft.
+      step_purpose:
+        title: Verwendungszweck angeben
+        text: Erläutern Sie, ob Sie Unterlagen für eine institutionelle Prüfung, einen Co-Investment-Austausch oder einen Pressebeitrag benötigen.
+      step_release:
+        title: Freigabeprüfung und schriftliche Antwort
+        text: Nach Prüfung bestehender Vertraulichkeits- und Veröffentlichungsrechte erhalten Sie eine datierte schriftliche Rückmeldung.
       scope:
-        title: Veröffentlichte Angaben
+        title: Bewertungsrahmen und weiterführende Verzeichnisse
+        lead: Wir beurteilen jeden Kapitalbedarf im Zusammenhang mit der technischen oder wirtschaftlichen Unsicherheit, die er auflösen soll.
         md: |-
-          Wir prüfen, welchen Nutzen die Technologie für Kunden hat und was das Team mit zusätzlichem Kapital erreichen kann.
+          Unsere Prüfkriterien erläutern wir unter [unserem Ansatz](/~page/approach), veröffentlichte Beteiligungen im [Portfolio](/~page/portfolio) und Markenunterlagen unter [Presse und Marke](/~page/media). Die gesetzlichen Pflichtangaben stehen im [Impressum](/~page/impressum).
 
-          Im Portfolio stehen freigegebene Beteiligungen. Unser Pressebereich enthält ein Unternehmensprofil und Logodateien.
-
-          [Unternehmensprofil und Markenpaket](/~page/media)
-
-          [Investitionsansatz](/~page/approach)
-
-          [Veröffentlichte Investitionen](/~page/portfolio)
-      contact:
-        title: Investor Relations und Dokumentenanfragen
-        md: |-
-          Nennen Sie in Ihrer E-Mail an [{{email}}](mailto:{{email}}?subject=Investorenanfrage) Ihre Organisation, das Dokument und den Zeitraum. Firma und Anschrift stehen im [Impressum](/~page/impressum).
-
-          Falls Sie den Titel des Dokuments nicht kennen, beschreiben Sie die gesuchte Information. Fügen Sie bei Fragen zu einer bestimmten Mitteilung die Seitenadresse hinzu. Senden Sie in der ersten Nachricht keine persönlichen Dokumente oder vertraulichen Unternehmensangaben.
-
-          Wenn Sie Kapital für Ihr Start-up suchen, nutzen Sie die [Anfrage für Gründungsteams](/~page/founders). Hier können Sie Ihre Fortschritte und Ihren Kapitalbedarf zusammenfassen.
+          Gründungsteams auf Kapitalsuche nutzen bitte direkt die Seite [Anfrage für Start-ups](/~page/founders).
+      faq:
+        title: Häufige Fragen von Investoren und Geschäftspartnern
+        text: Antworten zu Co-Investments, nicht veröffentlichten Beteiligungen und Haftungsgrenzen.
+      q_coinvest:
+        title: Wie nehmen Co-Investoren Kontakt zu {{holding}} auf?
+        text: Institutionelle Investoren mit langfristigem Fokus in unseren 15 Technologiefeldern können über das untenstehende Formular einen strukturierten Austausch anfragen.
+      q_unlisted:
+        title: Geben Sie Auskunft über Beteiligungen außerhalb der Portfolioseite?
+        text: Nein. Fehlt eine Freigabe zur öffentlichen Nennung oder laufen vertrauliche Gespräche, erteilen wir keine externe Bestätigung.
+      q_liability:
+        title: Haftet die Dachgesellschaft für Geschäftsverträge einzelner Beteiligungen?
+        text: Jedes Unternehmen ist ein eigener Rechtsträger. Vertragliche Pflichten binden ausschließlich die unterzeichnende Gesellschaft.
+      q_reuse:
+        title: Dürfen Technologieanalysen mit Quellenangabe zitiert werden?
+        text: Öffentliche Analysen dürfen unter Nennung von Quelle und Prüfdatum zitiert werden. Hinweise zur Logonutzung stehen im Pressebereich.

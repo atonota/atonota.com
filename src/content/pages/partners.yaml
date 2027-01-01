@@ -11,76 +11,295 @@ sections:
         target: /~page/open_source
       - id: invest
         target: /~page/approach
-  - id: intro
-    type: statement
+  - id: models
+    type: tabs
     band: true
+    items:
+      - id: tab_integration
+      - id: tab_pilot
+      - id: tab_opensource
+      - id: tab_research
+  - id: protocol
+    type: steps
+    items:
+      - id: step_goal
+      - id: step_boundary
+      - id: step_trial
+      - id: step_review
+  - id: boundaries
+    type: table
+    band: true
+  - id: faq
+    type: faq
+    items:
+      - id: q_equity
+      - id: q_data
+      - id: q_venture
 translations:
   tr-TR:
     status: published
     title: İş ortakları
-    summary: Araştırma, tedarik ve teknik iş birliği önerilerinizi iletebilirsiniz. Bir tedarik ilişkisi, yatırım anlamına gelmez.
+    summary: "Teknik entegrasyon, sınırlı kapsamlı pilot deneme, açık kaynak katkısı ve araştırma iş birliği önerilerinizi yapılandırılmış çerçevede değerlendiriyoruz. Ticari veya teknik bir iş birliği sermaye ortaklığı anlamına gelmez."
     texts:
       topics:
-        title: İş birliği alanları
+        title: Üç temel başlangıç yolu
+        text: Önerinizin niteliğine göre ilgili teknik veya kurumsal mimariyi önce inceleyin.
       integration:
-        title: Ürün bağlantıları
-        text: Uygulamanızda şirket hesaplarını veya ortak girişi nasıl kullanabileceğinizi inceleyin.
-        cta: Ürünleri karşılaştırın
+        title: Kimlik ve platform bağlantıları
+        text: Açık standartlı oturum doğrulama ile çok şirketli uygulama sınırlarının nasıl bağlandığını teknoloji ekosisteminde inceleyin.
+        cta: Ekosistem mimarisini açın
       source:
-        title: Açık kaynak
-        text: Kod değişikliği önermek istiyorsanız ilgili projenin deposundan başlayın.
-        cta: Kod depolarını bulun
+        title: Açık kaynak ve kod katkısı
+        text: Geliştirilen bileşenlere kod, belge veya hata düzeltmesi önermek için açık kaynak depolarımızı ve lisans kurallarını görün.
+        cta: Kod depolarını inceleyin
       invest:
-        title: Yatırım
-        text: Girişiminiz için yatırım arıyorsanız ilk mesajınıza hangi bilgileri ekleyebileceğinizi öğrenin.
+        title: Sermaye ortaklığı ayrımı
+        text: Ticari iş birliği yerine girişiminiz için özkaynak yatırımı arıyorsanız yatırım değerlendirme ölçütlerimize göz atın.
         cta: Yatırım yaklaşımımızı okuyun
-      intro:
-        title: İş birliği öneriniz
-        lead: Önerinizi “İş birliği” konusuyla {{email}} adresine gönderin.
-        md: Ekibinizi ve önerinizi tanıtın. Her tarafın görevini ve beklediğiniz sonucu belirtin. Yalnızca herkese açık belgeleri paylaşın.
+      models:
+        title: Dört iş birliği modeli ve çalışma kapsamı
+        text: Önerinizi hazırlarken hangi iş birliği modeline karşılık geldiğini ve her tarafın ne üstleneceğini netleştirin.
+      tab_integration:
+        title: Teknik entegrasyon
+        md: |-
+          Uygulamalar arası kimlik doğrulama, veri aktarımı veya açık protokol uyumu gerektiren teknik çalışmalardır. Başlangıçta bağlanacak sistemler, aktarılacak veri alanları ve hata durumunda geri dönüş davranışı yazılı tanımlanır.
+
+          Geliştirme aşamasındaki [ürün durumunu](/~page/product_status) inceleyerek hangi arayüzlerin bugün test ortamında, hangilerinin plan aşamasında olduğunu kontrol edin.
+      tab_pilot:
+        title: Saha ve pilot denemesi
+        md: |-
+          Belirli bir operasyonel darboğazı gerçek iş akışında sınamak üzere kurulan sınırlı süreli denemelerdir. Başlamadan önce başlangıç ölçümü, hedef iyileşme, süre sınırı ve denemeyi durdurma koşulu iki ekip tarafından mutabık kalınır.
+
+          Örnek kurgu için [pilot proje rehberimizdeki](/~page/pilot) çerçeveyi kendi iş birliği önerinize uyarlayabilirsiniz.
+      tab_opensource:
+        title: Açık kaynak katkısı
+        md: |-
+          Kamuya açık kod depolarımızdaki mimari belgelere, otomatik testlere veya yazılım modüllerine yapılan şeffaf katkılardır. Değişiklik önermeden önce ilgili sürümü ve lisans dosyasını incelemeniz süreci hızlandırır.
+
+          Güvenlik etkisi taşıyan bulguları açık kayıt yerine doğrudan [güven merkezimizden](/~page/trust) özel olarak iletin.
+      tab_research:
+        title: Araştırma alışverişi
+        md: |-
+          15 teknoloji alanımızdaki fiziksel kısıtlar, birim ekonomi modelleri veya ölçüm yöntemleri üzerine akademik ve endüstriyel ekiplerle yürütülen bilgi alışverişidir.
+
+          Karşılaştırmalarda kullanılan veri kaynaklarının tarihli ve bağımsız doğrulanabilir olması temel ilkemizdir. Teknik gündemimizi [Ar-Ge sayfasında](/~page/research) bulabilirsiniz.
+      protocol:
+        title: Ortak bir çalışmayı nasıl başlatıyoruz?
+        text: Belirsiz toplantı dizileri yerine dört adımlı yazılı ve ölçülebilir bir sıra izleriz.
+      step_goal:
+        title: Ortak hedef ve karar ölçütü
+        text: Çalışmanın sonunda hangi somut sorunun yanıtlanacağını ve başarının hangi sayısal ölçütle değerlendirileceğini yazarız.
+      step_boundary:
+        title: Veri ve gizlilik sınırı
+        text: İlk aşamada gerçek müşteri verisi yerine sentetik veya anonimleştirilmiş test verisi kullanarak güvenlik sınırını koruruz.
+      step_trial:
+        title: Sınırlı kapsamlı uygulama
+        text: İki ekibin sorumlularını, takvimi ve çalışma beklentinin gerisinde kalırsa hangi adımda durulacağını belirleyip denemeyi yürütürüz.
+      step_review:
+        title: Yazılı sonuç ve sonraki karar
+        text: Gözlenen sonuçları başlangıç verisiyle karşılaştırır, çalışmayı sonlandırma veya genişletme kararını yazılı kayda bağlarız.
+      boundaries:
+        title: İş birliği ile sermaye ortaklığı arasındaki hukuki sınır
+        text: Aynı sayfada veya ortak denemede yer almak şirketler arasında mülkiyet bağı kurmaz.
+        caption: Ticari ve teknik iş birliği ile sermaye ortaklığının karşılaştırması
+        head:
+          - "Karşılaştırma boyutu"
+          - "Teknik veya ticari iş birliği"
+          - "Sermaye ortaklığı"
+          - "Doğrulama yolu"
+        rows:
+          - ["Hukuki dayanak", "Hizmet, tedarik, lisans veya pilot çalışma sözleşmesi", "Şirket sermayesinde pay edinimi ve hissedarlık", "İmzalı sözleşme ve künye"]
+          - ["Kapsam ve süre", "Tanımlı proje veya abonelik süresiyle sınırlı", "Uzun vadeli özkaynak katılımı", "Portföy açıklaması"]
+          - ["İsim ve marka kullanımı", "Yalnızca yazılı izin verilen kapsamda referans", "Tarafların onayladığı portföy duyurusu", "Basın ve marka kuralları"]
+          - ["Diğer girişimlere etkisi", "Yalnızca anlaşmayı imzalayan şirketi bağlar", "Diğer girişimlerin operasyonunu bağlamaz", "Grup yapısı"]
+        note: Bir girişime tedarikçi olmak veya ortak deneme yürütmek, o girişimin veya çatı şirketin ortağı olunduğu anlamına gelmez.
+      faq:
+        title: İş ortaklıkları hakkında sık sorulan sorular
+        text: Muhatap seçimi, gizlilik ve tedarik teklifleri hakkında açıklamalar.
+      q_equity:
+        title: Hem teknik pilot hem de yatırım görüşmesi aynı anda yürütülebilir mi?
+        text: İki konu farklı karar ölçütlerine tabidir. Karışıklığı önlemek için teknik çalışmanın kapsamını ve sermaye ortaklığı önerisini ayrı başlıklar halinde tanımlamanızı isteriz.
+      q_data:
+        title: İlk iş birliği önerisinde gizlilik sözleşmesi veya özel veri göndermeli miyiz?
+        text: Hayır. İlk temasta yalnızca kamuya açık bilgileri, önerilen iş bölümü taslağını ve beklenen çıktıyı paylaşın. Gizli müşteri kayıtları göndermeyin.
+      q_venture:
+        title: Bir girişimin ürünüyle entegrasyon kurmak için çatı şirkete mi başvurmalıyız?
+        text: Bağımsız girişimler kendi ürün ve tedarik kararlarını kendileri alır. Doğrudan ilgili girişimin ürün ekibine başvurmanız en hızlı yoldur.
   en-GB:
     status: published
     title: Partnerships
-    summary: We welcome proposals for research, supply and technical collaboration. A supplier relationship implies no investment.
+    summary: "We evaluate structured proposals for technical integration, bounded pilot trials, open-source contributions and research exchange. A commercial or technical collaboration implies no equity investment."
     texts:
       topics:
-        title: Ways to work together
+        title: Three starting pathways
+        text: Review the relevant technical or investment framework before structuring your proposal.
       integration:
-        title: Product integrations
-        text: Explore company accounts and shared sign-in for your application.
-        cta: Compare products
+        title: Identity and platform integrations
+        text: See how open-standard authentication and multi-company application boundaries connect across our technology ecosystem.
+        cta: Explore ecosystem architecture
       source:
-        title: Open source
-        text: To suggest a code change, start with the relevant project repository.
-        cta: Find the repositories
+        title: Open-source code contributions
+        text: Inspect public repositories, licences and contribution rules before proposing code or documentation improvements.
+        cta: View code repositories
       invest:
-        title: Investment
-        text: If you are looking for investment, see what to include in a first message.
+        title: Seeking equity investment instead
+        text: If you are looking for equity capital rather than commercial collaboration, review how we evaluate start-ups.
         cta: Read our investment approach
-      intro:
-        title: Your proposal
-        lead: Email {{email}} with “Partnership” in the subject line.
-        md: Introduce your team and proposal. Describe each party’s role and the expected outcome. Share only public documents.
+      models:
+        title: Four collaboration models and scope rules
+        text: Identify which collaboration model fits your proposal and how responsibilities divide between teams.
+      tab_integration:
+        title: Technical integration
+        md: |-
+          Covers interoperability across authentication, data exchange and open protocol interfaces. Before engineering begins, both teams document target systems, transferred fields and rollback behaviour on failure.
+
+          Check [product status](/~page/product_status) to distinguish architectures currently in development from long-term product plans.
+      tab_pilot:
+        title: Field and pilot trials
+        md: |-
+          Time-bounded trials testing a concrete operational bottleneck under real workflow conditions. Both parties agree upfront on baseline metrics, target improvement, duration and an explicit stop rule.
+
+          You can adapt our [pilot project plan guide](/~page/pilot) when drafting your trial scope.
+      tab_opensource:
+        title: Open-source contribution
+        md: |-
+          Transparent code, test and documentation contributions to our public repositories. Confirm the reviewed version and repository licence before submitting changes.
+
+          Report security-sensitive findings privately via our [trust centre](/~page/trust) rather than public issue trackers.
+      tab_research:
+        title: Research exchange
+        md: |-
+          Methodological and empirical exchange with academic or industrial engineering groups across our 15 technology focus areas.
+
+          Comparisons rely on dated, independently verifiable primary sources. Review our engineering agenda on [R&D](/~page/research).
+      protocol:
+        title: How a joint project moves forward
+        text: Four structured steps replace open-ended meeting chains with measurable milestones.
+      step_goal:
+        title: Shared question and success metric
+        text: Define the exact operational question to answer and the quantitative measure that determines success.
+      step_boundary:
+        title: Data and confidentiality perimeter
+        text: Use synthetic or anonymised test datasets during initial trials so no personal or confidential client records are exposed.
+      step_trial:
+        title: Bounded execution
+        text: Name owners on both sides, fix the trial window and apply pre-agreed stop conditions if error rates rise.
+      step_review:
+        title: Written outcome review
+        text: Compare measured outcomes against baseline records to decide in writing whether to conclude or extend collaboration.
+      boundaries:
+        title: Legal boundary between commercial collaboration and equity ownership
+        text: Working together on a trial or appearing in technical documentation creates no shareholding tie.
+        caption: Comparison between technical or commercial collaboration and equity shareholding
+        head:
+          - "Dimension"
+          - "Technical or commercial collaboration"
+          - "Equity partnership"
+          - "Verification source"
+        rows:
+          - ["Legal basis", "Service, supply, licence or pilot agreement", "Share acquisition in a company’s registered capital", "Signed agreement and legal notice"]
+          - ["Duration and scope", "Bounded to the agreed project or contract term", "Long-horizon shareholder participation", "Portfolio disclosure"]
+          - ["Public naming", "Permitted only within explicit written consent", "Disclosed only when cleared by the parties", "Press and brand guidelines"]
+          - ["Group-wide effect", "Binds solely the signatory company", "Does not bind other independent ventures", "Group structure"]
+        note: Supplying services to a venture or running a joint integration grants no equity stake in that company or the holding group.
+      faq:
+        title: Frequently asked questions on partnerships
+        text: Clarifications on dual proposals, confidentiality and contacting operating ventures.
+      q_equity:
+        title: Can we propose a commercial pilot and an equity investment at the same time?
+        text: Each involves distinct decision makers and criteria. Separate the commercial project scope from any proposed equity stake so expectations stay clear.
+      q_data:
+        title: Should we send proprietary customer files or NDAs in our first message?
+        text: No. Share only public information, each team’s proposed contribution and the intended first trial scope in your initial enquiry.
+      q_venture:
+        title: Should product integration proposals go to the parent company or the venture?
+        text: Independent ventures make their own product and vendor decisions. Contacting the relevant product team directly is the most effective route.
   de-DE:
     status: published
     title: Partnerschaften
-    summary: Sie können uns Vorschläge für Forschung, Lieferungen und technische Zusammenarbeit senden. Eine Lieferbeziehung lässt keinen Rückschluss auf eine Investition zu.
+    summary: "Wir prüfen strukturierte Vorschläge für technische Anbindungen, abgegrenzte Pilotversuche, Open-Source-Beiträge und Forschungsaustausch. Eine Liefer- oder Projektbeziehung begründet keine Kapitalbeteiligung."
     texts:
       topics:
-        title: Formen der Zusammenarbeit
+        title: Drei Einstiegswege für Ihre Anfrage
+        text: Prüfen Sie vorab den passenden technischen oder unternehmerischen Rahmen für Ihr Vorhaben.
       integration:
-        title: Produktanbindung
-        text: Erkunden Sie Firmenkonten und die gemeinsame Anmeldung für Ihre Anwendung.
-        cta: Produkte vergleichen
+        title: Identitäts- und Plattformanbindung
+        text: Erfahren Sie im Technologieökosystem, wie offene Anmeldestandards und Mandantengrenzen technisch zusammenspielen.
+        cta: Ökosystem ansehen
       source:
-        title: Open Source
-        text: Für einen Vorschlag zum Code beginnen Sie im jeweiligen Projektverzeichnis.
-        cta: Quellcode finden
+        title: Open Source und Codebeiträge
+        text: Prüfen Sie unsere öffentlichen Repositories, Lizenzen und Beitragshinweise für Vorschläge zu Quellcode und Dokumentation.
+        cta: Quellcode öffnen
       invest:
-        title: Investitionen
-        text: Sie suchen eine Investition? Hier erfahren Sie, was in der ersten Nachricht hilfreich ist.
+        title: Abgrenzung zur Kapitalbeteiligung
+        text: Wenn Sie statt einer Projektkooperation Eigenkapital für Ihr Start-up suchen, lesen Sie unsere Prüfkriterien.
         cta: Investitionsansatz lesen
-      intro:
-        title: Ihr Vorschlag
-        lead: Schreiben Sie an {{email}} mit dem Betreff „Partnerschaft“.
-        md: Stellen Sie Ihr Team und Ihr Vorhaben vor. Beschreiben Sie die Aufgaben der Beteiligten und das erwartete Ergebnis. Teilen Sie nur öffentliche Unterlagen.
+      models:
+        title: Vier Formen der Zusammenarbeit
+        text: Ordnen Sie Ihren Vorschlag einem klaren Modell zu und benennen Sie die Beiträge beider Seiten.
+      tab_integration:
+        title: Technische Anbindung
+        md: |-
+          Umfasst Schnittstellen für Authentifizierung, Datenaustausch und offene Protokolle. Vorab werden beteiligte Systeme, übertragene Datenfelder und das Rückfallverhalten bei Störungen schriftlich festgehalten.
+
+          Im [Produktstatus](/~page/product_status) sehen Sie, welche Plattformen sich aktuell in Entwicklung befinden.
+      tab_pilot:
+        title: Praxis- und Pilotversuch
+        md: |-
+          Zeitlich begrenzte Erprobung eines konkreten Engpasses im realen Ablauf. Beide Seiten vereinbaren vorab Ausgangswert, Zielgröße, Laufzeit und eine klare Abbruchbedingung.
+
+          Als Strukturhilfe eignet sich unser [Leitfaden zur Pilotplanung](/~page/pilot).
+      tab_opensource:
+        title: Open-Source-Beitrag
+        md: |-
+          Nachvollziehbare Beiträge zu Quellcode, automatisierten Tests und technischer Dokumentation in unseren öffentlichen Archiven unter der jeweiligen Projektlizenz.
+
+          Sicherheitsrelevante Funde melden Sie bitte vertraulich über das [Vertrauenszentrum](/~page/trust).
+      tab_research:
+        title: Forschungsaustausch
+        md: |-
+          Fachlicher Austausch mit Forschungs- und Ingenieurteams zu technischen Engpässen, Stückkostenmodellen und Messmethoden in unseren 15 Technologiefeldern.
+
+          Einzelheiten zu unserer Methodik finden Sie auf der Seite [Forschung](/~page/research).
+      protocol:
+        title: Ablauf eines gemeinsamen Vorhabens
+        text: Vier überprüfbare Schritte sorgen für klare Erwartungen auf beiden Seiten.
+      step_goal:
+        title: Gemeinsame Leitfrage und Messgröße
+        text: Wir legen schriftlich fest, welche Frage der Versuch klärt und woran das Ergebnis gemessen wird.
+      step_boundary:
+        title: Daten- und Vertraulichkeitsgrenze
+        text: Im ersten Schritt arbeiten wir mit synthetischen oder anonymisierten Testdaten ohne personenbezogene Kundenbestände.
+      step_trial:
+        title: Abgegrenzte Durchführung
+        text: Zuständige Ansprechpartner, Zeitraum und Rückfallregeln bei steigender Fehlerquote werden vor Start fixiert.
+      step_review:
+        title: Schriftliche Auswertung
+        text: Nach Vergleich mit dem Ausgangswert entscheiden beide Seiten dokumentiert über Abschluss oder Fortführung.
+      boundaries:
+        title: Rechtliche Grenze zwischen Kooperation und Beteiligung
+        text: Gemeinsame Tests oder Schnittstellen begründen keinerlei Gesellschaftsanteile.
+        caption: Gegenüberstellung von geschäftlicher Zusammenarbeit und Eigenkapitalbeteiligung
+        head:
+          - "Merkmal"
+          - "Technische oder geschäftliche Kooperation"
+          - "Eigenkapitalbeteiligung"
+          - "Prüfgrundlage"
+        rows:
+          - ["Rechtsgrundlage", "Dienstleistungs-, Liefer-, Lizenz- oder Pilotvertrag", "Erwerb von Anteilen am Gesellschaftskapital", "Vertrag und Impressum"]
+          - ["Umfang und Dauer", "Auf das vereinbarte Vorhaben begrenzt", "Langfristige Gesellschafterstellung", "Portfolioangabe"]
+          - ["Öffentliche Nennung", "Nur im Rahmen ausdrücklicher schriftlicher Zustimmung", "Veröffentlichung nur nach Freigabe der Parteien", "Presse und Marke"]
+          - ["Wirkung in der Gruppe", "Bindet allein die unterzeichnende Gesellschaft", "Bindet keine anderen Beteiligungsunternehmen", "Gruppenstruktur"]
+        note: Eine Lieferbeziehung oder ein gemeinsamer Techniktest macht keinen Beteiligten zum Gesellschafter.
+      faq:
+        title: Häufige Fragen zu Partnerschaften
+        text: Hinweise zu kombinierten Anfragen, Vertraulichkeit und Ansprechpartnern.
+      q_equity:
+        title: Können Pilotprojekt und Beteiligungswunsch gleichzeitig besprochen werden?
+        text: Beide Themen folgen unterschiedlichen Kriterien. Trennen Sie den Projektumfang klar von einer möglichen Kapitalanfrage.
+      q_data:
+        title: Sollen im ersten Vorschlag Kundendaten oder Geheimhaltungsverträge mitgeschickt werden?
+        text: Nein. Beschränken Sie das Erstschreiben auf öffentliche Informationen, die geplante Aufgabenverteilung und das Ziel des ersten Versuchs.
+      q_venture:
+        title: Ist für Produktintegrationen die Holding oder das jeweilige Unternehmen zuständig?
+        text: Eigenständige Unternehmen entscheiden selbst über Produktanbindungen und Lieferanten. Wenden Sie sich direkt an das jeweilige Produktteam.

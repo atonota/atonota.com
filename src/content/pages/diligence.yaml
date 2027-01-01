@@ -3,86 +3,227 @@ type: page
 owner: company
 image: head-investors
 sections:
-  - id: method
-    type: statement
-  - id: example
-    type: statement
+  - id: sections_bento
+    type: bento
+    items:
+      - { id: pack_team, icon: users }
+      - { id: pack_product, icon: layers }
+      - { id: pack_numbers, icon: chart }
+      - { id: pack_ask, icon: target }
+  - id: redaction
+    type: table
     band: true
+  - id: method
+    type: steps
+    items:
+      - id: verify_tables
+      - id: verify_privacy
+      - id: verify_access
   - id: template
     type: statement
+    band: true
+  - id: faq
+    type: faq
+    items:
+      - id: q_length
+      - id: q_discrepancy
+      - id: q_later
 translations:
   tr-TR:
     status: published
     title: Tanışma için bilgi dosyası
-    summary: İlk görüşme için hazırlanan bilgi dosyası, ekibin sorumluluklarını ve ürünün geldiği aşamayı kanıtlarıyla özetler. Gizli belgeler bu aşamada paylaşılmaz.
+    summary: "İlk görüşme için hazırlanan bilgi dosyası, ekibin karar dağılımını ve ürünün ulaştığı aşamayı kaynaklı verilerle özetler. Müşteri sözleşmeleri ve gizli kayıtlar ilk dosyada paylaşılmaz."
     texts:
+      sections_bento:
+        title: İlk tanışma dosyasının dört temel bölümü
+        text: Yatırımcının on dakikada doğru çerçeveyi görmesini sağlayan tek sayfalık yapı.
+      pack_team:
+        title: Ekip ve karar sorumluluğu
+        text: Yalnızca unvanları değil, ürün mimarisine, saha kurulumuna, kod incelemesine ve sorun çıktığında önceki sürüme dönüşe kimin karar verdiğini yazın.
+      pack_product:
+        title: Çalışan ürün ile plan ayrımı
+        text: Bugün gerçek kullanıcının kendi başına çalıştırabildiği özellikler ile henüz geliştirme veya tasarım aşamasında olan başlıkları net biçimde ayırın.
+      pack_numbers:
+        title: Tarihli ve kaynaklı ölçümler
+        text: Her sayının hangi tarih aralığını kapsadığını ve sipariş tablosu veya sunucu günlüğü gibi hangi birincil kayıttan alındığını kendi notunuzda tutun.
+      pack_ask:
+        title: Sermaye tutarı ve hedef eşik
+        text: Aradığınız kaynağın büyüklüğünü, kaç aylık çalışma süresi sağladığını ve bu bütçeyle hangi somut belirsizliği kapatacağınızı belirtin.
+      redaction:
+        title: İlk dosyada paylaşım ve gizlilik sınırı
+        text: İddianızı kanıtlarken üçüncü tarafların ve kendi girişiminizin mahremiyetini koruyun.
+        caption: Bilgi dosyasında yer alacak özet kanıtlar ile dışarıda tutulacak gizli belgeler
+        head:
+          - "Dosya başlığı"
+          - "İlk dosyaya ekleyin"
+          - "İlk dosyadan çıkarın"
+          - "Kontrol yöntemi"
+        rows:
+          - ["Deneme ve kullanım", "Sekiz mağaza başladı, beşi ilk siparişi tamamladı gibi toplu sayı", "Mağaza isimleri, müşteri e-postaları ve ekran görüntüsündeki kimlikler", "Ekip içi test hesaplarını toplamdan düşün"]
+          - ["Gelir ve maliyet", "Aynı ayda kapanan düzenli gelir ile tek seferlik kurulum ayrımı", "İmzalı müşteri sözleşmeleri ve banka hesap dökümleri", "Sunum ile özet tablonun kapanış gününü eşitleyin"]
+          - ["Teknik olgunluk", "Son sürümde çözülen darboğaz ve geri alma prosedürü", "Özel kaynak kod arşivi ve erişim anahtarları", "Canlı ortamla demo ortamını ayrı etiketleyin"]
+          - ["Paylaşım bağlantısı", "Salt okunur tek sayfalık PDF veya metin özeti", "Tüm şirket klasörüne açılan sınırsız bulut bağlantısı", "Göndermeden önce bağlantıyı gizli pencerede deneyin"]
+        note: Altta yatan ham kayıtları kendi arşivinizde tarihli olarak saklayın ve yalnızca sonraki aşamada izin kontrolüyle açın.
       method:
-        title: Her iddiayı bir kaynağa bağlayın
-        md: |-
-          Ekipte kimin hangi işi yaptığını yazın. Ürünün çalışan ve planlanan bölümlerini ayırın. Her sonuç için ölçüm dönemini ve kaynağını kaydedin. Kaynakları kendi dosyanızda saklayın.
-
-          Yazılım ekibiniz büyüyorsa son sürümden bir örnek verin. Mesleğe yeni başlayan bir geliştirici hangi işi üstlendi? Kodu kim inceledi? Bir sorun çıktığında önceki sürüme dönme kararını kim verebilir?
-
-          İleride ek belge gerekirse önce alıcıyı ve paylaşım iznini doğrulayın.
-      example:
-        title: Örnek kayıt
-        md: |
-          “Kasım ayında sekiz mağaza denemeye başladı. Beşi ilk siparişi tamamladı.” Bu sayıları sipariş kayıtlarından kontrol edin. Ekip içi denemeleri çıkarın. İlk mesajda mağaza adlarını ve müşteri kayıtlarını paylaşmayın.
+        title: Dosyayı göndermeden önce üç doğrulama adımı
+        text: Tutarsız rakamların güven zedelemesini önleyen kısa iç denetim sırası.
+      verify_tables:
+        title: Sunum ve tablo rakamlarını mutabık kılın
+        text: Sunumdaki gelir veya kullanıcı sayısı özet nottan farklıysa iki belgenin aynı ayda kapanıp kapanmadığını ve kurulum ücretlerinin ayrı yazılıp yazılmadığını kontrol edin.
+      verify_privacy:
+        title: Ekran görüntülerindeki kişisel verileri temizleyin
+        text: Örnek ekran paylaşıyorsanız gerçek kişi adlarını, telefon numaralarını ve müşteri unvanlarını kurgusal etiketlerle değiştirin.
+      verify_access:
+        title: Dosya erişim yetkisini sınırlayın
+        text: Bulut bağlantısı yerine doğrudan metin veya tek dosya tercih edin. Bağlantı şartsa kimin erişebildiğini ve indirme iznini gönderim öncesinde denetleyin.
       template:
-        title: Tek sayfalık taslak
+        title: Örnek kayıt ve tek sayfalık özet akışı
+        lead: "“Kasım ayında sekiz mağaza denemeye başladı ve beşi ilk siparişi tamamladı.” ifadesi ancak ekip içi testler çıkarıldığında güvenilir bir kayıttır."
         md: |-
-          İlk dosyaya ekip rollerini, çalışan özellikleri ve ölçüm dönemini ekleyin. Müşteri adlarını ve kimlik bilgilerini silin. Sözleşmeleri ve özel bağlantıları dosyanın dışında tutun. Paylaşmadan önce dosyayı kimin açabildiğini kontrol edin.
+          Yazılım ekibiniz büyüyorsa son sürümden somut bir iş bölümü örneği ekleyin. Yeni katılan bir geliştirici hangi modülü üstlendi, kodu kim denetledi ve üretimde hata görülürse önceki sürüme dönme yetkisi kimde bulunuyor?
 
-          [Tüm kurucu rehberleri](/~page/founder_library)
-
-          [Girişim başvurunuzu hazırlayın](/~page/founders)
+          Diğer adımlar için [tüm kurucu rehberlerine](/~page/founder_library) göz atabilir veya doğrudan [girişim başvurunuzu](/~page/founders) hazırlayabilirsiniz.
+      faq:
+        title: Bilgi dosyası hakkında sık sorulan sorular
+        text: Dosya uzunluğu, rakam farkları ve sonraki aşama belgeleri hakkında yanıtlar.
+      q_length:
+        title: İlk tanışma dosyası kaç sayfa olmalıdır?
+        text: Çoğu erken aşama girişim için bir veya iki sayfalık açık ve kaynaklı bir özet, onlarca sayfalık genel pazar sunumundan çok daha etkilidir.
+      q_discrepancy:
+        title: İki tablomuz arasındaki küçük bir farkı henüz açıklayamıyorsak ne yapmalıyız?
+        text: Rakamı yuvarlayıp gizlemek yerine ilgili kalemi doğrulama aşamasında olarak işaretleyin. Şeffaf belirsizlik notu her zaman tahminden daha güvenilirdir.
+      q_later:
+        title: Ayrıntılı veri odası belgeleri ne zaman gündeme gelir?
+        text: Yalnızca karşılıklı ilgi doğrulandıktan sonra, alıcı kapsamı ve üçüncü taraf paylaşım izinleri kontrol edilerek aşamalı biçimde paylaşılır.
   en-GB:
     status: published
     title: Briefing pack for a first meeting
-    summary: A concise briefing sets out the team’s responsibilities and the evidence behind the product’s progress. Confidential documents stay out of the first exchange.
+    summary: "An initial briefing pack summarises team decision ownership and product evidence on one or two pages while keeping confidential contracts and client identifiers out of the first exchange."
     texts:
+      sections_bento:
+        title: Four essential blocks of a first briefing pack
+        text: Give readers a verifiable snapshot of how your team builds and measures progress.
+      pack_team:
+        title: Team roles and decision authority
+        text: Go beyond job titles to state who owns architecture, customer rollout, code review and the decision to roll back a faulty release.
+      pack_product:
+        title: Working product versus roadmap
+        text: Draw an unmistakable line between capabilities customers run independently today and modules still in design or development.
+      pack_numbers:
+        title: Dated, source-linked metrics
+        text: Record the exact observation window and underlying log or order table for every figure you cite, keeping raw files in your own archive.
+      pack_ask:
+        title: Capital amount and target gate
+        text: State the funding sought, the months of runway it provides and the specific technical or commercial uncertainty it will resolve.
+      redaction:
+        title: Disclosure and redaction guide for initial contact
+        text: Substantiate your progress without exposing third-party identities or private agreements.
+        caption: What to include in a first briefing pack versus confidential material to withhold
+        head:
+          - "Section"
+          - "Include in the first pack"
+          - "Withhold from the first pack"
+          - "Verification check"
+        rows:
+          - ["Trial activity", "Aggregated counts such as eight shops started, five completed an order", "Client company names, personal emails and unredacted screenshots", "Exclude internal staff test accounts"]
+          - ["Revenue and costs", "Recurring subscriptions separated from one-off setup fees", "Signed client contracts and raw bank statements", "Align cut-off dates across deck and summary"]
+          - ["Engineering maturity", "Bottleneck resolved in latest release and rollback authority", "Private source-code archives and credentials", "Label live production separately from demos"]
+          - ["File delivery", "Self-contained one-page text or PDF summary", "Broad shared drive folders with inherited permissions", "Test file permissions in a private window"]
+        note: Retain primary records internally with revision dates so verified sharing can proceed cleanly if discussions advance.
       method:
-        title: Keep a source for each claim
-        md: |-
-          Explain who does what. Separate working features from planned ones. Note the measurement period and source for each result. Keep the underlying records in your own files.
-
-          If your software team is growing, give an example from the latest release. What did a junior developer take on? Who reviewed the code? Who can decide to revert to the previous version if something goes wrong?
-
-          If further documents are needed later, verify the recipient and permission to share them first.
-      example:
-        title: Sample entry
-        md: |
-          “Eight shops began a trial in November. Five completed their first order.” Check these figures against order records. Exclude internal tests. Leave shop names and customer records out of the first message.
+        title: Three pre-send verification checks
+        text: Prevent avoidable discrepancies before sending your briefing note.
+      verify_tables:
+        title: Reconcile deck and summary figures
+        text: Check that every metric across your email, summary and slides closes on the exact same calendar date and separates one-off fees.
+      verify_privacy:
+        title: Strip personal and client identifiers
+        text: Replace real customer names, addresses and staff details in sample screens with clearly marked fictional placeholders.
+      verify_access:
+        title: Audit file access scope
+        text: Prefer plain inline text or a single document over cloud folders, verifying who has view access before sharing any link.
       template:
-        title: One-page outline
+        title: Sample entry and team workflow illustration
+        lead: "“Eight shops began a trial in November and five completed their first order” carries weight once internal test orders are removed."
         md: |-
-          Include team roles, working features and measurement dates. Remove customer names and identifiers. Keep contracts and private links out of the file. Check who can open the file before sharing.
+          If your engineering team is growing, illustrate decision clarity from a recent release: which task a newer developer shipped, who reviewed the change and who holds authority to revert production if errors appear.
 
-          [All founder guides](/~page/founder_library)
-
-          [Prepare your application](/~page/founders)
+          Explore [all founder guides](/~page/founder_library) or proceed to [prepare your application](/~page/founders).
+      faq:
+        title: Frequently asked questions on briefing packs
+        text: Practical answers on document length, unresolved discrepancies and data rooms.
+      q_length:
+        title: How long should an initial briefing pack be?
+        text: One to two tightly sourced pages communicate far more effectively than a sprawling thirty-slide market overview.
+      q_discrepancy:
+        title: What if two internal logs show slightly different figures?
+        text: Flag the item explicitly as awaiting reconciliation rather than guessing. Honest labelling builds far deeper credibility than smoothed numbers.
+      q_later:
+        title: When is a full diligence data room needed?
+        text: Only in later stages after mutual fit is established and third-party sharing permissions have been verified for each document.
   de-DE:
     status: published
     title: Unterlagen zum Kennenlernen
-    summary: Eine kurze Übersicht belegt den Entwicklungsstand des Produkts und benennt die Aufgaben im Team. Vertrauliche Unterlagen gehören nicht in die erste Nachricht.
+    summary: "Eine kompakte Erstübersicht verbindet Verantwortlichkeiten im Team mit überprüfbaren Belegen zum Produktstand. Vertrauliche Verträge und Kundendaten bleiben im ersten Schritt außen vor."
     texts:
+      sections_bento:
+        title: Vier Bausteine einer überzeugenden Erstübersicht
+        text: So vermitteln Sie auf einer Seite ein präzises und prüfbares Bild Ihres Vorhabens.
+      pack_team:
+        title: Rollen und Entscheidungswege
+        text: Erläutern Sie über Titel hinaus, wer Architektur, Einführung, Codeprüfung und im Störfall die Rückkehr zur Vorversion verantwortet.
+      pack_product:
+        title: Verfügbare Funktionen gegenüber Planung
+        text: Trennen Sie klar zwischen Funktionen, die Kunden heute selbstständig nutzen, und Modulen, die sich noch in Arbeit befinden.
+      pack_numbers:
+        title: Datierte und belegte Kennzahlen
+        text: Halten Sie für jeden Zahlenwert Messzeitraum und Quelltabelle fest und bewahren Sie die Rohbelege intern geordnet auf.
+      pack_ask:
+        title: Kapitalbedarf und nächster Meilenstein
+        text: Benennen Sie den gesuchten Betrag, die finanzierte Laufzeit und die konkrete Frage, die mit diesen Mitteln geklärt wird.
+      redaction:
+        title: Was in die Erstunterlage gehört und was geschützt bleibt
+        text: Belegen Sie Fortschritte, ohne Kundengeheimnisse oder personenbezogene Daten offenzulegen.
+        caption: Hilfreiche Zusammenfassungen gegenüber vertraulichen Unterlagen im Erstkontakt
+        head:
+          - "Themenfeld"
+          - "In die Erstübersicht aufnehmen"
+          - "Im Erstkontakt weglassen"
+          - "Prüfschritt vor Versand"
+        rows:
+          - ["Praxistests", "Aggregierte Werte wie acht gestartete Geschäfte, fünf mit Erstbestellung", "Kundennamen, E-Mail-Adressen und ungeschwärzte Bildschirmfotos", "Eigene Teamtests konsequent herausrechnen"]
+          - ["Umsatz und Kosten", "Getrennte Darstellung von laufenden Abos und einmaliger Einrichtung", "Unterzeichnete Kundenverträge und Kontoauszüge", "Stichtage zwischen Folien und Text abgleichen"]
+          - ["Technischer Stand", "Zuletzt gelöster Engpass und geregelter Rückfallweg", "Interne Quellcode-Archive und Zugangsschlüssel", "Produktivbetrieb klar von Vorführungen trennen"]
+          - ["Dateiversand", "Übersichtlicher Text oder einzelnes PDF-Dokument", "Freigegebene Gesamtordner mit weitreichenden Rechten", "Zugriffsrechte vorab im privaten Fenster prüfen"]
+        note: Bewahren Sie die zugrunde liegenden Nachweise intern datiert auf, falls in späteren Gesprächen eine freigegebene Prüfung folgt.
       method:
-        title: Quellen festhalten
-        md: |-
-          Erläutern Sie, wer welche Aufgabe übernimmt. Trennen Sie verfügbare und geplante Funktionen. Notieren Sie für jedes Ergebnis Zeitraum und Quelle. Bewahren Sie die Belege intern auf.
-
-          Wenn Ihr Softwareteam wächst, nennen Sie ein Beispiel aus der jüngsten Version. Welche Aufgabe hat eine Berufseinsteigerin oder ein Berufseinsteiger übernommen? Wer hat den Code geprüft? Wer darf bei Problemen die Rückkehr zur vorherigen Version beschließen?
-
-          Falls später weitere Unterlagen nötig sind, prüfen Sie zuerst Empfänger und Freigabe.
-      example:
-        title: Beispieleintrag
-        md: |
-          „Im November starteten acht Geschäfte einen Versuch. Fünf schlossen ihre erste Bestellung ab.“ Prüfen Sie die Zahlen anhand der Bestellungen. Ziehen Sie interne Tests ab. Lassen Sie Geschäftsnamen und Kundendaten in der ersten Nachricht weg.
+        title: Drei Kontrollen vor dem Absenden
+        text: Kurze Eigenprüfung gegen vermeidbare Widersprüche in Ihren Zahlen.
+      verify_tables:
+        title: Zahlenstände auf denselben Stichtag bringen
+        text: Prüfen Sie, ob Präsentation und Kurztext denselben Monatsabschluss nutzen und Einmalkosten getrennt von laufenden Erlösen ausweisen.
+      verify_privacy:
+        title: Personen- und Kundendaten entfernen
+        text: Ersetzen Sie echte Firmennamen und Personendaten in Beispielansichten durch klar erkennbare Platzhalter.
+      verify_access:
+        title: Leserechte eng begrenzen
+        text: Senden Sie lieber direkten Text als offene Cloud-Ordner und kontrollieren Sie bei Links vorab den genauen Empfängerkreis.
       template:
-        title: Vorlage für eine Seite
+        title: Beispieleintrag und Einblick in die Teamarbeit
+        lead: "„Im November starteten acht Geschäfte einen Versuch und fünf schlossen ihre erste Bestellung ab“ überzeugt erst nach Abzug interner Testkäufe."
         md: |-
-          Nennen Sie Rollen, verfügbare Funktionen und den Messzeitraum. Entfernen Sie Kundennamen und Identifikationsdaten. Lassen Sie Verträge und private Links weg. Prüfen Sie vor der Weitergabe, wer die Datei öffnen kann.
+          Wächst Ihr Entwicklerteam, schildern Sie ein konkretes Beispiel aus der jüngsten Version: Welche Aufgabe hat ein neues Teammitglied übernommen, wer hat den Code geprüft und wer entscheidet bei Fehlern über das Zurücksetzen?
 
-          [Alle Gründungsleitfäden](/~page/founder_library)
-
-          [Anfrage vorbereiten](/~page/founders)
+          Sehen Sie [alle Gründungsleitfäden](/~page/founder_library) ein oder wechseln Sie zur [Anfrage für Start-ups](/~page/founders).
+      faq:
+        title: Häufige Fragen zu Gesprächsunterlagen
+        text: Hinweise zu Umfang, abweichenden Zahlenständen und späteren Datenräumen.
+      q_length:
+        title: Wie umfangreich sollte die erste Unterlage sein?
+        text: Eine bis zwei präzise belegte Seiten sind im Erstkontakt wesentlich aussagekräftiger als umfangreiche allgemeine Marktfolien.
+      q_discrepancy:
+        title: Wie gehen wir mit einer noch ungeklärten Differenz zwischen zwei Tabellen um?
+        text: Kennzeichnen Sie den Wert offen als noch abzugleichen, statt ihn zu glätten. Ehrliche Abgrenzung schafft Vertrauen.
+      q_later:
+        title: Wann werden detaillierte Prüfungsunterlagen benötigt?
+        text: Erst in vertieften Gesprächen nach beiderseitiger Abstimmung und vorheriger Klärung aller Weitergaberechte.

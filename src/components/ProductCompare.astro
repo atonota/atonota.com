@@ -370,7 +370,8 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
   .slot-label {font-size:var(--fs-small);color:var(--c-ink-2);white-space:nowrap;}
   /* On a narrow screen a chosen name needs the whole line; the label stays for screen readers. */
   @container (max-width:43.99rem) {
-    .slot {position:relative;}
+    /* Room for a name on two lines from the start, so a long name does not push the list down. */
+    .slot {position:relative;min-block-size:max(var(--hit),calc(2em * var(--lh-chip) + 2 * var(--sp-1)));}
     .slot[data-filled] .slot-label {position:absolute;inline-size:1px;overflow:hidden;clip-path:inset(50%);}
     .slot[data-filled] .slot-name {grid-column:1 / span 2;}
   }

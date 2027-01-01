@@ -52,11 +52,106 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       {label:t('Yatırımcılar','Investors','Investoren'),body:t('Yatırım kararlarımıza yön veren ölçütleri ve kamuya açıklayabildiğimiz bilgileri paylaşıyoruz.', 'We share our investment criteria and the details we have permission to publish.', 'Wir erläutern unsere Kriterien und veröffentlichen Angaben zu Beteiligungen, sobald sie freigegeben sind.'),links:pages('approach','portfolio','capital')},
       {label:t('Basın','Media','Presse'),body:t('Şirket profili, yönetim bilgileri ve marka dosyaları basın mensuplarının kullanımına açıktır.', 'Journalists can access our company profile, governance information and brand assets.', 'Für Medien stehen unser Unternehmensprofil, Angaben zur Unternehmensführung und Markenmaterial bereit.'),links:pages('media','about','stewardship')}
     ]};
-    case 'grup-yapisi': return {title:company.legal_company_name,style:'map',choices:[
-      {label:t('Sermaye','Capital','Kapital'),body:t('AtonotA teknoloji girişimlerine yatırım yapar.', 'AtonotA invests in technology ventures.', 'AtonotA investiert in Technologieunternehmen.'),links:pages('approach','investment_focus')},
-      {label:t('Girişimler','Ventures','Start-ups'),body:t('Girişimin teknolojisini ve geliştirme sürecini kurucu ekip anlatır.', 'Founders describe their technology and how they develop it.', 'Die Gründungsteams erläutern ihre Technologie und deren Entwicklung.'),links:pages('founders','founder_library')},
-      {label:t('Kamuyu bilgilendirme','Disclosure','Veröffentlichungen'),body:scope,links:pages('capital','impressum')}
-    ]};
+    case 'grup-yapisi': return {
+      title:t('Muhatap ve karar sınırı rehberi','Counterparty and authority guide','Leitfaden zu Zuständigkeit und Rechtsträgern'),
+      style:'map',
+      choices:[
+        {
+          label:t('Sermaye ortaklığı','Equity ownership','Kapitalbeteiligung'),
+          body:t('Çatı şirket teknoloji girişimlerine sermaye sağlar ve kendi pay sahipliğine ilişkin kararları yönetir.', 'The parent holding company commits equity capital to technology ventures and manages its own shareholdings.', 'Die Dachgesellschaft stellt Technologieunternehmen Eigenkapital bereit und verwaltet ihre eigenen Gesellschaftsanteile.'),
+          columns:[
+            [t('Çatı şirketin yetkisi','Holding authority','Befugnis der Holding'),t('Yatırım tahsisi, hissedar hakları ve grup düzeyindeki izinli duyurular.','Capital allocation, shareholder rights and permitted group-level disclosures.','Kapitalzusage, Gesellschafterrechte und freigegebene Gruppenmitteilungen.')],
+            [t('Sözleşme sınırı','Contractual limit','Vertragsgrenze'),t('Pay sahipliği tek başına girişimin müşteri sözleşmelerini çatı şirkete taşımaz.','Holding shares does not transfer a venture’s customer agreements to the parent company.','Ein Gesellschaftsanteil macht die Holding nicht zur Partei von Kundenverträgen.')]
+          ],
+          links:pages('approach','portfolio','investment_focus')
+        },
+        {
+          label:t('Bağımsız girişimler','Operating ventures','Beteiligungsunternehmen'),
+          body:t('Her girişim ayrı tüzel kişiliğe sahiptir ve günlük operasyonlarını kendi kurucu ekibiyle bağımsız yürütür.', 'Each venture operates as a separate legal entity whose founding team directs daily operations independently.', 'Jedes Unternehmen agiert als eigener Rechtsträger und wird im Tagesgeschäft vom Gründungsteam geführt.'),
+          columns:[
+            [t('Kurucu ekibin yetkisi','Founder authority','Befugnis des Gründungsteams'),t('Ürün yol haritası, mühendislik öncelikleri, fiyatlandırma ve müşteri desteği.','Product roadmap, engineering priorities, pricing and customer support.','Produktplanung, technische Prioritäten, Preise und Kundenbetreuung.')],
+            [t('Ticari muhatap','Commercial party','Vertragspartner'),t('Fatura ve abonelik sorularında sözleşmede unvanı yazan şirket esas alınır.','For billing and subscriptions, rely on the registered company named in your contract.','Für Rechnungen und Abonnements zählt die im Vertrag genannte Gesellschaft.')]
+          ],
+          links:pages('founders','founder_library','product_status')
+        },
+        {
+          label:t('Kamuyu aydınlatma','Public records','Veröffentlichungen'),
+          body:t('Resmî yazışma, belge doğrulama ve yayın izinleri tüzel kişilik ile dönem bilgisine göre yürütülür.', 'Formal correspondence, document verification and disclosure permissions follow legal entity and reporting period.', 'Formeller Schriftverkehr, Dokumentenprüfung und Freigaben richten sich nach Rechtsträger und Zeitraum.'),
+          columns:[
+            [t('Doğrulanacak bilgi','What to check','Zu prüfende Angaben'),t('Tam ticaret unvanı, vergi kaydı, açıklama tarihi ve ürün erişim durumu.','Full registered title, tax record, disclosure date and product availability status.','Vollständige Firma, Steuerdaten, Mitteilungsdatum und Produktstatus.')],
+            [t('Başvuru yolu','Contact route','Anlaufstelle'),scope]
+          ],
+          links:pages('impressum','capital','stewardship')
+        }
+      ]
+    };
+    case 'hakkimizda': return {
+      title:t('AtonotA’yı rolünüze göre inceleyin','Explore AtonotA from your perspective','AtonotA aus Ihrer Perspektive'),
+      style:'register',
+      choices:[
+        {
+          label:founder,
+          body:t('Uzun vadeli teknik geliştirme gerektiren girişimlerde müşteri kanıtını ve sermayenin çözeceği belirsizliği birlikte inceliyoruz.','We examine customer evidence alongside the technical or commercial uncertainty that new equity capital will resolve.','Wir betrachten Kundenerfahrungen zusammen mit der technischen oder wirtschaftlichen Frage, die neues Kapital klären soll.'),
+          columns:[
+            [t('Korunan alan','What stays yours','Was bei Ihnen bleibt'),t('Ekip yönetimi, ürün öncelikleri ve müşteri ilişkileri kurucularda kalır.','Team leadership, product priorities and customer relationships remain with founders.','Teamführung, Produktprioritäten und Kundenbeziehungen bleiben beim Gründungsteam.')],
+            [t('İlk adım','First step','Erster Schritt'),pitch]
+          ],
+          links:pages('approach','founders','founder_library')
+        },
+        {
+          label:investor,
+          body:t('İstanbul merkezli anonim şirket yapımızla araştırma kapsamını, geliştirilen yazılımları ve açıklanan ortaklıkları ayrı kayıtlarla yayımlıyoruz.','From our Istanbul joint-stock parent company, we separate research fields, software in development and disclosed investments.','Als Aktiengesellschaft in Istanbul trennen wir Forschungsfelder, Software in Entwicklung und freigegebene Beteiligungen.'),
+          columns:[
+            [t('Kurumsal dayanak','Corporate basis','Rechtliche Basis'),t('Künye, grup mimarisi ve tarihli ürün durumu kayıtları açıkça doğrulanabilir.','Legal notice, group architecture and dated product status records are publicly verifiable.','Impressum, Gruppenstruktur und datierter Produktstatus sind öffentlich prüfbar.')],
+            [t('Belge talebi','Document enquiries','Unterlagen anfragen'),scope]
+          ],
+          links:pages('group','portfolio','capital','impressum')
+        },
+        {
+          label:t('Araştırma ve mühendislik','Research and engineering','Forschung und Technik'),
+          body:t('Çok şirketli veri izolasyonu, açık kimlik standartları ve 15 teknoloji alanındaki ekonomik darboğazlar Ar-Ge gündemimizi oluşturur.','Multi-company data isolation, open identity standards and bottlenecks across 15 technology fields shape our R&D agenda.','Mandantengetrennte Datenhaltung, offene Identitätsstandards und Engpässe in 15 Technologiefeldern prägen unsere Forschung.'),
+          columns:[
+            [t('Teknik odak','Technical focus','Technischer Fokus'),t('Şirket başına ayrı veritabanı tasarımı ve bağlama duyarlı yetki denetimi.','Database-per-company architecture and context-bound permission checks.','Datenbanktrennung je Unternehmen und kontextgebundene Berechtigungsprüfung.')],
+            [t('Açık kaynaklar','Open sources','Offene Quellen'),t('Mimari belgeleri, açık depoları ve güvenli bildirim kanalını inceleyin.','Review architectural documentation, public repositories and private reporting.','Prüfen Sie Architekturdokumente, öffentliche Repositories und den Sicherheitsmeldeweg.')]
+          ],
+          links:pages('research','open_source','investment_focus')
+        }
+      ]
+    };
+    case 'ar-ge': return {
+      title:t('Mimari sınır sınaması: Tek işlemde üç ayrı doğrulama','Architectural boundary test: Three checks in one action','Architekturgrenzen im Test: Drei Prüfungen in einem Vorgang'),
+      style:'experiment',
+      note:example,
+      choices:[
+        {
+          label:t('1. Kimlik doğrulama','1. Identity check','1. Identitätsprüfung'),
+          body:t('idpass oturum açan kullanıcının kimliğini OpenID Connect açık standardı üzerinden doğrular.','idpass verifies who is signing in through the OpenID Connect open standard.','idpass bestätigt über den offenen Standard OpenID Connect, welche Person sich anmeldet.'),
+          columns:[
+            [t('Doğrulanan bilgi','Verified fact','Bestätigte Angabe'),t('Kullanıcının gerçek hesap kimliği ve geçerli oturum durumu.','The user’s authenticated account identity and active session state.','Die authentifizierte Kontoidentität und die gültige Sitzung.')],
+            [t('Verilmeyen yetki','Not granted here','Hier nicht erteilt'),t('Kimlik doğrulaması tek başına hiçbir şirketin verisini okuma veya değiştirme hakkı vermez.','Authentication alone grants no right to view or modify any company’s records.','Die Anmeldung allein gewährt keinen Zugriff auf Daten eines Unternehmens.')]
+          ],
+          links:[identity,page('ecosystem')]
+        },
+        {
+          label:t('2. Şirket ve veri sınırı','2. Tenant boundary','2. Mandantengrenze'),
+          body:t('corecore mimarisi seçilen şirketin ayrı çalışma alanını ve yalnızca o şirkete ait veritabanını belirler.','The corecore design resolves the selected company’s dedicated site and isolated database.','Das Konzept von corecore ordnet die Anfrage der eigenen Website und Datenbank des gewählten Unternehmens zu.'),
+          columns:[
+            [t('İzolasyon birimi','Isolation unit','Isolationseinheit'),t('Her şirket için ayrı site ve ayrı veritabanı öngörülür.','Each company is designed to run on a separate site and database.','Je Unternehmen sind eine eigene Website und eine getrennte Datenbank vorgesehen.')],
+            [t('Operasyonel sonuç','Operational effect','Betriebliche Wirkung'),t('Bir şirketin yedeği alınırken başka şirketlerin kayıtlarını ayıklamak gerekmez.','Backing up one company requires no filtering out of another company’s records.','Bei einer Datensicherung müssen keine fremden Unternehmensdaten herausgefiltert werden.')]
+          ],
+          links:[core,page('product_status')]
+        },
+        {
+          label:t('3. İşlem yetkisi','3. Action permission','3. Vorgangsberechtigung'),
+          body:t('Uygulama, kullanıcının o şirkette ilgili adımı başlatma veya onaylama iznini işlem anında ayrıca denetler.','The application checks separately whether the user holds permission for that specific action in that company.','Die Anwendung prüft gesondert, ob die Person genau diesen Schritt im gewählten Unternehmen ausführen darf.'),
+          columns:[
+            [t('Bağlam ayrımı','Context separation','Kontexttrennung'),t('Bir şirketteki yönetici yetkisi, aynı kullanıcının ikinci şirketindeki rolüne taşınmaz.','Administrative rights in one company never carry over to a second company.','Verwaltungsrechte aus einem Unternehmen gelten nicht in einem zweiten Unternehmen.')],
+            [t('Açık inceleme','Open inspection','Offene Prüfung'),t('Tasarım ilkelerini ve kaynak kodlarını açık kaynak sayfasından inceleyin.','Inspect design contracts and source repositories on the open-source page.','Prüfen Sie Entwurfsprinzipien und Quelltexte auf der Open-Source-Seite.')]
+          ],
+          links:pages('open_source','trust')
+        }
+      ]
+    };
     case 'yonetim-ve-sorumluluk': return {style:'register',title:t('Sorumluluk alanları ve başvuru yolları','Responsibilities and contact points','Zuständigkeiten und Kontaktwege'),choices:[
       {label:t('Yetki','Authority','Zuständigkeit'),body:t('Sermaye tahsisi AtonotA’nın, işletmenin günlük yönetimi kurucuların sorumluluğundadır.','AtonotA allocates capital. Founders run their businesses.','AtonotA entscheidet über den Kapitaleinsatz. Die Gründerteams leiten das Tagesgeschäft.'),links:pages('group')},
       {label:t('Kamuyu bilgilendirme','Public disclosure','Veröffentlichung'),body:t('Bir şirketin adını veya anlaşma koşullarını duyurmak için tarafların yayın iznini gözetiriz.','We check publication permissions before disclosing a company name or the terms of a transaction.','Vor der Veröffentlichung von Firmennamen oder Vertragsbedingungen prüfen wir die Freigaben der Beteiligten.'),links:pages('portfolio','media')},

@@ -4,80 +4,247 @@ owner: company
 sections:
   - id: disclosure
     type: statement
-  - id: focus
-    type: statement
+  - id: rules
+    type: bento
     band: true
+    items:
+      - { id: rule_consent, icon: shield }
+      - { id: rule_date, icon: calendar }
+      - { id: rule_terms, icon: scale }
+      - { id: rule_autonomy, icon: building }
+  - id: reading
+    type: table
+  - id: focus
+    type: steps
+    band: true
+    items:
+      - id: verify_name
+      - id: verify_date
+      - id: verify_scope
+  - id: faq
+    type: faq
+    items:
+      - id: q_count
+      - id: q_terms
+      - id: q_apply
   - id: cta
     type: cta
-    target: contact
-    intent: general
+    target: portfolio
+    fragment: mission-form
 translations:
   de-DE:
     status: published
     title: Portfolio
-    summary: "Wir veröffentlichen Firmennamen und Angaben zur Beteiligung nur im Rahmen der jeweiligen Freigabe."
+    summary: "Wir veröffentlichen Firmennamen und Angaben zur Beteiligung ausschließlich im Rahmen ausdrücklicher Freigaben der beteiligten Parteien."
     texts:
       disclosure:
-        title: Veröffentlichte Investitionen
+        title: Veröffentlichte Investitionen und Freigabeordnung
+        lead: Die öffentliche Nennung eines Beteiligungsunternehmens setzt eine gesonderte Freigabe voraus und spiegelt nicht automatisch den gesamten Beteiligungsbestand wider.
         md: |-
-          Derzeit liegt kein Start-up-Profil zur Veröffentlichung vor. Daraus lässt sich die Gesamtzahl unserer Beteiligungen nicht ableiten.
+          {{holding}} investiert seit Dezember 2025 in [{{corecore}}](/~portfolio/corecore) und [{{idpass}}](/~portfolio/idp-pass).
 
-          Jedes Profil beschreibt die Tätigkeit des Unternehmens und seine Beziehung zu {{holding}}. Die Freigabe des Namens umfasst nicht immer die Investitionssumme oder die Beteiligungshöhe.
+          {{corecore}} ist eine Plattform für Geschäftsanwendungen. {{idpass}} prüft die Identität bei der Anmeldung. Angaben zu Investitionssummen, Bewertungen und Anteilen erfordern eine gesonderte Freigabe.
 
-          [Unseren Investitionsansatz ansehen](/~page/approach)
-      cta:
-        title: Anfragen zum Portfolio
-        text: Schreiben Sie uns bei Fragen zu veröffentlichten Angaben.
-        button: Kontakt aufnehmen
+          Wie wir Vorhaben vor einer Kapitalzusage fachlich beurteilen, erläutern wir unter [unserem Investitionsansatz](/~page/approach).
+      rules:
+        title: Vier Grundregeln für Portfolioangaben
+        text: Jede Veröffentlichung im Portfolio unterliegt klaren rechtlichen und redaktionellen Grenzen.
+      rule_consent:
+        title: Gegenseitige Veröffentlichungsfreigabe
+        text: Weder laufende Prüfungen noch abgeschlossene Beteiligungen werden ohne ausdrückliche Zustimmung der jeweiligen Gesellschaft öffentlich genannt.
+      rule_date:
+        title: Stichtagsbezogene Darstellung
+        text: Eine Mitteilung dokumentiert den Stand zum angegebenen Datum. Spätere Finanzierungsrunden können Anteilsverhältnisse verändern.
+      rule_terms:
+        title: Getrennte Freigabe für Konditionen
+        text: Firmenname, Logo, Transaktionsvolumen und Anteilsquote werden einzeln geprüft. Nicht freigegebene Vertragsdetails bleiben vertraulich.
+      rule_autonomy:
+        title: Eigenständiger Außenauftritt
+        text: Jedes Beteiligungsunternehmen kommuniziert Produktneuigkeiten, Preise und Kundenverträge eigenständig unter seinem eigenen Firmennamen.
+      reading:
+        title: Abgrenzung des Portfolios zu anderen Seiten
+        text: So unterscheiden Sie bestätigte Beteiligungsangaben von Forschungsfeldern und Kooperationswegen.
+        caption: Vergleich zwischen Portfolioeinträgen, Investitionsschwerpunkten, Partnerschaften und Start-up-Anfragen
+        head:
+          - "Bereich"
+          - "Inhaltliche Bedeutung"
+          - "Was daraus nicht folgt"
+          - "Zugehörige Seite"
+        rows:
+          - ["Portfolioeintrag", "Freigegebene Mitteilung über eine Eigenkapitalbeteiligung", "Kein Anspruch auf Offenlegung vertraulicher Vertragskonditionen", "Portfolio"]
+          - ["15 Technologiefelder", "Themen unserer technischen und wirtschaftlichen Forschung", "Kein Beleg für abgeschlossene Beteiligungen in jedem Feld", "Unsere Bereiche"]
+          - ["Geschäftliche Kooperation", "Pilotversuch, Schnittstelle oder Liefervertrag", "Begründet keinerlei Gesellschaftsanteile", "Partnerschaften"]
+          - ["Start-up-Anfrage", "Strukturierte Vorstellung eines Gründungsvorhabens", "Begründet keine Zusage für eine Finanzierung", "Anfrage für Start-ups"]
+        note: Maßgeblich für die rechtliche Zuordnung im Geschäftsverkehr sind stets die Angaben im jeweiligen Vertrag und im Impressum.
       focus:
-        title: Was zeigen unsere Investitionsschwerpunkte?
-        md: |-
-          Unsere [Investitionsschwerpunkte](/~page/investment_focus) zeigen, welche Technologien uns interessieren und warum. Aus dem Interesse an einem Bereich folgt keine Beteiligung.
-
-          [Start-up vorstellen](/~page/founders)
+        title: So prüfen Sie eine Beteiligungsmitteilung in drei Schritten
+        text: Leitfaden für Investoren, Geschäftspartner und Redaktionen bei der Einordnung veröffentlichter Angaben.
+      verify_name:
+        title: Eingetragenen Rechtsträger prüfen
+        text: Achten Sie auf den vollständigen Gesellschaftsnamen statt allein auf eine Produktmarke. Angaben zur Dachgesellschaft stehen im Impressum.
+      verify_date:
+        title: Datum und Anlass beachten
+        text: Ordnen Sie jede Aussage dem dokumentierten Veröffentlichungsdatum zu und fragen Sie bei Bedarf nach späteren Aktualisierungen.
+      verify_scope:
+        title: Forschungsinteresse von Beteiligung trennen
+        text: Unsere 15 Investitionsschwerpunkte erläutern technologische Analysen, während nur ausdrücklich benannte Einträge eine Beteiligung bestätigen.
+      faq:
+        title: Häufige Fragen zum Portfolio
+        text: Antworten zu Vertraulichkeit, Stichtagen und Vorstellungen neuer Vorhaben.
+      q_count:
+        title: Zeigt die Liste alle Investitionen von {{holding}}?
+        text: Viele Beteiligungsverträge sehen Vertraulichkeit vor. Auf dieser Seite erscheinen ausschließlich Unternehmen, für die eine ausdrückliche Veröffentlichungsfreigabe vorliegt.
+      q_terms:
+        title: Werden Beteiligungshöhe und Investitionssumme bei künftigen Einträgen veröffentlicht?
+        text: Nur dann, wenn alle beteiligten Parteien genau diese Kennzahlen ausdrücklich zur Veröffentlichung freigegeben haben.
+      q_apply:
+        title: Wo können Gründerinnen und Gründer ihr eigenes Technologieunternehmen vorstellen?
+        text: Nutzen Sie dafür unsere strukturierte Anfrage für Start-ups oder informieren Sie sich vorab auf der Seite Investitionsschwerpunkte über unsere fünfzehn Technologiefelder.
+      cta:
+        title: Rückfragen zu veröffentlichten Portfolioangaben
+        text: Erstellen Sie formelle Rückfragen zu veröffentlichten Beteiligungen direkt im Formular auf dieser Seite.
+        button: Zum Anfrageformular
   en-GB:
     status: published
     title: Portfolio
-    summary: "We publish company names and investment details within the limits of each disclosure agreement."
+    summary: "We publish company names and shareholding details strictly within the scope of explicit disclosure permissions agreed by the parties."
     texts:
       disclosure:
-        title: Disclosed investments
+        title: Disclosed equity investments and publication rules
+        lead: Naming an investee company publicly requires explicit permission and never serves as a tally of total holdings.
         md: |-
-          We have no start-up profiles to publish at present. This does not indicate the total number of investments.
+          {{holding}} has been an investor in [{{corecore}}](/~portfolio/corecore) and [{{idpass}}](/~portfolio/idp-pass) since December 2025.
 
-          Each profile describes what the company does and its relationship with {{holding}}. Permission to name a company may not include the investment amount or our ownership stake.
+          {{corecore}} is a platform for business applications. {{idpass}} verifies identity at sign-in. Investment amounts, valuations and ownership percentages require separate approval for publication.
 
-          [Explore our investment approach](/~page/approach)
-      cta:
-        title: Portfolio enquiries
-        text: Contact us with questions about published information.
-        button: Contact us
+          To see how we evaluate technical evidence and capital use before investing, read [our investment approach](/~page/approach).
+      rules:
+        title: Four rules governing portfolio disclosures
+        text: Clear legal and editorial boundaries shape every entry published in this directory.
+      rule_consent:
+        title: Mutual written release consent
+        text: Neither active discussions nor completed shareholdings are named publicly without explicit authorisation from the parties involved.
+      rule_date:
+        title: Point-in-time accuracy
+        text: Each disclosure records verified facts as of its stated announcement date. Subsequent financing rounds may alter shareholdings.
+      rule_terms:
+        title: Granular term confidentiality
+        text: Company name, logo, transaction amount and stake percentage are cleared separately. Unreleased commercial terms remain private.
+      rule_autonomy:
+        title: Independent venture communication
+        text: Each operating company announces its own product updates, pricing and customer terms under its own registered corporate identity.
+      reading:
+        title: How portfolio records differ from other directories
+        text: Separating confirmed equity disclosures from research fields and commercial partnerships.
+        caption: Distinction between portfolio disclosures, technology research fields, commercial partnerships and founder applications
+        head:
+          - "Directory"
+          - "What it establishes"
+          - "What it does not imply"
+          - "Reference page"
+        rows:
+          - ["Portfolio entry", "Authorised public record of an equity shareholding", "No obligation to disclose private deal terms or valuation", "Portfolio"]
+          - ["15 technology fields", "Domains of ongoing technical and economic research", "Does not imply completed deals in every listed domain", "Our focus"]
+          - ["Commercial collaboration", "Bounded pilot, technical integration or supply contract", "Creates zero share ownership between the parties", "Partnerships"]
+          - ["Founder application", "Structured introduction from a start-up seeking capital", "Does not constitute an investment commitment", "For founders"]
+        note: For contractual or legal reliance, always verify the exact registered company named in agreements and the legal notice.
       focus:
-        title: What does our investment focus tell you?
-        md: |-
-          Our [investment focus](/~page/investment_focus) explains which technologies interest us and why. Interest in a field does not imply a completed investment.
-
-          [Introduce your start-up](/~page/founders)
+        title: Three steps for reading an ownership disclosure
+        text: Practical verification steps for co-investors, counterparties and journalists.
+      verify_name:
+        title: Confirm the registered legal entity
+        text: Match the full incorporated company title rather than relying on a product brand name alone.
+      verify_date:
+        title: Anchor statements to the disclosure date
+        text: Cite the documented publication date when referencing an entry and request confirmation if you need current status.
+      verify_scope:
+        title: Separate research interest from ownership
+        text: Our 15 focus fields explain where we research technologies, whereas only explicit portfolio profiles confirm a disclosed stake.
+      faq:
+        title: Frequently asked questions on the portfolio
+        text: Clarifications on confidential holdings, transaction terms and introducing a venture.
+      q_count:
+        title: Does this list cover every investment by {{holding}}?
+        text: Equity agreements frequently keep investor rosters private. Only shareholdings with explicit mutual release approval appear here.
+      q_terms:
+        title: When a company profile is published, are deal amounts and stake percentages shown?
+        text: Only where every party has specifically authorised public release of those financial figures alongside the company name.
+      q_apply:
+        title: How can a founding team introduce a technology venture for investment?
+        text: Draft a non-confidential five-question summary on the founder applications page after reviewing our fifteen technology domains under our focus.
+      cta:
+        title: Portfolio disclosure enquiries
+        text: Prepare a verification request on disclosed records directly with the enquiry form on this page.
+        button: Go to verification form
   tr-TR:
     status: published
     title: Portföy
-    summary: "Girişimlerin adlarını ve yatırımın ayrıntılarını yalnızca açıklama izni kapsamında yayımlarız."
+    summary: "Girişimlerin adlarını ve sermaye ortaklığının ayrıntılarını yalnızca tarafların açık yayın izni kapsamında kamuya duyururuz."
     texts:
       disclosure:
-        title: Açıklanan yatırımlar
+        title: Açıklanan yatırımlar ve yayın izni disiplini
+        lead: Bir girişimin adının kamuya açıklanması ayrı bir mutabakat gerektirir ve toplam yatırım sayısının göstergesi değildir.
         md: |-
-          Henüz kamuya açıklanmış bir girişim profili yok. Bu bilgi toplam yatırım sayısını göstermez.
+          {{holding}}, Aralık 2025’ten beri [{{corecore}}](/~portfolio/corecore) ve [{{idpass}}](/~portfolio/idp-pass) yatırımcısıdır.
 
-          Her profilde girişimin faaliyetini ve {{holding}} ile ilişkisini açıklarız. Bir girişimin adını açıklama izni, yatırım tutarını veya pay oranını kapsamayabilir.
+          {{corecore}} iş uygulamaları için bir altyapı sunar. {{idpass}} oturum açan kişinin kimliğini doğrular. Yatırım tutarı, değerleme ve pay oranının açıklanması için ayrıca izin gerekir.
 
-          [Yatırım yaklaşımımızı inceleyin](/~page/approach)
-      cta:
-        title: Portföy hakkında bilgi alın
-        text: Yayımlanan bilgilere ilişkin sorularınızı iletebilirsiniz.
-        button: Bize ulaşın
+          Yatırım kararı öncesinde teknik ve ekonomik kanıtları nasıl incelediğimizi [yatırım yaklaşımımız](/~page/approach) sayfasında okuyabilirsiniz.
+      rules:
+        title: Portföy açıklamalarını belirleyen dört yayın kuralı
+        text: Hissedarlık kayıtlarının kamuya aktarılmasında dört bağlayıcı ilke uygularız.
+      rule_consent:
+        title: Karşılıklı açık yayın onayı
+        text: Ne devam eden görüşmeler ne de tamamlanmış ortaklıklar tarafların yazılı yayın izni olmadan sitede listelenir.
+      rule_date:
+        title: Duyuru tarihine bağlı doğruluk
+        text: Her ortaklık kaydı belirtilen tarihteki teyitli durumu yansıtır. Sonraki sermaye artışları pay dağılımını değiştirebilir.
+      rule_terms:
+        title: Şirket adı ve mali koşul ayrımı
+        text: Unvan, logo, yatırım bedeli ve pay yüzdesi için izinler ayrı ayrı denetlenir. İzin verilmeyen sözleşme hükümleri gizli kalır.
+      rule_autonomy:
+        title: Girişimin bağımsız temsili
+        text: Her girişim kendi ürün duyurularını, fiyatlarını ve müşteri sözleşmelerini kendi ticaret unvanı altında bağımsız yürütür.
+      reading:
+        title: Portföy kaydı ile diğer kurumsal sayfaların farkı
+        text: Açıklanmış pay sahipliğini araştırma kapsamından ve ticari iş birliklerinden ayırmak için başvuru tablosu.
+        caption: Portföy kayıtları, yatırım alanları, iş ortaklıkları ve girişim başvuruları arasındaki sınırlar
+        head:
+          - "Kayıt alanı"
+          - "Neyi doğrular?"
+          - "Hangi sonuca varılamaz?"
+          - "İlgili sayfa"
+        rows:
+          - ["Portföy profili", "Yayın izni alınmış sermaye ortaklığı kaydını", "Gizli sözleşme bedellerinin de açıklanacağı sonucuna", "Portföy"]
+          - ["15 teknoloji alanı", "Teknik ve ekonomik araştırma yürüttüğümüz konuları", "Her alanda tamamlanmış bir yatırım bulunduğu sonucuna", "Alanlarımız"]
+          - ["Ticari iş birliği", "Pilot deneme, entegrasyon veya tedarik anlaşmasını", "Taraflar arasında pay sahipliği kurulduğu sonucuna", "İş ortakları"]
+          - ["Girişim başvurusu", "Sermaye arayan kurucu ekibin ön tanıtım notunu", "Yatırım taahhüdü verildiği sonucuna", "Girişim başvurusu"]
+        note: Resmî ve ticari işlemlerde her zaman imzalı sözleşmedeki tüzel kişilik ile künye kaydı esas alınır.
       focus:
-        title: Yatırım alanları neyi gösterir?
-        md: |-
-          [Yatırım alanlarımız](/~page/investment_focus), ilgilendiğimiz teknolojileri ve yatırım gerekçelerimizi açıklar. Bir alana ilgi duymamız, o alanda bir yatırım yaptığımız anlamına gelmez.
-
-          [Girişiminizi tanıtın](/~page/founders)
+        title: Bir ortaklık açıklamasını doğrulamanın üç adımı
+        text: Yatırımcılar, iş ortakları ve basın mensupları için hızlı kaynak kontrolü.
+      verify_name:
+        title: Tam ticaret unvanını ayırın
+        text: Ürün veya marka adıyla yetinmeyip açıklamaya konu şirketin tüzel kişilik unvanını kontrol edin.
+      verify_date:
+        title: Açıklama tarihini esas alın
+        text: Alıntı yaparken duyurunun yayımlandığı tarihi belirtin. Güncel durum teyidi gerekiyorsa tarihiyle birlikte sorun.
+      verify_scope:
+        title: Araştırma alanı ile ortaklığı karıştırmayın
+        text: İlgilendiğimiz teknolojileri 15 yatırım alanında inceleriz ancak pay sahipliği yalnızca açık portföy kaydıyla doğrulanır.
+      faq:
+        title: Portföy kayıtları hakkında sık sorulan sorular
+        text: Gizlilik hükümleri, mali ayrıntılar ve yeni girişim başvuruları hakkında yanıtlar.
+      q_count:
+        title: Bu liste {{holding}} yatırımlarının tamamını gösteriyor mu?
+        text: Hayır. Pek çok ortaklık sözleşmesi gizlilik kaydı içerir. Sitede yalnızca kamuya açıklanması karşılıklı onaylanmış kayıtlar yayımlanır.
+      q_terms:
+        title: Bir girişim açıklandığında yatırım tutarı ve pay oranı da yazılır mı?
+        text: Yalnızca tarafların unvan dışında mali tutar ve pay oranının yayımlanmasına ayrıca izin verdiği durumlarda yer verilir.
+      q_apply:
+        title: Girişimimizi yatırım değerlendirmesi için nereden tanıtabiliriz?
+        text: Önce yatırım alanlarımız sayfasındaki on beş teknoloji başlığını inceleyebilir, ardından girişim başvurusu sayfasındaki beş soruluk özet aracını kullanabilirsiniz.
+      cta:
+        title: Portföy kayıtları hakkında bilgi alın
+        text: Yayımlanan ortaklık kayıtlarına ilişkin doğrulama talebinizi doğrudan bu sayfadaki form üzerinden hazırlayabilirsiniz.
+        button: Doğrulama formuna inin
