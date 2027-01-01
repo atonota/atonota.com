@@ -45,6 +45,8 @@ const get = (key: string): any => {
 };
 const parts = [...new Map(current.steps.map((key) => get(key).part).map((p: any) => [p.href, p])).values()] as any[];
 const choices = (list: any[]) => list.map((item) => ({ value: item.id, label: L(item.label) }));
+// The steps that follow an approval. They say so as long as the approval is open.
+const later = (key: string) => (/^(job-.*-[23]|notice)$/.test(key) ? L(ui.later) : undefined);
 ---
 <div class="planner eco" data-eco-plan data-outcome={current.outcome}>
   <div class="choices-column">
@@ -65,7 +67,7 @@ const choices = (list: any[]) => list.map((item) => ({ value: item.id, label: L(
     </ul>
     <h3>{L(ui.steps)}</h3>
     <ol class="steps-list" role="list" data-plan-steps data-skip-text={L(ui.skipped)}>
-      {current.steps.map((key) => <PlanItem item={get(key)} />)}
+      {current.steps.map((key) => <PlanItem item={get(key)} later={later(key)} />)}
     </ol>
     <h3>{L(ui.rules)}</h3>
     <p class="eco-note">{L(ui.rulesLead)} {L(ui.lawNote)}</p>
@@ -80,7 +82,7 @@ const choices = (list: any[]) => list.map((item) => ({ value: item.id, label: L(
       {sources.map((source) => (
         <section>
           <h3>{source.plain ?? source.title}</h3>
-          <ul role="list">{source.items.map((item: any) => <PlanItem item={item} />)}</ul>
+          <ul role="list">{source.items.map((item: any) => <PlanItem item={item} later={later(item.key)} />)}</ul>
         </section>
       ))}
     </div>

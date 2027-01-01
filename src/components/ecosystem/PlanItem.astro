@@ -2,14 +2,16 @@
 // One step or one rule of the scenario builder.
 interface Props {
   item: any;
+  /** Shown on the steps that wait for the approval. */
+  later?: string;
 }
-const { item } = Astro.props;
+const { item, later } = Astro.props;
 ---
 <li class:list={['item', item.kind]} data-key={item.key}>
   {item.kind === 'step' ? (
     <>
       <a class="part" href={item.part.href}>{item.part.name}</a>
-      <p>{item.text}</p>
+      <p>{later && <strong class="later">{later} </strong>}{item.text}</p>
     </>
   ) : (
     <>
@@ -59,6 +61,15 @@ const { item } = Astro.props;
 
   .item[data-skipped] .part {
     text-decoration-line: line-through;
+  }
+
+  /* Only the steps below the waiting approval carry the words "after the approval". */
+  .later {
+    display: none;
+  }
+
+  :global([data-plan-steps]) > [data-key="approval-wait"] ~ .item .later {
+    display: inline;
   }
 
   .law {

@@ -274,3 +274,14 @@ test('the page shows no question and no joining marks', async ({ page }) => {
   const text = await page.locator('[data-eco]').allInnerTexts();
   expect(text.join('\n')).not.toMatch(/[?;–—·]/);
 });
+
+test('scenario: the steps behind an open approval say that they come later', async ({ page }) => {
+  await open(page, 'tr/ekosistem');
+  const later = page.locator('[data-plan-steps] .later');
+  await page.locator('input[name="eco-role"][value="member"]').check({ force: true });
+  await expect(page.locator('[data-eco-plan]')).toHaveAttribute('data-outcome', 'waiting');
+  await expect(later.filter({ visible: true })).toHaveCount(3);
+  await page.locator('input[name="eco-role"][value="manager"]').check({ force: true });
+  await expect(page.locator('[data-eco-plan]')).toHaveAttribute('data-outcome', 'done');
+  await expect(later.filter({ visible: true })).toHaveCount(0);
+});

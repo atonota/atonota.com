@@ -127,18 +127,18 @@ export const sales = {
         title: 'Elif, Mert’in müşterisini devralıyor',
         story: 'Mert bir fayans firmasında satış yapıyor. Alıcı Okan Bey fiyattan önce numune istiyor. Mert ertesi gün izne çıkacak.',
         steps: [
-          { who: 'Mert', does: 'Mert görüşmeyi yazar ve sonraki adımı belirler.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numuneyi görmek istiyor', 'plain'], ['Sonraki adım', 'Numuneyi salı günü gönder', 'wait'], ['Sorumlu', 'Mert', 'ok']] } },
-          { who: 'Satış müdürü', does: 'Müdür müşteriyi izin süresince Elif’e verir.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numuneyi görmek istiyor', 'plain'], ['Sonraki adım', 'Numuneyi salı günü gönder', 'wait'], ['Sorumlu', 'Elif', 'ok']] } },
+          { who: 'Mert', does: 'Mert görüşmeyi yazar ve sonraki adımı belirler.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numuneyi görmek istiyor', 'plain'], ['Sonraki adım', 'Numuneyi salı günü gönder', 'wait'], ['Sorumlu', 'Mert', 'plain']] } },
+          { who: 'Satış müdürü', does: 'Müdür müşteriyi izin süresince Elif’e verir.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numuneyi görmek istiyor', 'plain'], ['Sonraki adım', 'Numuneyi salı günü gönder', 'wait'], ['Sorumlu', 'Elif', 'plain']] } },
         ],
         choice: {
           title: 'Elif salı sabahı işe başlar',
           options: [
             { label: 'Önce kaydı okur, sonra numuneyi gönderir', steps: [
-              { who: 'Elif', does: 'Elif numuneyi gönderir ve perşembe günü için arama yazar.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numune yola çıktı', 'ok'], ['Sonraki adım', 'Perşembe günü ara', 'wait'], ['Sorumlu', 'Elif', 'ok']] } },
+              { who: 'Elif', does: 'Elif numuneyi gönderir ve perşembe günü için arama yazar.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numune yola çıktı', 'ok'], ['Sonraki adım', 'Perşembe günü ara', 'wait'], ['Sorumlu', 'Elif', 'plain']] } },
               { who: 'Okan Bey', does: 'Okan Bey numuneyi beğenir ve fiyat teklifi ister.', screen: { title: 'Satış fırsatı', rows: [['Numune', 'Beğenildi', 'ok'], ['Adım', 'Fiyat teklifi hazırlanacak', 'wait']] } },
             ] },
             { label: 'Kaydı okumadan arar ve fiyat söyler', steps: [
-              { who: 'Elif', does: 'Okan Bey numuneyi sorar. Elif bu sözü bilmiyor.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numune hâlâ gelmedi', 'stop'], ['Sonraki adım', 'Salı günkü iş yapılmadı', 'stop'], ['Sorumlu', 'Elif', 'ok']] } },
+              { who: 'Elif', does: 'Okan Bey numuneyi sorar. Elif bu sözü bilmiyor.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numune hâlâ gelmedi', 'stop'], ['Sonraki adım', 'Salı günkü iş yapılmadı', 'stop'], ['Sorumlu', 'Elif', 'plain']] } },
               { who: 'Satış müdürü', does: 'Müdür geciken adımı listede görür ve Elif’i uyarır.', screen: { title: 'Geciken işler', rows: [['Okan Bey, numune', 'Bir gün gecikti', 'stop'], ['Yapılacak iş', 'Numuneyi bugün gönderin', 'wait']] } },
             ] },
           ],
@@ -164,18 +164,18 @@ export const sales = {
         title: 'Elif takes over Mert’s customer',
         story: 'Mert sells tiles for a tile company. The buyer, Okan, wants a sample before a price. Mert goes on holiday the next day.',
         steps: [
-          { who: 'Mert', does: 'Mert writes down the conversation and sets the next step.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Wants a sample first', 'plain'], ['Next step', 'Send the sample on Tuesday', 'wait'], ['Person in charge', 'Mert', 'ok']] } },
-          { who: 'Sales manager', does: 'The manager gives the customer to Elif during the holiday.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Wants a sample first', 'plain'], ['Next step', 'Send the sample on Tuesday', 'wait'], ['Person in charge', 'Elif', 'ok']] } },
+          { who: 'Mert', does: 'Mert writes down the conversation and sets the next step.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Wants a sample first', 'plain'], ['Next step', 'Send the sample on Tuesday', 'wait'], ['Person in charge', 'Mert', 'plain']] } },
+          { who: 'Sales manager', does: 'The manager gives the customer to Elif during the holiday.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Wants a sample first', 'plain'], ['Next step', 'Send the sample on Tuesday', 'wait'], ['Person in charge', 'Elif', 'plain']] } },
         ],
         choice: {
           title: 'Elif starts work on Tuesday morning',
           options: [
             { label: 'Reads the record first, then sends the sample', steps: [
-              { who: 'Elif', does: 'Elif sends the sample and plans a call for Thursday.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Sample is on its way', 'ok'], ['Next step', 'Call on Thursday', 'wait'], ['Person in charge', 'Elif', 'ok']] } },
+              { who: 'Elif', does: 'Elif sends the sample and plans a call for Thursday.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Sample is on its way', 'ok'], ['Next step', 'Call on Thursday', 'wait'], ['Person in charge', 'Elif', 'plain']] } },
               { who: 'Okan', does: 'Okan likes the sample and asks for a quote.', screen: { title: 'Sales opportunity', rows: [['Sample', 'Liked', 'ok'], ['Step', 'Quote to be prepared', 'wait']] } },
             ] },
             { label: 'Calls without reading the record and names a price', steps: [
-              { who: 'Elif', does: 'Okan asks about the sample. Elif does not know about this promise.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Sample still has not come', 'stop'], ['Next step', 'Tuesday’s task was not done', 'stop'], ['Person in charge', 'Elif', 'ok']] } },
+              { who: 'Elif', does: 'Okan asks about the sample. Elif does not know about this promise.', screen: { title: 'Okan’s record', rows: [['Last conversation', 'Sample still has not come', 'stop'], ['Next step', 'Tuesday’s task was not done', 'stop'], ['Person in charge', 'Elif', 'plain']] } },
               { who: 'Sales manager', does: 'The manager sees the late step in the list and alerts Elif.', screen: { title: 'Late tasks', rows: [['Okan, sample', 'One day late', 'stop'], ['Next task', 'Send the sample today', 'wait']] } },
             ] },
           ],
@@ -201,18 +201,18 @@ export const sales = {
         title: 'Elif übernimmt einen Kunden von Mert',
         story: 'Mert verkauft Fliesen für einen Hersteller. Der Einkäufer Okan möchte vor dem Preis ein Muster. Mert geht am nächsten Tag in den Urlaub.',
         steps: [
-          { who: 'Mert', does: 'Mert notiert das Gespräch und legt den nächsten Schritt fest.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Möchte zuerst ein Muster', 'plain'], ['Nächster Schritt', 'Muster am Dienstag senden', 'wait'], ['Zuständig', 'Mert', 'ok']] } },
-          { who: 'Vertriebsleitung', does: 'Die Leitung gibt den Kunden während des Urlaubs an Elif.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Möchte zuerst ein Muster', 'plain'], ['Nächster Schritt', 'Muster am Dienstag senden', 'wait'], ['Zuständig', 'Elif', 'ok']] } },
+          { who: 'Mert', does: 'Mert notiert das Gespräch und legt den nächsten Schritt fest.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Möchte zuerst ein Muster', 'plain'], ['Nächster Schritt', 'Muster am Dienstag senden', 'wait'], ['Zuständig', 'Mert', 'plain']] } },
+          { who: 'Vertriebsleitung', does: 'Die Leitung gibt den Kunden während des Urlaubs an Elif.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Möchte zuerst ein Muster', 'plain'], ['Nächster Schritt', 'Muster am Dienstag senden', 'wait'], ['Zuständig', 'Elif', 'plain']] } },
         ],
         choice: {
           title: 'Elif beginnt am Dienstagmorgen',
           options: [
             { label: 'Liest erst den Eintrag und sendet dann das Muster', steps: [
-              { who: 'Elif', does: 'Elif sendet das Muster und plant einen Anruf am Donnerstag.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Muster ist unterwegs', 'ok'], ['Nächster Schritt', 'Am Donnerstag anrufen', 'wait'], ['Zuständig', 'Elif', 'ok']] } },
+              { who: 'Elif', does: 'Elif sendet das Muster und plant einen Anruf am Donnerstag.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Muster ist unterwegs', 'ok'], ['Nächster Schritt', 'Am Donnerstag anrufen', 'wait'], ['Zuständig', 'Elif', 'plain']] } },
               { who: 'Okan', does: 'Okan gefällt das Muster und er bittet um ein Angebot.', screen: { title: 'Verkaufschance', rows: [['Muster', 'Gefällt', 'ok'], ['Schritt', 'Angebot wird vorbereitet', 'wait']] } },
             ] },
             { label: 'Ruft ohne Blick in den Eintrag an und nennt einen Preis', steps: [
-              { who: 'Elif', does: 'Okan fragt nach dem Muster. Elif weiß nichts von dieser Zusage.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Muster ist noch nicht da', 'stop'], ['Nächster Schritt', 'Aufgabe vom Dienstag ist offen', 'stop'], ['Zuständig', 'Elif', 'ok']] } },
+              { who: 'Elif', does: 'Okan fragt nach dem Muster. Elif weiß nichts von dieser Zusage.', screen: { title: 'Okans Eintrag', rows: [['Letztes Gespräch', 'Muster ist noch nicht da', 'stop'], ['Nächster Schritt', 'Aufgabe vom Dienstag ist offen', 'stop'], ['Zuständig', 'Elif', 'plain']] } },
               { who: 'Vertriebsleitung', does: 'Die Leitung sieht den verspäteten Schritt in der Liste und spricht Elif an.', screen: { title: 'Verspätete Aufgaben', rows: [['Okan, Muster', 'Einen Tag verspätet', 'stop'], ['Nächste Aufgabe', 'Muster heute senden', 'wait']] } },
             ] },
           ],

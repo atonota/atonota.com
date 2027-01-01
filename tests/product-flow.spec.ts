@@ -415,11 +415,12 @@ for (const locale of LOCALE_CODES) {
       for (const _ of copy.steps) await flow.locator('[data-next]').click();
       for (const [i, option] of copy.choice.options.entries()) {
         await flow.locator('label').nth(i).click();
-        const [, [label, value, state]] = option.steps[0].screen.rows;
+        const [, [label, value]] = option.steps[0].screen.rows;
         const row = shown(flow).locator('[data-row]').nth(1);
         await expect(row.locator('dt')).toHaveText(label);
         await expect(row).toContainText(value);
-        expect(state).toBe(i ? 'stop' : 'ok');
+        // A refusal is the product at work, not a fault: it carries no warning.
+        await expect(row.locator('[data-state]')).toHaveCount(i ? 0 : 1);
       }
     }
   });

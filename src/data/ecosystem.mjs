@@ -49,6 +49,7 @@ const ui = {
   event: x('Olay', 'Event', 'Ereignis'),
   condition: x('Koşul', 'Condition', 'Bedingung'),
   action: x('Eylem', 'Action', 'Aktion'),
+  later: x('Onaydan sonra:', 'After the approval:', 'Nach der Freigabe:'),
   skipped: x('Bu adıma geçilmez.', 'This step is not reached.', 'Dieser Schritt wird nicht erreicht.'),
   done: x('İş tamamlanır. Kişinin başlatma ve onaylama izni var.', 'The job is completed. The person may start and approve it.', 'Die Aufgabe wird abgeschlossen. Die Person darf sie starten und freigeben.'),
   waiting: x('İş başlar ve onay bekler. Kişinin onaylama izni yok.', 'The job starts and waits for approval. The person may not approve it.', 'Die Aufgabe startet und wartet auf Freigabe. Die Person darf sie nicht freigeben.'),
@@ -254,15 +255,15 @@ const shared = {
   notice: step('corecore', x('İlgili kişilere bildirim gider. Yapılan işlem kayda geçer.', 'The people involved are notified. The action is logged.', 'Die Beteiligten werden benachrichtigt. Der Vorgang wird protokolliert.')),
 };
 
-const starts = x('Çalışan işi başlatmak ister.', 'The user wants to start the job.', 'Das Teammitglied möchte die Aufgabe starten.');
+const starts = x('Kişi işi başlatmak ister.', 'The person wants to start the job.', 'Die Person möchte die Aufgabe starten.');
 const ready = x('İşin ilk kaydı hazır olur.', 'The first record of the job is ready.', 'Der erste Datensatz der Aufgabe liegt vor.');
 const rule = (event, condition, action) => ({ event, condition, action });
 /** Rules that do not depend on the sector or the country. */
 const rules = {
-  'access-yes': rule(starts, x('Çalışanın seçilen şirkette bu iş için izni var.', 'The user has permission for this job in the selected company.', 'Das Teammitglied hat im gewählten Unternehmen die nötige Berechtigung.'), x('İş açılır.', 'The job is opened.', 'Die Aufgabe wird angelegt.')),
-  'access-no': rule(starts, x('Çalışanın seçilen şirkette bu iş için izni yok.', 'The user has no permission for this job in the selected company.', 'Dem Teammitglied fehlt im gewählten Unternehmen die nötige Berechtigung.'), x('İş açılmaz. Hiçbir bilgi değişmez.', 'The job is not opened. No data changes.', 'Die Aufgabe wird nicht angelegt. Es ändern sich keine Daten.')),
-  'approve-own': rule(ready, x('Çalışanın onaylama izni var.', 'The user may approve it.', 'Das Teammitglied darf freigeben.'), x('Çalışan işi onaylar ve iş ilerler.', 'The user approves the job and it moves on.', 'Das Teammitglied gibt die Aufgabe frei und sie läuft weiter.')),
-  'approve-other': rule(ready, x('Çalışan işi başlatabilir ama onaylayamaz.', 'The user may start the job but may not approve it.', 'Das Teammitglied darf starten, aber nicht freigeben.'), x('Yöneticiye onay isteği gider. İş bekler.', 'The manager receives a request. The job waits.', 'Die Leitung erhält eine Anfrage. Die Aufgabe wartet.')),
+  'access-yes': rule(starts, x('Kişinin seçilen şirkette bu iş için izni var.', 'The person has permission for this job in the selected company.', 'Die Person hat im gewählten Unternehmen die nötige Berechtigung.'), x('İş açılır.', 'The job is opened.', 'Die Aufgabe wird angelegt.')),
+  'access-no': rule(starts, x('Kişinin seçilen şirkette bu iş için izni yok.', 'The person has no permission for this job in the selected company.', 'Der Person fehlt im gewählten Unternehmen die nötige Berechtigung.'), x('İş açılmaz. Hiçbir bilgi değişmez.', 'The job is not opened. No data changes.', 'Die Aufgabe wird nicht angelegt. Es ändern sich keine Daten.')),
+  'approve-own': rule(ready, x('Kişinin onaylama izni var.', 'The person may approve it.', 'Die Person darf freigeben.'), x('Kişi işi onaylar ve iş ilerler.', 'The person approves the job and it moves on.', 'Die Person gibt die Aufgabe frei und sie läuft weiter.')),
+  'approve-other': rule(ready, x('Kişi işi başlatabilir ama onaylayamaz.', 'The person may start the job but may not approve it.', 'Die Person darf starten, aber nicht freigeben.'), x('Yöneticiye onay isteği gider. İş bekler.', 'The manager receives a request. The job waits.', 'Die Leitung erhält eine Anfrage. Die Aufgabe wartet.')),
   measure: rule(x('Bir ziyaretçi web sitesini açar.', 'A visitor opens the website.', 'Jemand öffnet die Website.'), x('Ziyaretçi ölçüme onay vermemiş. Yaşadığı yer fark etmez.', 'The visitor has not agreed to measurement, wherever they live.', 'Diese Person hat der Messung nicht zugestimmt. Der Wohnort spielt keine Rolle.'), x('Ölçüm hizmeti yüklenmez.', 'No measurement service loads.', 'Es lädt kein Messdienst.')),
   signal: rule(x('Tarayıcı bir itiraz sinyali gönderir.', 'The browser sends an opt-out signal.', 'Der Browser sendet ein Widerspruchssignal.'), x('Ziyaretçi Kaliforniya’da ve sinyal açık.', 'The visitor is in California and the signal is on.', 'Diese Person ist in Kalifornien und das Signal ist aktiv.'), x('Sistem iki koşulu birlikte değerlendirecek.', 'The system will consider both conditions together.', 'Das System wird beide Bedingungen zusammen berücksichtigen.')),
 };
