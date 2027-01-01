@@ -159,6 +159,8 @@ export async function standaloneControls(page: Page) {
         const style = getComputedStyle(el);
         if (style.visibility === 'hidden' || style.display === 'none') return false;
         if (el.closest('[hidden]')) return false;
+        // Chromium still gives boxes to the contents of a closed details element.
+        if (!el.checkVisibility()) return false;
         return el.getClientRects().length > 0;
       })
       .map((el) => {

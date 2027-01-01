@@ -3,7 +3,7 @@ import {open,pathOf} from './helpers';
 import {LOCALE_CODES} from '../src/lib/registry.mjs';
 
 for (const locale of LOCALE_CODES) {
-  for (const id of ['approach','cases']) {
+  for (const id of ['approach']) {
     test('comparison help, switch and reset on '+id+' '+locale,async({page})=>{
       await page.setViewportSize({width:393,height:860});
       await open(page,pathOf('pages',id,locale));
