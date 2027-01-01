@@ -9,19 +9,11 @@ sections:
       - id: stage_call
       - id: stage_evidence
       - id: stage_decision
-  - id: criteria
-    type: bento
-    band: true
-    items:
-      - { id: sig_problem, icon: target }
-      - { id: sig_test, icon: chart }
-      - { id: sig_gaps, icon: compass }
-      - { id: sig_capital, icon: growth }
   - id: boundaries
     type: table
+    band: true
   - id: faq
     type: faq
-    band: true
     items:
       - id: q_prerevenue
       - id: q_nda
@@ -31,258 +23,246 @@ translations:
   tr-TR:
     status: published
     title: Girişim başvurusu
-    summary: "Girişiminizde hangi gözlem veya ölçüm ürün kararınızı değiştirdi? İlk temasta müşterinin yaşadığı somut kısıtı, teknik kanıtınızı ve sermayenin açacağı bir sonraki eşiği yalın biçimde anlamak isteriz."
+    summary: "Girişiminizi birkaç kısa adımda tanıtın. Size yalnız alanınıza ve aşamanıza uyan soruları sorarız."
     texts:
+      # The form. Its questions are in src/data/founder-questions.mjs.
       content:
-        title: Başvuru taslağınızı hazırlayın
-        guides: Altı kurucu rehberini inceleyin
-        steps: "Laboratuvarda doğruladığınız sistemi sahada deneyecekseniz mevcut ölçümünüzü ve kurulum maliyetini yazın. Özeti kontrol edin ve e-posta uygulamanızdan şu adrese gönderin."
-        privacy: Taslak yalnızca tarayıcınızda hazırlanır ve otomatik gönderilmez. Müşteri adlarını, kişisel verileri ve ticari sırları eklemeyin. Web posta kullanıyorsanız özeti kopyalayıp yeni bir iletide yukarıdaki alıcı adresine yapıştırarak gönderin.
-        fields:
-          - Girişiminizin adı
-          - Kimin hangi sorununu çözüyorsunuz?
-          - Teknolojinizi hangi test veya gözlem destekliyor?
-          - Bugüne kadar ne yaptınız?
-          - Ne kadar sermayeye, hangi adım için ihtiyacınız var?
-        required: Tüm alanları doldurun. Henüz ölçüm yapmadıysanız ilk sınamayı nasıl kuracağınızı yazın.
-        error: Bu alana yanıtınızı yazın.
-        build: Özeti hazırlayın
-        preview: Başvuru özeti
-        copy: Özeti kopyalayın
-        open: E-posta taslağını açın
-        copied: Özet kopyalandı.
-        failed: Kopyalanamadı. Özeti seçip elle kopyalayın.
-        edit: Yanıtları düzenleyin
-        check: Henüz göndermediniz. E-posta uygulamanızda alıcıyı ve metni kontrol edip gönderin. Uygulama açılmazsa özeti kopyalayıp e-postanıza yapıştırın.
+        title: "Başvurunuzu hazırlayın"
+        steps: "Yalnız “zorunlu” yazan soruları yanıtlamanız gerekir. Bilmediğiniz soruyu boş bırakın. Sonunda başvurunuzu kendi e-postanızla gönderirsiniz."
+        other: "Başka bir alan"
+        must: "zorunlu"
+        count: "Adım {n} / {all}"
+        next: "Devam edin"
+        back: "Geri dönün"
+        build: "Özeti görün"
+        trouble: "Formun devamı yüklenemedi. Bağlantınızı kontrol edin ve yeniden deneyin."
+        errors: "Lütfen şu yanıtları düzeltin"
+        error: "Bu soruyu yanıtlayın."
+        choose: "Bir seçenek seçin."
+        long: "En çok 500 karakter yazın. Yanıtınız {n} karakter."
+        aside: "Seçiminiz değişti. Eski seçiminize ait yanıtlar özete girmez. Eski seçime dönerseniz bu yanıtlar geri gelir."
+        preview: "Başvuru özetiniz"
+        check: "Başvurunuzu henüz göndermediniz. Önce yanıtlarınızı kontrol edin."
+        edit: "Düzeltin"
+        empty: "Boş bıraktığınız soru sayısı {n}."
+        send: "Başvuruyu bu adrese gönderin"
+        open: "E-posta uygulamasında açın"
+        copy: "Özeti kopyalayın"
+        copied: "Özet kopyalandı. Şimdi yeni bir e-postaya yapıştırın."
+        failed: "Özet kopyalanamadı. Aşağıdaki metni seçip kendiniz kopyalayın."
+        cut: "E-posta açılmazsa veya metin eksik görünürse özeti kopyalayın. Sonra metni yeni bir e-postaya yapıştırın."
+        after: "Gönderdikten sonra ne olur?"
+        after_text: "Yazınızı okuruz. Konunuz alanlarımıza uyarsa sizinle bir görüşme yaparız."
+        after_link: "Dört adımı görün"
+        privacy_title: "Yanıtlarınız sizde kalır"
+        privacy: "Bu form bize hiçbir şey göndermez ve yanıtlarınızı saklamaz. Sayfayı kapatırsanız yanıtlarınız silinebilir. Müşteri adı, kişisel veri ve ticari sır yazmayın."
+        help_title: "Form yerine e-posta da yazabilirsiniz"
+        help: "Girişiminizi kendi sözlerinizle de anlatabilirsiniz."
+        guides: "Kurucu rehberlerini okuyun"
+        plain: "Form bu tarayıcıda açılmadı, çünkü JavaScript kapalı. Aşağıdaki soruları bir e-postada yanıtlayın. E-postayı bu sayfadaki adrese gönderin. Aşamanıza uymayan soruyu atlayın."
+        plain_areas: "Alanınıza özel sorular"
       stages:
-        title: Başvurudan sonra süreç nasıl ilerler?
-        text: Kurucuların zamanını koruyan, aşamaları ve karar gerekçeleri açık dört adımlı değerlendirme düzeni.
+        title: "Başvurudan sonra ne olur?"
+        text: "Kararımızı dört adımda veririz."
       stage_note:
-        title: Yazılı ön inceleme
-        text: Gönderdiğiniz beş yanıtı 15 teknoloji alanımızdaki darboğaz analizleriyle karşılaştırır, kapsam uyumu olup olmadığını inceleriz.
+        title: "Yazınızı okuruz"
+        text: "Konunuzun 15 yatırım alanımızdan birine uyup uymadığına bakarız."
       stage_call:
-        title: Odaklı ilk görüşme
-        text: Uzun sunum tekrarları yerine müşterinin bugünkü iş akışını, geçiş maliyetini ve ürününüzde değiştirdiğiniz kritik bir kararı konuşuruz.
+        title: "İlk görüşmeyi yaparız"
+        text: "Müşterinizin bugün ne yaptığını ve ürününüzü konuşuruz. Uzun bir sunum gerekmez."
       stage_evidence:
-        title: Kanıt ve birim ekonomi doğrulaması
-        text: Mevcut deneme verilerini, henüz ölçülmemiş varsayımları ve yeni sermayeyle ulaşılacak somut doğrulama kapısını birlikte inceleriz.
+        title: "Denemelerinize birlikte bakarız"
+        text: "Neyi ölçtüğünüzü ve neyi henüz bilmediğinizi konuşuruz. Yatırımın hangi adıma gideceğine de bakarız."
       stage_decision:
-        title: Net gerekçeli ortaklık kararı
-        text: Sermaye ortaklığı kararımızı ve hangi varsayımın belirleyici olduğunu açıkça paylaşırız. Ortaklık sonrasında günlük yönetim kurucularda kalır.
-      criteria:
-        title: İlk başvuruda ağırlık verdiğimiz dört sinyal
-        text: Parlak sloganlar yerine karar kalitesini gösteren dört somut unsur ararız.
-      sig_problem:
-        title: Yaşanmış ve maliyetli müşteri sorunu
-        text: Müşterinin bugün hangi geçici çözüme katlandığını ve yerleşik düzenini değiştirmek için neden yeterli gerekçesi olduğunu görmek isteriz.
-      sig_test:
-        title: Koşulları tanımlı teknik gözlem
-        text: Tek bir küçük deneme bile olsa hangi ortamda, kaç tekrarda ve hangi referansa karşı ölçüldüğü açıkça yazılmış bulgular güven verir.
-      sig_gaps:
-        title: Dürüstçe ayrılmış belirsizlikler
-        text: Bildikleriniz kadar henüz sınamadığınız riskleri ve hangi ters bulgunun planınızı değiştireceğini bilmeniz güçlü bir mühendislik işaretidir.
-      sig_capital:
-        title: Eşiğe bağlı sermaye planı
-        text: Talep edilen tutarın genel büyüme vaadi yerine hangi somut teknik veya ticari eşiği geçmek için kullanılacağını netleştirmenizi bekleriz.
+        title: "Kararımızı nedeniyle söyleriz"
+        text: "Yatırım yapıp yapmayacağımızı ve nedenini açıkça yazarız. Günlük işleri siz yönetmeye devam edersiniz."
       boundaries:
-        title: İlk mesajda paylaşılacak ve dışarıda tutulacak bilgiler
-        text: Hem kendi ticari sırlarınızı hem müşterilerinizin gizliliğini ilk temasta koruyun.
-        caption: İlk girişim başvurusunda yararlı bilgiler ile paylaşılmaması gereken kayıtlar
-        head:
-          - "Konu"
-          - "İlk mesajda yararlı olan"
-          - "İlk mesaja eklenmemesi gereken"
-          - "Gerekçesi"
+        title: "Ne yazın, ne yazmayın?"
+        text: "İlk yazıda hem kendi bilginizi hem müşterinizi koruyun."
+        caption: "İlk başvuruda yazılacak ve yazılmayacak bilgiler"
+        head: ["Konu", "Yazın", "Yazmayın", "Nedeni"]
         rows:
-          - ["Müşteri kanıtı", "Anonim sektör, görev süresi ve tekrar kullanım oranı", "Müşteri şirket adları, sözleşmeler ve kişisel iletişimler", "Üçüncü taraf gizliliğinin korunması"]
-          - ["Teknik doğrulama", "Test koşulları, başlangıç değeri ve gözlenen fark", "Patent başvurusu yapılmamış gizli formül veya kaynak kod", "Fikri mülkiyet sınırının korunması"]
-          - ["Ekip yapısı", "Kurucuların üstlendiği roller ve karar dağılımı", "Kimlik belgeleri ve özel özlük kayıtları", "Kişisel verilerin korunması"]
-          - ["Sermaye ihtiyacı", "Hedeflenen doğrulama adımı, süre ve yaklaşık bütçe", "Doğrulanmamış çok yıllı spekülatif gelir tahminleri", "Gerçekçi karar zemini kurulması"]
-        note: İlerleyen aşamada ek belge gerekirse önce paylaşım kapsamı ve izin çerçevesi karşılıklı netleştirilir.
+          - ["Müşteri", "Müşterinin işi ve ürünü ne kadar kullandığı", "Müşteri adı, sözleşme ve kişisel yazışma", "Müşterinizin bilgisi gizli kalır"]
+          - ["Deneme", "Neyi, nerede denediğiniz ve ne gördüğünüz", "Gizli formül ve yazılım kodu", "Buluşunuz sizde kalır"]
+          - ["Ekip", "Kimin hangi işi yaptığı", "Kimlik belgesi ve çalışan kayıtları", "Kişisel veriler korunur"]
+          - ["Para", "Sıradaki adım ve yaklaşık tutar", "Dayanağı olmayan gelir tahminleri", "Gerçek bir adımı konuşuruz"]
+        note: "Daha sonra belge gerekirse önce kimin göreceğini birlikte belirleriz."
       faq:
-        title: Girişim başvurusu hakkında sık sorulan sorular
-        text: Erken aşama uygunluğu, gizlilik ve kurucu bağımsızlığı hakkında temel yanıtlar.
+        title: "Sık sorulan sorular"
+        text: "Başvurmadan önce en çok merak edilen dört konu."
       q_prerevenue:
-        title: Henüz ticari satışımız yoksa başvurabilir miyiz?
-        text: Evet. Satış öncesi aşamada gerçekleştirdiğiniz müşteri görüşmelerini, laboratuvar veya saha denemesini ve ilk doğrulama adımının bütçesini paylaşmanız yeterlidir.
+        title: "Henüz satışımız yoksa başvurabilir miyiz?"
+        text: "Evet. Yalnız bir fikriniz varsa da başvurabilirsiniz. Form size bu durumda satış sormaz."
       q_nda:
-        title: İlk başvuru öncesinde gizlilik sözleşmesi imzalıyor musunuz?
-        text: İlk tanışma mesajında gizlilik sözleşmesi gerektirecek hiçbir özel sır paylaşmamanızı özellikle istiyoruz. Kamuya veya ön görüşmeye uygun özet bulgular ilk değerlendirme için yeterlidir.
+        title: "Başvurudan önce gizlilik sözleşmesi imzalıyor musunuz?"
+        text: "Hayır. İlk yazıda gizli bilgi istemiyoruz. Bu yüzden sözleşmeye gerek kalmaz."
       q_autonomy:
-        title: Yatırım sonrasında ürün ve ekip kararlarını kim yönetir?
-        text: Ürün yol haritası, mühendislik öncelikleri, işe alım ve müşteri ilişkileri yatırım sonrasında da bağımsız olarak kurucu ekibin yönetiminde kalır.
+        title: "Yatırımdan sonra kararları kim verir?"
+        text: "Ürün, ekip ve müşteri kararlarını kurucular vermeye devam eder."
       q_reapply:
-        title: Daha önce başvurup yeni bir deneme sonucu aldığımızda tekrar yazabilir miyiz?
-        text: Evet. Önceki belirsizliği gideren yeni bir saha veya teknik ölçüm elde ettiğinizde değişen bulguyu belirterek yeniden başvurabilirsiniz.
+        title: "Daha önce başvurduk. Yeniden yazabilir miyiz?"
+        text: "Evet. Yeni bir deneme sonucunuz varsa yeniden yazın. Neyin değiştiğini de belirtin."
   en-GB:
     status: published
     title: Founder applications
-    summary: "Which observation or test reshaped your product direction? In a first exchange we want to understand the concrete customer constraint, your technical evidence and the specific milestone new equity capital will unlock."
+    summary: "Introduce your start-up in a few short steps. We only ask questions that fit your field and stage."
     texts:
+      # The form. Its questions are in src/data/founder-questions.mjs.
       content:
-        title: Draft your structured application
-        guides: Browse all six founder guides
-        steps: "If you validated a system in the lab and plan an industrial site trial, share the baseline reading and the trial cost. Build and check your summary below, then send it from your own email client to this address."
-        privacy: Your browser builds the draft locally and sends nothing automatically. Omit client names, personal data and trade secrets. If using webmail, copy the summary into a new message addressed to the email above.
-        fields:
-          - Start-up name
-          - Whose problem are you solving?
-          - What test or observation supports your technology?
-          - What progress have you made?
-          - How much capital do you need and for what purpose?
-        required: Complete every field. If you have no measurements yet, describe your planned validation test.
-        error: Enter your answer here.
-        build: Prepare summary
-        preview: Application summary
-        copy: Copy summary
-        open: Open email draft
-        copied: Summary copied.
-        failed: Copy failed. Select the summary and copy it manually.
-        edit: Edit answers
-        check: Nothing has been sent yet. Check the recipient and text in your email app before sending. If the app does not open, copy the summary into an email.
+        title: "Prepare your application"
+        steps: "You only need to answer questions marked “required”. Leave a question empty if you do not know the answer. At the end you send the application from your own e-mail."
+        other: "Another field"
+        must: "required"
+        count: "Step {n} of {all}"
+        next: "Continue"
+        back: "Go back"
+        build: "View summary"
+        trouble: "The rest of the form could not be loaded. Check your connection and try again."
+        errors: "Please correct these answers"
+        error: "Answer this question."
+        choose: "Choose an option."
+        long: "Write 500 characters at most. Your answer has {n}."
+        aside: "Your choice has changed. Answers that belong to your earlier choice are left out of the summary. They return if you go back to that choice."
+        preview: "Your application summary"
+        check: "You have not sent your application yet. Check your answers first."
+        edit: "Edit"
+        empty: "Questions you left empty: {n}"
+        send: "Send the application to this address"
+        open: "Open in e-mail app"
+        copy: "Copy summary"
+        copied: "Summary copied. Now paste it into a new e-mail."
+        failed: "The summary could not be copied. Select the text below and copy it yourself."
+        cut: "If no e-mail opens or the text looks incomplete, copy the summary. Then paste it into a new e-mail."
+        after: "What happens after you send it?"
+        after_text: "We read your text. If your topic fits our fields, we have a conversation with you."
+        after_link: "See the four steps"
+        privacy_title: "Your answers stay with you"
+        privacy: "This form sends us nothing and does not save your answers. They may be lost if you close the page. Leave out customer names, personal data and trade secrets."
+        help_title: "You can also write an e-mail"
+        help: "You are welcome to describe your start-up in your own words instead."
+        guides: "Read the founder guides"
+        plain: "The form did not open because JavaScript is switched off in this browser. Answer the questions below in an e-mail and send it to the address on this page. Skip questions that do not fit your stage."
+        plain_areas: "Questions about your field"
       stages:
-        title: What happens after you send your introduction
-        text: A four-step evaluation sequence designed to respect founder time and keep reasoning explicit.
+        title: "What happens after you apply?"
+        text: "We reach our decision in four steps."
       stage_note:
-        title: Written initial review
-        text: We review your five answers against bottleneck analyses across our 15 technology fields to confirm thesis fit.
+        title: "We read your text"
+        text: "We check whether your topic fits one of our 15 investment areas."
       stage_call:
-        title: Focused first conversation
-        text: Rather than generic slide recitals, we discuss the customer’s current workflow cost and a product decision your team changed after testing.
+        title: "We have a first conversation"
+        text: "We talk about what your customers do today and about your product. You need no long presentation."
       stage_evidence:
-        title: Evidence and unit-economics check
-        text: Together we separate measured outcomes from untested assumptions and examine the exact milestone new capital would fund.
+        title: "We look at your tests together"
+        text: "We discuss what you have measured and what you do not know yet. We also look at the step the investment would pay for."
       stage_decision:
-        title: Clear partnership decision
-        text: We communicate our investment decision and the reasoning behind it transparently. Operational leadership remains with founders after investment.
-      criteria:
-        title: Four signals that carry weight in a first note
-        text: Concrete operational evidence matters far more than polished pitch slogans.
-      sig_problem:
-        title: Costly, observed customer friction
-        text: Show how customers handle the job today, what workarounds cost them and why switching is worth the effort.
-      sig_test:
-        title: Conditioned technical evidence
-        text: Even on a small trial, state the operating conditions, sample count and baseline against which you measured improvement.
-      sig_gaps:
-        title: Explicit remaining uncertainties
-        text: Naming what you have not yet proved and which finding would alter your plan demonstrates strong engineering judgement.
-      sig_capital:
-        title: Milestone-linked capital plan
-        text: Tie the requested funding amount directly to the technical or commercial uncertainty it will retire over a defined timeframe.
+        title: "We tell you our decision and the reason"
+        text: "We say clearly whether we will invest, and why. You continue to run the daily business."
       boundaries:
-        title: What to include and what to leave out of a first message
-        text: Protect third-party confidentiality and your own trade secrets during initial contact.
-        caption: Helpful context versus records to omit from an initial start-up introduction
-        head:
-          - "Topic"
-          - "Helpful in a first message"
-          - "Leave out of the first message"
-          - "Reason"
+        title: "What to write and what to leave out"
+        text: "Protect your own knowledge and your customers in the first message."
+        caption: "Information to include in a first application and information to leave out"
+        head: ["Topic", "Write", "Leave out", "Reason"]
         rows:
-          - ["Customer evidence", "Anonymised sector, task duration and repeat-usage cohort", "Client company names, contracts and personal emails", "Protects third-party confidentiality"]
-          - ["Technical validation", "Test conditions, baseline metric and measured delta", "Unpatented proprietary formulas or private source code", "Preserves intellectual property boundaries"]
-          - ["Team structure", "Founder responsibilities and decision ownership", "Identity documents and private HR files", "Protects personal data"]
-          - ["Capital request", "Target validation milestone, duration and budget band", "Unverified multi-year speculative revenue curves", "Grounds discussion in testable milestones"]
-        note: Whenever deeper records become relevant later, recipient scope and sharing permissions are agreed first.
+          - ["Customers", "What the customer does and how much they use the product", "Customer names, contracts and personal messages", "Your customer’s information stays private"]
+          - ["Tests", "What you tested, where, and what you saw", "Secret formulas and source code", "Your invention stays yours"]
+          - ["Team", "Who does which job", "Identity documents and staff records", "Personal data is protected"]
+          - ["Money", "The next step and a rough amount", "Revenue forecasts without a basis", "We can talk about a real step"]
+        note: "If documents are needed later, we first agree together who may see them."
       faq:
-        title: Frequently asked questions on applying
-        text: Guidance on pre-revenue teams, confidentiality, founder autonomy and follow-up updates.
+        title: "Frequently asked questions"
+        text: "Four things founders want to know before they apply."
       q_prerevenue:
-        title: Can we apply before making our first commercial sale?
-        text: Yes. Share observations from customer interviews, laboratory or pilot trials and the costed plan for your next validation step.
+        title: "Can we apply if we have no sales yet?"
+        text: "Yes. You can apply even if you only have an idea. The form then asks nothing about sales."
       q_nda:
-        title: Do you sign non-disclosure agreements before reading an initial email?
-        text: We ask founders to omit any secret requiring an NDA from their initial summary. Non-confidential test outcomes and problem framing are sufficient to start.
+        title: "Do you sign a confidentiality agreement before we apply?"
+        text: "No. We do not want confidential information in the first message, so no agreement is needed."
       q_autonomy:
-        title: Who directs product roadmaps and hiring after an investment?
-        text: Founding teams retain independent operational command over product strategy, engineering, hiring and customer relationships.
+        title: "Who makes the decisions after an investment?"
+        text: "The founders continue to decide on product, team and customers."
       q_reapply:
-        title: May we write again after completing a new trial?
-        text: Yes. When new empirical measurements resolve an earlier uncertainty, send a brief update highlighting what changed.
+        title: "We have applied before. May we write again?"
+        text: "Yes. Write again when you have a new test result, and tell us what has changed."
   de-DE:
     status: published
     title: Anfrage für Start-ups
-    summary: "Welche Beobachtung oder Messung hat Ihre Produktentscheidung verändert? Im Erstkontakt möchten wir den konkreten Engpass Ihrer Kunden, Ihre technischen Belege und den nächsten Meilenstein mit neuem Kapital verstehen."
+    summary: "Stellen Sie Ihr Start-up in wenigen kurzen Schritten vor. Wir fragen nur, was zu Ihrem Bereich und Ihrem Stand passt."
     texts:
+      # The form. Its questions are in src/data/founder-questions.mjs.
       content:
-        title: Strukturierte Anfrage erstellen
-        guides: Alle sechs Gründungsleitfäden ansehen
-        steps: "Wenn Sie ein System im Labor geprüft haben und den ersten Praxiseinsatz planen, nennen Sie Messwert und Kosten des Feldversuchs. Prüfen Sie den Entwurf unten und senden Sie ihn über Ihr E-Mail-Programm an diese Adresse."
-        privacy: Der Entwurf entsteht lokal im Browser und wird nicht automatisch übertragen. Lassen Sie Kundennamen, personenbezogene Daten und Geschäftsgeheimnisse weg. Bei Webmail kopieren Sie den Text in eine neue Nachricht an die obige Adresse.
-        fields:
-          - Name Ihres Start-ups
-          - Welches Problem lösen Sie für wen?
-          - Welcher Test oder welche Beobachtung stützt Ihren Ansatz?
-          - Was haben Sie bisher erreicht?
-          - Wie viel Kapital benötigen Sie und wofür?
-        required: Füllen Sie alle Felder aus. Falls Messwerte fehlen, beschreiben Sie den geplanten Testaufbau.
-        error: Tragen Sie hier Ihre Antwort ein.
-        build: Zusammenfassung erstellen
-        preview: Ihre Zusammenfassung
-        copy: Text kopieren
-        open: E-Mail-Entwurf öffnen
-        copied: Text kopiert.
-        failed: Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text von Hand.
-        edit: Antworten bearbeiten
-        check: Es wurde noch nichts gesendet. Prüfen Sie Empfänger und Text vor dem Versand. Öffnet sich das E-Mail-Programm nicht, kopieren Sie den Text in eine E-Mail.
+        title: "Bereiten Sie Ihre Anfrage vor"
+        steps: "Beantworten müssen Sie nur Fragen mit dem Hinweis „Pflichtangabe“. Wissen Sie eine Antwort nicht, lassen Sie das Feld leer. Am Ende senden Sie die Anfrage mit Ihrer eigenen E-Mail."
+        other: "Ein anderer Bereich"
+        must: "Pflichtangabe"
+        count: "Schritt {n} von {all}"
+        next: "Weiter"
+        back: "Zurück"
+        build: "Zusammenfassung ansehen"
+        trouble: "Der Rest des Formulars konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+        errors: "Bitte korrigieren Sie diese Antworten"
+        error: "Beantworten Sie diese Frage."
+        choose: "Wählen Sie eine Möglichkeit aus."
+        long: "Schreiben Sie höchstens 500 Zeichen. Ihre Antwort hat {n}."
+        aside: "Ihre Auswahl hat sich geändert. Antworten zur früheren Auswahl erscheinen nicht in der Zusammenfassung. Sie kommen zurück, wenn Sie die frühere Auswahl wieder treffen."
+        preview: "Ihre Zusammenfassung"
+        check: "Sie haben Ihre Anfrage noch nicht gesendet. Prüfen Sie zuerst Ihre Antworten."
+        edit: "Ändern"
+        empty: "Offen gelassene Fragen: {n}"
+        send: "Senden Sie die Anfrage an diese Adresse"
+        open: "Im E-Mail-Programm öffnen"
+        copy: "Text kopieren"
+        copied: "Text kopiert. Fügen Sie ihn jetzt in eine neue E-Mail ein."
+        failed: "Der Text konnte nicht kopiert werden. Markieren Sie ihn unten und kopieren Sie ihn selbst."
+        cut: "Öffnet sich keine E-Mail oder fehlt ein Teil des Textes, kopieren Sie die Zusammenfassung. Fügen Sie sie dann in eine neue E-Mail ein."
+        after: "Was passiert nach dem Senden?"
+        after_text: "Wir lesen Ihren Text. Passt Ihr Thema zu unseren Bereichen, sprechen wir mit Ihnen."
+        after_link: "Die vier Schritte ansehen"
+        privacy_title: "Ihre Antworten bleiben bei Ihnen"
+        privacy: "Dieses Formular sendet uns nichts und speichert Ihre Antworten nicht. Wenn Sie die Seite schließen, können sie verloren gehen. Lassen Sie Kundennamen, personenbezogene Daten und Geschäftsgeheimnisse weg."
+        help_title: "Sie können auch eine E-Mail schreiben"
+        help: "Beschreiben Sie Ihr Start-up gern in eigenen Worten."
+        guides: "Leitfäden für Gründungsteams lesen"
+        plain: "Das Formular wurde nicht geöffnet, weil JavaScript in diesem Browser ausgeschaltet ist. Beantworten Sie die folgenden Fragen in einer E-Mail an die Adresse auf dieser Seite. Überspringen Sie Fragen, die nicht zu Ihrem Stand passen."
+        plain_areas: "Fragen zu Ihrem Bereich"
       stages:
-        title: Wie es nach Ihrer Nachricht weitergeht
-        text: Ein transparenter vierstufiger Prüfprozess mit klaren Kriterien und Respekt vor der Zeit des Gründungsteams.
+        title: "Was passiert nach Ihrer Anfrage?"
+        text: "Wir entscheiden in vier Schritten."
       stage_note:
-        title: Schriftliche Vorprüfung
-        text: Wir gleichen Ihre fünf Angaben mit den Engpassanalysen unserer 15 Technologiefelder ab und prüfen die fachliche Passung.
+        title: "Wir lesen Ihren Text"
+        text: "Wir prüfen, ob Ihr Thema zu einem unserer 15 Investitionsbereiche passt."
       stage_call:
-        title: Fokussiertes Erstgespräch
-        text: Statt allgemeiner Folienvorträge besprechen wir den heutigen Ablauf beim Kunden, Wechselkosten und eine konkrete Produktentscheidung nach Tests.
+        title: "Wir führen ein erstes Gespräch"
+        text: "Wir sprechen darüber, was Ihre Kunden heute tun, und über Ihr Produkt. Eine lange Präsentation ist nicht nötig."
       stage_evidence:
-        title: Prüfung von Belegen und Stückkosten
-        text: Gemeinsam trennen wir gemessene Ergebnisse von offenen Annahmen und betrachten den Meilenstein, den neues Kapital finanzieren soll.
+        title: "Wir sehen uns Ihre Tests gemeinsam an"
+        text: "Wir besprechen, was Sie gemessen haben und was noch offen ist. Auch der Schritt, den das Kapital bezahlen soll, ist Thema."
       stage_decision:
-        title: Nachvollziehbare Beteiligungsentscheidung
-        text: Wir teilen unsere Entscheidung und die ausschlaggebenden Gründe offen mit. Das Tagesgeschäft bleibt auch nach einer Beteiligung beim Gründungsteam.
-      criteria:
-        title: Vier Signale, die im Erstkontakt zählen
-        text: Überprüfbare Beobachtungen aus Technik und Kundenalltag wiegen schwerer als Werbesprache.
-      sig_problem:
-        title: Reales und kostspieliges Kundenproblem
-        text: Zeigen Sie, wie Kunden die Aufgabe heute behelfsweise lösen und warum sich der Umstellungsaufwand für sie lohnt.
-      sig_test:
-        title: Nachvollziehbare Messbedingungen
-        text: Nennen Sie auch bei kleinen Versuchen Rahmenbedingungen, Fallzahl und den Vergleichswert des bisherigen Verfahrens.
-      sig_gaps:
-        title: Offen benannte Wissenslücken
-        text: Wer klar benennt, was noch ungeprüft ist und welcher Befund den Plan ändern würde, beweist technische Reife.
-      sig_capital:
-        title: Meilensteinbezogener Kapitalplan
-        text: Verknüpfen Sie den gewünschten Betrag direkt mit der technischen oder wirtschaftlichen Frage, die im nächsten Abschnitt geklärt wird.
+        title: "Wir nennen unsere Entscheidung und den Grund"
+        text: "Wir sagen klar, ob wir investieren und warum. Das Tagesgeschäft führen weiterhin Sie."
       boundaries:
-        title: Was in die erste Nachricht gehört und was nicht
-        text: Schützen Sie im Erstkontakt sowohl Kundendaten als auch eigenes Schutzrechtswissen.
-        caption: Hilfreiche Angaben gegenüber Inhalten, die im Erstschreiben wegzulassen sind
-        head:
-          - "Bereich"
-          - "Im Erstkontakt hilfreich"
-          - "Im Erstkontakt weglassen"
-          - "Begründung"
+        title: "Was Sie schreiben und was Sie weglassen"
+        text: "Schützen Sie in der ersten Nachricht Ihr Wissen und Ihre Kunden."
+        caption: "Angaben, die in die erste Anfrage gehören, und Angaben, die fehlen sollten"
+        head: ["Thema", "Schreiben Sie", "Lassen Sie weg", "Grund"]
         rows:
-          - ["Kundennachweise", "Anonymisierte Branche, Zeitbedarf und Wiederholungsquote", "Kundennamen, Verträge und persönliche Kontaktdaten", "Schutz fremder Vertraulichkeit"]
-          - ["Technische Prüfung", "Testbedingungen, Ausgangswert und gemessene Differenz", "Ungeschützte Rezepturen oder interner Quellcode", "Wahrung eigener Schutzrechte"]
-          - ["Teamaufstellung", "Aufgabenverteilung und Entscheidungsrollen der Gründer", "Ausweiskopien und Personalunterlagen", "Schutz personenbezogener Daten"]
-          - ["Kapitalbedarf", "Angestrebter Meilenstein, Zeitraum und Budgetrahmen", "Unbelegte mehrjährige Umsatzkurven", "Fokus auf prüfbare Entwicklungsschritte"]
-        note: Werden später vertiefte Unterlagen benötigt, klären beide Seiten vorab Empfängerkreis und Freigabe.
+          - ["Kunden", "Was der Kunde tut und wie oft er das Produkt nutzt", "Kundennamen, Verträge und persönliche Nachrichten", "Die Daten Ihrer Kunden bleiben vertraulich"]
+          - ["Tests", "Was Sie wo getestet und was Sie gesehen haben", "Geheime Rezepturen und Quellcode", "Ihre Erfindung bleibt bei Ihnen"]
+          - ["Team", "Wer welche Aufgabe hat", "Ausweise und Personalunterlagen", "Personenbezogene Daten sind geschützt"]
+          - ["Geld", "Der nächste Schritt und ein ungefährer Betrag", "Umsatzprognosen ohne Grundlage", "Wir sprechen über einen echten Schritt"]
+        note: "Werden später Unterlagen gebraucht, klären wir zuerst gemeinsam, wer sie sehen darf."
       faq:
-        title: Häufige Fragen zum Bewerbungsablauf
-        text: Hinweise zu Vorumsatzphasen, Geheimhaltung und operativer Eigenständigkeit.
+        title: "Häufige Fragen"
+        text: "Vier Punkte, die viele vor der Anfrage wissen möchten."
       q_prerevenue:
-        title: Können wir uns auch ohne bisherigen Umsatz vorstellen?
-        text: Ja. Schildern Sie Erkenntnisse aus Kundengesprächen, Labor- oder Pilotversuchen sowie den Budgetplan für den nächsten Prüfschritt.
+        title: "Können wir uns ohne Umsatz melden?"
+        text: "Ja. Auch eine Idee genügt. Das Formular fragt dann nicht nach Verkäufen."
       q_nda:
-        title: Unterzeichnen Sie vor der ersten E-Mail eine Geheimhaltungsvereinbarung?
-        text: Bitte senden Sie im Erstkontakt keinerlei Geheimnisse, die eine solche Vereinbarung voraussetzen. Nicht vertrauliche Eckdaten genügen für die erste Einordnung.
+        title: "Unterschreiben Sie vorher eine Geheimhaltungsvereinbarung?"
+        text: "Nein. Wir möchten in der ersten Nachricht keine vertraulichen Angaben. Deshalb ist keine Vereinbarung nötig."
       q_autonomy:
-        title: Wer steuert Produktplanung und Team nach einer Beteiligung?
-        text: Produktstrategie, Entwicklungsprioritäten, Personalentscheidungen und Kundenbetreuung verbleiben eigenständig beim Gründungsteam.
+        title: "Wer entscheidet nach einer Beteiligung?"
+        text: "Über Produkt, Team und Kunden entscheiden weiterhin die Gründerinnen und Gründer."
       q_reapply:
-        title: Ist eine erneute Vorstellung nach neuen Testergebnissen sinnvoll?
-        text: Ja. Wenn neue Messungen aus Labor oder Praxis eine frühere Unsicherheit geklärt haben, freuen wir uns über ein aktualisiertes Kurzprofil.
+        title: "Wir haben uns schon einmal gemeldet. Dürfen wir wieder schreiben?"
+        text: "Ja. Schreiben Sie uns, wenn Sie ein neues Testergebnis haben, und nennen Sie die Änderung."

@@ -91,7 +91,7 @@ translations:
         note: Tüm rehberlerin hazır olması zorunlu değildir. Bulunduğunuz aşamanın kanıtını dürüstçe sunmanız yeterlidir.
       template:
         title: Yatırım alanlarımızı inceleyin ve başvurunuzu oluşturun
-        lead: Teknolojinizin hangi ekonomik darboğazla kesiştiğini kontrol ettikten sonra beş soruluk özetinizi hazırlayabilirsiniz.
+        lead: Teknolojinizin hangi ekonomik darboğazla kesiştiğini kontrol ettikten sonra kısa özetinizi hazırlayabilirsiniz.
         md: |-
           Beş eksendeki teknik incelemelerimizi [yatırım alanlarımız](/~page/investment_focus) sayfasında görebilir, doğrudan [girişim başvurusu](/~page/founders) aracına geçebilir veya aşağıdaki çalışma notu formunu kullanabilirsiniz.
   en-GB:
@@ -161,7 +161,7 @@ translations:
         title: Match your work to our focus fields and introduce your start-up
         lead: Check how your technology relates to our 15 focus domains, then draft your introduction.
         md: |-
-          Explore technical bottlenecks on [our investment focus](/~page/investment_focus), open [founder applications](/~page/founders) for the five-question builder or send a working note through the form below.
+          Explore technical bottlenecks on [our investment focus](/~page/investment_focus), open [founder applications](/~page/founders) for the short application form or send a working note through the form below.
   de-DE:
     status: published
     title: Leitfäden für Gründerinnen und Gründer
