@@ -12,6 +12,8 @@ import IdpassFlow from '../components/IdpassFlow.astro';
 import IdpassDetail from '../components/IdpassDetail.astro';
 import { idpassPage } from '../data/idpass.mjs';
 import { pick, translator } from '../i18n/pick.mjs';
+import ProductOverview from '../components/ProductOverview.astro';
+import { platformFacts } from '../data/platform-facts.mjs';
 import productStatus from '../product-status.json';
 import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
@@ -89,6 +91,16 @@ if (detailed) {
   const page = idpassPage(translator(locale));
   tocItems.push({ id: 'labels', label: page.labels.title }, ...page.sections.map((s: any) => ({ id: s.id, label: s.title })));
 }
+// corecore shows the same facts here as in the comparison on the product status page.
+const facts = collection === 'portfolio' && !detailed && (platformFacts as any)[record.id] ? pick((platformFacts as any)[record.id], locale) : null;
+const overview = facts && {
+  what: tr.summary,
+  who: facts.who.map(([role, gain]: string[]) => ({ role, gain })),
+  before: facts.before,
+  after: facts.after,
+  features: facts.features.map(([title, text]: string[]) => ({ title, text })),
+  limits: facts.limits,
+};
 const bandPhoto = BANDS[collection]?.photos.find((id) => id !== record.image);
 const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page('contact', { intent: BANDS[collection].intent }), key: `detail.band.${collection}` } : null;
 ---
@@ -140,6 +152,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
 </PageHead>
   {detailed && <IdpassFlow ctx={ctx} record={record} />}
   {collection === 'portfolio' && !detailed && <CompanyLab lang={locale.slice(0, 2)} path={'portfoy/' + record.id} ctx={ctx} record={record} />}
+  {overview && <ProductOverview copy={overview} locale={locale} />}
 
 {blocks?.before && <Sections ctx={ctx} record={blocks.before} where={where} />}
 

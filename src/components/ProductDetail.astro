@@ -25,16 +25,19 @@ const copy = {
   'tr-TR': {
     example: 'Kurgusal iş akışı', base: 'Ortak altyapı', related: 'İlgili ürün planları',
     learn: 'corecore platformunu inceleyin',
+    platform: 'Bu ürünün corecore üzerinde çalışması hedefleniyor. corecore, kişinin seçtiği şirkette neler yapabileceğini kontrol edecek.',
     contactText: `E-postanızın konusuna “${tr.title}” yazın. İş sürecinizden bir örnek paylaşabilirsiniz.`,
   },
   'en-GB': {
     example: 'Fictional workflow', base: 'Shared platform', related: 'Related product plans',
     learn: 'Explore the corecore platform',
+    platform: 'This product is meant to run on corecore. corecore will check what a person may do in the selected company.',
     contactText: `Use “${tr.title}” as your email subject. You can include an example from your work.`,
   },
   'de-DE': {
     example: 'Fiktiver Ablauf', base: 'Gemeinsame Plattform', related: 'Verwandte Produktpläne',
     learn: 'Die Plattform corecore kennenlernen',
+    platform: 'Dieses Produkt soll auf corecore laufen. corecore soll prüfen, was eine Person im gewählten Unternehmen darf.',
     contactText: `Schreiben Sie „${tr.title}“ in den Betreff Ihrer E-Mail. Ein Beispiel aus Ihrem Arbeitsalltag hilft uns, Ihren Bedarf zu verstehen.`,
   },
 };
@@ -47,6 +50,8 @@ const written = flows[tr.slug as keyof typeof flows];
 const product = written && pick(written, locale);
 const others = related.map((id: string) => ctx.records.products.find((p: any) => p.id === id))
   .filter((p: any) => p?.translations[locale]?.status === 'published');
+// The second example of these products shows the work of another product, so their pages keep the workflow only.
+const otherWork = ['accounting', 'sales-intelligence', 'social-media'];
 const contact = ctx.page('contact');
 const corecore = ctx.record('portfolio', 'corecore');
 ---
@@ -102,13 +107,13 @@ const corecore = ctx.record('portfolio', 'corecore');
         {!product && <p class="scenario">{tr.scenario}</p>}
       </div>
       <div class="platform">
-        <p>{tr.platform}</p>
+        <p>{product ? labels.platform : tr.platform}</p>
         {corecore && <a class="more" href={corecore}><span>{labels.learn}</span><Icon name="arrow" /></a>}
       </div>
     </div>
   </section>
-  <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} locale={locale} />
-  <ProductInvestment ctx={ctx} group={group} focus={productFocus[tr.slug as keyof typeof productFocus]} />
+  {!otherWork.includes(tr.slug) && <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} locale={locale} />}
+  <ProductInvestment ctx={ctx} focus={productFocus[tr.slug as keyof typeof productFocus]} />
   {others.length > 0 && (
     <section class="section band" aria-labelledby="related-products">
       <div class="wrap">

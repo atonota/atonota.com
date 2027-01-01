@@ -704,7 +704,7 @@ export const sales = {
         },
       },
       features: [
-        { title: 'Tek talep kaydı', text: 'Mesajlar, fotoğraflar ve sipariş numarası aynı talepte durur. Devir sırasında hiçbir bilgi kaybolmaz.' },
+        { title: 'Tek talep kaydı', text: 'Mesajlar, fotoğraflar ve sipariş numarası aynı talepte durur. Talep başka ekibe geçince de bu kayıtta kalır.' },
         { title: 'Belli sorumlu', text: 'Her talebin o anda bir sorumlu ekibi vardır. Kararı kimin vereceği de yazılıdır.' },
         { title: 'Cevap günü', text: 'Her talepte bir cevap günü bulunur. Sistem geciken talepleri ayrı listeler.' },
       ],
@@ -778,7 +778,7 @@ export const sales = {
         },
       },
       features: [
-        { title: 'Eine Anfrage für alles', text: 'Nachrichten, Fotos und Bestellnummer stehen in derselben Anfrage. Bei der Übergabe geht keine Angabe verloren.' },
+        { title: 'Eine Anfrage für alles', text: 'Nachrichten, Fotos und Bestellnummer stehen in derselben Anfrage. Auch nach einer Übergabe bleiben sie dort.' },
         { title: 'Klare Zuständigkeit', text: 'Für jede Anfrage ist immer ein Team zuständig. Auch wer entscheidet, steht dabei.' },
         { title: 'Antworttermin', text: 'Jede Anfrage hat einen Termin für die Antwort. Das System listet verspätete Anfragen getrennt auf.' },
       ],

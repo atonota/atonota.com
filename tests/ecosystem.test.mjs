@@ -1,6 +1,6 @@
 // The ecosystem page: its data is complete in every language, its links are real, its privacy rules follow
 // the privacy notice, and every combination of the planner gives an ordered plan.
-import { PRODUCT_NOTES } from '../src/data/ecosystem-products.mjs';
+import { lead } from '../src/lib/compare.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -105,10 +105,10 @@ test('the three ways in and the repositories are complete, and internal projects
 test('every planned product has one plain sentence in four languages', async () => {
   const { groups } = await import('../src/lib/products.mjs');
   for (const item of groups.flatMap((group) => group.items)) {
-    const note = item.description ?? PRODUCT_NOTES[item.slug];
     for (const locale of ['tr-TR', 'en-GB', 'de-DE', 'en-US']) {
-      assert.ok(note?.[locale], `${item.slug} ${locale}`);
-      assert.doesNotMatch(note[locale], /[?;–—·→]/, item.slug);
+      const note = lead(item.slug, locale, {});
+      assert.ok(note, `${item.slug} ${locale}`);
+      assert.doesNotMatch(note, /[?;–—·→]/, item.slug);
     }
   }
 });

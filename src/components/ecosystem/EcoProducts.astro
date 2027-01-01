@@ -1,7 +1,7 @@
 ---
 // Every planned product by area. All links are in the HTML; the script only hides the other areas.
 import SlideChoice from './SlideChoice.astro';
-import { PRODUCT_NOTES } from '../../data/ecosystem-products.mjs';
+import { lead } from '../../lib/compare.mjs';
 import { groups, products } from '../../lib/products.mjs';
 
 interface Props {
@@ -30,7 +30,7 @@ const first = groups[0];
         {group.items.map((item: any) => (
           <li data-slug={item.slug} data-related={products.find((p: any) => p.id === `product-${item.slug}`)!.topic.related.map((id: string) => id.slice(8)).join(' ')}>
             <a href={ctx.record('products', `product-${item.slug}`)}>{L(item)}</a>
-            <p class="eco-note">{L(item.description ?? PRODUCT_NOTES[item.slug])}</p>
+            <p class="eco-note">{lead(item.slug, ctx.locale, {})}</p>
           </li>
         ))}
       </ul>

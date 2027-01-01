@@ -22,7 +22,7 @@ translations:
         title: Teknik belgeler
         md: "[{{idpass}} ile giriş]({{idpass_url}}) ve [{{corecore}} mimarisi]({{corecore_dev}}) hakkında bilgi alın. İş uygulamaları için [ürün durumunu](/~page/product_status) kontrol edin."
       network:
-        title: Kimlik, platform ve uygulamanın görevleri
+        title: Ortak hesap, platform ve uygulamanın işleri
         md: |-
           Kimlik hizmeti işlemi kimin başlattığını doğrular. Platform farklı uygulamaların yararlandığı ortak hizmetleri sunar. Uygulama ise kullanıcının yapmak istediği işe ait adımları gösterir.
 

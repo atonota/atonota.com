@@ -429,7 +429,7 @@ export const sales = {
         'İsteğin konusu teslimat oldu. 25 numaralı istek lojistik ekibine, yani taşıma işlerine bakan ekibe gitti.',
         'İsteğin konusu iade oldu. 25 numaralı istek satış sonrası ekibine gitti.',
       ],
-      why: 'Konu yanlışsa istek yanlış ekibe gider. Müşteri de daha uzun bekleyebilir. Konuyu sonradan değiştirirseniz önceki yazışmayı da yeni ekibe iletin.',
+      why: 'Konu yanlışsa istek yanlış ekibe gider. Müşteri de daha uzun bekleyebilir. Konuyu sonradan değiştirirseniz istek yeni ekibe geçer. Önceki yazışma aynı kayıtta kalır.',
     },
     'en-GB': {
       story: 'A customer asked you for help. This request has the number 25. You choose the topic of the request. The request then goes to the team for that topic.',
@@ -439,7 +439,7 @@ export const sales = {
         'The topic is now a delivery. Request 25 has gone to logistics, the team that handles transport.',
         'The topic is now a return. Request 25 has gone to the after-sales team.',
       ],
-      why: 'With the wrong topic, the request goes to the wrong team. The customer may also wait longer. If you change the topic later, pass on the earlier messages too.',
+      why: 'With the wrong topic, the request goes to the wrong team. The customer may also wait longer. If you change the topic later, the request moves to the new team. The earlier messages stay in the same record.',
     },
     'de-DE': {
       story: 'Ein Kunde hat Sie um Hilfe gebeten. Diese Anfrage hat die Nummer 25. Sie wählen das Thema der Anfrage. Danach geht die Anfrage an das Team für dieses Thema.',
@@ -449,7 +449,7 @@ export const sales = {
         'Das Thema ist jetzt Lieferung. Die Anfrage 25 ging an die Logistik, also das Team für Transporte.',
         'Das Thema ist jetzt Rückgabe. Die Anfrage 25 ging an den Kundendienst.',
       ],
-      why: 'Bei falschem Thema landet die Anfrage beim falschen Team. Der Kunde wartet dann vielleicht länger. Ändern Sie das Thema später, geben Sie auch die bisherigen Nachrichten weiter.',
+      why: 'Bei falschem Thema landet die Anfrage beim falschen Team. Der Kunde wartet dann vielleicht länger. Ändern Sie das Thema später, geht die Anfrage an das neue Team. Die bisherigen Nachrichten bleiben im selben Eintrag.',
     },
   },
   'live-chat': {
