@@ -10,7 +10,7 @@ translations:
       index:
         title: Ürün alanları
         back: Alan dizinine dönün
-        portfolio: Ürünlerin durumunu inceleyin
+        portfolio: Ürün durumunu inceleyin
       sales:
         text: Bir kampanyayla başlayan müşteri ilişkisini satış görüşmesinden destek talebine kadar takip etmek.
       finance:

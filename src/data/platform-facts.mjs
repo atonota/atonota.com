@@ -10,7 +10,7 @@ export const platformFacts = {
       before: ['Aynı yazılımı kullanan iki şirket farklı erişim kuralları isteyebilir.'],
       after: ['Her şirketin ayrı bir sitesi ve veritabanı olması hedefleniyor.'],
       features: [['Ayrı veri', 'Her şirket için ayrı bir site ve veritabanı öngörülüyor.'], ['Şirkete özel yetki', 'Her şirket üyelerini ve yetkilerini kendisi yönetecek.'], ['Yetki kontrolü', 'Sistem, kişinin seçtiği şirketteki yetkisini kontrol edecek.']],
-      limits: ['Örnekte kişinin kimliğini corecore doğrulamaz. Bu işi idpass yapar.'],
+      limits: ['Verinin tam ayrılması yalnız şirkete özel kurulumda geçerlidir. Bunu gerçek sunucuda henüz denemedik.', 'Örnekte kişinin kimliğini corecore doğrulamaz. Bu işi idpass yapar.'],
       example: ['Bir yönetici iki şirkete danışmanlık verir. İlk şirkette izin taleplerini onaylar. İkinci şirkette yalnız kendi talebini görür.'],
     },
     'en-GB': {
@@ -18,7 +18,7 @@ export const platformFacts = {
       before: ['Two companies using the same software may need different access rules.'],
       after: ['Each company is meant to have its own site and database.'],
       features: [['Separate data', 'The design gives each company its own site and database.'], ['Permissions for each company', 'Each company will manage its own members and permissions.'], ['Permission check', 'The system will check what the person may do in the selected company.']],
-      limits: ['In the example, corecore does not verify who the person is. idpass does that.'],
+      limits: ['Full separation of data applies only to an installation dedicated to one company. We have not tested it on a real server yet.', 'In the example, corecore does not verify who the person is. idpass does that.'],
       example: ['A manager advises two companies. At the first she approves leave requests. At the second she sees only her own request.'],
     },
     'de-DE': {
@@ -26,7 +26,7 @@ export const platformFacts = {
       before: ['Zwei Unternehmen mit derselben Software brauchen vielleicht unterschiedliche Zugriffsregeln.'],
       after: ['Jedes Unternehmen soll eine eigene Website und Datenbank haben.'],
       features: [['Getrennte Daten', 'Für jedes Unternehmen sind eine eigene Website und Datenbank vorgesehen.'], ['Rechte je Unternehmen', 'Jedes Unternehmen soll seine Mitglieder und Rechte selbst verwalten.'], ['Prüfung der Rechte', 'Das System soll die Rechte der Person im gewählten Unternehmen prüfen.']],
-      limits: ['Im Beispiel bestätigt corecore nicht, wer die Person ist. Das übernimmt idpass.'],
+      limits: ['Die volle Trennung der Daten gilt nur für eine Installation, die einem einzigen Unternehmen gehört. Auf einem echten Server haben wir das noch nicht getestet.', 'Im Beispiel bestätigt corecore nicht, wer die Person ist. Das übernimmt idpass.'],
       example: ['Eine Beraterin arbeitet für zwei Unternehmen. Beim ersten genehmigt sie Urlaubsanträge. Beim zweiten sieht sie nur ihren eigenen Antrag.'],
     },
   },

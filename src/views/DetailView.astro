@@ -135,7 +135,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
   </div>
 </PageHead>
   {detailed && <IdpassFlow ctx={ctx} record={record} />}
-  {collection === 'portfolio' && <CompanyLab lang={locale.slice(0, 2)} path={'portfoy/' + record.id} ctx={ctx} record={record} />}
+  {collection === 'portfolio' && !detailed && <CompanyLab lang={locale.slice(0, 2)} path={'portfoy/' + record.id} ctx={ctx} record={record} />}
 
 {blocks?.before && <Sections ctx={ctx} record={blocks.before} where={where} />}
 

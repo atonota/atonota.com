@@ -10,7 +10,7 @@ for (const path of live(['tr/portfoy/whiteboards', 'tr/portfoy/web-content', 'tr
     const locale = (await page.locator('html').getAttribute('lang'))!;
     const { options, results } = pick(cases[path.split('/').pop() as keyof typeof cases], locale);
     const lab = page.locator('product-lab');
-    const group = lab.getByRole('group', { name: /^(Etkileşimli örnek|Interactive example|Interaktives Beispiel)$/ });
+    const group = lab.getByRole('group', { name: /^(Bir örnek daha|One more example|Noch ein Beispiel)$/ });
     await expect(lab.getByRole('heading')).toHaveCount(0);
     await expect(group.getByRole('button')).toHaveText(options);
     for (const [i, result] of results.entries()) {

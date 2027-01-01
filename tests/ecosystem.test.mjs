@@ -112,3 +112,21 @@ test('every planned product has one plain sentence in four languages', async () 
     }
   }
 });
+
+test('the ecosystem and the open source page know the same repositories', async () => {
+  const { REPOSITORIES } = await import('../src/data/open-source.mjs');
+  const all = REPOSITORIES.flatMap((group) => group.items.map((item) => item.repo));
+  const names = REPOS.map((r) => r.name);
+  assert.deepEqual(names.filter((name) => !all.includes(name)), []);
+  // The texts name these numbers: seven of ten, three are product websites.
+  assert.deepEqual([all.length, names.length], [10, 7]);
+});
+
+test('no built page uses an id twice', async () => {
+  const { readdirSync, readFileSync, existsSync } = await import('node:fs');
+  if (!existsSync('dist')) return;
+  for (const file of readdirSync('dist', { recursive: true }).filter((name) => name.endsWith('.html'))) {
+    const ids = [...readFileSync(`dist/${file}`, 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, `${file}: ${ids.filter((id, i) => ids.indexOf(id) !== i)}`);
+  }
+});

@@ -133,7 +133,7 @@ const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZon
     </div>
   </div>
 </section>
-<Sections ctx={ctx} record={only('example', 'boundary')} where={where} />
+<Sections ctx={ctx} record={only('boundary')} where={where} />
 
 <section class="section" data-eco aria-labelledby="eco-repos">
   <div class="wrap">
@@ -209,6 +209,20 @@ const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZon
     const branches = $$('[data-branch]', item);
     const next = $('[data-next]', item);
     const choose = () => branches.forEach((branch, i) => on(branch, options[i].checked));
+    const back = $('[data-back]', item);
+    const closeChoice = () => {
+      for (const option of options) option.checked = false;
+      place($('[data-slide]', choice));
+      choose();
+      on(choice, false);
+    };
+    back.addEventListener('click', () => {
+      const shown = steps.filter((step) => step.hasAttribute('data-on'));
+      // The last step and the decision appear together, so they also leave together.
+      closeChoice();
+      on(shown.at(-1)!, false);
+      if (shown.length === 2) next.focus();
+    });
     next.addEventListener('click', () => {
       const hidden = steps.filter((step) => !step.hasAttribute('data-on'));
       on(hidden[0], true);
@@ -218,10 +232,7 @@ const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZon
     });
     choice.addEventListener('change', choose);
     $('[data-restart]', item).addEventListener('click', () => {
-      for (const option of options) option.checked = false;
-      place($('[data-slide]', choice));
-      choose();
-      on(choice, false);
+      closeChoice();
       steps.forEach((step, i) => on(step, i === 0));
       next.focus();
     });

@@ -17,7 +17,7 @@ translations:
     body: |
       ## Eine Anwendung für mehrere Unternehmen
 
-      Zwei Unternehmen können dieselbe Anwendung nutzen und unterschiedliche Zugriffsregeln benötigen. Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll jedes seine Mitgliedschaften und Rechte eigenständig verwalten können.
+      Zwei Unternehmen können dieselbe Anwendung nutzen und unterschiedliche Zugriffsregeln benötigen. Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll jedes seine Mitgliedschaften und Rechte eigenständig verwalten können. Die volle Trennung gilt nur für eine Installation, die einem einzigen Unternehmen gehört. Auf einem echten Server haben wir sie noch nicht getestet.
 
       ## Beispielentscheidung
 
@@ -45,7 +45,7 @@ translations:
     body: |
       ## One application, separate companies
 
-      Two companies using the same application may need different access rules. The {{corecore}} architecture calls for a separate site and database for each company so that each can manage its own memberships and permissions.
+      Two companies using the same application may need different access rules. The {{corecore}} architecture calls for a separate site and database for each company so that each can manage its own memberships and permissions. Full separation applies only to an installation dedicated to one company. We have not tested it on a real server yet.
 
       ## Example decision
 
@@ -73,7 +73,7 @@ translations:
     body: |
       ## Uygulama ile şirket arasındaki fark
 
-      Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. {{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Bu yapıda her şirket kendi üyeliklerini ve işlem yetkilerini yönetebilir.
+      Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. {{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Bu yapıda her şirket kendi üyeliklerini ve işlem yetkilerini yönetebilir. Tam ayrılık yalnız şirkete özel kurulumda geçerlidir. Bunu gerçek sunucuda henüz denemedik.
 
       ## Örnek karar
 
@@ -83,7 +83,7 @@ translations:
 
       [Ürün planlarını inceleyin](/~page/product_vision)
 
-      [Ürünlerin durumunu inceleyin](/~page/product_status)
+      [Ürün durumunu inceleyin](/~page/product_status)
     texts:
       link-dev:
         title: corecore.dev

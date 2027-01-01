@@ -76,8 +76,9 @@ const ui = {
     'Gehen Sie Schritt für Schritt vor und entscheiden Sie. Personen, Firmen und Beträge sind erfunden. Die Produkte sind noch nicht verfügbar.',
   ),
   cases: x('Örnek iş', 'Example', 'Beispiel'),
+  back: x('Önceki adım', 'Previous step', 'Vorheriger Schritt'),
   next: x('Sonraki adım', 'Next step', 'Nächster Schritt'),
-  restart: x('Baştan başlat', 'Start again', 'Von vorn beginnen'),
+  restart: x('Baştan başla', 'Start again', 'Von vorn beginnen'),
   decision: x('Karar', 'Decision', 'Entscheidung'),
   result: x('Sonuç', 'Result', 'Ergebnis'),
 
@@ -109,9 +110,9 @@ const ui = {
 
   reposTitle: x('Açık kaynak depoları', 'Open source repositories', 'Open-Source-Projekte'),
   reposLead: x(
-    'Açık kaynak, kodu herkesin okuyabilmesi demektir. Depo, kodun durduğu yerdir. MIT lisansı kodu kullanmanıza ve değiştirmenize izin verir.',
-    'Open source means that anyone can read the code. A repository is where the code is kept. The MIT licence lets you use and change it.',
-    'Open Source heißt, dass alle den Code lesen können. Ein Repository ist sein Ablageort. Die MIT-Lizenz erlaubt Nutzung und Änderung.',
+    'Açık kaynak, kodu herkesin okuyabilmesi demektir. Depo, kodun durduğu yerdir. MIT lisansı kodu kullanmanıza ve değiştirmenize izin verir. Aşağıda on deponun yedisi var. Öbür üçü tanıtım sitelerinin kodudur.',
+    'Open source means that anyone can read the code. A repository is where the code is kept. The MIT licence lets you use and change it. Seven of the ten repositories are below. The other three hold the code of product websites.',
+    'Open Source heißt, dass alle den Code lesen können. Ein Repository ist sein Ablageort. Die MIT-Lizenz erlaubt Nutzung und Änderung. Unten stehen sieben der zehn Repositorys. Die anderen drei enthalten den Code von Produktwebsites.',
   ),
   licence: x('Lisans', 'Licence', 'Lizenz'),
   repoLink: x('GitHub sayfasını açın', 'Open on GitHub', 'Auf GitHub öffnen'),
@@ -362,7 +363,7 @@ const repos = [
 
 /** What is ready today. corecore and idpass take their line from product-status.json. */
 const today = [
-  x('Yedi deponun kodunu okuyabilirsiniz.', 'You can read the code in seven repositories.', 'Sie können den Code in sieben Repositorys lesen.'),
+  x('MIT lisanslı on deponun kodunu okuyabilirsiniz.', 'You can read the code in ten repositories with an MIT licence.', 'Sie können den Code in zehn Repositorys mit MIT-Lizenz lesen.'),
   x('Geliştiriciler {{idpass}} paketinin 0.1.0 sürümünü indirip deneyebilir. Bu, açık bir giriş hizmeti değildir.', 'Developers can download and try version 0.1.0 of the {{idpass}} package. It is not a public sign-in service.', 'Entwickler können Version 0.1.0 des Pakets {{idpass}} herunterladen und testen. Ein öffentlicher Anmeldedienst ist das nicht.'),
   x('Site bulunabilirlik aracı bu sitede çalışıyor.', 'The search visibility tool runs on this website.', 'Das Werkzeug für die Auffindbarkeit läuft auf dieser Website.'),
 ];

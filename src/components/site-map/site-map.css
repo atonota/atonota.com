@@ -59,7 +59,7 @@ html:not(.js) :where(.site-map) .js-only {
   inset-block-start: 0;
   inset-inline-start: 0;
   border-radius: var(--r-sm);
-  background: var(--c-inverse);
+  background: var(--c-primary-ink);
 }
 
 :where(.site-map) .seg[data-placed] .thumb {
@@ -85,7 +85,7 @@ html:not(.js) :where(.site-map) .js-only {
 
 /* Until the script has placed the sliding surface, the chosen option carries its own. */
 :where(.site-map) .seg .chip-option:has(input:checked):hover {
-  background: var(--c-inverse);
+  background: var(--c-primary-ink);
 }
 
 :where(.site-map) .seg[data-placed] .chip-option:has(input:checked) {

@@ -4,7 +4,7 @@ owner: company
 translations:
   tr-TR:
     status: published
-    title: "Ürünlerin durumu"
+    title: "Ürün durumu"
     summary: "{{corecore}} ve {{idpass}} geliştirme aşamasında. Bu altyapı için öngörülen uygulamalar henüz ürün planı niteliğinde."
     texts:
       content:

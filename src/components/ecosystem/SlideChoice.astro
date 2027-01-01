@@ -54,7 +54,7 @@ const { name, legend, options, checked } = Astro.props;
     inset-block-start: 0;
     inset-inline-start: 0;
     border-radius: var(--r-sm);
-    background: var(--c-inverse);
+    background: var(--c-primary-ink);
     opacity: 0;
     transition-property: transform, width, height;
     transition-duration: var(--dur);
@@ -79,7 +79,7 @@ const { name, legend, options, checked } = Astro.props;
   }
 
   .frame .option:has(input:checked) {
-    background: var(--c-inverse);
+    background: var(--c-primary-ink);
   }
 
   .frame[data-ready] .option:has(input:checked) {

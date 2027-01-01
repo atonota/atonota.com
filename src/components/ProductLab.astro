@@ -53,8 +53,8 @@ const sentences = editable ? [...text.results, ...warnings.map(warning => typed+
 {example && (
   <section class="section band" data-product-lab={slug} aria-labelledby="sample-title">
     <div class="wrap">
-      <h2 id="sample-title">{t('Etkileşimli örnek','Interactive example','Interaktives Beispiel')}</h2>
-      <p class="note">{t('Bu örnekteki kişiler ve rakamlar kurgudur. Seçiminiz kaydedilmez.', 'The people and figures in this example are fictional. Your choice is not saved.', 'Die Personen und Zahlen in diesem Beispiel sind erfunden. Ihre Auswahl wird nicht gespeichert.')}</p>
+      <h2 id="sample-title">{t('Bir örnek daha','One more example','Noch ein Beispiel')}</h2>
+      <p class="note">{t('Bu örnek, yukarıdaki iş akışından ayrıdır. Kişiler ve rakamlar kurgudur. Seçiminiz kaydedilmez.', 'This example is separate from the workflow above. The people and figures are fictional. Your choice is not saved.', 'Dieses Beispiel gehört nicht zum Ablauf oben. Die Personen und Zahlen sind erfunden. Ihre Auswahl wird nicht gespeichert.')}</p>
       <product-lab data-layout={example.layout} data-short={shortSubject} data-typed={typed}>
         <div class="lab-cause">
           <p class="lab-story" id="sample-story">{text.story}</p>

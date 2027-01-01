@@ -9,8 +9,6 @@ const icons:Record<string,string[]> = {
   'ekip-ve-kariyer':['compass','draft','code'],
   'yatirimci-profili':['briefcase','users'],
   'gelismeler':['doc','layers','building'],
-  'ekosistem':['key','layers','building'],
-  'kullanim-ornekleri':['briefcase','calendar','layers'],
   'hakkimizda':['building','people'],
   'vizyonumuz':['key','layers','globe'],
   'ar-ge':['key','shield','users'],
@@ -20,7 +18,6 @@ const icons:Record<string,string[]> = {
   'is-ortaklari':['layers','code','handshake'],
   'iletisim':['doc','growth','code','shield'],
   'portfoy/corecore':['briefcase','calendar'],
-  'portfoy/idp-pass':['building','building'],
   'urun-vizyonu':['handshake','euro','people','briefcase','draft','chart','code','building'],
   'sektorler':['heart','book','pin','building','users','euro','layers','globe'],
   'kurucu-rehberleri':['people','target','chart','growth','doc','mail'],
@@ -59,17 +56,17 @@ const tileWidth=count>5?31:50;
 ---
 <svg data-lab-scene={layout} class:list={['scene',{city,radial,ratio,light:!city&&!radial&&!ratio}]} viewBox={'0 0 600 '+height} aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
   <defs>
-    <pattern id="lab-grid" width="48" height="24" patternUnits="userSpaceOnUse">
+    <pattern id={`lab-grid-${layout}-${count}`} width="48" height="24" patternUnits="userSpaceOnUse">
       <path d="M0 0L48 24M48 0L0 24" opacity=".16" stroke-width=".65"/>
     </pattern>
-    <radialGradient id="lab-aura">
+    <radialGradient id={`lab-aura-${layout}-${count}`}>
       <stop stop-color="var(--c-primary)" stop-opacity=".46"/>
       <stop offset="1" stop-color="var(--c-primary)" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <g data-depth="14">
     {city ? <>
-      <path d="M-20 30H620V290H-20Z" fill="url(#lab-grid)" stroke="none"/>
+      <path d="M-20 30H620V290H-20Z" fill={`url(#lab-grid-${layout}-${count})`} stroke="none"/>
       {grid(16).map(i=><path d={`M${i*40} 90v-${24+18*Math.sin(i)}l20 -10 20 10v${24+18*Math.sin(i)}l-20 10z m20 10v-${24+18*Math.sin(i)}l20 -10m-20 10-20 -10`} opacity=".22"/>)}
     </> : radial||ratio ? <>
       {grid(8).map(i=><ellipse cx="300" cy={cy} rx={116+i*25} ry={45+i*9} opacity={.35-i*.028} stroke-dasharray={i%2?'3 7':undefined}/>)}
@@ -95,7 +92,7 @@ const tileWidth=count>5?31:50;
     {points.map(({x,y,name},i)=>
       <g transform={`translate(${x} ${y})`}>
         <g data-station={i} class:list={['station',{selected:i===0}]}>
-          <circle class="aura" r="76" stroke="none" fill="url(#lab-aura)"/>
+          <circle class="aura" r="76" stroke="none" fill={`url(#lab-aura-${layout}-${count})`}/>
           {city&&<g transform={'scale('+(tileWidth/50)+')'}>
             <path d="M-50 37L0 12L50 37V47L0 72L-50 47Z M-50 37L0 62L50 37M0 62V72" class="plate"/>
             <g class="tower">

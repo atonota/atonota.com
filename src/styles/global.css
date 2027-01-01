@@ -2154,9 +2154,9 @@ a[translate="no"] {
 }
 
 .chip-option:has(input:checked) {
-  --c-focus: var(--c-inverse-focus);
-  background: var(--c-inverse);
-  color: var(--c-on-inverse);
+  --c-focus: currentColor;
+  background: var(--c-primary-ink);
+  color: var(--c-bg);
 }
 
 .chip-option:hover {
@@ -2164,7 +2164,7 @@ a[translate="no"] {
 }
 
 .chip-option:has(input:checked):hover {
-  background: var(--c-inverse-2);
+  background: var(--c-lab-selected-press);
 }
 
 :is(.section, .wrap):has(.chips input[value="press"]:checked) [data-filterable] [data-kind]:not([data-kind="press"]),

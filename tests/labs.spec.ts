@@ -34,7 +34,7 @@ async function brokenWords(page: Page, selector: string) {
 }
 
 /** The section heading names the options. */
-const TITLE = /^(Etkileşimli örnek|Interactive example|Interaktives Beispiel)$/;
+const TITLE = /^(Bir örnek daha|One more example|Noch ein Beispiel)$/;
 
 for (const locale of LOCALE_CODES) {
   const path = pathOf('products', 'product-billing', locale);

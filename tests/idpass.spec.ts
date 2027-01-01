@@ -6,7 +6,7 @@ const PAGES = { 'de/portfolio': 'de', 'en-gb/portfolio': 'en-GB', 'en-us/portfol
 const SECTIONS = ['people', 'sign-in', 'recovery', 'second-step', 'devices', 'organisation', 'roles', 'deletion', 'records', 'backup', 'developers', 'licence', 'status', 'limits'];
 const TR = 'tr/portfoy/idpass';
 const flow = (page: Page) => page.locator('[data-idpass-flow]');
-const next = (page: Page) => flow(page).getByRole('button', { name: 'Devam', exact: true });
+const next = (page: Page) => flow(page).getByRole('button', { name: 'Sonraki adım', exact: true });
 
 for (const folder of Object.keys(PAGES)) {
   test(`${folder}/idp-pass leads to the new address and stays out of the index`, async ({ request }) => {
@@ -54,7 +54,7 @@ test('the visitor walks through the example, decides and sees what follows', asy
   const stops = flow(page).locator('[data-stop]');
   await expect(stops.nth(0)).toBeVisible();
   await expect(stops.nth(1)).toBeHidden();
-  await expect(flow(page).getByRole('button', { name: 'Geri', exact: true })).toBeHidden();
+  await expect(flow(page).getByRole('button', { name: 'Önceki adım', exact: true })).toBeHidden();
   await next(page).click();
   await expect(stops.nth(0)).toBeHidden();
   await expect(stops.nth(1)).toBeVisible();
@@ -76,7 +76,7 @@ test('the visitor walks through the example, decides and sees what follows', asy
   await expect(outcomes.nth(0)).toBeVisible();
   await expect(outcomes.nth(0)).toContainText('11');
   await expect(outcomes.nth(1)).toBeHidden();
-  await flow(page).getByRole('button', { name: 'Başa dön', exact: true }).click();
+  await flow(page).getByRole('button', { name: 'Baştan başla', exact: true }).click();
   await expect(stops.nth(0)).toBeVisible();
   for (const radio of await radios.all()) await expect(radio).not.toBeChecked();
 });
@@ -96,7 +96,7 @@ test('the example works with the keyboard and never loses the focus', async ({ p
   await page.keyboard.press('ArrowDown');
   await expect(flow(page).getByRole('radio').nth(1)).toBeFocused();
   await expect(flow(page).locator('[data-outcome="1"]')).toBeVisible();
-  await flow(page).getByRole('button', { name: 'Başa dön', exact: true }).focus();
+  await flow(page).getByRole('button', { name: 'Baştan başla', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(flow(page).locator('[data-stop="0"] h3')).toBeFocused();
 });

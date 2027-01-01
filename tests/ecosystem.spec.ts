@@ -180,7 +180,19 @@ for (const width of [320, 1366]) {
       await expect(root.locator('[data-case]:visible')).toHaveCount(1);
       await expect(item.locator('[data-step]:visible')).toHaveCount(1);
       const next = item.locator('[data-next]');
+      const back = item.locator('[data-back]');
+      await expect(back).toBeHidden();
+      await next.click();
+      await expect(item.locator('[data-step]:visible')).toHaveCount(2);
+      await back.click();
+      await expect(item.locator('[data-step]:visible')).toHaveCount(1);
+      await expect(back).toBeHidden();
+      await expect(next).toBeFocused();
       while (await next.isVisible()) await next.click();
+      // One step back from the decision, then on again.
+      await back.click();
+      await expect(item.locator('[data-choice]')).toBeHidden();
+      await next.click();
       const options = item.locator('[data-choice] label');
       await expect(options.first()).toBeVisible();
       await expect(item.locator('[data-result]:visible')).toHaveCount(0);
