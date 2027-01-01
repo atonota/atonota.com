@@ -1,0 +1,17 @@
+---
+// Links to product plans. In a chain the order matters: each product hands its work to the next one.
+interface Props { ctx: any; products: string[]; ordered?: boolean }
+const { ctx, products, ordered = false } = Astro.props;
+const Tag = ordered ? 'ol' : 'ul';
+const name = (slug: string) => ctx.tr(ctx.records.products.find((p: any) => p.id === `product-${slug}`)).title;
+---
+<Tag class:list={['case-chain', { ordered }]} role="list" data-chain={ordered ? '' : undefined}>
+  {products.map((slug, i) => <li>{ordered && <span class="case-number">{i + 1}</span>}<a href={ctx.record('products', `product-${slug}`)}>{name(slug)}</a></li>)}
+</Tag>
+<style is:global>
+  /* The finder copies these items, so their style is shared. */
+  :is(.case-chain, .finder .chain) { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); padding: 0; list-style: none; }
+  :is(.case-chain, .finder .chain) li { display: flex; align-items: baseline; gap: var(--sp-2); min-inline-size: 0; }
+  :is(.case-chain, .finder .chain) a { display: inline-block; max-inline-size: 100%; min-inline-size: 0; min-block-size: var(--hit); padding-block: var(--sp-3); line-height: var(--lh-chip); color: var(--c-primary-ink); }
+  .case-number { flex: none; color: var(--c-ink-2); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+</style>

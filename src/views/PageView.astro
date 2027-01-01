@@ -13,6 +13,7 @@ import FocusConnections from '../components/FocusConnections.astro';
 import FocusReference from '../components/FocusReference.astro';
 import CompanyLab from '../components/CompanyLab.astro';
 import GuideLab from '../components/GuideLab.astro';
+import CasePage from '../components/cases/CasePage.astro';
 // A registry page: page head (the home page brings its own hero), the draft notice for legal
 // texts, the optional body, the sections and, on the sitemap page, the generated page list.
 import PageHead from '../components/PageHead.astro';
@@ -62,10 +63,11 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 )}
 {!hero && <Institution ctx={ctx} id={record.id} />}
 {record.id === 'investment_focus' && <FocusMap ctx={ctx} directory />}
-{!hero && !record.legal && record.id !== 'trust' && (guide
+{!hero && !record.legal && !['trust', 'cases'].includes(record.id) && (guide
   ? <GuideLab lang={lang} path={path} ctx={ctx} />
   : <CompanyLab lang={lang} path={path} ctx={ctx} record={record} />)}
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
+{record.id === 'cases' && <CasePage ctx={ctx} texts={tr.texts} />}
 {record.id === 'sectors' && <SectorPlans ctx={ctx} copy={tr.texts.content} />}
 {record.id === 'founders' && <FounderDraft locale={ctx.locale} guides={ctx.page('founder_library')} copy={tr.texts.content} title={tr.title} />}
 {record.id === 'product_status' && <ProductStatus ctx={ctx} copy={tr.texts.content} />}

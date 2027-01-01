@@ -1,0 +1,84 @@
+---
+// One framed control with equal cells. The choice is a radio button, and the selected surface slides under it.
+// The position comes from the checked option in CSS alone, so it also follows a change of the column count.
+interface Props { legend: string; name: string; options: { id: string; label: string; data?: Record<string, string> }[]; value?: string; columns?: number; legendHidden?: boolean }
+const { legend, name, options, value, columns = 2, legendHidden = false } = Astro.props;
+---
+<fieldset class="field-group">
+  <legend class:list={[{ 'sr-only': legendHidden }]}>{legend}</legend>
+  <div class="seg" data-count={options.length} style={`--n:${options.length};--wide:${columns}`}>
+    <span class="seg-mark" aria-hidden="true"></span>
+    {options.map(({ id, label, data }) => (
+      <label class="seg-option">
+        <input type="radio" name={name} value={id} checked={id === value} autocomplete="off" {...data} />
+        <span>{label}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>
+<style>
+  .field-group { container: segmented / inline-size; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  legend:not(.sr-only) { inline-size: 100%; }
+  legend { padding: 0; margin-block-end: var(--sp-3); font-weight: var(--fw-medium); }
+  .seg {
+    --cols: 1;
+    --i: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    overflow: hidden;
+    border: var(--line-w) solid var(--c-field-border);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+  @container segmented (min-width: 26rem) { .seg { --cols: var(--wide); } }
+  .seg-mark {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: calc(100% / var(--cols));
+    block-size: calc(100% / round(up, var(--n) / var(--cols), 1));
+    background: var(--c-primary-ink);
+    transform: translate(calc(mod(var(--i), var(--cols)) * 100%), calc(round(down, var(--i) / var(--cols), 1) * 100%));
+    transition: transform var(--dur) var(--ease);
+  }
+  .seg:not(:has(input:checked)) .seg-mark { visibility: hidden; }
+  .seg:has(.seg-option:nth-of-type(2) input:checked) { --i: 1; }
+  .seg:has(.seg-option:nth-of-type(3) input:checked) { --i: 2; }
+  .seg:has(.seg-option:nth-of-type(4) input:checked) { --i: 3; }
+  .seg:has(.seg-option:nth-of-type(5) input:checked) { --i: 4; }
+  .seg:has(.seg-option:nth-of-type(6) input:checked) { --i: 5; }
+  .seg:has(.seg-option:nth-of-type(7) input:checked) { --i: 6; }
+  .seg:has(.seg-option:nth-of-type(8) input:checked) { --i: 7; }
+  .seg-option {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1em minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-2);
+    min-block-size: var(--hit);
+    padding: var(--sp-2) var(--sp-3);
+    line-height: var(--lh-chip);
+    cursor: pointer;
+    transition: color var(--dur) var(--ease);
+  }
+  /* The tick is a second sign of the choice, next to the colour. */
+  .seg-option::before { content: "✓" / ""; visibility: hidden; }
+  .seg-option:has(input:checked) { --c-focus: currentColor; color: var(--c-bg); }
+  .seg-option:has(input:checked)::before { visibility: visible; }
+  .seg-option:not(:has(input:checked)):hover { text-decoration: underline; text-decoration-thickness: var(--underline); text-underline-offset: var(--underline-offset); }
+  input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  :global(html[data-kbd]) .seg-option:has(input:focus),
+  :global(html:not(.js)) .seg-option:has(input:focus-visible) { box-shadow: inset 0 calc(-1 * var(--focus-bar)) 0 0 var(--c-focus); }
+  /* The straight bar never bends around a corner. */
+  :global(html[data-kbd]) .seg:focus-within { border-end-start-radius: 0; border-end-end-radius: 0; }
+  @supports not (width: calc(1px * mod(3, 2))) {
+    .seg-mark { display: none; }
+    .seg-option:has(input:checked) { background: var(--c-primary-ink); }
+  }
+  @media (prefers-reduced-motion: reduce) { .seg-mark, .seg-option { transition: none; } }
+  @media (forced-colors: active) {
+    :global(html[data-kbd]) .seg-option:has(input:focus) { outline: var(--focus-outline) solid CanvasText; outline-offset: calc(-1 * var(--focus-outline)); }
+  }
+</style>

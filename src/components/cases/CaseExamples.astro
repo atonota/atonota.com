@@ -1,0 +1,109 @@
+---
+// Every example is written out in the page. With a script, an example with a decision waits for the visitor's choice.
+import { pick, translator } from '../../i18n/pick.mjs';
+import { examples, sectors } from '../../data/cases.mjs';
+import Segmented from './Segmented.astro';
+import CaseSteps from './CaseSteps.astro';
+interface Props { ctx: any; copy: Record<string, string> }
+const { ctx, copy } = Astro.props;
+const t = translator(ctx.locale);
+const text = (value: any): string => pick(value, ctx.locale);
+const sectorPage = t('Sektör sayfası', 'Industry page', 'Zur Branche');
+---
+<section class="section band" id="examples" aria-labelledby="examples-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="examples-title">{copy.title}</h2>
+      <p class="section-lead">{copy.text}</p>
+    </div>
+    <div class="list">
+      {examples.map((example, i) => {
+        const { decision } = example;
+        const sector = text(sectors.find((s) => s.id === example.sector)!.label);
+        const split = decision?.after ?? example.steps.length;
+        return (
+          <details id={`case-${example.id}`} class="case" open={i === 0} data-case>
+            <summary>
+              <h3>{text(example.title)}</h3>
+              <span class="tags">{sector}{decision && <strong>{t('Karar sizde', 'You decide', 'Sie entscheiden')}</strong>}</span>
+            </summary>
+            <p class="trigger">{text(example.event)}</p>
+            <CaseSteps ctx={ctx} steps={example.steps.slice(0, split)} />
+            {decision && (
+              <div class="decision">
+                <h4>{t('Karar', 'Decision', 'Entscheidung')}</h4>
+                <p class="prompt">{text(decision.prompt)}</p>
+                <div class="picker">
+                  <Segmented legend={text(decision.prompt)} name={`decision-${example.id}`} options={decision.options.map((o) => ({ id: o.id, label: text(o.label) }))} columns={decision.options.length} />
+                  <p class="wait">{t('Seçiminizden sonra işin devamı açılır.', 'The rest of the work appears after your choice.', 'Nach Ihrer Wahl geht es weiter.')}</p>
+                </div>
+                <div class="outcomes" aria-live="polite">
+                  {decision.options.map((option) => <p data-outcome={option.id}><strong>{text(option.label)}.</strong> {text(option.outcome)}</p>)}
+                </div>
+              </div>
+            )}
+            <div class:list={['rest', { later: decision }]}>
+              {decision && <CaseSteps ctx={ctx} steps={example.steps.slice(split)} start={split + 1} />}
+              <dl class="end">
+                <div><dt>{t('Sonuç', 'Result', 'Ergebnis')}</dt><dd>{text(example.result)}</dd></div>
+                <div><dt>{t('Ölçü', 'Measure', 'Messgröße')}</dt><dd><strong>{text(example.measure)}.</strong> {text(example.method)}</dd></div>
+              </dl>
+              <a class="more" href={ctx.page(`industry_${example.sector}`)}>{sectorPage}: {sector}</a>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-case]')) {
+    const show = () => {
+      const choice = box.querySelector<HTMLInputElement>('.decision input:checked');
+      if (!choice) return;
+      box.querySelectorAll<HTMLElement>('[data-outcome]').forEach((text) => { text.toggleAttribute('data-shown', text.dataset.outcome === choice.value); });
+      box.setAttribute('data-decided', '');
+    };
+    box.addEventListener('change', show);
+    show();
+  }
+  // A link to an example opens it, also when the address already holds its name.
+  const reveal = (hash: string) => {
+    const box = /^#case-[a-z]+$/.test(hash) && document.querySelector<HTMLDetailsElement>(hash);
+    if (box) box.open = true;
+  };
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#case-"]');
+    if (link) reveal(link.hash);
+  });
+  addEventListener('hashchange', () => reveal(location.hash));
+  reveal(location.hash);
+</script>
+<style>
+  .case { border-block-start: var(--line-w) solid var(--c-line-strong); overflow-wrap: break-word; }
+  summary { display: grid; gap: var(--sp-1) var(--sp-5); grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: var(--sp-4); min-block-size: var(--hit); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+" / ""; grid-column: 2; grid-row: 1; font-size: var(--fs-h3); line-height: 1; }
+  .case[open] > summary::after { content: "−" / ""; }
+  summary:hover h3 { text-decoration: underline; text-decoration-thickness: var(--underline); text-underline-offset: var(--underline-offset); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); color: var(--c-ink-2); }
+  .tags strong, dd strong { font-weight: var(--fw-medium); }
+  .tags strong { color: var(--c-primary-ink); }
+  .trigger { max-inline-size: var(--measure); margin-block-end: var(--sp-5); font-size: var(--fs-lead); font-weight: var(--fw-light); line-height: 1.45; }
+  .decision { display: grid; gap: var(--sp-4); margin-block: var(--sp-5); padding: var(--sp-5); border-radius: var(--r-md); background: var(--c-surface); }
+  .outcomes { display: grid; gap: var(--sp-3); max-inline-size: var(--measure); }
+  .wait { margin-block-start: var(--sp-3); color: var(--c-ink-2); }
+  .rest { display: grid; gap: var(--sp-5); padding-block-end: var(--sp-6); }
+  .rest .more { justify-self: start; }
+  .end { display: grid; gap: var(--sp-5) var(--sp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin: var(--sp-5) 0 0; }
+  dt { color: var(--c-ink-2); font-size: var(--fs-small); }
+  dd { margin: 0; max-inline-size: 52ch; }
+  :global(html:not(.js)) .picker, :global(html.js) .prompt { display: none; }
+  :global(html.js) .case:not([data-decided]) .later,
+  :global(html.js) [data-outcome]:not([data-shown]),
+  .case[data-decided] .wait { display: none; }
+  @media (min-width: 60rem) {
+    summary { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 1em; }
+    summary::after { grid-column: 3; }
+  }
+</style>

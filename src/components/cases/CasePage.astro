@@ -1,0 +1,88 @@
+---
+// Body of the use case page: our view, the chooser, eight goals, the worked examples and the three stages.
+import { pick, translator } from '../../i18n/pick.mjs';
+import { examples, stages } from '../../data/cases.mjs';
+import Icon from '../Icon.astro';
+import CaseFinder from './CaseFinder.astro';
+import CaseGoals from './CaseGoals.astro';
+import CaseExamples from './CaseExamples.astro';
+interface Props { ctx: any; texts: Record<string, Record<string, string>> }
+const { ctx, texts } = Astro.props;
+const t = translator(ctx.locale);
+const text = (value: any): string => pick(value, ctx.locale);
+const title = (id: string) => ctx.tr(ctx.records.pages.find((page: any) => page.id === id)).title;
+---
+<section class="section section-tight" aria-labelledby="view-title">
+  <div class="wrap view">
+    <div class="opening">
+      <h2 id="view-title">{texts.view.title}</h2>
+      <p class="section-lead">{texts.view.lead}</p>
+    </div>
+    <dl class="losses">
+      {['time', 'money', 'knowledge'].map((id) => <div><dt>{texts[id].title}</dt><dd>{texts[id].text}</dd></div>)}
+    </dl>
+    <div class="future">
+      <h3>{texts.future.title}</h3>
+      <div>
+        <p class="statement-lead">{texts.future.lead}</p>
+        <p>{texts.future.text}</p>
+        <p><strong>{texts.note.text}</strong></p>
+        <div class="actions">
+          <a class="btn btn-primary to-finder" href="#finder">{t('Hedefinizi seçin', 'Choose your goal', 'Ziel wählen')}<Icon name="arrow-down" /></a>
+          <a class="btn btn-secondary" href="#examples">{t('Örnekleri okuyun', 'Read the examples', 'Beispiele lesen')}<Icon name="arrow-down" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<CaseFinder ctx={ctx} copy={texts.finder} />
+<CaseGoals ctx={ctx} copy={texts.goals} />
+<CaseExamples ctx={ctx} copy={texts.examples} />
+<section class="section" aria-labelledby="stages-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="stages-title">{texts.stages.title}</h2>
+      <p class="section-lead">{texts.stages.text}</p>
+    </div>
+    <ol class="stages" role="list">
+      {stages.map((stage, i) => (
+        <li>
+          <span class="number" aria-hidden="true">{i + 1}</span>
+          <h3>{text(stage.title)}</h3>
+          <p>{text(stage.text)}</p>
+          <p class="ready">{text(stage.ready)}</p>
+          <a class="more" href={`#case-${stage.example}`}>{t('Örnek', 'Example', 'Beispiel')}: {text(examples.find((e) => e.id === stage.example)!.title)}</a>
+        </li>
+      ))}
+    </ol>
+    <p class="section-lead">{texts.links.text}</p>
+    <div class="links">
+      {['ecosystem', 'pilot', 'product_status'].map((id) => <a class="more" href={ctx.page(id)}>{title(id)}<Icon name="arrow" /></a>)}
+    </div>
+  </div>
+</section>
+<style>
+  .view { display: grid; gap: var(--sp-7); overflow-wrap: break-word; }
+  .opening { display: grid; gap: var(--sp-4); }
+  .opening h2 { max-inline-size: 20ch; }
+  .losses { display: grid; gap: var(--sp-5) var(--sp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin: 0; }
+  .losses > div { padding-block-start: var(--sp-4); border-block-start: var(--line-w) solid var(--c-line-strong); }
+  dt { font-size: var(--fs-h3); font-weight: var(--fw-medium); }
+  dd { margin: var(--sp-2) 0 0; color: var(--c-ink-2); }
+  .future, .future > div { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+  .future p:not(.statement-lead) { max-inline-size: var(--measure); }
+  .future strong { font-weight: var(--fw-medium); }
+  :global(html:not(.js)) .to-finder { display: none; }
+  .stages { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); margin-block-end: var(--sp-7); list-style: none; }
+  .stages li { display: grid; gap: var(--sp-3); align-content: start; padding-block-start: var(--sp-4); border-block-start: var(--line-w) solid var(--c-line-strong); overflow-wrap: break-word; }
+  .number { color: var(--c-primary-ink); font-size: var(--fs-h3); font-weight: var(--fw-strong); }
+  .ready { color: var(--c-ink-2); }
+  .links { display: flex; flex-wrap: wrap; gap: 0 var(--sp-6); margin-block-start: var(--sp-3); }
+  /* A long German name breaks at a syllable before it pushes the page sideways. */
+  .links a { display: inline-grid; grid-template-columns: minmax(0, max-content) auto; max-inline-size: 100%; hyphens: auto; overflow-wrap: break-word; }
+  @media (min-width: 60rem) {
+    .opening { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-7); align-items: end; }
+    .future { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--sp-7); }
+    .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

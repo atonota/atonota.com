@@ -18,7 +18,7 @@
     "test:pseudo": "PSEUDO=1 OUT_DIR=dist-pseudo playwright test tests/pseudo.spec.ts",
     "audit:tr": "node scripts/extract-text.mjs",
     "demo:report": "node scripts/demo-report.mjs",
-    "test:scripts": "node --test tests/scripts.test.mjs tests/workflow.test.mjs tests/images.test.mjs tests/seo.test.mjs tests/sitemap.test.mjs tests/deny.test.mjs tests/demo.test.mjs tests/prune.test.mjs tests/minify-inline.test.mjs tests/product-status.test.mjs tests/home.test.mjs tests/company-pages.test.mjs tests/vision-data.test.mjs tests/product-vision.test.mjs tests/product-pages.test.mjs tests/group.test.mjs tests/product-interpretations.test.mjs tests/american.test.mjs tests/product-flows.test.mjs",
+    "test:scripts": "node --test tests/scripts.test.mjs tests/workflow.test.mjs tests/images.test.mjs tests/seo.test.mjs tests/sitemap.test.mjs tests/deny.test.mjs tests/demo.test.mjs tests/prune.test.mjs tests/minify-inline.test.mjs tests/product-status.test.mjs tests/home.test.mjs tests/company-pages.test.mjs tests/vision-data.test.mjs tests/product-vision.test.mjs tests/product-pages.test.mjs tests/group.test.mjs tests/product-interpretations.test.mjs tests/american.test.mjs tests/product-flows.test.mjs tests/cases.test.mjs",
     "images:credits": "node scripts/image-credits.mjs",
     "brand:images": "node scripts/brand-images.mjs",
     "check:content": "node scripts/check-content.mjs",
