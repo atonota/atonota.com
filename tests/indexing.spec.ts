@@ -22,7 +22,7 @@ test('production addresses: the custom domain at its root', () => {
   const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(locs.length).toBe(ROUTES.filter((r) => r.indexable).length);
-  for (const loc of locs) expect(loc).toMatch(/^https:\/\/atonota\.com\/(de|en-gb|tr)(\/|$)/);
+  for (const loc of locs) expect(loc).toMatch(/^https:\/\/atonota\.com\/(de|en-gb|en-us|tr)(\/|$)/);
   const home = readFileSync(join(DIST, 'de.html'), 'utf8');
   expect(home).toContain('<link rel="canonical" href="https://atonota.com/de">');
   expect(home).toContain('hreflang="x-default" href="https://atonota.com/de"');

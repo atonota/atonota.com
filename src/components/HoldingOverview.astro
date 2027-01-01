@@ -1,5 +1,6 @@
 ---
-import groups from '../data/product-vision.json';
+import { pick } from '../i18n/pick.mjs';
+import { groups } from '../lib/products.mjs';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -8,11 +9,11 @@ interface Props {
 }
 const { ctx, head } = Astro.props;
 const locale = ctx.locale as keyof (typeof groups)[number]['title'];
-const copy = {
+const copy = pick({
   'tr-TR': { hint: 'Örnekleri görmek için bir sayı seçin.', areas: 'çalışma alanı', example: (a: string, b: string) => `Örneğin “${a}” ve “${b}”.` },
   'en-GB': { hint: 'Choose a number to see examples.', areas: 'areas of work', example: (a: string, b: string) => `For example, “${a}” and “${b}”.` },
   'de-DE': { hint: 'Wählen Sie eine Zahl für Beispiele.', areas: 'Arbeitsbereiche', example: (a: string, b: string) => `Zum Beispiel „${a}“ und „${b}“.` },
-}[locale];
+}, locale);
 const total = groups.reduce((sum, group) => sum + group.items.length, 0);
 const links = ['group', 'ecosystem', 'sectors', 'capital'].filter(id => ctx.page(id));
 // One branch per category. Each dot stands for one entry in the product vision.

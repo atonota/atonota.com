@@ -1,8 +1,9 @@
 ---
+import { spelling } from '../i18n/pick.mjs';
 const { ctx, record } = Astro.props
 const lang = ctx.locale === 'tr-TR' ? 0 : ctx.locale === 'de-DE' ? 1 : 2
 const { slug, title } = ctx.tr(record)
-const local = (tr: string, de: string, en: string) => [tr, de, en][lang]
+const local = (tr: string, de: string, en: string) => spelling(ctx.locale)([tr, de, en][lang])
 type Scenario = [question: string, reason: string]
 const cases: Record<string, [Scenario, Scenario, Scenario]> = {
   "crm": [["Aynı şirketin iki şubesi ayrı müşteri mi?","Faturayı merkez ödüyorsa şubeleri aynı hesapta ayrı teslimat adresleri olarak izleyin."], ["Sind zwei Filialen eigene Kunden?","Zahlt die Zentrale, führen Sie die Filialen als Lieferadressen im selben Konto."], ["Are two branches separate customers?","If head office pays, keep both as delivery addresses on one account."]],
@@ -89,7 +90,7 @@ const paths: Record<string, [string, string]> = {
   technology: [local('İncelenen ortamı ve gözlem saatini teknik ekibin kaydına ekleyin.', 'Ergänzen Sie Umgebung und Uhrzeit im technischen Protokoll.', 'Add the environment and observation time to the technical log.'), local('Canlı ortamı değiştirmeden önce gözlemi ayrı bir ortamda tekrarlayın.', 'Wiederholen Sie die Beobachtung vor Änderungen am Produktivsystem in einer Testumgebung.', 'Repeat the observation in a test environment before changing production.')],
   industries: [local('Teyit eden birimi ve geçerli tarihi ilgili dosyaya ekleyin.', 'Ergänzen Sie die bestätigende Stelle und das gültige Datum in der Akte.', 'Add the confirming department and effective date to the file.'), local('Sahadaki sorumludan güncel listeyi isteyin. Açık noktaları teslim notunda belirtin.', 'Fordern Sie die aktuelle Liste vor Ort an und notieren Sie offene Punkte für die Übergabe.', 'Request the latest list from the site lead and flag open issues in the handover.')]
 }
-const [question, reason] = cases[slug][lang]
+const [question, reason] = spelling(ctx.locale)(cases[slug][lang])
 const options = paths[record.topic.group]
 const choices = [local('Bilgiyi doğruladım', 'Angaben bestätigt', 'I verified the details'), local('Bilgi eksik', 'Angaben fehlen', 'Details are missing')]
 ---

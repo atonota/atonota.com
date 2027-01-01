@@ -305,5 +305,6 @@
   },
   "toc": {
     "title": "Auf dieser Seite"
-  }
+  },
+  "table": { "scrollHint": "Die Tabelle ist breiter als der Bildschirm. Schieben Sie sie zur Seite, um den Rest zu sehen." }
 }

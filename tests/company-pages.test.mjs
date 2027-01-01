@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { withAmerican } from '../src/i18n/american.mjs';
 import { parse } from 'yaml';
 import { LOCALE_CODES } from '../src/lib/registry.mjs';
 
-const page = id => parse(readFileSync(new URL(`../src/content/pages/${id}.yaml`, import.meta.url), 'utf8'));
+const page = id => withAmerican(parse(readFileSync(new URL(`../src/content/pages/${id}.yaml`, import.meta.url), 'utf8')));
 
 for (const locale of LOCALE_CODES) {
   test(`Product vision is distinct from current availability in ${locale}`, () => {
@@ -12,7 +13,7 @@ for (const locale of LOCALE_CODES) {
     assert.match(vision.summary, /\b73\b/);
     assert.ok(vision.texts.index.portfolio);
     assert.ok(page('product_status').translations[locale].texts.content.definition);
-    const details = parse(readFileSync(new URL('../src/content/portfolio/corecore.yaml', import.meta.url), 'utf8'));
+    const details = withAmerican(parse(readFileSync(new URL('../src/content/portfolio/corecore.yaml', import.meta.url), 'utf8')));
     assert.match(details.translations[locale].body, /\]\(\/~page\/product_vision\)/);
   });
 
@@ -22,7 +23,7 @@ for (const locale of LOCALE_CODES) {
     assert.equal(portfolio.sections[0].id, 'disclosure');
     assert.doesNotMatch(JSON.stringify({texts,summary}), /corecore|idpass|73/);
     assert.match(texts.disclosure.md, /\/~page\/approach/);
-    const details = parse(readFileSync(new URL('../src/content/portfolio/corecore.yaml', import.meta.url), 'utf8'));
+    const details = withAmerican(parse(readFileSync(new URL('../src/content/portfolio/corecore.yaml', import.meta.url), 'utf8')));
     const {body} = details.translations[locale];
     for (const target of ['/~portfolio/idp-pass', '/~page/product_status', '/~page/product_vision']) assert.ok(body.includes(target));
   });

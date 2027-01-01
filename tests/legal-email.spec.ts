@@ -5,9 +5,9 @@ import { company } from '../src/site.config.mjs';
 const mail = company.contact_channels.email;
 const NONE_YET = /E-Mail-Adresse und eine Telefonnummer haben wir noch nicht|published an e-?mail address|E-posta adresimizi ve telefon/;
 const PAGES = {
-  'legal notice': ['de/impressum', 'en-gb/legal-notice', 'tr/kunye'],
-  privacy: ['de/rechtliches/datenschutz', 'en-gb/legal/privacy', 'tr/yasal/gizlilik'],
-  cookies: ['de/rechtliches/cookies', 'en-gb/legal/cookies', 'tr/yasal/cerezler'],
+  'legal notice': ['de/impressum', 'en-gb/legal-notice', 'en-us/legal-notice', 'tr/kunye'],
+  privacy: ['de/rechtliches/datenschutz', 'en-gb/legal/privacy', 'en-us/legal/privacy', 'tr/yasal/gizlilik'],
+  cookies: ['de/rechtliches/cookies', 'en-gb/legal/cookies', 'en-us/legal/cookies', 'tr/yasal/cerezler'],
 };
 
 for (const [name, paths] of Object.entries(PAGES)) {

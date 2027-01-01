@@ -5,6 +5,7 @@ import { products } from '../src/lib/products.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { withAmerican } from '../src/i18n/american.mjs';
 import { fillTokens } from '../src/loaders/yaml-records.mjs';
 import { COLLECTIONS, allRoutes, validate } from '../src/lib/site-data.mjs';
 import { PAGE_REGISTRY, LOCALE_CODES } from '../src/lib/registry.mjs';
@@ -25,7 +26,9 @@ for (const name of COLLECTIONS) {
   records[name] = [];
   for (const f of files) {
     try {
-      const raw = fillTokens(parse(readFileSync(join(dir, f), 'utf8')), `${name}/${f}`);
+      const source = parse(readFileSync(join(dir, f), 'utf8'));
+      if (source?.translations) source.translations = withAmerican(source.translations);
+      const raw = fillTokens(source, `${name}/${f}`);
       if (`${raw.id}.yaml` !== f) problems.push(`${name}/${f}: id "${raw.id}" must match the file name`);
       for (const tr of Object.values(raw.translations ?? {})) tr.body_html = tr.body ?? '';
       records[name].push(raw);

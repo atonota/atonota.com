@@ -1,41 +1,24 @@
 ---
+import { pick, translator } from '../i18n/pick.mjs';
+import WorkedExample from './WorkedExample.astro';
 import data from '../data/journal.json';
 import {registryLabel} from '../lib/registry.mjs';
 interface Props {id:string;ctx:any}
 const {ctx,id}=Astro.props;
-const t=(tr:string,en:string,de:string)=>ctx.locale==='tr-TR'?tr:ctx.locale==='de-DE'?de:en;
+const t=translator(ctx.locale);
 const label=(key:string)=>registryLabel(key,ctx.locale);
 const entries=Object.entries(data);
 const essay=data[id as keyof typeof data];
-const words=essay?.copy[ctx.locale as keyof typeof essay.copy];
-const unit=id==='essay_capacity'?'kWh':t('TL','GBP','EUR');
-const fmt=(n:number)=>n.toLocaleString(ctx.locale,{maximumFractionDigits:2});
+const sections:string[][]=essay?pick(essay.copy,ctx.locale):[];
 const routes:Record<string,number[]>={home:[0,1,2,3,4],journal:[0,1,2,3,4],capital:[4,1],approach:[0,3],vision:[3,4],about:[0,1],developments:[1,3,4],portfolio:[4,2],sectors:[1,2],investment_focus:[0,3,4],research:[0,3],partners:[2,4],work:[1,3],trust:[2],founder_library:[4],group:[1,4],stewardship:[2,3]};
 const list=essay?[(entries.findIndex(([key])=>key===id)+1)%entries.length]:routes[id]??entries.flatMap(([key,item],i)=>item.fields.some(field=>'focus_'+field===id)?[i]:[]);
-const n=entries.findIndex(([key])=>key===id);
-const total=[120,24000,30000,18000,60000][n],volume=[1200,600,300,120,60][n];
-const quantity=id==='essay_capacity'?t('Toplam enerji','Total energy','Gesamtenergie'):t('Toplam gider','Total cost','Gesamtkosten');
 ---
 {essay && <article class="section wrap paper">
-  {[0,3,6].map((k,i)=><section class="spread">
-    <h2><span aria-hidden="true">0{i+1}</span>{words[k]}</h2>
-    <div><p>{words[k+1]}</p>{i<2&&<p>{words[k+2]}</p>}</div>
+  {sections.map(([heading,...paragraphs],i)=><section class="spread">
+    <h2><span aria-hidden="true">0{i+1}</span>{heading}</h2>
+    <div>{paragraphs.map(text=><p>{text}</p>)}</div>
   </section>)}
-  <section class="model">
-    <h2>{t('Örnek hesap','Worked example','Rechenbeispiel')}</h2>
-    <p>{t('Aşağıdaki rakamlar varsayımsaldır. Toplam sabitken miktarı değiştirip birim başına düşen değeri karşılaştırın.','These figures are hypothetical. Vary the quantity while keeping the total fixed to compare unit values.','Die Zahlen sind fiktiv. Ändern Sie die Menge bei gleichem Gesamtwert und vergleichen Sie die Werte je Einheit.')}</p>
-    <p>{quantity} {fmt(total)} {unit}</p>
-    <label for="units">{words[8]}</label>
-    <input disabled id="units" type="range" min={volume/2} max={volume*2} step={volume/10} value={volume} />
-    <b>{words[9]}</b>
-    <output for="units" aria-live="polite" data-locale={ctx.locale} data-total={total} data-unit={unit}>
-      {fmt(total)} {unit} ÷ {fmt(volume)} = {fmt(total/volume)} {unit}
-    </output>
-    <details><summary>{t('Hesaplama yöntemi','Calculation method','Rechenweg')}</summary>
-      <p>{quantity} ÷ {words[8]} = {words[9]}</p>
-      <p>{t('Miktar iki katına çıktığında birim değer yarıya iner. Gerçekte toplam da değişebilir. Bu hesap yalnızca miktarın etkisini ayırır.','Doubling the quantity halves the unit value. The total may also change in practice. This calculation isolates the effect of volume.','Bei doppelter Menge halbiert sich der Einzelwert. In der Praxis kann sich die Summe ändern. Hier wird nur der Mengeneffekt betrachtet.')}</p>
-    </details>
-  </section>
+  <WorkedExample example={id as keyof typeof data} locale={ctx.locale} />
   <div class="topics">{essay.fields.map(key=><a class="more" href={ctx.page('focus_'+key)}>{label('focus_'+key)} <span aria-hidden="true">↗</span></a>)}</div>
 </article>}
 {list.length>0&&<section class="section band" aria-labelledby="edition-title">
@@ -61,32 +44,15 @@ const quantity=id==='essay_capacity'?t('Toplam enerji','Total energy','Gesamtene
     {id!=='journal'&&<a class="more" href={ctx.page('journal')}>{t('Tüm incelemeler','All perspectives','Alle Analysen')} <span aria-hidden="true">↗</span></a>}
   </div>
 </section>}
-{essay&&<script is:inline>
-const input=document.querySelector('.model #units');
-const output=document.querySelector('.model output[data-total]');
-if(input&&output){
-  input.disabled=false;
-  const {locale,total,unit}=output.dataset;
-  const number=new Intl.NumberFormat(locale,{maximumFractionDigits:2});
-  const update=()=>{
-    output.value=number.format(Number(total))+' '+unit+' ÷ '+number.format(input.valueAsNumber)+' = '+number.format(Number(total)/input.valueAsNumber)+' '+unit;
-  };
-  input.addEventListener('input',update);
-  update();
-}
-</script>}
 <style>
-.paper,.edition{display:grid;gap:var(--sp-6);overflow-wrap:anywhere}
-.spread,.story{display:grid;gap:var(--sp-5);align-items:start;padding-block:var(--sp-6);border-block-start:var(--line-w) solid var(--c-line)}
+.paper,.edition{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-6);overflow-wrap:break-word}
+.spread,.story{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);align-items:start;padding-block:var(--sp-6);border-block-start:var(--line-w) solid var(--c-line)}
 .spread h2 span,.story span{display:block;color:var(--c-primary-ink);font-size:var(--fs-body);margin-bottom:var(--sp-3)}
-.spread p,.model p{max-width:var(--measure);font-size:var(--fs-lead);line-height:var(--lh-body)}
+.spread p{max-width:var(--measure);font-size:var(--fs-lead);line-height:var(--lh-body)}
 p+p{margin-block-start:var(--sp-4)}
-.model{background:var(--c-surface-2);padding:var(--sp-5);display:grid;gap:var(--sp-4);min-width:0}
-input{min-width:0;width:100%;accent-color:var(--c-primary-ink);min-height:var(--hit);cursor:pointer}
-output{font-size:var(--fs-quote);font-variant-numeric:tabular-nums;color:var(--c-primary-ink)}
-summary,.topics a{white-space:normal;max-width:100%;min-height:var(--hit);padding-block:var(--sp-3);cursor:pointer}
+.topics a{display:inline-block;white-space:normal;max-width:100%;min-height:var(--hit);padding-block:var(--sp-3);cursor:pointer}
 .topics{display:flex;flex-wrap:wrap;gap:var(--sp-4)}
-.story{color:var(--c-ink);text-decoration:none;grid-template-columns:1fr auto;align-items:center}
+.story{color:var(--c-ink);text-decoration:none;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .story p{font-weight:var(--fw-regular);color:var(--c-ink-2);margin-top:var(--sp-2);max-width:60ch}
 .story h3,.story b{font-size:var(--fs-quote)}
 .story svg{fill:none;stroke:var(--c-primary-ink);width:var(--sp-9);grid-column:1/-1}
@@ -97,8 +63,7 @@ summary,.topics a{white-space:normal;max-width:100%;min-height:var(--hit);paddin
 }
 @media(min-width:48rem){
  .spread{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--sp-7)}
- .story{grid-template-columns:1fr 5fr auto}
+ .story{grid-template-columns:minmax(0,1fr) minmax(0,5fr) auto}
  .story svg{grid-column:auto;width:100%}
- .model{padding:var(--sp-7)}
 }
 </style>

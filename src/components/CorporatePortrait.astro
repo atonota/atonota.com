@@ -1,4 +1,5 @@
 ---
+import { pick } from '../i18n/pick.mjs';
 interface Props { ctx: any; id: string }
 const { ctx, id } = Astro.props
 const labels = {
@@ -434,9 +435,8 @@ const portraits: Record<string, Record<keyof typeof labels, Copy>> = {
     ],
   },
 }
-const locale: keyof typeof labels = ctx.locale === 'de-DE' || ctx.locale === 'en-GB' ? ctx.locale : 'tr-TR'
-const copy = portraits[id]?.[locale]
-const t = labels[locale]
+const copy = portraits[id] && pick(portraits[id], ctx.locale)
+const t = pick(labels, ctx.locale)
 const layout = ['work','approach','vision'].includes(id) ? 'portrait-timeline' :
   ['group','partners','stewardship'].includes(id) ? 'roles' : 'sequence'
 ---

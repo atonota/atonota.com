@@ -411,9 +411,10 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
         <section class={cls} aria-labelledby={hid}>
           <div class="wrap">
             {Head()}
+            <p class="table-hint" data-scroll-hint hidden>{ctx.t('table.scrollHint')}</p>
             <div class="table-wrap" role="region" aria-labelledby={`${hid}-caption`} tabindex="0" data-scroll-box>
               <table>
-                <caption id={`${hid}-caption`}>{head.caption}</caption>
+                <caption id={`${hid}-caption`}><span>{head.caption}</span></caption>
                 <thead>
                   <tr>{head.head.map((h: string) => <th scope="col">{h}</th>)}</tr>
                 </thead>

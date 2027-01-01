@@ -9,6 +9,7 @@
 import { DEFAULT_LOCALE, LOCALES, localPath } from '../lib/registry.mjs';
 import { SITE_BASE } from '../site.config.mjs';
 import { t } from '../i18n/index.mjs';
+import Flag from './Flag.astro';
 
 interface Props {
   locale: string;
@@ -36,6 +37,7 @@ const options = LOCALES.map((l) => ({
                 {options.map((o) => (
                   <label class="choice">
                     <input type="radio" name="language" value={o.code} data-href={o.href} />
+                    <Flag locale={o.code} />
                     <span lang={o.code}>{o.name}</span>
                   </label>
                 ))}

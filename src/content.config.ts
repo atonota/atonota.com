@@ -20,7 +20,7 @@ const record = {
   order: z.number().optional(),
   demo: z.boolean().optional(),
   image: z.string().optional(),
-  translations: z.object({ 'de-DE': translation, 'en-GB': translation, 'tr-TR': translation }),
+  translations: z.object({ 'de-DE': translation, 'en-GB': translation, 'en-US': translation, 'tr-TR': translation }),
 };
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -38,6 +38,6 @@ export const collections = {
     team: z.string(),
     location: z.string(),
     level: z.enum(['junior', 'mid', 'senior', 'lead']),
-    old_slugs: z.object({ 'de-DE': z.string(), 'en-GB': z.string(), 'tr-TR': z.string() }).partial().optional(),
+    old_slugs: z.object({ 'de-DE': z.string(), 'en-GB': z.string(), 'en-US': z.string(), 'tr-TR': z.string() }).partial().optional(),
   }),
 };

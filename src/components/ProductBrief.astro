@@ -1,11 +1,12 @@
 ---
+import { spelling } from '../i18n/pick.mjs';
 import { criteria, type Copy } from './productCriteria'
 
 const { ctx, record } = Astro.props
 const { title, slug } = ctx.tr(record)
 const group: string = record.topic.group
 const lang = ctx.locale === 'tr-TR' ? 0 : ctx.locale === 'de-DE' ? 1 : 2
-const local = (...values: Copy) => values[lang]
+const local = (...values: Copy) => spelling(ctx.locale)(values[lang])
 const cases: Record<string, { heading: string; steps: string[]; measure: string }> = {
   sales: {
     heading: local('Müşteri geçmişini korumak', 'Kundenverlauf erhalten', 'Preserving customer history'),
@@ -97,7 +98,7 @@ if (!example || !criterion) throw new Error('Eksik ürün örneği ' + group + '
 <section class="section brief">
   <div class="wrap">
     <h2>{local('Değerlendirme örneği', 'Beispiel für die Prüfung', 'Example assessment')}</h2>
-    <p class="brief__criterion">{criterion[lang]}</p>
+    <p class="brief__criterion">{local(...criterion)}</p>
     <h3>{example.heading}</h3>
     <ol class="brief__steps" data-group={group}>
       {example.steps.map((step, index) => <li><strong>{labels[group][index]}</strong><p>{step}</p></li>)}
@@ -115,20 +116,26 @@ if (!example || !criterion) throw new Error('Eksik ürün örneği ' + group + '
   .brief .brief__criterion { font-size: var(--fs-lead); margin-block: var(--sp-6); color: var(--c-primary-ink); }
   .brief__steps, .brief__method { display: grid; gap: var(--sp-4); margin-block: var(--sp-4); padding: 0; }
   .brief__steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); }
-  .brief__steps li { list-style-position: inside; border-block-start: thin solid var(--c-line); padding-block: var(--sp-3); }
+  .brief__steps li { list-style-position: inside; border-block-start: var(--line-w) solid var(--c-line); padding-block: var(--sp-3); }
   .brief__steps li::marker, .brief__method dt { font-weight: var(--fw-strong); color: var(--c-primary-ink); }
   .brief__steps p { margin: var(--sp-3) 0 0; }
   .brief__steps[data-group="industries"] li { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); gap: var(--sp-3); }
   .brief__steps[data-group="industries"] p { margin: 0; }
-  .brief__steps[data-group="people"] li:last-child { padding-inline-start: var(--sp-4); background: var(--c-surface); }
-  .brief__steps[data-group="finance"] { gap: 0; }
-  .brief__steps[data-group="finance"] li { padding-inline: var(--sp-3); border-inline-start: thin solid var(--c-line); }
+  .brief__steps[data-group="people"] li:last-child { background: var(--c-surface); }
+  /* Closed on all four sides: one frame around the list and one line between the steps. */
+  .brief__steps:is([data-group="finance"], [data-group="sales"], [data-group="people"], [data-group="industries"]) { grid-template-columns: minmax(0, 1fr); gap: 0; border: var(--line-w) solid var(--c-line); }
+  .brief__steps:is([data-group="finance"], [data-group="sales"], [data-group="people"], [data-group="industries"]) li { padding: var(--sp-3) var(--sp-4); }
+  .brief__steps:is([data-group="finance"], [data-group="sales"], [data-group="people"], [data-group="industries"]) li:first-child { border-block-start: 0; }
+  .brief__steps[data-group="data"] li { padding: var(--sp-3) var(--sp-4); border: var(--line-w) solid var(--c-line); }
   .brief__steps[data-group="data"] strong { color: var(--c-primary-ink); }
   .brief__steps[data-group="design"] li { background: var(--c-surface); padding-inline: var(--sp-4); }
   .brief__steps[data-group="technology"] li:last-child { border-block-start-style: dashed; }
-  .brief__steps:is([data-group="sales"], [data-group="people"], [data-group="industries"]) { grid-template-columns: 1fr; gap: 0; max-inline-size: 70ch; border-inline-start: thin solid var(--c-line); padding-inline-start: var(--sp-4); }
-  .brief__steps:is([data-group="finance"], [data-group="data"]) li { border-block: thin solid var(--c-line); }
   .brief__steps:is([data-group="design"], [data-group="work"], [data-group="technology"]) li { border-block-start: .15em solid var(--c-primary-ink); }
-  .brief__method { background: var(--c-surface); padding: var(--sp-4); border: thin solid var(--c-line); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr)); }
+  .brief__method { background: var(--c-surface); padding: var(--sp-4); border: var(--line-w) solid var(--c-line); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr)); }
   .brief__method dd { margin: 0; }
+  @media (min-width: 52rem) {
+    .brief__steps[data-group="finance"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .brief__steps[data-group="finance"] li { border-block-start: 0; }
+    .brief__steps[data-group="finance"] li + li { border-inline-start: var(--line-w) solid var(--c-line); }
+  }
 </style>

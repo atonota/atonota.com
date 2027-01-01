@@ -1,11 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readRawRecords } from '../src/lib/raw-records.mjs'
-import { interpretations } from '../src/data/product-interpretations.mjs'
-import { exceptions } from '../src/data/product-exceptions.mjs'
+import { withAmerican } from '../src/i18n/american.mjs'
+import { interpretations as interpretationSource } from '../src/data/product-interpretations.mjs'
+import { exceptions as exceptionSource } from '../src/data/product-exceptions.mjs'
 import { LOCALE_CODES } from '../src/lib/registry.mjs'
 import { productExample } from '../src/components/ProductLabExamples.ts'
 import { signalFor } from '../src/components/productSignals.ts'
+
+const interpretations = withAmerican(interpretationSource)
+const exceptions = withAmerican(exceptionSource)
 
 test('Each product has a distinct interpretation and a published investment focus', () => {
   const { products, pages } = readRawRecords()

@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import Flag from './Flag.astro';
 import { site } from '../site.config.mjs';
 import { DETAIL_TEMPLATES, HEADER_NAV, LOCALES, PRIMARY_ACTION, registryLabel } from '../lib/registry.mjs';
 
@@ -82,7 +83,7 @@ const current = LOCALES.find((l) => l.code === locale)!;
         <div class="nav-group lang-group">
           <span class="disclosure-label nav-group-label">{ctx.t('meta.language')}</span>
           <button class="nav-group-btn lang-btn" type="button" data-disclosure="dropdown" aria-expanded="false" aria-controls="dd-language" hidden>
-            <Icon name="globe" />
+            <Flag locale={current.code} />
             <span><span class="sr-only">{ctx.t('meta.language')}: </span><span lang={current.code}>{current.name}</span></span>
             <Icon name="chevron" class="chevron" />
           </button>
@@ -92,6 +93,7 @@ const current = LOCALES.find((l) => l.code === locale)!;
                 l.code === locale ? (
                   <li>
                     <span class="lang-option lang-current" aria-current="true">
+                      <Flag locale={l.code} />
                       <span lang={l.code}>{l.name}</span>
                       <span class="sr-only"> ({ctx.t('meta.currentLanguage')})</span>
                       <Icon name="check" />
@@ -99,11 +101,12 @@ const current = LOCALES.find((l) => l.code === locale)!;
                   </li>
                 ) : l.version ? (
                   <li>
-                    <a class="nav-link lang-option" href={l.version.path} hreflang={l.code} lang={l.code}>{l.name}</a>
+                    <a class="nav-link lang-option" href={l.version.path} hreflang={l.code} lang={l.code}><Flag locale={l.code} />{l.name}</a>
                   </li>
                 ) : (
                   <li>
                     <span class="lang-option lang-off" aria-disabled="true">
+                      <Flag locale={l.code} />
                       <span lang={l.code}>{l.name}</span>
                       <span class="lang-note">{ctx.t('meta.notAvailable')}</span>
                     </span>

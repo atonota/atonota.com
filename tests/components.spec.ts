@@ -198,6 +198,7 @@ test.describe('legal pages', () => {
   const FORBIDDEN: Record<string, RegExp[]> = {
     'de-DE': [/Registergericht/i, /Handelsregister/i, /\bUSt\b/, /Umsatzsteuer/i, /vertreten durch/i, /Vertretungsberechtigt/i],
     'en-GB': [/\bregister\b/i, /\bVAT\b/, /represented by/i, /\bcompany number\b/i],
+    'en-US': [/\bregister\b/i, /\bVAT\b/, /represented by/i, /\bcompany number\b/i],
     'tr-TR': [/ticaret sicil/i, /\btemsil/i, /\bMERSİS\b/i],
   };
   test('the Impressum shows the real provider and tax details, and no register or representative details', async ({ page }) => {

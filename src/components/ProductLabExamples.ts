@@ -1,11 +1,13 @@
+import { spelling } from '../i18n/pick.mjs';
 // Each example is compiled to localized, reversible states at build time.
 // Only the current product's states are sent to the browser.
 type Frame = { action: string; cells: string[] }
 type Example = { layout: string; labels: string[]; frames: Frame[] }
 
-export function productExample(slug: string, lang: string): Example | undefined {
+export function productExample(slug: string, lang: string, locale: string): Example | undefined {
   const language = lang === 'de' ? 2 : lang === 'en' ? 1 : 0
-  const t = (value: string) => value.split('|')[language] ?? value.split('|')[0]
+  const spell = spelling(locale)
+  const t = (value: string): string => spell(value.split('|')[language] ?? value.split('|')[0])
   const num = (n: number) => n.toLocaleString(lang, {maximumFractionDigits: 2})
   const euro = (n: number) => num(n) + ' €'
   const days = (n: number) => num(n) + t(' gün| days| Tage')

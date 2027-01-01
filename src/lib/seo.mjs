@@ -106,7 +106,7 @@ export function jsonLdGraph(p) {
   // website, page and breadcrumbs. Portfolio companies, articles, events and jobs are written here.
   const graph = [
     organization({ id: orgId, name: p.org.name, legalName: p.org.legalName, address: postalAddress(p.org.address), taxID: p.org.taxID, url: `${p.siteUrl}/`, logo: { url: p.org.logo, width: 512, height: 512 }, github: p.org.github, sameAs: p.org.sameAs }),
-    website({ id: siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: orgId, inLanguage: p.languages ?? ['de-DE', 'en-GB', 'tr-TR'] }),
+    website({ id: siteId, name: p.siteName, url: `${p.siteUrl}/`, publisher: orgId, inLanguage: p.languages ?? ['de-DE', 'en-GB', 'en-US', 'tr-TR'] }),
     webPage({
       type: p.pageType,
       id: pageId,

@@ -1,4 +1,5 @@
 ---
+import { translator } from '../i18n/pick.mjs';
 import BrandKit from './BrandKit.astro';
 import { makeLab, type Translate } from './CompanyLabData';
 import CompanyLabSearch from './CompanyLabSearch.astro';
@@ -8,7 +9,7 @@ import Icon from './Icon.astro';
 
 interface Props { lang:string, path:string, ctx:any, record:any }
 const {lang,path,ctx,record} = Astro.props;
-const t:Translate = (tr,en,de) => lang==='de'?de:lang==='en'?en:tr;
+const t:Translate = translator(ctx.locale);
 const data = makeLab(path,ctx,record,t);
 const copy = t('Kopyala','Copy','Kopieren');
 const reset = t('Başa dön','Start over','Neu beginnen');

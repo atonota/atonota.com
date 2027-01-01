@@ -342,8 +342,12 @@ const theme = {
         var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-box]'));
         var fit = function () {
           boxes.forEach(function (b) {
-            if (b.scrollWidth > b.clientWidth + 1) b.tabIndex = 0;
+            var wide = b.scrollWidth > b.clientWidth + 1;
+            if (wide) b.tabIndex = 0;
             else b.removeAttribute('tabindex');
+            // A line of text says that more columns follow; without overflow there is nothing to say.
+            var hint = b.previousElementSibling;
+            if (hint && hint.hasAttribute('data-scroll-hint')) hint.hidden = !wide;
           });
         };
         if (boxes.length) {

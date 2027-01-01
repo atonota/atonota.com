@@ -1,14 +1,15 @@
 ---
+import { pick } from '../i18n/pick.mjs';
 interface Props {
   locale: string;
   scene: string;
 }
 const { locale, scene } = Astro.props;
-const [pause, play] = ({
+const [pause, play] = pick({
   'de-DE': ['Animationen anhalten', 'Animationen starten'],
   'tr-TR': ['Hareketi durdur', 'Hareketi başlat'],
   'en-GB': ['Pause animations', 'Play animations'],
-} as Record<string, string[]>)[locale] ?? [];
+} as Record<string, string[]>, locale) ?? [];
 // A given page has the same sculpture in each translation.
 const seed = Array.from(scene).reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 0);
 const type = scene === 'ridge' ? 'ridge'

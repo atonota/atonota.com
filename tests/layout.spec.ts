@@ -153,7 +153,26 @@ test('tables scroll inside their own container at 320', async ({ page }) => {
       if (box.scroll > box.client + 1) {
         overflowing += 1;
         expect(box.tab, `${path}: overflowing table box is focusable`).toBe('0');
+        const hint = wrap.locator('xpath=preceding-sibling::*[1][@data-scroll-hint]');
+        if (await hint.count()) await expect(hint, `${path}: a hint says that the table goes on`).toBeVisible();
       } else expect(box.tab, `${path}: a table that fits is not a Tab stop`).toBeNull();
+    }
+    // The caption reads without sideways scrolling, and stays in view while the table scrolls.
+    for (const wrap of await wraps.all()) {
+      const outside = await wrap.evaluate((el) => {
+        const label = el.querySelector('caption > span');
+        if (!label) return 0;
+        const over = () => {
+          const a = label.getBoundingClientRect(), b = el.getBoundingClientRect();
+          return Math.max(b.left - a.left, a.right - b.right);
+        };
+        const first = over();
+        el.scrollLeft = el.scrollWidth;
+        const last = over();
+        el.scrollLeft = 0;
+        return Math.max(first, last);
+      });
+      expect(outside, `${path}: the caption fits the visible width`).toBeLessThanOrEqual(1);
     }
     const breaks = await page.evaluate(() =>
       Array.from(document.querySelectorAll('th, td')).map((c) => {

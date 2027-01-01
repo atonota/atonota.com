@@ -6,17 +6,17 @@
     "tr-TR": {
       "status": "published",
       "title": "Bir bulgunun ömrü",
-      "summary": "Bir araştırma sonucunun değeri, hangi koşullarda geçerliliğini koruduğu anlaşıldıkça belirginleşir."
+      "summary": "Bir deneme bir kez iyi sonuç verebilir. Yatırımcı, aynı sonucun başka yerde de çıkıp çıkmadığına bakar."
     },
     "en-GB": {
       "status": "published",
       "title": "The life of a finding",
-      "summary": "The value of a finding becomes clearer as we understand the conditions under which it holds."
+      "summary": "A trial may go well once. An investor looks at whether the same result also appears elsewhere."
     },
     "de-DE": {
       "status": "published",
       "title": "Die Aussagekraft eines Befunds",
-      "summary": "Der Wert einer Beobachtung zeigt sich darin, unter welchen Bedingungen sie Bestand hat."
+      "summary": "Ein Versuch kann einmal gut ausgehen. Ein Investor achtet darauf, ob das Ergebnis auch anderswo gelingt."
     }
   }
 }

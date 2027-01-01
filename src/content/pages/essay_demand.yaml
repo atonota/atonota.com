@@ -6,17 +6,17 @@
     "tr-TR": {
       "status": "published",
       "title": "Talebin izini sürmek",
-      "summary": "İlk siparişi kimin verdiği kadar, ikinci siparişin hangi bütçeden karşılanacağı da önemlidir."
+      "summary": "Bir müşterinin denemeye başlaması, ücretini ödeyerek devam edeceğini göstermez. Yatırımcı asıl ödemeye bakar."
     },
     "en-GB": {
       "status": "published",
       "title": "Tracing demand",
-      "summary": "The budget behind the second order matters as much as the signature on the first."
+      "summary": "A customer who starts a trial may never pay to continue. An investor looks at who pays after the trial."
     },
     "de-DE": {
       "status": "published",
       "title": "Der Nachfrage auf der Spur",
-      "summary": "Das Budget für den zweiten Auftrag zählt ebenso wie die Unterschrift unter dem ersten."
+      "summary": "Wer einen Dienst testet, bezahlt später nicht unbedingt dafür. Ein Investor achtet darauf, wer nach dem Test zahlt."
     }
   }
 }

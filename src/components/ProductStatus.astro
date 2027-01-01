@@ -1,4 +1,5 @@
 ---
+import { pick } from '../i18n/pick.mjs';
 import status from '../product-status.json';
 import { groups } from '../lib/products.mjs';
 import Icon from './Icon.astro';
@@ -6,11 +7,11 @@ interface Props { ctx: any; copy: Record<string, string> }
 const { ctx, copy } = Astro.props;
 const locale = ctx.locale as keyof (typeof groups)[number]['title'];
 const active = Object.keys(status.products);
-const labels = {
+const labels = pick({
   'tr-TR': ['Ortak altyapı', 'İş alanlarına göre uygulamalar'],
   'en-GB': ['Shared infrastructure', 'Applications by business area'],
   'de-DE': ['Gemeinsame Infrastruktur', 'Anwendungen nach Geschäftsbereich'],
-}[locale];
+}, locale);
 ---
 <div class="wrap section section-tight stages">
   <section id="development" class="form-intro">

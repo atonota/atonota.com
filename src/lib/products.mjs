@@ -1,7 +1,11 @@
 // One canonical slug joins the translated index to its scenario and related products.
-import vision from '../data/product-vision.json' with { type: 'json' };
-import stories from '../data/product-stories.json' with { type: 'json' };
+import visionSource from '../data/product-vision.json' with { type: 'json' };
+import storySource from '../data/product-stories.json' with { type: 'json' };
 import { LOCALE_CODES } from './registry.mjs';
+import { withAmerican } from '../i18n/american.mjs';
+
+const vision = withAmerican(visionSource);
+const stories = withAmerican(storySource);
 
 export const groups = vision;
 const idOf = slug => 'product-' + slug;

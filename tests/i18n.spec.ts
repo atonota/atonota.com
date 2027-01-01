@@ -5,6 +5,7 @@ import { join, relative } from 'node:path';
 import { BASE_URL } from '../playwright.config';
 import { SITE_URL, SITE_BASE, SEARCH_INDEXING, company } from '../src/site.config.mjs';
 import { robotsContent } from '../src/lib/seo.mjs';
+import { MESSAGES } from '../src/i18n/index.mjs';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localPath, registryPath, DETAIL_TEMPLATES } from '../src/lib/registry.mjs';
 import { DATE_OPTIONS } from '../src/i18n/format.mjs';
 import { RECORDS, ROUTES, open, rel, published, HIDDEN } from './helpers';
@@ -41,7 +42,7 @@ const hrefsIn = (doc: string, from: string, to: string) => {
 test('message files have the same keys and no empty value', () => {
   const keys = (node: any, prefix = ''): string[] =>
     Object.entries(node).flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
-  const files = Object.fromEntries(LOCALE_CODES.map((l) => [l, JSON.parse(readFileSync(join('src/i18n', `${l}.json`), 'utf8'))]));
+  const files = Object.fromEntries(LOCALE_CODES.map((l) => [l, MESSAGES[l]]));
   const reference = keys(files['de-DE']).sort();
   for (const locale of LOCALE_CODES) {
     expect(keys(files[locale]).sort(), `keys of ${locale}`).toEqual(reference);
@@ -49,7 +50,8 @@ test('message files have the same keys and no empty value', () => {
     expect(empty, `empty messages in ${locale}`).toEqual([]);
   }
   const glossary = JSON.parse(readFileSync('src/i18n/glossary.json', 'utf8'));
-  for (const term of glossary.terms) for (const l of LOCALE_CODES) expect(term[l], `glossary ${term.id} ${l}`).toBeTruthy();
+  // American English is derived from the British text and has no glossary column of its own.
+  for (const term of glossary.terms) for (const l of LOCALE_CODES.filter((c) => c !== 'en-US')) expect(term[l], `glossary ${term.id} ${l}`).toBeTruthy();
 });
 
 test('canonical is self-referencing and hreflang is absolute, reciprocal, with x-default to de-DE', async ({ request }) => {
@@ -117,9 +119,9 @@ test('every header and footer link resolves to a published page', async ({ reque
   expect([...new Set(problems)]).toEqual([]);
 });
 
-test('the language selector lists Deutsch, English (UK), Türkçe and goes to the same record', async ({ page }) => {
+test('the language selector lists Deutsch, English (UK), English (US), Türkçe and goes to the same record', async ({ page }) => {
   const names = LOCALES.map((l) => l.name);
-  expect(names).toEqual(['Deutsch', 'English (UK)', 'Türkçe']);
+  expect(names).toEqual(['Deutsch', 'English (UK)', 'English (US)', 'Türkçe']);
   test.setTimeout(90_000 + ROUTES.length * 1_000); // Each route requires a browser navigation.
   for (const r of ROUTES.filter((x) => x.kind === 'detail' || ['home', 'portfolio', 'contact', 'impressum', 'thank_you'].includes(x.id))) {
     await open(page, rel(r.path));
@@ -195,7 +197,7 @@ test('main content stays in the page language', async ({ page }) => {
       return (main.textContent || '').toLowerCase().match(/[\p{L}]+/gu) ?? [];
     }, r.locale);
     for (const [other, list] of Object.entries(WORDS)) {
-      if (other === r.locale) continue;
+      if (other.slice(0, 2) === r.locale.slice(0, 2)) continue;
       const hits = words.filter((w) => list.includes(w));
       if (hits.length / Math.max(words.length, 1) > 0.02) problems.push(`${r.path}: ${other} words ${hits.slice(0, 8).join(' ')}`);
     }
@@ -246,6 +248,7 @@ test('the root address sends visitors to the German home page without guessing',
 for (const [path, lang, title, homeText] of [
   ['de/gibt-es-nicht', 'de-DE', 'Diese Seite gibt es nicht', 'Zur Startseite'],
   ['en-gb/does-not-exist', 'en-GB', 'This page does not exist', 'Go to the home page'],
+  ['en-us/does-not-exist', 'en-US', 'This page does not exist', 'Go to the home page'],
   ['tr/yok-boyle-bir-sayfa', 'tr-TR', 'Bu sayfa yok', 'Ana sayfaya gidin'],
 ] as const) {
   test(`an unknown address under /${path.split('/')[0]} shows the 404 page in its language first`, async ({ page }) => {
@@ -264,12 +267,12 @@ for (const [path, lang, title, homeText] of [
   });
 }
 
-test('without JavaScript the 404 page lists Deutsch, English (UK), Türkçe in this order', async ({ browser }) => {
+test('without JavaScript the 404 page lists Deutsch, English (UK), English (US), Türkçe in this order', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   const response = await page.goto('tr/yok-boyle-bir-sayfa');
   expect(response?.status()).toBe(404);
-  expect(await page.locator('.nf-block').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))).toEqual(['de-DE', 'en-GB', 'tr-TR']);
+  expect(await page.locator('.nf-block').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))).toEqual(['de-DE', 'en-GB', 'en-US', 'tr-TR']);
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE');
   await context.close();
@@ -289,8 +292,8 @@ test('every page whose path is also a folder has an identical folder index copy'
     expect(readFileSync(copy).equals(readFileSync(file)), `${relative(dist, copy)} equals ${relative(dist, file)}`).toBe(true);
     copies += 1;
   }
-  // Three locale homes and the portfolio listing in three languages (demo listings never ship).
-  expect(copies, 'locale homes and listing pages have copies').toBeGreaterThanOrEqual(3 + 3);
+  // Every locale home and the portfolio listing in every language (demo listings never ship).
+  expect(copies, 'locale homes and listing pages have copies').toBeGreaterThanOrEqual(LOCALES.length * 2);
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   expect(sitemap).not.toContain('index.html');
   expect(sitemap).not.toMatch(/<loc>[^<]+\/<\/loc>/);
@@ -298,7 +301,7 @@ test('every page whose path is also a folder has an identical folder index copy'
 
 test('the footer shows company information, the copyright line and the cookie settings button', async ({ request }) => {
   const year = new Date().getUTCFullYear();
-  const cookie: Record<string, string> = { 'de-DE': 'Cookie-Einstellungen', 'en-GB': 'Cookie settings', 'tr-TR': 'Çerez ayarları' };
+  const cookie: Record<string, string> = { 'de-DE': 'Cookie-Einstellungen', 'en-GB': 'Cookie settings', 'en-US': 'Cookie settings', 'tr-TR': 'Çerez ayarları' };
   for (const locale of LOCALE_CODES) {
     const doc = await get(request, localPath(locale, ''));
     const footer = doc.slice(doc.indexOf('<footer'), doc.indexOf('</footer>'));

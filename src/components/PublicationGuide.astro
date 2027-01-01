@@ -1,8 +1,9 @@
 ---
+import { translator } from '../i18n/pick.mjs';
 import { groups } from '../lib/products.mjs'
 interface Props { ctx: any; id: string }
 const { ctx, id } = Astro.props
-const t = (tr: string, en: string, de: string) => ctx.locale === 'tr-TR' ? tr : ctx.locale === 'en-GB' ? en : de
+const t = translator(ctx.locale)
 const pageLink = (key: string) => {
   const page = ctx.records.pages.find((item: any) => item.id === key)
   return page && { title: ctx.tr(page).title, href: ctx.page(key) }

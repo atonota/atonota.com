@@ -6,11 +6,12 @@ Site arama motorlarına ve yapay zekâ araçlarına açıktır. Bu, site sahibin
 
 ## Diller
 
-Site üç dilde yayımlanır:
+Site dört dilde yayımlanır:
 
 1. Almanca (`/de`). Varsayılan ve kaynak dil budur.
 2. İngiliz İngilizcesi (`/en-gb`).
-3. Türkçe (`/tr`).
+3. Amerikan İngilizcesi (`/en-us`). Derleme bu metni İngiliz İngilizcesinden üretir. Yazım farklarının listesi `src/i18n/american.mjs` dosyasındadır.
+4. Türkçe (`/tr`).
 
 Kök adres ziyaretçiyi Almanca ana sayfaya gönderir. GitHub Pages gerçek bir 301 yönlendirmesi veremez. Bu yüzden kök sayfa `meta refresh` kullanır. Site, tarayıcı diline veya konuma göre yönlendirme yapmaz.
 

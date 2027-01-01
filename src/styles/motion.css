@@ -452,6 +452,9 @@ html:has(.language-dialog[open]) .scrim {
     /* A list taller than the screen scrolls inside itself, so every link can be seen. */
     max-block-size: calc(100dvh - var(--header-h, 0px) - 2 * var(--sp-5));
     overflow-y: auto;
+    /* A link reached by keyboard stops short of the edge, so no part of it is cut off. */
+    scroll-padding-block: var(--sp-3);
+    padding-block-end: var(--sp-3);
   }
 
   /* The list cuts off what lies outside it, so the outline for high contrast is drawn inside the link. */

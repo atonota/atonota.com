@@ -1,0 +1,20 @@
+---
+// Small one-colour flags for the language choices: currentColor and empty space only, so they follow the
+// text colour in every theme. Decorative: the language name always stands next to them.
+// The drawings repeat on every page, so they are short and use no ids (no clipPath, pattern or mask).
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const solid = (d: string) => `<path fill="currentColor" fill-rule="evenodd" d="${d}"/>`;
+const flags: Record<string, string> = {
+  // Three bands: solid, striped, empty.
+  'de-DE': '<g fill="none" stroke="currentColor"><path d="M.5.5h23v15H.5zM1 10.5h22"/><path stroke-width="5" d="M1 2.5h22"/><path stroke-width="5" stroke-dasharray="2" d="M3 7.5h18"/></g>',
+  'en-GB': solid('M10.5 0h3v6.5H24v3H13.5V16h-3V9.5H0v-3h10.5zM3 0h6v4zM0 2v3h4.5zM3 16h6v-4zM0 14v-3h4.5zM21 0h-6v4zM24 2v3h-4.5zM21 16h-6v-4zM24 14v-3h-4.5z'),
+  // Six stripes and six stars instead of thirteen and fifty: more would blur at this size.
+  'en-US': solid('M0 0h24v1H12v2h12v1H12v2h12v1H12v2h12v1H0zM0 12h24v1H0zM0 15h24v1H0z' + [2.5, 7].flatMap((y) => [2.5, 6, 9.5].map((x) => `M${x} ${(y - 1.2).toFixed(1)}l1.2 1.2-1.2 1.2-1.2-1.2z`)).join('')),
+  'tr-TR': solid('M0 0h24v16H0zM11.4 5.9a4 4 0 1 0 0 4.2 3.2 3.2 0 1 1 0-4.2zM11.8 8l1.8-.6V5.5L14.7 7l1.8-.5L15.4 8l1.1 1.5-1.8-.5-1.1 1.5V8.6z'),
+};
+if (!flags[locale]) throw new Error(`Unknown flag: ${locale}`);
+---
+<svg class="icon flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false" set:html={flags[locale]} />

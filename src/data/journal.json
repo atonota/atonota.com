@@ -7,40 +7,70 @@
     ],
     "copy": {
       "tr-TR": [
-        "Elektriğin sınırı",
-        "Bir veri merkezi için yeni bir hızlandırıcı seçtiğimizi düşünelim. İlk ölçüm, tek bir isteğin ne kadar sürede yanıtlandığını gösterir. Oysa işletmeci, sözleşmesinde belirlediği süreyi aşmadan bir gün içinde kaç isteğe yanıt vereceğini bilmek ister. İki ölçüm arasındaki fark, binanın elektrik bağlantısında başlar.",
-        "İşlemci çalışırken bellek veri taşır, ağ başka bir sunucudan yanıt bekler ve soğutma sistemi ısıyı uzaklaştırır. Yeni işlemci aynı işi daha kısa sürede bitirse bile bu kalemlerin her biri kendi hızında değişir. Bu yüzden bir yatırım önerisini okurken ilk baktığımız yer ölçümün nerede yapıldığıdır.",
-        "Aynı koşullarda iki deneme",
-        "Karşılaştırmaya aynı model, aynı istek dizisi ve aynı doğruluk eşiğiyle başlarız. Gün içindeki yoğunluğu korur, geç gelen ve tekrarlanan yanıtları ayrıca sayarız. Sayaçtan okunan toplam enerjiyi zamanında teslim edilen doğru yanıt sayısına böleriz.",
-        "Denemenin ikinci bölümünde yalnızca isteklerin geliş sırasını değiştiririz. Birikmiş işleri birlikte işlemek ortalama maliyeti düşürebilir. Bekleyen müşterilerin teslim süresi uzuyorsa ilk sonuç, ticari sözleşmenin koşullarını karşılamayabilir.",
-        "Yeni bir bina mı, yeni bir işlemci mi?",
-        "Aynı elektrik bağlantısıyla daha çok iş teslim edilebiliyorsa yeni kapasite yatırımı ötelenebilir. Buna karşılık ağ bağlantısı zaten tam kapasitedeyse daha hızlı bir işlemcinin değeri sınırlı kalır. İki durumda da yatırımın gerekçesini belirleyen, sistemin hangi bölümünde ek kapasiteye ihtiyaç duyulduğudur.",
-        "Zamanında tamamlanan istek",
-        "Bir isteğe düşen enerji"
+        [
+          "Hızlı işlemci tek başına yetmez",
+          "Veri merkezi, çok sayıda bilgisayarın birlikte çalıştığı binadır. İşlemci, bilgisayarın hesap yapan parçasıdır. Bu yazı, hızlı bir işlemcinin neden tek başına yetmediğini anlatıyor. Asıl soru şudur: Aynı elektrikle zamanında kaç iş bitiyor?",
+          "Kurgusal bir veri merkezi düşünün. Müşteriler buraya video gönderiyor ve altyazı istiyor. Her video ayrı bir iştir. Veri merkezleri böyle bir işe “istek” der. Yeni işlemci tek bir işi daha hızlı bitirebilir. Merkezin sahibi ise bir günde zamanında biten işlerin sayısını bilmek ister."
+        ],
+        [
+          "Elektriği yalnız işlemci harcamaz",
+          "İşlemci çalışırken başka parçalar da çalışır. Bellek, işlemcinin kullanacağı bilgiyi tutar ve taşır. Ağ, bilgisayarların birbirine bilgi göndermesini sağlar. Soğutma, oluşan ısıyı dışarı atar. Bu parçalar da elektrik ve zaman harcar.",
+          "Bir parça yavaş kalırsa hızlı işlemci o parçayı bekler. Bu yüzden önce ölçümün nerede yapıldığını sorarız. Yalnız işlemciyi ölçmek yetmez. Bütün merkezin elektrik sayacına bakmak gerekir."
+        ],
+        [
+          "İki işlemci aynı koşulda denenir",
+          "Eski ve yeni işlemciye aynı videoları aynı sırayla veririz. İkisinden de aynı doğrulukta altyazı isteriz. Geç biten işleri ayrı sayarız. Sonra sayaçtaki elektriği, zamanında biten doğru işlerin sayısına böleriz.",
+          "İkinci denemede yalnız videoların geliş zamanını değiştiririz. Merkez, işleri biriktirip topluca yapabilir. Bu yöntem daha ucuz olabilir. Ama bekleyen müşterinin işi gecikebilir. Merkez söz verdiği saati kaçırırsa ucuzluk müşterinin işine yaramaz."
+        ],
+        [
+          "Yeni bina mı, yeni işlemci mi?",
+          "Bu karar, merkezin hangi parçasının dolu olduğuna bağlıdır. Elektrik hattı doluysa yeni işlemci işe yarayabilir. Yeni işlemci aynı elektrikle daha çok iş bitirirse yeni bina bekleyebilir. Ağ doluysa hızlı işlemci az fark yaratır. O zaman önce ağa bakmak gerekir.",
+          "Aşağıdaki hesap, aynı veri merkezinin bir gününü gösteriyor."
+        ]
       ],
       "en-GB": [
-        "The limit at the meter",
-        "Consider a new accelerator. A benchmark tells us how quickly it handles one request. The operator needs to know how many requests the facility can serve in a day within a contractual deadline. The difference starts at the grid connection.",
-        "Memory moves data, the network waits for another server and cooling removes heat. Each load changes at a different rate. The first question we ask about a proposed investment is where the measurement was taken.",
-        "Two comparable trials",
-        "Keep the model, request sequence and accuracy threshold fixed. Preserve peaks in demand and count late or repeated answers separately. Divide metered energy by the number of correct answers delivered on time.",
-        "In a second trial, change only the arrival pattern. Batching may lower average cost while extending waiting times beyond what a customer agreed to accept.",
-        "A new building or a new processor?",
-        "Higher throughput on the existing connection could defer a capital project. If the network is already saturated, a faster processor may have limited value. The location of the constraint determines which investment deserves attention.",
-        "Requests completed on time",
-        "Energy per request"
+        [
+          "A fast processor is not enough",
+          "A data centre is a building where many computers work together. A processor is the part of a computer that does the calculations. This article explains why a fast processor is not enough by itself. The real question is this: how many jobs finish on time with the same electricity?",
+          "Imagine a fictional data centre. Customers send in videos and ask for subtitles. Each video is a separate job. Data centres call such a job a “request”. A new processor may finish one job faster. The owner wants to know how many jobs finish on time in a day."
+        ],
+        [
+          "Other parts use electricity too",
+          "Other parts work while the processor works. Memory holds and moves the information the processor needs. The network lets the computers send information to each other. Cooling carries the heat away. These parts use electricity and time too.",
+          "If one part is slow, the fast processor waits for it. So we first ask where the measurement was taken. Measuring the processor alone is not enough. The electricity meter of the whole centre has to be read."
+        ],
+        [
+          "Two processors need the same test",
+          "We give the old and the new processor the same videos in the same order. We ask both for equally accurate subtitles. We count late jobs separately. Then we divide the electricity on the meter by the number of correct jobs finished on time.",
+          "In a second test, we change only the times at which the videos arrive. The centre can collect jobs and do them together. This may be cheaper. But a waiting customer may get the result late. If the centre misses the promised time, the lower cost does not help the customer."
+        ],
+        [
+          "A new building or a new processor?",
+          "The decision depends on which part of the centre is full. If the power connection is full, a new processor may help. If it finishes more jobs with the same electricity, a new building can wait. If the network is full, a faster processor makes little difference. Then the network needs attention first.",
+          "The example below shows one day at the same data centre."
+        ]
       ],
       "de-DE": [
-        "Die Grenze am Stromzähler",
-        "Ein Test zeigt, wie schnell ein Beschleuniger eine Anfrage bearbeitet. Der Betreiber muss wissen, wie viele Anfragen das ganze Haus täglich innerhalb der vereinbarten Frist beantwortet. Der Unterschied beginnt beim Netzanschluss.",
-        "Speicher bewegen Daten, das Netz wartet auf andere Server und die Kühlung führt Wärme ab. Jede Last verändert sich anders. Deshalb fragen wir zuerst, wo die Messung stattfand.",
-        "Zwei vergleichbare Versuche",
-        "Modell, Anfragen und Qualitätsgrenze bleiben gleich. Wir bilden Lastspitzen ab und zählen verspätete oder wiederholte Antworten getrennt. Den gemessenen Stromverbrauch teilen wir durch die Zahl der richtigen, fristgerechten Antworten.",
-        "Im zweiten Versuch ändern wir nur die zeitliche Verteilung. Eine gemeinsame Verarbeitung kann Kosten senken und zugleich die vereinbarte Wartezeit überschreiten.",
-        "Neubau oder neuer Prozessor?",
-        "Mehr Durchsatz am vorhandenen Anschluss könnte einen Neubau aufschieben. Ist das Datennetz bereits ausgelastet, bringt ein schnellerer Prozessor wenig. Der Engpass entscheidet, wo zusätzliches Kapital sinnvoll ist.",
-        "Fristgerechte Anfragen",
-        "Energie je Anfrage"
+        [
+          "Ein schneller Prozessor reicht nicht",
+          "Ein Rechenzentrum ist ein Gebäude, in dem viele Computer zusammenarbeiten. Der Prozessor ist der Teil des Computers, der rechnet. Dieser Text erklärt, warum ein schneller Prozessor allein nicht reicht. Die wichtigste Frage lautet: Wie viele Aufträge werden mit demselben Strom pünktlich fertig?",
+          "Stellen Sie sich ein erfundenes Rechenzentrum vor. Kunden schicken Videos und möchten Untertitel. Jedes Video ist ein eigener Auftrag. Rechenzentren nennen so einen Auftrag „Anfrage“. Ein neuer Prozessor kann einen einzelnen Auftrag schneller erledigen. Der Betreiber will wissen, wie viele Aufträge an einem Tag pünktlich fertig werden."
+        ],
+        [
+          "Nicht nur der Prozessor braucht Strom",
+          "Während der Prozessor rechnet, arbeiten auch andere Teile. Der Speicher hält und bewegt die Daten für den Prozessor. Über das Netz schicken sich die Computer Daten. Die Kühlung führt die Wärme ab. Auch diese Teile brauchen Strom und Zeit.",
+          "Ist ein Teil langsam, wartet der schnelle Prozessor darauf. Deshalb fragen wir zuerst, wo gemessen wurde. Den Prozessor allein zu messen reicht nicht. Es zählt der Stromzähler des ganzen Rechenzentrums."
+        ],
+        [
+          "Zwei Prozessoren, gleiche Bedingungen",
+          "Der alte und der neue Prozessor bekommen dieselben Videos in derselben Reihenfolge. Beide müssen gleich genaue Untertitel liefern. Verspätete Aufträge zählen wir getrennt. Dann teilen wir den gemessenen Strom durch die Zahl der richtigen und pünktlichen Aufträge.",
+          "Im zweiten Test ändern wir nur, wann die Videos eintreffen. Das Rechenzentrum kann Aufträge sammeln und gemeinsam erledigen. Das kann günstiger sein. Wartende Kunden bekommen ihr Ergebnis dann aber vielleicht zu spät. Wird die zugesagte Zeit verpasst, hilft der niedrige Preis dem Kunden nicht."
+        ],
+        [
+          "Neues Gebäude oder neuer Prozessor?",
+          "Das hängt davon ab, welcher Teil des Rechenzentrums ausgelastet ist. Ist der Stromanschluss ausgelastet, kann ein neuer Prozessor helfen. Schafft er mit demselben Strom mehr Aufträge, kann ein neues Gebäude warten. Ist das Netz ausgelastet, bringt ein schnellerer Prozessor wenig. Dann geht es zuerst um das Netz.",
+          "Das Beispiel unten zeigt einen Tag im selben Rechenzentrum."
+        ]
       ]
     }
   },
@@ -52,40 +82,70 @@
     ],
     "copy": {
       "tr-TR": [
-        "Bir parçanın yolculuğu",
-        "Bir robotun ilk parçayı kusursuz yerleştirmesiyle vardiya sonunda sevke hazır bir paletin çıkması arasında uzun bir mesafe vardır. Hammadde partisi değişir, aparat aşınır, operatör yeni bir siparişe geçer. Makinenin hassasiyeti bu değişimlerin yalnızca bir bölümünü açıklar.",
-        "Bir üretim girişimini anlamak için hattın sonundan başlamak öğreticidir. Müşteri kaç parçayı teslim aldı? Kaçını yeniden işlemek gerekti? Teslim edilmeyen her parçanın geride bıraktığı süre ve malzemeyi hesaba katınca otomasyonun ekonomik karşılığı görünür.",
-        "Değişkenliği kayda geçirmek",
-        "Sabah ve gece vardiyalarını aynı ürün ailesi içinde karşılaştırmak, operatör deneyimi ile makine performansını ayırmaya yardım eder. Kalıp değişiminden sonra ilk kabul edilen parçaya kadar geçen süreyi ayrıca kaydetmek gerekir.",
-        "Toplam üretim artarken müşterinin kabul ettiği miktar aynı kalabilir. Bu durumda yeni bir makine almadan önce kalite kontrol kuyruğunun ne zaman uzadığını araştırırız. Ürünün beklediği süre, makinenin boş kaldığı süre kadar önemlidir.",
-        "Sermaye hangi aşamada bağlanır?",
-        "Yeni hat kurulurken avans, kurulum ve müşteri kabulü farklı tarihlerde gerçekleşir. Son ödeme kabul tutanağına bağlıysa, gelirle tahsilat arasındaki dönemi finanse etmek gerekebilir. İlk siparişin koşulları bu nedenle ikinci hattın kurulabileceği tarihi de etkiler.",
-        "Kabul edilen parça",
-        "Parça başına vardiya gideri"
+        [
+          "Asıl sayı, müşterinin kabul ettiği parçadır",
+          "Bir robot ilk parçayı kusursuz yapabilir. Bu, fabrikanın gün boyu iyi iş çıkaracağını göstermez. Bu yazı, neden müşterinin kabul ettiği parçaları saydığımızı anlatıyor.",
+          "Kurgusal bir fabrika düşünün. Fabrika, robotlu bir üretim hattında metal kapak yapıyor. Üretim hattı, parçanın sırayla geçtiği makinelerin bütünüdür. Gün içinde yeni metal gelir, makinenin parçaları aşınır ve çalışanlar başka bir siparişe geçer. Robot aynı kalsa da sonuç değişebilir."
+        ],
+        [
+          "Saymaya hattın sonundan başlarız",
+          "Önce iki soru sorarız. Müşteri kaç kapağı kabul etti? Fabrika kaç kapağı yeniden işledi? Kabul edilmeyen her kapak için de malzeme ve zaman harcanır. Robotun fabrikaya kazancı, bu kayıp hesaba katılınca görünür.",
+          "Çok üretmek tek başına yetmez. Fabrika daha çok kapak yapabilir, ama müşteri yine aynı sayıda kapak alabilir. O zaman yeni makineden önce kalite kontrol sırasına bakarız. Kalite kontrol, kapakların sağlam olup olmadığına bakılan yerdir. Kapaklar orada uzun süre bekliyor olabilir."
+        ],
+        [
+          "Sabah ile geceyi karşılaştırırız",
+          "Vardiya, bir ekibin gün içindeki çalışma süresidir. Fabrikada sabah ve gece vardiyası var. İki vardiyada aynı tür kapağı karşılaştırırız. Böylece çalışanın deneyimi ile makinenin durumunu ayırmak kolaylaşır.",
+          "Kalıp, metale biçim veren parçadır. Fabrika başka bir kapağa geçerken kalıbı değiştirir. Sonra ilk sağlam kapak çıkana kadar zaman geçer. Bu süreyi ayrıca yazarız."
+        ],
+        [
+          "Para ne zaman geliyor?",
+          "Fabrika yeni bir sipariş için ikinci bir hat kurmak istiyor. Müşteri paranın bir kısmını baştan ödüyor. Kalanını kapakları kabul edince ödüyor. Fabrika bu arada kurulumun parasını kendisi bulmalıdır. Bu yüzden ilk siparişin ödeme koşulları, ikinci hattın tarihini de etkiler.",
+          "Aşağıdaki hesap, aynı fabrikanın bir vardiyasını gösteriyor."
+        ]
       ],
       "en-GB": [
-        "Following one part",
-        "Between a perfect placement and a pallet ready for dispatch, material batches change, a fixture wears and an operator switches orders. Robot precision explains only part of the outcome.",
-        "Start at the dispatch bay. How many parts did the customer accept? How many required rework? Account for the time and material left in each rejected unit to understand the return on automation.",
-        "Recording variation",
-        "Compare morning and night shifts within a product family. Track time to the first accepted part after a tool change. This helps distinguish a training need from a machine issue.",
-        "Output can rise while accepted volume stays flat. Before buying another machine, examine the queue at inspection. Time spent waiting can matter as much as idle machine time.",
-        "When is capital tied up?",
-        "Deposits, installation and acceptance occur at different dates. A final payment tied to acceptance may leave a funding gap. The terms of the first contract can determine when a second line becomes feasible.",
-        "Accepted parts",
-        "Shift cost per part"
+        [
+          "What counts is what the customer accepts",
+          "A robot may make the first part perfectly. That does not show that the factory will do good work all day. This article explains why we count the parts the customer accepts.",
+          "Imagine a fictional factory. It makes metal lids on a production line with a robot. A production line is the set of machines a part passes through in order. During the day, new metal arrives, machine parts wear and the staff switch to another order. The result can change even when the robot stays the same."
+        ],
+        [
+          "We start counting at the end of the line",
+          "We first ask two questions. How many lids did the customer accept? How many lids did the factory have to rework? Every rejected lid has also used material and time. The gain from the robot becomes clear when this loss is counted.",
+          "Making more is not enough. The factory may make more lids while the customer accepts the same number. Then we look at the queue for quality control before buying a new machine. Quality control is where the lids are checked for faults. The lids may be waiting there for a long time."
+        ],
+        [
+          "We compare morning and night",
+          "A shift is the working time of one team during the day. The factory has a morning shift and a night shift. We compare the same type of lid in both. This makes it easier to tell staff experience from the state of the machine.",
+          "A shaping tool is the part that gives the metal its form. The factory changes this tool when it switches to another lid. Some time passes before the first good lid comes out. We record this time separately."
+        ],
+        [
+          "When does the money arrive?",
+          "The factory wants to set up a second line for a new order. The customer pays part of the money at the start. The rest comes when the customer accepts the lids. Until then, the factory has to find the money for the set-up itself. So the payment terms of the first order also affect the date of the second line.",
+          "The example below shows one shift at the same factory."
+        ]
       ],
       "de-DE": [
-        "Der Weg eines Bauteils",
-        "Zwischen der ersten präzisen Bewegung und einer versandfertigen Palette wechseln Materialchargen, Vorrichtungen verschleißen und Aufträge ändern sich. Die Präzision des Roboters erklärt nur einen Teil des Ergebnisses.",
-        "Wir beginnen beim Versand. Wie viele Teile nahm der Kunde ab? Wie viele erforderten Nacharbeit? In jedem Ausschussteil stecken Zeit und Material, die den Nutzen der Automatisierung beeinflussen.",
-        "Schwankungen erfassen",
-        "Wir vergleichen Früh- und Nachtschicht innerhalb einer Produktfamilie. Die Zeit vom Werkzeugwechsel bis zum ersten abgenommenen Teil hilft, den Schulungsbedarf von Maschinenproblemen zu trennen.",
-        "Die Produktion kann steigen, während die Abnahme gleich bleibt. Vor dem Kauf einer weiteren Maschine lohnt sich ein Blick auf die Warteschlange vor der Prüfung.",
-        "Wann ist Kapital gebunden?",
-        "Anzahlung, Montage und Abnahme fallen auf verschiedene Termine. Hängt die letzte Zahlung von der Abnahme ab, entsteht eine Finanzierungslücke. Die Bedingungen des ersten Auftrags bestimmen damit auch den Termin für die zweite Linie.",
-        "Abgenommene Teile",
-        "Schichtkosten je Teil"
+        [
+          "Es zählt, was der Kunde abnimmt",
+          "Ein Roboter kann das erste Teil perfekt fertigen. Das zeigt noch nicht, dass die Fabrik den ganzen Tag gut arbeitet. Dieser Text erklärt, warum wir die Teile zählen, die der Kunde abnimmt.",
+          "Stellen Sie sich eine erfundene Fabrik vor. Sie stellt Metalldeckel auf einer Fertigungslinie mit Roboter her. Eine Fertigungslinie ist die Reihe der Maschinen, die ein Teil durchläuft. Im Lauf des Tages kommt neues Metall, Maschinenteile nutzen sich ab und das Team wechselt den Auftrag. Das Ergebnis kann sich ändern, auch wenn der Roboter gleich bleibt."
+        ],
+        [
+          "Wir zählen am Ende der Linie",
+          "Zuerst stellen wir zwei Fragen. Wie viele Deckel hat der Kunde abgenommen? Wie viele Deckel musste die Fabrik nacharbeiten? Auch jeder abgelehnte Deckel hat Material und Zeit gekostet. Erst mit diesem Verlust sieht man, was der Roboter wirklich bringt.",
+          "Mehr herzustellen reicht nicht. Die Fabrik kann mehr Deckel fertigen, und der Kunde nimmt trotzdem gleich viele ab. Dann sehen wir vor dem Kauf einer Maschine auf die Warteschlange der Qualitätsprüfung. Dort wird geprüft, ob die Deckel in Ordnung sind. Vielleicht warten die Deckel dort lange."
+        ],
+        [
+          "Wir vergleichen Morgen und Nacht",
+          "Eine Schicht ist die Arbeitszeit eines Teams am Tag. Die Fabrik hat eine Frühschicht und eine Nachtschicht. Wir vergleichen in beiden dieselbe Art von Deckel. So lässt sich die Erfahrung des Teams leichter vom Zustand der Maschine trennen.",
+          "Ein Formwerkzeug gibt dem Metall seine Form. Die Fabrik wechselt es, wenn sie einen anderen Deckel fertigt. Bis zum ersten guten Deckel vergeht Zeit. Diese Zeit schreiben wir getrennt auf."
+        ],
+        [
+          "Wann kommt das Geld?",
+          "Die Fabrik will für einen neuen Auftrag eine zweite Linie aufbauen. Der Kunde zahlt einen Teil des Geldes am Anfang. Den Rest zahlt er, wenn er die Deckel abnimmt. Bis dahin muss die Fabrik den Aufbau selbst bezahlen. Die Zahlungsbedingungen des ersten Auftrags beeinflussen also auch den Termin der zweiten Linie.",
+          "Das Beispiel unten zeigt eine Schicht in derselben Fabrik."
+        ]
       ]
     }
   },
@@ -97,40 +157,70 @@
     ],
     "copy": {
       "tr-TR": [
-        "İki sistemi bir arada yaşatmak",
-        "Bir dağıtım şirketi, siparişleri yeni bir platforma taşırken açık iadeleri eski sistemde izlemeyi sürdürebilir. İlk bakışta birkaç haftalık bir ayrıntı gibi görünen bu tercih, iki kayıt düzeninin aynı anda çalışmasını gerektirir.",
-        "Sipariş numarasının eşleşmesi yeterli olmaz. Müşteri adresini değiştirdiğinde sevkiyatın hangi kaydı esas alacağı ve eski yetkilerin ne zaman sona ereceği de belirlenmelidir. Her istisna, geçiş ekibinin zamanından pay alır.",
-        "Son kullanıcıdan geriye doğru",
-        "Bir müşteri temsilcisinden aynı siparişi iki sistemde de bulmasını isteriz. Ardından iadeyi kimin onaylayabildiğini, hangi kaydın faturaya yansıdığını ve hatalı işlemin nasıl geri alınabileceğini izleriz. Bu küçük çalışma, veri aktarımının görünmez maliyetlerini açığa çıkarır.",
-        "Kurulumun başarı ölçüsü, son kaydın taşındığı tarih kadar eski sistemin hangi koşullarda kapatılabildiğidir. Geçmiş bir işlem için geriye dönük inceleme gerektiğinde erişim yolu açık kalmalıdır.",
-        "Tekrarlanabilir bir kurulum",
-        "İkinci müşteri ilk müşteriden farklı bir veri düzenine sahip olduğunda hangi hazırlıklar yeniden yapılır? Bu sorunun yanıtı büyümenin gerektirdiği uzman zamanını gösterir. Kuruluş başına düşen geçiş emeğini izlemek, lisans gelirini yorumlamak için iyi bir başlangıçtır.",
-        "Taşınan hesap",
-        "Hesap başına geçiş gideri"
+        [
+          "Program değiştirmek bir günde bitmez",
+          "Bir şirket eski programını bırakıp yeni bir programa geçebilir. Yeni programın ücreti bellidir. Geçiş sırasında harcanan emek ise kolay görünmez. Bu yazı, bu gizli gideri anlatıyor.",
+          "Kurgusal bir dağıtım şirketi düşünün. Şirket, mağazalara mal gönderiyor. Yeni siparişleri yeni programa yazıyor. Müşterilerin geri gönderdiği malları ise bir süre eski programda izliyor. Bu yüzden iki program birkaç hafta birlikte çalışıyor."
+        ],
+        [
+          "Aynı bilgi iki yerde durur",
+          "Kayıt, programda saklanan bilgidir. Örneğin bir müşterinin adı, adresi ve siparişleri kayıtta durur. Müşteri adresini değiştirince iki kayıt birbirinden farklı olabilir. Şirket, malı hangi adrese göndereceğine önceden karar vermelidir.",
+          "Yetki, bir çalışanın programda neyi yapabileceğini belirler. Örneğin bir çalışan iadeyi onaylayabilir. Şirket, eski programdaki yetkilerin ne zaman biteceğini de belirlemelidir. Böyle her özel durum geçiş ekibinin zamanını alır."
+        ],
+        [
+          "Küçük bir deneme gideri gösterir",
+          "Müşterilerle konuşan bir çalışandan aynı siparişi iki programda da bulmasını isteriz. Sonra üç soruya bakarız. İadeyi kim onaylayabiliyor? Faturada hangi programın bilgisi yazıyor? Yanlış bir işlem nasıl geri alınıyor? Bu deneme, kolay görünmeyen işleri ortaya çıkarır.",
+          "Son kaydın taşınması işin bittiğini göstermez. Şirketin eski programı da güvenle kapatabilmesi gerekir. Çalışanlar eski bir işleme sonradan bakmak isteyebilir. Bunun için bir yol açık kalmalıdır."
+        ],
+        [
+          "İkinci müşteride iş azalıyor mu?",
+          "Programı satan firma, aynı geçişi her yeni müşteride yapar. İkinci müşteri bilgilerini başka bir düzende tutabilir. O zaman hangi işler baştan yapılır? Çok iş baştan yapılıyorsa büyümek için daha çok uzman gerekir. Bu yüzden program satışından gelen paraya, geçiş emeğiyle birlikte bakarız.",
+          "Aşağıdaki hesap, aynı dağıtım şirketinin geçişini gösteriyor."
+        ]
       ],
       "en-GB": [
-        "Running two systems",
-        "A distributor may move orders to a new platform while keeping open returns in the old one. A minor exception leaves two sets of records running in parallel.",
-        "Matching order numbers is the beginning. Which address governs dispatch after an update? When do old permissions expire? Each exception takes staff time.",
-        "Work back from the user",
-        "Ask a service agent to find the same order in both systems. Follow who can approve a return, which record reaches billing and how to reverse an error. This small exercise reveals migration costs.",
-        "Success also depends on when the old system can close. Staff still need a route to inspect historical transactions when questions arise.",
-        "A repeatable installation",
-        "What has to be rebuilt for a second customer with a different data model? The answer shows how much specialist time growth requires. Migration effort per account puts licence revenue in context.",
-        "Migrated accounts",
-        "Migration cost per account"
+        [
+          "Changing software takes more than a day",
+          "A company may leave its old program and move to a new one. The price of the new program is known. The work spent on the move is harder to see. This article explains that hidden cost.",
+          "Imagine a fictional distributor. It sends goods to shops. It enters new orders in the new program. For a while, it still follows returned goods in the old one. So the two programs run side by side for a few weeks."
+        ],
+        [
+          "The same information sits in two places",
+          "A record is information stored in a program. For example, it holds a customer’s name, address and orders. When a customer changes address, the two records may differ. The company has to decide in advance which address the goods go to.",
+          "A permission sets what an employee can do in the program. For example, an employee may be able to approve a return. The company also has to decide when permissions in the old program end. Every special case like this takes up the team’s time."
+        ],
+        [
+          "A small test shows the cost",
+          "We ask an employee who talks to customers to find the same order in both programs. Then we look at three questions. Who can approve a return? Which program’s information appears on the invoice? How is a mistake undone? This test brings out work that is hard to see.",
+          "Moving the last record does not mean the work is finished. The company also has to be able to close the old program safely. Staff may need to look at an old transaction later. A way to do that has to stay open."
+        ],
+        [
+          "Is there less work for the second customer?",
+          "The firm that sells the program repeats this move with every new customer. The second customer may keep its information in a different order. Which work has to be done again? If much of it is repeated, growth needs more specialists. That is why we look at income from the program together with the work of moving.",
+          "The example below shows the move of the same distributor."
+        ]
       ],
       "de-DE": [
-        "Zwei Systeme zugleich",
-        "Ein Händler zieht Bestellungen um und lässt offene Retouren im alten System. Wegen einer kleinen Ausnahme laufen zwei Datenbestände parallel.",
-        "Gleiche Auftragsnummern reichen kaum aus. Welche Adresse gilt nach einer Änderung? Wann enden alte Zugriffsrechte? Jede Ausnahme bindet Personal.",
-        "Beim Nutzer beginnen",
-        "Ein Mitarbeiter sucht denselben Auftrag in beiden Systemen. Wir verfolgen die Freigabe der Retoure, die Rechnung und die Korrektur eines Fehlers. So werden Migrationskosten sichtbar.",
-        "Wichtig ist auch, wann sich das alte System abschalten lässt. Bei Rückfragen müssen frühere Vorgänge weiterhin nachvollziehbar sein.",
-        "Wiederholbare Einführung",
-        "Welche Schritte fallen bei einem zweiten Kunden mit anderem Datenmodell erneut an? Die Antwort zeigt den Personalbedarf beim Wachstum. Der Aufwand je Konto hilft, Lizenzerlöse einzuordnen.",
-        "Übertragene Konten",
-        "Wechselkosten je Konto"
+        [
+          "Ein Programmwechsel dauert länger als einen Tag",
+          "Eine Firma kann ihr altes Programm aufgeben und zu einem neuen wechseln. Der Preis des neuen Programms ist bekannt. Die Arbeit beim Wechsel sieht man nicht so leicht. Dieser Text erklärt diese verdeckten Kosten.",
+          "Stellen Sie sich einen erfundenen Händler vor. Er liefert Waren an Geschäfte. Neue Bestellungen trägt er in das neue Programm ein. Zurückgeschickte Waren verfolgt er eine Zeit lang noch im alten. Deshalb laufen beide Programme einige Wochen nebeneinander."
+        ],
+        [
+          "Dieselben Daten stehen an zwei Orten",
+          "Ein Kundenkonto enthält die Daten eines Kunden im Programm. Dazu gehören zum Beispiel Name, Adresse und Bestellungen. Ändert ein Kunde seine Adresse, können sich die beiden Konten unterscheiden. Die Firma muss vorher festlegen, an welche Adresse sie liefert.",
+          "Ein Zugriffsrecht legt fest, was eine Person im Programm tun darf. Sie darf zum Beispiel eine Rückgabe genehmigen. Die Firma muss auch festlegen, wann die Rechte im alten Programm enden. Jeder solche Sonderfall kostet das Team Zeit."
+        ],
+        [
+          "Ein kleiner Test zeigt die Kosten",
+          "Eine Person aus dem Kundendienst sucht dieselbe Bestellung in beiden Programmen. Dann prüfen wir drei Fragen. Wer darf eine Rückgabe genehmigen? Die Daten aus welchem Programm stehen auf der Rechnung? Wie macht man einen Fehler rückgängig? Dieser Test zeigt Arbeit, die man sonst leicht übersieht.",
+          "Mit dem letzten übertragenen Konto ist die Arbeit noch nicht fertig. Die Firma muss das alte Programm auch sicher abschalten können. Vielleicht muss das Team später einen alten Vorgang ansehen. Dafür muss ein Weg offen bleiben."
+        ],
+        [
+          "Wird es beim zweiten Kunden weniger Arbeit?",
+          "Der Anbieter des Programms wiederholt diesen Wechsel bei jedem neuen Kunden. Der zweite Kunde ordnet seine Daten vielleicht anders. Welche Arbeit fällt dann noch einmal an? Ist es viel, braucht das Wachstum mehr Fachleute. Deshalb betrachten wir die Einnahmen aus dem Programm zusammen mit dem Aufwand für den Wechsel.",
+          "Das Beispiel unten zeigt den Wechsel desselben Händlers."
+        ]
       ]
     }
   },
@@ -142,40 +232,70 @@
     ],
     "copy": {
       "tr-TR": [
-        "İlk sonuçtan sonra",
-        "Bir araştırma ekibi aylar süren çalışmanın ardından beklediği sonucu elde ettiğinde, önünde yeni bir tercih belirir. Deneyi daha büyük ölçekte yinelemek ile başka bir ekibin aynı sonuca ulaşıp ulaşamadığını sınamak farklı belirsizlikleri giderir.",
-        "İlk yol, ölçekte nelerin değişeceğini gösterir. İkincisi, araştırmacının deneyimine bağlı kalan ayrıntıları görünür kılar. İki sorunun aynı bütçe başlığında toplanması, sermayenin neyi açıklığa kavuşturacağını belirsizleştirir.",
-        "Bağımsız bir göz",
-        "Bir sonucu değerlendirecek kişi hangi kayıtları görmeli? Önceden belirlenmiş başarı eşiğini, incelemeye alınmayan gözlemlerin gerekçesini ve ilk sonuçla çelişen bulguları birlikte okumak gerekir.",
-        "Sonucun yalnızca bir bölümünü doğrulayabilmek de değerli olabilir. Böyle bir bulgu, hangi kullanım alanlarında ilerlenebileceğini ve hangi iddiaların henüz erken olduğunu ayırmaya yardım eder.",
-        "Araştırmanın zaman ufku",
-        "Her yeni çalışma bir sonraki kararı değiştirme gücüyle değerlendirilir. Aynı soruya benzer koşullarda tekrar yanıt aramak yerine, bir sonraki sermaye kararını hangi yeni gözlemin değiştireceğini önceden yazmak bütçeye anlam kazandırır.",
-        "Değerlendirilebilir kayıt",
-        "Kayıt başına inceleme gideri"
+        [
+          "İlk iyi sonuç yolun sonu değildir",
+          "Bir araştırma ekibi beklediği sonucu bir kez alabilir. Bu sonucun başka yerde de çıkıp çıkmayacağı henüz belli değildir. Bu yazı, ilk sonuçtan sonra neye bakıldığını anlatıyor.",
+          "Kurgusal bir ekip düşünün. Ekip, daha uzun süre dayanan bir pil geliştiriyor. İlk denemede pil gerçekten uzun dayandı. Ekip şimdi parasını nereye harcayacağını seçiyor."
+        ],
+        [
+          "İki yol, iki farklı soru",
+          "Birinci yolda ekip daha çok pil yapar ve denemeyi büyütür. Bu yol, sayı artınca nelerin değiştiğini gösterir. İkinci yolda başka bir ekip aynı pili yapmayı dener. Bu yol, sonucun ilk ekibin deneyimine bağlı olup olmadığını gösterir.",
+          "İki yolun parası tek bir kalemde toplanabilir. O zaman yatırımcı, paranın hangi soruyu yanıtlayacağını göremez. Bu yüzden iki bütçeyi ayrı görmek isteriz."
+        ],
+        [
+          "Dışarıdan bir uzman neyi görmeli?",
+          "Kayıt, bir denemede ne yapıldığını ve ne çıktığını yazan nottur. Uzman bu kayıtlarda üç şeyi birlikte okumalıdır. Birincisi başarı eşiğidir. Eşik, pilin başarılı sayılması için gereken en düşük süredir. Ekip bu süreyi denemeden önce yazmalıdır. İkincisi, hesaba katılmayan denemelerin nedenidir. Üçüncüsü, ilk sonuca uymayan denemelerdir.",
+          "Uzman sonucun yalnız bir bölümünü doğrulayabilir. Bu da işe yarar. Örneğin pil oda sıcaklığında uzun dayanır, ama soğukta dayanmayabilir. Ekip böylece nerede ilerleyebileceğini bilir. Hangi söz için henüz erken olduğunu da görür."
+        ],
+        [
+          "Yeni deneme hangi kararı değiştirecek?",
+          "Aynı denemeyi benzer koşullarda tekrarlamak yeni bir şey öğretmeyebilir. Bu yüzden ekipten önce bir not isteriz. Ekip bu nota, hangi sonucun yatırım kararını değiştireceğini yazar. Sonra yeni denemeye para ayrılır.",
+          "Aşağıdaki hesap, aynı ekibin pil kayıtlarının incelenmesini gösteriyor."
+        ]
       ],
       "en-GB": [
-        "After the first result",
-        "A team can repeat a study at scale or ask an independent group to examine the result. These choices address different uncertainties.",
-        "Scale reveals what changes with volume. An independent review can reveal dependence on individual expertise. Combining the two budgets can obscure what new capital will establish.",
-        "An independent reading",
-        "What records should a reviewer see? Read the original threshold alongside reasons for excluding observations and any findings that contradict the first result.",
-        "Partial confirmation can be useful. It helps distinguish credible applications from claims that still require work.",
-        "A research horizon",
-        "A study earns its place by informing the next decision. Write down which observation would change the allocation of capital before committing to another review.",
-        "Usable records",
-        "Review cost per record"
+        [
+          "A good first result is not the end",
+          "A research team may get the result it hoped for once. It is not yet clear whether the same result will appear elsewhere. This article explains what to look at after the first result.",
+          "Imagine a fictional team. It is developing a battery that lasts longer. In the first trial, the battery did last longer. The team now has to choose where to spend its money."
+        ],
+        [
+          "Two paths, two different questions",
+          "On the first path, the team makes more batteries and runs a larger trial. This shows what changes when the number grows. On the second path, another team tries to make the same battery. This shows whether the result depends on the experience of the first team.",
+          "The money for both paths may be put under one heading. Then an investor cannot see which question the money will answer. That is why we want to see two separate budgets."
+        ],
+        [
+          "What should an outside expert see?",
+          "A record is a note of what was done in a trial and what came out. The expert should read three things in these records together. The first is the success threshold. This is the shortest time the battery must last to count as a success. The team should write it down before the trial. The second is the reason why some trials were left out. The third is any trial that does not fit the first result.",
+          "The expert may confirm only part of the result. That is useful too. For example, the battery may last long at room temperature but not in the cold. The team then knows where it can move ahead. It also sees which claim is still too early."
+        ],
+        [
+          "Which decision will a new trial change?",
+          "Repeating the same trial under similar conditions may teach nothing new. So we first ask the team for a note. In it, the team writes which result would change the investment decision. Money is then set aside for the new trial.",
+          "The example below shows the review of the same team’s battery records."
+        ]
       ],
       "de-DE": [
-        "Nach dem ersten Ergebnis",
-        "Ein Team kann die Studie ausweiten oder eine unabhängige Gruppe um Prüfung bitten. Beide Wege klären unterschiedliche Fragen.",
-        "Die Erweiterung zeigt, was sich mit der Größenordnung ändert. Eine unabhängige Prüfung macht den Einfluss persönlicher Erfahrung sichtbar. Ein gemeinsames Budget kann diesen Unterschied verdecken.",
-        "Ein unabhängiger Blick",
-        "Welche Unterlagen braucht die prüfende Person? Zum ursprünglichen Grenzwert gehören die Gründe für ausgeschlossene Beobachtungen und widersprüchliche Ergebnisse.",
-        "Auch eine teilweise Bestätigung hat Wert. Sie grenzt glaubhafte Anwendungen von offenen Fragen ab.",
-        "Zeithorizont der Forschung",
-        "Entscheidend ist, wie ein Befund die nächste Entscheidung beeinflusst. Vor einer weiteren Prüfung halten wir fest, welche Beobachtung den Kapitaleinsatz verändern würde.",
-        "Verwertbare Einträge",
-        "Prüfkosten je Eintrag"
+        [
+          "Ein gutes erstes Ergebnis ist nicht das Ende",
+          "Ein Forschungsteam kann das erhoffte Ergebnis einmal erreichen. Ob es auch anderswo gelingt, ist noch offen. Dieser Text erklärt, worauf man nach dem ersten Ergebnis achtet.",
+          "Stellen Sie sich ein erfundenes Team vor. Es entwickelt eine Batterie, die länger hält. Im ersten Versuch hielt die Batterie wirklich länger. Jetzt muss das Team entscheiden, wofür es sein Geld ausgibt."
+        ],
+        [
+          "Zwei Wege, zwei verschiedene Fragen",
+          "Auf dem ersten Weg baut das Team mehr Batterien und macht einen größeren Versuch. Das zeigt, was sich bei größerer Zahl ändert. Auf dem zweiten Weg versucht ein anderes Team, dieselbe Batterie zu bauen. Das zeigt, ob das Ergebnis von der Erfahrung des ersten Teams abhängt.",
+          "Das Geld für beide Wege kann in einem gemeinsamen Posten stehen. Dann sieht ein Investor nicht, welche Frage das Geld beantworten soll. Deshalb möchten wir zwei getrennte Budgets sehen."
+        ],
+        [
+          "Was muss eine Fachperson von außen sehen?",
+          "Ein Eintrag hält fest, was in einem Versuch getan wurde und was herauskam. Die Fachperson sollte darin drei Dinge zusammen lesen. Das erste ist der Grenzwert. So lange muss die Batterie mindestens halten, damit der Versuch als Erfolg gilt. Das Team sollte ihn vor dem Versuch aufschreiben. Das zweite sind die Gründe für ausgelassene Versuche. Das dritte sind Versuche, die nicht zum ersten Ergebnis passen.",
+          "Vielleicht bestätigt die Fachperson nur einen Teil des Ergebnisses. Auch das hilft. Die Batterie hält zum Beispiel bei Raumtemperatur lange, aber nicht bei Kälte. Das Team weiß dann, wo es weitermachen kann. Es sieht auch, welche Aussage noch zu früh ist."
+        ],
+        [
+          "Welche Entscheidung ändert ein neuer Versuch?",
+          "Derselbe Versuch unter ähnlichen Bedingungen bringt vielleicht nichts Neues. Deshalb bitten wir das Team zuerst um eine Notiz. Darin steht, welches Ergebnis die Entscheidung über das Geld ändern würde. Danach wird Geld für den neuen Versuch eingeplant.",
+          "Das Beispiel unten zeigt die Prüfung der Batterie-Einträge desselben Teams."
+        ]
       ]
     }
   },
@@ -187,40 +307,55 @@
     ],
     "copy": {
       "tr-TR": [
-        "Deneme bütçesinin sınırı",
-        "Yeni bir teknolojiye ilk kaynak, bir kurumun yenilik bütçesinden gelebilir. Deneme sona erdiğinde hizmeti kullanmaya devam edecek bölümün harcama öncelikleri farklıdır. İlk anlaşmanın imzalanması, sonraki dönemin bütçesinde yer ayrıldığını göstermez.",
-        "Bu ayrım özellikle birden fazla birimin onay verdiği alımlarda belirgindir. Ürünü kullanan uzman, ödemeyi yapan birim ve sözleşmeyi imzalayan yetkili aynı sonucu farklı ölçülerle değerlendirir.",
-        "Yenileme kararının izi",
-        "Bir kurucuyla görüşürken ilk kullanımdan son siparişe kadar geçen süreyi olaylara ayırmak isteriz. Hangi aşamada yeni bir onay gerekti? Müşteri bir sonraki siparişten önce hangi koşulu değiştirdi? Bekleme süresinin nedeni neydi?",
-        "Tekrarlanan kullanım ile tekrarlanan gelir farklı kayıtlarda görünür. Ücretsiz uzatılan bir deneme, kullanım istatistiklerini güçlendirebilir. Ödeme takvimini incelemeden talebin sürekliliği hakkında hüküm vermek güçtür.",
-        "Büyümenin finansmanı",
-        "Her yeni müşteri için uzun bir değerlendirme dönemi gerekiyorsa satış ekibinin kapasitesi kadar işletme sermayesi de önem kazanır. Siparişle tahsilat arasındaki süreyi kısaltan bir sözleşme değişikliği, yeni bir pazara giriş takvimini öne çekebilir.",
-        "Ücretli yenileme",
-        "Yenileme başına satış gideri"
+        [
+          "Denemek, satın almak değildir",
+          "Bir müşteri yeni bir hizmeti denemeye başlayabilir. Bu, hizmeti ücretini ödeyerek sürdüreceği anlamına gelmez. Yatırımcı asıl buna bakar. Bu yazı, aradaki farkı tek bir kurgusal örnekle anlatıyor.",
+          "Bir firma, depodaki malları sayan bir program satıyor. Bir market zinciri bu programı üç ay deniyor. Zincir, deneme için küçük bir ücret ödüyor. Bu para, yeni fikirler için ayrılan bütçeden çıkıyor. Deneme bitince programın yıllık ücreti başlıyor. Yıllık ücreti depo bölümünün ödemesi gerekiyor. Depo bölümü bu parayı henüz ayırmadı. Bu yüzden deneme ücreti, yıllık ücretin de ödeneceğini göstermez."
+        ],
+        [
+          "Kim kullanıyor, kim ödüyor?",
+          "Market zincirinde üç kişi aynı programa farklı gözle bakıyor. Depo çalışanı, programın işini kolaylaştırıp kolaylaştırmadığına bakıyor. Depo müdürü, ücretin bütçesine sığıp sığmadığına bakıyor. Sözleşmeyi imzalayan yönetici, anlaşmanın koşullarına bakıyor. Yıllık ödeme, üçü de onay verince başlıyor.",
+          "Kullanım ile ödeme ayrı kayıtlarda durur. Örneğin firma denemeyi üç ay sonunda ücretsiz uzatabilir. Depo çalışanları programı her gün kullanır. Kullanım kaydı yükselir. Ödeme kaydına ise yeni para girmez. Bu yüzden iki kayda da bakmak gerekir."
+        ],
+        [
+          "Uzun deneme parayı bağlar",
+          "Deneme sürerken firma çalışanlarına maaş öder. Küçük deneme ücreti bu gideri karşılamaz. Yıllık ücret ise henüz gelmemiştir. Deneme uzadıkça firmanın elindeki para azalır. Yeni bir sözleşme ödemeyi öne alabilir. O zaman firma yeni bir pazara daha erken girebilir.",
+          "Bu yüzden bir kurucuya üç soru sorarız. Ödemeden önce kimin onayı gerekti? Müşteri hangi koşulu değiştirdi? Müşteri neden bekledi? Aşağıdaki hesap, aynı firmanın bütün denemelerini gösteriyor."
+        ]
       ],
       "en-GB": [
-        "The limits of a pilot budget",
-        "An innovation budget can fund a trial. The department that will keep using the service may have different spending priorities. A signed pilot gives little certainty about the next budget.",
-        "The user, the department paying and the signatory may judge the same outcome by different standards.",
-        "Following the renewal",
-        "Break the time between first use and the next order into events. Which step required approval? What did the customer change before reordering? What caused the wait?",
-        "Repeat use and repeat revenue appear in different records. Extending a free trial may lift usage. Payment records help establish whether demand will persist.",
-        "Financing growth",
-        "A long evaluation for every customer ties up working capital. Shortening the interval between order and payment can bring forward entry into a new market.",
-        "Paid renewals",
-        "Sales cost per renewal"
+        [
+          "Trying is not buying",
+          "A customer may start to try a new service. That does not mean the customer will pay to keep it. This is what an investor looks at first. This article explains the difference with one fictional example.",
+          "A company sells a program that counts the goods in a warehouse. A supermarket chain tries it for three months. The chain pays a small fee for the trial, using money set aside for new ideas. After the trial, a yearly fee starts. The warehouse department has to pay that fee. It has not set the money aside yet. So the trial fee does not show that the yearly fee will be paid too."
+        ],
+        [
+          "Who uses it and who pays?",
+          "Three people at the chain look at the same program in different ways. The warehouse worker asks whether it makes the work easier. The warehouse manager asks whether the price fits the budget. The director who signs the contract looks at its terms. The yearly payment starts when all three agree.",
+          "Use and payment are kept in separate records. For example, the company may extend the trial free of charge after the three months. The warehouse staff use the program every day. The record of use goes up. No new money appears in the payment record. That is why both records need to be read."
+        ],
+        [
+          "A long trial ties up money",
+          "During the trial, the company pays its staff. The small trial fee does not cover this cost. The yearly fee has not arrived yet. The longer the trial lasts, the less cash the company has. A new contract can bring the payment forward. The company may then enter a new market sooner.",
+          "So we ask a founder three questions. Whose approval was needed before the payment? Which condition did the customer change? Why did the customer wait? The example below covers all the trials of the same company."
+        ]
       ],
       "de-DE": [
-        "Grenzen eines Pilotbudgets",
-        "Ein Innovationsbudget bezahlt den Versuch. Die spätere Fachabteilung hat womöglich andere Prioritäten. Ein Pilotvertrag sagt wenig über die nächste Budgetrunde aus.",
-        "Nutzer, zahlende Abteilung und Zeichnungsberechtigte beurteilen dasselbe Ergebnis oft nach unterschiedlichen Maßstäben.",
-        "Der Weg zur Verlängerung",
-        "Wir zerlegen die Zeit zwischen Erstnutzung und Folgeauftrag in einzelne Ereignisse. Wann brauchte es eine Freigabe? Was änderte der Kunde vor der Bestellung? Wo entstand Wartezeit?",
-        "Wiederkehrende Nutzung und Umsatz stehen in unterschiedlichen Unterlagen. Eine kostenlose Verlängerung kann die Nutzung steigern. Zahlungsdaten helfen, dauerhafte Nachfrage einzuschätzen.",
-        "Wachstum finanzieren",
-        "Lange Prüfungen binden Betriebskapital. Eine kürzere Frist zwischen Auftrag und Zahlung kann den Eintritt in einen neuen Markt vorziehen.",
-        "Bezahlte Verlängerungen",
-        "Vertriebskosten je Verlängerung"
+        [
+          "Testen heißt noch nicht kaufen",
+          "Ein Kunde kann einen neuen Dienst testen. Das heißt noch nicht, dass er später dafür bezahlt. Genau darauf achtet ein Investor. Dieser Text erklärt den Unterschied an einem einzigen erfundenen Beispiel.",
+          "Eine Firma verkauft ein Programm, das Waren im Lager zählt. Eine Supermarktkette testet es drei Monate lang. Für den Test zahlt die Kette eine kleine Gebühr. Das Geld kommt aus einem Topf für neue Ideen. Nach dem Test beginnt die Jahresgebühr. Diese muss die Lagerabteilung bezahlen. Sie hat dafür noch kein Geld eingeplant. Die Testgebühr zeigt also nicht, dass auch die Jahresgebühr bezahlt wird."
+        ],
+        [
+          "Wer nutzt es und wer bezahlt?",
+          "In der Kette sehen drei Personen dasselbe Programm unterschiedlich. Die Lagerkraft fragt, ob es die Arbeit erleichtert. Die Lagerleitung fragt, ob der Preis ins Budget passt. Die Geschäftsführung unterschreibt und prüft die Vertragsbedingungen. Die jährliche Zahlung beginnt, wenn alle drei zustimmen.",
+          "Nutzung und Zahlung stehen in getrennten Unterlagen. Die Firma kann den Test nach den drei Monaten zum Beispiel kostenlos verlängern. Das Lagerteam nutzt das Programm dann jeden Tag. Die Nutzung steigt. Bei den Zahlungen kommt kein neues Geld hinzu. Deshalb muss man beide Unterlagen lesen."
+        ],
+        [
+          "Ein langer Test bindet Geld",
+          "Während des Tests bezahlt die Firma ihr Personal. Die kleine Testgebühr deckt diese Kosten nicht. Die Jahresgebühr ist noch nicht da. Je länger der Test dauert, desto weniger Geld hat die Firma. Ein neuer Vertrag kann die Zahlung vorziehen. Dann kann die Firma früher in einen neuen Markt gehen.",
+          "Deshalb stellen wir Gründern drei Fragen. Wer musste vor der Zahlung zustimmen? Welche Bedingung hat der Kunde geändert? Warum hat der Kunde gewartet? Das Beispiel unten zeigt alle Tests derselben Firma."
+        ]
       ]
     }
   }

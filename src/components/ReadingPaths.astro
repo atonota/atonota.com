@@ -1,7 +1,8 @@
 ---
+import { translator } from '../i18n/pick.mjs';
 interface Props { ctx:any; id:string }
 const {ctx,id}=Astro.props
-const t=(tr:string,en:string,de:string)=>ctx.locale==='tr-TR'?tr:ctx.locale==='de-DE'?de:en
+const t = translator(ctx.locale)
 const paths:Record<string,string[]>={
   about:['group','investment_focus','stewardship'], group:['about','portfolio','capital'],
   stewardship:['impressum','privacy','trust'], work:['research','vision'],

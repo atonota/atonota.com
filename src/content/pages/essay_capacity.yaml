@@ -6,17 +6,17 @@
     "tr-TR": {
       "status": "published",
       "title": "Kapasitenin bedeli",
-      "summary": "Bir veri merkezinin kapasitesini belirleyen işlemci hızı, elektrik bağlantısı ve teslim süresi arasındaki ilişki."
+      "summary": "Hızlı işlemci tek başına yetmez. Asıl soru, veri merkezinin aynı elektrikle zamanında kaç iş bitirdiğidir."
     },
     "en-GB": {
       "status": "published",
       "title": "The cost of capacity",
-      "summary": "How processor speed, power supply and deadlines shape data centre capacity."
+      "summary": "A fast processor is not enough. What matters is how many jobs a data centre finishes on time with the same electricity."
     },
     "de-DE": {
       "status": "published",
       "title": "Was Kapazität kostet",
-      "summary": "Wie Prozessortempo, Stromversorgung und Fristen die Kapazität eines Rechenzentrums bestimmen."
+      "summary": "Ein schneller Prozessor reicht nicht. Es zählt, wie viele Aufträge ein Rechenzentrum mit demselben Strom pünktlich schafft."
     }
   }
 }

@@ -2,6 +2,7 @@
 import MailLink from './MailLink.astro';
 import { company } from '../site.config.mjs';
 import { FOCUS_PAGES } from '../lib/focus-registry.mjs';
+import { pick } from '../i18n/pick.mjs';
 interface Props { locale: string; copy: any; title: string; guides: string }
 const { copy, title, guides, locale } = Astro.props;
 const focusError = locale === 'tr-TR'
@@ -10,7 +11,7 @@ const focusError = locale === 'tr-TR'
     ? 'Der Investitionsschwerpunkt allein reicht nicht aus. Beschreiben Sie, welches Problem Sie für wen lösen.'
     : 'The investment area alone is not enough. Describe the problem you solve and for whom.';
 const focusLabels = Object.fromEntries(Object.entries(FOCUS_PAGES).map(([id, page]) =>
-  [id.slice(6), page[locale as keyof typeof page][0]]));
+  [id.slice(6), pick(page, locale)[0]]));
 const mail = 'mailto:' + company.contact_channels.email + '?subject=' + encodeURIComponent(title);
 ---
 <section class="section band">

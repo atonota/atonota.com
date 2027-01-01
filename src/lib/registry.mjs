@@ -2,6 +2,7 @@
 // The owner's information architecture (BILGI-MIMARISI.yaml, DIL-VE-GILT.md) adapted to a holding:
 // pages, portfolio, investor relations, press, careers and legal pages.
 // Pure data and URL helpers: Astro pages and the Node tests both import this file.
+import { withAmerican } from '../i18n/american.mjs';
 import { JOURNAL } from './journal.mjs';
 import { FOCUS_PAGES } from './focus-registry.mjs';
 import { SITE_URL, SITE_BASE } from '../site.config.mjs';
@@ -10,6 +11,7 @@ import { SITE_URL, SITE_BASE } from '../site.config.mjs';
 export const LOCALES = [
   { code: 'de-DE', prefix: '/de', name: 'Deutsch', short: 'DE', og: 'de_DE' },
   { code: 'en-GB', prefix: '/en-gb', name: 'English (UK)', short: 'EN', og: 'en_GB' },
+  { code: 'en-US', prefix: '/en-us', name: 'English (US)', short: 'EN', og: 'en_US' },
   { code: 'tr-TR', prefix: '/tr', name: 'Türkçe', short: 'TR', og: 'tr_TR' },
 ];
 export const DEFAULT_LOCALE = 'de-DE';
@@ -17,7 +19,7 @@ export const LOCALE_CODES = LOCALES.map((l) => l.code);
 export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
 
 /** id -> menu label and path per locale (paths start with "/" or are empty for the home page). */
-export const PAGE_REGISTRY = {
+export const PAGE_REGISTRY = withAmerican({
   investment_focus: { 'de-DE': ['Unsere Bereiche', '/investitionsschwerpunkte'], 'en-GB': ['Our focus', '/investment-focus'], 'tr-TR': ['Alanlarımız', '/yatirim-alanlari'] },
   ...FOCUS_PAGES,
   ...JOURNAL,
@@ -76,7 +78,7 @@ export const PAGE_REGISTRY = {
   accessibility: { 'de-DE': ['Barrierefreiheit', '/barrierefreiheit'], 'en-GB': ['Accessibility', '/accessibility'], 'tr-TR': ['Erişilebilirlik', '/erisilebilirlik'] },
   site_map: { 'de-DE': ['Sitemap', '/sitemap'], 'en-GB': ['Sitemap', '/sitemap'], 'tr-TR': ['Site haritası', '/site-haritasi'] },
   thank_you: { 'de-DE': ['Danke', '/danke'], 'en-GB': ['Thank you', '/thank-you'], 'tr-TR': ['Teşekkürler', '/tesekkurler'] },
-};
+});
 
 /** System pages are never indexed and never listed in navigation or sitemaps. */
 export const SYSTEM_PAGES = new Set(['thank_you']);
