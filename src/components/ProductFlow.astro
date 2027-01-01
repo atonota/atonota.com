@@ -1,0 +1,510 @@
+---
+// One made-up job, step by step, with one decision (src/data/product-flows). The whole story is in the HTML: without the
+// script every step and both results read from top to bottom. The script stacks them and shows one at a time.
+import { translator } from '../i18n/pick.mjs';
+import Icon from './Icon.astro';
+import ProductFlowStep from './ProductFlowStep.astro';
+
+type Row = [label: string, value: string, state: 'ok' | 'wait' | 'stop' | 'plain'];
+type Step = { who: string; does: string; screen: { title: string; rows: Row[] } };
+interface Props {
+  locale: string;
+  flow: {
+    title: string;
+    story: string;
+    steps: Step[];
+    choice: { title: string; options: { label: string; steps: Step[] }[] };
+  };
+}
+const { flow, locale } = Astro.props;
+const t = translator(locale);
+const { steps, choice } = flow;
+const ahead = steps.length;
+const longest = ahead + Math.max(...choice.options.map((o) => o.steps.length));
+
+const count = (i: number, n: number) => t(`Adım ${i}, toplam ${n}`, `Step ${i} of ${n}`, `Schritt ${i} von ${n}`);
+const states = {
+  ok: { icon: 'check', text: t('Tamam', 'OK', 'In Ordnung') },
+  wait: { icon: 'clock', text: t('Bekliyor', 'Waiting', 'Wartet') },
+  stop: { icon: 'alert', text: t('Sorun var', 'Problem', 'Problem') },
+};
+const prompt = t('Bir seçenek seçin. Sonuç burada görünür.', 'Choose one option. The result appears here.', 'Wählen Sie eine Möglichkeit. Das Ergebnis erscheint hier.');
+const ending = t('Örnek burada bitti. Öbür seçeneği de deneyebilirsiniz.', 'The example ends here. You can try the other option as well.', 'Das Beispiel endet hier. Sie können auch die andere Möglichkeit ausprobieren.');
+const rowsChanged = (n: number) => t(
+  `Ekranda ${n} satır değişti.`,
+  n === 1 ? '1 row on the screen changed.' : `${n} rows on the screen changed.`,
+  n === 1 ? 'Auf dem Bildschirm hat sich 1 Zeile geändert.' : `Auf dem Bildschirm haben sich ${n} Zeilen geändert.`,
+);
+
+/** A row counts as changed when the screen before had the same label with another value or a new visible state. */
+function view(step: Step, before: Step | undefined, number: number, total: number, ending?: string) {
+  const old = new Map(before?.screen.rows.map((row) => [row[0], row]));
+  const rows = step.screen.rows.map(([label, value, state]) => {
+    const was = old.get(label);
+    return { label, value, state: state === 'plain' ? null : { name: state, ...states[state] }, changed: !!was && (was[1] !== value || (was[2] !== state && state !== 'plain')), was: was && was[1] !== value ? was[1] : null };
+  });
+  const changes = rows.filter((row) => row.changed).length;
+  const position = count(number, total);
+  return { ...step, ending, rows, number, position, software: step.who === 'corecore', say: [`${position}.`, `${step.who}.`, step.does, changes ? rowsChanged(changes) : '', ending].filter(Boolean).join(' ') };
+}
+const common = steps.map((step, i) => view(step, steps[i - 1], i + 1, longest));
+const options = choice.options.map((option) => ({
+  label: option.label,
+  steps: option.steps.map((step, i) => view(step, option.steps[i - 1] ?? steps.at(-1), ahead + i + 1, ahead + option.steps.length, i === option.steps.length - 1 ? ending : undefined)),
+}));
+---
+<section class="section" aria-labelledby="flow-title">
+  <div class="wrap">
+    <h2 id="flow-title">{t('Örnek iş akışı', 'Example workflow', 'Beispielablauf')}</h2>
+    <p class="note">{t('Bu örnekteki kişiler ve bilgiler uydurmadır. Ürün henüz kullanıma açık değil.', 'The people and details in this example are made up. The product is not available yet.', 'Die Personen und Angaben in diesem Beispiel sind erfunden. Das Produkt ist noch nicht verfügbar.')}</p>
+    <h3>{flow.title}</h3>
+    <p class="story">{flow.story}</p>
+    <div class="product-flow" data-flow data-ahead={ahead} data-wait-count={count(ahead + 1, longest)} data-wait={`${count(ahead + 1, longest)}. ${choice.title}. ${prompt}`} data-prompt={prompt}>
+      <div class="bar" role="group" aria-labelledby="flow-title" hidden>
+        <div class="progress">
+          <p data-count>{count(1, longest)}</p>
+          <div class="track" aria-hidden="true">{Array.from({ length: longest }, (_, i) => <i data-on={i === 0 ? '' : undefined}></i>)}</div>
+        </div>
+        <button type="button" class="btn btn-secondary" data-back aria-disabled="true">{t('Önceki adım', 'Previous step', 'Vorheriger Schritt')}</button>
+        <button type="button" class="btn btn-primary" data-next aria-disabled="false">{t('Sonraki adım', 'Next step', 'Nächster Schritt')}</button>
+        <button type="button" class="btn restart" data-restart aria-disabled="true">{t('Baştan başla', 'Start again', 'Von vorn beginnen')}</button>
+      </div>
+      <div class="stage">
+        {common.map((step) => <ProductFlowStep step={step} locale={locale} />)}
+        <div class="decision" data-decision>
+          <p class="plain-only number">{t(`Adım ${ahead + 1}`, `Step ${ahead + 1}`, `Schritt ${ahead + 1}`)}</p>
+          <h4 id="flow-choice">{choice.title}</h4>
+          <p class="plain-only">{t('Bu adımda iki seçenek var. İki sonucu da aşağıda okuyabilirsiniz.', 'There are two options at this step. You can read both results below.', 'An dieser Stelle gibt es zwei Möglichkeiten. Beide Ergebnisse stehen darunter.')}</p>
+          <div class="switcher" role="radiogroup" aria-labelledby="flow-choice" data-switcher hidden>
+            <span class="thumb" data-thumb aria-hidden="true"></span>
+            {options.map(({ label }, i) => (
+              <label class="chip-option"><input type="radio" name="flow-option" value={i} autocomplete="off" /><span class="mark" aria-hidden="true"><Icon name="check" /></span><span>{label}</span></label>
+            ))}
+          </div>
+          <div class="results">
+            <p class="prompt" data-empty hidden>{prompt}</p>
+            {options.map(({ label, steps: results }, o) => (
+              <div class="result" data-option={o}>
+                <h5 class="plain-only">{label}</h5>
+                {results.map((step) => <ProductFlowStep step={step} locale={locale} ending={step.ending} />)}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+
+{/* Runs as soon as the example is parsed, so the steps are stacked before they are painted. If it does not run,
+    nothing is marked ready and the whole text stays visible. */}
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-flow]');
+    if (!root) return;
+    var all = function (selector, from) { return Array.prototype.slice.call((from || root).querySelectorAll(selector)); };
+    var one = function (selector) { return root.querySelector(selector); };
+    var ahead = Number(root.dataset.ahead);
+    var decision = one('[data-decision]');
+    var empty = one('[data-empty]');
+    var common = all('.stage > [data-step]');
+    var groups = all('[data-option]').map(function (group) { return all('[data-step]', group); });
+    var longest = ahead + Math.max.apply(null, groups.map(function (group) { return group.length; }));
+    var radios = all('input');
+    var back = one('[data-back]');
+    var next = one('[data-next]');
+    var restart = one('[data-restart]');
+    var switcher = one('[data-switcher]');
+    var status = one('[role="status"]');
+    var counter = one('[data-count]');
+    var start = counter.textContent;
+    var marks = all('.track i');
+    var at = 0;
+    var option = -1;
+
+    // Steps before the current one wait above it, later ones below. inert takes effect at once.
+    function place(el, offset) {
+      el.inert = offset !== 0;
+      if (offset) el.setAttribute('data-off', offset < 0 ? 'before' : 'after');
+      else el.removeAttribute('data-off');
+    }
+    function end() { return option < 0 ? ahead : ahead + groups[option].length - 1; }
+    function allow(button, on) { button.setAttribute('aria-disabled', String(!on)); }
+    function show(speak) {
+      var waiting = at === ahead && option < 0;
+      var total = option < 0 || at < ahead ? longest : ahead + groups[option].length;
+      common.forEach(function (el, i) { place(el, i - at); });
+      place(decision, at < ahead ? 1 : 0);
+      place(empty, option < 0 ? 0 : -1);
+      groups.forEach(function (group, g) {
+        group.forEach(function (el, i) { place(el, g === option ? ahead + i - Math.max(at, ahead) : g - option); });
+      });
+      radios.forEach(function (radio, i) { radio.checked = i === option; });
+      if (option < 0) switcher.removeAttribute('data-pick');
+      else switcher.setAttribute('data-pick', String(option));
+      var step = at < ahead ? common[at] : option < 0 ? null : groups[option][at - ahead];
+      counter.textContent = step && at >= ahead ? step.dataset.position : waiting ? root.dataset.waitCount : step.dataset.position;
+      marks.forEach(function (mark, i) { mark.toggleAttribute('data-on', i <= at); mark.hidden = i >= total; });
+      allow(back, at > 0);
+      allow(restart, at > 0);
+      allow(next, at < end());
+      if (speak) status.textContent = step ? step.dataset.say : root.dataset.wait;
+    }
+    function go(to) { at = to; show(true); }
+
+    back.addEventListener('click', function () { if (at > 0) go(at - 1); });
+    next.addEventListener('click', function () {
+      if (at < end()) go(at + 1);
+      else if (option < 0) status.textContent = root.dataset.prompt;
+    });
+    restart.addEventListener('click', function () {
+      if (at === 0) return;
+      option = -1;
+      switcher.removeAttribute('data-slide');
+      go(0);
+    });
+    radios.forEach(function (radio, i) {
+      radio.addEventListener('change', function () {
+        // The ground appears in the first chosen cell and slides only from one cell to the other.
+        if (option >= 0) switcher.setAttribute('data-slide', '');
+        option = i;
+        go(ahead);
+      });
+    });
+    // The controls are hidden in the HTML: without this script they would do nothing.
+    all('[hidden]').forEach(function (el) { el.hidden = false; });
+    show(false);
+    root.setAttribute('data-ready', '');
+  })();
+</script>
+
+<style>
+  h3 {
+    margin-block-start: var(--sp-6);
+  }
+
+  .note,
+  .story {
+    max-inline-size: var(--text-max);
+    margin-block-start: var(--sp-3);
+  }
+
+  .note {
+    color: var(--c-ink-2);
+  }
+
+  .story {
+    font-size: var(--fs-text);
+  }
+
+  .product-flow {
+    display: block;
+    margin-block-start: var(--sp-5);
+  }
+
+  /* Without the script: one step under the other. */
+  .stage,
+  .decision,
+  .results,
+  .result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+
+  .number {
+    color: var(--c-ink-2);
+    font-weight: var(--fw-strong);
+  }
+
+  h4 {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-medium);
+  }
+
+  h5 {
+    margin: 0;
+    font-size: var(--fs-text);
+    font-weight: var(--fw-strong);
+    line-height: 1.3;
+  }
+
+  [data-ready] .plain-only {
+    display: none;
+  }
+
+  /* The buttons stand above the steps, so a longer or shorter step never moves them. */
+  [data-ready] .bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: var(--sp-3);
+    margin-block-end: var(--sp-5);
+  }
+
+  .progress,
+  .restart {
+    grid-column: 1 / -1;
+  }
+
+  .progress {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  [data-count] {
+    font-weight: var(--fw-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .track {
+    display: flex;
+    gap: var(--sp-1);
+    max-inline-size: var(--action-max);
+  }
+
+  .track i {
+    flex: 1;
+    block-size: var(--sp-1);
+    background: var(--c-surface-3);
+  }
+
+  .track i::before {
+    content: "";
+    display: block;
+    block-size: 100%;
+    background: var(--c-primary-ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .track i[data-on]::before {
+    transform: none;
+  }
+
+  .restart {
+    background: transparent;
+    color: var(--c-primary-ink);
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline);
+    text-underline-offset: var(--underline-offset);
+  }
+
+  .restart:hover {
+    background: var(--c-surface-2);
+  }
+
+  /* A button that cannot be used now keeps its place and the focus. */
+  .btn[aria-disabled="true"] {
+    --c-focus: var(--c-ink);
+    border-color: transparent;
+    background: var(--c-surface-2);
+    color: var(--c-ink-2);
+    text-decoration: none;
+    cursor: default;
+  }
+
+  [data-ready] :is(.stage, .results) {
+    gap: 0;
+  }
+
+  [data-ready] .result {
+    display: contents;
+  }
+
+  [data-ready] :global(:is(.stage > *, .prompt, .result > *)) {
+    grid-area: 1 / 1;
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur) var(--ease);
+  }
+
+  /* Hidden steps still size the shared cell. A leaving step stays visible while it fades; a coming one can be used at once. */
+  [data-ready] :global([data-off]:is(.stage > *, .prompt, .result > *)) {
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur) var(--ease), visibility var(--dur-fast) var(--ease);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(var(--sp-3));
+  }
+
+  [data-ready] :global([data-off="before"]:is(.stage > *, .prompt, .result > *)) {
+    transform: translateY(calc(-1 * var(--sp-3)));
+  }
+
+  [data-ready] .decision {
+    align-content: start;
+    gap: var(--sp-4);
+  }
+
+  /* One frame, two cells of the same size and one ground that moves between them. */
+  [data-ready] .switcher {
+    --gap: var(--sp-1);
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: var(--gap);
+    max-inline-size: var(--measure);
+    padding: var(--gap);
+    border: var(--line-w) solid var(--c-field-border);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+
+  .thumb,
+  .switcher .chip-option {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .thumb {
+    border-radius: var(--r-sm);
+    background: var(--c-primary-ink);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+
+  [data-pick] .thumb {
+    opacity: 1;
+  }
+
+  [data-slide] .thumb {
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur) var(--ease);
+  }
+
+  .switcher label:last-child {
+    grid-row: 2;
+  }
+
+  [data-pick="1"] .thumb {
+    transform: translateY(calc(100% + var(--gap)));
+  }
+
+  .switcher .chip-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: min(var(--sp-3), 3vw);
+    padding: var(--sp-3) min(var(--sp-3), 3vw);
+    border-radius: var(--r-sm);
+    background: transparent;
+    font-weight: var(--fw-medium);
+    text-align: start;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+
+  .switcher .chip-option:hover {
+    background: var(--c-surface-2);
+  }
+
+  .switcher .chip-option:has(input:checked) {
+    --c-focus: currentColor;
+    background: transparent;
+    color: var(--c-bg);
+  }
+
+  /* At the edge of the cell the light focus bar would run into the light frame: a strip of the ground keeps it apart. */
+  :global(html[data-kbd]) .switcher .chip-option:has(input:checked):has(input:focus) {
+    box-shadow:
+      inset 0 calc(-1 * var(--focus-bar)) 0 0 var(--c-primary-ink),
+      inset 0 calc(-2 * var(--focus-bar)) 0 0 var(--c-focus);
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    inline-size: min(var(--icon), 7vw);
+    block-size: min(var(--icon), 7vw);
+    border: var(--line-w) solid currentColor;
+    border-radius: var(--r-pill);
+  }
+
+  /* Large text in a narrow screen: the words get the whole line, below the mark. */
+  @container (width < 15rem) {
+    .switcher .chip-option {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-1);
+    }
+  }
+
+  .mark :global(.icon) {
+    inline-size: 80%;
+    block-size: 80%;
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+
+  .chip-option:has(input:checked) .mark :global(.icon) {
+    opacity: 1;
+  }
+
+  [data-ready] .prompt {
+    display: grid;
+    align-self: start;
+    place-content: center;
+    min-block-size: var(--sp-10);
+    padding: var(--sp-5);
+    border-radius: var(--r-md);
+    background: var(--c-surface-2);
+    color: var(--c-ink-2);
+    text-align: center;
+  }
+
+  @media (min-width: 48rem) {
+    [data-ready] .bar {
+      grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+      align-items: center;
+    }
+
+    .progress,
+    .restart {
+      grid-column: auto;
+    }
+
+    [data-ready] .switcher {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-inline-size: none;
+    }
+
+    .switcher label:last-child {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    [data-pick="1"] .thumb {
+      transform: translateX(calc(100% + var(--gap)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-ready] :global([data-off]:is(.stage > *, .prompt, .result > *)) {
+      transform: none;
+    }
+
+    [data-ready] :global(:is(.stage > *, .prompt, .result > *)),
+    [data-ready] :global([data-off]:is(.stage > *, .prompt, .result > *)),
+    .track i::before,
+    .thumb,
+    [data-slide] .thumb,
+    .mark :global(.icon),
+    .switcher .chip-option {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .thumb,
+    .track i[data-on]::before {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+
+    .switcher .chip-option:has(input:checked) {
+      forced-color-adjust: none;
+      color: HighlightText;
+    }
+
+    :global(html[data-kbd]) .switcher .chip-option:has(input:focus) {
+      outline: var(--focus-outline) solid CanvasText;
+    }
+  }
+</style>
