@@ -1,0 +1,181 @@
+---
+// The open source page: the company's view, its evidence, the comparison, the value for each reader, what
+// stays private and the repositories. The limits and the contribution section follow from the page record.
+import Icon from '../Icon.astro';
+import Situations from './Situations.astro';
+import SourceLink from './SourceLink.astro';
+import { translator } from '../../i18n/pick.mjs';
+import { fillTokens } from '../../loaders/yaml-records.mjs';
+import { site } from '../../site.config.mjs';
+import { registryLabel } from '../../lib/registry.mjs';
+import { AI_NOTE, CHECKED, COMPARE, MIT, READERS, REPOSITORIES, REPOSITORY_HEAD, SCOPE, VALUES, VIEW, WORLD } from '../../data/open-source.mjs';
+
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const pickText = translator(ctx.locale);
+const t = ([tr, en, de]: string[]): string => fillTokens(pickText(tr, en, de), 'open-source');
+/** "3 Nisan 2014 Perşembe günü", or only the month when the source gives no day. */
+const date = (iso: string) =>
+  new Intl.DateTimeFormat(ctx.locale, iso.length === 7 ? { month: 'long', year: 'numeric', timeZone: 'UTC' } : { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(iso.length === 7 ? `${iso}-01` : iso)) + (iso.length > 7 && ctx.locale.startsWith('tr') ? ' günü' : '');
+---
+<section data-open-source class="section" aria-labelledby="os-view">
+  <div class="wrap view">
+    <div class="stance">
+      <h2 id="os-view">{t(VIEW.title)}</h2>
+      <p class="section-lead">{t(VIEW.lead)}</p>
+      <p>{t(VIEW.stance)}</p>
+      <p>{t(VIEW.status)}</p>
+    </div>
+    <div class="places">
+      <p>{t(VIEW.places)}</p>
+      <dl class="points">
+        {VIEW.points.map((point) => <div><dt>{t(point.title)}</dt><dd>{t(point.text)}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section data-open-source class="section band" aria-labelledby="os-world">
+  <div class="wrap">
+    <div class="section-head"><h2 id="os-world">{t(WORLD.title)}</h2><p class="section-lead">{t(WORLD.lead)}</p></div>
+    <ol class="events" role="list">
+      {WORLD.events.map((event) => (
+        <li>
+          <time datetime={event.date}>{date(event.date)}</time>
+          <h3>{t(event.title)}</h3>
+          <p>{t(event.text)}</p>
+          <div class="links">{event.sources.map((source) => <><SourceLink ctx={ctx} href={source.href}>{t(source.label)}</SourceLink>{' '}</>)}</div>
+        </li>
+      ))}
+    </ol>
+    <p class="footnote">{t(WORLD.note)}</p>
+  </div>
+</section>
+
+<section data-open-source class="section" aria-labelledby="os-compare" data-compare>
+  <div class="wrap">
+    <div class="section-head"><h2 id="os-compare">{t(COMPARE.title)}</h2><p class="section-lead">{t(COMPARE.lead)}</p></div>
+    <Situations t={t} />
+    <div class="ai-note">
+      <h3>{t(AI_NOTE.title)}</h3>
+      <div><p>{t(AI_NOTE.text)}</p><SourceLink ctx={ctx} href={AI_NOTE.source.href}>{t(AI_NOTE.source.label)}</SourceLink></div>
+    </div>
+  </div>
+</section>
+
+<section data-open-source class="section band" aria-labelledby="os-values">
+  <div class="wrap">
+    <div class="section-head"><h2 id="os-values">{t(VALUES.title)}</h2><p class="section-lead">{t(VALUES.lead)}</p></div>
+    <ul class="readers" role="list">
+      {READERS.map((reader) => (
+        <li>
+          <span class="pillar-icon"><Icon name={reader.icon} /></span>
+          <h3>{t(reader.title)}</h3>
+          <p>{t(reader.text)}</p>
+          <p class="example"><strong>{t(VALUES.example)}.</strong> {t(reader.example)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section data-open-source class="section" aria-labelledby="os-scope">
+  <div class="wrap">
+    <div class="section-head"><h2 id="os-scope">{t(SCOPE.title)}</h2><p class="section-lead">{t(SCOPE.lead)}</p></div>
+    <div class="scope">
+      {[{ ...SCOPE.open, icon: 'check' }, { ...SCOPE.closed, icon: 'lock' }].map((side) => (
+        <div>
+          <h3>{t(side.title)}</h3>
+          <ul role="list">{side.items.map((item) => <li><Icon name={side.icon} /><span>{t(item)}</span></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="footnote">{t(SCOPE.note)}</p>
+  </div>
+</section>
+
+<section data-open-source class="section band" aria-labelledby="os-repos">
+  <div class="wrap">
+    <div class="section-head"><h2 id="os-repos">{t(REPOSITORY_HEAD.title)}</h2><p class="section-lead">{t(REPOSITORY_HEAD.lead)}</p></div>
+    <div class="repos" data-repos>
+      {REPOSITORIES.map((group) => (
+        <div>
+          <h3>{t(group.title)}</h3>
+          <ul role="list">
+            {group.items.map((item) => (
+              <li><SourceLink ctx={ctx} href={`${site.githubOrgUrl}/${item.repo}`}><span translate="no">{item.repo}</span></SourceLink><p>{t(item.text)}</p></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="footnote">{t(REPOSITORY_HEAD.checked)}: <time datetime={CHECKED}>{date(CHECKED)}</time></p>
+    <div class="mit">
+      <h3>{t(MIT.title)}</h3>
+      <dl>{MIT.rules.map((rule) => <div><dt>{t(rule.title)}</dt><dd>{t(rule.text)}</dd></div>)}</dl>
+      <p>{t(MIT.brand)}</p>
+      <div class="links">
+        <SourceLink ctx={ctx} href={MIT.source.href}>{t(MIT.source.label)}</SourceLink>{' '}
+        <a class="more" href={ctx.page('terms')}><span>{registryLabel('terms', ctx.locale)}</span><Icon name="arrow" /></a>{' '}
+        <a class="more" href={ctx.page('media')}><span>{registryLabel('media', ctx.locale)}</span><Icon name="arrow" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { overflow-wrap: break-word; }
+  h2, h3, p, dl, dd, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  .footnote { margin-block-start: var(--sp-6); }
+  dt, h3, time { min-inline-size: 0; }
+  .view, .stance, .places, .ai-note > div, .events, .events li, .readers, .readers li, .scope, .repos, .ai-note { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .view { gap: var(--sp-7); }
+  .stance { gap: var(--sp-5); }
+  .places { gap: var(--sp-4); }
+  .ai-note > div { gap: var(--sp-3); justify-items: start; }
+  .points > div { display: grid; gap: var(--sp-1); padding-block: var(--sp-4); border-block-start: var(--line-w) solid var(--c-line); }
+  dt { font-size: var(--fs-h3); font-weight: var(--fw-medium); }
+  dd, .events p, .readers p, .repos p, .ai-note p, .mit > p { color: var(--c-ink-2); }
+
+  .events { gap: var(--sp-7) var(--sp-6); }
+  .events li { gap: var(--sp-3); }
+  .events time { color: var(--c-primary-ink); font-weight: var(--fw-medium); }
+  .links { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); min-inline-size: 0; }
+
+  /* A long name breaks inside the page when the text is very large. */
+  .links > a, .links > a > span { min-inline-size: 0; max-inline-size: 100%; }
+
+  .ai-note { gap: var(--sp-4); margin-block-start: var(--sp-7); }
+
+  .readers { gap: var(--sp-7) var(--sp-6); }
+  .readers li { gap: var(--sp-3); }
+  .readers .example { color: var(--c-ink); }
+
+  .scope { gap: var(--sp-5); }
+  .scope > div { padding: var(--sp-5); border-radius: var(--r-md); background: var(--c-surface); }
+  .scope ul { display: grid; gap: var(--sp-3); margin-block-start: var(--sp-4); }
+  .scope li { display: flex; align-items: start; gap: var(--sp-3); }
+  .scope li > span { min-inline-size: 0; }
+  .scope li > :global(svg) { flex: none; margin-block-start: var(--sp-1); color: var(--c-primary-ink); }
+
+  .repos { gap: var(--sp-6); }
+  .repos ul { display: grid; gap: var(--sp-4); margin-block-start: var(--sp-3); }
+
+  .mit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); margin-block-start: var(--sp-7); padding: var(--sp-5); border-radius: var(--r-md); background: var(--c-surface); }
+  .mit dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .mit dt { font-size: var(--fs-body); color: var(--c-primary-ink); }
+
+  @media (min-width: 40rem) {
+    .events, .readers, .scope, :global([aria-labelledby="sec-limits"] .pillars) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 56rem) {
+    .view { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--sp-8); align-items: start; }
+    .repos, .mit dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ai-note { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--sp-6); }
+    .scope > div, .mit { padding: var(--sp-6); }
+  }
+  @media (min-width: 72rem) {
+    .events, .readers, :global([aria-labelledby="sec-limits"] .pillars) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

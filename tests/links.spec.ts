@@ -1,4 +1,5 @@
 import { focusSources } from "../src/lib/focus-sources.mjs";
+import { SOURCES } from '../src/data/open-source.mjs';
 import { expect, test } from '@playwright/test';
 import { BASE_URL } from '../playwright.config';
 import { company, site, SITE_BASE } from '../src/site.config.mjs';
@@ -24,6 +25,8 @@ const LEGAL_HOSTS = new Set([
   'learn.microsoft.com',
 ]);
 const LEGAL_PAGES = new Set(ROUTES.filter((r) => r.record.legal).map((r) => rel(r.path)));
+// The open source page cites its sources, by exact address.
+const CITING_PAGES = new Set(ROUTES.filter((r) => r.kind === 'page' && r.id === 'open_source').map((r) => rel(r.path)));
 // The one e-mail address and the one number the site may link to (src/site.config.mjs).
 const MAIL = `mailto:${company.contact_channels.email}`;
 const PHONE = `tel:${company.contact_channels.phone.replace(/\s+/g, '')}`;
@@ -54,7 +57,7 @@ test('internal links and in-page anchors resolve on every page; addresses have n
       continue;
     }
     if (target.origin !== origin) {
-      if (!Object.values(focusSources).some(([, , url]) => url === href) && !PROFILES.has(href) && !ALLOWED_HOSTS.has(target.host) && !(LEGAL_PAGES.has(from) && LEGAL_HOSTS.has(target.host))) problems.push(`${label(from)} links to an unexpected host: ${href}`);
+      if (!Object.values(focusSources).some(([, , url]) => url === href) && !(CITING_PAGES.has(from) && SOURCES.includes(href)) && !PROFILES.has(href) && !ALLOWED_HOSTS.has(target.host) && !(LEGAL_PAGES.has(from) && LEGAL_HOSTS.has(target.host))) problems.push(`${label(from)} links to an unexpected host: ${href}`);
       if (target.protocol !== 'https:') problems.push(`${label(from)} uses a non-https link: ${href}`);
       continue;
     }

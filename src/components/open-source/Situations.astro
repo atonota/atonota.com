@@ -1,0 +1,126 @@
+---
+// The comparison: one situation at a time, three options side by side. The choice is a group of radio
+// buttons and the rest is CSS, so it works without JavaScript and every text is in the HTML. All
+// situations share one grid cell: the box is as tall as the longest one and nothing below it moves.
+import Icon from '../Icon.astro';
+import { CASES, COMPARE, OPTIONS } from '../../data/open-source.mjs';
+interface Props { t: (text: string[]) => string }
+const { t } = Astro.props;
+---
+<div class="situations">
+  <fieldset>
+    <legend>{t(COMPARE.legend)}</legend>
+    <div class="switcher" data-choices>
+      <span class="thumb" data-thumb aria-hidden="true"></span>
+      {CASES.map((item, i) => (
+        <><label class="chip-option"><input type="radio" name="os-situation" value={i} checked={i === 0} autocomplete="off" /><span>{t(item.label)}</span></label>{' '}</>
+      ))}
+    </div>
+  </fieldset>
+  <div class="cases" aria-live="polite">
+    {CASES.map((item, i) => (
+      <article data-case={i}>
+        <h3>{t(item.title)}</h3>
+        <div class="options">
+          {item.results.map((result, n) => (
+            <section>
+              <h4>{t(OPTIONS[n])}</h4>
+              <p>{t(result)}</p>
+            </section>
+          ))}
+        </div>
+        <div class="weak">
+          <Icon name="scale" />
+          <p><strong>{t(COMPARE.weak)}.</strong> {t(item.weak)}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+<style>
+  .situations { container: situations / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; margin-block-end: var(--sp-3); font-weight: var(--fw-medium); }
+  /* One frame holds every choice. The marked ground is as large as one cell and slides from cell to cell. */
+  .switcher {
+    --cols: 1;
+    --rows: 6;
+    --x: 0;
+    --y: var(--n, 0);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    overflow: hidden;
+    border: var(--line-w) solid var(--c-field-border);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+  .thumb {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: calc(100% / var(--cols));
+    block-size: calc(100% / var(--rows));
+    background: var(--c-inverse);
+    transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%));
+    transition: transform var(--dur) var(--ease);
+  }
+  .switcher .chip-option { min-inline-size: 0; padding: var(--sp-3); border-radius: 0; background: transparent; font-weight: var(--fw-medium); overflow-wrap: break-word; }
+  .chip-option > span { min-inline-size: 0; }
+  .switcher .chip-option:hover:not(:has(input:checked)) { background: var(--c-surface-2); }
+  .switcher .chip-option:has(input:checked) > span { text-decoration: underline; text-underline-offset: var(--underline-offset); }
+  /* The keyboard bar is straight, so the frame loses its round corners while it shows. */
+  :global(html[data-kbd]) .switcher:has(input:focus),
+  :global(html:not(.js)) .switcher:has(input:focus-visible) { border-radius: 0; }
+
+  .switcher:has([value="1"]:checked) { --n: 1; --x2: 1; --y2: 0; --x3: 1; --y3: 0; }
+  .switcher:has([value="2"]:checked) { --n: 2; --x2: 0; --y2: 1; --x3: 2; --y3: 0; }
+  .switcher:has([value="3"]:checked) { --n: 3; --x2: 1; --y2: 1; --x3: 0; --y3: 1; }
+  .switcher:has([value="4"]:checked) { --n: 4; --x2: 0; --y2: 2; --x3: 1; --y3: 1; }
+  .switcher:has([value="5"]:checked) { --n: 5; --x2: 1; --y2: 2; --x3: 2; --y3: 1; }
+
+  .cases { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--sp-5); border-radius: var(--r-md); background: var(--c-surface); }
+  article { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sp-5); }
+  article + article { margin-block-start: var(--sp-7); }
+  article h3 { font-size: var(--fs-quote); font-weight: var(--fw-regular); }
+  .options { display: grid; gap: var(--sp-5); }
+  .options section { display: grid; align-content: start; gap: var(--sp-2); }
+  h4 { color: var(--c-primary-ink); font-size: var(--fs-body); font-weight: var(--fw-strong); }
+  .weak { display: flex; align-items: start; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-md); background: var(--c-surface-2); }
+  .weak > :global(svg) { flex: none; margin-block-start: var(--sp-1); color: var(--c-primary-ink); }
+  .weak p { min-inline-size: 0; }
+
+  /* Without :has() every situation simply stands one below the other. */
+  @supports selector(:has(*)) {
+    article + article { margin-block-start: 0; }
+    article { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity var(--dur-fast) var(--ease), visibility var(--dur-fast) var(--ease); }
+    .situations:has([value="0"]:checked) [data-case="0"],
+    .situations:has([value="1"]:checked) [data-case="1"],
+    .situations:has([value="2"]:checked) [data-case="2"],
+    .situations:has([value="3"]:checked) [data-case="3"],
+    .situations:has([value="4"]:checked) [data-case="4"],
+    .situations:has([value="5"]:checked) [data-case="5"] { visibility: visible; opacity: 1; transition: opacity var(--dur) var(--ease) var(--dur-fast), visibility var(--dur) var(--ease) var(--dur-fast); }
+  }
+
+  @container situations (min-width: 18rem) {
+    .switcher { --cols: 2; --rows: 3; --x: var(--x2, 0); --y: var(--y2, 0); }
+  }
+  @container situations (min-width: 34rem) {
+    .switcher { --cols: 3; --rows: 2; --x: var(--x3, 0); --y: var(--y3, 0); }
+    .cases { padding: var(--sp-6); }
+  }
+  @container situations (min-width: 48rem) {
+    .options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); }
+  }
+  @container situations (min-width: 64rem) {
+    .switcher { --cols: 6; --rows: 1; --x: var(--n, 0); --y: 0; }
+  }
+  @media (forced-colors: active) {
+    .thumb { background: CanvasText; }
+    /* The radio itself is transparent, so its label carries the system outline, clear of the marked ground. */
+    .switcher { overflow: visible; }
+    :global(html[data-kbd]) .chip-option:has(input:focus-visible),
+    :global(html:not(.js)) .chip-option:has(input:focus-visible) { z-index: 1; outline: var(--focus-outline) solid CanvasText; outline-offset: var(--sp-1); }
+    .switcher .chip-option:has(input:checked) > span { forced-color-adjust: none; color: Canvas; }
+  }
+</style>
