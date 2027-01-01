@@ -390,7 +390,9 @@ for (let part = 0; part < 4; part += 1) {
         for (const group of await page.locator('[data-segments]:visible').all()) {
           const m = await measure(group);
           frames += 1;
-          const wrong = [m.rows !== 1 && m.rows !== m.count && `${m.rows} rows of ${m.count}`, m.cut && 'cut text', m.broken.length && `broken ${m.broken.join(' ')}`, !m.inside && 'outside the frame'].filter(Boolean);
+          // A frame with many options may take several rows (`wrap`); its texts are checked like all others.
+          const wraps = await group.evaluate((el) => el.hasAttribute('data-wrap'));
+          const wrong = [!wraps && m.rows !== 1 && m.rows !== m.count && `${m.rows} rows of ${m.count}`, m.cut && 'cut text', m.broken.length && `broken ${m.broken.join(' ')}`, !m.inside && 'outside the frame'].filter(Boolean);
           if (wrong.length) problems.push(`${path} ${width} ${size}: ${wrong.join(', ')}`);
         }
       }

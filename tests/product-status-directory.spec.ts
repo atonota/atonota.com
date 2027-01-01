@@ -103,3 +103,24 @@ for (const id of ['product_vision']) {
     await expect(count).toHaveText(full);
   });
 }
+
+test('the business area stands in one frame, the ground follows the choice, and clearing appears only when needed', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await open(page, pathOf('pages', 'product_status', 'tr-TR'));
+  const frame = page.locator('#area-filter [data-segments]');
+  const clear = page.locator('[data-library] button[type=reset]');
+  await expect(clear).toBeHidden();
+  await frame.locator('label').nth(3).click();
+  await expect(frame.getByRole('radio').nth(3)).toBeChecked();
+  const off = () => frame.evaluate((el) => {
+    const [top, , , left] = getComputedStyle(el).getPropertyValue('--segment-inset').split(' ').map(parseFloat);
+    const box = el.getBoundingClientRect(), option = el.querySelector('label:has(input:checked)')!.getBoundingClientRect();
+    return Math.max(Math.abs(box.top + el.clientLeft + top - option.top), Math.abs(box.left + el.clientLeft + left - option.left));
+  });
+  await expect.poll(off).toBeLessThan(1.5);
+  await expect(page.locator('#planned .area:visible')).toHaveCount(1);
+  await clear.click();
+  await expect(clear).toBeHidden();
+  await expect(page.locator('#lab-query')).toBeFocused();
+  await expect(frame.getByRole('radio').first()).toBeChecked();
+});

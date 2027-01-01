@@ -11,7 +11,8 @@ import ProductDetail from '../components/ProductDetail.astro';
 import IdpassFlow from '../components/IdpassFlow.astro';
 import IdpassDetail from '../components/IdpassDetail.astro';
 import { idpassPage } from '../data/idpass.mjs';
-import { translator } from '../i18n/pick.mjs';
+import { pick, translator } from '../i18n/pick.mjs';
+import productStatus from '../product-status.json';
 import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import Form from '../components/Form.astro';
@@ -81,6 +82,8 @@ const BANDS: Record<string, { intent: string; photos: string[] }> = {
 // The headings of the article body form the "On this page" list in the side column.
 const tocItems = [...String(tr.body_html ?? '').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], label: m[2].replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') }));
 // The idpass page has detailed sections of its own below the article text; the list names them too.
+const stateLabels = collection === 'portfolio' && (productStatus.products as any)[record.id]?.labels;
+const productState = stateLabels && pick(stateLabels, locale);
 const detailed = collection === 'portfolio' && record.id === 'idp-pass';
 if (detailed) {
   const page = idpassPage(translator(locale));
@@ -101,6 +104,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
       {tr.hq && <div><dt>{ctx.t('portfolio.hq')}</dt><dd>{tr.hq}</dd></div>}
     </dl>
   )}
+  {productState && <p>{productState}</p>}
   {collection === 'news' && (
     <p class="detail-meta">
       <time datetime={record.date}>{ctx.date(record.date)}</time>

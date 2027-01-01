@@ -17,12 +17,13 @@
  *
  * Only options go inside. They need no class, no tick and no style of their own; a reset button, a legend and a
  * hint stay outside. A second line in an option follows a <br />. Words are parted by a space, not by a margin.
+ * With `wrap`, many options stand in as many rows as they need, each as wide as its text.
  * Other attributes (role, class, data-*) pass through to the frame.
  * The options share one row when the longest text fits into an equal part of it; otherwise every option has its
  * own row. CSS decides that from the text length below, so it also holds without JavaScript.
  */
-type Props = astroHTML.JSX.HTMLAttributes & { [data: `data-${string}`]: unknown };
-const { class: className, ...attrs } = Astro.props;
+type Props = astroHTML.JSX.HTMLAttributes & { wrap?: boolean } & { [data: `data-${string}`]: unknown };
+const { class: className, wrap, ...attrs } = Astro.props;
 const html = await Astro.slots.render('default');
 
 // The width of a text in em, from the measured letters of Outfit Medium and a tenth for safety. A wrong guess
@@ -41,7 +42,7 @@ const word = widest(lines.flatMap(line => line.split(/[ -]/)));
 // A text that takes two lines on a phone starts at the edge; short words stand in the middle.
 const long = longest > 12;
 ---
-<div {...attrs} class:list={['segments', className]} data-segments={long ? 'long' : 'short'} style={`--segment-count:${options.length};--segment-text:${longest};--segment-word:${word}`}><Fragment set:html={html} /></div>
+<div {...attrs} class:list={['segments', className]} data-segments={long ? 'long' : 'short'} data-wrap={wrap ? '' : undefined} style={`--segment-count:${options.length};--segment-text:${longest};--segment-word:${word}`}><Fragment set:html={html} /></div>
 
 <script>
   const CHOSEN = ':scope > [aria-pressed="true"], :scope > label:has(> input:checked)';
@@ -138,6 +139,15 @@ const long = longest > 12;
 
   .segments[data-segments="long"] > :is(button, label) {
     text-align: start;
+  }
+
+  .segments[data-wrap] {
+    inline-size: 100%;
+    max-inline-size: none;
+  }
+
+  .segments[data-wrap] > :is(button, label) {
+    flex: 1 1 auto;
   }
 
   /* Long words break at a syllable, as in the text (src/styles/global.css). */

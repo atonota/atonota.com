@@ -26,7 +26,7 @@ const sample = (locale: string) => {
   return { ...found, copy: copyOf(found.slug, locale) };
 };
 
-const SECTIONS = ['flow-what', 'flow-compare', 'flow-title', 'flow-features', 'flow-limits'];
+const SECTIONS = ['flow-who', 'flow-compare', 'flow-title', 'flow-features', 'flow-limits'];
 const flowOf = (page: Page) => page.locator('[data-flow]');
 const shown = (flow: Locator) => flow.locator('[data-step]:not([inert]):not([inert] *)');
 const settled = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline instanceof DocumentTimeline && a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))).then(() => undefined));

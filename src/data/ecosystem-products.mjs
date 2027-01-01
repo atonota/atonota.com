@@ -3,16 +3,16 @@
 import { withAmerican } from '../i18n/american.mjs';
 
 const about = {
-  'sales-intelligence': ['Olası müşteriler hakkında bilgi toplar.', 'Collects information about possible customers.', 'Sammelt Angaben zu möglichen Kunden.'],
+  'sales-intelligence': ['Satış rakamlarını bölge bölge karşılaştırır.', 'Compares sales figures region by region.', 'Vergleicht Verkaufszahlen nach Regionen.'],
   'sales-engagement': ['Satış ekibinin arama ve iletilerini sıraya koyar.', 'Puts the sales team’s calls and messages in order.', 'Ordnet Anrufe und Nachrichten des Vertriebs.'],
   'sales-enablement': ['Satış ekibine güncel sunum ve belgeleri verir.', 'Gives the sales team current presentations and documents.', 'Gibt dem Vertrieb aktuelle Präsentationen und Unterlagen.'],
-  'revenue-operations': ['Satıştan gelen paranın takibini tek yerde toplar.', 'Tracks the income from sales in one place.', 'Verfolgt Einnahmen aus dem Verkauf an einem Ort.'],
+  'revenue-operations': ['Satış ve finans ekiplerine aynı gelir tahminini gösterir.', 'Shows sales and finance teams the same income forecast.', 'Zeigt Vertrieb und Finanzteam dieselbe Umsatzprognose.'],
   'contract-management': ['Sözleşmeyi taslaktan bitiş gününe kadar izler.', 'Follows a contract from draft to end date.', 'Begleitet einen Vertrag vom Entwurf bis zum Ende.'],
   'marketing-automation': ['Tanıtım iletilerini belirlenen koşulda gönderir.', 'Sends marketing messages when a set condition is met.', 'Sendet Werbenachrichten, wenn eine Bedingung erfüllt ist.'],
   'digital-advertising': ['İnternet reklamlarını ve harcamasını yönetir.', 'Manages online adverts and their cost.', 'Verwaltet Onlinewerbung und ihre Kosten.'],
   'email-marketing': ['İzin veren kişilere toplu e-posta hazırlar.', 'Prepares emails for people who agreed to receive them.', 'Erstellt E-Mails für Personen, die zugestimmt haben.'],
   'social-media': ['Sosyal medya paylaşımlarını ve yorumları izler.', 'Follows social media posts and comments.', 'Verfolgt Beiträge und Kommentare in sozialen Medien.'],
-  'partner-marketing': ['Seçilen şirketlere ve satış ortaklarına özel tanıtım hazırlar.', 'Prepares marketing for chosen companies and sales partners.', 'Erstellt Werbung für ausgewählte Firmen und Vertriebspartner.'],
+  'partner-marketing': ['Hangi başvurunun hangi iş ortağından geldiğini gösterir.', 'Shows which partner each enquiry came from.', 'Zeigt, von welchem Partner eine Anfrage kommt.'],
   'customer-data': ['Bir müşterinin dağınık kayıtlarını tek kayıtta toplar.', 'Brings scattered records of a customer together.', 'Führt verstreute Daten eines Kunden zusammen.'],
   'online-reputation': ['Şirket hakkındaki yorumları izler ve yanıtlatır.', 'Follows reviews of the company and prepares replies.', 'Verfolgt Bewertungen und bereitet Antworten vor.'],
   'help-desk': ['Müşteri taleplerini toplar ve sorumlusuna verir.', 'Collects customer requests and assigns them.', 'Sammelt Kundenanfragen und weist sie zu.'],
@@ -58,7 +58,7 @@ const about = {
   'ai-media': ['Yazıdan görsel ve ses üretir.', 'Creates images and speech from text.', 'Erzeugt Bilder und Sprache aus Text.'],
   'workflow-automation': ['Bir iş bitince sonraki adımı kendiliğinden başlatır.', 'Starts the next step when a task is finished.', 'Startet den nächsten Schritt, wenn eine Aufgabe fertig ist.'],
   'text-recognition': ['Taranan kâğıttaki yazıyı okur.', 'Reads the text on scanned paper.', 'Liest Text auf gescanntem Papier.'],
-  cybersecurity: ['Saldırıları ve güvenlik açıklarını izler.', 'Watches for attacks and security flaws.', 'Achtet auf Angriffe und Sicherheitslücken.'],
+  cybersecurity: ['Güvenlik kontrollerini tek listede izler.', 'Follows security checks in one list.', 'Verfolgt Sicherheitsprüfungen in einer Liste.'],
   'identity-management': ['Kişinin tek hesapla birçok programa girmesini sağlar.', 'Lets people use one account for many applications.', 'Ermöglicht ein Konto für viele Anwendungen.'],
   'it-infrastructure': ['Şirketin bilgisayarlarını ve sunucularını izler.', 'Monitors the computers and servers of a company.', 'Überwacht Computer und Server eines Unternehmens.'],
   'relational-databases': ['Birbirine bağlı kayıtları düzenli tablolarda saklar.', 'Stores connected records in orderly tables.', 'Speichert verknüpfte Daten in geordneten Tabellen.'],

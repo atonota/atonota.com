@@ -18,7 +18,7 @@ test('The check knows a question from code', () => {
   assert.doesNotMatch("{sectors ? t('Ortam','x','y'):faq?'map':'a'}", QUESTION)
 })
 
-for (const name of ['ProductLab', 'ProductSignal', 'ProductComparison', 'ProductWorkshop', 'WorkedExample', 'MarketCost', 'GuideLab', 'GuideLabIndex', 'CompanyLab', 'CompanyLabSearch']) {
+for (const name of ['ProductLab', 'ProductSignal', 'ProductComparison', 'WorkedExample', 'MarketCost', 'GuideLab', 'GuideLabIndex', 'CompanyLab', 'CompanyLabSearch']) {
   test(`${name} asks nothing in its headings`, () => {
     for (const [heading] of source(name + '.astro').matchAll(HEADING)) assert.doesNotMatch(heading, QUESTION)
   })
@@ -26,7 +26,7 @@ for (const name of ['ProductLab', 'ProductSignal', 'ProductComparison', 'Product
 
 test('Box titles and labels kept in code or data name a topic', () => {
   // These components hold nothing but box texts, so no text in them may be a question.
-  for (const name of ['ProductWorkshop', 'WorkedExample', 'MarketCost', 'GuideLab', 'GuideLabIndex', 'CompanyLab']) {
+  for (const name of ['WorkedExample', 'MarketCost', 'GuideLab', 'GuideLabIndex', 'CompanyLab']) {
     const line = source(name + '.astro').split('\n').find(text => QUESTION.test(text))
     assert.equal(line, undefined, name)
   }

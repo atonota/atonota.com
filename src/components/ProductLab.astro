@@ -6,22 +6,19 @@ import ProductSignal from './ProductSignal.astro'
 import Segments from './Segments.astro'
 import { numeric, signalFor } from './productSignals'
 import { cases } from '../data/product-cases/index.mjs'
-import { exceptions } from '../data/product-exceptions.mjs'
 
 interface Props {
   lang: string
   locale: string
   slug: string
-  insight: string
 }
-const { lang, locale, slug, insight } = Astro.props
+const { lang, locale, slug } = Astro.props
 const example = productExample(slug, lang, locale)
 // An amount stays on one line with its sign, as in the example's cells.
 const joined = (value: string) => value.replace(/(\d) (?=[€%])/g, '$1\u00a0')
 const { story, options, results, why } = pick(cases[slug as keyof typeof cases], locale)
 const text = { story: joined(story), options: options.map(joined), results: results.map(joined), why: joined(why) }
 const signal = example && signalFor(slug,example,locale)
-const exception = pick(exceptions[slug as keyof typeof exceptions], locale)
 const t = translator(locale)
 const editable = slug === 'email-marketing' || slug === 'web-content' || slug === 'graphic-design'
 const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
@@ -176,7 +173,7 @@ const sentences = editable ? [...text.results, ...warnings.map(warning => typed+
           </div>
         </div>
       </product-lab>
-      <ProductComparison lang={lang} locale={locale} example={example} options={text.options} insight={insight} exception={exception} />
+      <ProductComparison lang={lang} locale={locale} example={example} options={text.options} />
     </div>
   </section>
 )}

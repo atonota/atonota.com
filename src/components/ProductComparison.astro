@@ -7,10 +7,8 @@ interface Props {
   locale: string
   example: { labels: string[], frames: {action: string, cells: string[]}[] }
   options: string[]
-  insight: string
-  exception: string
 }
-const {locale, example, options, insight, exception} = Astro.props
+const {locale, example, options} = Astro.props
 const t = translator(locale)
 const UNITS = /^(€|%|cm|mm|km|gün|saat|dakika|(mili)?saniye|(day|hour|minute|(milli)?second)s?|Tage?|Stunden?|Minuten?|(Seku|Milliseku)nden?)$/
 const fields = example.labels.flatMap((label, index) => {
@@ -29,12 +27,6 @@ const fields = example.labels.flatMap((label, index) => {
 })
 ---
 <div class="comparison" data-comparison>
-  <div>
-    <h3>{t('Örneğe yakından bakın', 'A closer look at the example', 'Das Beispiel genauer betrachtet')}</h3>
-    <p>{insight}</p>
-    <h3>{t('Koşullar değişirse','If circumstances change','Bei veränderten Bedingungen')}</h3>
-    <p>{exception}</p>
-  </div>
   <div class="dimensions">
     <h3>{t('Örnek değerleri karşılaştırın', 'Compare sample values', 'Beispielwerte vergleichen')}</h3>
     {fields.map(({label,values,ratios},i) => (
@@ -54,10 +46,7 @@ const fields = example.labels.flatMap((label, index) => {
   </div>
 </div>
 <style>
-  .comparison {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-6);margin-block-start:var(--sp-5)}
-  .comparison p {font-size:var(--fs-lead);max-inline-size:var(--text-max);margin-block:var(--sp-3);color:var(--c-ink-2)}
-  .comparison p + h3 {margin-block-start:var(--sp-5)}
-  .comparison p + h3 + p {font-size:var(--fs-body)}
+  .comparison {margin-block-start:var(--sp-5)}
   .dimensions h3 {margin-block-end:var(--sp-3)}
   details {border-block-start:var(--line-w) solid var(--c-line)}
   summary {display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-block-size:var(--hit);cursor:pointer;list-style:none;padding-block:var(--sp-2);color:var(--c-primary-ink);font-weight:var(--fw-strong)}
@@ -71,9 +60,6 @@ const fields = example.labels.flatMap((label, index) => {
   i {display:block;width:100%;background:var(--c-line)}
   b {display:block;block-size:var(--sp-2);transform:scaleX(var(--ratio));transform-origin:left;background:var(--c-ink-2)}
   li[aria-current=true] b {background:var(--c-primary-ink)}
-  @media(min-width:56rem) {
-    .comparison {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-8)}
-  }
   @media(prefers-reduced-motion:no-preference) {
     li,b {transition:background-color var(--dur) var(--ease)}
   }
