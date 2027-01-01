@@ -1,0 +1,452 @@
+---
+// Compares two products of the status page side by side. The slots hold the search form and the product
+// directory of ProductStatus.astro; this component adds the tray with the two chosen products, the table, the
+// summary and the ready pairs. Every button with data-pick="<id>" chooses a product. The choice lives in the
+// address (?compare=crm,erp), so a link brings it back.
+import status from '../product-status.json';
+import Icon from './Icon.astro';
+import { pick, spelling } from '../i18n/pick.mjs';
+import { groups } from '../lib/products.mjs';
+import { PAIRS, ROWS, compareRows } from '../lib/compare.mjs';
+import { criteria } from './productCriteria';
+import type { Translate } from './CompanyLabData';
+
+interface Props { ctx:any; t:Translate; products:{id:string,title:string,href:string}[] }
+const { ctx,t,products } = Astro.props;
+const locale=ctx.locale as keyof typeof groups[number]['title'];
+const { access } = ctx.tr(ctx.records.pages.find((page:any)=>page.id==='product_status')).texts.content;
+const criterion=locale==='tr-TR'?0:locale==='de-DE'?1:2;
+const data=Object.fromEntries(products.map(({id,title,href})=>{
+  const platform=ctx.records.portfolio.find((r:any)=>r.id===id);
+  if(platform){
+    const tr=ctx.tr(platform);
+    const known={summary:tr.summary,area:tr.sector,status:pick((status.products as any)[id].labels,locale)};
+    return [id,{title,href,rows:compareRows(id,locale,known)}];
+  }
+  const tr=ctx.tr(ctx.records.products.find((r:any)=>r.id==='product-'+id));
+  const group=groups.find(g=>g.items.some(i=>i.slug===id))!;
+  const area=group.title[locale];
+  const description=(group.items.find(i=>i.slug===id) as any).description?.[locale];
+  const known={summary:tr.summary,description,criterion:spelling(locale)(criteria[id][criterion]),platform:tr.platform,scenario:tr.scenario,area,status:access};
+  return [id,{title,href,rows:compareRows(id,locale,known)}];
+}));
+const labels:Record<string,string>={
+  what:t('Ne iş yapar','What it does','Was es macht'),
+  who:t('Kimin işine yarar','Who it helps','Wem es hilft'),
+  before:t('Bugünkü sorun','The problem today','Das Problem heute'),
+  after:t('Ürünle ne değişir','What changes with it','Was sich damit ändert'),
+  features:t('Neler yapacak','What it will offer','Was es können soll'),
+  limits:t('Neyi yapmaz','What it does not do','Was es nicht macht'),
+  example:t('Örnek iş','Sample job','Beispiel'),
+  area:t('İş alanı','Business area','Bereich'),
+  status:t('Durumu','Status','Stand'),
+  page:t('Ürün sayfası','Product page','Produktseite'),
+};
+const copy={
+  labels,rows:ROWS,
+  open:t('{a} sayfasını açın','Open the {a} page','Seite zu {a} öffnen'),
+  unwritten:t('Bu bilgi henüz yazılmadı.','This information has not been written yet.','Diese Angabe ist noch nicht geschrieben.'),
+  missing:t('Bu iki ürün için henüz yazılmayan bilgiler: {x}.','Not written yet for these two products: {x}.','Für diese beiden Produkte noch nicht geschrieben: {x}.'),
+  one:t('{a} seçildi. Bir ürün daha seçin.','{a} is selected. Choose one more product.','{a} ist ausgewählt. Wählen Sie ein weiteres Produkt.'),
+  two:t('{a} ve {b} seçildi. Karşılaştırma aşağıda.','{a} and {b} are selected. The comparison is below.','{a} und {b} sind ausgewählt. Der Vergleich steht unten.'),
+  none:t('Ürün seçilmedi.','No product is selected.','Kein Produkt ist ausgewählt.'),
+  start:t('İki ürün seçin. Karşılaştırma burada görünür.','Choose two products. The comparison appears here.','Wählen Sie zwei Produkte. Der Vergleich erscheint hier.'),
+  remove:t('{a} ürününü kaldırın','Remove {a}','{a} entfernen'),
+  sameArea:t('İki ürün de aynı iş alanında: {x}.','Both products belong to the same business area: {x}.','Beide Produkte gehören zum selben Bereich: {x}.'),
+  sameWho:t('İki ürün de şu kişilere yardım eder: {x}.','Both products help these people: {x}.','Beide Produkte helfen diesen Personen: {x}.'),
+  sameFeatures:t('İki ürün de şu işleri yapacak: {x}.','Both products will offer: {x}.','Beide Produkte sollen Folgendes können: {x}.'),
+  gap:t('Kimin işine yaradığı ve neyi yapmadığı henüz yazılmadı.','Who it helps and what it does not do have not been written yet.','Wem es hilft und was es nicht macht, ist noch nicht geschrieben.'),
+  quotes:t('“”','“”','„“'),
+  sameStatus:t('İki ürünün durumu aynı: {x}','Both products have the same status: {x}','Beide Produkte haben denselben Stand: {x}'),
+  area:t('İş alanı: {x}.','Business area: {x}.','Bereich: {x}.'),
+  who:t('Yardım ettiği kişiler: {x}.','People it helps: {x}.','Hilft diesen Personen: {x}.'),
+  features:t('Yapacağı işler: {x}.','What it will offer: {x}.','Geplante Funktionen: {x}.'),
+  copied:t('Bağlantı kopyalandı.','The link is copied.','Der Link ist kopiert.'),
+  failed:t('Bağlantı kopyalanamadı. Tarayıcınızın adres satırındaki adresi kopyalayın.','The link could not be copied. Copy the address from your browser’s address bar.','Der Link konnte nicht kopiert werden. Kopieren Sie die Adresse aus der Adresszeile Ihres Browsers.'),
+};
+const json=JSON.stringify({products:data,copy}).replaceAll('<','\\u003c');
+const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
+---
+<div class="compare" data-compare>
+  <slot name="search" />
+  <div class="picker">
+    <div class="tray js-only" role="group" tabindex="-1" aria-label={t('Karşılaştırmak için seçtiğiniz ürünler','Products you chose to compare','Ihre Produkte für den Vergleich')}>
+      {[t('Birinci ürün','First product','Erstes Produkt'),t('İkinci ürün','Second product','Zweites Produkt')].map(label=>
+        <div class="slot" data-slot>
+          <span class="slot-label">{label}</span>
+          <span class="slot-name" data-name data-unset={empty}>{empty}</span>
+          <button type="button" data-remove hidden><Icon name="close" /></button>
+        </div>)}
+      <a class="more" href="#lab-comparison" data-jump>{t('Karşılaştırmaya gidin','Go to the comparison','Zum Vergleich')}<Icon name="arrow-down" /></a>
+    </div>
+    <p class="sr-only" role="status" data-compare-status></p>
+    <slot />
+  </div>
+
+  <section class="js-only" aria-labelledby="lab-comparison">
+    <h2 id="lab-comparison" tabindex="-1">{t('Karşılaştırma','Comparison','Vergleich')}</h2>
+    <p data-hint>{copy.start}</p>
+    <div data-result hidden>
+      <p><a class="more" href="#directory-title" data-change>{t('Ürünleri değiştirin','Change the products','Produkte ändern')}<Icon name="arrow-up" /></a></p>
+      <table role="table" data-compare-table aria-labelledby="lab-comparison">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{t('Konu','Topic','Thema')}</th><th role="columnheader" scope="col"></th><th role="columnheader" scope="col"></th></tr></thead>
+        <tbody role="rowgroup"></tbody>
+      </table>
+      <p class="missing" data-missing></p>
+      <div class="summary" data-compare-summary>
+        <h3>{t('Kısaca farkları','The differences in short','Die Unterschiede in Kürze')}</h3>
+        <div class="sides" data-sides></div>
+        <h4>{t('Ortak yanları','What they share','Gemeinsamkeiten')}</h4>
+        <ul data-shared></ul>
+      </div>
+      <div class="share">
+        <button type="button" class="btn btn-secondary" data-copy-link>{t('Bu karşılaştırmanın bağlantısını kopyalayın','Copy the link to this comparison','Link zu diesem Vergleich kopieren')}</button>
+        <p role="status" data-copy-note></p>
+      </div>
+    </div>
+    <h3 id="compare-pairs" tabindex="-1">{t('Sık karıştırılan ürünler','Products that are easily confused','Oft verwechselte Produkte')}</h3>
+    <p>{t('Bir ikiliye basın. İki ürün hemen karşılaştırılır.','Press a pair. Both products are compared straight away.','Wählen Sie ein Paar. Beide Produkte werden sofort verglichen.')}</p>
+    <ul role="list" class="pairs" aria-labelledby="compare-pairs">
+      {PAIRS.map(pair=><li>
+        <button type="button" class="btn btn-secondary" data-pair={pair.join(',')}>
+          {pair.map((id,i)=><span>{data[id].title}{i===0 && <span class="sr-only">,</span>}</span>)}
+        </button>
+      </li>)}
+    </ul>
+  </section>
+  <script type="application/json" data-compare-data is:inline set:html={json}></script>
+</div>
+<script>
+  type Value=[string,string][];
+  type Product={title:string,href:string,rows:Record<string,Value>};
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach(root=>{
+    const find=<T extends HTMLElement>(q:string)=>root.querySelector<T>(q)!;
+    const {products,copy}:{products:Record<string,Product>,copy:any}=JSON.parse(find('[data-compare-data]').textContent!);
+    const fill=(text:string,values:Record<string,string>)=>text.replace(/\{(\w)\}/g,(_,key)=>values[key]);
+    const first=(text:string)=>text.match(/^.+?\.(?=\s|$)/)?.[0]??text;
+    const list=new Intl.ListFormat(document.documentElement.lang,{type:'conjunction'});
+    const el=(tag:string,text='',attrs:Record<string,string>={})=>{
+      const node=document.createElement(tag);
+      node.textContent=text;
+      for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+      return node;
+    };
+    const toggles=new Map([...root.querySelectorAll<HTMLElement>('[data-pick]')].map(button=>[button.dataset.pick!,button]));
+    const slots=[...root.querySelectorAll<HTMLElement>('[data-slot]')];
+    const heads=[...root.querySelectorAll<HTMLElement>('[data-compare-table] thead th')].slice(1);
+    const note=find('[data-copy-note]');
+    const heading=find('#lab-comparison');
+    const tray=find('.tray');
+    let chosen:(string|null)[]=[null,null];
+
+    // One entry is a paragraph, several entries are a list.
+    function value(entries:Value){
+      const box=el('div','',{'data-value':''});
+      const line=(tag:string,[name,text]:[string,string])=>{
+        const node=el(tag);
+        if(name) node.append(el('strong',name+':'),' ');
+        node.append(text);
+        return node;
+      };
+      if(entries.length===1) box.append(line('p',entries[0]));
+      else {
+        const ul=el('ul');
+        ul.append(...entries.map(entry=>line('li',entry)));
+        box.append(ul);
+      }
+      return box;
+    }
+    function row(key:string,pair:Product[],content:(p:Product)=>HTMLElement){
+      const tr=el('tr','',{role:'row','data-row':key});
+      tr.append(el('th',copy.labels[key],{role:'rowheader',scope:'row'}),...pair.map(p=>{
+        const td=el('td','',{role:'cell'});
+        // Narrow screens stack the products, so each cell repeats the name of its product there.
+        td.append(el('span',p.title,{class:'cell-name'}),content(p));
+        return td;
+      }));
+      return tr;
+    }
+    function summary(pair:Product[]){
+      const names=(p:Product,key:string)=>(p.rows[key]??[]).map(([name])=>name).filter(Boolean);
+      const people=pair.map(p=>names(p,'who'));
+      const both=people[0].filter(name=>people[1].includes(name));
+      const offered=names(pair[0],'features').filter(name=>pair.every(p=>p.rows.who) && names(pair[1],'features').includes(name));
+      const only=(key:string)=>pair[0].rows[key][0][1]!==pair[1].rows[key][0][1];
+      find('[data-sides]').replaceChildren(...pair.map((p,i)=>{
+        const side=el('div');
+        const points:string[]=[];
+        if(only('area')) points.push(fill(copy.area,{x:p.rows.area[0][1]}));
+        const own=people[i].filter(name=>!both.includes(name));
+        if(own.length) points.push(fill(copy.who,{x:list.format(own)}));
+        const offers=(p.rows.who?names(p,'features'):[]).filter(name=>!offered.includes(name));
+        if(offers.length) points.push(fill(copy.features,{x:list.format(offers)}));
+        // Without the full text the expected result is what tells two products apart.
+        if(!p.rows.who && p.rows.after) points.push(p.rows.after[0].filter(Boolean).join(': '));
+        if(only('status')) points.push(p.rows.status[0][1]);
+        if(p.rows.limits) points.push(p.rows.limits[0][1]);
+        // A text that is not written yet is no difference, so the summary says so.
+        if(!p.rows.who && pair[1-i].rows.who) points.push(copy.gap);
+        const ul=el('ul');
+        ul.append(...points.map(text=>el('li',text)));
+        side.append(el('h4',p.title),el('p',first(p.rows.what[0][1])),ul);
+        if(!points.length) ul.remove();
+        return side;
+      }));
+      const shared:string[]=[];
+      if(!only('area')) shared.push(fill(copy.sameArea,{x:pair[0].rows.area[0][1]}));
+      if(both.length) shared.push(fill(copy.sameWho,{x:list.format(both)}));
+      if(offered.length) shared.push(fill(copy.sameFeatures,{x:list.format(offered)}));
+      if(!only('status')) shared.push(fill(copy.sameStatus,{x:pair[0].rows.status[0][1]}));
+      const ul=find('[data-shared]');
+      ul.replaceChildren(...shared.map(text=>el('li',text)));
+      ul.hidden=(ul.previousElementSibling as HTMLElement).hidden=!shared.length;
+    }
+    // The tray follows the reader only while it leaves most of the screen to the list, also with very large text.
+    const fit=()=>tray.toggleAttribute('data-active',chosen.some(Boolean) && tray.offsetHeight<innerHeight*.4);
+    new ResizeObserver(fit).observe(tray);
+    window.addEventListener('resize',fit);
+    function show(announce=true){
+      const ids=chosen.filter((id):id is string=>!!id);
+      const pair=ids.map(id=>products[id]);
+      const names={a:pair[0]?.title,b:pair[1]?.title};
+      toggles.forEach((button,id)=>button.setAttribute('aria-pressed',String(ids.includes(id))));
+      slots.forEach((slot,i)=>{
+        const id=chosen[i];
+        const name=slot.querySelector<HTMLElement>('[data-name]')!;
+        name.textContent=id?products[id].title:name.dataset.unset!;
+        slot.toggleAttribute('data-filled',!!id);
+        const remove=slot.querySelector<HTMLButtonElement>('[data-remove]')!;
+        remove.hidden=!id;
+        if(id) remove.setAttribute('aria-label',fill(copy.remove,{a:products[id].title}));
+      });
+      const ready=pair.length===2;
+      const hint=ready?copy.two:pair.length?copy.one:copy.none;
+      fit();
+      find('[data-hint]').textContent=pair.length===1?fill(copy.one,names):copy.start;
+      find('[data-hint]').hidden=ready;
+      find('[data-result]').hidden=!ready;
+      note.textContent='';
+      if(announce) find('[data-compare-status]').textContent=fill(hint,names);
+      if(ready){
+        heads.forEach((head,i)=>{head.textContent=pair[i].title;});
+        // A row stands as long as one product has something to say. The other cell then says that its text is missing.
+        find('tbody').replaceChildren(
+          ...copy.rows.filter((key:string)=>pair.some(p=>p.rows[key]?.length)).map((key:string)=>row(key,pair,p=>value(p.rows[key]??[['',copy.unwritten]]))),
+          row('page',pair,p=>{
+            const box=el('div','',{'data-value':''});
+            box.append(el('a',fill(copy.open,{a:p.title}),{href:p.href,class:'more'}));
+            return box;
+          }));
+        const gaps=copy.rows.filter((key:string)=>!pair.some(p=>p.rows[key]?.length)).map((key:string)=>copy.quotes[0]+copy.labels[key]+copy.quotes[1]);
+        find('[data-missing]').hidden=!gaps.length;
+        find('[data-missing]').textContent=gaps.length?fill(copy.missing,{x:list.format(gaps)}):'';
+        summary(pair);
+      }
+    }
+    function save(){
+      // Commas stay readable, so the address is put together by hand.
+      const rest=new URLSearchParams(location.search);
+      rest.delete('compare');
+      const ids=chosen.filter(Boolean).join(',');
+      const query=[rest.toString(),ids&&'compare='+ids].filter(Boolean).join('&');
+      history.replaceState(history.state,'',location.pathname+(query?'?'+query:''));
+      languages();
+    }
+    // The same two products stay chosen when the reader changes the language.
+    function languages(){
+      const ids=chosen.filter(Boolean).join(',');
+      document.querySelectorAll<HTMLAnchorElement>('.site-header a[hreflang]').forEach(a=>{a.search=ids?'?compare='+ids:'';});
+    }
+    const change=(next:(string|null)[])=>{chosen=next;show();save();};
+
+    toggles.forEach((button,id)=>button.addEventListener('click',()=>{
+      const at=chosen.indexOf(id);
+      if(at>=0) change(chosen.map((x,i)=>i===at?null:x));
+      else if(!chosen[0]) change([id,chosen[1]]);
+      else change([chosen[0],id]);
+    }));
+    slots.forEach((slot,i)=>slot.querySelector('button')!.addEventListener('click',()=>{
+      const gone=chosen[i];
+      change(chosen.map((x,j)=>i===j?null:x));
+      const other=slots[1-i].querySelector<HTMLButtonElement>('button')!;
+      if(!other.hidden) return other.focus();
+      // The tray goes back to its place above the list. The reader stays here, with the focus on a control in view.
+      const inView=(node?:HTMLElement)=>{
+        const box=node?.getBoundingClientRect();
+        return !!box?.height && box.top>=0 && box.bottom<=innerHeight;
+      };
+      const near=[toggles.get(gone!),tray,...toggles.values()].find(inView);
+      (near??tray).focus({preventScroll:true});
+    }));
+    const go=()=>{heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});};
+    root.querySelectorAll<HTMLElement>('[data-pair]').forEach(button=>button.addEventListener('click',()=>{
+      change(button.dataset.pair!.split(','));
+      go();
+    }));
+    find('[data-jump]').addEventListener('click',event=>{event.preventDefault();go();});
+    find('[data-copy-link]').addEventListener('click',async()=>{
+      try{
+        await navigator.clipboard.writeText(location.href.split('#')[0]);
+        note.textContent=copy.copied;
+      }catch{note.textContent=copy.failed;}
+    });
+
+    // The tray stays in view over the list: a control reached with the keyboard moves out from under it.
+    // (WebKit leaves scroll-margin out when focus scrolls the page.)
+    root.addEventListener('focusin',()=>requestAnimationFrame(()=>{
+      const now=document.activeElement;
+      if(!now || tray.contains(now) || !tray.parentElement!.contains(now) || !document.documentElement.hasAttribute('data-kbd')) return;
+      const hidden=tray.getBoundingClientRect().bottom-now.getBoundingClientRect().top;
+      if(hidden>0) window.scrollBy({top:-hidden-8,behavior:'instant'});
+    }));
+
+    const wanted=new Set((new URLSearchParams(location.search).get('compare')??'').split(',').filter(id=>Object.hasOwn(products,id)));
+    const [a=null,b=null]=wanted;
+    chosen=[a,b];
+    show(false);
+    if(a) languages();
+    // A shared link opens at the comparison. Going back keeps the reader's own place.
+    const visit=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined;
+    if(b && !location.hash && visit?.type==='navigate'){
+      // A reader who already moves through the page while it loads is left alone.
+      let moved=false;
+      for(const type of ['wheel','touchstart','pointerdown','keydown']) window.addEventListener(type,()=>{moved=true;},{once:true,passive:true});
+      window.addEventListener('load',()=>requestAnimationFrame(()=>{if(!moved) heading.scrollIntoView({block:'start',behavior:'instant'});}),{once:true});
+    }
+  });
+</script>
+<style>
+  .compare {container-type:inline-size;}
+  :global(html:not(.js)) .js-only {display:none;}
+  h3 {font-size:var(--fs-h3);margin-block:var(--sp-6) var(--sp-3);}
+  h4 {font-size:var(--fs-text);margin-block-end:var(--sp-2);}
+  section > p {color:var(--c-ink-2);}
+  .pairs {
+    margin-block-start:var(--sp-4);
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--lab-choice-min)),1fr));
+    gap:var(--sp-3);
+    padding:0;
+    list-style:none;
+  }
+  .pairs .btn {
+    display:grid;
+    /* Both names below each other, also without a hyphenation dictionary (global.css puts button parts in columns there). */
+    grid-auto-flow:row;
+    grid-template-columns:minmax(0,1fr);
+    align-content:center;
+    justify-items:start;
+    gap:var(--sp-1);
+    inline-size:100%;
+    block-size:100%;
+    padding:var(--sp-3) var(--sp-4);
+    text-align:start;
+    overflow-wrap:break-word;
+  }
+  .pairs .btn > span {max-inline-size:100%;}
+  .tray {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--sp-1);
+    margin-block:var(--sp-5);
+    padding-block:var(--sp-2);
+    background:var(--c-bg);
+  }
+  /* The chosen names stay in view beside the list in compact lines, so the list keeps most of a low screen. */
+  .tray[data-active] {position:sticky;inset-block-start:var(--sticky-top,0px);z-index:2;}
+  .slot {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) var(--hit);
+    align-items:center;
+    gap:var(--sp-3);
+    min-block-size:var(--hit);
+    padding-inline-start:var(--sp-4);
+    border-radius:var(--r-md);
+    background:var(--c-surface-2);
+  }
+  .slot[data-filled] {background:var(--c-primary-soft);}
+  .slot-label {font-size:var(--fs-small);color:var(--c-ink-2);white-space:nowrap;}
+  /* On a narrow screen a chosen name needs the whole line; the label stays for screen readers. */
+  @container (max-width:43.99rem) {
+    .slot {position:relative;}
+    .slot[data-filled] .slot-label {position:absolute;inline-size:1px;overflow:hidden;clip-path:inset(50%);}
+    .slot[data-filled] .slot-name {grid-column:1 / span 2;}
+  }
+  .slot-name {min-inline-size:0;padding-block:var(--sp-1);color:var(--c-ink-2);line-height:var(--lh-chip);overflow-wrap:break-word;}
+  .slot[data-filled] .slot-name {font-weight:var(--fw-strong);color:var(--c-ink);}
+  .slot button {
+    grid-column:3;
+    display:grid;
+    place-items:center;
+    inline-size:var(--hit);
+    block-size:var(--hit);
+    padding:0;
+    border:0;
+    border-radius:var(--r-md);
+    background:transparent;
+    color:var(--c-ink);
+    cursor:pointer;
+    transition:background-color var(--dur-fast) var(--ease);
+  }
+  .slot button[hidden] {display:none;}
+  .slot button:hover {background:var(--c-surface-3);}
+  .tray .more {justify-self:start;}
+  section p {max-inline-size:var(--measure);}
+  #lab-comparison {font-size:var(--fs-quote);margin-block:var(--sp-8) var(--sp-4);scroll-margin-block-start:var(--sp-4);}
+
+  /* Narrow: one block for each row, the two products below each other. */
+  table,tbody,tr,th,td {display:block;min-inline-size:0;}
+  table :global(:is(tr,th,td)) {display:block;border:0;}
+  thead {display:none;}
+  table :global(th),table :global(td) {padding:0;}
+  table :global(tbody tr) {padding-block:var(--sp-5);border-block-start:var(--line-w) solid var(--c-line);}
+  table :global(tbody th) {font-size:var(--fs-h3);font-weight:var(--fw-strong);}
+  table :global(td) {margin-block-start:var(--sp-3);padding:var(--sp-4);border-radius:var(--r-md);background:var(--c-surface);overflow-wrap:break-word;}
+  table :global(.cell-name) {display:block;margin-block-end:var(--sp-1);color:var(--c-primary-ink);font-weight:var(--fw-strong);}
+  table :global([data-row=page] .cell-name) {display:none;}
+  table :global(strong) {font-weight:var(--fw-strong);}
+  table :global(ul),.summary :global(ul) {display:grid;gap:var(--sp-2);margin:0;padding-inline-start:var(--sp-4);}
+  table :global(p) {margin:0;}
+  table :global(.more) {align-items:start;}
+
+  .missing {margin-block-start:var(--sp-4);color:var(--c-ink-2);}
+  .summary {margin-block-start:var(--sp-6);padding:var(--sp-5);border-radius:var(--r-lg);background:var(--c-surface-2);}
+  .summary h3 {margin-block:0 var(--sp-4);}
+  .summary h4 {margin-block-start:var(--sp-5);}
+  .sides {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);}
+  .sides :global(h4) {font-size:var(--fs-text);margin-block-end:var(--sp-2);}
+  .sides :global(p) {margin-block-end:var(--sp-3);}
+  .share {display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-4);margin-block-start:var(--sp-5);}
+  .share p {margin:0;}
+
+  @container (min-width:44rem) {
+    .tray {grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:center;gap:var(--sp-3);}
+    .sides {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-6);}
+    table {display:table;table-layout:fixed;border-collapse:collapse;}
+    thead {display:table-header-group;}
+    tbody {display:table-row-group;}
+    table :global(tr) {display:table-row;}
+    table :global(:is(th,td)),table :global(tbody th) {
+      display:table-cell;
+      margin:0;
+      padding:var(--sp-4);
+      border-block-end:var(--line-w) solid var(--c-line);
+      border-radius:0;
+      background:transparent;
+      font-size:var(--fs-body);
+    }
+    table :global(tbody th) {padding-inline-start:0;}
+    thead th:first-child {inline-size:24%;padding-inline-start:0;}
+    /* The names stay in view while the table scrolls. */
+    thead th {
+      position:sticky;
+      inset-block-start:var(--sticky-top,0px);
+      z-index:1;
+      background:var(--c-bg);
+      color:var(--c-ink);
+      font-weight:var(--fw-strong);
+      border-block-end-color:var(--c-line-strong);
+    }
+    table :global(.cell-name) {display:none;}
+  }
+</style>

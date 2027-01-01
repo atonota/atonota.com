@@ -1,58 +1,259 @@
 ---
+// The product directory of the status page: the two platform products, then the applications by business area.
+// Every product stands here once. The same entry leads to its page and adds it to the comparison, which
+// ProductCompare.astro draws around the directory. Without JavaScript the full list of links remains.
+import { translator } from '../i18n/pick.mjs';
+import { areaNotes } from '../data/area-notes.mjs';
 import { pick } from '../i18n/pick.mjs';
-import status from '../product-status.json';
 import { groups } from '../lib/products.mjs';
+import { lead } from '../lib/compare.mjs';
+import status from '../product-status.json';
 import Icon from './Icon.astro';
+import ProductCompare from './ProductCompare.astro';
 interface Props { ctx: any; copy: Record<string, string> }
 const { ctx, copy } = Astro.props;
 const locale = ctx.locale as keyof (typeof groups)[number]['title'];
-const active = Object.keys(status.products);
-const labels = pick({
-  'tr-TR': ['Ortak altyapı', 'İş alanlarına göre uygulamalar'],
-  'en-GB': ['Shared infrastructure', 'Applications by business area'],
-  'de-DE': ['Gemeinsame Infrastruktur', 'Anwendungen nach Geschäftsbereich'],
-}, locale);
+const t = translator(ctx.locale);
+// A longer area shows this many products until the reader opens it. One hidden product is not worth a button.
+const SHORT = 6;
+const platform = Object.keys(status.products).map((id) => {
+  const tr = ctx.tr(ctx.records.portfolio.find((item: any) => item.id === id));
+  return { id, title: tr.title, href: ctx.record('portfolio', id), note: tr.summary, status: pick((status.products as any)[id].labels, ctx.locale) };
+});
+const areas = groups.map((group) => ({
+  ...group,
+  name: group.title[locale],
+  items: group.items.map((item: any) => {
+    const { summary } = ctx.tr(ctx.records.products.find((r: any) => r.id === 'product-' + item.slug));
+    return { id: item.slug, title: item[locale], href: ctx.record('products', 'product-' + item.slug), summary, note: lead(item.slug, ctx.locale, { summary, description: item.description?.[locale] }) };
+  }),
+}));
+const products = [...platform, ...areas.flatMap((area) => area.items)];
+const planned = products.length - platform.length;
+const words: Record<string, string> = { crm: t('müşteri takibi müşteri yönetimi', 'customer tracking customer management', 'kundenverfolgung kundenverwaltung') };
+const shared = t('Ortak altyapı', 'Shared infrastructure', 'Gemeinsame Infrastruktur');
+const all = t('Tümü', 'All', 'Alle');
+const options = [['', all], ['platform', shared], ...areas.map((area) => [area.id, area.name])];
+const compare = t('Karşılaştır', 'Compare', 'Vergleichen');
 ---
-<div class="wrap section section-tight stages">
-  <section id="development" class="form-intro">
-    <h2>{labels[0]}</h2>
-    <div class="pair">
-      {active.map(id => {
-        const product = ctx.tr(ctx.records.portfolio.find((item: any) => item.id === id));
+<section class="wrap section section-tight directory" data-library aria-labelledby="directory-title"
+  data-one={t('{n} ürün', '{n} product', '{n} Produkt')} data-many={t('{n} ürün', '{n} products', '{n} Produkte')}>
+  <ProductCompare ctx={ctx} t={t} products={products}>
+    <div slot="search" class="js-only">
+      <h2 id="directory-title" tabindex="-1">{t('Ürünleri bulun ve karşılaştırın', 'Find and compare products', 'Produkte finden und vergleichen')}</h2>
+      <p class="intro">{t('Ürünün adına basarsanız ürün sayfası açılır. “Karşılaştır” düğmesiyle iki ürün seçebilirsiniz. Üçüncü ürün, ikinci ürünün yerine geçer.',
+        'Press a product name to open its page. Use the “Compare” button to choose two products. A third product replaces the second.',
+        'Ein Klick auf den Namen öffnet die Produktseite. Mit „Vergleichen“ wählen Sie zwei Produkte. Ein drittes Produkt ersetzt das zweite.')}</p>
+      <a class="more" href="#compare-pairs">{t('Sık karıştırılan ürünlere bakın', 'See products that are easily confused', 'Oft verwechselte Produkte ansehen')}<Icon name="arrow-down" /></a>
+      <form class="tools">
+        <div class="field">
+          <label for="lab-query">{t('Ürün adı veya ihtiyaç', 'Product or need', 'Produkt oder Bedarf')}</label>
+          <input type="search" id="lab-query" autocomplete="off" placeholder={t('müşteri takibi', 'customer tracking', 'Kundenverwaltung')} />
+        </div>
+        <div class="result">
+          <p role="status"><strong data-count></strong> <span data-empty hidden>{t('Aradığınız ürün bulunamadı. Başka bir kelime yazın veya süzgeci temizleyin.', 'No product matches. Try another word or clear the filter.', 'Kein Produkt gefunden. Versuchen Sie ein anderes Wort oder setzen Sie den Filter zurück.')}</span></p>
+          <button type="reset" class="btn btn-secondary">{t('Süzgeci temizle', 'Clear the filter', 'Filter zurücksetzen')}</button>
+        </div>
+        <button type="button" class="areas-toggle" aria-expanded="false" aria-controls="area-filter">
+          <span>{t('İş alanı', 'Business area', 'Bereich')}: <span data-area-name>{all}</span></span><Icon name="chevron" class="chevron" />
+        </button>
+        <fieldset id="area-filter" class="areas">
+          <legend class="sr-only">{t('İş alanı', 'Business area', 'Bereich')}</legend>
+          {options.map(([id, name]) => <label class="chip-option"><input type="radio" name="lab-area" value={id} checked={!id} />{name}</label>)}
+        </fieldset>
+      </form>
+    </div>
+
+    <section id="development" data-area="platform" aria-labelledby="development-title">
+      <h2 id="development-title">{shared} <span class="count">{ctx.number(platform.length)}</span></h2>
+      <p class="note">{pick(areaNotes.platform, ctx.locale)}</p>
+      <div class="pair">
+        {platform.map((item) => (
+          <article class="product" data-match>
+            <h3 class="name"><a href={item.href}>{item.title}</a></h3>
+            <p>{item.note}</p>
+            <p class="state">{item.status}</p>
+            <button type="button" class="pick js-only" data-pick={item.id} aria-pressed="false" aria-label={`${compare}: ${item.title}`}><span class="box" aria-hidden="true"></span>{compare}</button>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="planned" aria-labelledby="planned-title">
+      <h2 id="planned-title">{t('İş alanlarına göre uygulamalar', 'Applications by business area', 'Anwendungen nach Geschäftsbereich')}</h2>
+      <p class="note">{t(`Bu ${planned} ürün plan aşamasında.`, `These ${planned} products are at the planning stage.`, `Diese ${planned} Produkte sind in der Planung.`)} {copy.definition}</p>
+      <a class="more" href={ctx.page('product_vision')}>{copy.roadmap}<Icon name="arrow" /></a>
+      {areas.map((area) => {
+        const rest = area.items.length - SHORT;
         return (
-        <article>
-          <h3><a class="more" href={ctx.record('portfolio', id)}>{product.title}<Icon name="arrow" /></a></h3>
-          <p>{product.summary}</p>
-        </article>
+          <section class="area" data-area={area.id} aria-labelledby={`area-${area.id}`}>
+            <h3 id={`area-${area.id}`}>{area.name} <span class="count">{ctx.number(area.items.length)}</span></h3>
+            <p class="note" data-area-note>{pick((areaNotes as any)[area.id], ctx.locale)}</p>
+            <ul role="list" id={`list-${area.id}`}>
+              {area.items.map((item, i) => (
+                <li class="product" data-match data-words={[words[item.id], item.summary].filter(Boolean).join(' ')} data-late={rest > 1 && i >= SHORT ? '' : undefined}>
+                  <a class="name" href={item.href}>{item.title}</a>
+                  <p>{item.note}</p>
+                  <button type="button" class="pick js-only" data-pick={item.id} aria-pressed="false" aria-label={`${compare}: ${item.title}`}><span class="box" aria-hidden="true"></span>{compare}</button>
+                </li>
+              ))}
+            </ul>
+            {rest > 1 && <button type="button" class="more js-only" data-more aria-expanded="false" aria-controls={`list-${area.id}`}
+              data-open={t(`Bu alandaki ${rest} ürünü daha gösterin`, `Show ${rest} more products in this area`, `${rest} weitere Produkte dieses Bereichs zeigen`)}
+              data-close={t('Daha az ürün gösterin', 'Show fewer products', 'Weniger Produkte zeigen')}>{t(`Bu alandaki ${rest} ürünü daha gösterin`, `Show ${rest} more products in this area`, `${rest} weitere Produkte dieses Bereichs zeigen`)}</button>}
+          </section>
         );
       })}
-    </div>
-  </section>
-  <section id="planned" class="form-intro">
-    <h2>{labels[1]}</h2>
-    <p>{copy.definition}</p>
-    <a class="more" href={ctx.page('product_vision')}>{copy.roadmap}<Icon name="arrow" /></a>
-    {groups.map(group => (
-      <div class="area">
-        <h3>{group.title[locale]} ({ctx.number(group.items.length)})</h3>
-        <ul role="list">
-          {group.items.map(item => (
-            <li><a class="more" href={ctx.record('products', 'product-' + item.slug)}>{item[locale]}<Icon name="arrow" /></a></li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </section>
-</div>
+    </section>
+  </ProductCompare>
+</section>
+<script>
+  import { normal } from '../lib/search-text';
+  document.querySelectorAll<HTMLElement>('.directory').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const query = form.querySelector<HTMLInputElement>('input[type=search]')!;
+    const toggle = form.querySelector<HTMLButtonElement>('.areas-toggle')!;
+    const count = form.querySelector<HTMLElement>('[data-count]')!;
+    const areas = [...root.querySelectorAll<HTMLElement>('[data-area]')].map((node) => ({
+      node,
+      more: node.querySelector<HTMLButtonElement>('[data-more]'),
+      items: [...node.querySelectorAll<HTMLElement>('[data-match]')].map((item) => ({
+        item,
+        text: normal([item.querySelector('.name')!.textContent, item.querySelector('p')!.textContent, item.dataset.words].join(' ')),
+      })),
+    }));
+    function filter() {
+      const words = normal(query.value).trim().split(/\s+/);
+      const chosen = form.querySelector<HTMLInputElement>('[name=lab-area]:checked')!;
+      const idle = !query.value.trim() && !chosen.value;
+      let found = 0;
+      for (const { node, more, items } of areas) {
+        const open = more?.getAttribute('aria-expanded') === 'true';
+        let here = 0;
+        for (const { item, text } of items) {
+          const hit = (!chosen.value || chosen.value === node.dataset.area) && words.every((word) => text.includes(word));
+          if (hit) here += 1;
+          item.hidden = !hit || (idle && !open && 'late' in item.dataset);
+        }
+        found += here;
+        node.hidden = !here;
+        node.querySelector('.count')!.textContent = String(idle ? items.length : here);
+        if (more) {
+          more.hidden = !idle;
+          more.textContent = (open ? more.dataset.close : more.dataset.open)!;
+        }
+      }
+      root.querySelector<HTMLElement>('#planned')!.hidden = areas.every(({ node }) => node.hidden || node.dataset.area === 'platform');
+      count.textContent = (found === 1 ? root.dataset.one! : root.dataset.many!).replace('{n}', String(found));
+      form.querySelector<HTMLElement>('[data-empty]')!.hidden = found > 0;
+      form.querySelector<HTMLElement>('[data-area-name]')!.textContent = chosen.parentElement!.textContent;
+    }
+    for (const { more, items } of areas) more?.addEventListener('click', () => {
+      const open = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(open));
+      filter();
+      if (open) items.find(({ item }) => 'late' in item.dataset)!.item.querySelector('a')!.focus();
+      // The list above became shorter: the button stays where the reader is.
+      else more.focus({ preventScroll: true });
+      if (!open) more.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true')));
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', filter);
+    // The fields are empty only after this event has ended.
+    form.addEventListener('reset', () => setTimeout(filter));
+    filter();
+    window.addEventListener('pageshow', filter);
+  });
+</script>
 <style>
-  #development {margin-block-end: var(--sp-7);}
-  .pair, .area {display: grid; gap: var(--sp-5); grid-template-columns: minmax(0,1fr);}
-  article {background: var(--c-surface-2); padding: var(--sp-5);}
-  .area {border-block-start: var(--line-w) solid var(--c-line); padding-block-start: var(--sp-4);}
-  ul {list-style: none;}
-  .more {justify-self: start; max-width: 100%;}
-  @media (min-width: 56rem) {
-    .pair {grid-template-columns: repeat(2, minmax(0,1fr));}
-    .area {grid-template-columns: minmax(0,1fr) minmax(0,2fr);}
+  :global(html:not(.js)) .js-only {display:none;}
+  .directory {overflow-wrap:break-word;}
+  h2 {font-size:var(--fs-quote);}
+  .intro,.note {max-inline-size:var(--measure);margin-block-start:var(--sp-2);color:var(--c-ink-2);}
+  .count {margin-inline-start:var(--sp-1);color:var(--c-ink-2);font-size:var(--fs-body);font-weight:var(--fw-regular);}
+
+  .tools {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4);margin-block-start:var(--sp-5);}
+  .result {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);}
+  .result p {margin:0;flex:1 1 var(--action-min);}
+  .tools input::placeholder {color:var(--c-ink-2);opacity:1;}
+  .areas {display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0;padding:0;border:0;}
+  .areas .chip-option {flex:0 1 auto;}
+  .areas-toggle {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:var(--sp-3);
+    min-block-size:var(--hit);
+    padding:var(--sp-2) var(--sp-4);
+    border:0;
+    border-radius:var(--r-md);
+    background:var(--c-surface-2);
+    color:var(--c-ink);
+    font-weight:var(--fw-medium);
+    text-align:start;
+    cursor:pointer;
+    transition:background-color var(--dur-fast) var(--ease);
+  }
+  .areas-toggle:hover {background:var(--c-surface-3);}
+  .areas-toggle[aria-expanded="false"] + .areas {display:none;}
+  .areas-toggle :global(.chevron) {transition:transform var(--dur) var(--ease);}
+  .areas-toggle[aria-expanded="true"] :global(.chevron) {transform:rotate(180deg);}
+
+  #development {margin-block-end:var(--sp-8);}
+  .area {margin-block-start:var(--sp-7);}
+  .area h3 {font-size:var(--fs-lead);font-weight:var(--fw-medium);line-height:var(--lh-chip);}
+  .pair,ul {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--sp-5) var(--sp-7);
+    margin-block-start:var(--sp-5);
+    padding:0;
+    list-style:none;
+  }
+  .product {display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;}
+  .product[hidden] {display:none;}
+  .product p {margin:0;color:var(--c-ink-2);}
+  .product .state {color:var(--c-ink);}
+  .name {font-size:var(--fs-text);font-weight:var(--fw-strong);line-height:var(--lh-chip);}
+  h3.name {font-size:var(--fs-h3);}
+  .name:is(a),.name a {display:inline-flex;align-items:center;min-inline-size:var(--hit);min-block-size:var(--hit);padding-block:var(--sp-2);max-inline-size:100%;color:var(--c-primary-ink);text-decoration:none;}
+  .name:is(a):hover,.name a:hover {color:var(--c-primary-ink-hover);text-decoration:underline;text-underline-offset:var(--underline-offset);}
+  .pick {
+    display:inline-flex;
+    align-items:center;
+    gap:var(--sp-2);
+    min-block-size:var(--hit);
+    padding:0 var(--sp-3) 0 0;
+    border:0;
+    background:transparent;
+    color:var(--c-ink);
+    font-size:var(--fs-small);
+    cursor:pointer;
+  }
+  .pick:hover {color:var(--c-primary-ink);text-decoration:underline;text-underline-offset:var(--underline-offset);}
+  .box {
+    inline-size:1.25rem;
+    block-size:1.25rem;
+    flex:none;
+    border:var(--line-w) solid var(--c-field-border);
+    border-radius:var(--r-sm);
+    background:var(--c-field) center / 100% no-repeat;
+    transition:background-color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);
+  }
+  .pick[aria-pressed="true"] .box {border-color:var(--c-primary);background-color:var(--c-primary);background-image:var(--check-mark);}
+  [data-more] {scroll-margin-block:12rem var(--sp-4);margin-block-start:var(--sp-3);padding:0;border:0;background:transparent;cursor:pointer;}
+
+  @media (min-width:40rem) {
+    .pair,ul {grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (min-width:64rem) {
+    ul {grid-template-columns:repeat(3,minmax(0,1fr));}
+    .tools {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;column-gap:var(--sp-7);}
+    .areas-toggle {display:none;}
+    .areas,.areas-toggle[aria-expanded="false"] + .areas {display:flex;grid-column:1 / -1;}
+  }
+  @media (forced-colors:active) {
+    .pick[aria-pressed="true"] .box {background-color:Highlight;}
   }
 </style>
