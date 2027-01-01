@@ -30,7 +30,7 @@ test('each product stands on the page once', async ({ page }) => {
   const ids = await page.locator('[data-pick]').evaluateAll((list) => list.map((b) => (b as HTMLElement).dataset.pick));
   expect(ids).toHaveLength(75);
   expect(new Set(ids).size).toBe(75);
-  for (const id of ['corecore', 'idp-pass']) await expect(page.locator(`main a[href$="/${id}"]`), id).toHaveCount(1);
+  for (const id of ['corecore', 'idpass']) await expect(page.locator(`main a[href$="/${id}"]`), id).toHaveCount(1);
 });
 
 test('search, area filter, count and the empty result', async ({ page }) => {
@@ -91,8 +91,8 @@ test('on a wide screen the products use the full width', async ({ page }) => {
   expect(columns).toBe(3);
 });
 
-// The same search stands on the product plans and the sitemap; a real click on "Clear" brings the full list back.
-for (const id of ['product_vision', 'site_map']) {
+// A real click on "Clear" brings the full list back. The site map has its own search, see site-map.spec.ts.
+for (const id of ['product_vision']) {
   test(`clearing the search brings the full list back on ${id}`, async ({ page }) => {
     await open(page, pathOf('pages', id, 'tr-TR'));
     const count = page.locator('[data-library] [data-count]');

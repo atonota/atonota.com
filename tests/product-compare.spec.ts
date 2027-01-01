@@ -12,7 +12,7 @@ const table = '[data-compare-table]';
 
 for (const locale of LOCALE_CODES) {
   test(`two products stand side by side with every row filled, ${locale}`, async ({ page }) => {
-    await open(page, `${status(locale)}?compare=identity-management,idp-pass`);
+    await open(page, `${status(locale)}?compare=identity-management,idpass`);
     const rows = page.locator(`${table} tbody tr`);
     expect(await rows.evaluateAll((list) => list.map((r) => (r as HTMLElement).dataset.row))).toEqual(ROWS);
     for (const row of await rows.all()) {
@@ -20,7 +20,8 @@ for (const locale of LOCALE_CODES) {
       await expect(row.getByRole('cell')).toHaveCount(2);
       for (const text of await row.locator('[data-value]').allInnerTexts()) expect(text.trim().length).toBeGreaterThan(2);
     }
-    await expect(page.locator('[data-compare-summary]')).toContainText('idp pass');
+    await expect(page.locator('[data-compare-summary]')).toContainText('idpass');
+    await expect(page.locator('.site-header a[hreflang*="-"][href*="compare="]').first()).toHaveAttribute('href', /compare=identity-management,idpass$/);
     await expect(page.locator('[data-compare]')).not.toContainText(/undefined|null|\[object|\{/);
   });
 }
@@ -160,18 +161,18 @@ test('going back with the keyboard, no control hides under the tray', async ({ p
 
 test('the summary names what both products offer, in every language', async ({ page }) => {
   for (const [locale, name] of [['tr-TR', 'Tek hesapla giriş'], ['en-GB', 'One account for everything'], ['en-US', 'One account for everything'], ['de-DE', 'Ein Konto für alles']]) {
-    await open(page, `${status(locale)}?compare=identity-management,idp-pass`);
+    await open(page, `${status(locale)}?compare=identity-management,idpass`);
     await expect(page.locator('[data-shared]'), locale).toContainText(name);
   }
 });
 
 test('a text that is not written yet is not shown as a difference', async ({ page }) => {
-  await open(page, pair('idp-pass', 'corecore'));
+  await open(page, pair('idpass', 'corecore'));
   await expect(page.locator('[data-sides]')).not.toContainText('henüz yazılmadı');
   // The directory data grows product by product, so this takes any product that has no text yet.
   const empty = await page.evaluate(() => Object.entries(JSON.parse(document.querySelector('[data-compare-data]')!.textContent!).products as Record<string, any>).find(([, p]) => !p.rows.who)?.[0]);
   test.skip(!empty, 'every product has its full text');
-  await open(page, pair('idp-pass', empty!));
+  await open(page, pair('idpass', empty!));
   await expect(page.locator('[data-sides] > div').nth(1)).toContainText('henüz yazılmadı');
 });
 

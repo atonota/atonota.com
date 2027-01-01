@@ -243,18 +243,20 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
         summary(pair);
       }
     }
+    // The product is called idpass; only its record keeps the older id.
+    const address=()=>chosen.filter(Boolean).map(id=>id==='idp-pass'?'idpass':id).join(',');
     function save(){
       // Commas stay readable, so the address is put together by hand.
       const rest=new URLSearchParams(location.search);
       rest.delete('compare');
-      const ids=chosen.filter(Boolean).join(',');
+      const ids=address();
       const query=[rest.toString(),ids&&'compare='+ids].filter(Boolean).join('&');
       history.replaceState(history.state,'',location.pathname+(query?'?'+query:''));
       languages();
     }
     // The same two products stay chosen when the reader changes the language.
     function languages(){
-      const ids=chosen.filter(Boolean).join(',');
+      const ids=address();
       document.querySelectorAll<HTMLAnchorElement>('.site-header a[hreflang]').forEach(a=>{a.search=ids?'?compare='+ids:'';});
     }
     const change=(next:(string|null)[])=>{chosen=next;show();save();};
@@ -300,7 +302,7 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
       if(hidden>0) window.scrollBy({top:-hidden-8,behavior:'instant'});
     }));
 
-    const wanted=new Set((new URLSearchParams(location.search).get('compare')??'').split(',').filter(id=>Object.hasOwn(products,id)));
+    const wanted=new Set((new URLSearchParams(location.search).get('compare')??'').split(',').map(id=>id==='idpass'?'idp-pass':id).filter(id=>Object.hasOwn(products,id)));
     const [a=null,b=null]=wanted;
     chosen=[a,b];
     show(false);

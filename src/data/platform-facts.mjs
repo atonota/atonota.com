@@ -10,7 +10,7 @@ export const platformFacts = {
       before: ['Aynı yazılımı kullanan iki şirket farklı erişim kuralları isteyebilir.'],
       after: ['Her şirketin ayrı bir sitesi ve veritabanı olması hedefleniyor.'],
       features: [['Ayrı veri', 'Her şirket için ayrı bir site ve veritabanı öngörülüyor.'], ['Şirkete özel yetki', 'Her şirket üyelerini ve yetkilerini kendisi yönetecek.'], ['Yetki kontrolü', 'Sistem, kişinin seçtiği şirketteki yetkisini kontrol edecek.']],
-      limits: ['Örnekte kişinin kimliğini corecore doğrulamaz. Bu işi idp pass yapar.'],
+      limits: ['Örnekte kişinin kimliğini corecore doğrulamaz. Bu işi idpass yapar.'],
       example: ['Bir yönetici iki şirkete danışmanlık verir. İlk şirkette izin taleplerini onaylar. İkinci şirkette yalnız kendi talebini görür.'],
     },
     'en-GB': {
@@ -18,7 +18,7 @@ export const platformFacts = {
       before: ['Two companies using the same software may need different access rules.'],
       after: ['Each company is meant to have its own site and database.'],
       features: [['Separate data', 'The design gives each company its own site and database.'], ['Permissions for each company', 'Each company will manage its own members and permissions.'], ['Permission check', 'The system will check what the person may do in the selected company.']],
-      limits: ['In the example, corecore does not verify who the person is. idp pass does that.'],
+      limits: ['In the example, corecore does not verify who the person is. idpass does that.'],
       example: ['A manager advises two companies. At the first she approves leave requests. At the second she sees only her own request.'],
     },
     'de-DE': {
@@ -26,7 +26,7 @@ export const platformFacts = {
       before: ['Zwei Unternehmen mit derselben Software brauchen vielleicht unterschiedliche Zugriffsregeln.'],
       after: ['Jedes Unternehmen soll eine eigene Website und Datenbank haben.'],
       features: [['Getrennte Daten', 'Für jedes Unternehmen sind eine eigene Website und Datenbank vorgesehen.'], ['Rechte je Unternehmen', 'Jedes Unternehmen soll seine Mitglieder und Rechte selbst verwalten.'], ['Prüfung der Rechte', 'Das System soll die Rechte der Person im gewählten Unternehmen prüfen.']],
-      limits: ['Im Beispiel bestätigt corecore nicht, wer die Person ist. Das übernimmt idp pass.'],
+      limits: ['Im Beispiel bestätigt corecore nicht, wer die Person ist. Das übernimmt idpass.'],
       example: ['Eine Beraterin arbeitet für zwei Unternehmen. Beim ersten genehmigt sie Urlaubsanträge. Beim zweiten sieht sie nur ihren eigenen Antrag.'],
     },
   },
@@ -36,7 +36,7 @@ export const platformFacts = {
       before: ['Her uygulama ayrı hesap isterse çalışan birden çok hesap kullanır.'],
       after: ['Çalışanın birden çok uygulamaya tek hesapla girmesi hedefleniyor.'],
       features: [['Tek hesapla giriş', 'Çalışan farklı uygulamalarda aynı hesabı kullanacak.'], ['Ortak giriş standardı', 'Uygulamalar girişin sonucunu OpenID Connect ile alacak. Bu, uygulamaların kullandığı ortak bir giriş kuralıdır.']],
-      limits: ['Kişinin uygulamada ne yapabileceğini idp pass belirlemez. Bu kuralı her uygulama kendisi koyar.'],
+      limits: ['Kişinin uygulamada ne yapabileceğini idpass belirlemez. Bu kuralı her uygulama kendisi koyar.'],
       example: ['Bir çalışan hesabıyla giriş yapar ve yeni bir üye davet etmek ister. Davet yetkisi yoksa davet gönderemez.'],
     },
     'en-GB': {
@@ -44,7 +44,7 @@ export const platformFacts = {
       before: ['If every application asks for its own account, an employee uses several accounts.'],
       after: ['An employee is meant to open several applications with one account.'],
       features: [['One account for everything', 'Employees will use the same account in different applications.'], ['Shared sign-in standard', 'Applications will receive the sign-in result through OpenID Connect. This is a common set of sign-in rules.']],
-      limits: ['idp pass does not decide what a person may do in an application. Each application sets that rule itself.'],
+      limits: ['idpass does not decide what a person may do in an application. Each application sets that rule itself.'],
       example: ['An employee signs in and wants to invite a new member. Without permission to invite, the employee cannot send the invitation.'],
     },
     'de-DE': {
@@ -52,7 +52,7 @@ export const platformFacts = {
       before: ['Verlangt jede Anwendung ein eigenes Konto, nutzen Beschäftigte mehrere Konten.'],
       after: ['Beschäftigte sollen mehrere Anwendungen mit einem Konto öffnen können.'],
       features: [['Ein Konto für alles', 'Beschäftigte sollen in mehreren Anwendungen dasselbe Konto nutzen.'], ['Gemeinsamer Standard für die Anmeldung', 'Anwendungen sollen das Ergebnis der Anmeldung über OpenID Connect erhalten. Das ist ein gemeinsames Regelwerk für die Anmeldung.']],
-      limits: ['idp pass legt nicht fest, was eine Person in einer Anwendung darf. Diese Regel bestimmt jede Anwendung selbst.'],
+      limits: ['idpass legt nicht fest, was eine Person in einer Anwendung darf. Diese Regel bestimmt jede Anwendung selbst.'],
       example: ['Eine Person meldet sich an und möchte ein neues Mitglied einladen. Ohne Einladungsrecht kann sie keine Einladung senden.'],
     },
   },

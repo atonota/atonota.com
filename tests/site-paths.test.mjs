@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // The visitor's site map: every published page has exactly one place, every path leads to real pages,
 // a new page finds its own place, and the search forgives letters, suffixes and typing mistakes.
 import { test } from 'node:test';
@@ -125,4 +126,12 @@ test('search: no match offers close pages, nonsense offers nothing', () => {
   assert.ok(suggest(entries, 'muhasbe').some((e) => e.id === 'product-accounting'));
   assert.ok(suggest(entries, 'başvurmak').length > 0);
   assert.deepEqual(suggest(entries, 'zzqqxx'), []);
+});
+
+test('the styles of the site map reach no other page', () => {
+  // This file is plain CSS, so a rule without its page would also style, or hide, parts elsewhere.
+  const css = readFileSync(new URL('../src/components/site-map/site-map.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const selectors = [...css.matchAll(/([^{};]+)\{/g)].map((m) => m[1].trim()).filter((s) => !s.startsWith('@'));
+  assert.ok(selectors.length > 80);
+  for (const selector of selectors) for (const part of selector.split(/,\s*\n/)) assert.match(part, /\.site-map/, part);
 });

@@ -127,8 +127,8 @@ export const sales = {
         title: 'Elif, Mert’in müşterisini devralıyor',
         story: 'Mert bir fayans firmasında satış yapıyor. Alıcı Okan Bey fiyattan önce numune istiyor. Mert ertesi gün izne çıkacak.',
         steps: [
-          { who: 'Mert', does: 'Mert görüşmeyi yazar ve sonraki adımı belirler.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Önce numune istedi', 'plain'], ['Sonraki adım', 'Numuneyi salı günü gönder', 'wait'], ['Sorumlu', 'Mert', 'ok']] } },
-          { who: 'Satış müdürü', does: 'Müdür müşteriyi izin süresince Elif’e verir.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Önce numune istedi', 'plain'], ['Sonraki adım', 'Numuneyi salı günü gönder', 'wait'], ['Sorumlu', 'Elif', 'ok']] } },
+          { who: 'Mert', does: 'Mert görüşmeyi yazar ve sonraki adımı belirler.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numuneyi görmek istiyor', 'plain'], ['Sonraki adım', 'Numuneyi salı günü gönder', 'wait'], ['Sorumlu', 'Mert', 'ok']] } },
+          { who: 'Satış müdürü', does: 'Müdür müşteriyi izin süresince Elif’e verir.', screen: { title: 'Okan Bey’in kaydı', rows: [['Son görüşme', 'Numuneyi görmek istiyor', 'plain'], ['Sonraki adım', 'Numuneyi salı günü gönder', 'wait'], ['Sorumlu', 'Elif', 'ok']] } },
         ],
         choice: {
           title: 'Elif salı sabahı işe başlar',
