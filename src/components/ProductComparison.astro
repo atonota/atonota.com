@@ -6,18 +6,22 @@ interface Props {
   lang: string
   locale: string
   example: { labels: string[], frames: {action: string, cells: string[]}[] }
+  options: string[]
   insight: string
   exception: string
 }
-const {locale, example, insight, exception} = Astro.props
+const {locale, example, options, insight, exception} = Astro.props
 const t = translator(locale)
+const UNITS = /^(€|%|cm|mm|km|gün|saat|dakika|(mili)?saniye|(day|hour|minute|(milli)?second)s?|Tage?|Stunden?|Minuten?|(Seku|Milliseku)nden?)$/
 const fields = example.labels.flatMap((label, index) => {
   const values = example.frames.map(frame => frame.cells[index])
   if (new Set(values).size < 2 || values.every((value,i) => value === example.frames[i].action)) return []
   // Only measure plain quantities. Dates, identifiers and ranks are categorical.
   const numbers = values.map(value => {
-    const quantity = value.replace(/[.,](?=\d{3}\b)/g,'').match(/^(\d+(?:[.,]\d+)?)\s*(€|%|cm|mm|ms|km|h|s|gün|days|Tage)$/)
-    return quantity && {value: Number(quantity[1].replace(',','.')), unit: quantity[2]}
+    const quantity = value.replace(/[.,](?=\d{3}\b)/g,'').match(/^([€%]?)(\d+(?:[.,]\d+)?)\s*([€%\p{L}]*)$/u)
+    // "1 day" and "8 days" share a unit.
+    const unit = [quantity?.[1] || quantity?.[3]].find(word => word && UNITS.test(word))?.replace(/[es]$/,'')
+    return unit ? {value: Number(quantity![2].replace(',','.')), unit} : null
   })
   const highest = numbers.every(n => n && n.unit === numbers[0]?.unit)
     ? Math.max(...numbers.map(n => n!.value)) : 0
@@ -26,7 +30,7 @@ const fields = example.labels.flatMap((label, index) => {
 ---
 <div class="comparison" data-comparison>
   <div>
-    <h3>{t('Örnekte ne değişiyor?', 'What changes in the example?', 'Was ändert sich im Beispiel?')}</h3>
+    <h3>{t('Örneğe yakından bakın', 'A closer look at the example', 'Das Beispiel genauer betrachtet')}</h3>
     <p>{insight}</p>
     <h3>{t('Koşullar değişirse','If circumstances change','Bei veränderten Bedingungen')}</h3>
     <p>{exception}</p>
@@ -39,7 +43,7 @@ const fields = example.labels.flatMap((label, index) => {
         <ol role="list">
           {values.map((value,index) => (
             <li data-option={index} aria-current={index === 0 ? 'true' : 'false'}>
-              <span>{example.frames[index].action}</span>
+              <span>{options[index]}</span>
               <strong>{value || t('Eksik','Missing','Fehlt')}</strong>
               {ratios && <i aria-hidden="true"><b style={`--ratio:${ratios[index]}`}></b></i>}
             </li>
@@ -60,7 +64,7 @@ const fields = example.labels.flatMap((label, index) => {
   summary::-webkit-details-marker {display:none}
   summary:hover {text-decoration:underline}
   ol {display:grid;gap:var(--sp-1);padding:0;margin-block:0 var(--sp-3);list-style:none}
-  li {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3);background:var(--c-surface);font-variant-numeric:tabular-nums}
+  li {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3) min(var(--sp-3),var(--menu-gutter-limit));background:var(--c-surface);font-variant-numeric:tabular-nums}
   li>* {min-width:0;max-width:100%}
   li[aria-current=true] {background:var(--c-primary-soft);color:var(--c-ink)}
   li[aria-current=true] span {text-decoration:underline;text-underline-offset:var(--underline-offset)}

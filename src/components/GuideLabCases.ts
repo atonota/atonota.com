@@ -121,7 +121,7 @@ export function cases(t: Translate, money: (n:number) => string): Record<string,
       ]
     },
     'yatirim-sunumu':{
-      layout:'slides',title:t('İddianızı ne destekliyor?','What supports your claim?','Was belegt Ihre Aussage?'),
+      layout:'slides',title:t('İddianızı destekleyen kanıt','Evidence for your claim','Belege für Ihre Aussage'),
       controls:[[t('Slayt','Slide','Folie'),['1. '+t('Sorun','Problem','Problem'),'2. '+t('Sonuç','Outcome','Ergebnis'),'3. '+t('Hedef','Goal','Ziel')]],
         [evidence,[t('Kaynak yok','No source','Keine Quelle'),t('Görüşme notu','Interview note','Gesprächsnotiz'),t('Seçim kayıtları','Booking log','Terminprotokoll')]]],
       rows:[

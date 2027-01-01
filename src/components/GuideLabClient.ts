@@ -3,6 +3,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
   const locale = document.documentElement.lang
   const filter = form.querySelector<HTMLElement>('[data-count]')
   const rate = form.querySelector<HTMLElement>('#rate')
+  const sum = form.querySelector<HTMLElement>('[data-sum]')
   const docs = form.querySelector<HTMLElement>('[data-docs]')
   const copy = form.querySelector<HTMLButtonElement>('[data-copy]')
   const note = form.querySelector<HTMLElement>('[data-copied]')
@@ -30,7 +31,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
       })
       filter.textContent=count ? filter.dataset.count+': '+count : filter.dataset.empty!
     }
-    if (rate) {
+    if (rate && sum) {
       const a = field('count0'), b = field('count1')
       a.readOnly = field('lock').checked && a.value !== '' && a.validity.valid
       if (!a.readOnly) field('lock').checked = false
@@ -40,7 +41,11 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
       a.setAttribute('aria-invalid',String(!a.validity.valid))
       b.setAttribute('aria-invalid',String(!b.validity.valid || exceeds))
       rate.textContent = invalid ? rate.dataset.invalid! : zero ? rate.dataset.zero! : exceeds ? rate.dataset.limit! :
-        b.value+' / '+a.value+' = '+(b.valueAsNumber/a.valueAsNumber).toLocaleString(locale,{style:'percent',maximumFractionDigits:2})
+        rate.dataset.result!.replace('{all}',a.value).replace('{again}',b.value)
+      // The sum keeps its line when there is nothing to divide.
+      const valid = !invalid && !zero && !exceeds
+      sum.parentElement!.setAttribute('aria-hidden',String(!valid))
+      sum.textContent = valid ? b.value+' ÷ '+a.value+' = '+(b.valueAsNumber/a.valueAsNumber).toLocaleString(locale,{style:'percent',maximumFractionDigits:2}) : '0'
     }
     if (docs) {
       const remaining = [...form.querySelectorAll<HTMLInputElement>('[name=doc]:not(:checked)')].map(item=>item.value)

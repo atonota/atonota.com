@@ -60,8 +60,10 @@ for(const locale of LOCALE_CODES){
       expect(Math.abs(a[2]-b[0]),'no gap').toBeLessThanOrEqual(.2);
       expect(a[1]).toBe(b[1]);
       expect(Math.abs((a[2]-a[0])-(b[2]-b[0])),'equal halves').toBeLessThanOrEqual(.2);
-      // The shared surface is exactly as large as the two halves.
-      expect([a[0],a[1],b[2],b[3]]).toEqual(before.group);
+      // The shared frame keeps the same small distance to the halves on every side.
+      const around=[a[0]-before.group[0],a[1]-before.group[1],before.group[2]-b[2],before.group[3]-b[3]];
+      for(const gap of around) expect(Math.abs(gap-around[0])).toBeLessThanOrEqual(.2);
+      expect(around[0]).toBeGreaterThan(0);
       expect(before.wide).toBe(0);
       expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 

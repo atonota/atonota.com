@@ -152,7 +152,7 @@ export async function standaloneControls(page: Page) {
       const link = (el.textContent || '').trim().length;
       return own > link;
     };
-    return Array.from(document.querySelectorAll<HTMLElement>('a[href], button, summary, [role="button"], [role="combobox"], label.chip-option'))
+    return Array.from(document.querySelectorAll<HTMLElement>('a[href], button, summary, [role="button"], [role="combobox"], label.chip-option, .segments > label'))
       .filter((el) => !isInline(el))
       .filter((el) => !el.classList.contains('skip-link'))
       .filter((el) => {
@@ -198,7 +198,7 @@ export async function focusIndicatorProblem(page: Page) {
     if (!el || el === document.body) return 'nothing focused';
     // Radio buttons, check boxes, filter chips and switches show the bar under their whole label.
     // A combobox ([role="combobox"]) is an ordinary control and is checked as it is.
-    const LABELS = '.choice, .chip-option, .switch';
+    const LABELS = '.choice, .chip-option, .switch, .segments > label';
     if (el.matches('input[type="radio"], input[type="checkbox"]') && el.closest(LABELS)) {
       const own = getComputedStyle(el);
       if (own.outlineStyle !== 'none' && parseFloat(own.outlineWidth) > 0) return `input: outline ${own.outline}`;

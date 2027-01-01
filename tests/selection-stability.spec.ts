@@ -22,7 +22,7 @@ for(const width of [320,393,1440]){
   });
 }
 
-for(const path of ['tr','tr/portfoy/crm','tr/portfoy/accounts-payable','tr/sektorler/lojistik','tr/kurucu-rehberleri/sorular','tr/urun-durumu','tr/urun-vizyonu']){
+for(const path of ['tr','tr/portfoy/crm','tr/portfoy/accounts-payable','tr/portfoy/web-content','tr/sektorler/lojistik','tr/kurucu-rehberleri/sorular','tr/urun-durumu','tr/urun-vizyonu']){
   test('changing options does not move adjacent controls on '+path, async ({page})=>{
     await page.setViewportSize({width:393,height:852});
     await open(page,path);

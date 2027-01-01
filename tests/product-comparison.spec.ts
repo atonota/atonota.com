@@ -1,6 +1,8 @@
 import {test, expect} from '@playwright/test'
 import {open, pathOf} from './helpers'
 import {LOCALE_CODES} from '../src/lib/registry.mjs'
+import {pick} from '../src/i18n/pick.mjs'
+import {cases} from '../src/data/product-cases/index.mjs'
 
 for (const locale of LOCALE_CODES) {
   test('Product comparison follows selection and reset in ' + locale, async ({page}) => {
@@ -9,6 +11,10 @@ for (const locale of LOCALE_CODES) {
     const lab = page.locator('[data-product-lab]')
     const comparison = lab.locator('[data-comparison]')
     const first = comparison.locator('details').first()
+    // The rows repeat the words on the buttons. The balance is measured, so each row carries a bar.
+    await expect(first.locator('li > span')).toHaveText(pick(cases.billing,locale).options)
+    await expect(first.locator('li > strong')).toHaveText(locale.startsWith('en') ? ['€900','€550','€0'] : ['900 €','550 €','0 €'])
+    expect(await first.locator('b').evaluateAll(bars => bars.map(bar => Number(getComputedStyle(bar).getPropertyValue('--ratio')).toFixed(2)))).toEqual(['1.00','0.61','0.00'])
     const expanded = await first.evaluate(el => (el as HTMLDetailsElement).open)
     await first.locator('summary').focus()
     await page.keyboard.press('Enter')

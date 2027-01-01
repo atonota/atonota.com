@@ -1,4 +1,5 @@
 ---
+import Segments from './Segments.astro'
 interface Props { ctx:any; sectors:boolean; t:(tr:string,en:string,de:string)=>string }
 const {ctx,sectors,t}=Astro.props
 const drawings = [
@@ -32,13 +33,15 @@ const topics = sectors ? [t('Takvim','Calendar','Kalender'),t('Belge','Document'
 ---
 <section class="section section-tight band" aria-labelledby="guide-title" data-guide-lab="index" hidden>
   <div class="wrap">
-    <h2 id="guide-title">{sectors?t('Çalışma ortamınızı bulun','Find your workplace','Arbeitsbereich finden'):t('Neye karar vereceksiniz?','What are you deciding?','Welche Entscheidung steht an?')}</h2>
+    <h2 id="guide-title">{sectors?t('Çalışma ortamınızı bulun','Find your workplace','Arbeitsbereich finden'):t('Amacınıza uygun rehber','A guide for your goal','Der passende Leitfaden')}</h2>
     <form>
       {sectors && <label>{t('Ortam veya sorun arayın','Search by setting or problem','Nach Ort oder Problem suchen')}<input type="search" name="query"/></label>}
       <fieldset>
         <legend>{sectors?t('Ortak konu','Shared topic','Gemeinsames Thema'):t('Amacınız','Your goal','Ihr Ziel')}</legend>
         <div class="filters">
-          {[t('Tümü','All','Alle'),...topics].map((topic,i)=><label class="choice"><input type="radio" name="filter" value={i} checked={i===0}/>{topic}</label>)}
+          <Segments>
+            {[t('Tümü','All','Alle'),...topics].map((topic,i)=><label><input type="radio" name="filter" value={i} checked={i===0}/>{topic}</label>)}
+          </Segments>
           <button type="reset" data-reset class="btn btn-secondary">{t('Sıfırla','Reset','Zurücksetzen')}</button>
         </div>
       </fieldset>
@@ -70,17 +73,6 @@ const topics = sectors ? [t('Takvim','Calendar','Kalender'),t('Belge','Document'
   fieldset {border:0; margin:0; padding:0; min-width:0;}
   legend {padding:0; font-weight:var(--fw-strong);}
   .filters {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-2); margin-block-start:var(--sp-2);}
-  .choice {background:var(--c-surface); padding:var(--sp-3); font-weight:var(--fw-medium); min-inline-size:0; max-inline-size:100%;}
-  @container (min-width:28rem) {
-    .filters {grid-template-columns:repeat(2,minmax(0,1fr));}
-    .filters button:nth-child(odd) {grid-column:1/-1;}
-  }
-  @container (min-width:56rem) {
-    .filters {grid-template-columns:repeat(4,minmax(0,1fr));}
-    .filters:has(button:nth-child(5)) {grid-template-columns:repeat(5,minmax(0,1fr));}
-    .filters button:nth-child(odd) {grid-column:auto;}
-  }
-  .choice:has(:checked) {background:var(--c-primary-soft);}
-  .choice input:checked {border-color:var(--c-primary-ink); background-image:radial-gradient(circle,var(--c-primary-ink) 0 42%,transparent 46%);}
+  .filters button {justify-self:start;}
   input[type=search] {display:block; width:100%; max-width:var(--measure); font:inherit; min-height:var(--hit); background:var(--c-field); color:var(--c-ink); padding:var(--sp-2); border:var(--line-w) solid var(--c-field-border); border-radius:var(--r-sm);}
 </style>

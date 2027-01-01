@@ -17,45 +17,52 @@ const fmt = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 2 }
 const count = (n: number) => text.count.replace('{n}', fmt(n));
 // The unbroken space keeps an amount and its unit on one line.
 const amount = (n: number, of: string) => `${fmt(n)}\u00a0${of}`;
-const first = amount(parts / start, small);
 const about = t('yaklaşık', 'about', 'etwa');
-const rounded = Math.abs(Math.round(parts / start * 100) - parts / start * 100) > 1e-6;
 const same = t('Bu sonuç başlangıçtaki sonuçla aynı.', 'This result is the same as at the start.', 'Dieses Ergebnis ist dasselbe wie am Anfang.');
 const less = t('Başlangıçta bu sonuç {base} idi. Şimdiki sonuç {diff} daha az.', 'At the start, this result was {base}. Now it is {diff} less.', 'Am Anfang waren es {base}. Jetzt sind es {diff} weniger.');
 const more = t('Başlangıçta bu sonuç {base} idi. Şimdiki sonuç {diff} daha çok.', 'At the start, this result was {base}. Now it is {diff} more.', 'Am Anfang waren es {base}. Jetzt sind es {diff} mehr.');
+const base = parts / start;
+// The texts for one position of the slider. The script below builds the same ones.
+const state = (n: number) => {
+  const exact = parts / n, value = Math.round(exact * 100) / 100;
+  return {
+    chosen: count(n),
+    result: text.result.replace('{value}', amount(value, small)),
+    change: (value === base ? same : value < base ? less : more).replace('{base}', amount(base, small)).replace('{diff}', amount(Math.abs(value - base), small)),
+    sum: `${amount(parts, small)} ÷ ${count(n)} = ${Math.abs(value - exact) > 1e-9 ? `${about} ` : ''}${amount(value, small)}`,
+  };
+};
+const first = state(start);
+// The longest text of each kind holds its place, so nothing below moves with the slider.
+const states = Array.from({ length: 10 }, (_, i) => state(range.min + i * range.step));
+const longest = (key: keyof typeof first) => states.map(s => s[key]).reduce((a, b) => (b.length > a.length ? b : a));
+const sumLead = t('Hesap şöyle:', 'The calculation:', 'So wird gerechnet:');
 const id = `example-${example}`;
 ---
 <section class="model" aria-labelledby={`${id}-title`} data-locale={locale} data-parts={parts} data-start={start} data-unit={small} data-count={text.count} data-result={text.result} data-same={same} data-less={less} data-more={more} data-about={about}>
-  <div class="step">
+  <div class="intro">
     <h2 id={`${id}-title`}><span>{t('Örnek hesap', 'Worked example', 'Rechenbeispiel')} </span>{text.title}</h2>
+    <p>{text.story.replace('{total}', amount(total, unit))}</p>
     <p class="note">{t('Bu örnekteki rakamlar kurgudur.', 'The figures in this example are fictional.', 'Die Zahlen in diesem Beispiel sind erfunden.')}</p>
   </div>
-  <div class="step">
-    <h3>{t('Durum nedir?', 'What is the situation?', 'Wie ist die Lage?')}</h3>
-    <p>{text.story.replace('{total}', amount(total, unit))}</p>
+  <div class="try">
+    <div class="control">
+      <label for={`${id}-range`}>{text.label}</label>
+      <b class="chosen" aria-hidden="true">{first.chosen}</b>
+      <input disabled id={`${id}-range`} type="range" min={range.min} max={range.max} step={range.step} value={start} aria-valuetext={first.chosen} />
+      <div class="ends" aria-hidden="true"><span>{count(range.min)}</span><span>{count(range.max)}</span></div>
+      <p class="note hint" hidden>{t('Kaydırıcıyı hareket ettirin. Sonuç hemen değişir.', 'Move the slider. The result changes straight away.', 'Bewegen Sie den Regler. Das Ergebnis ändert sich sofort.')}</p>
+      <noscript><p class="note">{t('Kaydırıcı bu tarayıcıda çalışmıyor. Başlangıçtaki sonucu yine de okuyabilirsiniz.', 'The slider does not work in this browser. You can still read the starting result.', 'Der Regler funktioniert in diesem Browser nicht. Das Ergebnis am Anfang können Sie trotzdem lesen.')}</p></noscript>
+    </div>
+    <div class="outcome">
+      <div class="hold main" data-longest={longest('result')}><output for={`${id}-range`} aria-live="off">{first.result}</output></div>
+      <div class="hold" data-longest={longest('change')}><p class="change">{first.change}</p></div>
+      <div class="hold note" data-longest={`${sumLead} ${longest('sum')}`}><p class="sum">{sumLead} <span>{first.sum}</span></p></div>
+      <p class="sr-only" role="status"></p>
+    </div>
   </div>
-  <div class="step">
-    <h3>{t('Neyi değiştiriyorsunuz?', 'What do you change?', 'Was ändern Sie?')}</h3>
-    <label for={`${id}-range`}>{text.question}</label>
-    <b class="chosen" aria-hidden="true">{count(start)}</b>
-    <input disabled id={`${id}-range`} type="range" min={range.min} max={range.max} step={range.step} value={start} aria-valuetext={count(start)} />
-    <div class="ends" aria-hidden="true"><span>{count(range.min)}</span><span>{count(range.max)}</span></div>
-    <p class="note hint" hidden>{t('Kaydırıcıyı hareket ettirin. Sonuç hemen altında değişir.', 'Move the slider. The result below changes straight away.', 'Bewegen Sie den Regler. Das Ergebnis darunter ändert sich sofort.')}</p>
-    <noscript><p class="note">{t('Kaydırıcı bu tarayıcıda çalışmıyor. Aşağıda başlangıçtaki sonucu okuyabilirsiniz.', 'The slider does not work in this browser. You can read the starting result below.', 'Der Regler funktioniert in diesem Browser nicht. Unten steht das Ergebnis am Anfang.')}</p></noscript>
-  </div>
-  <div class="step">
-    <h3>{t('Sonuç ne oldu?', 'What is the result?', 'Was ist das Ergebnis?')}</h3>
-    <output for={`${id}-range`} aria-live="off">{text.result.replace('{value}', first)}</output>
-    <p class="change">{same}</p>
-    <p class="note sum">{t('Hesap şöyle:', 'The calculation:', 'So wird gerechnet:')} <span>{amount(parts, small)} ÷ {count(start)} = {rounded ? `${about} ` : ''}{first}</span></p>
-    <p class="sr-only" role="status"></p>
-  </div>
-  <div class="step">
-    <h3>{t('Bu neden önemli?', 'Why does this matter?', 'Warum ist das wichtig?')}</h3>
+  <div class="notes">
     <p>{text.why}</p>
-  </div>
-  <div class="step">
-    <h3>{t('Gerçek hayatta neye dikkat edilir?', 'What should you watch for in real life?', 'Worauf achtet man in der Praxis?')}</h3>
     <p>{text.caution}</p>
   </div>
 </section>
@@ -94,18 +101,25 @@ for(const model of document.querySelectorAll('.model[data-parts]')){
 </script>
 <style>
 .model{background:var(--c-surface-2);padding:var(--notice-padding);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-6);min-width:0;overflow-wrap:break-word}
-.step{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);min-width:0;max-width:var(--measure)}
-.step>*{margin:0;min-width:0}
+.intro,.try,.control,.outcome,.notes{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);align-content:start;min-width:0}
+.intro{max-width:var(--measure)}
+.try{gap:var(--sp-5) var(--sp-7)}
+.model :is(h2,p){margin:0;min-width:0}
 h2 span{display:block;color:var(--c-primary-ink);font-size:var(--fs-body);margin-bottom:var(--sp-3)}
-p,label{font-size:var(--fs-lead);line-height:var(--lh-body)}
+.intro p,label,.change{font-size:var(--fs-lead);line-height:var(--lh-body)}
 label{font-weight:var(--fw-medium)}
-h3{font-size:var(--fs-lead);font-weight:var(--fw-strong)}
 .chosen{font-size:var(--fs-quote);font-variant-numeric:tabular-nums}
-input{width:100%;accent-color:var(--c-primary-ink);min-height:var(--hit);cursor:pointer}
+input{width:100%;margin:0;accent-color:var(--c-primary-ink);min-height:var(--hit);cursor:pointer}
 input:disabled{cursor:default}
 .ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);color:var(--c-ink-2)}
-.note{font-size:var(--fs-body);color:var(--c-ink-2)}
-output{font-size:var(--fs-quote);line-height:var(--lh-chip);font-variant-numeric:tabular-nums;color:var(--c-primary-ink)}
-.sum span{display:inline-block;font-variant-numeric:tabular-nums}
-@media(min-width:48rem){.model{padding:var(--sp-7)}}
+.hold{display:grid;grid-template-columns:minmax(0,1fr);font-size:var(--fs-lead);line-height:var(--lh-body);font-variant-numeric:tabular-nums}
+.hold>*,.hold::after{grid-area:1/1;min-width:0}
+.hold::after{content:attr(data-longest);visibility:hidden}
+.main{font-size:var(--fs-quote);font-weight:var(--fw-strong);line-height:var(--lh-chip);color:var(--c-primary-ink)}
+.model :is(.note,.sum,.notes p){font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-ink-2)}
+.notes p{max-width:var(--measure)}
+@media(min-width:48rem){
+ .model{padding:var(--sp-7)}
+ .try{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
