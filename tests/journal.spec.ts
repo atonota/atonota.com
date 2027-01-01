@@ -129,7 +129,7 @@ test('the worked examples can be read without scripts',async({browser,baseURL})=
 });
 
 test('the Turkish announcement and press guide use the same weekday',async({page})=>{
-  for(const path of ['tr/gelismeler','tr/basin-ve-marka']){
+  for(const path of ['tr/gelismeler','tr/basin-odasi']){
     await open(page,path);
     const copy=await page.locator('main').textContent();
     expect(copy).toContain('28 Aralık 2026 Pazartesi günü');

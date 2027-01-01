@@ -1,0 +1,20 @@
+id: brand
+type: page
+owner: company
+# The content of this page comes from src/data/brand.mjs (src/components/brand/BrandCentre.astro).
+translations:
+  tr-TR:
+    status: published
+    title: Marka
+    summary: "{{holding}} logosunu ve hazır şablonları buradan indirebilirsiniz. Renkler, yazım kuralları ve izin adımları da bu sayfadadır."
+    texts: {}
+  en-GB:
+    status: published
+    title: Brand
+    summary: Download the {{holding}} logo and templates here. This page also covers colours, spelling and how to ask for permission.
+    texts: {}
+  de-DE:
+    status: published
+    title: Marke
+    summary: Hier laden Sie das Logo von {{holding}} und Vorlagen herunter. Die Seite zeigt auch Farben, Schreibweisen und den Weg zur Freigabe.
+    texts: {}

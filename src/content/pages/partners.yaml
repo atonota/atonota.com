@@ -110,7 +110,7 @@ translations:
         rows:
           - ["Hukuki dayanak", "Hizmet, tedarik, lisans veya pilot çalışma sözleşmesi", "Şirket sermayesinde pay edinimi ve hissedarlık", "İmzalı sözleşme ve künye"]
           - ["Kapsam ve süre", "Tanımlı proje veya abonelik süresiyle sınırlı", "Uzun vadeli özkaynak katılımı", "Portföy açıklaması"]
-          - ["İsim ve marka kullanımı", "Yalnızca yazılı izin verilen kapsamda referans", "Tarafların onayladığı portföy duyurusu", "Basın ve marka kuralları"]
+          - ["İsim ve marka kullanımı", "Yalnızca yazılı izin verilen kapsamda referans", "Tarafların onayladığı portföy duyurusu", "Marka kuralları"]
           - ["Diğer girişimlere etkisi", "Yalnızca anlaşmayı imzalayan şirketi bağlar", "Diğer girişimlerin operasyonunu bağlamaz", "Grup yapısı"]
         note: Bir girişime tedarikçi olmak veya ortak deneme yürütmek, o girişimin veya çatı şirketin ortağı olunduğu anlamına gelmez.
       faq:
@@ -199,7 +199,7 @@ translations:
         rows:
           - ["Legal basis", "Service, supply, licence or pilot agreement", "Share acquisition in a company’s registered capital", "Signed agreement and legal notice"]
           - ["Duration and scope", "Bounded to the agreed project or contract term", "Long-horizon shareholder participation", "Portfolio disclosure"]
-          - ["Public naming", "Permitted only within explicit written consent", "Disclosed only when cleared by the parties", "Press and brand guidelines"]
+          - ["Public naming", "Permitted only within explicit written consent", "Disclosed only when cleared by the parties", "Brand rules"]
           - ["Group-wide effect", "Binds solely the signatory company", "Does not bind other independent ventures", "Group structure"]
         note: Supplying services to a venture or running a joint integration grants no equity stake in that company or the holding group.
       faq:
@@ -288,7 +288,7 @@ translations:
         rows:
           - ["Rechtsgrundlage", "Dienstleistungs-, Liefer-, Lizenz- oder Pilotvertrag", "Erwerb von Anteilen am Gesellschaftskapital", "Vertrag und Impressum"]
           - ["Umfang und Dauer", "Auf das vereinbarte Vorhaben begrenzt", "Langfristige Gesellschafterstellung", "Portfolioangabe"]
-          - ["Öffentliche Nennung", "Nur im Rahmen ausdrücklicher schriftlicher Zustimmung", "Veröffentlichung nur nach Freigabe der Parteien", "Presse und Marke"]
+          - ["Öffentliche Nennung", "Nur im Rahmen ausdrücklicher schriftlicher Zustimmung", "Veröffentlichung nur nach Freigabe der Parteien", "Marke"]
           - ["Wirkung in der Gruppe", "Bindet allein die unterzeichnende Gesellschaft", "Bindet keine anderen Beteiligungsunternehmen", "Gruppenstruktur"]
         note: Eine Lieferbeziehung oder ein gemeinsamer Techniktest macht keinen Beteiligten zum Gesellschafter.
       faq:

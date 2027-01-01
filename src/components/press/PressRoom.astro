@@ -1,0 +1,180 @@
+---
+// The press room: texts to quote, the state of the products, announcements, company details, the contact
+// and the sources. The facts come from src/data/brand.mjs, the company settings and the product status.
+// The questions follow from the page record.
+import Icon from '../Icon.astro';
+import MailLink from '../MailLink.astro';
+import CopyButton from '../CopyButton.astro';
+import CopyScript from '../CopyScript.astro';
+import SourceLink from '../open-source/SourceLink.astro';
+import status from '../../product-status.json';
+import { translator } from '../../i18n/pick.mjs';
+import { registryLabel } from '../../lib/registry.mjs';
+import { company } from '../../site.config.mjs';
+import { ANNOUNCED, LONG, PERMISSION, PLANS, PRODUCTS, SENTENCE, SHORT } from '../../data/brand.mjs';
+
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+const date = (iso: string) => new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(iso)) + (ctx.locale === 'tr-TR' ? ' günü' : '');
+const texts = [
+  { id: 'sentence', title: t('Tek cümle', 'One sentence', 'Ein Satz'), copy: t('Cümleyi kopyala', 'Copy the sentence', 'Satz kopieren'), parts: [SENTENCE] },
+  { id: 'short', title: t('Kısa tanıtım', 'Short description', 'Kurzes Profil'), copy: t('Kısa tanıtımı kopyala', 'Copy the short description', 'Kurzes Profil kopieren'), parts: [SHORT] },
+  { id: 'long', title: t('Uzun tanıtım', 'Long description', 'Langes Profil'), copy: t('Uzun tanıtımı kopyala', 'Copy the long description', 'Langes Profil kopieren'), parts: LONG },
+  { id: 'credit', title: t('Kaynak satırı', 'Credit line', 'Quellenangabe'), copy: t('Kaynak satırını kopyala', 'Copy the credit line', 'Quellenangabe kopieren'), parts: [PERMISSION.credit] },
+];
+const details = [
+  [t('Ticaret unvanı', 'Registered company name', 'Eingetragener Firmenname'), company.legal_company_name],
+  [t('Adres', 'Address', 'Anschrift'), company.registered_address],
+  [t('Vergi dairesi', 'Tax office', 'Steueramt'), company.tax_office],
+  [t('Vergi numarası', 'Tax number', 'Steuernummer'), company.tax_number],
+].filter(([, value]) => value);
+const rules = [
+  t('Haberde “AtonotA” yazmanız yeterlidir. Resmî yazıda tam unvanı kullanın.', '“AtonotA” is enough in a story. Use the full registered name in official letters.', 'Im Beitrag genügt „AtonotA“. Verwenden Sie in amtlichen Schreiben den vollständigen Firmennamen.'),
+  t(`${PLANS.products} sayısının yanına “ürün planı” yazın.`, `Write “product plans” next to the number ${PLANS.products}.`, `Schreiben Sie neben die Zahl ${PLANS.products} das Wort „Produktpläne“.`),
+  t('Bir ürün için “kullanıma açıldı” yazmadan önce ürün durumuna bakın.', 'Check the product status before you write that a product is available.', 'Prüfen Sie den Produktstatus, bevor Sie ein Produkt als verfügbar bezeichnen.'),
+];
+const sources = [
+  ['impressum', t('Unvan, adres ve vergi bilgileri', 'Company name, address and tax details', 'Firmenname, Anschrift und Steuerangaben')],
+  ['portfolio', t('Açıkladığımız yatırımlar', 'The investments we have disclosed', 'Unsere veröffentlichten Investitionen')],
+  ['product_status', t('Her ürünün bugünkü aşaması', 'The present stage of each product', 'Der heutige Stand jedes Produkts')],
+  ['developments', t('Yayımladığımız duyuru', 'The announcement we have published', 'Unsere veröffentlichte Mitteilung')],
+  ['open_source', t('Kod depoları ve lisans', 'Code repositories and licence', 'Code-Repositorys und Lizenz')],
+  ['terms', t('Alıntı ve yeniden kullanım kuralları', 'Rules for quoting and reuse', 'Regeln für Zitate und Weiterverwendung')],
+];
+---
+<div data-press-room data-copy-root data-success={t('Kopyalandı.', 'Copied.', 'Kopiert.')} data-error={t('Kopyalanamadı. Metni seçip kopyalayın.', 'Copy failed. Select and copy the text.', 'Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text.')}>
+  <section class="section" id="texts" aria-labelledby="texts-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="texts-title">{t('Hazır tanıtım metinleri', 'Texts you can quote', 'Texte zum Zitieren')}</h2>
+        <p class="section-lead">{t('Bu metinleri kaynak yazarak haberinizde kullanabilirsiniz.', 'You may use these texts in your story if you name the source.', 'Sie dürfen diese Texte mit Quellenangabe in Ihrem Beitrag verwenden.')}</p>
+      </div>
+      <div class="rows">
+        {texts.map(({ id, title, copy, parts }) => (
+          <article>
+            <h3>{title}</h3>
+            <div class="body">
+              <div class="text" id={`text-${id}`}>{parts.map((part) => <p>{t(...part)}</p>)}</div>
+              <CopyButton label={copy} from={`text-${id}`} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="products-title">{t('Ürünlerin bugünkü durumu', 'Where the products stand today', 'Stand der Produkte')}</h2>
+        <p class="section-lead">{t('Son kontrol', 'Last checked', 'Zuletzt geprüft')}: <time datetime={status.checkedAt}>{date(status.checkedAt)}</time></p>
+      </div>
+      <ul class="products" role="list">
+        {PRODUCTS.map((product: any) => {
+          const name = Array.isArray(product.name) ? t(...(product.name as [string, string, string])) : product.name;
+          return (
+            <li>
+              <h3 translate={product.record ? 'no' : undefined}>{name}</h3>
+              <p class="state"><Icon name="clock" /><span>{t(...(product.state as [string, string, string]))}</span></p>
+              <p>{t(...(product.text as [string, string, string]))}</p>
+              <div class="links">
+                <a class="more" href={product.record ? ctx.record('portfolio', product.record) : ctx.page(product.page)}><span>{product.record ? t(`${name} sayfası`, `${name} page`, `Seite zu ${name}`) : registryLabel(product.page, ctx.locale)}</span><Icon name="arrow" /></a>
+                {product.url && <SourceLink ctx={ctx} href={ctx.external(product.url)}><span translate="no">{new URL(product.url).host}</span></SourceLink>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="news-title">
+    <div class="wrap pair">
+      <div class="section-head">
+        <h2 id="news-title">{t('Duyurular', 'Announcements', 'Mitteilungen')}</h2>
+        <p class="section-lead">{t('Henüz basın bülteni yayımlamadık.', 'We have not published a press release yet.', 'Wir haben noch keine Pressemitteilung veröffentlicht.')}</p>
+      </div>
+      <div class="stack">
+        <p>{t('Sitemizde bir duyuru var.', 'There is one announcement on our website.', 'Auf unserer Website steht eine Mitteilung.')}</p>
+        <p class="when"><time datetime={ANNOUNCED}>{date(ANNOUNCED)}</time></p>
+        <h3>{t(`${PLANS.products} ürün planını yayımladık`, `We published ${PLANS.products} product plans`, `${PLANS.products} Produktpläne veröffentlicht`)}</h3>
+        <a class="more" href={ctx.page('developments')}><span>{t('Duyuruyu okuyun', 'Read the announcement', 'Mitteilung lesen')}</span><Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="contact-title">
+    <div class="wrap pair">
+      <div class="stack">
+        <h2 id="contact-title">{t('Basın iletişimi', 'Press contact', 'Pressekontakt')}</h2>
+        <p>{t('Sorunuzu e-postayla gönderin. İletinize şu bilgileri yazın:', 'Send us your question by e-mail. Please include these details:', 'Senden Sie uns Ihre Frage per E-Mail. Nennen Sie bitte diese Angaben:')}</p>
+        <ul class="plain">
+          <li>{t('Yayınınızın adı', 'The name of your publication', 'Name Ihres Mediums')}</li>
+          <li>{t('Sorunuz', 'Your question', 'Ihre Frage')}</li>
+          <li>{t('Planladığınız yayın tarihi', 'Your planned publication date', 'Geplanter Erscheinungstermin')}</li>
+        </ul>
+        <MailLink />
+      </div>
+      <div class="stack">
+        <h2>{t('Şirket bilgileri', 'Company details', 'Unternehmensangaben')}</h2>
+        <dl class="facts facts-compact">{details.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sources-title">
+    <div class="wrap pair">
+      <div class="stack">
+        <h2 id="sources-title">{t('Haberinizi yazarken', 'When you write your story', 'Wenn Sie Ihren Beitrag schreiben')}</h2>
+        <ul class="plain">{rules.map((rule) => <li>{rule}</li>)}</ul>
+      </div>
+      <div class="stack">
+        <h3>{t('Haber kaynakları', 'Sources', 'Quellen')}</h3>
+        <ul class="sources" role="list">
+          {sources.map(([id, text]) => <li><a class="more" href={ctx.page(id)}><span>{registryLabel(id, ctx.locale)}</span><Icon name="arrow" /></a><p>{text}</p></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="logo-title">
+    <div class="wrap pair">
+      <h2 id="logo-title">{t('Logo ve görseller', 'Logo and images', 'Logo und Bilder')}</h2>
+      <div class="stack">
+        <p>{t('Logo dosyaları, renkler ve şablonlar marka sayfasındadır.', 'Logo files, colours and templates are on the brand page.', 'Logodateien, Farben und Vorlagen finden Sie auf der Seite Marke.')} {t(...PERMISSION.scope)}</p>
+        <a class="btn btn-secondary" href={ctx.page('brand')}>{t('Marka sayfasını açın', 'Open the brand page', 'Seite Marke öffnen')}<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</div>
+<CopyScript />
+
+<style>
+  .wrap { overflow-wrap: break-word; }
+  .rows, .products, .stack, .body, .text, .pair, article { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  article { gap: var(--sp-3); padding-block: var(--sp-5); border-block-start: var(--line-w) solid var(--c-line); }
+  .body { gap: var(--sp-4); }
+  .text { gap: var(--sp-3); max-inline-size: var(--measure); font-size: var(--fs-text); }
+  .products { gap: var(--sp-7) var(--sp-6); list-style: none; }
+  .products li { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .products li > p:not(.state), .sources p { color: var(--c-ink-2); }
+  .state { display: flex; gap: var(--sp-2); font-weight: var(--fw-medium); }
+  .state > :global(svg) { margin-block-start: 0.15em; color: var(--c-primary-ink); }
+  .state > span { min-inline-size: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); margin-block-start: auto; }
+  .pair { gap: var(--sp-7); }
+  .pair > .section-head { align-content: start; margin: 0; }
+  .stack { gap: var(--sp-4); justify-items: start; }
+  .stack > * { max-inline-size: 100%; }
+  .stack > p { max-inline-size: var(--measure); }
+  .stack > .facts { inline-size: 100%; }
+  .when { color: var(--c-primary-ink); font-weight: var(--fw-medium); }
+  .plain { display: grid; gap: var(--sp-2); padding-inline-start: var(--sp-5); max-inline-size: var(--measure); }
+  .sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--lab-choice-min)), 1fr)); gap: var(--sp-4) var(--sp-6); inline-size: 100%; list-style: none; }
+  @media (min-width: 56rem) {
+    article { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--sp-6); }
+    .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pair { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-8); }
+  }
+</style>

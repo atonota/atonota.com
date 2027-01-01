@@ -1,0 +1,14 @@
+---
+// A copy button with its own message. It copies `text`, or the paragraphs of the element with the id `from`.
+// It stays hidden until CopyScript.astro runs: without JavaScript no dead button is shown.
+interface Props { label: string; text?: string; from?: string; /** Full name when the label alone is not clear. */ name?: string }
+const { label, text, from, name } = Astro.props;
+---
+<div class="copy-row">
+  <button type="button" hidden class="btn btn-secondary" data-copy={text} data-copy-from={from} aria-label={name}>{label}</button>
+  <span role="status" data-copy-status></span>
+</div>
+<style>
+  .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  [data-copy-status] { color: var(--c-primary-ink); }
+</style>

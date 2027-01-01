@@ -35,6 +35,10 @@ import SectorPlans from '../components/SectorPlans.astro';
 import FounderDraft from '../components/FounderDraft.astro';
 import OpenSource from '../components/open-source/OpenSource.astro';
 import Ecosystem from '../components/ecosystem/Ecosystem.astro';
+import PressRoom from '../components/press/PressRoom.astro';
+import PressHead from '../components/press/PressHead.astro';
+import BrandCentre from '../components/brand/BrandCentre.astro';
+import BrandHead from '../components/brand/BrandHead.astro';
 import status from '../product-status.json';
 import ProductStatus from '../components/ProductStatus.astro';
 
@@ -62,6 +66,8 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
   <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where}>
     {record.id === 'cookies' && <button class="btn btn-secondary" type="button" data-consent-policy hidden>{ctx.t('footer.cookieSettings')}</button>}
     {record.id === 'contact' && <MailLink slot="first" />}
+    {record.id === 'media' && <PressHead ctx={ctx} />}
+    {record.id === 'brand' && <BrandHead ctx={ctx} />}
     {record.id === 'trust' && <div class="actions">
       <a class="btn btn-primary" href="#evidence">{{ tr: 'Kanıtları inceleyin', de: 'Nachweise ansehen' }[lang as string] ?? 'See the evidence'}<Icon name="arrow-down" /></a>
       <a class="btn btn-secondary" href="#report">{{ tr: 'Güvenlik açığı bildirin', de: 'Lücke melden' }[lang as string] ?? 'Report a vulnerability'}</a>
@@ -142,12 +148,14 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
   </PageHead>
 )}
 {record.id === 'trust' && <TrustCentre ctx={ctx} record={record} />}
+{record.id === 'media' && <PressRoom ctx={ctx} />}
+{record.id === 'brand' && <BrandCentre ctx={ctx} />}
 {record.id === 'group' && <GroupArchitecture ctx={ctx} />}
 {record.id === 'research' && <ResearchWorkbench ctx={ctx} />}
 {record.id === 'work' && <Sections ctx={ctx} record={{ ...record, sections: (record.sections ?? []).filter((s: any) => ['team', 'disciplines'].includes(s.id)) }} where={where} />}
 {!hero && record.id !== 'trust' && <Institution ctx={ctx} id={record.id} />}
 {record.id === 'investment_focus' && <FocusMap ctx={ctx} directory />}
-{!hero && !record.legal && !['trust', 'product_status', 'site_map', 'ecosystem', 'cases'].includes(record.id) && (guide
+{!hero && !record.legal && !['trust', 'product_status', 'site_map', 'ecosystem', 'cases', 'media', 'brand'].includes(record.id) && (guide
   ? <GuideLab lang={lang} path={path} ctx={ctx} />
   : <CompanyLab lang={lang} path={path} ctx={ctx} record={record} />)}
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
@@ -201,7 +209,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 {record.id.startsWith('focus_') && <FocusConnections ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FocusReference ctx={ctx} id={record.id} />}
 {["about","vision","stewardship","work","capital","partners","approach"].includes(record.id) && <CorporatePortrait ctx={ctx} id={record.id} />}
-{["developments","media","product_vision","product_status","cases","sectors","research","ecosystem"].includes(record.id) && <PublicationGuide ctx={ctx} id={record.id} />}
+{["developments","product_vision","product_status","cases","sectors","research","ecosystem"].includes(record.id) && <PublicationGuide ctx={ctx} id={record.id} />}
 {hasMissionForm && <MissionForm ctx={ctx} id={record.id} />}
 {!['home', 'trust'].includes(record.id) && <Journal ctx={ctx} id={record.id} />}
 {record.id !== 'trust' && <VisitorNote ctx={ctx} id={record.id} />}

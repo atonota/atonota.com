@@ -70,7 +70,8 @@ export const PATHS = withAmerican([
   {
     id: 'press', ...text('Basın dosyası almak', 'Get press material', 'Pressematerial erhalten'),
     steps: [
-      step('pages/media', 'Şirket tanıtımını ve logo dosyalarını alın.', 'Get the company profile and logo files.', 'Holen Sie sich das Unternehmensprofil und die Logodateien.'),
+      step('pages/media', 'Şirket tanıtımını ve ürünlerin bugünkü durumunu alın.', 'Get the company description and the present state of the products.', 'Holen Sie sich das Unternehmensprofil und den Stand der Produkte.'),
+      step('pages/brand', 'Logo gerekiyorsa dosyaları ve izin adımlarını bulun.', 'If you need the logo, find the files and how to ask for permission.', 'Brauchen Sie das Logo, finden Sie hier Dateien und Hinweise zur Freigabe.'),
       step('pages/developments', 'Yayımlanan duyuruyu okuyun.', 'Read the published announcement.', 'Lesen Sie die veröffentlichte Mitteilung.'),
       step('pages/impressum', 'Haberde yazacağınız şirket unvanını kontrol edin.', 'Check the full company name for your story.', 'Prüfen Sie den vollständigen Firmennamen für Ihren Beitrag.'),
       step('pages/contact', 'Haberle ilgili sorunuzu gönderin.', 'Send the question for your story.', 'Senden Sie die Frage zu Ihrem Beitrag.'),
@@ -106,7 +107,7 @@ export const ROLES = withAmerican([
   { id: 'founder', ...text('Kurucu', 'Founder', 'Gründungsteam'), kinds: ['guide', 'focus', 'essay'], pages: ['approach', 'portfolio', 'founders', 'partners', 'value_creation', 'group', 'contact', 'privacy'] },
   { id: 'investor', ...text('Yatırımcı', 'Investor', 'Investoren'), kinds: ['focus', 'essay'], collections: ['reports'], pages: ['approach', 'portfolio', 'capital', 'investors', 'reports', 'calendar', 'shareholders', 'presentations', 'group', 'about', 'vision', 'stewardship', 'leadership', 'governance', 'responsibility', 'developments', 'product_status', 'impressum', 'contact'] },
   { id: 'developer', ...text('Geliştirici', 'Developer', 'Entwicklung'), areas: ['data', 'technology'], collections: ['portfolio'], pages: ['open_source', 'research', 'ecosystem', 'trust', 'product_vision', 'product_status', 'partners', 'contact'] },
-  { id: 'press', ...text('Basın', 'Press', 'Presse'), kinds: ['essay'], collections: ['news'], pages: ['media', 'developments', 'news', 'about', 'group', 'vision', 'stewardship', 'leadership', 'product_vision', 'product_status', 'portfolio', 'impressum', 'terms', 'contact'] },
+  { id: 'press', ...text('Basın', 'Press', 'Presse'), kinds: ['essay'], collections: ['news'], pages: ['media', 'brand', 'developments', 'news', 'about', 'group', 'vision', 'stewardship', 'leadership', 'product_vision', 'product_status', 'portfolio', 'impressum', 'terms', 'contact'] },
   { id: 'candidate', ...text('İş arayan', 'Job seeker', 'Bewerbung'), collections: ['jobs'], pages: ['work', 'careers', 'about', 'group', 'vision', 'stewardship', 'research', 'open_source', 'privacy', 'contact'] },
 ]);
 
@@ -142,7 +143,8 @@ export const ALIASES = withAmerican(Object.fromEntries(Object.entries({
   metrics: ['kpi metrik gösterge', 'kpi indicators numbers', 'kpi messwerte zahlen'],
   founder_faq: ['sss soru cevap', 'questions answers', 'faq antworten'],
   partners: ['iş birliği tedarikçi ortaklık', 'partnership supplier cooperation', 'partnerschaft lieferant kooperation'],
-  media: ['logo basın kiti marka dosyaları gazeteci', 'logo press kit brand assets journalist', 'logo pressemappe markendateien journalist'],
+  media: ['basın ve marka basın kiti basın bülteni gazeteci haber bilgi notu', 'media centre press kit press release journalist fact sheet', 'medienzentrum pressemappe pressemitteilung journalist faktenblatt'],
+  brand: ['logo amblem renk yazı tipi kurumsal kimlik marka paketi kılavuz tasarımcı', 'logo symbol colour font typeface corporate identity brand kit guide designer', 'logo bildzeichen farbe schrift corporate design markenpaket leitfaden gestaltung'],
   developments: ['haber duyuru', 'news announcement', 'nachrichten mitteilung neuigkeiten'],
   journal: ['makale yazı blog', 'articles blog essays', 'artikel blog beiträge'],
   contact: ['adres telefon e-posta destek yardım', 'address phone email support help', 'adresse telefon e-mail hilfe support'],

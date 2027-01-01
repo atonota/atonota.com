@@ -27,17 +27,6 @@ const guides: Record<string, Entry> = {
     example: t('Bu duyuruyu aktarırken “Sekiz grupta 73 ürün planı açıklandı” ifadesini kullanabilirsiniz.', 'A concise summary is “The group announced 73 product plans across eight groups.”', 'Eine mögliche Kurzfassung lautet „Die Gruppe hat 73 Produktpläne in acht Gruppen vorgestellt.“'),
     links: ['product_vision','product_status','media']
   },
-  media: {
-    title: t('Haber metni için kaynak notu', 'Source notes for a news story', 'Quellen für einen redaktionellen Beitrag'),
-    intro: t('Bir haberde şirketi, geliştirme çalışmalarını ve planlama sayılarını ayrı cümlelerde aktarın. Okur böylece her iddiayı kendi kaynağından doğrulayabilir.', 'Describe the company, development work and planning figures separately so readers can trace each statement to its source.', 'Beschreiben Sie das Unternehmen, die Entwicklungsarbeit und die Planzahlen getrennt. So lässt sich jede Aussage an ihrer Quelle prüfen.'),
-    rows: [
-      [t('Şirket adı', 'Company name', 'Firmenname'), t('İlk kullanımda künyedeki tam unvanı esas alın. Bir ürün adının şirketi temsil ettiğini varsaymayın.', 'Use the full registered name from the legal notice on first mention. A product name alone may not identify the company.', 'Verwenden Sie bei der ersten Nennung die vollständige Firma aus dem Impressum. Ein Produktname allein bezeichnet das Unternehmen nicht eindeutig.')],
-      [t('Sayı ve tarih', 'Figures and dates', 'Zahlen und Datum'), t('73 sayısının yanına “ürün planı” yazın. Duyurunun 28 Aralık 2026 Pazartesi günü yayımlandığını belirtin.', 'Label the figure 73 as product plans. Attribute 28 December 2026 to the announcement.', 'Bezeichnen Sie die Zahl 73 ausdrücklich als Anzahl der Produktpläne. Der 28. Dezember 2026 ist das Datum der Mitteilung.')],
-      [t('Yayın öncesi kontrol', 'Pre-publication check', 'Vor der Veröffentlichung'), t('Erişim veya fiyat hakkında bir ifade kullanacaksanız ürüne özgü kaynağı kontrol edin. Doğrulayamadığınız ayrıntıları çıkarın.', 'Check a product-specific source before describing access or price. Omit details you cannot verify.', 'Prüfen Sie Angaben zu Zugang oder Preis anhand einer produktspezifischen Quelle. Lassen Sie unbelegte Details weg.')]
-    ],
-    example: t('Basın talebinizde yayın adını, açıklanmasını istediğiniz konuyu ve planlanan yayın tarihini belirtin.', 'For a press enquiry, include the publication, the point you need clarified and your intended publication date.', 'Nennen Sie bei einer Presseanfrage das Medium, das gewünschte Thema und den geplanten Erscheinungstermin.'),
-    links: ['impressum','developments','contact']
-  },
   product_vision: {
     title: t('İhtiyaçtan ürün fikrine', 'From a need to a product idea', 'Vom Bedarf zur Produktidee'),
     intro: t('Bir ürün planını değerlendirirken önce kullanıcının bugün nasıl çalıştığını tarif edin. Sonra hangi adımın değişeceğini ve değişimin nasıl ölçülebileceğini belirleyin.', 'Start with how people work today. Identify the step a product plan would change and how you could measure that change.', 'Beschreiben Sie zunächst den heutigen Ablauf. Bestimmen Sie dann, welchen Schritt die Produktidee verändert und woran Sie die Veränderung erkennen.'),
@@ -138,13 +127,7 @@ const date = ctx.locale === 'tr-TR' ? '28 Aralık 2026 Pazartesi günü' : new I
           </div>
         </div>
       )}
-      {id === 'media' ? (
-        <div class="pub-steps">
-          {guide.rows.map(([heading, body]) => (
-            <details><summary>{heading}</summary><p>{body}</p></details>
-          ))}
-        </div>
-      ) : id === 'product_status' ? (
+      {id === 'product_status' ? (
         <div class="pub-steps">
           {guide.rows.map(([heading, body],i) => (
             <details open={i === 0}><summary>{heading}</summary><p>{body}</p></details>

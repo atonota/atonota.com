@@ -1,0 +1,17 @@
+---
+// What a designer needs first: the kit, the guide and the rule that a download is no permission.
+import FileLink from './FileLink.astro';
+import { translator } from '../../i18n/pick.mjs';
+import { PERMISSION, documentFile } from '../../data/brand.mjs';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+---
+<div class="actions">
+  <FileLink ctx={ctx} file="atonota-kit.zip" label={t('Marka paketini indir', 'Download the brand kit', 'Markenpaket herunterladen')} button="primary" />
+  <FileLink ctx={ctx} file={documentFile('guide', ctx.locale)} label={t('Marka kılavuzunu aç', 'Open the brand guide', 'Markenleitfaden öffnen')} button="secondary" />
+</div>
+<p class="scope">{t(...PERMISSION.scope)}</p>
+<style>
+  .scope { max-inline-size: var(--measure); color: var(--c-ink-2); }
+</style>

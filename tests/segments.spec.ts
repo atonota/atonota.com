@@ -5,7 +5,7 @@ import { PAGES, focusIndicatorProblem, localeOfPath, open, pageOverflow, pathOf,
 import { LOCALE_CODES } from '../src/lib/registry.mjs';
 
 const product = (locale: string, id = 'product-billing') => pathOf('products', id, locale);
-const media = (locale: string) => pathOf('pages', 'media', locale);
+const brand = (locale: string) => pathOf('pages', 'brand', locale);
 const buttons = (page: Page) => page.locator('product-lab [data-segments]');
 const radios = (page: Page) => page.locator('[data-brand] [data-segments]');
 
@@ -82,7 +82,7 @@ function halfway(group: Locator, index: number) {
 }
 
 for (const width of [320, 1366]) {
-  for (const [name, path, find] of [['buttons', product('tr-TR'), buttons], ['radio buttons', media('tr-TR'), radios]] as const) {
+  for (const [name, path, find] of [['buttons', product('tr-TR'), buttons], ['radio buttons', brand('tr-TR'), radios]] as const) {
     test(`the ground slides between ${name} at ${width} and ends on the option`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await open(page, path);
@@ -147,7 +147,7 @@ test('a button outside the frame brings the ground back', async ({ page }) => {
 });
 
 test('a radio button that a script changes takes the ground with it', async ({ page }) => {
-  await open(page, media('tr-TR'));
+  await open(page, brand('tr-TR'));
   const group = radios(page);
   await settled(group, 0);
   await group.locator('input').nth(1).evaluate((el: HTMLInputElement) => { el.checked = true; });
@@ -174,7 +174,7 @@ test('keyboard: Tab, Enter and Space choose a button; the focus bar stays', asyn
 
 test('keyboard: arrow keys move choice, focus and ground of radio buttons', async ({ page, browserName }) => {
   const keys = tabKeys(browserName);
-  await open(page, media('tr-TR'));
+  await open(page, brand('tr-TR'));
   const group = radios(page);
   await group.locator('label').first().click();
   await page.keyboard.press(keys.next);
@@ -191,7 +191,7 @@ test('keyboard: arrow keys move choice, focus and ground of radio buttons', asyn
 
 test('reduced motion: the ground is on the new option at once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const [path, find] of [[product('tr-TR'), buttons], [media('tr-TR'), radios]] as const) {
+  for (const [path, find] of [[product('tr-TR'), buttons], [brand('tr-TR'), radios]] as const) {
     await open(page, path);
     const group = find(page);
     await settled(group, 0);
@@ -225,7 +225,7 @@ for (const locale of LOCALE_CODES) {
   test('one row or one column, whole words and no overflow in ' + locale, async ({ page }) => {
     test.setTimeout(180_000);
     const seen = new Set<number>();
-    for (const [path, find] of [[product(locale), buttons], [product(locale, 'product-erp'), buttons], [product(locale, 'product-crm'), buttons], [media(locale), radios]] as const) {
+    for (const [path, find] of [[product(locale), buttons], [product(locale, 'product-erp'), buttons], [product(locale, 'product-crm'), buttons], [brand(locale), radios]] as const) {
       await page.setViewportSize({ width: 320, height: 800 });
       await open(page, path);
       const group = find(page);
@@ -264,13 +264,7 @@ for (const locale of LOCALE_CODES) {
   test('without JavaScript radio buttons work and show the choice in ' + locale, async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
     const page = await context.newPage();
-    // The brand preview itself needs a script, so its frame is hidden; here only the frame is under test.
-    await page.route('**/*', async (route) => {
-      if (route.request().resourceType() !== 'document') return route.continue();
-      const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replace(/(<fieldset[^>]*data-brand[^>]*?) hidden/, '$1') });
-    });
-    await page.goto(media(locale));
+    await page.goto(brand(locale));
     const group = radios(page);
     const look = () => group.locator('label').evaluateAll((all) => all.map((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el, '::before').opacity].join(' ')));
     const [chosen, other] = await look();
@@ -316,7 +310,7 @@ test('the chosen option is clear without colour and with enough contrast in both
 test('system colours mark the chosen option and the keyboard focus', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only Chromium can emulate forced colours');
   await page.emulateMedia({ forcedColors: 'active' });
-  await open(page, media('tr-TR'));
+  await open(page, brand('tr-TR'));
   const group = radios(page);
   await group.locator('label').nth(1).click();
   const colours = await group.locator('label').evaluateAll((all) => all.map((el) => getComputedStyle(el).backgroundColor));

@@ -17,7 +17,8 @@ Kamusal açıklama öncesi kurum içinde kaynağı, inceleme tarihini, sorumlu k
 | Kurucu, yatırım yaklaşımı | Müşteri ihtiyacı, ürün kararı ve sermaye ihtiyacı nasıl bağlantılı? | Girişim başvurusu |
 | Teknik ekip, araştırma | Hangi mimari tercih hangi iş sorununa karşılık geliyor? | Kaynak kodu ve ürün belgeleri |
 | İş birimi, ürün planı | Bu karar kimleri etkiliyor, ürün hangi aşamada? | Örnek, ilgili ürün ve iletişim |
-| Basın, marka | Hangi ad, tanıtım ve görsel kullanılabilir? | İndirme ve izin kapsamı |
+| Basın odası | Haberde hangi bilgi ve tanıtım metni kullanılabilir? | Kaynak ve basın iletişimi |
+| Marka | Hangi logo, renk ve ad yazımı kullanılabilir? | İndirme ve izin kapsamı |
 
 Kurumsal anlatıda gerekçeyi bir örnekle sınayın. Müşteriye verilen teslim sözü ile üretim sırasının nasıl ilişkili olduğunu göstermek, “geleceğe yatırım” gibi genel bir vaatten daha açıklayıcıdır. Karar anlatılırken birinci çoğul kişi, şirket kaydı veya basın tanıtımında üçüncü kişi kullanın. Okura doğrudan seslenirken “siz” biçimini koruyun.
 
