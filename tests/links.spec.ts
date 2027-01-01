@@ -111,7 +111,10 @@ test('external links are recorded @external', async ({ page, request }, testInfo
 test('the product status directory links to its product pages, and corecore to the product site, in the same language', async ({ page }) => {
   for (const [portfolio, lang] of [['de/portfolio', 'de'], ['en-gb/portfolio', 'en-gb'], ['tr/portfoy', 'tr']]) {
     await page.goto(portfolio);
-    await expect(page.locator('main')).not.toContainText(/corecore|idp pass/);
+    await expect(page.locator('main')).toContainText(/Aralık 2025|December 2025|Dezember 2025/);
+    for (const slug of ['corecore', 'idp-pass']) {
+      await expect(page.locator(`main a[href="${SITE_BASE}/${portfolio}/${slug}"]`).first()).toHaveText(slug === 'corecore' ? 'corecore' : 'idpass');
+    }
     await page.goto(({de:'de/produktstatus','en-gb':'en-gb/product-status',tr:'tr/urun-durumu'} as Record<string,string>)[lang]);
     for (const slug of ['core-hr', 'crm', 'ecommerce', 'corecore']) {
       expect(await page.locator(`main a[href="${SITE_BASE}/${portfolio}/${slug}"]`).count(), `${portfolio} to ${slug}`).toBeGreaterThan(0);

@@ -6,6 +6,8 @@ sections:
     type: facts
   - id: intro
     type: statement
+  - id: investor_profile
+    type: statement
   - id: principles
     type: bento
     band: true
@@ -46,6 +48,15 @@ translations:
           Als Dachgesellschaft konzentrieren wir uns konsequent auf unsere Aufgaben als Gesellschafterin. Wir prüfen, welches wirtschaftliche Hindernis eine Technologie beseitigt, welche Umstellungskosten Kunden tragen und welchen Entwicklungsschritt neues Kapital tatsächlich ermöglicht.
 
           Softwareentwicklung, Produktgestaltung und Kundenbetreuung verbleiben vollständig beim jeweiligen Unternehmen. Bei Fragen zu einer Anwendung wenden Sie sich direkt an das verantwortliche Produktteam. Wie wir Vorhaben fachlich prüfen, lesen Sie unter [unserem Investitionsansatz](/~page/approach).
+      investor_profile:
+        title: İsmail Karaca
+        lead: İsmail Karaca ist seit Dezember 2025 Mentor und Investor bei {{holding}}.
+        md: |-
+          In [unserem Team](/~page/work) konzentriert er sich auf Unternehmertum, Technologie und Gruppenstrategie. Er gründete 2023 Titanlar und ist seither Inhaber und Ausbilder.
+
+          Vom 16. Juli 2025 bis zum 1. Januar 2027 war er Chief Philosophy Officer bei Türksab Grup. Gleichzeitig war er CEO bei CronBI, CTO bei istoc.com und Generalkoordinator bei thoptan.com.
+
+          Von 2020 bis 2023 war er CTO bei Hajans.
       principles:
         title: Grundsätze unserer Arbeit
         text: Vier Maßstäbe leiten unsere Prüfungen, Beteiligungsgespräche und öffentlichen Mitteilungen.
@@ -118,6 +129,15 @@ translations:
           As a parent holding company, we concentrate strictly on the responsibilities of an equity partner. We examine what operational constraint a technology removes, what switching costs customers face and which specific uncertainty new capital will resolve.
 
           Software engineering, product management and customer delivery belong entirely to each operating company. For questions about an individual product, contact the team building it. You can read how we evaluate technical and commercial evidence in [our investment approach](/~page/approach).
+      investor_profile:
+        title: İsmail Karaca
+        lead: İsmail Karaca has been a mentor and investor at {{holding}} since December 2025.
+        md: |-
+          His work with [our team](/~page/work) focuses on entrepreneurship, technology and group strategy. He founded Titanlar in 2023 and has been its owner and instructor ever since.
+
+          From 16 July 2025 to 1 January 2027, he served as Chief Philosophy Officer at Türksab Grup. During that period he was also CEO of CronBI, CTO of istoc.com and General Coordinator at thoptan.com.
+
+          He was CTO of Hajans from 2020 to 2023.
       principles:
         title: Principles that guide our work
         text: Four commitments shape how we evaluate technologies, partner with founders and publish corporate information.
@@ -190,6 +210,15 @@ translations:
           Çatı şirket olarak görevimiz sermaye ortaklığıyla tanımlanır. Bir teknolojinin hangi işletme kısıtını çözdüğünü, müşterinin geçiş sırasında hangi maliyeti üstlendiğini ve sağlanacak kaynağın hangi teknik veya ticari belirsizliği gidereceğini inceleriz.
 
           Yazılım geliştirme, ürün yönetimi ve müşteri operasyonları ilgili girişimin kendi sorumluluğundadır. Bir ürün hakkında bilgi almak için doğrudan o ürünü geliştiren ekibe başvurabilirsiniz. Değerlendirme ölçütlerimizi [yatırım yaklaşımımız](/~page/approach) sayfasında ayrıntılı olarak açıklıyoruz.
+      investor_profile:
+        title: İsmail Karaca
+        lead: İsmail Karaca, Aralık 2025’ten beri {{holding}} bünyesinde mentör ve yatırımcıdır.
+        md: |-
+          [Ekibimizde](/~page/work) girişimcilik, teknoloji ve grup stratejisi üzerine çalışıyor. 2023’ten beri Titanlar’ın kurucusu, sahibi ve eğitmenidir.
+
+          16 Temmuz 2025 Çarşamba gününden 1 Ocak 2027 Cuma gününe kadar Türksab Grup’ta Chief Philosophy Officer olarak görev yaptı. Aynı dönemde CronBI’da CEO, istoc.com’da teknoloji direktörü (CTO) ve thoptan.com’da genel koordinatördü.
+
+          2020 ile 2023 arasında Hajans’ta teknoloji direktörü (CTO) olarak çalıştı.
       principles:
         title: Çalışma ve ortaklık ilkelerimiz
         text: Teknoloji incelemelerimizi, kurucu görüşmelerimizi ve kamuya açık yayınlarımızı dört temel ilke yönlendirir.

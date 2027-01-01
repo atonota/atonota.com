@@ -3,6 +3,7 @@ import { LOCALE_CODES } from '../src/lib/registry.mjs';
 import { open, pageOverflow, pathOf, smallText } from './helpers';
 
 const TEAM_NAMES = [
+  'İsmail Karaca',
   'Bora Aydeğer',
   'Ali Bal',
   'Ahmet Şeker',
@@ -42,12 +43,13 @@ test('group structure blueprint switches four tiers without shifting controls in
   }
 });
 
-test('team and careers lists all nine team members without stock portraits across three locales', async ({ page }) => {
+test('team and careers lists all team members without stock portraits across three locales', async ({ page }) => {
   for (const locale of LOCALE_CODES) {
     await page.setViewportSize({ width: 320, height: 800 });
     await open(page, pathOf('pages', 'work', locale));
     const cards = page.locator('main .person-card');
-    await expect(cards).toHaveCount(9);
+    await expect(cards).toHaveCount(TEAM_NAMES.length);
+    await expect(cards.filter({ hasText: 'İsmail Karaca' })).toContainText(/Aralık 2025|December 2025|Dezember 2025/);
     await expect(cards.locator('img')).toHaveCount(0);
     const text = await page.locator('main').innerText();
     for (const name of TEAM_NAMES) {

@@ -8,12 +8,14 @@ links:
 translations:
   de-DE:
     status: published
-    title: idp pass
+    title: idpass
     slug: idp-pass
     summary: "Mit {{idpass}} soll ein Konto für die Anmeldung bei mehreren Anwendungen genügen. Jede Anwendung legt ihre eigenen Zugriffsregeln fest."
     tagline: "Ein Konto für mehrere Anwendungen"
     sector: "Anmeldung und Identität"
     body: |
+      {{holding}} investiert seit Dezember 2025 in {{idpass}}.
+
       ## So soll die Anmeldung funktionieren
 
       Mit {{idpass}} sollen Beschäftigte für mehrere Anwendungen dasselbe Konto nutzen können. In diesem Modell erhält jede Anwendung die Bestätigung der Identität über den Standard OpenID Connect.
@@ -31,12 +33,14 @@ translations:
         text: Produkt, Funktionen und Dokumentation von {{idpass}}.
   en-GB:
     status: published
-    title: idp pass
+    title: idpass
     slug: idp-pass
     summary: "With {{idpass}}, people would use one account to sign in to several applications. Each application sets its own rules for access."
     tagline: "One account across applications"
     sector: "Sign-in and identity"
     body: |
+      {{holding}} has been an investor in {{idpass}} since December 2025.
+
       ## How sign-in would work
 
       Employees would sign in with their {{idpass}} account. In this design, each application receives confirmation of identity via the OpenID Connect standard.
@@ -54,12 +58,14 @@ translations:
         text: Product, features and documentation of {{idpass}}.
   tr-TR:
     status: published
-    title: idp pass
+    title: idpass
     slug: idp-pass
     summary: "{{idpass}} ile birden fazla uygulamada tek hesapla oturum açılması hedefleniyor. Hangi işlemlere izin verileceğini her uygulama kendi kurallarına göre belirler."
     tagline: "Birden çok uygulama için tek hesap"
     sector: "Giriş ve kimlik"
     body: |
+      {{holding}}, Aralık 2025’ten beri {{idpass}} yatırımcısıdır.
+
       ## Oturum açma nasıl işleyecek?
 
       Bu örnekte çalışan farklı uygulamalarda aynı {{idpass}} hesabıyla oturum açar. Uygulamalar kimlik doğrulama sonucunu OpenID Connect standardı üzerinden alır.

@@ -41,9 +41,9 @@ translations:
         title: Veröffentlichte Investitionen und Freigabeordnung
         lead: Die öffentliche Nennung eines Beteiligungsunternehmens setzt eine gesonderte Freigabe voraus und spiegelt nicht automatisch den gesamten Beteiligungsbestand wider.
         md: |-
-          Derzeit liegt kein Start-up-Profil zur öffentlichen Darstellung auf dieser Seite vor. Daraus lässt sich die Gesamtzahl unserer bestehenden oder geprüften Beteiligungen nicht ableiten.
+          {{holding}} investiert seit Dezember 2025 in [{{corecore}}](/~portfolio/corecore) und [{{idpass}}](/~portfolio/idp-pass).
 
-          Sobald ein Profil zur Veröffentlichung freigegeben ist, beschreibt es die Geschäftstätigkeit des jeweiligen Unternehmens, den Zeitpunkt der Mitteilung und die autorisierte Darstellung der Beziehung zu {{holding}}. Die Erlaubnis, einen Firmennamen zu nennen, umfasst nicht zwangsläufig Angaben zur Investitionssumme, zur Bewertung oder zur genauen Beteiligungsquote.
+          {{corecore}} ist eine Plattform für Geschäftsanwendungen. {{idpass}} prüft die Identität bei der Anmeldung. Angaben zu Investitionssummen, Bewertungen und Anteilen erfordern eine gesonderte Freigabe.
 
           Wie wir Vorhaben vor einer Kapitalzusage fachlich beurteilen, erläutern wir unter [unserem Investitionsansatz](/~page/approach).
       rules:
@@ -92,7 +92,7 @@ translations:
         title: Häufige Fragen zum Portfolio
         text: Antworten zu Vertraulichkeit, Stichtagen und Vorstellungen neuer Vorhaben.
       q_count:
-        title: Warum zeigt eine leere oder kurze Portfolioliste nicht die Gesamtzahl der Beteiligungen?
+        title: Zeigt die Liste alle Investitionen von {{holding}}?
         text: Viele Beteiligungsverträge sehen Vertraulichkeit vor. Auf dieser Seite erscheinen ausschließlich Unternehmen, für die eine ausdrückliche Veröffentlichungsfreigabe vorliegt.
       q_terms:
         title: Werden Beteiligungshöhe und Investitionssumme bei künftigen Einträgen veröffentlicht?
@@ -113,9 +113,9 @@ translations:
         title: Disclosed equity investments and publication rules
         lead: Naming an investee company publicly requires explicit permission and never serves as a tally of total holdings.
         md: |-
-          We have no start-up profiles cleared for public display on this page at present. That absence does not indicate the total number of completed investments or ongoing reviews.
+          {{holding}} has been an investor in [{{corecore}}](/~portfolio/corecore) and [{{idpass}}](/~portfolio/idp-pass) since December 2025.
 
-          When a profile is cleared for release, it sets out what the business does, the date of disclosure and the authorised description of its equity relationship with {{holding}}. Permission to name a venture does not automatically extend to investment size, valuation or percentage ownership.
+          {{corecore}} is a platform for business applications. {{idpass}} verifies identity at sign-in. Investment amounts, valuations and ownership percentages require separate approval for publication.
 
           To see how we evaluate technical evidence and capital use before investing, read [our investment approach](/~page/approach).
       rules:
@@ -164,7 +164,7 @@ translations:
         title: Frequently asked questions on the portfolio
         text: Clarifications on confidential holdings, transaction terms and introducing a venture.
       q_count:
-        title: Why does having no public profiles today tell you nothing about total investments?
+        title: Does this list cover every investment by {{holding}}?
         text: Equity agreements frequently keep investor rosters private. Only shareholdings with explicit mutual release approval appear here.
       q_terms:
         title: When a company profile is published, are deal amounts and stake percentages shown?
@@ -185,9 +185,9 @@ translations:
         title: Açıklanan yatırımlar ve yayın izni disiplini
         lead: Bir girişimin adının kamuya açıklanması ayrı bir mutabakat gerektirir ve toplam yatırım sayısının göstergesi değildir.
         md: |-
-          Şu anda bu sayfada kamuya açıklanmak üzere yayın izni tamamlanmış bir girişim profili yer almıyor. Bu durum yürütülen değerlendirmelerin veya mevcut sermaye ortaklıklarının toplam sayısını göstermez.
+          {{holding}}, Aralık 2025’ten beri [{{corecore}}](/~portfolio/corecore) ve [{{idpass}}](/~portfolio/idp-pass) yatırımcısıdır.
 
-          Yayın izni verilen her profilde girişimin faaliyet alanını, duyuru tarihini ve {{holding}} ile ortaklık ilişkisinin izinli kapsamını açıklarız. Bir girişimin adını duyurma izni, yatırım tutarını, değerlemeyi veya pay oranını kendiliğinden kapsamaz.
+          {{corecore}} iş uygulamaları için bir altyapı sunar. {{idpass}} oturum açan kişinin kimliğini doğrular. Yatırım tutarı, değerleme ve pay oranının açıklanması için ayrıca izin gerekir.
 
           Yatırım kararı öncesinde teknik ve ekonomik kanıtları nasıl incelediğimizi [yatırım yaklaşımımız](/~page/approach) sayfasında okuyabilirsiniz.
       rules:
@@ -236,7 +236,7 @@ translations:
         title: Portföy kayıtları hakkında sık sorulan sorular
         text: Gizlilik hükümleri, mali ayrıntılar ve yeni girişim başvuruları hakkında yanıtlar.
       q_count:
-        title: Sayfada açık profil bulunmaması yatırım yapılmadığı anlamına mı gelir?
+        title: Bu liste {{holding}} yatırımlarının tamamını gösteriyor mu?
         text: Hayır. Pek çok ortaklık sözleşmesi gizlilik kaydı içerir. Sitede yalnızca kamuya açıklanması karşılıklı onaylanmış kayıtlar yayımlanır.
       q_terms:
         title: Bir girişim açıklandığında yatırım tutarı ve pay oranı da yazılır mı?

@@ -9,6 +9,7 @@ sections:
       - engineering
       - research
       - operations
+      - strategy
     items:
       - { id: bora_aydeger, name: "Bora Aydeğer", group: engineering }
       - { id: ali_bal, name: "Ali Bal", group: engineering }
@@ -19,6 +20,7 @@ sections:
       - { id: ozan_aktas, name: "Ozan Aktaş", group: operations }
       - { id: azra_binbasioglu, name: "Azra Binbaşıoğlu", group: operations }
       - { id: osman_kumral, name: "Osman Kumral", group: operations }
+      - { id: ismail_karaca, name: "İsmail Karaca", group: strategy }
   - id: disciplines
     type: bento
     items:
@@ -51,6 +53,10 @@ translations:
           engineering: Yazılım ve altyapı mühendisliği
           research: Araştırma ve kullanıcı deneyimi
           operations: Çevik çalışma, yönetim ve görsel üretim
+          strategy: Mentörlük ve yatırım
+      ismail_karaca:
+        role: Mentör ve yatırımcı
+        text: Aralık 2025’ten beri {{holding}} bünyesinde girişimcilik, teknoloji ve grup stratejisi üzerine çalışıyor.
       bora_aydeger:
         role: Yazılım Geliştirici
         text: Çok şirketli uygulama mimarileri, servis katmanları ve açık kaynak bileşenlerin geliştirilmesi üzerine çalışır.
@@ -127,6 +133,10 @@ translations:
           engineering: Software and infrastructure engineering
           research: Research and user experience
           operations: Agile practice, management and visual production
+          strategy: Mentoring and investment
+      ismail_karaca:
+        role: Mentor and investor
+        text: Since December 2025, he has focused on entrepreneurship, technology and group strategy at {{holding}}.
       bora_aydeger:
         role: Software Developer
         text: Works on multi-company application architectures, service layers and open-source software components.
@@ -203,6 +213,10 @@ translations:
           engineering: Software- und Infrastrukturentwicklung
           research: Forschung und Nutzererfahrung
           operations: Agile Begleitung, Management und Bildgestaltung
+          strategy: Mentoring und Investitionen
+      ismail_karaca:
+        role: Mentor und Investor
+        text: Seit Dezember 2025 befasst er sich bei {{holding}} mit Unternehmertum, Technologie und Gruppenstrategie.
       bora_aydeger:
         role: Softwareentwickler
         text: Arbeitet an mandantengetrennten Anwendungsarchitekturen, Dienstschichten und offenen Softwarekomponenten.

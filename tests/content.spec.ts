@@ -12,7 +12,7 @@ test('home pages identify the investor and offer 15 investment paths', async ({ 
     await expect(page.locator('main h1')).toContainText(/Kapital|Capital|Sermaye/);
     await expect(page.locator('.hero-lead')).toContainText(/beteiligt sich|equity stakes|sermaye ortağı/);
     await expect(page.locator('main .branches li ul a')).toHaveCount(15);
-    await expect(page.locator('main')).not.toContainText(/corecore|idp pass/);
+    await expect(page.locator('main')).not.toContainText(/corecore|idp ?pass/);
   }
 });
 

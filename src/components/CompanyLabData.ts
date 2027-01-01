@@ -25,7 +25,7 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
   const pages = (...ids:string[]) => ids.map(page);
   const link = (label:string, href:string) => ({label,href});
   const core = link('corecore',ctx.record('portfolio','corecore'));
-  const identity = link('idp pass',ctx.record('portfolio','idp-pass'));
+  const identity = link('idpass',ctx.record('portfolio','idp-pass'));
   const mail = (subject:string) => link(company.contact_channels.email,'mailto:'+company.contact_channels.email+'?subject='+encodeURIComponent(subject));
   const contact = page('contact');
   const example = t('Kurgusal örnek. Gerçek kayıtlar değişmez.','Fictional example. No records are changed.','Fiktives Beispiel. Tatsächliche Daten bleiben unverändert.');
@@ -44,7 +44,7 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
   const manager = t('Yönetici','Manager','Leitung');
   const order = t('Sipariş','Order','Bestellung');
   const leave = t('İzin talebi','Leave request','Urlaubsantrag');
-  const repo = (id:string, suffix='') => id === 'core' ? link('corecore',site.corecore.repoUrl+suffix) : link('idp pass',site.idpass.repoUrl+suffix);
+  const repo = (id:string, suffix='') => id === 'core' ? link('corecore',site.corecore.repoUrl+suffix) : link('idpass',site.idpass.repoUrl+suffix);
   const product = (slug:string) => {
     const item = ctx.records.products.find((r:any)=>r.id==='product-'+slug);
     return link(ctx.tr(item).title,ctx.record('products',item.id));
@@ -128,7 +128,7 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       choices:[
         {
           label:t('1. Kimlik doğrulama','1. Identity check','1. Identitätsprüfung'),
-          body:t('idp pass oturum açan kullanıcının kimliğini OpenID Connect açık standardı üzerinden doğrular.','idp pass verifies who is signing in through the OpenID Connect open standard.','idp pass bestätigt über den offenen Standard OpenID Connect, welche Person sich anmeldet.'),
+          body:t('idpass oturum açan kullanıcının kimliğini OpenID Connect açık standardı üzerinden doğrular.','idpass verifies who is signing in through the OpenID Connect open standard.','idpass bestätigt über den offenen Standard OpenID Connect, welche Person sich anmeldet.'),
           columns:[
             [t('Doğrulanan bilgi','Verified fact','Bestätigte Angabe'),t('Kullanıcının gerçek hesap kimliği ve geçerli oturum durumu.','The user’s authenticated account identity and active session state.','Die authentifizierte Kontoidentität und die gültige Sitzung.')],
             [t('Verilmeyen yetki','Not granted here','Hier nicht erteilt'),t('Kimlik doğrulaması tek başına hiçbir şirketin verisini okuma veya değiştirme hakkı vermez.','Authentication alone grants no right to view or modify any company’s records.','Die Anmeldung allein gewährt keinen Zugriff auf Daten eines Unternehmens.')]
@@ -167,7 +167,7 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       {label:t('Kişisel katkı','Your contribution','Eigener Beitrag'),body:t('Ekibin sonucunu ve kendi sorumluluğunuzu ayrı ayrı belirtin. Gizli belgeleri paylaşmayın.','Distinguish your role from the team’s result. Leave out confidential material.','Beschreiben Sie Ihren Beitrag und das Teamergebnis getrennt. Verzichten Sie auf vertrauliche Unterlagen.'),links:[mail(t('Kariyer','Careers','Karriere'))]}
     ]};
     case 'ekosistem': return {style:'flow',title:t('Kimlikten uygulamaya','From identity to application','Von der Identität zur Anwendung'),choices:[
-      {label:'idp pass',body:t('Oturumu açan kişiyi doğrulamak, o kişiye şirket kayıtlarını değiştirme hakkı vermez.','Verifying a user’s identity does not grant permission to edit company records.','Die Anmeldung allein berechtigt nicht dazu, Firmendaten zu ändern.'),links:[identity]},
+      {label:'idpass',body:t('Oturumu açan kişiyi doğrulamak, o kişiye şirket kayıtlarını değiştirme hakkı vermez.','Verifying a user’s identity does not grant permission to edit company records.','Die Anmeldung allein berechtigt nicht dazu, Firmendaten zu ändern.'),links:[identity]},
       {label:'corecore',body:t('Platform tasarımında şirket seçimi hangi veri tabanının kullanılacağını belirler.','In the platform design, the selected company determines which database is used.','Im Plattformkonzept bestimmt die ausgewählte Firma, welche Datenbank verwendet wird.'),links:[core]},
       {label:t('İş uygulamaları','Business applications','Geschäftsanwendungen'),body:t('Bir faturayı görmek ve onaylamak iki ayrı işlemdir. Uygulama her işlem için kullanıcının yetkisini kontrol eder.','Viewing and approving an invoice are separate actions. The application checks each permission independently.','Eine Rechnung zu lesen und sie freizugeben erfordert jeweils eine eigene Berechtigung.'),links:pages('product_vision','product_status')}
     ]};
