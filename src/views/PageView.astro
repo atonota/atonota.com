@@ -27,6 +27,7 @@ import ProductVision from '../components/ProductVision.astro';
 import SectorPlans from '../components/SectorPlans.astro';
 import FounderDraft from '../components/FounderDraft.astro';
 import OpenSource from '../components/open-source/OpenSource.astro';
+import Ecosystem from '../components/ecosystem/Ecosystem.astro';
 import status from '../product-status.json';
 import ProductStatus from '../components/ProductStatus.astro';
 
@@ -64,7 +65,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 {record.id === 'trust' && <TrustCentre ctx={ctx} record={record} />}
 {!hero && record.id !== 'trust' && <Institution ctx={ctx} id={record.id} />}
 {record.id === 'investment_focus' && <FocusMap ctx={ctx} directory />}
-{!hero && !record.legal && !['trust', 'product_status', 'site_map'].includes(record.id) && (guide
+{!hero && !record.legal && !['trust', 'product_status', 'site_map', 'ecosystem'].includes(record.id) && (guide
   ? <GuideLab lang={lang} path={path} ctx={ctx} />
   : <CompanyLab lang={lang} path={path} ctx={ctx} record={record} />)}
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
@@ -94,6 +95,8 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
     </div>
   ) : record.id === 'founder_faq' ? (
     <div data-faq-fallback><Sections ctx={ctx} record={record} where={where} /></div>
+  ) : record.id === 'ecosystem' ? (
+    <Ecosystem ctx={ctx} record={record} />
   ) : (
     <Sections ctx={ctx} record={record} where={where} />
   )

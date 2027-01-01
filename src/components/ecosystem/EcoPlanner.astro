@@ -1,0 +1,277 @@
+---
+// The scenario builder. The whole set of steps and rules is in the HTML once, in the closed list at the
+// end; the result above it is made of copies from that list (here in the build, later by the script).
+import Icon from '../Icon.astro';
+import SlideChoice from './SlideChoice.astro';
+import PlanItem from './PlanItem.astro';
+import { plan } from '../../lib/ecosystem.mjs';
+
+interface Props {
+  ctx: any;
+  eco: any;
+  part: (id: string) => { name: string; href: string };
+}
+const { ctx, eco, part } = Astro.props;
+const { ui, roles, sectors, countries, jobs, shared, rules, sectorCondition } = eco;
+const L = (map: any) => map[ctx.locale];
+const laws = ctx.tr(ctx.records.pages.find((page: any) => page.id === 'privacy')).texts.laws;
+const first = { role: 'manager', sector: 'construction', country: ctx.locale === 'tr-TR' ? 'tr' : ctx.locale === 'en-GB' ? 'uk' : ctx.locale === 'en-US' ? 'ca' : 'eu', job: 'quote' };
+const current = plan(first);
+
+const step = (key: string, item: any) => ({ key, kind: 'step', part: part(item.part), text: L(item.does) });
+const rule = (key: string, item: any, extra = {}) => ({ key, kind: 'rule', rows: [[L(ui.event), L(item.event)], [L(ui.condition), L(item.condition)], [L(ui.action), L(item.action)]], ...extra });
+const sources = [
+  { title: L(ui.common), items: ['signin', 'company', 'notice'].map((key) => step(key, shared[key])) },
+  { title: L(ui.permission), items: [
+    ...['allowed', 'denied'].flatMap((key) => jobs.map((job: any) => ({ ...step(`${key}-${job.id}`, shared[key]), text: `${L(ui.sought)}: ${L(job.permission)}. ${L(shared[key].does)}` }))),
+    ...['approval-wait', 'approval-own'].map((key) => step(key, shared[key])),
+    ...['access-yes', 'access-no', 'approve-own', 'approve-other'].map((key) => rule(key, rules[key])),
+  ] },
+  ...jobs.map((job: any) => ({ title: L(job.label), items: job.steps.map((item: any, i: number) => step(`job-${job.id}-${i + 1}`, item)) })),
+  { title: L(ui.sector), items: sectors.flatMap((sector: any) => [
+    step(`sector-${sector.id}`, sector),
+    rule(`rule-${sector.id}`, { event: rules['approve-own'].event, condition: { [ctx.locale]: `${L(sectorCondition)}: ${L(sector.label)}.` }, action: sector.does }),
+  ]) },
+  { title: laws.title.replace(/\?$/, ''), plain: L(ui.country), items: [
+    ...countries.map((country: any) => rule(`country-${country.id}`, { event: country.event, condition: country.place, action: country.period }, { law: laws.rows[country.law], state: laws.head[2] })),
+    rule('signal', rules.signal), rule('measure', rules.measure),
+  ] },
+];
+const all = new Map(sources.flatMap((source) => source.items).map((item: any) => [item.key, item]));
+const get = (key: string): any => {
+  const item = all.get(key);
+  if (!item) throw new Error(`ecosystem planner: no text for ${key}`);
+  return item;
+};
+const parts = [...new Map(current.steps.map((key) => get(key).part).map((p: any) => [p.href, p])).values()] as any[];
+const choices = (list: any[]) => list.map((item) => ({ value: item.id, label: L(item.label) }));
+---
+<div class="planner eco" data-eco-plan data-outcome={current.outcome}>
+  <div class="choices-column">
+    <SlideChoice name="role" legend={L(ui.role)} options={choices(roles)} checked={first.role} />
+    <SlideChoice name="job" legend={L(ui.job)} options={choices(jobs)} checked={first.job} />
+    <SlideChoice name="sector" legend={L(ui.sector)} options={choices(sectors)} checked={first.sector} />
+    <SlideChoice name="country" legend={L(ui.country)} options={choices(countries)} checked={first.country} />
+    <p class="eco-note">{L(ui.rights)}</p>
+  </div>
+  <p class="outcome eco-outcome" role="status" data-plan-outcome>
+    <span data-plan-choice>{[[roles, first.role], [jobs, first.job], [sectors, first.sector], [countries, first.country]].map(([list, id]: any) => L(list.find((item: any) => item.id === id).label)).join(', ')}</span>
+    <strong data-plan-answer data-done={L(ui.done)} data-waiting={L(ui.waiting)} data-stopped={L(ui.stopped)}>{L(ui[current.outcome])}</strong>
+  </p>
+  <div class="result">
+    <h3>{L(ui.parts)}</h3>
+    <ul class="parts" role="list" data-plan-parts>
+      {parts.map((p) => <li>{p.name}</li>)}
+    </ul>
+    <h3>{L(ui.steps)}</h3>
+    <ol class="steps-list" role="list" data-plan-steps data-skip-text={L(ui.skipped)}>
+      {current.steps.map((key) => <PlanItem item={get(key)} />)}
+    </ol>
+    <h3>{L(ui.rules)}</h3>
+    <p class="eco-note">{L(ui.rulesLead)} {L(ui.lawNote)}</p>
+    <ul class="rules-list" role="list" data-plan-rules>
+      {current.rules.map((key) => <PlanItem item={get(key)} />)}
+    </ul>
+    <a class="more" href={ctx.page('privacy')}>{L(ui.lawLink)}<Icon name="arrow" /></a>
+  </div>
+  <details data-plan-source>
+    <summary>{L(ui.allRules)}<Icon name="chevron" /></summary>
+    <div class="sources">
+      {sources.map((source) => (
+        <section>
+          <h3>{source.plain ?? source.title}</h3>
+          <ul role="list">{source.items.map((item: any) => <PlanItem item={item} />)}</ul>
+        </section>
+      ))}
+    </div>
+  </details>
+</div>
+<script>
+  import { plan } from '../../lib/ecosystem.mjs';
+
+  const $ = <T extends HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
+  const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
+  const value = (name: string) => $<HTMLInputElement>(`input[name="eco-${name}"]:checked`).value;
+
+  // Scenario builder
+  const planner = $('[data-eco-plan]');
+  const copy = (key: string) => $(`[data-plan-source] [data-key="${key}"]`, planner).cloneNode(true) as HTMLElement;
+  const element = (tag: string, text: string) => {
+    const item = document.createElement(tag);
+    item.textContent = text;
+    return item;
+  };
+  planner.addEventListener('change', () => {
+    const result = plan({ role: value('role'), sector: value('sector'), country: value('country'), job: value('job') });
+    const list = $('[data-plan-steps]', planner);
+    const steps = result.steps.map(copy);
+    const skipped = result.skipped.map((key: string) => {
+      const item = copy(key);
+      item.dataset.skipped = '';
+      item.replaceChildren($('a', item), element('p', list.dataset.skipText!));
+      return item;
+    });
+    planner.dataset.outcome = result.outcome;
+    const answer = $('[data-plan-answer]', planner);
+    answer.textContent = answer.dataset[result.outcome]!;
+    $('[data-plan-choice]', planner).textContent = $$('input:checked', planner).map((input) => input.parentElement!.textContent!.trim()).join(', ');
+    list.replaceChildren(...steps, ...skipped);
+    $('[data-plan-rules]', planner).replaceChildren(...result.rules.map(copy));
+    $('[data-plan-parts]', planner).replaceChildren(...[...new Set(steps.map((step) => $('a', step).textContent!))].map((name) => element('li', name)));
+  });
+</script>
+<style>
+  .planner {
+    container: planner / inline-size;
+  }
+
+  .planner > * + * {
+    margin-block-start: var(--sp-5);
+  }
+
+  .choices-column,
+  .result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+    align-content: start;
+  }
+
+  .result {
+    gap: var(--sp-4);
+    justify-items: start;
+  }
+
+  .result > * {
+    max-width: 100%;
+  }
+
+  h3 {
+    margin-block-start: var(--sp-4);
+  }
+
+  .parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .parts :global(li) {
+    max-width: 100%;
+    padding: var(--sp-1) var(--sp-3);
+    border-radius: var(--r-sm);
+    background: var(--c-surface-2);
+    font-weight: var(--fw-medium);
+  }
+
+  .steps-list,
+  .rules-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .steps-list {
+    counter-reset: step;
+  }
+
+  details {
+    min-width: 0;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    min-height: var(--hit);
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-md);
+    background: var(--c-surface-2);
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+  }
+
+  summary :global(.icon) {
+    flex: none;
+    transition: rotate var(--dur) var(--ease);
+  }
+
+  details[open] summary :global(.icon) {
+    rotate: 180deg;
+  }
+
+  .sources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--sp-5) var(--sp-7);
+    padding-block-start: var(--sp-4);
+  }
+
+  /* Closed content takes no room for tools that measure every link. */
+  details:not([open]) .sources {
+    display: none;
+  }
+
+  .sources section,
+  .sources ul {
+    min-width: 0;
+  }
+
+  /* On a phone the answer stays in view while the visitor chooses, then takes its place above the steps.
+     With very large text it would cover the choices, so it stays in its place there. */
+  @container planner (min-width: 17rem) {
+    .outcome {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: 1;
+    }
+
+    .choices-column :global(input) {
+      scroll-margin-block: var(--sp-10) 9rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .planner {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--sp-5) var(--sp-7);
+    }
+
+    /* The choices stay beside the long result while it scrolls. */
+    @media (min-height: 50rem) {
+      .choices-column {
+        position: sticky;
+        inset-block-start: calc(var(--header-h, var(--hit)) + var(--sp-5));
+        align-self: start;
+      }
+    }
+
+    :global(html:not(.js)) .planner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .planner > * + * {
+      margin-block-start: 0;
+    }
+
+    .choices-column {
+      grid-row: 1 / 3;
+    }
+
+    :global(html.js) :is(.outcome, .result) {
+      grid-column: 2;
+    }
+
+    .planner .outcome {
+      position: static;
+    }
+
+    details {
+      grid-column: 1 / -1;
+    }
+
+  }
+</style>

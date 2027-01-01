@@ -1,0 +1,88 @@
+---
+// One step or one rule of the scenario builder.
+interface Props {
+  item: any;
+}
+const { item } = Astro.props;
+---
+<li class:list={['item', item.kind]} data-key={item.key}>
+  {item.kind === 'step' ? (
+    <>
+      <a class="part" href={item.part.href}>{item.part.name}</a>
+      <p>{item.text}</p>
+    </>
+  ) : (
+    <>
+      {item.law && <p class="law"><strong>{item.law[0]}</strong> <span class="eco-note">{item.state}: {item.law[2]}</span></p>}
+      <dl>{item.rows.map(([term, text]: string[]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+    </>
+  )}
+</li>
+<style>
+  .item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    min-width: 0;
+    padding-block: var(--sp-3);
+    border-block-start: var(--line-w) solid var(--c-line);
+  }
+
+  .item > * {
+    max-width: 100%;
+  }
+
+  /* Numbers stand only in the result, where the order counts. */
+  :global([data-plan-steps]) > .item {
+    position: relative;
+    padding-inline-start: var(--sp-7);
+    counter-increment: step;
+  }
+
+  :global([data-plan-steps]) > .item::before {
+    content: counter(step);
+    position: absolute;
+    inset-block-start: var(--sp-3);
+    inset-inline-start: 0;
+    display: grid;
+    min-width: var(--sp-6);
+    min-height: var(--hit);
+    align-content: center;
+    color: var(--c-primary-ink);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-medium);
+  }
+
+  .item[data-skipped] {
+    color: var(--c-ink-2);
+  }
+
+  .item[data-skipped] .part {
+    text-decoration-line: line-through;
+  }
+
+  .law {
+    display: grid;
+    margin-block-end: var(--sp-2);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2);
+    width: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    :global([data-plan-steps]) > .item {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      column-gap: var(--sp-5);
+    }
+
+    :global([data-plan-rules]) dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--sp-4);
+    }
+  }
+</style>
