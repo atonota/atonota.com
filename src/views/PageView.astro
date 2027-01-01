@@ -19,7 +19,7 @@ import PageHead from '../components/PageHead.astro';
 import MailLink from '../components/MailLink.astro';
 import DraftNotice from '../components/DraftNotice.astro';
 import Sections from '../components/Sections.astro';
-import SiteMapList from '../components/SiteMapList.astro';
+import SiteMap from '../components/site-map/SiteMap.astro';
 import Toc from '../components/Toc.astro';
 import ProductVision from '../components/ProductVision.astro';
 import SectorPlans from '../components/SectorPlans.astro';
@@ -48,6 +48,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
     {record.id === 'cookies' && <button class="btn btn-secondary" type="button" data-consent-policy hidden>{ctx.t('footer.cookieSettings')}</button>}
     {record.id === 'contact' && <MailLink slot="first" />}
     {record.id === 'product_status' && <p>{tr.texts.content.checked} <time datetime={status.checkedAt}>{new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(status.checkedAt))}{lang === 'tr' && ' günü'}</time></p>}
+    {record.id === 'site_map' && <a class="more" href="#all-pages">{{ tr: 'Bütün sayfalara gidin', de: 'Zu allen Seiten' }[lang as string] ?? 'Go to all pages'}</a>}
     {record.id.startsWith('industry_') && <p>{tr.texts.example.title}. {{ tr: 'Örnekteki uygulama henüz kullanıma açık değil.', de: 'Die Anwendung aus dem Beispiel ist noch nicht verfügbar.' }[lang as string] ?? 'The application in this example is not yet available.'}</p>}
     {(record.id.startsWith('industry_') || record.id === 'product_vision') &&
       <a class="more" href={ctx.page('product_status')}>{record.id === 'product_vision' ? tr.texts.index.portfolio : productStatus.title}</a>}
@@ -55,7 +56,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 )}
 {!hero && <Institution ctx={ctx} id={record.id} />}
 {record.id === 'investment_focus' && <FocusMap ctx={ctx} directory />}
-{!hero && !record.legal && !['trust', 'product_status'].includes(record.id) && (guide
+{!hero && !record.legal && !['trust', 'product_status', 'site_map'].includes(record.id) && (guide
   ? <GuideLab lang={lang} path={path} ctx={ctx} />
   : <CompanyLab lang={lang} path={path} ctx={ctx} record={record} />)}
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
@@ -93,7 +94,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
     <div class="wrap"><DraftNotice ctx={ctx} record={record} /></div>
   </div>
 )}
-{record.id === 'site_map' && <SiteMapList ctx={ctx} record={record} />}
+{record.id === 'site_map' && <SiteMap ctx={ctx} record={record} />}
 {(record.id.startsWith('industry_') || ['pitch','pilot','validation','diligence','metrics','founder_faq'].includes(record.id)) && <IndustryReview ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FieldReview ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FocusConnections ctx={ctx} id={record.id} />}
@@ -102,4 +103,4 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 {["developments","media","product_vision","product_status","cases","sectors","research","open_source","ecosystem"].includes(record.id) && <PublicationGuide ctx={ctx} id={record.id} />}
 {record.id !== 'home' && <Journal ctx={ctx} id={record.id} />}
 <VisitorNote ctx={ctx} id={record.id} />
-<ReadingPaths ctx={ctx} id={record.id} />
+{record.id !== 'site_map' && <ReadingPaths ctx={ctx} id={record.id} />}

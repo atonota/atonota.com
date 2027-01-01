@@ -75,3 +75,12 @@ export const FOCUS_PAGES = {
     'de-DE': ['Biotechnologie und Arzneimittel', '/investitionsschwerpunkte/biotechnologie-und-arzneimittel'],
   },
 };
+
+/** The five axes of the investment areas, in the order of `axes` in investment_focus.yaml. */
+export const FOCUS_AXES = [
+  ['ai', 'chips', 'quantum'],
+  ['power', 'centres', 'cloud'],
+  ['security', 'software', 'finance', 'ads'],
+  ['robotics', 'mobility', 'defence', 'space'],
+  ['biotech'],
+];

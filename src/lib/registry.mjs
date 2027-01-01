@@ -136,12 +136,17 @@ export const FOOTER_COLUMNS = [
 ];
 export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'];
 
-/** Sitemap page groups (human sitemap): heading key -> page ids. Detail records follow their parent. */
+/**
+ * Parts of the visitor's site map: part id -> page ids. Pages below a listing page and detail records
+ * follow their parent, so a new one needs no entry here (src/components/site-map/map.mjs).
+ */
 export const SITEMAP_GROUPS = [
-  { id: 'holding', pages: ['home', 'group', 'about', 'vision', 'stewardship', 'work', 'leadership', 'governance', 'responsibility'] },
-  { id: 'portfolio', pages: ['product_vision', 'product_status', 'ecosystem', 'sectors', 'industry_health', 'industry_education', 'industry_property', 'industry_construction', 'industry_nonprofit', 'industry_retail', 'industry_manufacturing', 'industry_logistics', 'cases', 'research', 'open_source', 'trust'] },
-  { id: 'investors', pages: ['approach', 'investment_focus', ...Object.keys(FOCUS_PAGES), 'portfolio', 'founder_library', 'pitch', 'pilot', 'diligence', 'validation', 'metrics', 'founder_faq', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
-  { id: 'press', pages: ['media', ...Object.keys(JOURNAL), 'developments', 'news', 'careers', 'contact'] },
+  { id: 'holding', pages: ['home', 'group', 'about', 'vision', 'stewardship', 'work', 'careers', 'responsibility'] },
+  { id: 'products', pages: ['product_vision', 'product_status'] },
+  { id: 'technology', pages: ['ecosystem', 'cases', 'research', 'open_source', 'trust', 'sectors'] },
+  { id: 'investors', pages: ['approach', 'investment_focus', 'portfolio', 'capital', 'value_creation', 'investors'] },
+  { id: 'founders', pages: ['founders', 'partners', 'founder_library'] },
+  { id: 'press', pages: ['media', 'developments', 'news', 'contact', 'journal'] },
   { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },
 ];
 

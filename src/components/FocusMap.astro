@@ -1,5 +1,6 @@
 ---
 import { pick, translator } from '../i18n/pick.mjs';
+import { FOCUS_AXES } from '../lib/focus-registry.mjs';
 import Icon from './Icon.astro';
 import FocusOrbit from './FocusOrbit.astro';
 interface Props { ctx: any; directory?: boolean }
@@ -11,13 +12,7 @@ const explore = pick({
   'en-GB': 'Explore all 15 fields',
   'de-DE': 'Alle 15 Bereiche'
 }, ctx.locale);
-const groups = [
-  ['ai', 'chips', 'quantum'],
-  ['power', 'centres', 'cloud'],
-  ['security', 'software', 'finance', 'ads'],
-  ['robotics', 'mobility', 'defence', 'space'],
-  ['biotech'],
-];
+const groups = FOCUS_AXES;
 const pairs = [['ai', 'centres'], ['power', 'centres'], ['cloud', 'software']];
 const area = (id: string) => page('focus_' + id);
 const target = (id: string) => directory ? '#' + id : ctx.page('focus_' + id);
