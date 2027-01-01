@@ -7,6 +7,7 @@ import { parse } from 'yaml';
 import { company } from '../src/site.config.mjs';
 import { IMAGE_DIR, REGISTRY_FILE, loadRegistry, photoIsDemo } from '../src/lib/image-registry.mjs';
 
+// American English is derived from the British text, so there is nothing to fill in for it.
 export const LOCALES = ['de-DE', 'en-GB', 'tr-TR'];
 
 export function demoItems(root = 'src/content') {

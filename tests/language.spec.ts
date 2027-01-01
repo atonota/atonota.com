@@ -12,6 +12,7 @@ const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 const TEXT = {
   'de-DE': { title: 'Sprache wählen', confirm: 'Weiter', close: 'Schließen', consent: 'Ihre Privatsphäre, Ihre Entscheidung' },
   'en-GB': { title: 'Choose your language', confirm: 'Continue', close: 'Close', consent: 'Your privacy, your decision' },
+  'en-US': { title: 'Choose your language', confirm: 'Continue', close: 'Close', consent: 'Your privacy, your decision' },
   'tr-TR': { title: 'Dil seçin', confirm: 'Devam et', close: 'Kapat', consent: 'Gizliliğiniz, sizin kararınız' },
 } as const;
 type Locale = keyof typeof TEXT;
@@ -83,8 +84,10 @@ for (const [name, visitor, expected] of [
   ['Turkish browser', { locale: 'tr-TR' }, 'tr-TR'],
   ['Austrian German, although the clock is in Istanbul', { locale: 'de-AT' }, 'de-DE'],
   ['Swiss German', { locale: 'de-CH', timezoneId: 'Europe/London' }, 'de-DE'],
-  ['American English, although the clock is in Berlin', { locale: 'en-US', timezoneId: 'Europe/Berlin' }, 'en-GB'],
-  ['the first supported entry of the list wins', { languages: ['fr-FR', 'en-US', 'tr-TR'] }, 'en-GB'],
+  ['American English, although the clock is in Berlin', { locale: 'en-US', timezoneId: 'Europe/Berlin' }, 'en-US'],
+  ['British English', { locale: 'en-GB', timezoneId: 'Europe/London' }, 'en-GB'],
+  ['Australian English gets the first English', { locale: 'en-AU', timezoneId: 'Australia/Sydney' }, 'en-GB'],
+  ['the first supported entry of the list wins', { languages: ['fr-FR', 'en-US', 'tr-TR'] }, 'en-US'],
   ['no supported language: the time zone decides', { languages: ['fr-FR'], timezoneId: 'Europe/London' }, 'en-GB'],
   ['no supported language and an unknown market: German', { languages: ['ja-JP'], timezoneId: 'Asia/Tokyo' }, 'de-DE'],
 ] as [string, Visitor, Locale][]) {
@@ -92,7 +95,7 @@ for (const [name, visitor, expected] of [
     const { context, page } = await visit(browser, '/', visitor);
     await expectWindow(page, expected);
     expect(page.url()).toBe(`${origin}/de`);
-    expect(await dialog(page).locator('.choice').allInnerTexts()).toEqual(['Deutsch', 'English', 'Türkçe']);
+    expect(await dialog(page).locator('.choice').allInnerTexts()).toEqual(['Deutsch', 'English (UK)', 'English (US)', 'Türkçe']);
     await context.close();
   });
 }
@@ -150,7 +153,7 @@ test('a direct inner page asks only when its language differs from the guess; in
 test('confirming leads to the same page in the other language; the cookie question follows there in that language', async ({ browser }) => {
   const { context, page, requests } = await visit(browser, PORTFOLIO.de);
   await expectWindow(page, 'tr-TR');
-  await dialog(page).getByText('English', { exact: true }).click();
+  await dialog(page).getByText('English (UK)', { exact: true }).click();
   await dialog(page).getByRole('button', { name: 'Devam et' }).click();
   await page.waitForURL(`**/${PORTFOLIO.en}`);
   await ready(page);
@@ -189,7 +192,7 @@ for (const way of ['button', 'Escape'] as const) {
     const { context, page, requests } = await visit(browser, PORTFOLIO.de);
     await expectWindow(page, 'tr-TR');
     // Another radio does not matter: only the confirm button answers.
-    await dialog(page).getByText('English', { exact: true }).click();
+    await dialog(page).getByText('English (UK)', { exact: true }).click();
     if (way === 'button') await dialog(page).getByRole('button', { name: 'Kapat' }).click();
     else await page.keyboard.press('Escape');
     await expect(page.getByRole('region', { name: TEXT['de-DE'].consent })).toBeVisible();
@@ -307,7 +310,7 @@ test('a language link on the error page counts as a choice', async ({ browser })
 test('the text of the window stays out of search results: data-nosnippet sits on an element that supports it', async ({ page }) => {
   const html = await (await page.request.get('/de')).text();
   const template = html.match(/<template data-language-choice[\s\S]*?<\/template>/)![0];
-  expect(template.match(/<dialog[^>]*>\s*<div data-nosnippet[^>]*>/g)).toHaveLength(3);
+  expect(template.match(/<dialog[^>]*>\s*<div data-nosnippet[^>]*>/g)).toHaveLength(LOCALES.length);
 });
 
 test('a click outside does not close the window', async ({ browser }) => {
@@ -381,6 +384,8 @@ test('keyboard: focus starts on the selected language, arrows change it, Tab sta
   expect([...stops].sort()).toEqual(['Devam et', 'Kapat', 'language']);
   await dialog(page).locator('input[value="tr-TR"]').focus();
   await page.keyboard.press('ArrowUp');
+  await expect(dialog(page).locator('input[value="en-US"]')).toBeChecked();
+  await page.keyboard.press('ArrowUp');
   await expect(dialog(page).locator('input[value="en-GB"]')).toBeChecked();
   await expect(dialog(page).locator('input[value="en-GB"]')).toBeFocused();
   expect(await focusIndicatorProblem(page)).toBe('');
@@ -412,7 +417,7 @@ test('touch: tap a language and confirm; every target has the full hit size @tou
     expect(box.h, box.name).toBeGreaterThanOrEqual(48 - 0.5);
     expect(box.w, box.name).toBeGreaterThanOrEqual(48 - 0.5);
   }
-  await dialog(page).getByText('English', { exact: true }).tap();
+  await dialog(page).getByText('English (UK)', { exact: true }).tap();
   await expect(dialog(page).locator('input[value="en-GB"]')).toBeChecked();
   await dialog(page).getByRole('button', { name: 'Devam et' }).tap();
   await page.waitForURL('**/en-gb');
@@ -423,7 +428,7 @@ test('touch: tap a language and confirm; every target has the full hit size @tou
 // 479 to 481 px: both sides of the 30rem limit of the low-screen layout.
 for (const [width, height, scale] of [[320, 568, 100], [320, 568, 200], [360, 640, 100], [375, 667, 100], [390, 844, 100], [479, 320, 100], [480, 320, 100], [481, 320, 100], [568, 320, 100], [568, 320, 200], [768, 1024, 100], [1366, 900, 100]] as const) {
   test(`${width} x ${height} at ${scale} % text: everything can be reached, nothing overflows, no small text`, async ({ browser }) => {
-    for (const locale of ['de-DE', 'en-GB', 'tr-TR'] as const) {
+    for (const locale of ['de-DE', 'en-GB', 'en-US', 'tr-TR'] as const) {
       const { context, page } = await visit(browser, '/', { locale, viewport: { width, height } });
       await expectWindow(page, locale);
       await page.evaluate((s) => { document.documentElement.style.fontSize = `${s}%`; }, scale);
@@ -571,7 +576,7 @@ test('without JavaScript the root address leads to /de; the page has no window a
   await expect(dialog(page)).toHaveCount(0);
   await expect(page.getByText('Sprache wählen')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://atonota.com/de');
-  for (const code of ['de-DE', 'en-GB', 'tr-TR', 'x-default']) await expect(page.locator(`link[rel="alternate"][hreflang="${code}"]`)).toHaveCount(1);
+  for (const code of ['de-DE', 'en-GB', 'en-US', 'tr-TR', 'x-default']) await expect(page.locator(`link[rel="alternate"][hreflang="${code}"]`)).toHaveCount(1);
   await context.close();
 });
 
@@ -583,11 +588,11 @@ test('every page carries one inert window per language that points to its own ve
     if (!/<html[^>]* data-language-wait/.test(html)) problems.push(`${r.path}: no wait mark`);
     if (!block.includes(`data-page-locale="${r.locale}"`) || !block.includes('data-default-locale="de-DE"') || !block.includes('data-base="/"')) problems.push(`${r.path}: template data`);
     const langs = [...block.matchAll(/<dialog[^>]* lang="([^"]+)"/g)].map((m) => m[1]);
-    if (langs.join() !== 'de-DE,en-GB,tr-TR') problems.push(`${r.path}: dialogs ${langs}`);
+    if (langs.join() !== 'de-DE,en-GB,en-US,tr-TR') problems.push(`${r.path}: dialogs ${langs}`);
     for (const l of LOCALES) {
       const version = ROUTES.find((x) => x.collection === r.collection && x.id === r.id && x.locale === l.code)?.path ?? l.prefix;
       const hrefs = [...block.matchAll(new RegExp(`value="${l.code}" data-href="([^"]+)"`, 'g'))].map((m) => m[1]);
-      if (hrefs.length !== 3 || hrefs.some((h) => h !== version)) problems.push(`${r.path}: ${l.code} leads to ${hrefs}`);
+      if (hrefs.length !== LOCALES.length || hrefs.some((h) => h !== version)) problems.push(`${r.path}: ${l.code} leads to ${hrefs}`);
     }
     if (html.indexOf('data-language-choice') < html.indexOf('</main>') || html.indexOf('data-language-choice') > html.indexOf('data-consent ')) problems.push(`${r.path}: position`);
   }
@@ -607,7 +612,8 @@ test('links to the sister sites lead to the same language; structured data keeps
   let plain = 0;
   for (const r of ROUTES) {
     const html = await (await request.get(`${origin}${r.path}`)).text();
-    const { prefix } = LOCALES.find((l) => l.code === r.locale)!;
+    // The sister sites have one English version, so American pages lead to it.
+    const prefix = r.locale === 'en-US' ? '/en-gb' : LOCALES.find((l) => l.code === r.locale)!.prefix;
     for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="(https:\/\/(?:corecore\.(?:dev|app)|idpass\.dev)[^"]*)"[^>]*>/g)) {
       found += 1;
       // Application cards link directly to the translated product page, not the site root.
@@ -632,11 +638,13 @@ test('links to the sister sites lead to the same language; structured data keeps
 const STORED = {
   'de-DE': 'Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag site-language). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen.',
   'en-GB': 'Your browser also stores your language choice, or that you closed the language window (entry site-language). This entry stays on your device until you delete it.',
+  'en-US': 'Your browser also stores your language choice, or that you closed the language window (entry site-language). This entry stays on your device until you delete it.',
   'tr-TR': 'Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı site-language olur. Siz silene kadar bu kayıt cihazınızda kalır.',
 } as const;
 const NECESSARY = {
   'de-DE': 'Speichert Ihre Wahl, Ihr Design und Ihre Sprache auf diesem Gerät. Immer aktiv.',
   'en-GB': 'Keeps your choice, your theme and your language on this device. Always on.',
+  'en-US': 'Keeps your choice, your theme and your language on this device. Always on.',
   'tr-TR': 'Seçiminizi, temanızı ve dilinizi bu cihazda saklar. Her zaman açık.',
 } as const;
 test('privacy notice and cookie policy describe the language entry in every language', async ({ page }) => {

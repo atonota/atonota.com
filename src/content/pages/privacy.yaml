@@ -3,12 +3,19 @@ type: page
 owner: legal
 legal: true
 legal_draft: true
-written: "2026-12-29"
+written: "2027-01-01"
 # Earlier version reviewed on 27 December. The new draft describes the local email workflow.
+# Hosting: the site is moving from GitHub Pages to our own server in Germany. The name of the
+# hosting company stays out of the site (white label guard, owner's order of 1 December 2026). When the move is
+# complete, remove the last paragraph of `hosting` and the GitHub sentence in `transfers` in every language.
+# The log periods come from the server's Caddy setting (10 MiB per file, 5 old files, 90 days by default).
+# The location rules (`rules`) are in development: change that section when they go live.
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
 sections:
   - { id: overview, type: prose }
   - { id: controller, type: facts }
+  - { id: laws, type: table }
+  - { id: rules, type: prose }
   - { id: hosting, type: prose }
   - { id: storage, type: table }
   - { id: tracking, type: prose }
@@ -16,6 +23,8 @@ sections:
   - { id: email, type: prose }
   - { id: applications, type: prose, demo: true }
   - { id: rights, type: table }
+  - { id: more_rights, type: table }
+  - { id: california, type: prose }
   - { id: exercise, type: prose }
   - { id: authorities, type: prose }
   - { id: transfers, type: prose }
@@ -24,18 +33,18 @@ translations:
   de-DE:
     status: published
     title: Datenschutzhinweis
-    summary: Wir messen Besuche nur mit Ihrer Einwilligung zur Analyse. Auskunft über Ihre Daten können Sie per Post anfordern.
+    summary: Wir messen Besuche nur mit Ihrer Einwilligung zur Analyse. Auskunft über Ihre Daten können Sie per E-Mail oder Post anfordern.
     texts:
       overview:
         title: Das Wichtigste vorab
         md: |
-          Diese Website ist statisch. Sie wird bei GitHub Pages bereitgestellt und besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
+          Diese Website ist statisch. Wir ziehen sie auf unseren eigenen Server in einem Rechenzentrum in Deutschland um. Sie besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
 
           Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur drei Einstellungen ab, die Ihr Gerät nicht verlassen. Zwei davon sind Ihre Design-Wahl und Ihre Entscheidung im Cookie-Hinweis. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen.
 
           Mit Ihrer Einwilligung messen wir Besuche mit Google Analytics 4, Yandex Metrica und Microsoft Clarity. Wir laden diese Dienste über den Google Tag Manager. Einzelheiten stehen im Abschnitt zur Reichweitenmessung und in der [Cookie-Richtlinie](/~page/cookies).
 
-          Dieser Hinweis erklärt die Verarbeitung nach der Datenschutz-Grundverordnung (DSGVO) und nach dem türkischen Gesetz Nr. 6698 über den Schutz personenbezogener Daten (KVKK).
+          Dieser Hinweis behandelt fünf Rechtsordnungen: die Regeln der EU, der Türkei, des Vereinigten Königreichs, Kaliforniens und Indiens. Die Gesetze nennt die Tabelle unten.
       controller:
         title: Verantwortlicher
         rows:
@@ -43,14 +52,46 @@ translations:
           - ["Anschrift", "{{address}}"]
           - ["Kontakt", "{{email}} oder per Post an die Anschrift oben"]
           - ["Rolle", "Verantwortlicher nach Art. 4 Nr. 7 DSGVO und Verantwortlicher (veri sorumlusu) nach Art. 3 KVKK"]
+      laws:
+        title: Welche Gesetze gelten?
+        text: "Welches Gesetz gilt, hängt von Ihrem Wohnort und von den Voraussetzungen des Gesetzes ab."
+        caption: "Gesetze, die dieser Hinweis behandelt"
+        head: ["Gesetz", "Für wen?", "Stand heute"]
+        rows:
+          - ["DSGVO, Datenschutz-Grundverordnung", "Personen in der Europäischen Union und im Europäischen Wirtschaftsraum", "in Kraft"]
+          - ["KVKK, türkisches Gesetz Nr. 6698 über den Schutz personenbezogener Daten", "Personen in der Türkei", "in Kraft"]
+          - ["Data Protection Act 2018 und UK GDPR", "Personen im Vereinigten Königreich", "in Kraft, beide Texte gelten zusammen"]
+          - ["CCPA, kalifornisches Verbraucherdatenschutzgesetz", "Personen mit Wohnsitz in Kalifornien", "in Kraft, bindet nur Unternehmen oberhalb der gesetzlichen Schwellen"]
+          - ["DPDP, indisches Gesetz zum Schutz digitaler personenbezogener Daten (2023)", "Personen in Indien", "die Vorschriften zu den Rechten gelten ab 13. Mai 2027"]
+        note: "Ein Gesetz in dieser Tabelle gilt nicht automatisch für jeden Besuch."
+      rules:
+        title: Regeln nach Ihrem Standort
+        md: |
+          Wir entwickeln ein neues System, das Datenschutzregeln nach dem Standort der Besucherinnen und Besucher anwendet. Auf dieser Website läuft es noch nicht.
+
+          Heute gilt für alle dieselbe Regel. Wo Sie auch sind: Ohne Ihre Einwilligung lädt kein Messdienst.
+
+          Das neue System wird mit ECA-Regeln arbeiten. ECA steht für die englischen Wörter „event, condition, action“, also Ereignis, Bedingung und Aktion.
+
+          - **Ereignis:** Es setzt das System in Gang. Sie öffnen zum Beispiel eine Seite, ändern Ihre Einwilligung oder senden eine Anfrage.
+          - **Bedingung:** Sie wird vom System geprüft. Beispiele sind Ihr Land oder Bundesstaat, das dort geltende Gesetz, Ihre Entscheidung und ein Widerspruchssignal Ihres Browsers.
+          - **Aktion:** Das führt das System dann aus. Es zeigt zum Beispiel den passenden Hinweis, lässt einen Dienst ausgeschaltet oder startet die richtige Frist für Ihre Anfrage.
+
+          Eine Regel wird mehrere Bedingungen zusammen prüfen können. Auf dasselbe Ereignis werden auch mehrere Regeln reagieren können. Sendet zum Beispiel der Browser einer Person in Kalifornien ein Widerspruchssignal, berücksichtigt das System beide Bedingungen zusammen.
+
+          Bevor wir das System einschalten, aktualisieren wir diesen Hinweis. Dann steht hier, mit welchen Daten wir Ihren Standort bestimmen und wie lange wir diese Daten speichern.
       hosting:
         title: Bereitstellung und Server-Protokolle
         md: |
-          Diese Website wird über GitHub Pages ausgeliefert. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.
+          Wir ziehen diese Website auf einen Server um, den wir selbst verwalten. Der Server steht im Rechenzentrum eines Hosting-Unternehmens in Deutschland. Dieses Unternehmen stellt die Hardware und die Netzanbindung bereit. Möchten Sie seinen Namen erfahren, schreiben Sie uns.
 
-          Wenn Sie eine Seite aufrufen, verarbeitet GitHub technisch notwendige Daten. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem. GitHub protokolliert die IP-Adresse nach eigenen Angaben aus Sicherheitsgründen, auch wenn Sie kein GitHub-Konto haben. Auf diese Protokolle haben wir keinen Zugriff.
+          Wenn Sie eine Seite von diesem Server aufrufen, protokolliert er technisch notwendige Daten. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem. Zugriff auf diese Protokolle haben nur die Personen, die den Server verwalten. Wir nutzen die Protokolle, um Fehler zu finden und Angriffe abzuwehren.
 
-          Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Auslieferung der Website (Art. 6 Abs. 1 lit. f DSGVO, Art. 5 Abs. 2 lit. f KVKK). Wie lange GitHub die Daten speichert und wie es sie schützt, beschreibt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
+          Ist eine Protokolldatei voll, beginnt der Server eine neue. Er behält höchstens fünf alte Dateien. Bei jedem Wechsel löscht er Dateien, die älter als 90 Tage sind. Füllt sich eine Datei langsam, kann ein Eintrag länger als 90 Tage bestehen.
+
+          Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Auslieferung der Website (Art. 6 Abs. 1 lit. f DSGVO und UK GDPR, Art. 5 Abs. 2 lit. f KVKK).
+
+          Der Umzug läuft. Bis er abgeschlossen ist, kann auch GitHub Pages die Seiten ausliefern. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. In diesem Fall protokolliert GitHub Ihre IP-Adresse aus Sicherheitsgründen. Auf die Protokolle von GitHub haben wir keinen Zugriff. Einzelheiten nennt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
       storage:
         title: Einstellungen im lokalen Speicher
         text: Drei Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ohne Ihre Einwilligung setzt die Website keine Cookies.
@@ -70,7 +111,7 @@ translations:
           - **Yandex Metrica** der Yandex LLC, Russland. Der Dienst zählt Besuche und zeigt, wie sich Besucher auf den Seiten bewegen.
           - **Microsoft Clarity** der Microsoft Ireland Operations Limited, Irland. Der Dienst erstellt Heatmaps und Aufzeichnungen von Sitzungen.
 
-          Die Dienste verarbeiten Ihre IP-Adresse, pseudonyme Kennungen, aufgerufene Seiten, Angaben zu Gerät und Browser sowie Ihre Interaktionen. Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO, in der Türkei Ihre ausdrückliche Einwilligung nach Art. 5 Abs. 1 KVKK. Sie können die Einwilligung jederzeit mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich widerrufen.
+          Die Dienste verarbeiten Ihre IP-Adresse, pseudonyme Kennungen, aufgerufene Seiten, Angaben zu Gerät und Browser sowie Ihre Interaktionen. Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO, in der Türkei Ihre ausdrückliche Einwilligung nach Art. 5 Abs. 1 KVKK. Im Vereinigten Königreich ist es Ihre Einwilligung nach Art. 6 Abs. 1 lit. a UK GDPR. Sie können die Einwilligung jederzeit mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich widerrufen.
 
           Die drei Einstellungen im lokalen Speicher sind unbedingt erforderlich, um eine von Ihnen ausdrücklich gewünschte Funktion bereitzustellen. Sie beruhen auf § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO.
 
@@ -82,7 +123,7 @@ translations:
 
           Wir verwenden Ihre Kontaktdaten und Ihre Nachricht, um Ihre Anfrage zu beantworten.
 
-          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage auf einen Vertrag zielt, sonst unser berechtigtes Interesse an der Beantwortung nach Art. 6 Abs. 1 lit. f DSGVO. Nach dem KVKK stützen wir uns auf Art. 5 Abs. 2 lit. c und lit. f.
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage auf einen Vertrag zielt, sonst unser berechtigtes Interesse an der Beantwortung nach Art. 6 Abs. 1 lit. f DSGVO. Nach der UK GDPR gelten dieselben Bestimmungen. Nach dem KVKK stützen wir uns auf Art. 5 Abs. 2 lit. c und lit. f.
 
           Wir löschen die Angaben, wenn Ihr Anliegen erledigt ist, spätestens sechs Monate nach unserer letzten Nachricht. Gesetzliche Aufbewahrungspflichten gehen vor.
       email:
@@ -114,22 +155,57 @@ translations:
           - ["Widerspruch", "Art. 21", "Art. 11 Abs. 1 lit. g, gegen Ergebnisse einer ausschließlich automatisierten Auswertung"]
           - ["Schadensersatz", "Art. 82", "Art. 11 Abs. 1 lit. ğ"]
         note: Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO).
+      more_rights:
+        title: Ihre Rechte im Vereinigten Königreich, in Kalifornien und in Indien
+        text: "Sie können diese Rechte nutzen, wenn das jeweilige Gesetz für Sie gilt."
+        caption: "Rechte nach den Gesetzen des Vereinigten Königreichs, Kaliforniens und Indiens"
+        head: ["Recht", "Vereinigtes Königreich", "Kalifornien (CCPA)", "Indien (DPDP)"]
+        rows:
+          - ["Auskunft über Ihre Daten", "Art. 15 UK GDPR", "§ 1798.100 und § 1798.110", "Section 11"]
+          - ["Berichtigung", "Art. 16 UK GDPR", "§ 1798.106", "Section 12"]
+          - ["Löschung", "Art. 17 UK GDPR", "§ 1798.105", "Section 12"]
+          - ["Einschränkung der Verarbeitung", "Art. 18 UK GDPR", "§ 1798.121, nur für sensible Daten", "keine eigene Regelung"]
+          - ["Datenübertragbarkeit", "Art. 20 UK GDPR", "§ 1798.130, Teil des Auskunftsrechts", "keine eigene Regelung"]
+          - ["Widerspruch", "Art. 21 UK GDPR", "§ 1798.120, gegen Verkauf und Weitergabe", "Widerruf der Einwilligung, Section 6"]
+          - ["Beschwerde beim Unternehmen", "Section 164A Data Protection Act 2018", "keine eigene Regelung", "Section 13"]
+          - ["Vertretung benennen", "keine eigene Regelung", "bevollmächtigte Person", "Section 14"]
+        note: "Die Rechte in der Spalte Indien gelten ab 13. Mai 2027."
+      california:
+        title: Zusätzliche Angaben für Kalifornien
+        md: |
+          Nach dem CCPA nennen wir die Kategorien der Daten. Wir erheben drei. Die erste Kategorie sind Kennungen, zum Beispiel Ihre IP-Adresse und Ihre E-Mail-Adresse. Die zweite Kategorie sind Angaben zur Internetnutzung, zum Beispiel die aufgerufenen Seiten. Die dritte Kategorie ist Ihr ungefährer Standort. Ihn verarbeiten die Messdienste nur, wenn Sie der Analyse zustimmen.
+
+          Stimmen Sie der Analyse zu, gehen diese Daten an Google, Yandex und Microsoft. Stimmen Sie nur dem Marketing zu, erhält allein Google Ihre IP-Adresse. Der CCPA kann das als Weitergabe („sharing“) einordnen. Mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich beenden Sie die Weitergabe.
+
+          Die Website liest das Signal Global Privacy Control noch nicht. Mit diesem Signal widerspricht Ihr Browser der Weitergabe. Ohne Ihre Einwilligung ist die Weitergabe ohnehin ausgeschaltet.
+
+          Wir behandeln Sie nicht anders, weil Sie Ihre Rechte nutzen.
       exercise:
         title: So machen Sie Ihre Rechte geltend
         md: |
-          Eine formlose Nachricht per Post an die Anschrift oben genügt. Damit wir Ihre Daten keiner falschen Person herausgeben, fragen wir bei Bedarf nach einem Nachweis Ihrer Identität.
+          Eine formlose Nachricht an [{{email}}](mailto:{{email}}) oder per Post an die Anschrift oben genügt. Damit wir Ihre Daten keiner falschen Person herausgeben, fragen wir bei Bedarf nach einem Nachweis Ihrer Identität.
 
           Wir antworten innerhalb eines Monats (Art. 12 Abs. 3 DSGVO). Anträge nach dem KVKK beantworten wir innerhalb von 30 Tagen und grundsätzlich kostenlos (Art. 13 KVKK).
+
+          Auch Anfragen aus dem Vereinigten Königreich beantworten wir innerhalb eines Monats. Den Eingang einer Datenschutzbeschwerde bestätigen wir innerhalb von 30 Tagen. Gilt der CCPA, beantworten wir Anträge auf Auskunft, Berichtigung und Löschung innerhalb von 45 Tagen. Bei Bedarf können wir diese Frist um 45 Tage verlängern und teilen Ihnen das mit. Sobald die Vorschriften des DPDP gelten, klären wir Beschwerden aus Indien innerhalb von höchstens 90 Tagen.
       authorities:
         title: Aufsichtsbehörden
         md: |
           Gilt für Sie die DSGVO, können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat, in dem Sie wohnen oder arbeiten (Art. 77 DSGVO).
 
-          In der Türkei ist der Datenschutzrat (Kişisel Verileri Koruma Kurulu) zuständig, [kvkk.gov.tr](https://www.kvkk.gov.tr). Nach Art. 14 KVKK wenden Sie sich zuerst an uns. Lehnen wir Ihren Antrag ab oder antworten wir nicht fristgerecht, können Sie innerhalb von 30 Tagen nach unserer Antwort, spätestens 60 Tage nach Ihrem Antrag, Beschwerde einlegen.
+          In der Türkei ist der Datenschutzrat (Kişisel Verileri Koruma Kurulu) zuständig, [kvkk.gov.tr](https://www.kvkk.gov.tr). Nach Art. 14 KVKK wenden Sie sich zuerst an uns. Lehnen wir Ihren Antrag ab, ist unsere Antwort unzureichend oder antworten wir nicht fristgerecht, können Sie innerhalb von 30 Tagen nach unserer Antwort, spätestens 60 Tage nach Ihrem Antrag, Beschwerde einlegen.
+
+          Im Vereinigten Königreich ist die Information Commission zuständig, [ico.org.uk](https://ico.org.uk/make-a-complaint/). Sie verwendet weiterhin die Abkürzung ICO.
+
+          In Kalifornien können Sie sich an die California Privacy Protection Agency wenden, [cppa.ca.gov](https://cppa.ca.gov/webapplications/complaint), oder an die Generalstaatsanwaltschaft, [oag.ca.gov](https://oag.ca.gov/contact/consumer-complaint-against-business-or-company).
+
+          In Indien ist das Data Protection Board of India zuständig. Nach Section 13 DPDP wenden Sie sich zuerst an uns.
       transfers:
         title: Übermittlung in Drittländer
         md: |
-          Die GitHub, Inc. hat ihren Sitz in den USA. Für die USA besteht ein Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, dem GitHub nach eigenen Angaben beigetreten ist. Ergänzend gelten Standardvertragsklauseln.
+          Unser Server steht in Deutschland. Dort und damit in der EU speichern wir die Server-Protokolle. Das Vereinigte Königreich erkennt das Schutzniveau in Deutschland als angemessen an.
+
+          Bis der Umzug abgeschlossen ist, kann auch GitHub die Seiten ausliefern. Die GitHub, Inc. hat ihren Sitz in den USA. Für die USA besteht ein Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, dem GitHub nach eigenen Angaben beigetreten ist. Ergänzend gelten Standardvertragsklauseln.
 
           Haben Sie der Analyse zugestimmt, können Daten auch außerhalb der EU und der Türkei verarbeitet werden. Google kann Daten an die Google LLC in den USA übermitteln. Microsoft kann Daten an die Microsoft Corporation in den USA übermitteln. Yandex verarbeitet die Daten in Russland. Für Russland gibt es keinen Angemessenheitsbeschluss, die Übermittlung beruht dort allein auf Ihrer ausdrücklichen Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO. Einzelheiten nennt die [Cookie-Richtlinie](/~page/cookies).
 
@@ -141,18 +217,18 @@ translations:
   en-GB:
     status: published
     title: Privacy notice
-    summary: We measure visits only if you agree to analytics. You can request information about your data by post.
+    summary: We measure visits only if you agree to analytics. You can request information about your data by email or by post.
     texts:
       overview:
         title: The essentials first
         md: |
-          This is a static website. It is served by GitHub Pages and consists of finished pages that are simply delivered when you visit.
+          This is a static website. We are moving it to our own server in a data centre in Germany. It consists of finished pages that are simply delivered when you visit.
 
           Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only three settings, and they never leave your device. Two of them are your theme choice and your decision in the cookie notice. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it.
 
           With your consent we measure visits with Google Analytics 4, Yandex Metrica and Microsoft Clarity. We load these services through Google Tag Manager. The section on audience measurement and our [cookie policy](/~page/cookies) give the details.
 
-          This notice explains the processing under the General Data Protection Regulation (GDPR) and under the Turkish Law No. 6698 on the Protection of Personal Data (KVKK).
+          This notice covers five legal systems: the rules of the EU, Türkiye, the United Kingdom, California and India. The table below names the laws.
       controller:
         title: Controller
         rows:
@@ -160,14 +236,46 @@ translations:
           - ["Address", "{{address}}"]
           - ["Contact", "{{email}} or by post to the address above"]
           - ["Role", "Controller under Art. 4(7) GDPR and data controller (veri sorumlusu) under Art. 3 KVKK"]
+      laws:
+        title: Which laws apply?
+        text: "Which law applies depends on where you live and on the conditions in that law."
+        caption: "Laws covered by this notice"
+        head: ["Law", "Who it is for", "Position today"]
+        rows:
+          - ["GDPR, General Data Protection Regulation", "people in the European Union and the European Economic Area", "in force"]
+          - ["KVKK, Turkish Law No. 6698 on the Protection of Personal Data", "people in Türkiye", "in force"]
+          - ["Data Protection Act 2018 and UK GDPR", "people in the United Kingdom", "in force, the two texts apply together"]
+          - ["CCPA, California Consumer Privacy Act", "people who live in California", "in force, binds only companies above the thresholds in the law"]
+          - ["DPDP, India's Digital Personal Data Protection Act 2023", "people in India", "the provisions on rights take effect on 13 May 2027"]
+        note: "A law named in this table does not automatically apply to every visit."
+      rules:
+        title: Rules that follow your location
+        md: |
+          We are developing a new system that applies privacy rules according to where the visitor is. It does not run on this website yet.
+
+          Today the same rule applies to every visitor. Wherever you are, no measurement service loads without your consent.
+
+          The new system will work with ECA rules. ECA stands for event, condition and action.
+
+          - **Event:** what sets the system in motion. For example, you open a page, change your consent or send a request.
+          - **Condition:** what the system checks. For example, your country or state, the law that applies there, the choice you made and an opt-out signal from your browser.
+          - **Action:** what the system then does. For example, it shows the notice that fits, keeps a service switched off or starts the correct period for your request.
+
+          One rule will be able to check several conditions together, and several rules will be able to respond to the same event. For example, if the browser of a visitor in California sends an opt-out signal, the system will consider both conditions together.
+
+          We will update this notice before we switch the system on. It will then say which data we use to determine your location and how long we keep that data.
       hosting:
         title: Hosting and server logs
         md: |
-          This website is delivered through GitHub Pages. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.
+          We are moving this website to a server that we manage ourselves. The server is in the data centre of a hosting company in Germany. This company provides the hardware and the network connection. If you would like to know its name, please write to us.
 
-          When you open a page, GitHub processes the data that is technically necessary. This includes your IP address, the date and time, the address requested and details of your browser and operating system. According to GitHub, it logs the IP address for security purposes, even if you have no GitHub account. We have no access to these logs.
+          When you open a page from this server, it records the data that is technically necessary. This includes your IP address, the date and time, the address requested and details of your browser and operating system. Only the people who manage the server have access to these logs. We use them to find faults and to prevent attacks.
 
-          The legal basis is our legitimate interest in delivering the website securely and reliably (Art. 6(1)⁠(f) GDPR, Art. 5(2)⁠(f) KVKK). How long GitHub keeps the data and how it protects it is described in [GitHub's privacy statement]({{github_privacy}}).
+          When a log file is full, the server starts a new one. It keeps no more than five old files. Each time it starts a new file, it deletes files older than 90 days. If a file fills slowly, an entry can remain for longer than 90 days.
+
+          The legal basis is our legitimate interest in delivering the website securely and reliably (Art. 6(1)⁠(f) GDPR and UK GDPR, Art. 5(2)⁠(f) KVKK).
+
+          The move is under way. Until it is complete, GitHub Pages may also deliver the pages. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. In that case GitHub logs your IP address for security purposes. We have no access to GitHub's logs. Details are in [GitHub's privacy statement]({{github_privacy}}).
       storage:
         title: Settings in local storage
         text: Three entries in your browser's local storage (localStorage). Without your consent the website sets no cookies.
@@ -187,7 +295,7 @@ translations:
           - **Yandex Metrica** from Yandex LLC, Russia. The service counts visits and shows how visitors move through the pages.
           - **Microsoft Clarity** from Microsoft Ireland Operations Limited, Ireland. The service creates heatmaps and recordings of sessions.
 
-          The services process your IP address, pseudonymous identifiers, pages visited, device and browser details and your interactions. The legal basis is your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye your explicit consent under Art. 5(1) KVKK. You can withdraw your consent at any time with the "Cookie settings" button in the footer.
+          The services process your IP address, pseudonymous identifiers, pages visited, device and browser details and your interactions. The legal basis is your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye your explicit consent under Art. 5(1) KVKK. In the United Kingdom it is your consent under Art. 6(1)⁠(a) UK GDPR. You can withdraw your consent at any time with the "Cookie settings" button in the footer.
 
           The three settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)⁠(f) GDPR.
 
@@ -199,7 +307,7 @@ translations:
 
           We use your contact details and message to answer your enquiry.
 
-          The legal basis is Art. 6(1)⁠(b) GDPR where your enquiry concerns a contract, and otherwise our legitimate interest in replying under Art. 6(1)⁠(f) GDPR. Under the KVKK we rely on Art. 5(2)⁠(c) and (f).
+          The legal basis is Art. 6(1)⁠(b) GDPR where your enquiry concerns a contract, and otherwise our legitimate interest in replying under Art. 6(1)⁠(f) GDPR. The same provisions of the UK GDPR apply. Under the KVKK we rely on Art. 5(2)⁠(c) and (f).
 
           We delete the details once your matter is settled, no later than six months after our last message. Statutory retention duties take precedence.
       email:
@@ -213,7 +321,7 @@ translations:
       applications:
         title: Applications
         md: |
-          We use applications sent by email only for the selection process. The legal basis is Art. 6(1)⁠(b) GDPR, because the processing serves steps prior to an employment relationship. Under the KVKK we rely on Art. 5(2)⁠(c).
+          We use applications sent by email only for the selection process. The legal basis is Art. 6(1)⁠(b) GDPR, because the processing serves steps prior to an employment relationship. The same provisions of the UK GDPR apply. Under the KVKK we rely on Art. 5(2)⁠(c).
 
           Only the people involved in the selection have access. If we decline your application, we delete your documents six months after our decision. This period allows us to respond to possible claims under the German General Equal Treatment Act (AGG). If you would like to join our talent pool, we will ask for your consent separately.
       rights:
@@ -231,22 +339,57 @@ translations:
           - ["Objection", "Art. 21", "Art. 11(1)⁠(g), against results of solely automated analysis"]
           - ["Compensation", "Art. 82", "Art. 11(1)(ğ)"]
         note: You may withdraw any consent you have given at any time with effect for the future (Art. 7(3) GDPR).
+      more_rights:
+        title: Your rights in the United Kingdom, California and India
+        text: "You can use these rights where the law in question applies to you."
+        caption: "Rights under the laws of the United Kingdom, California and India"
+        head: ["Right", "United Kingdom", "California (CCPA)", "India (DPDP)"]
+        rows:
+          - ["Access to your data", "Art. 15 UK GDPR", "§ 1798.100 and § 1798.110", "section 11"]
+          - ["Rectification", "Art. 16 UK GDPR", "§ 1798.106", "section 12"]
+          - ["Erasure", "Art. 17 UK GDPR", "§ 1798.105", "section 12"]
+          - ["Restriction of processing", "Art. 18 UK GDPR", "§ 1798.121, for sensitive data only", "no separate provision"]
+          - ["Data portability", "Art. 20 UK GDPR", "§ 1798.130, part of the right of access", "no separate provision"]
+          - ["Objection", "Art. 21 UK GDPR", "§ 1798.120, against sale and sharing", "withdrawal of consent, section 6"]
+          - ["Complaint to the company", "section 164A Data Protection Act 2018", "no separate provision", "section 13"]
+          - ["Naming someone to act for you", "no separate provision", "authorised agent", "section 14"]
+        note: "The rights in the India column take effect on 13 May 2027."
+      california:
+        title: Additional information for California
+        md: |
+          The CCPA asks us to name the categories of data. We collect three. The first is identifiers, such as your IP address and your email address. The second is internet activity, such as the pages you open. The third is your approximate location. The measurement services process it only if you agree to analytics.
+
+          If you agree to analytics, this data goes to Google, Yandex and Microsoft. If you agree only to marketing, only Google receives your IP address. The CCPA may treat this as “sharing”. To stop it, use the “Cookie settings” button in the footer.
+
+          The website does not yet read the Global Privacy Control signal, an opt-out sent by your browser. Without your consent, sharing is switched off in any case.
+
+          We do not treat you differently because you use your rights.
       exercise:
         title: How to exercise your rights
         md: |
-          An informal letter to the address above is enough. So that we never hand your data to the wrong person, we may ask for proof of your identity.
+          An informal message to [{{email}}](mailto:{{email}}) or a letter to the address above is enough. So that we never hand your data to the wrong person, we may ask for proof of your identity.
 
           We reply within one month (Art. 12(3) GDPR). We answer requests under the KVKK within 30 days and, as a rule, free of charge (Art. 13 KVKK).
+
+          We also reply to requests from the United Kingdom within one month, and we confirm receipt of a data protection complaint within 30 days. Where the CCPA applies, we answer requests for access, correction and deletion within 45 days. If necessary, we can extend this period by 45 days and will tell you. Once the DPDP provisions are in force, we settle complaints from India within 90 days at the latest.
       authorities:
         title: Supervisory authorities
         md: |
           If the GDPR applies to you, you may lodge a complaint with a data protection supervisory authority, in particular in the member state where you live or work (Art. 77 GDPR).
 
-          In Türkiye the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu) is responsible, [kvkk.gov.tr](https://www.kvkk.gov.tr). Under Art. 14 KVKK you must first contact us. If we reject your request or do not reply in time, you may complain within 30 days of our reply, and no later than 60 days after your request.
+          In Türkiye the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu) is responsible, [kvkk.gov.tr](https://www.kvkk.gov.tr). Under Art. 14 KVKK you must first contact us. If we reject your request, if our reply is insufficient or if we do not reply in time, you may complain within 30 days of our reply, and no later than 60 days after your request.
+
+          In the United Kingdom the Information Commission is responsible, [ico.org.uk](https://ico.org.uk/make-a-complaint/). It continues to use the abbreviation ICO.
+
+          In California you can turn to the California Privacy Protection Agency, [cppa.ca.gov](https://cppa.ca.gov/webapplications/complaint), or to the Attorney General, [oag.ca.gov](https://oag.ca.gov/contact/consumer-complaint-against-business-or-company).
+
+          In India the Data Protection Board of India is responsible. Under section 13 DPDP you must first contact us.
       transfers:
         title: Transfers to third countries
         md: |
-          GitHub, Inc. is based in the USA. The European Commission has adopted an adequacy decision for the USA under the EU-US Data Privacy Framework, which GitHub states it has joined. Standard contractual clauses apply in addition.
+          Our server is in Germany. We store the server logs there, and so within the EU. The United Kingdom recognises Germany as a country with adequate protection.
+
+          Until the move is complete, GitHub may also deliver the pages. GitHub, Inc. is based in the USA. The European Commission has adopted an adequacy decision for the USA under the EU-US Data Privacy Framework, which GitHub states it has joined. Standard contractual clauses apply in addition.
 
           If you have agreed to analytics, data may also be processed outside the EU and Türkiye. Google may transfer data to Google LLC in the USA. Microsoft may transfer data to Microsoft Corporation in the USA. Yandex processes the data in Russia. There is no adequacy decision for Russia, so that transfer rests solely on your explicit consent under Art. 49(1)⁠(a) GDPR. Our [cookie policy](/~page/cookies) gives the details.
 
@@ -258,18 +401,18 @@ translations:
   tr-TR:
     status: published
     title: Gizlilik bildirimi
-    summary: Ziyaretleri yalnızca analize onay verirseniz ölçeriz. Verilerinizle ilgili bilgi almak için bize posta yoluyla başvurabilirsiniz.
+    summary: Ziyaretleri yalnızca analize onay verirseniz ölçeriz. Verilerinizle ilgili bilgi almak için bize e-posta ya da posta ile başvurabilirsiniz.
     texts:
       overview:
         title: Ziyaret sırasında işlenen veriler
         md: |
-          Bu site statik bir sitedir. GitHub Pages üzerinden sunulur. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
+          Bu site statik bir sitedir. Siteyi Almanya'daki bir veri merkezinde bulunan sunucumuza taşıyoruz. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
           Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca üç ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır.
 
           Onay verirseniz ziyaretleri Google Analytics 4, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetleri Google Tag Manager ile yükleriz. Ayrıntılar ziyaret ölçümü bölümünde ve [çerez politikamızda](/~page/cookies) yer alır.
 
-          Bu bildirim, kişisel verilerin işlenmesini Genel Veri Koruma Tüzüğü (GDPR) ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) çerçevesinde açıklar.
+          Bu bildirim beş ayrı hukuk düzenini ele alır. Bunlar AB, Türkiye, Birleşik Krallık, Kaliforniya ve Hindistan kurallarıdır. Yasaların adlarını aşağıdaki tabloda bulabilirsiniz.
       controller:
         title: Veri sorumlusu
         rows:
@@ -277,14 +420,46 @@ translations:
           - ["Adres", "{{address}}"]
           - ["İletişim", "{{email}} ya da yukarıdaki adrese posta ile"]
           - ["Rol", "GDPR 4. madde 7. bent ve KVKK 3. madde anlamında veri sorumlusu"]
+      laws:
+        title: Hangi yasalar geçerli?
+        text: "Hangi yasanın geçerli olduğu yaşadığınız yere ve yasanın koşullarına bağlıdır."
+        caption: "Bu bildirimin ele aldığı yasalar"
+        head: ["Yasa", "Kimin için?", "Bugünkü durum"]
+        rows:
+          - ["GDPR, Genel Veri Koruma Tüzüğü", "Avrupa Birliği ve Avrupa Ekonomik Alanı'ndaki kişiler", "yürürlükte"]
+          - ["KVKK, 6698 sayılı Kişisel Verilerin Korunması Kanunu", "Türkiye'deki kişiler", "yürürlükte"]
+          - ["Data Protection Act 2018 ve UK GDPR", "Birleşik Krallık'taki kişiler", "yürürlükte, iki metin birlikte uygulanır"]
+          - ["CCPA, Kaliforniya Tüketici Gizliliği Yasası", "Kaliforniya'da yaşayan kişiler", "yürürlükte, yalnızca yasadaki eşikleri aşan şirketleri bağlar"]
+          - ["DPDP, Hindistan Dijital Kişisel Verilerin Korunması Yasası (2023)", "Hindistan'daki kişiler", "haklara ilişkin hükümler 13 Mayıs 2027 Perşembe günü yürürlüğe girer"]
+        note: "Bir yasanın bu tabloda yer alması, o yasanın her ziyarette geçerli olduğu anlamına gelmez."
+      rules:
+        title: Konuma göre çalışan kurallar
+        md: |
+          Gizlilik kurallarını ziyaretçinin bulunduğu yere göre uygulayan yeni bir sistem geliştiriyoruz. Sistem henüz bu sitede çalışmıyor.
+
+          Bugün bütün ziyaretçilere aynı kural uygulanır. Nerede olursanız olun, onayınız olmadan hiçbir ölçüm hizmeti yüklenmez.
+
+          Yeni sistem ECA kurallarıyla çalışacak. ECA, İngilizce “event, condition, action” sözcüklerinin kısaltmasıdır. Türkçesi olay, koşul ve eylemdir.
+
+          - **Olay:** Sistemi harekete geçiren şeydir. Örneğin bir sayfayı açarsınız, onayınızı değiştirirsiniz ya da bir talep gönderirsiniz.
+          - **Koşul:** Sistemin baktığı bilgidir. Örneğin bulunduğunuz ülke veya eyalet, orada geçerli yasa, verdiğiniz karar ve tarayıcınızın gönderdiği itiraz sinyali.
+          - **Eylem:** Sistemin yaptığı iştir. Örneğin size uygun bildirimi gösterir, bir hizmeti kapalı tutar ya da talebiniz için doğru süreyi başlatır.
+
+          Bir kural birden çok koşula birlikte bakabilecek. Aynı olay için birden çok kural da çalışabilecek. Örneğin Kaliforniya'daki bir ziyaretçinin tarayıcısı itiraz sinyali gönderirse sistem iki koşulu birlikte değerlendirecek.
+
+          Sistemi açmadan önce bu bildirimi güncelleyeceğiz. Konumunuzu hangi veriyle belirlediğimizi ve bu veriyi ne kadar sakladığımızı burada yazacağız.
       hosting:
         title: Barındırma ve sunucu kayıtları
         md: |
-          Bu site GitHub Pages üzerinden sunulur. Sağlayıcı GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, ABD adresindedir.
+          Bu siteyi kendi yönettiğimiz bir sunucuya taşıyoruz. Sunucu, Almanya'daki bir barındırma şirketinin veri merkezindedir. Bu şirket sunucunun donanımını ve ağ bağlantısını sağlar. Şirketin adını öğrenmek isterseniz bize yazabilirsiniz.
 
-          Bir sayfayı açtığınızda GitHub teknik olarak gerekli verileri işler. IP adresiniz, tarih ve saat, açılan adres ile tarayıcınıza ve işletim sisteminize ilişkin bilgiler bunlar arasındadır. GitHub kendi açıklamasına göre IP adresini güvenlik amacıyla kaydeder. GitHub hesabınız olmasa da bu kayıt tutulur. Bu kayıtlara erişimimiz yoktur.
+          Sunucudan bir sayfa açtığınızda sunucu teknik olarak gerekli verileri kaydeder. IP adresiniz, tarih ve saat, açılan adres ile tarayıcınıza ve işletim sisteminize ilişkin bilgiler bunlar arasındadır. Bu kayıtlara yalnızca sunucuyu yöneten kişiler erişir. Kayıtları hataları bulmak ve saldırıları önlemek için kullanırız.
 
-          Hukuki dayanak, sitenin güvenli ve kesintisiz sunulmasındaki meşru menfaatimizdir (GDPR 6. madde 1. fıkra f bendi, KVKK 5. madde 2. fıkra f bendi). GitHub'ın verileri ne kadar sakladığını ve nasıl koruduğunu [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
+          Kayıt dosyası dolunca sunucu yeni bir dosya açar. En çok beş eski dosya tutulur. Sunucu yeni dosya açarken 90 günden eski dosyaları siler. Dosya yavaş dolarsa bir kayıt 90 günden uzun kalabilir.
+
+          Meşru menfaat, haklarınıza zarar vermeyen haklı bir ihtiyaçtır. Hukuki dayanak, sitenin güvenli ve kesintisiz sunulmasındaki meşru menfaatimizdir (GDPR ve UK GDPR 6. madde 1. fıkra f bendi, KVKK 5. madde 2. fıkra f bendi).
+
+          Taşıma sürüyor. Taşıma bitene kadar sayfaları GitHub Pages da iletebilir. Sağlayıcı GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, ABD adresindedir. Bu durumda GitHub, IP adresinizi güvenlik amacıyla kaydeder. GitHub'daki kayıtlara erişimimiz yoktur. Ayrıntıları [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
       storage:
         title: Yerel bellekteki ayarlar
         text: Tarayıcınızın yerel belleğinde (localStorage) üç kayıt bulunur. Onayınız olmadan site çerez kullanmaz.
@@ -302,9 +477,9 @@ translations:
 
           - **Google Tag Manager ve Google Analytics 4.** Sağlayıcı İrlanda'daki Google Ireland Limited şirketidir. Google Tag Manager ölçüm hizmetlerini yükler. Google Analytics 4 ziyaretleri sayar ve kullanımı toplu olarak inceler. Etkinlik verilerini 14 ay saklar.
           - **Yandex Metrica.** Sağlayıcı Rusya'daki Yandex LLC şirketidir. Bu hizmet ziyaretleri sayar. Ziyaretçilerin sayfalarda nasıl ilerlediğini de gösterir.
-          - **Microsoft Clarity.** Sağlayıcı İrlanda'daki Microsoft Ireland Operations Limited şirketidir. Bu hizmet ısı haritaları ve oturum kayıtları oluşturur.
+          - **Microsoft Clarity.** Sağlayıcı İrlanda'daki Microsoft Ireland Operations Limited şirketidir. Bu hizmet ısı haritaları ve oturum kayıtları oluşturur. Isı haritası, sayfada en çok nereye tıklandığını gösterir. Oturum kaydı, sayfadaki hareketlerinizi yeniden gösterir.
 
-          Bu hizmetler IP adresinizi, takma adlı kimlikleri, açılan sayfaları, cihaz ve tarayıcı bilgilerini işler. Sayfadaki etkileşimlerinizi de işler. Hukuki dayanak TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınızdır. Türkiye'de dayanak KVKK 5. madde 1. fıkra uyarınca açık rızanızdır. Onayınızı istediğiniz zaman geri alabilirsiniz. Bunun için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
+          Bu hizmetler IP adresinizi ve takma adlı kimlikleri işler. Takma adlı kimlik, adınız yerine kullanılan bir koddur. Hizmetler açılan sayfaları, cihaz ve tarayıcı bilgilerini de işler. Sayfadaki etkileşimlerinizi de işler. Hukuki dayanak TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınızdır. Türkiye'de dayanak KVKK 5. madde 1. fıkra uyarınca açık rızanızdır. Birleşik Krallık'ta dayanak UK GDPR 6. madde 1. fıkra a bendi uyarınca onayınızdır. Onayınızı istediğiniz zaman geri alabilirsiniz. Bunun için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
 
           Yerel bellekteki üç ayar, açıkça istediğiniz bir işlevi sunmak için zorunludur. Bu ayarlar Alman TDDDG 25. madde 2. fıkra 2. bent ile GDPR 6. madde 1. fıkra f bendine dayanır.
 
@@ -316,7 +491,7 @@ translations:
 
           Talebinizi yanıtlamak için iletişim bilgilerinizi ve mesajınızı kullanırız.
 
-          Talebiniz bir sözleşmeyle ilgiliyse hukuki dayanak GDPR 6. madde 1. fıkra b bendidir. Diğer durumlarda dayanak, yanıt vermedeki meşru menfaatimizdir (GDPR 6. madde 1. fıkra f bendi). KVKK kapsamında 5. madde 2. fıkra c ve f bentlerine dayanırız.
+          Talebiniz bir sözleşmeyle ilgiliyse hukuki dayanak GDPR 6. madde 1. fıkra b bendidir. Diğer durumlarda dayanak, yanıt vermedeki meşru menfaatimizdir (GDPR 6. madde 1. fıkra f bendi). UK GDPR için de aynı madde ve bentler geçerlidir. KVKK kapsamında 5. madde 2. fıkra c ve f bentlerine dayanırız.
 
           Bilgileri talebiniz sonuçlanınca, en geç de son mesajımızdan altı ay sonra sileriz. Yasal saklama yükümlülükleri saklıdır.
       email:
@@ -348,22 +523,57 @@ translations:
           - ["İtiraz", "21. madde", "11. madde 1. fıkra g bendi, yalnızca otomatik analiz sonuçlarına karşı"]
           - ["Tazminat", "82. madde", "11. madde 1. fıkra ğ bendi"]
         note: Verdiğiniz bir onayı ileriye dönük olarak her zaman geri alabilirsiniz (GDPR 7. madde 3. fıkra).
+      more_rights:
+        title: Birleşik Krallık, Kaliforniya ve Hindistan'daki haklarınız
+        text: "Haklar ilgili yasa sizin için geçerli olduğunda kullanılabilir."
+        caption: "Birleşik Krallık, Kaliforniya ve Hindistan yasalarındaki haklar"
+        head: ["Hak", "Birleşik Krallık", "Kaliforniya (CCPA)", "Hindistan (DPDP)"]
+        rows:
+          - ["Verilerinize ilişkin bilgi alma", "UK GDPR 15. madde", "Madde 1798.100 ve 1798.110", "11. madde"]
+          - ["Düzeltme", "UK GDPR 16. madde", "Madde 1798.106", "12. madde"]
+          - ["Silme", "UK GDPR 17. madde", "Madde 1798.105", "12. madde"]
+          - ["İşlemenin kısıtlanması", "UK GDPR 18. madde", "Madde 1798.121, yalnızca hassas veriler için", "ayrı bir düzenleme yok"]
+          - ["Veri taşınabilirliği", "UK GDPR 20. madde", "Madde 1798.130, bilgi alma hakkının parçası", "ayrı bir düzenleme yok"]
+          - ["İtiraz", "UK GDPR 21. madde", "Madde 1798.120, satışa ve paylaşıma karşı", "onayı geri alma, 6. madde"]
+          - ["Şirkete şikâyet", "Data Protection Act 2018, 164A maddesi", "ayrı bir düzenleme yok", "13. madde"]
+          - ["Yerinize birini atama", "ayrı bir düzenleme yok", "yetkili temsilci", "14. madde"]
+        note: "Hindistan sütunundaki haklar 13 Mayıs 2027 Perşembe günü yürürlüğe girer."
+      california:
+        title: Kaliforniya için ek bilgi
+        md: |
+          CCPA, topladığımız veri gruplarını adıyla saymamızı ister. Biz üç grup veri toplarız. Birincisi kimlik belirleyicilerdir. IP adresiniz ve e-posta adresiniz buna örnektir. İkincisi internet kullanım bilgileridir. Açtığınız sayfalar buna örnektir. Üçüncüsü yaklaşık konumunuzdur. Bu bilgiyi yalnızca analize onay verirseniz ölçüm hizmetleri işler.
+
+          Analize onay verirseniz bu veriler Google, Yandex ve Microsoft şirketlerine gider. Yalnızca pazarlamaya onay verirseniz IP adresiniz yalnızca Google'a gider. CCPA bunu “paylaşma” sayabilir. Paylaşımı durdurmak için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
+
+          Site, Global Privacy Control sinyalini henüz okumaz. Bu sinyal tarayıcınızın gönderdiği bir itirazdır. Onayınız yoksa paylaşım zaten kapalıdır.
+
+          Haklarınızı kullandığınız için size farklı davranmayız.
       exercise:
         title: Haklarımı nasıl kullanırım?
         md: |
-          Yukarıdaki adrese posta ile kısa bir mektup göndermeniz yeterlidir. Verilerinizi yanlış kişiye vermemek için gerekirse kimliğinizi doğrulamanızı isteriz.
+          [{{email}}](mailto:{{email}}) adresine kısa bir e-posta göndermeniz yeterlidir. Yukarıdaki adrese mektup da gönderebilirsiniz. Verilerinizi yanlış kişiye vermemek için gerekirse kimliğinizi doğrulamanızı isteriz.
 
           Bir ay içinde yanıt veririz (GDPR 12. madde 3. fıkra). KVKK kapsamındaki başvuruları 30 gün içinde ve kural olarak ücretsiz yanıtlarız (KVKK 13. madde).
+
+          Birleşik Krallık'taki taleplere de bir ay içinde yanıt veririz. Veri koruma şikâyetinizi aldığımızı 30 gün içinde bildiririz. CCPA geçerliyse bilgi alma, düzeltme ve silme taleplerini 45 gün içinde yanıtlarız. Gerekirse bu süreyi size haber vererek 45 gün uzatabiliriz. DPDP'nin ilgili hükümleri yürürlüğe girdikten sonra Hindistan'dan gelen şikâyetleri en geç 90 gün içinde sonuçlandırırız.
       authorities:
         title: Denetim makamları
         md: |
           GDPR sizin için geçerliyse bir veri koruma denetim makamına şikâyette bulunabilirsiniz. Bu makam özellikle yaşadığınız ya da çalıştığınız AB ülkesindeki makam olabilir (GDPR 77. madde).
 
-          Türkiye'de Kişisel Verileri Koruma Kurulu yetkilidir, [kvkk.gov.tr](https://www.kvkk.gov.tr). KVKK 14. madde uyarınca önce bize başvurursunuz. Başvurunuzu reddedersek ya da süresinde yanıt vermezsek, yanıtımızdan itibaren 30 gün içinde, her durumda başvurunuzdan itibaren en geç 60 gün içinde Kurul'a şikâyette bulunabilirsiniz.
+          Türkiye'de Kişisel Verileri Koruma Kurulu yetkilidir, [kvkk.gov.tr](https://www.kvkk.gov.tr). Önce bize başvurmanız gerekir (KVKK 14. madde). Başvurunuzu reddedersek Kurul'a şikâyette bulunabilirsiniz. Yanıtımızı yetersiz bulursanız ya da süresinde yanıt alamazsanız da bunu yapabilirsiniz. Yanıtımızı öğrendikten sonra 30 gün içinde şikâyet edin. Her durumda süre, başvurunuzdan sonraki 60. günde biter.
+
+          Birleşik Krallık'ta Information Commission yetkilidir, [ico.org.uk](https://ico.org.uk/make-a-complaint/). Kurum ICO kısaltmasını kullanmayı sürdürür.
+
+          Kaliforniya'da iki makama başvurabilirsiniz. Birincisi California Privacy Protection Agency'dir, [cppa.ca.gov](https://cppa.ca.gov/webapplications/complaint). İkincisi Kaliforniya Başsavcılığıdır, [oag.ca.gov](https://oag.ca.gov/contact/consumer-complaint-against-business-or-company).
+
+          Hindistan'da Data Protection Board of India yetkilidir. DPDP 13. madde uyarınca önce bize başvurursunuz.
       transfers:
         title: Yurt dışına aktarım
         md: |
-          GitHub, Inc. ABD'de yerleşiktir. ABD için Avrupa Komisyonu'nun AB-ABD Veri Gizliliği Çerçevesi (Data Privacy Framework) hakkında bir yeterlilik kararı vardır. GitHub kendi açıklamasına göre bu çerçeveye katılmıştır. Buna ek olarak standart sözleşme hükümleri uygulanır.
+          Sunucumuz Almanya'dadır. Sunucu kayıtlarını orada, yani AB içinde saklarız. Birleşik Krallık, Almanya'yı yeterli koruma sağlayan bir ülke sayar.
+
+          Taşıma bitene kadar sayfaları GitHub da iletebilir. GitHub, Inc. ABD'de yerleşiktir. Avrupa Komisyonu, AB-ABD Veri Gizliliği Çerçevesi (Data Privacy Framework) için bir yeterlilik kararı verdi. Bu karar, çerçeveye katılan şirketlerin verileri yeterince koruduğunu kabul eder. GitHub kendi açıklamasına göre bu çerçeveye katılmıştır. Buna ek olarak standart sözleşme hükümleri uygulanır. Bunlar Avrupa Komisyonu'nun hazırladığı veri koruma kurallarıdır.
 
           Analize onay verdiyseniz veriler AB ve Türkiye dışında da işlenebilir. Google verileri ABD'deki Google LLC şirketine aktarabilir. Microsoft verileri ABD'deki Microsoft Corporation şirketine aktarabilir. Yandex verileri Rusya'da işler. Rusya için bir yeterlilik kararı yoktur. Bu yüzden bu aktarım yalnızca GDPR 49. madde 1. fıkra a bendi uyarınca açık onayınıza dayanır. Ayrıntıları [çerez politikamız](/~page/cookies) verir.
 

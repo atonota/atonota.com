@@ -1,0 +1,111 @@
+---
+// A worked example: a fixed total is shared out over a number the reader changes.
+// The texts and figures of each example live in src/data/worked-examples.json.
+import { pick, translator } from '../i18n/pick.mjs';
+import examples from '../data/worked-examples.json';
+interface Props { example: keyof typeof examples; locale: string }
+const { example, locale } = Astro.props;
+const t = translator(locale);
+const currency = t('TL', locale === 'en-US' ? 'USD' : 'GBP', 'EUR');
+// `unit` is the unit of the total; `partUnit` a smaller one for the result (1 kWh = 1000 Wh).
+const { total, start, copy, unit, partUnit, partsPerUnit } = { unit: currency, partUnit: '', partsPerUnit: 1, ...examples[example] };
+const text = pick(copy, locale);
+const small = partUnit || unit;
+const parts = total * partsPerUnit;
+const range = { min: start / 2, max: start * 2, step: start / 6 };
+const fmt = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 2 });
+const count = (n: number) => text.count.replace('{n}', fmt(n));
+// The unbroken space keeps an amount and its unit on one line.
+const amount = (n: number, of: string) => `${fmt(n)}\u00a0${of}`;
+const first = amount(parts / start, small);
+const about = t('yaklaşık', 'about', 'etwa');
+const rounded = Math.abs(Math.round(parts / start * 100) - parts / start * 100) > 1e-6;
+const same = t('Bu sonuç başlangıçtaki sonuçla aynı.', 'This result is the same as at the start.', 'Dieses Ergebnis ist dasselbe wie am Anfang.');
+const less = t('Başlangıçta bu sonuç {base} idi. Şimdiki sonuç {diff} daha az.', 'At the start, this result was {base}. Now it is {diff} less.', 'Am Anfang waren es {base}. Jetzt sind es {diff} weniger.');
+const more = t('Başlangıçta bu sonuç {base} idi. Şimdiki sonuç {diff} daha çok.', 'At the start, this result was {base}. Now it is {diff} more.', 'Am Anfang waren es {base}. Jetzt sind es {diff} mehr.');
+const id = `example-${example}`;
+---
+<section class="model" aria-labelledby={`${id}-title`} data-locale={locale} data-parts={parts} data-start={start} data-unit={small} data-count={text.count} data-result={text.result} data-same={same} data-less={less} data-more={more} data-about={about}>
+  <div class="step">
+    <h2 id={`${id}-title`}><span>{t('Örnek hesap', 'Worked example', 'Rechenbeispiel')} </span>{text.title}</h2>
+    <p class="note">{t('Bu örnekteki rakamlar kurgudur.', 'The figures in this example are fictional.', 'Die Zahlen in diesem Beispiel sind erfunden.')}</p>
+  </div>
+  <div class="step">
+    <h3>{t('Durum nedir?', 'What is the situation?', 'Wie ist die Lage?')}</h3>
+    <p>{text.story.replace('{total}', amount(total, unit))}</p>
+  </div>
+  <div class="step">
+    <h3>{t('Neyi değiştiriyorsunuz?', 'What do you change?', 'Was ändern Sie?')}</h3>
+    <label for={`${id}-range`}>{text.question}</label>
+    <b class="chosen" aria-hidden="true">{count(start)}</b>
+    <input disabled id={`${id}-range`} type="range" min={range.min} max={range.max} step={range.step} value={start} aria-valuetext={count(start)} />
+    <div class="ends" aria-hidden="true"><span>{count(range.min)}</span><span>{count(range.max)}</span></div>
+    <p class="note hint" hidden>{t('Kaydırıcıyı hareket ettirin. Sonuç hemen altında değişir.', 'Move the slider. The result below changes straight away.', 'Bewegen Sie den Regler. Das Ergebnis darunter ändert sich sofort.')}</p>
+    <noscript><p class="note">{t('Kaydırıcı bu tarayıcıda çalışmıyor. Aşağıda başlangıçtaki sonucu okuyabilirsiniz.', 'The slider does not work in this browser. You can read the starting result below.', 'Der Regler funktioniert in diesem Browser nicht. Unten steht das Ergebnis am Anfang.')}</p></noscript>
+  </div>
+  <div class="step">
+    <h3>{t('Sonuç ne oldu?', 'What is the result?', 'Was ist das Ergebnis?')}</h3>
+    <output for={`${id}-range`} aria-live="off">{text.result.replace('{value}', first)}</output>
+    <p class="change">{same}</p>
+    <p class="note sum">{t('Hesap şöyle:', 'The calculation:', 'So wird gerechnet:')} <span>{amount(parts, small)} ÷ {count(start)} = {rounded ? `${about} ` : ''}{first}</span></p>
+    <p class="sr-only" role="status"></p>
+  </div>
+  <div class="step">
+    <h3>{t('Bu neden önemli?', 'Why does this matter?', 'Warum ist das wichtig?')}</h3>
+    <p>{text.why}</p>
+  </div>
+  <div class="step">
+    <h3>{t('Gerçek hayatta neye dikkat edilir?', 'What should you watch for in real life?', 'Worauf achtet man in der Praxis?')}</h3>
+    <p>{text.caution}</p>
+  </div>
+</section>
+<script is:inline>
+for(const model of document.querySelectorAll('.model[data-parts]')){
+  const input=model.querySelector('input');
+  // Already started by the script of an earlier example on the same page.
+  if(!input.disabled) continue;
+  const {locale,unit,count,result,same,less,more,about}=model.dataset;
+  const parts=Number(model.dataset.parts),start=Number(model.dataset.start);
+  const show=(selector,text)=>{model.querySelector(selector).textContent=text;};
+  const number=new Intl.NumberFormat(locale,{maximumFractionDigits:2});
+  const amount=value=>number.format(value)+'\u00a0'+unit;
+  // Rounded first, so the difference always matches the two amounts the reader sees.
+  const share=n=>Math.round(parts/n*100)/100;
+  const update=()=>{
+    const n=input.valueAsNumber,value=share(n),base=share(start);
+    const chosen=count.replace('{n}',number.format(n));
+    input.setAttribute('aria-valuetext',chosen);
+    show('.chosen',chosen);
+    show('output',result.replace('{value}',amount(value)));
+    show('.change',(value===base?same:value<base?less:more).replace('{base}',amount(base)).replace('{diff}',amount(Math.abs(value-base))));
+    show('.sum span',amount(parts)+' ÷ '+chosen+' = '+(Math.abs(value-parts/n)>1e-9?about+' ':'')+amount(value));
+  };
+  let timer;
+  input.addEventListener('input',()=>{
+    update();
+    // A screen reader hears the result once, after the slider has come to rest.
+    clearTimeout(timer);
+    timer=setTimeout(()=>show('[role=status]',model.querySelector('output').textContent),700);
+  });
+  input.disabled=false;
+  model.querySelector('.hint').hidden=false;
+  update();
+}
+</script>
+<style>
+.model{background:var(--c-surface-2);padding:var(--notice-padding);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-6);min-width:0;overflow-wrap:break-word}
+.step{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);min-width:0;max-width:var(--measure)}
+.step>*{margin:0;min-width:0}
+h2 span{display:block;color:var(--c-primary-ink);font-size:var(--fs-body);margin-bottom:var(--sp-3)}
+p,label{font-size:var(--fs-lead);line-height:var(--lh-body)}
+label{font-weight:var(--fw-medium)}
+h3{font-size:var(--fs-lead);font-weight:var(--fw-strong)}
+.chosen{font-size:var(--fs-quote);font-variant-numeric:tabular-nums}
+input{width:100%;accent-color:var(--c-primary-ink);min-height:var(--hit);cursor:pointer}
+input:disabled{cursor:default}
+.ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);color:var(--c-ink-2)}
+.note{font-size:var(--fs-body);color:var(--c-ink-2)}
+output{font-size:var(--fs-quote);line-height:var(--lh-chip);font-variant-numeric:tabular-nums;color:var(--c-primary-ink)}
+.sum span{display:inline-block;font-variant-numeric:tabular-nums}
+@media(min-width:48rem){.model{padding:var(--sp-7)}}
+</style>

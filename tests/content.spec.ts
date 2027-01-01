@@ -22,10 +22,10 @@ const REVIEWED = ['cookies'];
 const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme|hukuken incelen|rechtlich geprüft|legally reviewed/i;
 
 test('legal texts show their review status, with company details first on the legal notice', async ({ page }) => {
-  const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft: awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
-  const dated: Record<string, string> = { 'de-DE': 'Stand dieses Textes', 'en-GB': 'Date of this text', 'tr-TR': 'Metnin tarihi' };
+  const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft: awaiting legal review', 'en-US': 'Draft: awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };
+  const dated: Record<string, string> = { 'de-DE': 'Stand dieses Textes', 'en-GB': 'Date of this text', 'en-US': 'Date of this text', 'tr-TR': 'Metnin tarihi' };
   const legal = ROUTES.filter((x) => x.kind === 'page' && x.record.legal);
-  expect(legal.length, 'legal pages in three languages').toBeGreaterThanOrEqual(15);
+  expect(legal.length, 'legal pages in every language').toBeGreaterThanOrEqual(20);
   for (const r of legal) {
     await open(page, rel(r.path));
     const first = page.locator('main .notice').first();

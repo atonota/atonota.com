@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import {readRawRecords} from '../src/lib/raw-records.mjs';
 import {allRoutes, alternatesOf} from '../src/lib/site-data.mjs';
 import {LOCALE_CODES} from '../src/lib/registry.mjs';
-import vision from '../src/data/product-vision.json' with {type:'json'};
+import source from '../src/data/product-vision.json' with {type:'json'};
+import {withAmerican} from '../src/i18n/american.mjs';
+
+const vision = withAmerican(source);
 
 test('Each product has a distinct portfolio page, scenario and two related products in all languages', () => {
   const records = readRawRecords();
@@ -23,7 +26,7 @@ test('Each product has a distinct portfolio page, scenario and two related produ
       assert.doesNotMatch(tr.platform, /geliştiriyoruz|planlıyoruz|yazılımlarımız|we (?:plan|develop|build)|wir (?:planen|entwickeln)/i);
       assert.match(tr.platform, /\bcorecore\b/);
       assert.ok(tr.scenario.length > 40 && tr.summary.length > 20);
-      assert.equal(alternatesOf(routes, 'products', page.id).length, 3);
+      assert.equal(alternatesOf(routes, 'products', page.id).length, LOCALE_CODES.length);
       assert.equal(new Set(page.record.topic.related).size, 2);
       for (const id of page.record.topic.related) assert.ok(id !== page.id && pages.some(p => p.id === id));
     }

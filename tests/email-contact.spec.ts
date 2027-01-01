@@ -60,6 +60,7 @@ test('the contact page names e-mail as a way to reach the company and no longer 
   const words: Record<string, [RegExp, RegExp]> = {
     'de-DE': [/per E-Mail/, /E-Mail-Adresse und eine Telefonnummer haben wir noch nicht/],
     'en-GB': [/by e-mail/, /not published an e-mail address/],
+    'en-US': [/by e-?mail/, /not published an e-?mail address/],
     'tr-TR': [/e-posta/, /E-posta adresimizi ve telefon numaramızı henüz/],
   };
   for (const locale of LOCALE_CODES as string[]) {

@@ -1,4 +1,5 @@
 ---
+import { translator } from '../i18n/pick.mjs';
 interface Props {
   ctx: {
     locale: string
@@ -10,8 +11,7 @@ interface Props {
 }
 
 const { ctx, variant } = Astro.props
-const t = (tr: string, en: string, de: string) =>
-  ctx.locale === 'tr-TR' ? tr : ctx.locale === 'en-GB' ? en : de
+const t = translator(ctx.locale)
 
 const routes = [
   ['about', t('Çatı şirketinin rolünü ve girişim kurucularının sorumluluklarını inceleyin.', 'Explore the holding company’s role and the responsibilities of founders.', 'Erfahren Sie, welche Aufgaben die Holding und die Gründungsteams übernehmen.')],

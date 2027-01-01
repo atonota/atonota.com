@@ -1,10 +1,11 @@
+import { translator } from '../i18n/pick.mjs';
 type Example = {labels: string[], frames: {cells: string[]}[]}
 const numeric = (value:string) => parseFloat(value.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.'))
 
 // Geometry is calculated from the same local sample as the text. Do not send the catalogue.
-export function signalFor(slug:string, example:Example, lang:string) {
+export function signalFor(slug:string, example:Example, locale:string) {
   const {frames,labels} = example
-  const t = (tr:string, en:string, de:string) => lang === 'de' ? de : lang === 'en' ? en : tr
+  const t = translator(locale)
   const ratios = (column:number, total:number | ((cells:string[])=>number), type = 'arc', name = labels[column]) => {
     const values = frames.map(({cells}) => numeric(cells[column]))
     const limit = typeof total === 'number' ? total : 0

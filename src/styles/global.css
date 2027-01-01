@@ -10,6 +10,8 @@
 
 :root {
   --icon: 1.25rem;
+  /* Enlarged text does not enlarge the decoration on a narrow screen; the room goes to the names. */
+  --flag: min(1.5rem, 7.5vw);
   --mark: 2rem;
   --avatar: 4rem;
   --header-max: 90rem;
@@ -236,6 +238,12 @@ textarea {
   width: var(--icon);
   height: var(--icon);
   flex: none;
+}
+
+/* Flags are 3:2; whole pixels at the normal text size keep the stripes sharp. */
+.icon.flag {
+  width: var(--flag);
+  height: calc(var(--flag) * 2 / 3);
 }
 
 /* ---------- Focus: one central mode, no enclosing ring ---------- */
@@ -830,13 +838,18 @@ html.js .site-nav {
   column-gap: min(var(--sp-2), 2.5vw);
 }
 
-/* The language name follows its icon; the arrow keeps the end of the row, as in the other rows. */
+/* The language name follows its flag; the arrow keeps the end of the row, as in the other rows. */
 .lang-btn > .icon + span {
   flex: 1 1 auto;
 }
 
 html.no-hyphenation .lang-group .lang-btn {
   grid-template-columns: max-content minmax(0, 1fr) max-content;
+}
+
+/* Flag first, then the name: here the name column is the one that may shrink. */
+html.no-hyphenation .lang-group .lang-option {
+  grid-template-columns: max-content minmax(0, max-content) max-content;
 }
 
 .nav-sub {
@@ -920,6 +933,8 @@ html.no-hyphenation .lang-group .lang-btn {
   html.js .site-header:not([data-compact]) .site-nav { display: contents; }
   html.js .site-header:not([data-compact]) .nav-main { grid-area: nav; justify-self: center; }
   html.js .site-header:not([data-compact]) .lang-group { grid-area: lang; position: relative; }
+  /* As wide as the other header icons, so the one row keeps its room. */
+  html.js .site-header:not([data-compact]) .lang-btn { --flag: var(--icon); }
   html.js .site-header:not([data-compact]) .theme-toggle { grid-area: theme; padding: 0; }
   html.js .site-header:not([data-compact]) .header-action { grid-area: cta; position: static; padding: 0; }
 
@@ -1372,6 +1387,12 @@ html.no-hyphenation .lang-group .lang-btn {
   font-size: var(--fs-body);
   font-weight: var(--fw-medium);
   letter-spacing: 0;
+}
+
+/* A web address shown as its own link text is a name, not a word: no hyphen is put into it. */
+a[translate="no"] {
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 /* The e-mail address in the sentence wraps only at its own break points (MailLink.astro). */
@@ -2254,7 +2275,14 @@ html.no-hyphenation .lang-group .lang-btn {
 
 /* ---------- Tables ---------- */
 
+.table-hint {
+  margin-block: 0 var(--sp-3);
+  color: var(--c-ink-2);
+  font-size: var(--fs-body);
+}
+
 .table-wrap {
+  container-type: inline-size;
   overflow-x: auto;
   border-radius: var(--r-md);
 }
@@ -2270,6 +2298,14 @@ caption {
   padding-block-end: var(--sp-3);
   color: var(--c-ink-2);
   text-align: start;
+}
+
+/* The caption stays in view and wraps to the visible width while a wide table scrolls under it. */
+caption > span {
+  position: sticky;
+  inset-inline-start: 0;
+  display: inline-block;
+  max-width: 100cqi;
 }
 
 th,
@@ -3581,7 +3617,7 @@ html:has(.consent[data-consent-whole]) {
   }
 
   .language-dialog .choices {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   }
 
   .language-note {
@@ -3794,6 +3830,12 @@ html.no-hyphenation .footer-company .footer-link {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-1);
+}
+
+.min-langs .nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
 }
 
 .not-found {

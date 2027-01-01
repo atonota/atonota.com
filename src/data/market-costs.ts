@@ -2,16 +2,34 @@ type LocalText = [tr: string, en: string, de: string]
 
 // Fictional euro budgets and output counts for a common period.
 // The alternative has a fixed budget across both selectable scenarios.
+// MarketCost.astro puts the short names into whole sentences. Every form below is written out for
+// each language, so the component never adds a case ending. Short names start in lower case.
 export interface CostModel {
   base: number
   count: number
   cost: number
   planned: number
   limited: number
-  unit: LocalText
+  /** Stands above the calculation in MarketReview.astro. */
   idea: LocalText
-  setting: LocalText
-  delay: LocalText
+  /** Names of the two options, as the subject of a sentence. */
+  now: LocalText
+  next: LocalText
+  /** "With the new plan": opens the result sentence. */
+  withNext: LocalText
+  /** What one result is called, as a subject, and the form that follows a number. */
+  one: LocalText
+  many: LocalText
+  /** What the budget pays for. Turkish: "bir günün gideri", others: "one day", "ein Tag". */
+  period: LocalText
+  /** What the first option achieves. {n} is the count. */
+  yields: LocalText
+  /** Who compares what and what the costs cover. */
+  story: LocalText
+  /** Which results count. */
+  counted: LocalText
+  /** Why the number could fall. */
+  drop: LocalText
 }
 export const costs: Record<string, CostModel> = {
   "focus_ai": {
@@ -20,25 +38,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 540,
     "planned": 13500,
     "limited": 9000,
-    "unit": [
-      "Zamanında kabul edilen yanıt",
-      "Accepted response within deadline",
-      "Pünktliche, akzeptierte Antwort"
-    ],
     "idea": [
-      "Bir işlemcinin ticari değeri, müşterinin mevcut modeliyle kaç ek kullanıcıya hizmet verebildiğine bağlı olabilir. Yazılım ekibi her yeni sürüm için baştan uyarlama yapıyorsa hız avantajının bir kısmını bu çalışma tüketir. Farklı modellerde aynı araçları kullanabilen bir sağlayıcı, uyarlama giderini daha geniş bir müşteri tabanına yayabilir.",
-      "The commercial case rests on serving additional users with a customer’s existing model. Reworking software for each release consumes part of any speed advantage. A supplier whose tools work across several models could spread adaptation costs across more customers.",
-      "Entscheidend ist, wie viele weitere Nutzer sich mit dem vorhandenen Modell bedienen lassen. Wiederholte Softwareanpassungen je Version verbrauchen einen Teil des Geschwindigkeitsvorteils. Ein Anbieter mit modellübergreifenden Werkzeugen könnte den Aufwand auf mehr Kunden verteilen."
+      "İşlemci, hesap yapan parçadır. Model, sorulara yanıt üreten yapay zekâ programıdır. İyi bir işlemci, aynı modelle daha çok kişiye hizmet verebilir. Yazılım ekibi her yeni sürümde işe baştan başlarsa bu kazancın bir bölümü kaybolur. Aynı araçlar farklı modellerde çalışırsa satıcı bu gideri daha çok müşteriye bölebilir.",
+      "A processor is the part that does the calculations. A model is the AI program that produces answers. A good processor may serve more people with the same model. If the software team starts again with each version, part of that gain is lost. If the same tools work with different models, the supplier can spread this cost over more customers.",
+      "Ein Prozessor ist das Bauteil, das rechnet. Ein Modell ist das KI-Programm, das Antworten erzeugt. Ein guter Prozessor kann mit demselben Modell mehr Menschen bedienen. Beginnt das Softwareteam bei jeder Version von vorn, geht ein Teil des Gewinns verloren. Funktionieren dieselben Werkzeuge mit verschiedenen Modellen, verteilt der Anbieter die Kosten auf mehr Kunden."
     ],
-    "setting": [
-      "Bir çeviri hizmeti iki sunucu düzenini aynı günün istekleriyle karşılaştırıyor. Günlük gider donanım kirasını, elektriği ve yazılım desteğini kapsıyor. Yalnız dil denetiminden geçen ve zamanında dönen yanıtlar sayılıyor.",
-      "A translation service compares two server configurations against one day of requests. Daily spending covers equipment rental, electricity and software support. Only responses delivered on time and passing language checks count.",
-      "Ein Übersetzungsdienst vergleicht zwei Servervarianten mit den Anfragen eines Tages. Tageskosten umfassen Miete, Strom und Softwarebetreuung. Nur pünktliche Antworten mit bestandener Sprachprüfung zählen."
+    "now": [
+      "bugünkü sunucu düzeni",
+      "the current server setup",
+      "die bisherige Serverlösung"
     ],
-    "delay": [
-      "Uzun metinler aynı anda geldiğinde bellek daha erken doluyor. Bazı yanıtlar doğru olduğu hâlde geç kalıyor. Bu dağılım her gün görülüyorsa kapasite hesabında kısa örneklerle ölçülen hızı kullanmak yanıltıcı olur.",
-      "Concurrent long texts fill memory sooner. Some correct answers miss the deadline. If this mix is typical, short sample texts would give a misleading capacity estimate.",
-      "Gleichzeitig eintreffende lange Texte belegen den Speicher früher. Einige korrekte Antworten kommen zu spät. Bei dieser typischen Last würden kurze Testtexte die Kapazität überschätzen."
+    "next": [
+      "yeni sunucu düzeni",
+      "the new server setup",
+      "die neue Serverlösung"
+    ],
+    "withNext": [
+      "yeni sunucu düzeniyle",
+      "with the new server setup",
+      "mit der neuen Serverlösung"
+    ],
+    "one": [
+      "bir yanıt",
+      "one answer",
+      "eine Antwort"
+    ],
+    "many": [
+      "yanıt",
+      "answers",
+      "Antworten"
+    ],
+    "period": [
+      "bir günün gideri",
+      "one day",
+      "ein Tag"
+    ],
+    "yields": [
+      "{n} yanıt doğru ve zamanında ulaşıyor.",
+      "{n} answers arrive correct and on time.",
+      "{n} Antworten kommen richtig und pünktlich an."
+    ],
+    "story": [
+      "Bir çeviri hizmeti iki sunucu düzenini karşılaştırıyor. Sunucu, hizmeti çalıştıran güçlü bilgisayardır. Gidere kira, elektrik ve yazılım desteği giriyor.",
+      "A translation service compares two server setups. Servers are the powerful computers that run the service. Costs cover rental, electricity and software support.",
+      "Ein Übersetzungsdienst vergleicht zwei Serverlösungen. Server sind die leistungsstarken Computer, auf denen der Dienst läuft. Die Kosten umfassen Miete, Strom und Softwarebetreuung."
+    ],
+    "counted": [
+      "Yalnız doğru ve zamanında gelen yanıtlar sayılıyor.",
+      "Only answers that are correct and on time count.",
+      "Es zählen nur richtige und pünktliche Antworten."
+    ],
+    "drop": [
+      "Çok sayıda uzun metin aynı anda gelebilir. O zaman bilgisayarların belleği daha erken dolar. Bazı yanıtlar doğru olsa da geç kalır. Yalnız kısa metinlerle yapılan deneme bu sorunu göstermez.",
+      "Many long texts may arrive at once. The computers’ memory then fills up sooner. Some answers are correct but late. A trial with short texts alone would not show this.",
+      "Viele lange Texte können gleichzeitig eintreffen. Dann ist der Arbeitsspeicher früher voll. Manche Antworten sind richtig, kommen aber zu spät. Ein Test nur mit kurzen Texten zeigt das nicht."
     ]
   },
   "focus_chips": {
@@ -47,25 +100,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 14400,
     "planned": 900,
     "limited": 640,
-    "unit": [
-      "Kabul edilen yonga",
-      "Accepted chip",
-      "Abgenommener Chip"
-    ],
     "idea": [
-      "Bir ölçüm aracının değeri, üreticinin hangi hatayı ne kadar erken fark edebildiğinde ortaya çıkabilir. Pakete girmeden ayrılan kusurlu bir parça, sonraki işlemlerin boşuna yapılmasını önleyebilir. Ancak ölçüm bütün hattı bekletiyorsa aynı araç günlük teslimatı düşürebilir. Alıcının ilk sorusu, testin hangi aşamada zaman kazandırdığıdır.",
-      "Inspection tools create value when they catch defects early enough to avoid wasted processing. Rejecting a component before packaging can save downstream work. If testing holds up the line, the same tool can reduce daily deliveries. A buyer needs to know where the time saving occurs.",
-      "Der Wert eines Prüfgeräts hängt vom Zeitpunkt der Fehlererkennung ab. Frühes Aussortieren vor der Montage erspart weitere Arbeit. Bremst die Prüfung die gesamte Linie, sinkt möglicherweise die Tageslieferung. Für Käufer zählt, an welcher Stelle Zeit gewonnen wird."
+      "Ölçüm cihazı, bozuk çipi erken bulursa işe yarar. Bozuk çip erken ayrılırsa üretici sonraki işlemleri boşuna yapmaz. Ölçüm bütün hattı bekletirse günlük teslimat düşebilir. Bu yüzden önce şunu sorun. Bu test hangi adımda zaman kazandırıyor?",
+      "A measuring tool is useful when it finds a faulty chip early. If the chip is removed early, the maker avoids wasted work later. If measuring holds up the whole line, daily deliveries may fall. So ask this first. At which step does this test save time?",
+      "Ein Messgerät hilft, wenn es einen fehlerhaften Chip früh findet. Wird der Chip früh aussortiert, spart der Hersteller unnötige Arbeit. Hält das Messen die ganze Linie auf, kann die Tageslieferung sinken. Fragen Sie deshalb zuerst: An welchem Schritt spart dieser Test Zeit?"
     ],
-    "setting": [
-      "Bir üretici aynı miktarda başlangıç malzemesiyle iki parti planlıyor. İkinci partinin bütçesinde yeni ölçüm hizmeti var. Ürün sınıfı ve kabul ölçütleri sabit kalıyor. Toplamlar paketleme ile son testi de içeriyor.",
-      "A manufacturer plans two lots using equal input quantities. The second includes a new inspection service. Product grade and acceptance criteria remain fixed. Totals include packaging and final tests.",
-      "Ein Hersteller plant zwei Lose mit gleicher Materialmenge. Das zweite enthält eine neue Prüfung. Produktklasse und Abnahmekriterien bleiben gleich. Die Summen enthalten Montage und Endtest."
+    "now": [
+      "bugünkü kontrol düzeni",
+      "the current inspection process",
+      "das bisherige Prüfverfahren"
     ],
-    "delay": [
-      "İkinci partide çok sayıda parça yeniden ölçüm bekliyor. Teslim gününe kadar kararı çıkmayan parçalar bu hesapta yer almıyor. Sonradan kabul edilenleri ayrı bir dönemde izlemek, gecikmeyle gerçek kaybı ayırır.",
-      "Many parts in the second lot await retesting. Parts pending on delivery day are excluded. Recording later acceptances separately distinguishes delay from permanent loss.",
-      "Viele Teile im zweiten Los warten auf Nachprüfung. Am Liefertag offene Teile zählen hier nicht. Spätere Freigaben separat zu erfassen trennt Verzögerung von endgültigem Verlust."
+    "next": [
+      "yeni ölçüm hizmeti",
+      "the new inspection service",
+      "der neue Prüfdienst"
+    ],
+    "withNext": [
+      "yeni ölçüm hizmetiyle",
+      "with the new inspection service",
+      "mit dem neuen Prüfdienst"
+    ],
+    "one": [
+      "bir çip",
+      "one chip",
+      "ein Chip"
+    ],
+    "many": [
+      "çip",
+      "chips",
+      "Chips"
+    ],
+    "period": [
+      "bir partinin gideri",
+      "one batch",
+      "ein Los"
+    ],
+    "yields": [
+      "{n} çip teslim gününe kadar kabul ediliyor.",
+      "{n} chips are accepted by delivery day.",
+      "{n} Chips sind bis zum Liefertag abgenommen."
+    ],
+    "story": [
+      "Bir üretici iki çip partisi planlıyor. Parti, birlikte üretilen ürün grubudur. İkinci partide yeni bir ölçüm hizmeti kullanılıyor. Malzeme miktarı iki partide de aynı. Gidere paketleme ve son test de giriyor.",
+      "A manufacturer plans two batches of chips. The second batch uses a new inspection service. Both batches start with the same amount of material. Costs include packaging and final tests.",
+      "Ein Hersteller plant zwei Lose mit Chips. Ein Los ist eine gemeinsam gefertigte Menge. Beim zweiten Los kommt ein neuer Prüfdienst zum Einsatz. Die Materialmenge ist gleich. Montage und Endtest sind in den Kosten enthalten."
+    ],
+    "counted": [
+      "Yalnız teslim gününe kadar kabul edilen çipler sayılıyor.",
+      "Only chips accepted by delivery day count.",
+      "Es zählen nur Chips, die bis zum Liefertag abgenommen sind."
+    ],
+    "drop": [
+      "Birçok çipin yeniden ölçülmesi gerekebilir. Teslim gününe kadar sonucu çıkmayan çipler sayılmaz. Bu çiplerin bir bölümü sonradan kabul edilebilir. Geciken çiple bozuk çipi ayrı yazın.",
+      "Many chips may need testing again. Chips still waiting on delivery day do not count. Some of them may be accepted later. Record late chips and faulty chips separately.",
+      "Viele Chips müssen vielleicht noch einmal geprüft werden. Am Liefertag noch offene Chips zählen nicht. Einige davon können später abgenommen werden. Erfassen Sie verspätete und fehlerhafte Chips getrennt."
     ]
   },
   "focus_centres": {
@@ -74,25 +162,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 112000,
     "planned": 100,
     "limited": 70,
-    "unit": [
-      "Faturalanan kabin ayı",
-      "Billed rack-month",
-      "Abgerechneter Rackmonat"
-    ],
     "idea": [
-      "Bir veri merkezinin yeni salonuna ayrılan kaynak, müşteri ekipmanını çalıştırmaya başladığında karşılık bulur. Daha büyük bir bina her durumda daha erken gelir sağlamaz. Birbirinden bağımsız teslim edilebilen salonlar, işletmecinin ilk müşteriden öğrendiği güç ve soğutma ihtiyacını sonraki bölümlere yansıtmasına olanak verebilir.",
-      "Investment in a data hall starts to earn revenue as customers bring equipment online under usage contracts. A larger building does not guarantee earlier income. Independently commissioned halls let operators adapt later sections to the power and cooling needs revealed by initial customers.",
-      "Bei nutzungsabhängigen Verträgen entstehen Erlöse mit der Inbetriebnahme der Kundengeräte. Mehr Fläche garantiert keinen früheren Umsatz. Getrennt übergebene Hallen erlauben es, den tatsächlichen Strom- und Kühlbedarf erster Kunden beim weiteren Ausbau zu berücksichtigen."
+      "Veri merkezi, çok sayıda bilgisayarın çalıştığı binadır. Yeni bir salon, müşteri bilgisayarlarını çalıştırınca para kazandırır. Daha büyük bina her zaman daha erken gelir getirmez. Salonlar tek tek teslim edilebilir. O zaman işletmeci ilk müşterinin elektrik ve soğutma ihtiyacını görür. Sonraki salonları buna göre hazırlar.",
+      "A data centre is a building where many computers run. A new hall earns money once customers run their computers there. A larger building does not always bring income sooner. Halls can be finished one by one. The operator then sees how much power and cooling the first customer needs. The next halls can be prepared to match.",
+      "Ein Rechenzentrum ist ein Gebäude, in dem viele Computer laufen. Ein neuer Raum bringt Geld, sobald Kunden dort ihre Computer betreiben. Ein größeres Gebäude bringt nicht immer früher Einnahmen. Räume lassen sich einzeln fertigstellen. Dann sieht der Betreiber, wie viel Strom und Kühlung der erste Kunde braucht. Die nächsten Räume richtet er danach ein."
     ],
-    "setting": [
-      "İki yerleşim seçeneğinde bir ay boyunca kullanılan kabinleri karşılaştırın. Tam ay kullanılan bir kabin bir birim sayılır. Sabit bina gideri, soğutma ve bakım bütçesi aynı döneme ait. Müşteri elektriği ayrıca ödeniyor.",
-      "Compare two layouts for a month. One rack occupied for the full month counts as one unit. Building, cooling and maintenance costs cover the same period. Customers pay for their own power separately.",
-      "Vergleichen Sie zwei Anordnungen für einen Monat. Ein durchgehend belegtes Rack zählt als Einheit. Gebäude, Kühlung und Wartung betreffen denselben Zeitraum. Kunden zahlen Strom separat."
+    "now": [
+      "bugünkü salon yerleşimi",
+      "the current hall layout",
+      "die bisherige Raumaufteilung"
     ],
-    "delay": [
-      "Bir müşterinin ağ bağlantısı sonraki aya kalırsa hazır kabinlerin bir bölümü faturalanamıyor. Bina ve bakım giderleri devam ediyor. Sözleşmedeki başlangıç koşulu değişirse bu senaryonun sonucu da değişir.",
-      "A customer’s network delay leaves some ready racks unbilled. Building and maintenance expenses continue. A different contractual start condition would change this result.",
-      "Ein verspäteter Netzanschluss lässt fertige Racks unberechnet. Gebäude- und Wartungskosten laufen weiter. Eine andere vertragliche Startbedingung würde das Ergebnis verändern."
+    "next": [
+      "yeni salon yerleşimi",
+      "the new hall layout",
+      "die neue Raumaufteilung"
+    ],
+    "withNext": [
+      "yeni salon yerleşimiyle",
+      "with the new hall layout",
+      "mit der neuen Raumaufteilung"
+    ],
+    "one": [
+      "dolu bir kabin",
+      "one occupied rack",
+      "ein belegtes Rack"
+    ],
+    "many": [
+      "dolu kabin",
+      "occupied racks",
+      "belegte Racks"
+    ],
+    "period": [
+      "bir ayın gideri",
+      "one month",
+      "ein Monat"
+    ],
+    "yields": [
+      "{n} kabin bütün ay kullanılıyor.",
+      "{n} racks are in use all month.",
+      "{n} Racks sind den ganzen Monat belegt."
+    ],
+    "story": [
+      "Bir veri merkezi iki salon yerleşimini karşılaştırıyor. Kabin, müşterinin bilgisayarlarını koyduğu dolaptır. Gidere bina, soğutma ve bakım giriyor. Müşteri kendi elektriğini ayrıca ödüyor.",
+      "A data centre compares two hall layouts. A rack is the cabinet that holds a customer’s computers. Costs cover the building, cooling and maintenance. Customers pay for their own power separately.",
+      "Ein Rechenzentrum vergleicht zwei Raumaufteilungen. Ein Rack ist der Schrank für die Computer der Kunden. Die Kosten umfassen Gebäude, Kühlung und Wartung. Ihren Strom zahlen die Kunden separat."
+    ],
+    "counted": [
+      "Bütün ay kullanılan ve faturası kesilen kabinler sayılıyor.",
+      "Racks count when they are used and billed for the full month.",
+      "Es zählen Racks, die den ganzen Monat belegt und abgerechnet sind."
+    ],
+    "drop": [
+      "Bir müşterinin ağ bağlantısı gecikebilir. O zaman hazır kabinlerin bir bölümü için fatura kesilemez. Bina ve bakım gideri yine ödenir. Sözleşmedeki başlangıç koşulu farklıysa sonuç da değişir.",
+      "A customer’s network connection may be late. Some ready racks then cannot be billed. The building and maintenance still have to be paid for. Different start terms in the contract would change the result.",
+      "Der Netzanschluss eines Kunden kann sich verspäten. Dann lassen sich einige fertige Racks nicht abrechnen. Gebäude und Wartung kosten trotzdem Geld. Eine andere Startbedingung im Vertrag würde das Ergebnis ändern."
     ]
   },
   "focus_cloud": {
@@ -101,25 +224,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 900,
     "planned": 10000,
     "limited": 6000,
-    "unit": [
-      "Tamamlanan sipariş",
-      "Completed order",
-      "Abgeschlossene Bestellung"
-    ],
     "idea": [
-      "Değişken talepte kaynakları zamanında açıp kapatabilmek maliyeti etkiler. Kampanya için ayrılan kapasite ertesi gün de açık kalırsa sipariş sayısı düşerken fatura yüksek kalabilir. Bu nedenle kullanım kayıtlarını satış takvimiyle eşleştirebilen bir hizmet, satın alma ekibinin hangi saatlere bütçe ayıracağını görmesine yardımcı olabilir.",
-      "When demand varies, timing capacity changes matters. Leaving promotional capacity running after a sale can keep bills high as orders fall. A service that connects usage logs to the sales calendar could help purchasing teams decide which hours to reserve.",
-      "Bei wechselnder Nachfrage zählt der Zeitpunkt der Bereitstellung. Bleibt Aktionskapazität danach bestehen, sinken Bestellungen bei hohen Kosten. Ein Abgleich von Nutzung und Verkaufskalender könnte dem Einkauf bei der Auswahl von Reservierungszeiten helfen."
+      "Bulut, bilgisayar gücünü internetten kiralamaktır. İş azalıp çoğalıyorsa bu gücü doğru saatte açıp kapatmak gerekir. Kampanya için açılan güç ertesi gün açık kalabilir. O zaman sipariş azalır ama fatura yüksek kalır. Kullanım kayıtlarını satış takvimiyle karşılaştırın. Böylece hangi saatlere para ayıracağınızı görürsünüz.",
+      "Cloud means renting computing power over the internet. If demand goes up and down, this power must be switched on and off at the right time. Power added for a promotion may stay on the next day. Orders then fall but the bill stays high. Compare usage records with the sales calendar. You can then see which hours to pay for.",
+      "Cloud bedeutet, Rechenleistung über das Internet zu mieten. Schwankt der Bedarf, muss man sie zur richtigen Zeit ein- und ausschalten. Leistung für eine Aktion bleibt vielleicht am nächsten Tag an. Dann sinken die Bestellungen, aber die Rechnung bleibt hoch. Vergleichen Sie Nutzungsdaten mit dem Verkaufskalender. So sehen Sie, für welche Stunden sich Ausgaben lohnen."
     ],
-    "setting": [
-      "Mağaza iki farklı kapasite paketi için günlük bütçe ayırıyor. Her iki pakette de işlem, veri aktarımı ve günlük kayıt saklama giderleri sabit bir sınıra kadar dahil. Aynı müşterinin yeniden denemeleri tek sipariş sayılıyor.",
-      "A shop budgets for two daily capacity packages. Both include processing, transfers and log storage up to fixed limits. Repeated attempts for the same order count once.",
-      "Ein Geschäft kalkuliert zwei Tagespakete. Beide enthalten Verarbeitung, Übertragung und Protokollspeicher innerhalb fester Grenzen. Wiederholte Versuche derselben Bestellung zählen einmal."
+    "now": [
+      "küçük paket",
+      "the smaller package",
+      "das kleinere Paket"
     ],
-    "delay": [
-      "Kampanya geç başlarsa ayrılan saatlerin bir bölümü boş kalıyor. Kullanılmayan saatler sonraki güne aktarılamıyor. Kısa süreli kapasite kiralamak hangi sipariş düzeyinde daha uygun olur?",
-      "A late launch leaves prepaid hours unused. They cannot roll over to tomorrow. At what volume would short-term capacity be cheaper?",
-      "Ein später Start lässt bezahlte Stunden ungenutzt. Sie verfallen am Tagesende. Ab welcher Bestellmenge wäre eine kurzfristige Buchung günstiger?"
+    "next": [
+      "büyük paket",
+      "the larger package",
+      "das größere Paket"
+    ],
+    "withNext": [
+      "büyük paketle",
+      "with the larger package",
+      "mit dem größeren Paket"
+    ],
+    "one": [
+      "bir siparişin işlenmesi",
+      "processing one order",
+      "die Verarbeitung einer Bestellung"
+    ],
+    "many": [
+      "sipariş",
+      "orders",
+      "Bestellungen"
+    ],
+    "period": [
+      "bir günün gideri",
+      "one day",
+      "ein Tag"
+    ],
+    "yields": [
+      "{n} sipariş tamamlanıyor.",
+      "{n} orders are completed.",
+      "{n} Bestellungen werden abgeschlossen."
+    ],
+    "story": [
+      "Bir internet mağazası iki hizmet paketini karşılaştırıyor. Paket, mağazanın bir gün kullanacağı bilgisayar gücüdür. Fiyata veri aktarımı ve günlük kayıtların saklanması da giriyor.",
+      "An online shop compares two service packages. A package is the computing power the shop can use in one day. The price includes data transfer and log storage.",
+      "Ein Onlineshop vergleicht zwei Dienstpakete. Ein Paket ist die Rechenleistung für einen Tag. Datenübertragung und Protokollspeicher sind im Preis enthalten."
+    ],
+    "counted": [
+      "Yalnız tamamlanan siparişler sayılıyor. Müşteri aynı siparişi yeniden denerse sipariş bir kez sayılıyor.",
+      "Only completed orders count. Repeated attempts at the same order count once.",
+      "Es zählen nur abgeschlossene Bestellungen. Wiederholte Versuche derselben Bestellung zählen einmal."
+    ],
+    "drop": [
+      "Mağazanın kampanyası geç başlayabilir. O zaman parası ödenen saatlerin bir bölümü boş geçer. Boş saatler ertesi güne aktarılmaz. Böyle günler için kısa süreli kiralamanın fiyatını da sorun.",
+      "The shop’s promotion may start late. Some of the paid hours then go unused. Unused hours do not carry over to the next day. Ask about short-term rental for days like this.",
+      "Die Aktion des Shops kann später starten. Dann bleiben einige bezahlte Stunden ungenutzt. Sie lassen sich nicht auf den nächsten Tag übertragen. Fragen Sie für solche Tage auch nach kurzfristiger Miete."
     ]
   },
   "focus_power": {
@@ -128,25 +286,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 7500,
     "planned": 75000,
     "limited": 50000,
-    "unit": [
-      "Teslim edilen kilovatsaat",
-      "Kilowatt-hour delivered",
-      "Gelieferte Kilowattstunde"
-    ],
     "idea": [
-      "Bir sanayi müşterisi için yeni üretimin değeri, vardiya sırasında karşılayabildiği ihtiyaca bağlıdır. Tüketim saatleri ile üretim saatleri örtüşmüyorsa depolama ya da iş planının değişmesi gündeme gelir. İki seçenek için de maliyeti, aynı noktaya ulaşan ve işletmenin gerçekten kullandığı elektrik üzerinden karşılaştırmak gerekir.",
-      "For an industrial buyer, generation matters when it meets a shift’s demand. A timing mismatch raises the choice between storage and rescheduling production. Compare both options at one delivery point using electricity the facility actually consumes.",
-      "Für industrielle Abnehmer zählt die Deckung des Schichtbedarfs. Bei zeitlichen Lücken kommen Speicherung oder geänderte Arbeitszeiten infrage. Vergleichen Sie beide anhand des tatsächlich verbrauchten Stroms am selben Übergabepunkt."
+      "Yeni elektrik, fabrika çalışırken gelirse işe yarar. Elektrik başka saatte üretiliyorsa iki yol var. Fabrika elektriği depolayabilir ya da çalışma saatini değiştirebilir. İki yolun giderini karşılaştırın. Hesaba yalnız fabrikaya ulaşan ve kullanılan elektriği katın.",
+      "New power helps if it arrives while the factory is working. If it is produced at other hours, there are two ways forward. The factory can store the power or change its working hours. Compare the cost of both. Count only power that reaches the factory and is used.",
+      "Neuer Strom hilft, wenn er während der Arbeitszeit der Fabrik kommt. Entsteht er zu anderen Zeiten, gibt es zwei Wege. Die Fabrik kann Strom speichern oder ihre Arbeitszeit ändern. Vergleichen Sie die Kosten beider Wege. Zählen Sie nur Strom, der ankommt und genutzt wird."
     ],
-    "setting": [
-      "Bir tesis aylık iki sabit kapasite teklifini inceliyor. Tutarlar bağlantı, bakım ve üretim hizmetini kapsıyor. Ölçüm noktası fabrika girişindeki sayaç. Fazla üretimin satışından gelir varsayılmıyor.",
-      "A plant compares two fixed monthly capacity offers. Fees cover connection, maintenance and generation services. Measurement takes place at the factory meter. The example assumes no income from selling surplus power.",
-      "Ein Betrieb vergleicht zwei monatliche Festangebote für Anschluss, Wartung und Erzeugung. Gemessen wird am Werkseingang. Für überschüssigen Strom wird kein Verkaufserlös angenommen."
+    "now": [
+      "küçük elektrik teklifi",
+      "the smaller power offer",
+      "das kleinere Stromangebot"
     ],
-    "delay": [
-      "Yeni vardiya geç başlarsa ek kapasitenin bir bölümü kullanılmıyor. Aylık sözleşme bedeli değişmiyor. Fazlayı başka bir tüketiciye yönlendirme olanağı varsa bunun koşulları ayrı incelenmeli.",
-      "If a new shift starts late, some capacity goes unused. The monthly fee remains fixed. Assess any option to redirect the surplus separately.",
-      "Ein späterer Schichtbeginn lässt Kapazität ungenutzt. Der Monatspreis bleibt gleich. Prüfen Sie die Bedingungen einer anderweitigen Nutzung gesondert."
+    "next": [
+      "büyük elektrik teklifi",
+      "the larger power offer",
+      "das größere Stromangebot"
+    ],
+    "withNext": [
+      "büyük elektrik teklifiyle",
+      "with the larger power offer",
+      "mit dem größeren Stromangebot"
+    ],
+    "one": [
+      "bir kilovatsaat",
+      "one kilowatt-hour",
+      "eine Kilowattstunde"
+    ],
+    "many": [
+      "kilovatsaat",
+      "kilowatt-hours",
+      "Kilowattstunden"
+    ],
+    "period": [
+      "bir ayın gideri",
+      "one month",
+      "ein Monat"
+    ],
+    "yields": [
+      "Fabrika {n} kilovatsaat elektrik kullanıyor.",
+      "The factory uses {n} kilowatt-hours.",
+      "Die Fabrik verbraucht {n} Kilowattstunden."
+    ],
+    "story": [
+      "Bir fabrika aylık iki elektrik teklifini karşılaştırıyor. Kilovatsaat, elektrik faturasındaki ölçü birimidir. Fiyata bağlantı, bakım ve elektrik üretimi giriyor.",
+      "A factory compares two monthly power offers. A kilowatt-hour is the unit shown on an electricity bill. The price covers connection, maintenance and generation.",
+      "Eine Fabrik vergleicht zwei monatliche Stromangebote. Die Kilowattstunde ist die Einheit auf der Stromrechnung. Der Preis umfasst Anschluss, Wartung und Erzeugung."
+    ],
+    "counted": [
+      "Fabrikanın girişindeki sayaçtan geçen elektrik sayılıyor. Fazla elektriğin satılmadığını varsayıyoruz.",
+      "Electricity passing through the meter at the factory entrance counts. We assume no surplus power is sold.",
+      "Es zählt der Strom, der durch den Zähler am Werkseingang fließt. Wir nehmen an, dass kein überschüssiger Strom verkauft wird."
+    ],
+    "drop": [
+      "Fabrikanın yeni vardiyası geç başlayabilir. O zaman elektriğin bir bölümü kullanılmaz. Aylık fiyat yine aynı kalır. Fazla elektriği başka birine verme koşullarını ayrıca sorun.",
+      "The factory’s new shift may start late. Some of the power then goes unused. The monthly price stays the same. Ask separately about passing surplus power to someone else.",
+      "Die neue Schicht der Fabrik kann später starten. Dann bleibt ein Teil des Stroms ungenutzt. Der Monatspreis bleibt gleich. Fragen Sie gesondert, ob andere den übrigen Strom nutzen können."
     ]
   },
   "focus_security": {
@@ -155,25 +348,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 6000,
     "planned": 200,
     "limited": 125,
-    "unit": [
-      "İncelemesi doğrulanan olay",
-      "Verified case review",
-      "Bestätigte Fallprüfung"
-    ],
     "idea": [
-      "Bir kurum, güvenlik hizmeti alırken uzmanların hangi işi daha kısa sürede tamamlayabildiğini görmek ister. Birbiriyle ilişkili bildirimlerin aynı kayıtta toplanması tekrar okumayı azaltabilir. Bunun karşılığında inceleyen kişi, farklı bildirimlerin neden birleştirildiğini görebilmeli ve gerekirse ayrı değerlendirme isteyebilmelidir.",
-      "A security buyer needs to understand which tasks specialists can finish sooner. Combining related notices could reduce repeated reading. Reviewers need to see why notices were grouped and request a separate assessment where needed.",
-      "Beim Einkauf von Sicherheitsdiensten zählt, welche Aufgaben Fachkräfte schneller abschließen. Gebündelte Meldungen können doppelte Arbeit reduzieren. Prüfende brauchen nachvollziehbare Gründe und die Möglichkeit, getrennte Bewertungen anzufordern."
+      "Güvenlik sistemi, şüpheli bir durum görünce uyarı gönderir. Aynı olay için birçok uyarı gelebilir. Bunlar tek kayıtta toplanırsa uzman aynı şeyi yeniden okumaz. Uzman, uyarıların neden birleştirildiğini görebilmeli. Gerekirse uyarıları ayrı ayrı incelemeyi isteyebilmeli.",
+      "A security system sends an alert when it sees something suspicious. One event may cause many alerts. If they are kept in one record, specialists do not read the same thing again. Specialists should see why alerts were grouped. They should also be able to ask for a separate review.",
+      "Ein Sicherheitssystem meldet sich, wenn es etwas Verdächtiges sieht. Ein Vorfall kann viele Warnungen auslösen. Stehen sie in einem Eintrag, lesen Fachkräfte nicht alles doppelt. Fachkräfte sollten sehen, warum Warnungen gebündelt wurden. Bei Bedarf sollten sie eine getrennte Prüfung verlangen können."
     ],
-    "setting": [
-      "İki ekip aynı kapsamda ve benzer zorluktaki kayıtları bir ay boyunca inceliyor. Giderler lisans ve ekip süresini kapsıyor. İkinci bir görevlinin kontrol etmediği kapanışlar sayıya girmiyor.",
-      "Two teams review comparable cases for one month with the same scope. Costs include licences and staff time. Closures without a second check do not count.",
-      "Zwei Teams prüfen einen Monat lang vergleichbare Fälle im selben Umfang. Die Kosten umfassen Lizenzen und Arbeitszeit. Abschlüsse ohne zweite Prüfung zählen nicht."
+    "now": [
+      "bugünkü inceleme düzeni",
+      "the current review process",
+      "das bisherige Prüfverfahren"
     ],
-    "delay": [
-      "Bazı bildirimler yanlış gruplandığı için uzmanlar kayıtları elle ayırıyor. Aynı aylık kaynakla daha az inceleme tamamlanıyor. Önce hangi tür kayıtların fazladan zaman gerektirdiğini araştırın.",
-      "Reviewers manually separate incorrectly grouped reports. The same monthly resources cover fewer cases. Identify the types that require additional work first.",
-      "Fachkräfte trennen falsch zugeordnete Meldungen von Hand. Das Monatsbudget reicht für weniger Fälle. Prüfen Sie zuerst, welche Vorgänge mehr Zeit benötigen."
+    "next": [
+      "yeni inceleme düzeni",
+      "the new review process",
+      "das neue Prüfverfahren"
+    ],
+    "withNext": [
+      "yeni inceleme düzeniyle",
+      "with the new review process",
+      "mit dem neuen Prüfverfahren"
+    ],
+    "one": [
+      "bir olay incelemesi",
+      "one case review",
+      "eine Fallprüfung"
+    ],
+    "many": [
+      "olay incelemesi",
+      "case reviews",
+      "Fallprüfungen"
+    ],
+    "period": [
+      "bir ayın gideri",
+      "one month",
+      "ein Monat"
+    ],
+    "yields": [
+      "{n} olayın incelemesi bitiyor.",
+      "{n} case reviews are finished.",
+      "{n} Fallprüfungen werden abgeschlossen."
+    ],
+    "story": [
+      "İki ekip bir ay boyunca benzer güvenlik olaylarını inceliyor. Yeni düzen, birbirine benzeyen bildirimleri bir araya getiriyor. Gidere yazılım ücreti ve çalışanların zamanı giriyor.",
+      "Two teams review similar security cases for one month. The new process groups related alerts together. Costs cover software licences and staff time.",
+      "Zwei Teams prüfen einen Monat lang ähnliche Sicherheitsfälle. Das neue Verfahren fasst zusammengehörige Meldungen zusammen. Die Kosten umfassen Softwarelizenzen und Arbeitszeit."
+    ],
+    "counted": [
+      "İkinci bir görevlinin de kontrol ettiği incelemeler sayılıyor.",
+      "A review counts once a second person has checked it.",
+      "Eine Prüfung zählt, wenn eine zweite Person sie kontrolliert hat."
+    ],
+    "drop": [
+      "Yeni düzen bazı bildirimleri yanlış gruba koyabilir. O zaman uzmanlar bu bildirimleri elle ayırır. Aynı ayda daha az inceleme biter. Önce en çok zaman alan olay türünü bulun.",
+      "The new process may put some alerts in the wrong group. Specialists then separate them by hand. Fewer reviews are finished in the same month. First find out which type of case takes the most time.",
+      "Das neue Verfahren kann Meldungen falsch zuordnen. Dann trennen Fachkräfte sie von Hand. Im selben Monat werden weniger Prüfungen fertig. Klären Sie zuerst, welche Fälle am meisten Zeit brauchen."
     ]
   },
   "focus_robotics": {
@@ -182,25 +410,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 4800,
     "planned": 3200,
     "limited": 2000,
-    "unit": [
-      "Sevke hazır paket",
-      "Parcel ready for dispatch",
-      "Versandfertiges Paket"
-    ],
     "idea": [
-      "Bir robot hücresinin başka bir hatta kurulabilmesi, satış sonrasında ne kadar özel mühendislik gerektirdiğine bağlıdır. Aynı tutucu ve görüntüleme düzeni farklı ürün boyutlarına uyum sağlıyorsa ikinci kurulum daha az hazırlık gerektirebilir. Bu iddiayı sınamak için yeni bir ürün geldiğinde ayarlamayı kimin yaptığını ve hattın ne kadar beklediğini inceleyin.",
-      "The effort to replicate a robotic cell depends on custom engineering after sale. A gripper and camera arrangement covering several sizes could shorten preparation. To test that proposition, observe who adapts the system to a new product and how long the line waits.",
-      "Die Übertragung einer Roboterzelle hängt vom Aufwand nach dem Verkauf ab. Greifer und Kameras für mehrere Größen könnten die Einrichtung verkürzen. Prüfen Sie bei einem neuen Produkt, wer die Anpassung übernimmt und wie lange die Linie wartet."
+      "Robotu ikinci bir hatta kurmak kolay olabilir ya da çok iş çıkarabilir. Aynı robot farklı boydaki ürünleri tutabiliyorsa hazırlık kısalır. Bunu yeni bir ürünle deneyin. Ayarı kim yaptı? Hat ne kadar bekledi? Bu iki soru size gerçek durumu gösterir.",
+      "Setting up a robot on a second line may be easy or may take a lot of work. If the same robot can hold products of different sizes, preparation is shorter. Try this with a new product. Who made the adjustments? How long did the line wait? These two questions show you the real picture.",
+      "Einen Roboter an einer zweiten Linie aufzubauen kann leicht oder aufwendig sein. Kann derselbe Roboter verschieden große Produkte greifen, wird die Vorbereitung kürzer. Testen Sie das mit einem neuen Produkt. Wer hat die Einstellungen gemacht? Wie lange hat die Linie gewartet? Diese beiden Fragen zeigen, wie es wirklich ist."
     ],
-    "setting": [
-      "Bir paketleme işletmesi aynı uzunluktaki iki vardiyayı karşılaştırıyor. Bütçe makine kirasını, ekibi ve bakım payını içeriyor. Paketler etiket ve ağırlık denetiminden sonra sayılıyor. Ambalaj malzemesi iki seçenekte aynı birim fiyattan alınıyor ve hesaba katılmıyor.",
-      "A packing business compares equal shifts. Budgets include rental, staffing and maintenance. Parcels count after label and weight checks. Packaging materials cost the same per unit and are excluded.",
-      "Ein Verpackungsbetrieb vergleicht gleich lange Schichten. Miete, Personal und Wartung sind enthalten. Pakete zählen nach Etiketten- und Gewichtskontrolle. Preisgleiches Verpackungsmaterial bleibt außen vor."
+    "now": [
+      "bugünkü vardiya",
+      "the current shift",
+      "die bisherige Schicht"
     ],
-    "delay": [
-      "Kısa siparişler arttığında ürün değişimi için daha sık duruş gerekiyor. Robot hareket hâlindeyken aynı hızda çalışıyor. Vardiya toplamında ise daha az paket çıkıyor.",
-      "Small orders require more changeovers. The robot still moves at the same speed, yet fewer parcels leave the shift.",
-      "Kleine Aufträge erfordern mehr Umrüstungen. Der Roboter arbeitet gleich schnell, doch je Schicht werden weniger Pakete fertig."
+    "next": [
+      "robotlu vardiya",
+      "the shift with a robot",
+      "die Schicht mit Roboter"
+    ],
+    "withNext": [
+      "robotlu vardiyayla",
+      "with a robot on the shift",
+      "mit Roboter in der Schicht"
+    ],
+    "one": [
+      "bir paket",
+      "one parcel",
+      "ein Paket"
+    ],
+    "many": [
+      "paket",
+      "parcels",
+      "Pakete"
+    ],
+    "period": [
+      "bir vardiyanın gideri",
+      "one shift",
+      "eine Schicht"
+    ],
+    "yields": [
+      "{n} paket yola çıkmaya hazır oluyor.",
+      "{n} parcels are ready to leave.",
+      "{n} Pakete sind versandfertig."
+    ],
+    "story": [
+      "Bir paketleme işletmesi aynı uzunlukta iki vardiyayı karşılaştırıyor. İkinci vardiyada robot da çalışıyor. Gidere makine kirası, çalışanlar ve bakım giriyor. Ambalajın birim fiyatı iki vardiyada da aynı. Bu yüzden ambalaj hesaba girmiyor.",
+      "A packing business compares two shifts of equal length. The second shift also uses a robot. Costs cover machine rental, staff and maintenance. Packaging costs the same per parcel either way, so it is left out.",
+      "Ein Verpackungsbetrieb vergleicht zwei gleich lange Schichten. In der zweiten arbeitet auch ein Roboter. Die Kosten umfassen Maschinenmiete, Personal und Wartung. Verpackungsmaterial kostet je Paket gleich viel und bleibt deshalb außen vor."
+    ],
+    "counted": [
+      "Etiketi ve ağırlığı kontrol edilen paketler sayılıyor.",
+      "Parcels count after their label and weight have been checked.",
+      "Pakete zählen, wenn Etikett und Gewicht geprüft sind."
+    ],
+    "drop": [
+      "Küçük siparişler artabilir. O zaman çalışanlar ürün değiştirmek için hattı daha sık durdurur. Robotun hızı aynı kalır. Yine de vardiyadan daha az paket çıkar.",
+      "There may be more small orders. Staff then stop the line more often to change products. The robot works at the same speed. Even so, fewer parcels leave the shift.",
+      "Es können mehr kleine Aufträge eingehen. Dann hält das Team die Linie öfter für Produktwechsel an. Der Roboter arbeitet gleich schnell. Trotzdem werden je Schicht weniger Pakete fertig."
     ]
   },
   "focus_software": {
@@ -209,25 +472,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 4200,
     "planned": 700,
     "limited": 420,
-    "unit": [
-      "Düzeltmesiz kapanan talep",
-      "Request closed without correction",
-      "Abschluss ohne Korrektur"
-    ],
     "idea": [
-      "Bir yazılımın ikinci birime yayılması, ilk kurulumda tanımlanan kuralların ne kadarının paylaşılabildiğini gösterir. Her yeni müşteri için ayrı bir sürüm gerekiyorsa güncellemelerin maliyeti artabilir. Ortak bir üründe onay sınırını yönetici değiştirebiliyorsa küçük ayarlar için geliştirici bekleme süresi azalabilir.",
-      "A second deployment reveals how many rules can be shared. Maintaining separate versions for every customer could make updates costly. Letting managers adjust approval limits in one shared product could reduce waits for minor changes.",
-      "Eine zweite Einführung zeigt, welche Regeln übertragbar sind. Eigene Versionen je Kunde könnten Aktualisierungen verteuern. Kann die Leitung Freigabegrenzen selbst anpassen, sinkt möglicherweise die Wartezeit auf kleinere Änderungen."
+      "Bir program ilk birimde işe yarayabilir. İkinci birim aynı kuralları kullanabiliyor mu? Her müşteriye ayrı sürüm gerekiyorsa güncelleme pahalı olabilir. Ortak bir programda yönetici küçük ayarları kendisi değiştirebilir. Örneğin onay sınırını değiştirir. O zaman çalışanlar yazılımcıyı daha az bekler.",
+      "A program may work well in the first department. Can a second one use the same rules? If every customer needs a separate version, updates can be expensive. In a shared program, managers can change small settings themselves. For example, they can change an approval limit. Staff then wait less for developers.",
+      "Ein Programm kann in der ersten Abteilung gut funktionieren. Kann eine zweite dieselben Regeln nutzen? Braucht jeder Kunde eine eigene Version, können Aktualisierungen teuer werden. In einem gemeinsamen Programm ändert die Leitung kleine Einstellungen selbst. Zum Beispiel ändert sie eine Freigabegrenze. Dann wartet das Team seltener auf Entwickler."
     ],
-    "setting": [
-      "Satın alma ekibi mevcut uygulamayla yeni aboneliği karşılaştırıyor. Aylık tutarlara destek ve yönetim emeği dahil. Yanlış birime gidip geri dönen talepler ilk seferde tamamlanmış sayılmıyor.",
-      "A purchasing team compares its existing tool with a new subscription. Monthly costs include support and administration. Requests returned by the wrong department count as rework.",
-      "Der Einkauf vergleicht die bisherige Anwendung mit einem neuen Abo. Monatssummen enthalten Betreuung und Verwaltung. Rückläufer aus der falschen Abteilung gelten als Nacharbeit."
+    "now": [
+      "bugünkü uygulama",
+      "the current application",
+      "die bisherige Anwendung"
     ],
-    "delay": [
-      "Yeni şubenin onay kuralları aktarılmadığı için çalışanlar talepleri tekrar giriyor. İlk ayın sayısını kalıcı sonuç saymadan önce kurallar düzeltildikten sonraki ayı inceleyin.",
-      "Missing branch rules force staff to re-enter requests. Check the month after correction before treating first-month performance as typical.",
-      "Fehlende Filialregeln erzwingen neue Eingaben. Prüfen Sie den Monat nach der Korrektur, bevor Sie den ersten Monat als typisch einstufen."
+    "next": [
+      "yeni abonelik",
+      "the new subscription",
+      "das neue Abo"
+    ],
+    "withNext": [
+      "yeni abonelikle",
+      "with the new subscription",
+      "mit dem neuen Abo"
+    ],
+    "one": [
+      "bir talep",
+      "one request",
+      "ein Antrag"
+    ],
+    "many": [
+      "talep",
+      "requests",
+      "Anträge"
+    ],
+    "period": [
+      "bir ayın gideri",
+      "one month",
+      "ein Monat"
+    ],
+    "yields": [
+      "{n} talep ilk seferde tamamlanıyor.",
+      "{n} requests are completed first time.",
+      "{n} Anträge werden beim ersten Mal erledigt."
+    ],
+    "story": [
+      "Bir satın alma ekibi bugünkü uygulamasını yeni bir abonelikle karşılaştırıyor. Çalışanlar satın alma taleplerini bu uygulamaya yazıyor. Gidere destek ve yönetim işi de giriyor.",
+      "A purchasing team compares its current application with a new subscription. Staff enter their purchase requests in it. Costs include support and administration.",
+      "Ein Einkaufsteam vergleicht seine bisherige Anwendung mit einem neuen Abo. Beschäftigte geben dort ihre Kaufanträge ein. Betreuung und Verwaltung sind in den Kosten enthalten."
+    ],
+    "counted": [
+      "Düzeltme gerekmeden kapanan talepler sayılıyor. Yanlış birime gidip dönen talep sayılmıyor.",
+      "Requests count when they close without correction. A request returned by the wrong department does not count.",
+      "Es zählen Anträge, die ohne Korrektur abgeschlossen werden. Rückläufer aus der falschen Abteilung zählen nicht."
+    ],
+    "drop": [
+      "Yeni şubenin onay kuralları uygulamaya girilmemiş olabilir. O zaman çalışanlar aynı talebi yeniden yazar. Kurallar düzelince sayı değişebilir. Bu yüzden yalnız ilk aya bakmayın.",
+      "The new branch’s approval rules may be missing. Staff then enter the same request again. The number may change once the rules are fixed. So do not judge by the first month alone.",
+      "Die Freigaberegeln der neuen Filiale können fehlen. Dann geben Beschäftigte denselben Antrag noch einmal ein. Nach der Korrektur kann sich die Zahl ändern. Urteilen Sie deshalb nicht nur nach dem ersten Monat."
     ]
   },
   "focus_finance": {
@@ -236,25 +534,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 2000,
     "planned": 10000,
     "limited": 5000,
-    "unit": [
-      "Eşleşen satıcı ödemesi",
-      "Reconciled seller payout",
-      "Zugeordnete Händlerauszahlung"
-    ],
     "idea": [
-      "Bir ödeme altyapısının değeri, hatalı kayda rastlandığında düzeltmenin kaç kurum arasında dolaştığında görülebilir. Pazaryeri, banka ve satıcı aynı işlem numarasına ulaşabiliyorsa açıklama istemek için gereken süre kısalabilir. Özellikle kısmi iadelerde ilk siparişin hangi kısmının açık kaldığını görebilmek önemlidir.",
-      "The value of payments infrastructure becomes clearer when an error crosses organisational boundaries. A shared reference across marketplace, bank and seller could shorten investigations. For partial refunds, identifying the outstanding part of the order is particularly useful.",
-      "Bei Fehlern zeigt sich, wie viele Stellen eine Korrektur durchläuft. Eine gemeinsame Referenz für Marktplatz, Bank und Händler könnte Rückfragen verkürzen. Bei Teilerstattungen zählt die Zuordnung zum offenen Bestellanteil."
+      "Ödemede hata çıkınca düzeltmek için kaç kurumu aramak gerekiyor? Pazaryeri, birçok satıcının ürününü satan sitedir. Pazaryeri, banka ve satıcı aynı işlem numarasını görebilir. O zaman hatanın nedeni daha çabuk bulunabilir. Müşteri siparişin yalnız bir bölümünü iade edebilir. Kalan bölümü görebilmek de önemlidir.",
+      "When a payment goes wrong, how many organisations must you call? A marketplace is a site that sells products from many sellers. The marketplace, the bank and the seller may all see the same transaction number. The cause of an error can then be found sooner. A customer may return only part of an order. It is also important to see what remains.",
+      "Wie viele Stellen müssen Sie bei einem Zahlungsfehler anrufen? Ein Marktplatz ist eine Website mit Artikeln vieler Händler. Marktplatz, Bank und Händler können dieselbe Vorgangsnummer sehen. Dann lässt sich die Ursache schneller finden. Manche Kunden geben nur einen Teil der Bestellung zurück. Auch der offene Rest sollte sichtbar sein."
     ],
-    "setting": [
-      "İki aylık hizmet paketini aynı satıcı grubu için karşılaştırın. Bedel, sabit altyapı ve kontrol ekibi giderini kapsıyor. Bankanın tutara bağlı işlem ücreti bu örneğin dışında. Her ödeme yalnız bir kez sayılıyor.",
-      "Compare two monthly packages for the same seller group. The fee includes infrastructure and review staff. Variable bank fees are excluded. Each payout counts once.",
-      "Vergleichen Sie zwei Monatspakete für dieselbe Händlergruppe. Infrastruktur und Prüfteam sind enthalten. Variable Bankgebühren bleiben außen vor. Jede Auszahlung zählt einmal."
+    "now": [
+      "bugünkü ödeme paketi",
+      "the current payment package",
+      "das bisherige Zahlungspaket"
     ],
-    "delay": [
-      "İade kayıtlarında sipariş numarası eksikse bazı ödemeler ay sonuna kadar eşleşmiyor. Ertesi ay kapanan farkları yeni ödemelerden ayırarak gecikmenin etkisini ölçün.",
-      "Missing order references leave some payouts unmatched at month end. Separate later corrections from new payouts to measure the delay.",
-      "Fehlende Bestellnummern lassen Zahlungen zum Monatsende offen. Trennen Sie spätere Korrekturen von neuen Auszahlungen, um die Verzögerung zu messen."
+    "next": [
+      "yeni ödeme paketi",
+      "the new payment package",
+      "das neue Zahlungspaket"
+    ],
+    "withNext": [
+      "yeni ödeme paketiyle",
+      "with the new payment package",
+      "mit dem neuen Zahlungspaket"
+    ],
+    "one": [
+      "bir ödemenin işlenmesi",
+      "processing one payout",
+      "die Abwicklung einer Auszahlung"
+    ],
+    "many": [
+      "ödeme",
+      "payouts",
+      "Auszahlungen"
+    ],
+    "period": [
+      "bir ayın gideri",
+      "one month",
+      "ein Monat"
+    ],
+    "yields": [
+      "{n} ödeme doğru siparişle eşleşiyor.",
+      "{n} payouts are matched to the right order.",
+      "{n} Auszahlungen sind der richtigen Bestellung zugeordnet."
+    ],
+    "story": [
+      "Bir pazaryeri, satıcılara yaptığı ödemeler için iki paketi karşılaştırıyor. Gidere teknik sistem ve kontrol ekibi giriyor. Bankanın işlem ücreti bu hesapta yok.",
+      "A marketplace compares two packages for paying its sellers. Costs cover the technical system and the team that checks payouts. Bank transaction fees are left out.",
+      "Ein Marktplatz vergleicht zwei Pakete für Auszahlungen an seine Händler. Die Kosten umfassen das technische System und das Prüfteam. Bankgebühren sind nicht enthalten."
+    ],
+    "counted": [
+      "Ay sonuna kadar siparişiyle eşleşen ödemeler sayılıyor. Her ödeme bir kez sayılıyor.",
+      "Payouts count when matched to an order by month end. Each payout counts once.",
+      "Es zählen Auszahlungen, die bis Monatsende einer Bestellung zugeordnet sind. Jede Auszahlung zählt einmal."
+    ],
+    "drop": [
+      "Bazı iade kayıtlarında sipariş numarası eksik olabilir. O zaman bu ödemeler ay sonuna kadar eşleşmez. Bir bölümü ertesi ay eşleşebilir. Geç eşleşen ödemeleri yeni ödemelerden ayrı yazın.",
+      "Some refund records may lack an order number. Those payouts then stay unmatched at month end. Some may be matched the following month. Record late matches separately from new payouts.",
+      "Bei manchen Erstattungen kann die Bestellnummer fehlen. Diese Auszahlungen bleiben dann zum Monatsende offen. Einige lassen sich im Folgemonat zuordnen. Erfassen Sie späte Zuordnungen getrennt von neuen Auszahlungen."
     ]
   },
   "focus_ads": {
@@ -263,25 +596,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 1650,
     "planned": 150,
     "limited": 100,
-    "unit": [
-      "Tahmini ek sipariş",
-      "Estimated incremental order",
-      "Geschätzte Zusatzbestellung"
-    ],
     "idea": [
-      "Bir ölçüm hizmetinin alıcıya katkısı, bütçenin hangi kısmını yeniden dağıtabildiğiyle değerlendirilebilir. Aynı kullanıcı birkaç ilanda görünüyorsa son tıklamaya bakan bir rapor önceki etkileşimleri dışarıda bırakabilir. Karşılaştırma grubunu baştan tanımlayan bir ölçüm, kampanya olmadan gerçekleşebilecek siparişleri hesaba katmayı kolaylaştırır.",
-      "Measurement is useful when it informs budget allocation. A last-click report can miss earlier interactions across several ads. Defining a comparison group upfront helps estimate how many orders might have happened without the campaign.",
-      "Messung hilft bei der Verteilung des Budgets. Ein Bericht zum letzten Klick kann frühere Kontakte übersehen. Eine vorab definierte Vergleichsgruppe erleichtert die Schätzung der Käufe ohne Kampagne."
+      "Reklamı ölçmek, parayı nereye harcayacağınızı gösterirse işe yarar. Müşteri aynı ürünün birkaç reklamını görebilir. Yalnız son tıklamaya bakan rapor, önceki reklamları saymaz. Reklamı görmeyen bir müşteri grubunu baştan belirleyin. Böylece reklam olmadan kaç sipariş geleceğini tahmin edebilirsiniz.",
+      "Measuring advertising helps if it shows where to spend your money. A customer may see several ads for the same product. A report that looks only at the last click ignores the earlier ads. Choose a group of customers who will not see the ads at the start. You can then estimate how many orders would come without them.",
+      "Werbung zu messen hilft, wenn es zeigt, wo Sie Geld ausgeben sollten. Ein Kunde kann mehrere Anzeigen für denselben Artikel sehen. Ein Bericht nur über den letzten Klick übergeht die früheren Anzeigen. Bestimmen Sie vorab eine Kundengruppe, die keine Werbung sieht. So können Sie schätzen, wie viele Bestellungen ohne Werbung kämen."
     ],
-    "setting": [
-      "Bir mağaza eşit süreli iki kampanya düşünüyor. Bütçeler içerik ve reklam alanını kapsıyor. Ek sipariş, eşit büyüklükteki iki grupta iade sonrası kalan sipariş sayılarının farkı olarak tahmin ediliyor.",
-      "A shop considers campaigns of equal duration. Budgets cover creative and placement. Incremental orders are estimated from the difference in retained orders between equally sized groups.",
-      "Ein Geschäft erwägt gleich lange Kampagnen. Gestaltung und Schaltung sind enthalten. Die Differenz nach Retouren zwischen gleich großen Gruppen dient als Schätzung zusätzlicher Käufe."
+    "now": [
+      "bugünkü kampanya",
+      "the current campaign",
+      "die bisherige Kampagne"
     ],
-    "delay": [
-      "Karşılaştırma grubunun da aynı hafta daha fazla alışveriş yaptığını varsayın. Bu durumda kampanyaya bağlanabilecek fark küçülür. Tek bir denemeden kesin satış etkisi çıkarılamaz.",
-      "Assume the comparison group also shops more that week. The estimated difference shrinks. One trial cannot establish a precise sales effect.",
-      "Kauft auch die Vergleichsgruppe mehr, sinkt die geschätzte Differenz. Ein einzelner Test erlaubt keine genaue Aussage zum Verkaufseffekt."
+    "next": [
+      "yeni kampanya",
+      "the new campaign",
+      "die neue Kampagne"
+    ],
+    "withNext": [
+      "yeni kampanyayla",
+      "with the new campaign",
+      "mit der neuen Kampagne"
+    ],
+    "one": [
+      "bir ek siparişin reklamı",
+      "advertising for one extra order",
+      "die Werbung für eine zusätzliche Bestellung"
+    ],
+    "many": [
+      "ek sipariş",
+      "extra orders",
+      "zusätzliche Bestellungen"
+    ],
+    "period": [
+      "bir kampanyanın gideri",
+      "one campaign",
+      "eine Kampagne"
+    ],
+    "yields": [
+      "Kampanyanın {n} ek sipariş getirdiği tahmin ediliyor.",
+      "The campaign brings an estimated {n} extra orders.",
+      "Die Kampagne bringt geschätzt {n} zusätzliche Bestellungen."
+    ],
+    "story": [
+      "Bir mağaza aynı uzunlukta iki reklam kampanyasını karşılaştırıyor. Gidere reklamın hazırlanması ve yayımlanması giriyor.",
+      "A shop compares two advertising campaigns of equal length. Costs cover making and placing the ads.",
+      "Ein Geschäft vergleicht zwei gleich lange Werbekampagnen. Die Kosten umfassen Gestaltung und Schaltung der Anzeigen."
+    ],
+    "counted": [
+      "Ek sipariş, reklam olmasaydı gelmeyecek sipariştir. Mağaza eşit büyüklükte iki müşteri grubunu karşılaştırıyor. Gruplardan biri reklamı görmüyor. İki grubun sipariş farkı ek sipariş sayılıyor. İade edilen siparişler düşülüyor.",
+      "An extra order is one that would not have come without the campaign. The shop compares two customer groups of equal size. One group does not see the ads. The difference in their orders, after returns, gives the estimate.",
+      "Eine zusätzliche Bestellung wäre ohne Werbung nicht eingegangen. Das Geschäft vergleicht zwei gleich große Kundengruppen. Eine Gruppe sieht die Werbung nicht. Die Differenz der Bestellungen nach Retouren ergibt die Schätzung."
+    ],
+    "drop": [
+      "Reklamı görmeyen grup da o hafta daha çok alışveriş yapabilir. O zaman iki grup arasındaki fark azalır. Ek sipariş sayısı da düşer. Tek deneme kesin sonuç vermez.",
+      "The group that sees no ads may also buy more that week. The gap between the two groups then shrinks. The number of extra orders falls too. One trial does not give a certain answer.",
+      "Auch die Gruppe ohne Werbung kann in dieser Woche mehr kaufen. Dann wird der Unterschied zwischen den Gruppen kleiner. Die Zahl zusätzlicher Bestellungen sinkt. Ein einzelner Test liefert kein sicheres Ergebnis."
     ]
   },
   "focus_defence": {
@@ -290,25 +658,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 24000,
     "planned": 100,
     "limited": 75,
-    "unit": [
-      "Eğitimi tamamlayan kişi",
-      "Participant completing training",
-      "Person mit Schulungsabschluss"
-    ],
     "idea": [
-      "Uzun ömürlü ekipmanlarda eğitim materyalinin güncel kalması, destek hizmetinin sürekliliği açısından önem taşıyabilir. Farklı sürümlere ait belgeler aynı kılavuzda karışıyorsa eğitim sağlayıcısı her yeni grupta ek hazırlık yapar. İnceleme, kamuya açık hizmet kapsamıyla sınırlı tutulabilir.",
-      "Current training materials can help sustain support for long-lived equipment. If one manual mixes product versions, the provider may need extra preparation for every cohort. A review can stay within the public description of services.",
-      "Aktuelles Lehrmaterial kann den langfristigen Service unterstützen. Vermischt ein Handbuch mehrere Versionen, kann jeder Kurs neue Vorbereitung erfordern. Die Betrachtung lässt sich auf öffentlich beschriebene Leistungen begrenzen."
+      "Bazı araç ve cihazlar yıllarca kullanılır. Bu yüzden eğitim belgeleri de güncel kalmalı. Ürünün farklı sürümleri aynı kitapta karışabilir. O zaman eğitimi veren şirket her grup için yeniden hazırlık yapar. Bu inceleme yalnız herkese açık bilgilere dayanabilir.",
+      "Some vehicles and devices are used for many years. So training documents have to stay up to date too. Different versions of a product may be mixed in one manual. The training company then has to prepare again for each group. This review can rely on public information alone.",
+      "Manche Fahrzeuge und Geräte sind viele Jahre im Einsatz. Deshalb müssen auch Schulungsunterlagen aktuell bleiben. In einem Handbuch können verschiedene Versionen vermischt sein. Dann muss der Anbieter jeden Kurs neu vorbereiten. Diese Betrachtung kann sich auf öffentliche Angaben beschränken."
     ],
-    "setting": [
-      "Kurgusal bir kamu kurumu iki eğitim teklifinin yıllık giderini inceliyor. Tutarlar eğitmen, sınıf ve belge güncellemesini içeriyor. Katılım kaydı tamamlanan her kişi bir kez sayılıyor.",
-      "A fictional public body reviews annual costs for two training options. Fees include tutors, classrooms and documentation updates. Each participant with a complete attendance record counts once.",
-      "Eine fiktive Behörde prüft die Jahreskosten zweier Schulungsangebote. Lehrkräfte, Räume und aktualisierte Unterlagen sind enthalten. Jede Person mit vollständiger Teilnahme zählt einmal."
+    "now": [
+      "küçük eğitim teklifi",
+      "the smaller training offer",
+      "das kleinere Schulungsangebot"
     ],
-    "delay": [
-      "Eğitim takvimi değiştiğinde bazı koltuklar boş kalıyor. Sabit yıllık bedel aynı kalıyor. Kullanılmayan hakların devri tekliflerde yer alıyorsa sonraki yılın bütçesini ayrıca inceleyin.",
-      "Rescheduling leaves places empty at a fixed annual fee. If unused places carry over, examine next year’s budget separately.",
-      "Terminverschiebungen lassen Plätze zum festen Jahrespreis frei. Bei Übertragbarkeit prüfen Sie das Folgejahr gesondert."
+    "next": [
+      "büyük eğitim teklifi",
+      "the larger training offer",
+      "das größere Schulungsangebot"
+    ],
+    "withNext": [
+      "büyük eğitim teklifiyle",
+      "with the larger training offer",
+      "mit dem größeren Schulungsangebot"
+    ],
+    "one": [
+      "bir kişinin eğitimi",
+      "one person’s training",
+      "die Schulung einer Person"
+    ],
+    "many": [
+      "kişi",
+      "people",
+      "Personen"
+    ],
+    "period": [
+      "bir yılın gideri",
+      "one year",
+      "ein Jahr"
+    ],
+    "yields": [
+      "{n} kişi eğitimi tamamlıyor.",
+      "{n} people complete the training.",
+      "{n} Personen schließen die Schulung ab."
+    ],
+    "story": [
+      "Kurgusal bir kamu kurumu yıllık iki eğitim teklifini karşılaştırıyor. Fiyata eğitmen, sınıf ve ders belgelerinin güncellenmesi giriyor.",
+      "A fictional public body compares two yearly training offers. The price covers tutors, classrooms and updated course documents.",
+      "Eine fiktive Behörde vergleicht zwei jährliche Schulungsangebote. Der Preis umfasst Lehrkräfte, Räume und aktualisierte Unterlagen."
+    ],
+    "counted": [
+      "Katılım kaydı tamamlanan her kişi bir kez sayılıyor.",
+      "Each person with a complete attendance record counts once.",
+      "Jede Person mit vollständigem Teilnahmenachweis zählt einmal."
+    ],
+    "drop": [
+      "Eğitim tarihleri değişebilir. O zaman bazı kişiler gelemez ve yerleri boş kalır. Yıllık fiyat yine aynı kalır. Boş yerlerin sonraki yıla aktarılıp aktarılmadığını sorun.",
+      "Training dates may change. Some people then cannot attend and their places stay empty. The yearly price stays the same. Ask whether empty places carry over to the next year.",
+      "Schulungstermine können sich ändern. Dann können einige Personen nicht kommen und Plätze bleiben leer. Der Jahrespreis bleibt gleich. Fragen Sie, ob freie Plätze ins nächste Jahr übertragbar sind."
     ]
   },
   "focus_biotech": {
@@ -317,25 +720,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 8400,
     "planned": 280,
     "limited": 175,
-    "unit": [
-      "Kaynağı doğrulanan kayıt",
-      "Source-verified record",
-      "Eintrag mit geprüfter Quelle"
-    ],
     "idea": [
-      "Araştırma belgelerini yöneten bir hizmet, daha önce yanıtlanmış bir soruyu yeniden incelemek için gereken zamanı kısaltabilir. Bir düzeltme yayınlandığında hangi raporların etkilendiğini bulmak, belge sayısı arttıkça önem kazanır. Bu hizmeti değerlendirmek için örnek bir kaynağın ilk sürümünden güncel özetine kadar izlenebildiğine bakılabilir.",
-      "A documentation service could shorten repeated reviews of research questions. Finding reports affected by corrections matters as collections grow. One way to assess the service is to trace a public source from its first version to the current summary.",
-      "Ein Dokumentendienst könnte wiederholte Prüfungen verkürzen. Bei wachsenden Beständen wird die Zuordnung von Korrekturen wichtiger. Verfolgen Sie dafür eine öffentliche Quelle von der Erstfassung bis zur aktuellen Zusammenfassung."
+      "Araştırma ekipleri çok sayıda belgeyle çalışır. İyi bir arşiv, aynı sorunun yeniden araştırılmasını kısaltabilir. Bir yayında düzeltme çıkabilir. Belge çoğaldıkça etkilenen raporları bulmak zorlaşır. Arşivi herkese açık tek bir belgeyle deneyin. İlk sürümden güncel özete kadar her adımı bulabiliyor musunuz?",
+      "Research teams work with many documents. A good archive can shorten repeated work on the same question. A publication may be corrected. The more documents there are, the harder it is to find the reports affected. Try the archive with one public document. Can you find every step from the first version to the current summary?",
+      "Forschungsteams arbeiten mit vielen Dokumenten. Ein gutes Archiv kann wiederholte Arbeit an derselben Frage verkürzen. Eine Veröffentlichung kann korrigiert werden. Je mehr Dokumente es gibt, desto schwerer findet man betroffene Berichte. Testen Sie das Archiv mit einem öffentlichen Dokument. Finden Sie jeden Schritt von der ersten Fassung bis zur aktuellen Zusammenfassung?"
     ],
-    "setting": [
-      "Bir arşiv ekibi iki erişim seçeneğinin aylık giderini karşılaştırıyor. Tutarlar erişim, katalog düzenleme ve gözden geçirme emeğini içeriyor. Kaynak belgesi ve sürüm tarihi doğrulanmış kayıtlar sayılıyor. Bilimsel sonuçlar bu hesapta değerlendirilmiyor.",
-      "An archive team compares two monthly access options. Costs include access, cataloguing and review. Records count once source and version dates are verified. The calculation does not assess scientific outcomes.",
-      "Ein Archivteam vergleicht zwei Monatspakete für Zugang, Katalogisierung und Prüfung. Einträge zählen nach Prüfung von Quelle und Versionsdatum. Wissenschaftliche Ergebnisse bleiben außerhalb der Rechnung."
+    "now": [
+      "bugünkü arşiv hizmeti",
+      "the current archive service",
+      "der bisherige Archivdienst"
     ],
-    "delay": [
-      "Eski belgelerin sürüm tarihleri eksikse daha çok kaydın elle incelenmesi gerekiyor. Bu durumda yeni yayınlarla eski koleksiyonları ayrı değerlendirmek arşiv yükünü açıklamaya yardımcı olabilir.",
-      "Missing version dates require more manual checks. Separating older collections from recent publications could help explain the workload.",
-      "Fehlende Versionsdaten erfordern mehr Handarbeit. Eine Trennung älterer Bestände und neuer Veröffentlichungen hilft bei der Einordnung des Aufwands."
+    "next": [
+      "yeni arşiv hizmeti",
+      "the new archive service",
+      "der neue Archivdienst"
+    ],
+    "withNext": [
+      "yeni arşiv hizmetiyle",
+      "with the new archive service",
+      "mit dem neuen Archivdienst"
+    ],
+    "one": [
+      "bir kaydın kontrolü",
+      "checking one record",
+      "die Prüfung eines Eintrags"
+    ],
+    "many": [
+      "kayıt",
+      "records",
+      "Einträge"
+    ],
+    "period": [
+      "bir ayın gideri",
+      "one month",
+      "ein Monat"
+    ],
+    "yields": [
+      "{n} kaydın kaynağı doğrulanıyor.",
+      "{n} records have their source checked.",
+      "{n} Einträge sind mit Quelle geprüft."
+    ],
+    "story": [
+      "Bir arşiv ekibi araştırma belgeleri için iki hizmeti karşılaştırıyor. Gidere belgelere erişim, düzenleme ve kontrol işi giriyor. Hesap, araştırmaların bilimsel sonucunu değerlendirmiyor.",
+      "An archive team compares two services for research documents. Costs cover access, sorting and checking. The calculation does not judge the scientific results.",
+      "Ein Archivteam vergleicht zwei Dienste für Forschungsdokumente. Die Kosten umfassen Zugang, Katalogisierung und Prüfung. Wissenschaftliche Ergebnisse bewertet die Rechnung nicht."
+    ],
+    "counted": [
+      "Kaynak belgesi ve tarihi doğrulanan kayıtlar sayılıyor.",
+      "Records count once their source and version date are verified.",
+      "Einträge zählen, wenn Quelle und Versionsdatum geprüft sind."
+    ],
+    "drop": [
+      "Eski belgelerde tarih eksik olabilir. O zaman ekip daha çok kaydı elle kontrol eder. Aynı ayda daha az kayıt biter. Eski belgeleri yeni yayınlardan ayrı sayın.",
+      "Older documents may lack a date. The team then checks more records by hand. Fewer records are finished in the same month. Count older documents separately from new publications.",
+      "Bei alten Dokumenten kann das Datum fehlen. Dann prüft das Team mehr Einträge von Hand. Im selben Monat werden weniger Einträge fertig. Zählen Sie alte Dokumente getrennt von neuen Veröffentlichungen."
     ]
   },
   "focus_space": {
@@ -344,25 +782,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 3000,
     "planned": 1000,
     "limited": 500,
-    "unit": [
-      "Kullanılabilir kilometrekare",
-      "Usable square kilometre",
-      "Nutzbarer Quadratkilometer"
-    ],
     "idea": [
-      "Bir uydu hizmetinin müşteri için değeri teslim edilen dosya miktarından çok karar tarihine yetişen kapsama bağlı olabilir. Aynı görüntünün birden fazla müşteriye lisanslanabilmesi, tek çekim için gereken kaynağın paylaşılmasını sağlayabilir. Bunun için müşterilerin istediği zaman aralıkları ve kullanım koşulları birbiriyle uyumlu olmalıdır.",
-      "For an imagery buyer, useful coverage by a deadline may matter more than file volume. Licensing one image to multiple users could spread acquisition costs if time windows and usage terms align.",
-      "Für Bildkunden kann rechtzeitige Abdeckung wichtiger sein als Datenmenge. Mehrfache Lizenzierung einer Aufnahme könnte Kosten verteilen, sofern Zeitfenster und Nutzungsrechte zusammenpassen."
+      "Uydu, yeri uzaydan görüntüleyen araçtır. Müşteri için çok sayıda dosya almak yeterli değildir. Gereken alanın görüntüsü karar gününe yetişmeli. Şirket aynı görüntüyü birkaç müşteriye satabilir. O zaman çekimin gideri müşteriler arasında bölünür. Bunun için müşterilerin istediği tarihler ve kullanım koşulları uyuşmalı.",
+      "A satellite takes pictures of the ground from space. For a customer, receiving many files is not enough. The image of the right area has to arrive by the day of the decision. The company can sell the same image to several customers. The cost of taking it is then shared between them. For this, the dates and usage terms they need must match.",
+      "Ein Satellit nimmt die Erde aus dem Weltraum auf. Viele Dateien allein reichen Kunden nicht. Das Bild der richtigen Fläche muss bis zum Tag der Entscheidung da sein. Das Unternehmen kann dasselbe Bild an mehrere Kunden verkaufen. Dann verteilen sich die Kosten der Aufnahme. Dafür müssen gewünschte Zeiten und Nutzungsbedingungen zusammenpassen."
     ],
-    "setting": [
-      "Bir harita ekibi aynı bölgeyi kapsayan iki çekim paketi değerlendiriyor. Fiyatlar işlenmiş görüntüyü ve kullanım iznini içeriyor. Yalnız harita gününe yetişen, ayrıntıları seçilebilen alan sayılıyor. Örtüşen alanlar bir kez hesaba giriyor.",
-      "A map team evaluates two packages for one region. Prices include processing and rights. Only distinct areas clearly visible by the update deadline count. Overlap counts once.",
-      "Ein Kartenteam vergleicht zwei Pakete derselben Region samt Bearbeitung und Rechten. Nur bis zum Stichtag erkennbare Flächen zählen. Überlappungen zählen einmal."
+    "now": [
+      "küçük çekim paketi",
+      "the smaller image package",
+      "das kleinere Bildpaket"
     ],
-    "delay": [
-      "İstenen bölgede bulut örtüsü görüntünün bir kısmını kapatıyor. Yeni çekim harita gününden sonra teslim ediliyor. Sonraki güncelleme için saklanan alan bu dönemin maliyetini düşürmüyor.",
-      "Cloud cover obscures part of the region. A replacement arrives after publication. Coverage held for a later update does not reduce this period’s costs.",
-      "Wolken verdecken einen Teil der Region. Ersatz kommt nach Veröffentlichung. Für später vorgemerkte Flächen senken die aktuellen Kosten nicht."
+    "next": [
+      "büyük çekim paketi",
+      "the larger image package",
+      "das größere Bildpaket"
+    ],
+    "withNext": [
+      "büyük çekim paketiyle",
+      "with the larger image package",
+      "mit dem größeren Bildpaket"
+    ],
+    "one": [
+      "bir kilometrekare",
+      "one square kilometre",
+      "ein Quadratkilometer"
+    ],
+    "many": [
+      "kilometrekare",
+      "square kilometres",
+      "Quadratkilometer"
+    ],
+    "period": [
+      "bir paketin fiyatı",
+      "one package",
+      "ein Paket"
+    ],
+    "yields": [
+      "{n} kilometrekare alan haritada kullanılabiliyor.",
+      "{n} square kilometres can be used for the map.",
+      "{n} Quadratkilometer sind für die Karte nutzbar."
+    ],
+    "story": [
+      "Bir harita ekibi aynı bölge için iki uydu görüntüsü paketini karşılaştırıyor. Fiyata görüntünün işlenmesi ve kullanım izni giriyor.",
+      "A map team compares two satellite image packages for the same region. The price covers image processing and usage rights.",
+      "Ein Kartenteam vergleicht zwei Satellitenbildpakete für dieselbe Region. Der Preis umfasst Bildbearbeitung und Nutzungsrechte."
+    ],
+    "counted": [
+      "Harita gününe yetişen ve net görünen alan sayılıyor. Üst üste gelen alan bir kez sayılıyor.",
+      "Areas count when they are clearly visible and arrive by the map deadline. Overlapping areas count once.",
+      "Es zählen klar erkennbare Flächen, die bis zum Kartentermin vorliegen. Überlappungen zählen einmal."
+    ],
+    "drop": [
+      "Bulutlar bölgenin bir kısmını kapatabilir. Şirket o alanı yeniden çeker. Yeni görüntü harita gününden sonra gelirse sayılmaz. O alan ancak sonraki haritada kullanılır.",
+      "Clouds may hide part of the region. That area has to be imaged again. A new image arriving after the deadline does not count. It can only be used for the next map.",
+      "Wolken können einen Teil der Region verdecken. Diese Fläche muss neu aufgenommen werden. Kommt das neue Bild nach dem Termin, zählt es nicht. Es ist erst für die nächste Karte nutzbar."
     ]
   },
   "focus_mobility": {
@@ -371,25 +844,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 10800,
     "planned": 2700,
     "limited": 1800,
-    "unit": [
-      "Tamamlanan yolculuk",
-      "Completed passenger journey",
-      "Abgeschlossene Personenfahrt"
-    ],
     "idea": [
-      "Bir yerleşkede ulaşım hizmetinin genişlemesi, araçların gün boyunca farklı yolcu gruplarına hizmet verebilmesine bağlı olabilir. Öğrenciler ve çalışanlar aynı saatte yola çıkıyorsa ek araçlar kısa bir süre için gerekli olur. Saatler ayrışıyorsa aynı filo yeni duraklara ulaşabilir. Bu iki durumun personel ve bekleme maliyeti farklıdır.",
-      "A campus shuttle could expand by serving different groups throughout the day. Simultaneous staff and student departures may require extra vehicles briefly. Staggered travel might let the same fleet cover new stops. Staffing and waiting costs differ.",
-      "Ein Campusdienst könnte über den Tag verschiedene Gruppen bedienen. Gleichzeitige Abfahrten erfordern eventuell kurzzeitig mehr Fahrzeuge. Versetzte Zeiten könnten weitere Halte ermöglichen. Personalaufwand und Wartezeiten unterscheiden sich."
+      "Bir üniversitenin ya da iş yerinin servisi olduğunu düşünün. Herkes aynı saatte çıkarsa kısa bir süre için ek araç gerekir. Çıkış saatleri farklıysa aynı araçlar yeni duraklara da gidebilir. İki durumda sürücü ve bekleme gideri farklıdır.",
+      "Think of a shuttle service at a university or a workplace. If everyone leaves at the same time, extra vehicles are needed for a short while. If leaving times differ, the same vehicles can serve new stops too. Driver and waiting costs differ between the two cases.",
+      "Denken Sie an einen Fahrdienst einer Universität oder eines Betriebs. Gehen alle zur selben Zeit, braucht man kurz zusätzliche Fahrzeuge. Gehen sie zu verschiedenen Zeiten, können dieselben Fahrzeuge weitere Halte anfahren. Personal- und Wartekosten sind in beiden Fällen verschieden."
     ],
-    "setting": [
-      "Bir işletme iki servis teklifinin aylık bedelini inceliyor. Her teklif araç, personel, enerji ve sözleşmedeki yedek hizmeti içeriyor. Başlangıç ve varış durağı arasında taşınan her yolcu bir yolculuk sayılıyor. Boş dönüşler gider içinde kalıyor.",
-      "An operator compares two monthly shuttle offers covering vehicles, staff, energy and backup. Each passenger reaching their destination counts as one journey. Costs include empty returns.",
-      "Ein Betreiber vergleicht zwei Monatspakete mit Fahrzeugen, Personal, Energie und Ersatzdienst. Jeder Fahrgast am Ziel zählt als eine Fahrt. Leerfahrten sind eingerechnet."
+    "now": [
+      "bugünkü servis",
+      "the current shuttle service",
+      "der bisherige Fahrdienst"
     ],
-    "delay": [
-      "Dersler aynı anda bittiğinde araçlar kısa sürede doluyor. Günün kalanında daha az yolcu taşınıyor. Toplam boş koltuk sayısı, yoğun saatte araç bekleyen yolcuyu göstermeyebilir.",
-      "Classes end together and vehicles fill quickly. Fewer people travel during the rest of the day. Spare seats overall may conceal waiting passengers at peak times.",
-      "Gleichzeitiges Unterrichtsende füllt Fahrzeuge schnell. Später fahren weniger Personen. Freie Plätze im Tagesmittel können wartende Fahrgäste zur Spitze verdecken."
+    "next": [
+      "yeni servis teklifi",
+      "the new shuttle offer",
+      "das neue Fahrdienstangebot"
+    ],
+    "withNext": [
+      "yeni servis teklifiyle",
+      "with the new shuttle offer",
+      "mit dem neuen Fahrdienstangebot"
+    ],
+    "one": [
+      "bir yolculuk",
+      "one journey",
+      "eine Fahrt"
+    ],
+    "many": [
+      "yolculuk",
+      "journeys",
+      "Fahrten"
+    ],
+    "period": [
+      "bir ayın gideri",
+      "one month",
+      "ein Monat"
+    ],
+    "yields": [
+      "{n} yolculuk tamamlanıyor.",
+      "{n} journeys are completed.",
+      "{n} Fahrten werden abgeschlossen."
+    ],
+    "story": [
+      "Bir işletme iki servis aracı hizmetini karşılaştırıyor. Gidere araç, çalışanlar, enerji ve yedek araç hizmeti giriyor. Boş dönen araçların gideri de hesapta.",
+      "An operator compares two shuttle services. Costs cover vehicles, staff, energy and a backup service. Empty return trips are included in the costs.",
+      "Ein Betreiber vergleicht zwei Fahrdienste. Die Kosten umfassen Fahrzeuge, Personal, Energie und Ersatzdienst. Auch leere Rückfahrten sind eingerechnet."
+    ],
+    "counted": [
+      "Gideceği durağa ulaşan her yolcu bir yolculuk sayılıyor.",
+      "Each passenger who reaches their stop counts as one journey.",
+      "Jeder Fahrgast, der sein Ziel erreicht, zählt als eine Fahrt."
+    ],
+    "drop": [
+      "Bütün dersler aynı saatte bitebilir. O zaman araçlar kısa sürede dolar. Günün kalanında daha az kişi biner. Gün sonunda boş koltuk kalsa bile bazı yolcular beklemiş olabilir.",
+      "All classes may end at the same time. The vehicles then fill up quickly. Fewer people ride during the rest of the day. Some passengers may have waited even if seats were empty later.",
+      "Alle Kurse können zur selben Zeit enden. Dann sind die Fahrzeuge schnell voll. Im Rest des Tages fahren weniger Personen mit. Trotz freier Plätze am Tagesende haben manche vielleicht gewartet."
     ]
   },
   "focus_quantum": {
@@ -398,25 +906,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 3800,
     "planned": 190,
     "limited": 95,
-    "unit": [
-      "Ders içinde biten alıştırma",
-      "Exercise finished during class",
-      "Im Unterricht beendete Übung"
-    ],
     "idea": [
-      "Kuantum bilişim hizmetinin eğitim pazarındaki değeri, sınırlı cihaz süresinin birden çok sınıfa nasıl paylaştırılabildiğinde görülebilir. Öğretmen hazırlık ve değerlendirme işlerini cihaz rezervasyonundan ayırabilirse öğrenciler ayrılan zamanı daha verimli kullanabilir. Bu öneri, belirli bir eğitim ihtiyacı üzerinden sınanabilir.",
-      "For teaching, a service could create value by sharing limited device time across classes. Separating preparation and marking from the reservation might give students more productive access. This proposition can be tested against a specific teaching requirement.",
-      "Im Unterricht kann die Aufteilung begrenzter Gerätezeit auf mehrere Kurse wertvoll sein. Getrennte Vorbereitung und Bewertung könnten mehr Übungszeit ermöglichen. Das lässt sich an einem konkreten Lehrbedarf prüfen."
+      "Kuantum bilgisayarı, özel hesaplar için yapılan yeni tür bir bilgisayardır. Bu bilgisayarın kullanım saati sınırlıdır. Birkaç sınıf aynı saatleri paylaşabilir. Öğretmen hazırlığı ve not vermeyi başka saatte yapabilir. Böylece öğrenciler bilgisayarı daha çok kullanır. Bunu belirli bir dersle deneyebilirsiniz.",
+      "A quantum computer is a new type of computer built for special calculations. The hours available on it are limited. Several classes can share these hours. Teachers can prepare and mark work at other times. Students then get more time on the computer. You can test this with one particular lesson.",
+      "Ein Quantencomputer ist ein neuartiger Computer für besondere Berechnungen. Seine Nutzungszeit ist begrenzt. Mehrere Klassen können sich diese Zeit teilen. Lehrkräfte können zu anderen Zeiten vorbereiten und bewerten. Dann haben Lernende mehr Zeit am Computer. Das können Sie mit einer bestimmten Stunde testen."
     ],
-    "setting": [
-      "Bir kurum dönemlik iki laboratuvar paketi inceliyor. Ücrete erişim, eğitmen hazırlığı ve destek dahil. Aynı öğrenme hedefini karşılayan, ders sırasında sonuçlanan her çalışma bir kez sayılıyor.",
-      "An institution compares two laboratory packages for a term. Fees include access, preparation and support. Each exercise meeting the same learning goal within class time counts once.",
-      "Eine Einrichtung vergleicht zwei Semesterpakete für Zugang, Vorbereitung und Betreuung. Jede fristgerecht beendete Übung mit demselben Lernziel zählt einmal."
+    "now": [
+      "küçük laboratuvar paketi",
+      "the smaller lab package",
+      "das kleinere Laborpaket"
     ],
-    "delay": [
-      "Cihaz kuyruğu uzayınca bazı sonuçlar ders sonrasında geliyor. Öğrenciler daha sonra çalışmayı bitirebilse de sınıf içi hedefe ulaşılmıyor. Evde tamamlanan alıştırmalar ayrıca değerlendirilebilir.",
-      "A longer queue pushes results past class time. Students may finish later, missing the classroom goal. Assess work completed at home separately.",
-      "Eine längere Warteschlange verschiebt Ergebnisse über die Unterrichtszeit hinaus. Später abgeschlossene Übungen lassen sich als Eigenarbeit gesondert bewerten."
+    "next": [
+      "büyük laboratuvar paketi",
+      "the larger lab package",
+      "das größere Laborpaket"
+    ],
+    "withNext": [
+      "büyük laboratuvar paketiyle",
+      "with the larger lab package",
+      "mit dem größeren Laborpaket"
+    ],
+    "one": [
+      "bir alıştırma",
+      "one exercise",
+      "eine Übung"
+    ],
+    "many": [
+      "alıştırma",
+      "exercises",
+      "Übungen"
+    ],
+    "period": [
+      "bir dönemin gideri",
+      "one term",
+      "ein Semester"
+    ],
+    "yields": [
+      "{n} alıştırma ders içinde bitiyor.",
+      "{n} exercises are finished in class.",
+      "{n} Übungen werden im Unterricht fertig."
+    ],
+    "story": [
+      "Bir okul iki laboratuvar paketini karşılaştırıyor. Öğrenciler alıştırmalarını ortak bir kuantum bilgisayarında çalıştırıyor. Bu, özel işler için yapılmış yeni tür bir bilgisayardır. Gidere erişim, ders hazırlığı ve destek giriyor.",
+      "A school compares two lab packages. Students run their exercises on a shared quantum computer. This is a new type of computer built for special tasks. Costs cover access, lesson preparation and support.",
+      "Eine Schule vergleicht zwei Laborpakete. Lernende führen ihre Übungen auf einem gemeinsam genutzten Quantencomputer aus. Das ist ein neuartiger Computer für besondere Aufgaben. Die Kosten umfassen Zugang, Unterrichtsvorbereitung und Betreuung."
+    ],
+    "counted": [
+      "Alıştırma dersin hedefine uymalı ve ders bitmeden sonuçlanmalı. Her alıştırma bir kez sayılıyor.",
+      "Exercises count when they meet the learning goal and finish before class ends. Each exercise counts once.",
+      "Übungen zählen, wenn sie das Lernziel erfüllen und vor Unterrichtsende fertig sind. Jede Übung zählt einmal."
+    ],
+    "drop": [
+      "Bilgisayarı aynı anda çok kişi kullanmak isteyebilir. O zaman sıra uzar ve bazı sonuçlar dersten sonra gelir. Öğrenci alıştırmayı evde bitirebilir. Evde biten alıştırmaları ayrı sayın.",
+      "Many people may want the computer at once. The queue then grows and some results arrive after class. Students can still finish at home. Count work finished at home separately.",
+      "Viele Personen können den Computer gleichzeitig nutzen wollen. Dann wird die Warteschlange länger und manche Ergebnisse kommen nach dem Unterricht. Die Übung lässt sich zu Hause beenden. Zählen Sie solche Übungen getrennt."
     ]
   },
   "industry_construction": {
@@ -425,25 +968,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 11200,
     "planned": 175,
     "limited": 125,
-    "unit": [
-      "Kabul edilen panel",
-      "Accepted panel",
-      "Abgenommene Platte"
-    ],
     "idea": [
-      "Bir atölye, kesim öncesinde çizim sürümünü doğrulayan bir kontrol noktası kurmayı değerlendirebilir. Bu kontrolün yararı, tekrar kesilmesi gereken parça sayısı düştüğünde ortaya çıkar. Belgeleri beklerken boş kalan makine saatleri ise aynı kararın maliyetidir. İki etkiyi aynı imalat dönemi içinde ölçmek gerekir.",
-      "A workshop might check drawing versions before cutting. Fewer replacement cuts could justify the check. Machine time lost waiting for confirmation belongs to the same decision. Measure both effects within one production period.",
-      "Eine Werkstatt könnte vor dem Zuschnitt die Planversion prüfen. Weniger Neuzuschnitte wären ein Vorteil. Maschinenstillstand bis zur Bestätigung gehört zu derselben Entscheidung. Messen Sie beides im selben Zeitraum."
+      "Atölye, parçayı kesmeden önce çizimin güncel olup olmadığına bakabilir. Böylece daha az parça yeniden kesilir. Bu kontrolü beklerken makine boş kalabilir. Bu boş saatler de giderdir. İki etkiyi aynı dönem için ölçün.",
+      "A workshop can check that the drawing is current before cutting. Fewer parts then need to be cut again. The machine may stand idle while waiting for this check. Those idle hours cost money too. Measure both effects over the same period.",
+      "Eine Werkstatt kann vor dem Zuschnitt prüfen, ob die Zeichnung aktuell ist. Dann müssen weniger Teile neu geschnitten werden. Während der Prüfung steht die Maschine vielleicht still. Auch diese Stunden kosten Geld. Messen Sie beide Wirkungen im selben Zeitraum."
     ],
-    "setting": [
-      "Cephe işi için iki alternatif üretim planını karşılaştırın. Her seçeneğin bir haftalık gideri ekip, makine ve kontrol ücretini içeriyor. Malzeme proje sahibi tarafından sağlanıyor. Ölçüsü onaylanmış teslimatlar sayılıyor.",
-      "Compare two alternative weekly plans for façade work. Each week includes staff, machinery and inspection costs. The client supplies materials. Deliveries count once dimensions are accepted.",
-      "Vergleichen Sie zwei Wochenpläne für Fassadenarbeiten. Die Wochenkosten enthalten Team, Maschinen und Kontrolle. Der Auftraggeber stellt Material. Nur maßlich abgenommene Lieferungen zählen."
+    "now": [
+      "bugünkü üretim planı",
+      "the current production plan",
+      "der bisherige Fertigungsplan"
     ],
-    "delay": [
-      "Bir kat için çizim onayı gecikirse ekip diğer katların işlerine geçiyor. Hazırlık tekrarı nedeniyle aynı bütçeyle daha az panel tamamlanıyor. Yeni sıraya geçiş süresini inceleyin.",
-      "Delayed approval on one floor forces a switch to others. Repeated setup reduces output within budget. Check time spent switching plans.",
-      "Späte Freigabe einer Etage erzwingt einen Wechsel. Erneute Einrichtung senkt die Stückzahl im Budget. Prüfen Sie die Umstellungszeit."
+    "next": [
+      "yeni üretim planı",
+      "the new production plan",
+      "der neue Fertigungsplan"
+    ],
+    "withNext": [
+      "yeni üretim planıyla",
+      "with the new production plan",
+      "mit dem neuen Fertigungsplan"
+    ],
+    "one": [
+      "bir panel",
+      "one panel",
+      "eine Platte"
+    ],
+    "many": [
+      "panel",
+      "panels",
+      "Platten"
+    ],
+    "period": [
+      "bir haftanın gideri",
+      "one week",
+      "eine Woche"
+    ],
+    "yields": [
+      "{n} panelin ölçüsü onaylanıyor.",
+      "{n} panels pass the size check.",
+      "{n} Platten bestehen die Maßprüfung."
+    ],
+    "story": [
+      "Bir atölye, bina cephesi için panel üretiyor. Cephe, binanın dış yüzüdür. Atölye haftalık iki üretim planını karşılaştırıyor. Gidere ekip, makine ve kontrol giriyor. Malzemeyi proje sahibi veriyor.",
+      "A workshop makes panels for the outside of a building. It compares two weekly production plans. Costs cover staff, machinery and inspection. The client supplies the materials.",
+      "Eine Werkstatt fertigt Platten für die Außenseite eines Gebäudes. Sie vergleicht zwei Wochenpläne. Die Kosten umfassen Team, Maschinen und Kontrolle. Das Material stellt der Auftraggeber."
+    ],
+    "counted": [
+      "Ölçüsü onaylanan ve teslim edilen paneller sayılıyor.",
+      "Panels count once they are delivered and their size is accepted.",
+      "Es zählen gelieferte Platten, deren Maße abgenommen sind."
+    ],
+    "drop": [
+      "Bir katın çizimi geç onaylanabilir. O zaman ekip başka katın işine geçer. Makineler yeniden hazırlanır ve zaman kaybolur. Aynı parayla daha az panel biter.",
+      "The drawing for one floor may be approved late. The team then switches to another floor. The machines have to be set up again, which takes time. Fewer panels are finished for the same money.",
+      "Die Zeichnung für eine Etage kann spät freigegeben werden. Dann wechselt das Team zu einer anderen Etage. Die Maschinen müssen neu eingerichtet werden, und das kostet Zeit. Für dasselbe Geld werden weniger Platten fertig."
     ]
   },
   "industry_education": {
@@ -452,25 +1030,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 3150,
     "planned": 45,
     "limited": 35,
-    "unit": [
-      "Kursa başlayan katılımcı",
-      "Learner starting a course",
-      "Person mit Kursbeginn"
-    ],
     "idea": [
-      "Bir eğitim kurumu kayıt dönemini uzatmadan daha fazla kişiye ulaşmak isteyebilir. Bekleme listesinde saat tercihini toplamak, boşalan yeri kabul edebilecek kişileri bulmayı kolaylaştırabilir. Bu tercihin ne zaman güncellendiği önemlidir. Eski bir tercih için yapılan aramalar kayıt ekibinin süresini tüketebilir.",
-      "A provider may want to reach more learners within enrolment dates. Recording preferred times can help identify who can fill a vacancy. The update date matters because calls based on stale preferences consume staff time.",
-      "Ein Anbieter möchte während der Anmeldung mehr Personen erreichen. Zeitwünsche können die Nachbesetzung erleichtern. Veraltete Angaben kosten jedoch Arbeitszeit für erfolglose Rückfragen."
+      "Bir okul, kayıt süresini uzatmadan daha çok öğrenci almak isteyebilir. Bekleme listesindeki kişilere hangi saatte gelebileceklerini sorun. Böylece boşalan yeri daha kolay doldurursunuz. Bu bilginin tarihini de yazın. Bilgi eskiyse kayıt ekibi boşuna arama yapar.",
+      "A school may want more learners without extending the sign-up period. Ask people on the waiting list which times suit them. You can then fill an empty place more easily. Write down the date of this information too. If it is old, the admissions team makes calls for nothing.",
+      "Eine Schule möchte vielleicht mehr Lernende, ohne die Anmeldezeit zu verlängern. Fragen Sie Personen auf der Warteliste nach passenden Zeiten. So füllen Sie freie Plätze leichter. Notieren Sie auch das Datum dieser Angabe. Ist sie veraltet, ruft das Team vergeblich an."
     ],
-    "setting": [
-      "Bir okul mevcut ders saatleriyle ek akşam grubu içeren programı karşılaştırıyor. Bir dönemlik bütçe, eğitmen ve sınıf ücretini kapsıyor. İki ayrı tercih yapan öğrenci, ilk dersine geldiğinde yalnız bir kez sayılıyor.",
-      "A school compares its timetable with an extra evening group. The term budget includes tutors and rooms. Learners listing several preferences count once when they first attend.",
-      "Eine Schule vergleicht den Stundenplan mit einer zusätzlichen Abendgruppe. Das Semesterbudget umfasst Lehrkräfte und Räume. Personen mit mehreren Wünschen zählen beim ersten Besuch einmal."
+    "now": [
+      "bugünkü ders programı",
+      "the current timetable",
+      "der bisherige Stundenplan"
     ],
-    "delay": [
-      "Akşam grubunu seçen bazı katılımcılar gündüz listesinden geçiyor. Geçiş yapanların yerleri dolmazsa yeni sınıfın toplam katılıma katkısı düşüyor.",
-      "Some evening learners transfer from daytime classes. Unless their places are filled, the new class adds fewer learners overall.",
-      "Einige wechseln vom Tageskurs zum Abendkurs. Bleiben ihre Plätze leer, wächst die Gesamtteilnahme weniger als erwartet."
+    "next": [
+      "akşam grubu eklenen program",
+      "the timetable with an evening group",
+      "der Stundenplan mit Abendgruppe"
+    ],
+    "withNext": [
+      "akşam grubu eklenen programla",
+      "with the added evening group",
+      "mit der zusätzlichen Abendgruppe"
+    ],
+    "one": [
+      "bir öğrencinin kursu",
+      "one learner’s course",
+      "der Kurs für eine Person"
+    ],
+    "many": [
+      "öğrenci",
+      "learners",
+      "Personen"
+    ],
+    "period": [
+      "bir dönemin gideri",
+      "one term",
+      "ein Semester"
+    ],
+    "yields": [
+      "{n} öğrenci kursa başlıyor.",
+      "{n} learners start a course.",
+      "{n} Personen beginnen einen Kurs."
+    ],
+    "story": [
+      "Bir okul bugünkü ders programına akşam grubu eklemeyi düşünüyor. Gidere eğitmen ve sınıf ücreti giriyor.",
+      "A school is thinking of adding an evening group to its timetable. Costs cover tutors and rooms.",
+      "Eine Schule möchte ihren Stundenplan vielleicht um eine Abendgruppe ergänzen. Die Kosten umfassen Lehrkräfte und Räume."
+    ],
+    "counted": [
+      "İlk dersine gelen her öğrenci bir kez sayılıyor.",
+      "Each learner counts once, when they attend their first class.",
+      "Jede Person zählt einmal, sobald sie zur ersten Stunde kommt."
+    ],
+    "drop": [
+      "Gündüz grubundaki bazı öğrenciler akşam grubuna geçebilir. Gündüz grubunda boşalan yerler dolmayabilir. O zaman okulun toplam öğrenci sayısı beklenenden az artar.",
+      "Some daytime learners may move to the evening group. Their daytime places may stay empty. The school’s total then grows less than expected.",
+      "Einige Personen können vom Tageskurs in die Abendgruppe wechseln. Ihre Plätze am Tag bleiben vielleicht leer. Dann wächst die Gesamtzahl der Schule weniger als erwartet."
     ]
   },
   "industry_health": {
@@ -479,25 +1092,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 2100,
     "planned": 350,
     "limited": 210,
-    "unit": [
-      "Teyit edilen takvim değişikliği",
-      "Confirmed schedule change",
-      "Bestätigte Terminänderung"
-    ],
     "idea": [
-      "Birden çok şubesi olan bir klinik, oda takvimlerini tek yerden koordine etmeyi düşünebilir. Bu düzenleme tekrar aramaları azaltabilir. Ancak bir şubede uygun görünen saat diğer şubedeki görevli tarafından doğrulanmadan teklif edilirse danışma ekibinin yükü artabilir. İnceleme idari süreçle sınırlıdır.",
-      "A multi-site clinic could centralise room coordination to reduce repeat calls. Offering slots before the receiving site confirms availability might increase workload. This example covers administration alone.",
-      "Eine Klinik mit mehreren Standorten könnte Räume zentral koordinieren, um Rückfragen zu verringern. Vorzeitige Angebote ohne örtliche Bestätigung könnten Mehrarbeit verursachen. Das Beispiel betrifft die Verwaltung."
+      "Bir kliniğin birkaç şubesi olabilir. Klinik bütün odaların takvimini tek yerden yönetebilir. Böylece aynı kişiyi yeniden aramak daha az gerekebilir. Ama odanın boş olduğunu önce o şube doğrulamalı. Doğrulamadan saat önerilirse danışma ekibinin işi artabilir. Bu örnek yalnız randevu düzenini anlatıyor.",
+      "A clinic may have several sites. It can manage the calendar for all rooms in one place. Staff may then need to call the same person again less often. But the site has to confirm first that the room is free. If times are offered without this, reception may have more work. This example covers only how appointments are arranged.",
+      "Eine Klinik kann mehrere Standorte haben. Sie kann alle Raumkalender an einer Stelle verwalten. Dann sind vielleicht weniger wiederholte Anrufe nötig. Der Standort muss aber zuerst bestätigen, dass der Raum frei ist. Ohne diese Bestätigung kann der Empfang mehr Arbeit haben. Dieses Beispiel betrifft nur die Terminorganisation."
     ],
-    "setting": [
-      "Aylık iki danışma planında personel zamanı ve takvim yazılımı gideri karşılaştırılıyor. Görevli ile başvuranın aynı saat üzerinde anlaştığı değişiklikler sayılıyor. Birden çok arama tek değişikliğe bağlı kalıyor.",
-      "Two monthly reception plans include staff and scheduling software. Changes count when both parties agree on a time. Multiple calls for one change count once.",
-      "Zwei Monatspläne enthalten Personal und Kalendersoftware. Änderungen zählen bei beidseitiger Terminbestätigung. Mehrere Anrufe für eine Änderung zählen einmal."
+    "now": [
+      "bugünkü danışma planı",
+      "the current reception plan",
+      "der bisherige Empfangsplan"
     ],
-    "delay": [
-      "İkinci şube oda uygunluğunu geç bildirirse aynı talep için ek görüşmeler gerekebilir. Sonuçlanan değişiklik sayısı azalıyor. Hangi şubenin hangi bilgiyi beklediğini belirleyin.",
-      "Late room confirmation at another site requires further calls. Fewer changes are finalised. Identify which information each site is waiting for.",
-      "Späte Raumbestätigung führt zu Rückfragen. Weniger Änderungen werden abgeschlossen. Klären Sie, worauf jeder Standort wartet."
+    "next": [
+      "yeni danışma planı",
+      "the new reception plan",
+      "der neue Empfangsplan"
+    ],
+    "withNext": [
+      "yeni danışma planıyla",
+      "with the new reception plan",
+      "mit dem neuen Empfangsplan"
+    ],
+    "one": [
+      "bir randevu değişikliği",
+      "one appointment change",
+      "eine Terminänderung"
+    ],
+    "many": [
+      "randevu değişikliği",
+      "appointment changes",
+      "Terminänderungen"
+    ],
+    "period": [
+      "bir ayın gideri",
+      "one month",
+      "ein Monat"
+    ],
+    "yields": [
+      "{n} randevu değişikliği kesinleşiyor.",
+      "{n} appointment changes are confirmed.",
+      "{n} Terminänderungen werden bestätigt."
+    ],
+    "story": [
+      "Bir klinik, danışma ekibi için aylık iki planı karşılaştırıyor. Bu ekip randevu saatlerini değiştiriyor. Gidere çalışanların zamanı ve takvim yazılımı giriyor.",
+      "A clinic compares two monthly plans for its reception team. This team changes appointment times. Costs cover staff time and scheduling software.",
+      "Eine Klinik vergleicht zwei Monatspläne für ihr Empfangsteam. Dieses Team ändert Termine. Die Kosten umfassen Arbeitszeit und Kalendersoftware."
+    ],
+    "counted": [
+      "Görevli ve başvuran aynı saatte anlaşırsa değişiklik sayılıyor. Aynı değişiklik için yapılan bütün aramalar bir kez sayılıyor.",
+      "A change counts when both sides agree on a time. Several calls about one change count once.",
+      "Eine Änderung zählt, wenn beide Seiten dem Termin zustimmen. Mehrere Anrufe zu einer Änderung zählen einmal."
+    ],
+    "drop": [
+      "Kliniğin ikinci şubesi boş odasını geç bildirebilir. O zaman görevli aynı kişiyi yeniden arar. Ay sonunda daha az değişiklik kesinleşir. Hangi şubenin hangi bilgiyi beklediğini bulun.",
+      "The clinic’s second site may be late to confirm a free room. Staff then have to call the same person again. Fewer changes are confirmed by month end. Find out which site is waiting for which information.",
+      "Der zweite Standort kann freie Räume spät melden. Dann muss das Team dieselbe Person noch einmal anrufen. Bis Monatsende werden weniger Änderungen bestätigt. Klären Sie, welcher Standort auf welche Angabe wartet."
     ]
   },
   "industry_logistics": {
@@ -506,25 +1154,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 1530,
     "planned": 360,
     "limited": 255,
-    "unit": [
-      "İlk denemede tam teslimat",
-      "Complete first-attempt delivery",
-      "Vollständige Erstzustellung"
-    ],
     "idea": [
-      "Bir dağıtım merkezi ikinci seferleri azaltmak için çıkışta sipariş bütünlüğünü kontrol edebilir. Ek kontrol, araç kapısında beklemeyi artırabilir. Buna karşılık müşterinin adresine yeniden gitme ihtiyacı azalabilir. Değişikliği değerlendirirken hem yükleme süresini hem gün sonunda eksik kalan adresleri takip edin.",
-      "Checking orders before departure could reduce repeat trips while increasing loading delays. Track both loading time and addresses still missing deliveries at day end.",
-      "Eine Vollständigkeitsprüfung vor Abfahrt könnte Zweitfahrten senken und Ladezeiten verlängern. Beobachten Sie Ladezeit und am Tagesende unvollständig belieferte Adressen gemeinsam."
+      "Depo, araç çıkmadan önce siparişin tam olup olmadığına bakabilir. Bu kontrol aracı biraz bekletebilir. Yine de aynı adrese ikinci kez gitmek daha az gerekebilir. İki sayıyı birlikte izleyin. Yükleme ne kadar sürdü? Gün sonunda kaç adreste eksik kaldı?",
+      "The depot can check that an order is complete before the vehicle leaves. This check may hold the vehicle up a little. Even so, fewer second trips to the same address may be needed. Watch two numbers together. How long did loading take? At how many addresses was something still missing at the end of the day?",
+      "Das Lager kann vor der Abfahrt prüfen, ob eine Bestellung vollständig ist. Das hält das Fahrzeug vielleicht etwas auf. Dafür sind vielleicht weniger Zweitfahrten zur selben Adresse nötig. Beobachten Sie zwei Zahlen zusammen. Wie lange dauerte das Beladen? An wie vielen Adressen fehlte am Tagesende noch etwas?"
     ],
-    "setting": [
-      "Aynı bölge için iki farklı dağıtım planı inceleniyor. Her seçeneğin tek günlük gideri araç, sürücü ve depo kontrolünü içeriyor. Aynı adrese ait üç koli birlikte teslim edilirse bir sipariş tamamlanıyor.",
-      "Two daily delivery options cover the same area. Each includes vehicles, drivers and depot checks. Three parcels forming one order at one address count as a single completed delivery.",
-      "Zwei Tagespläne betreffen dasselbe Gebiet. Jeder enthält Fahrzeuge, Fahrer und Lagerkontrollen. Drei Pakete einer Bestellung an derselben Adresse zählen als eine vollständige Zustellung."
+    "now": [
+      "bugünkü dağıtım planı",
+      "the current delivery plan",
+      "der bisherige Lieferplan"
     ],
-    "delay": [
-      "Araç çıkışının gecikmesi bazı teslim saatlerinin kaçmasına neden oluyor. Koliler tam olsa da ertesi gün yeniden gidilen adresler ilk deneme sayısına girmiyor.",
-      "Late departure misses some delivery windows. Complete orders requiring a second visit are excluded from first-attempt totals.",
-      "Späte Abfahrt verpasst einige Zeitfenster. Vollständige Bestellungen mit Zweitfahrt zählen nicht als Erstzustellung."
+    "next": [
+      "yeni dağıtım planı",
+      "the new delivery plan",
+      "der neue Lieferplan"
+    ],
+    "withNext": [
+      "yeni dağıtım planıyla",
+      "with the new delivery plan",
+      "mit dem neuen Lieferplan"
+    ],
+    "one": [
+      "bir teslimat",
+      "one delivery",
+      "eine Zustellung"
+    ],
+    "many": [
+      "teslimat",
+      "deliveries",
+      "Zustellungen"
+    ],
+    "period": [
+      "bir günün gideri",
+      "one day",
+      "ein Tag"
+    ],
+    "yields": [
+      "{n} sipariş ilk gidişte eksiksiz teslim ediliyor.",
+      "{n} orders are delivered complete on the first visit.",
+      "{n} Bestellungen werden beim ersten Besuch vollständig zugestellt."
+    ],
+    "story": [
+      "Bir dağıtım şirketi aynı bölge için iki günlük planı karşılaştırıyor. Gidere araç, sürücü ve depo kontrolü giriyor.",
+      "A delivery company compares two daily plans for the same area. Costs cover vehicles, drivers and depot checks.",
+      "Ein Lieferdienst vergleicht zwei Tagespläne für dasselbe Gebiet. Die Kosten umfassen Fahrzeuge, Fahrer und Lagerkontrollen."
+    ],
+    "counted": [
+      "İlk gidişte eksiksiz verilen sipariş bir teslimat sayılıyor. Örneğin aynı siparişin üç kolisi birlikte verilmeli.",
+      "An order delivered complete on the first visit counts as one delivery. For example, all three parcels of an order must arrive together.",
+      "Eine beim ersten Besuch vollständig übergebene Bestellung zählt als eine Zustellung. Zum Beispiel müssen alle drei Pakete einer Bestellung zusammen ankommen."
+    ],
+    "drop": [
+      "Araç depodan geç çıkabilir. O zaman sürücü bazı teslim saatlerini kaçırır. Sürücü bu adreslere ertesi gün yeniden gider. İkinci gidişte verilen sipariş bu hesapta sayılmaz.",
+      "The vehicle may leave the depot late. The driver then misses some delivery times. The driver visits those addresses again the next day. Orders handed over on a second visit do not count here.",
+      "Das Fahrzeug kann das Lager zu spät verlassen. Dann verpasst der Fahrer einige Lieferzeiten. Am nächsten Tag fährt er diese Adressen noch einmal an. Beim zweiten Besuch übergebene Bestellungen zählen hier nicht."
     ]
   },
   "industry_manufacturing": {
@@ -533,25 +1216,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 5600,
     "planned": 1120,
     "limited": 800,
-    "unit": [
-      "İlk kontrolde kabul edilen parça",
-      "Part accepted at first inspection",
-      "Teil mit bestandener Erstprüfung"
-    ],
     "idea": [
-      "Bir üretim ekibi küçük partileri ortak bir sıraya alarak hazırlık sayısını azaltabilir. Bu tercih depo alanı ve teslim sırasını da etkiler. Başka müşteriye ait parçalar beklerken bir hattın hızlanması, işletmenin bütününde aynı iyileşmeyi getirmeyebilir. Öncelikli siparişlerin teslimini ayrı izleyin.",
-      "Grouping small batches can reduce setup work and change storage needs. Faster production on one line may leave other customers waiting. Monitor priority deliveries separately.",
-      "Gemeinsame Lose können Rüstaufwand und Lagerbedarf verändern. Eine schnellere Linie kann andere Kunden warten lassen. Beobachten Sie die Lieferung vorrangiger Aufträge gesondert."
+      "Fabrika küçük siparişleri arka arkaya üretebilir. Böylece makineyi daha az kez hazırlar. Bu sıra depoda gereken yeri ve teslim günlerini de değiştirir. Bir hat hızlanırken başka müşterinin parçaları bekleyebilir. Acil siparişlerin teslimini ayrı izleyin.",
+      "A factory can make small orders one after another. It then sets up the machine fewer times. This sequence also changes storage space and delivery dates. One line may speed up while another customer’s parts wait. Track deliveries of urgent orders separately.",
+      "Eine Fabrik kann kleine Aufträge hintereinander fertigen. Dann richtet sie die Maschine seltener ein. Diese Reihenfolge verändert auch Lagerplatz und Liefertermine. Eine Linie wird schneller, während Teile anderer Kunden vielleicht warten. Verfolgen Sie dringende Aufträge getrennt."
     ],
-    "setting": [
-      "İki vardiya planında ekip, kontrol ve makine giderleri karşılaştırılıyor. Aynı ürün ailesi kullanılıyor. Düzeltmeye dönen parçalar ilk kontrolden geçmiş sayılmıyor. Malzeme iki planın da dışında tutuluyor.",
-      "Two shift plans cover staff, inspection and machinery for the same product family. Reworked parts fail the first-pass criterion. Both plans exclude materials.",
-      "Zwei Schichtpläne enthalten Personal, Prüfung und Maschinen für dieselbe Produktfamilie. Nacharbeit zählt nicht als bestandene Erstprüfung. Material bleibt jeweils außen vor."
+    "now": [
+      "bugünkü vardiya planı",
+      "the current shift plan",
+      "der bisherige Schichtplan"
     ],
-    "delay": [
-      "Acil siparişler planlanan sırayı bozarsa kalıp değişimi artıyor. Ek hazırlık için harcanan süreyle ilk kontrolde elenen parçaların etkisini ayrı ölçün.",
-      "Urgent orders force extra tool changes. Measure the effects of setup time and rejected parts separately.",
-      "Eilaufträge erfordern zusätzliche Werkzeugwechsel. Messen Sie die Folgen von Rüstzeit und Ausschuss getrennt."
+    "next": [
+      "yeni vardiya planı",
+      "the new shift plan",
+      "der neue Schichtplan"
+    ],
+    "withNext": [
+      "yeni vardiya planıyla",
+      "with the new shift plan",
+      "mit dem neuen Schichtplan"
+    ],
+    "one": [
+      "bir parça",
+      "one part",
+      "ein Teil"
+    ],
+    "many": [
+      "parça",
+      "parts",
+      "Teile"
+    ],
+    "period": [
+      "bir vardiyanın gideri",
+      "one shift",
+      "eine Schicht"
+    ],
+    "yields": [
+      "{n} parça ilk kontrolden geçiyor.",
+      "{n} parts pass the first inspection.",
+      "{n} Teile bestehen die erste Prüfung."
+    ],
+    "story": [
+      "Bir fabrika benzer ürünler için iki vardiya planını karşılaştırıyor. Gidere ekip, kontrol ve makineler giriyor. Malzeme iki planda da hesaba girmiyor.",
+      "A factory compares two shift plans for similar products. Costs cover staff, inspection and machinery. Materials are left out of both plans.",
+      "Eine Fabrik vergleicht zwei Schichtpläne für ähnliche Produkte. Die Kosten umfassen Personal, Prüfung und Maschinen. Material bleibt in beiden Plänen außen vor."
+    ],
+    "counted": [
+      "İlk kontrolde kabul edilen parçalar sayılıyor. Düzeltmeye dönen parça sayılmıyor.",
+      "Parts count when accepted at the first inspection. Parts sent back for rework do not count.",
+      "Es zählen Teile, die bei der ersten Prüfung angenommen werden. Teile mit Nacharbeit zählen nicht."
+    ],
+    "drop": [
+      "Acil siparişler işin sırasını bozabilir. O zaman ekip makinenin kalıbını daha sık değiştirir. Her değişim zaman alır ve daha az parça çıkar. Kontrolden geçmeyen parçaları ayrıca sayın.",
+      "Urgent orders may upset the planned sequence. The team then changes the machine tools more often. Each change takes time and fewer parts are made. Count parts that fail inspection separately.",
+      "Eilaufträge können die geplante Reihenfolge stören. Dann wechselt das Team öfter die Werkzeuge der Maschine. Jeder Wechsel kostet Zeit, und es entstehen weniger Teile. Zählen Sie nicht bestandene Teile getrennt."
     ]
   },
   "industry_nonprofit": {
@@ -560,25 +1278,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 1200,
     "planned": 100,
     "limited": 75,
-    "unit": [
-      "Tamamlanan gönüllü vardiyası",
-      "Completed volunteer shift",
-      "Abgeschlossene freiwillige Schicht"
-    ],
     "idea": [
-      "Bir kuruluş daha fazla gönüllüye ulaşmak için mahallelerde görev dağıtımını deneyebilir. Daha kısa yolculuklar katılımı kolaylaştırabilir. Buna karşılık her noktada ek görevli ve malzeme gerekebilir. Tamamlanan vardiya sayısı planlamaya yardımcı olur. Toplumsal etkiyi değerlendirmek için ayrıca faaliyet sonucuna bakmak gerekir.",
-      "A charity might try local coordination. Shorter journeys could make attendance easier while adding supervision and supplies at each site. Shift counts aid planning. Community impact requires a separate review of outcomes.",
-      "Lokale Koordination könnte Wege verkürzen und zugleich zusätzlichen Betreuungsaufwand schaffen. Schichtzahlen helfen bei der Planung. Für gesellschaftliche Wirkung sind die Ergebnisse der Tätigkeit gesondert zu betrachten."
+      "Bir dernek görevleri mahallelere dağıtmayı deneyebilir. Gönüllülerin yolu kısalırsa daha çok kişi gelebilir. Her mahallede ek görevli ve malzeme de gerekebilir. Biten vardiyaları saymak planlamaya yardım eder. Bu sayı, çalışmanın insanlara ne kadar yararlı olduğunu göstermez. Yararı ayrıca inceleyin.",
+      "A charity may try sharing out tasks between local areas. If volunteers travel less, more of them may come. Each area may also need an extra coordinator and supplies. Counting finished shifts helps with planning. This number does not show how much the work helped people. Look at that separately.",
+      "Ein Verein kann Aufgaben testweise auf Stadtteile verteilen. Ist der Weg kürzer, kommen vielleicht mehr Freiwillige. Jeder Stadtteil braucht vielleicht auch zusätzliche Betreuung und Material. Abgeschlossene Schichten zu zählen hilft bei der Planung. Die Zahl zeigt nicht, wie sehr die Arbeit Menschen geholfen hat. Prüfen Sie das gesondert."
     ],
-    "setting": [
-      "Aynı etkinlik için tek merkezli ve mahallelere dağıtılmış iki düzen düşünün. Giderler koordinasyon, ulaşım ve malzemeyi kapsıyor. Gönüllü emeğine parasal değer verilmiyor. Eşit süreli vardiyalar karşılaştırılıyor.",
-      "Compare central and local arrangements for one event. Costs cover coordination, travel and materials. Volunteer time carries no monetary value in this calculation. Shifts are equally long.",
-      "Vergleichen Sie zentrale und lokale Organisation einer Veranstaltung. Koordination, Fahrt und Material sind enthalten. Ehrenamtliche Zeit bleibt unbewertet. Schichten sind gleich lang."
+    "now": [
+      "tek merkezli düzen",
+      "the single-centre arrangement",
+      "die zentrale Organisation"
     ],
-    "delay": [
-      "Bazı mahallelerde görevler dolmazsa hazırlanan malzeme kullanılmadan kalıyor. Bir sonraki etkinliğe aktarılabilecek malzemeyi belirleyin. Bu örnekte geri kazanım tutarı varsayılmıyor.",
-      "Unfilled local shifts leave supplies unused. Identify items suitable for the next event. No recovery value is assumed here.",
-      "Unbesetzte Schichten lassen Material übrig. Prüfen Sie eine weitere Verwendung. Ein Restwert wird hier nicht angesetzt."
+    "next": [
+      "mahallelere dağılan düzen",
+      "the local arrangement",
+      "die Organisation in Stadtteilen"
+    ],
+    "withNext": [
+      "mahallelere dağılan düzenle",
+      "with the local arrangement",
+      "mit der Organisation in Stadtteilen"
+    ],
+    "one": [
+      "bir gönüllü vardiyası",
+      "one volunteer shift",
+      "eine Schicht von Freiwilligen"
+    ],
+    "many": [
+      "gönüllü vardiyası",
+      "volunteer shifts",
+      "Schichten von Freiwilligen"
+    ],
+    "period": [
+      "bir etkinliğin gideri",
+      "one event",
+      "eine Veranstaltung"
+    ],
+    "yields": [
+      "{n} gönüllü vardiyası tamamlanıyor.",
+      "{n} volunteer shifts are completed.",
+      "{n} Schichten von Freiwilligen werden abgeschlossen."
+    ],
+    "story": [
+      "Bir dernek aynı etkinlik için iki düzeni karşılaştırıyor. Gönüllüler tek merkezde ya da kendi mahallelerinde çalışabilir. Gidere planlama, yol ve malzeme giriyor. Gönüllülerin emeği için para hesaplanmıyor.",
+      "A charity compares two arrangements for the same event. Volunteers can work at one centre or in their own part of town. Costs cover coordination, travel and supplies. Volunteers’ time is not given a price.",
+      "Ein Verein vergleicht zwei Formen für dieselbe Veranstaltung. Freiwillige arbeiten an einem zentralen Ort oder in ihrem Stadtteil. Die Kosten umfassen Koordination, Fahrt und Material. Die Zeit der Freiwilligen wird nicht in Geld bewertet."
+    ],
+    "counted": [
+      "Tamamlanan vardiyalar sayılıyor. Bütün vardiyalar aynı uzunlukta.",
+      "Completed shifts count. All shifts are the same length.",
+      "Es zählen abgeschlossene Schichten. Alle Schichten sind gleich lang."
+    ],
+    "drop": [
+      "Bazı mahallelerde yeterli gönüllü bulunmayabilir. O zaman hazırlanan malzemenin bir bölümü kullanılmaz. Hangi malzemenin sonraki etkinlikte kullanılacağını yazın. Bu hesap, kalan malzemeden para kazanıldığını varsaymıyor.",
+      "Some areas may not find enough volunteers. Some of the supplies then go unused. Note which supplies can be used at the next event. This example assumes no money comes back from leftovers.",
+      "In manchen Stadtteilen finden sich vielleicht nicht genug Freiwillige. Dann bleibt ein Teil des Materials ungenutzt. Notieren Sie, was sich bei der nächsten Veranstaltung verwenden lässt. Ein Erlös aus Restmaterial ist hier nicht eingerechnet."
     ]
   },
   "industry_property": {
@@ -587,25 +1340,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 3600,
     "planned": 60,
     "limited": 45,
-    "unit": [
-      "İlk ziyarette tamamlanan bakım işi",
-      "Repair completed on first visit",
-      "Reparatur beim ersten Besuch"
-    ],
     "idea": [
-      "Bir yönetim şirketi aynı binadaki talepleri tek ekip ziyaretinde birleştirebilir. Parça ihtiyacı önceden biliniyorsa tekrar yolculuklar azalabilir. Bir işi diğerini bekletmeden tamamlamak gereken durumlarda ortak ziyaret tarihi işe yaramayabilir. Bu kararı değerlendirirken bekleme süresini ayrıca kaydedin.",
-      "A manager could combine repairs in one building. Knowing parts requirements beforehand may reduce return trips. Jobs that cannot wait for others may require separate visits. Record waiting times independently.",
-      "Eine Verwaltung kann Aufträge je Gebäude bündeln. Bekannter Teilebedarf könnte Folgefahrten sparen. Dringende Aufgaben brauchen womöglich eigene Termine. Erfassen Sie Wartezeiten getrennt."
+      "Bir bina yönetimi aynı binadaki bakım işlerini tek ziyarette toplayabilir. Gereken parçalar baştan biliniyorsa ekip daha az kez gelir. Bazı işler bekleyemez. Böyle işler için ayrı ziyaret gerekebilir. Her işin ne kadar beklediğini ayrı yazın.",
+      "A property manager can combine repairs in one building into a single visit. If the parts needed are known at the start, the team comes fewer times. Some jobs cannot wait. They may need a separate visit. Record how long each job waited separately.",
+      "Eine Hausverwaltung kann Reparaturen in einem Gebäude in einem Besuch erledigen lassen. Sind die nötigen Teile vorab bekannt, kommt das Team seltener. Manche Arbeiten können nicht warten. Sie brauchen vielleicht einen eigenen Besuch. Notieren Sie für jede Arbeit die Wartezeit getrennt."
     ],
-    "setting": [
-      "Bir aylık iki bakım planı karşılaştırılıyor. Ekip ve yol giderleri dahil. Yedek parçaları bina sahibi ayrıca karşılıyor. Aynı arızaya gelen birden çok bildirim tek bakım işi olarak sayılıyor.",
-      "Two monthly plans include labour and travel. The owner pays separately for parts. Multiple reports of the same fault count as one repair.",
-      "Zwei Monatspläne enthalten Arbeit und Anfahrt. Ersatzteile bezahlt der Eigentümer separat. Mehrere Meldungen derselben Störung zählen als ein Auftrag."
+    "now": [
+      "bugünkü bakım planı",
+      "the current maintenance plan",
+      "der bisherige Wartungsplan"
     ],
-    "delay": [
-      "Giriş izni bazı daireler için zamanında çıkmıyor. Ekip binaya ulaşsa bile başka gün tekrar gelmesi gerekiyor. Bu işleri ilk ziyarette tamamlananlardan ayırın.",
-      "Some flats lack timely access approval. Staff reach the building but must return another day. Separate these tasks from first-visit completions.",
-      "Für einige Wohnungen fehlt die Zugangszusage. Das Team erreicht das Gebäude, muss aber wiederkommen. Trennen Sie diese Fälle von Erstabschlüssen."
+    "next": [
+      "yeni bakım planı",
+      "the new maintenance plan",
+      "der neue Wartungsplan"
+    ],
+    "withNext": [
+      "yeni bakım planıyla",
+      "with the new maintenance plan",
+      "mit dem neuen Wartungsplan"
+    ],
+    "one": [
+      "bir bakım işi",
+      "one repair",
+      "eine Reparatur"
+    ],
+    "many": [
+      "bakım işi",
+      "repairs",
+      "Reparaturen"
+    ],
+    "period": [
+      "bir ayın gideri",
+      "one month",
+      "ein Monat"
+    ],
+    "yields": [
+      "{n} bakım işi ilk ziyarette bitiyor.",
+      "{n} repairs are finished on the first visit.",
+      "{n} Reparaturen sind beim ersten Besuch erledigt."
+    ],
+    "story": [
+      "Bir bina yönetimi aylık iki bakım planını karşılaştırıyor. Gidere ekip ve yol giriyor. Yedek parçaların parasını bina sahibi ayrıca ödüyor.",
+      "A property manager compares two monthly maintenance plans. Costs cover labour and travel. The owner pays for spare parts separately.",
+      "Eine Hausverwaltung vergleicht zwei monatliche Wartungspläne. Die Kosten umfassen Arbeit und Anfahrt. Ersatzteile bezahlt der Eigentümer separat."
+    ],
+    "counted": [
+      "İlk ziyarette biten işler sayılıyor. Aynı arıza için gelen bütün bildirimler tek iş sayılıyor.",
+      "Repairs count when finished on the first visit. Several reports of the same fault count as one repair.",
+      "Es zählen Reparaturen, die beim ersten Besuch fertig werden. Mehrere Meldungen derselben Störung zählen als eine Reparatur."
+    ],
+    "drop": [
+      "Bazı daireler için giriş izni geç çıkabilir. O zaman ekip binaya gelse de işi yapamaz. Ekip başka bir gün yeniden gelir. Bu işleri ilk ziyarette bitenlerden ayrı yazın.",
+      "Permission to enter some flats may come late. The team then reaches the building but cannot do the work. The team has to return another day. Record these jobs separately from first-visit repairs.",
+      "Für einige Wohnungen kann die Zugangserlaubnis spät kommen. Dann ist das Team im Gebäude, kann aber nicht arbeiten. Es muss an einem anderen Tag wiederkommen. Erfassen Sie diese Fälle getrennt."
     ]
   },
   "industry_retail": {
@@ -614,25 +1402,60 @@ export const costs: Record<string, CostModel> = {
     "cost": 1080,
     "planned": 720,
     "limited": 480,
-    "unit": [
-      "Zamanında hazırlanan sipariş",
-      "Order ready on time",
-      "Pünktlich vorbereitete Bestellung"
-    ],
     "idea": [
-      "Bir zincir mağaza, müşteriye yakın şubeyi otomatik olarak seçmek isteyebilir. Ancak şubedeki son ürün raftan satılmışsa yeni sipariş başka bir noktaya yönlendirilir. Şube seçimine son stok kontrolünün saatini eklemek bu riski görünür kılabilir. İyileştirmeyi değerlendirirken verilen sözü ve gerçekleşen hazırlık saatini karşılaştırın.",
-      "A retailer might route orders to the nearest branch automatically. If the last item has sold, another branch must take over. Including the time of the last stock check could expose this risk. Compare promised and actual readiness.",
-      "Eine Kette könnte die nächste Filiale automatisch auswählen. Ist das letzte Stück verkauft, muss eine andere übernehmen. Die Zeit der letzten Bestandsprüfung kann dieses Risiko sichtbar machen. Vergleichen Sie zugesagte und tatsächliche Bereitstellung."
+      "Bir mağaza zinciri, siparişi müşteriye en yakın şubeye gönderebilir. O şubede son ürün az önce satılmış olabilir. O zaman siparişi başka bir şube hazırlar. Ürün sayısının en son ne zaman kontrol edildiğini yazın. Böylece bu sorunu erken görürsünüz. Söz verilen saati gerçek hazırlık saatiyle karşılaştırın.",
+      "A retail chain can send an order to the branch nearest to the customer. That branch may just have sold its last item. Another branch then prepares the order. Write down when the number of items was last checked. You can then spot this problem early. Compare the promised time with the time the order was really ready.",
+      "Eine Ladenkette kann eine Bestellung an die nächste Filiale geben. Dort wurde vielleicht gerade das letzte Stück verkauft. Dann bereitet eine andere Filiale die Bestellung vor. Notieren Sie, wann der Bestand zuletzt geprüft wurde. So erkennen Sie das Problem früh. Vergleichen Sie die zugesagte Zeit mit der tatsächlichen."
     ],
-    "setting": [
-      "Aynı kampanya günü için iki hazırlık planı değerlendiriliyor. Personel ve şubeler arası taşıma paketi sabit. Sipariş, tüm ürünleri belirtilen saate kadar teslim noktasına ulaşırsa sayılıyor.",
-      "Two fulfilment plans cover one promotion day. Staffing and transfer packages are fixed. Orders count only when all items reach the pickup point on time.",
-      "Zwei Pläne betreffen einen Aktionstag. Personal und Transportpakete sind fest. Nur vollständig und pünktlich am Abholort eingetroffene Bestellungen zählen."
+    "now": [
+      "bugünkü hazırlık planı",
+      "the current preparation plan",
+      "der bisherige Bereitstellungsplan"
     ],
-    "delay": [
-      "Şubelerin stok güncellemeleri gecikirse ürün arama süresi uzuyor. Geç hazırlanan siparişleri, hazır olduğu hâlde müşterinin daha sonra aldığı siparişlerden ayırın.",
-      "Delayed stock updates lengthen searches. Distinguish late preparation from customers collecting ready orders later.",
-      "Verspätete Bestandsmeldungen verlängern die Suche. Trennen Sie späte Bereitstellung von später Abholung fertiger Bestellungen."
+    "next": [
+      "yeni hazırlık planı",
+      "the new preparation plan",
+      "der neue Bereitstellungsplan"
+    ],
+    "withNext": [
+      "yeni hazırlık planıyla",
+      "with the new preparation plan",
+      "mit dem neuen Bereitstellungsplan"
+    ],
+    "one": [
+      "bir siparişin hazırlanması",
+      "preparing one order",
+      "die Bereitstellung einer Bestellung"
+    ],
+    "many": [
+      "sipariş",
+      "orders",
+      "Bestellungen"
+    ],
+    "period": [
+      "bir günün gideri",
+      "one day",
+      "ein Tag"
+    ],
+    "yields": [
+      "{n} sipariş zamanında hazır oluyor.",
+      "{n} orders are ready on time.",
+      "{n} Bestellungen sind pünktlich bereit."
+    ],
+    "story": [
+      "Bir mağaza zinciri, kampanya günü için iki planı karşılaştırıyor. Müşteriler siparişlerini teslim noktasından alıyor. Gidere çalışanlar ve şubeler arasındaki taşıma giriyor.",
+      "A retail chain compares two plans for a promotion day. Customers collect their orders from a pickup point. Costs cover staff and transfers between branches.",
+      "Eine Ladenkette vergleicht zwei Pläne für einen Aktionstag. Die Kundschaft holt Bestellungen an einer Abholstelle ab. Die Kosten umfassen Personal und Transporte zwischen Filialen."
+    ],
+    "counted": [
+      "Siparişin bütün ürünleri söz verilen saate kadar teslim noktasına gelmeli. Yalnız bu siparişler sayılıyor.",
+      "Orders count when every item reaches the pickup point on time.",
+      "Bestellungen zählen, wenn alle Artikel pünktlich an der Abholstelle sind."
+    ],
+    "drop": [
+      "Stok, satışa hazır ürün sayısıdır. Şubeler stok bilgisini geç yenileyebilir. O zaman çalışanlar ürünü daha uzun süre arar. Bazı siparişler geç hazırlanır. Müşterinin geç aldığı hazır siparişi bunlardan ayırın.",
+      "Branches may update their stock figures late. Staff then spend longer looking for items. Some orders are ready late. Keep these apart from ready orders that customers collect late.",
+      "Filialen können ihre Bestände zu spät aktualisieren. Dann sucht das Personal länger nach Artikeln. Manche Bestellungen werden zu spät fertig. Trennen Sie diese von fertigen Bestellungen, die später abgeholt werden."
     ]
   }
 }

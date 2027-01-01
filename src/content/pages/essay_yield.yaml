@@ -6,17 +6,17 @@
     "tr-TR": {
       "status": "published",
       "title": "İkinci vardiyanın ekonomisi",
-      "summary": "Bir üretim hattının değerini, ilk başarılı parçadan sonraki binlerce parça belirler."
+      "summary": "Robotun ilk parçayı kusursuz yapması yetmez. Asıl sayı, müşterinin gün sonunda kabul ettiği parçadır."
     },
     "en-GB": {
       "status": "published",
       "title": "The economics of a second shift",
-      "summary": "The value of a production line emerges in the thousands of parts that follow the first success."
+      "summary": "One perfect part from a robot is not enough. What counts is how many parts the customer accepts at the end of the day."
     },
     "de-DE": {
       "status": "published",
       "title": "Die zweite Schicht",
-      "summary": "Der Wert einer Fertigungslinie zeigt sich an den Tausenden Teilen nach dem ersten Erfolg."
+      "summary": "Ein perfektes Teil vom Roboter reicht nicht. Es zählt, wie viele Teile der Kunde am Ende des Tages abnimmt."
     }
   }
 }

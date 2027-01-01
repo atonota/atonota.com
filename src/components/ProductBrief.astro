@@ -1,11 +1,12 @@
 ---
+import { spelling } from '../i18n/pick.mjs';
 import { criteria, type Copy } from './productCriteria'
 
 const { ctx, record } = Astro.props
 const { title, slug } = ctx.tr(record)
 const group: string = record.topic.group
 const lang = ctx.locale === 'tr-TR' ? 0 : ctx.locale === 'de-DE' ? 1 : 2
-const local = (...values: Copy) => values[lang]
+const local = (...values: Copy) => spelling(ctx.locale)(values[lang])
 const cases: Record<string, { heading: string; steps: string[]; measure: string }> = {
   sales: {
     heading: local('Müşteri geçmişini korumak', 'Kundenverlauf erhalten', 'Preserving customer history'),
@@ -97,7 +98,7 @@ if (!example || !criterion) throw new Error('Eksik ürün örneği ' + group + '
 <section class="section brief">
   <div class="wrap">
     <h2>{local('Değerlendirme örneği', 'Beispiel für die Prüfung', 'Example assessment')}</h2>
-    <p class="brief__criterion">{criterion[lang]}</p>
+    <p class="brief__criterion">{local(...criterion)}</p>
     <h3>{example.heading}</h3>
     <ol class="brief__steps" data-group={group}>
       {example.steps.map((step, index) => <li><strong>{labels[group][index]}</strong><p>{step}</p></li>)}

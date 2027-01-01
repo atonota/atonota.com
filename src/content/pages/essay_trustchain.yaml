@@ -6,17 +6,17 @@
     "tr-TR": {
       "status": "published",
       "title": "Geçişin görünmeyen maliyeti",
-      "summary": "Yeni bir yazılımın yıllık lisans bedeli, kurumun değişim için ayıracağı bütçenin yalnızca bir bölümüdür."
+      "summary": "Yeni programın ücreti bellidir. Eski programdan geçerken harcanan emek ise kolay görünmez."
     },
     "en-GB": {
       "status": "published",
       "title": "The hidden cost of switching",
-      "summary": "Annual software fees cover only part of what an organisation spends on change."
+      "summary": "The price of a new program is known. The work of moving over from the old one is harder to see."
     },
     "de-DE": {
       "status": "published",
       "title": "Die verdeckten Wechselkosten",
-      "summary": "Die Lizenzgebühr deckt nur einen Teil des Aufwands für den Systemwechsel."
+      "summary": "Der Preis eines neuen Programms ist bekannt. Die Arbeit beim Wechsel vom alten Programm sieht man nicht so leicht."
     }
   }
 }

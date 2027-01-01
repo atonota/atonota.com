@@ -1,8 +1,9 @@
 ---
+import { translator } from '../i18n/pick.mjs';
 import Icon from './Icon.astro'
 interface Props { ctx: any; group: string; focus: string }
 const { ctx, group, focus } = Astro.props
-const t = (tr:string, en:string, de:string) => ctx.locale === 'de-DE' ? de : ctx.locale === 'en-GB' ? en : tr
+const t = translator(ctx.locale)
 const area = ctx.tr(ctx.records.pages.find((page:{id:string}) => page.id === focus))
 const {thesis, evidence, example} = area.texts
 const bridges: Record<string,string> = {

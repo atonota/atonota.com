@@ -1,14 +1,16 @@
 ---
+import { translator } from '../i18n/pick.mjs';
 import Icon from './Icon.astro'
 
 interface Props {
   lang: string
+  locale: string
   example: { labels: string[], frames: {action: string, cells: string[]}[] }
   insight: string
   exception: string
 }
-const {lang, example, insight, exception} = Astro.props
-const t = (tr:string, en:string, de:string) => lang === 'de' ? de : lang === 'en' ? en : tr
+const {locale, example, insight, exception} = Astro.props
+const t = translator(locale)
 const fields = example.labels.flatMap((label, index) => {
   const values = example.frames.map(frame => frame.cells[index])
   if (new Set(values).size < 2 || values.every((value,i) => value === example.frames[i].action)) return []

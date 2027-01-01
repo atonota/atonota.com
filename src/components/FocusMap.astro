@@ -1,15 +1,16 @@
 ---
+import { pick, translator } from '../i18n/pick.mjs';
 import Icon from './Icon.astro';
 import FocusOrbit from './FocusOrbit.astro';
 interface Props { ctx: any; directory?: boolean }
 const { ctx, directory = false } = Astro.props;
 const page = (id: string) => ctx.tr(ctx.records.pages.find((record: any) => record.id === id));
 const copy = page('investment_focus');
-const explore = {
+const explore = pick({
   'tr-TR': '15 alanı inceleyin',
   'en-GB': 'Explore all 15 fields',
   'de-DE': 'Alle 15 Bereiche'
-}[ctx.locale as 'tr-TR' | 'en-GB' | 'de-DE'];
+}, ctx.locale);
 const groups = [
   ['ai', 'chips', 'quantum'],
   ['power', 'centres', 'cloud'],
@@ -20,11 +21,11 @@ const groups = [
 const pairs = [['ai', 'centres'], ['power', 'centres'], ['cloud', 'software']];
 const area = (id: string) => page('focus_' + id);
 const target = (id: string) => directory ? '#' + id : ctx.page('focus_' + id);
-const [clear, prompt] = ctx.locale === 'tr-TR'
-  ? ['Seçimi temizleyin', 'İlişkiyi görmek için bir alan çifti seçin.']
-  : ctx.locale === 'de-DE'
-    ? ['Auswahl aufheben', 'Wählen Sie zwei verknüpfte Bereiche aus der Liste.']
-    : ['Clear selection', 'Choose a pair of areas to see how they relate.'];
+const [clear, prompt] = translator(ctx.locale)(
+  ['Seçimi temizleyin', 'İlişkiyi görmek için bir alan çifti seçin.'],
+  ['Clear selection', 'Choose a pair of areas to see how they relate.'],
+  ['Auswahl aufheben', 'Wählen Sie zwei verknüpfte Bereiche aus der Liste.'],
+);
 ---
 <section class="section band" aria-labelledby="focus-map">
   <div class="wrap focus-layout">

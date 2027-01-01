@@ -55,7 +55,7 @@ export function pathOf(collection: string, id: string, locale: string) {
 }
 
 export const localeOfPath = (path: string) =>
-  path.startsWith('en-gb') ? 'en-GB' : path.startsWith('tr') ? 'tr-TR' : 'de-DE';
+  path.startsWith('en-gb') ? 'en-GB' : path.startsWith('en-us') ? 'en-US' : path.startsWith('tr') ? 'tr-TR' : 'de-DE';
 
 /** Reason shown for checks whose subject is demo content, which never ships (src/lib/demo.mjs). */
 export const HIDDEN = 'demo content is not published (src/lib/demo.mjs); the check returns once real content exists';

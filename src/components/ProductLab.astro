@@ -1,4 +1,5 @@
 ---
+import { pick, translator } from '../i18n/pick.mjs';
 import { productExample } from './ProductLabExamples'
 import ProductComparison from './ProductComparison.astro'
 import ProductSignal from './ProductSignal.astro'
@@ -7,14 +8,15 @@ import { exceptions } from '../data/product-exceptions.mjs'
 
 interface Props {
   lang: string
+  locale: string
   slug: string
   insight: string
 }
-const { lang, slug, insight } = Astro.props
-const example = productExample(slug, lang)
-const signal = example && signalFor(slug,example,lang)
-const exception = exceptions[slug as keyof typeof exceptions][lang === 'de' ? 'de-DE' : lang === 'en' ? 'en-GB' : 'tr-TR']
-const t = (tr: string, en: string, de: string) => lang === 'de' ? de : lang === 'en' ? en : tr
+const { lang, locale, slug, insight } = Astro.props
+const example = productExample(slug, lang, locale)
+const signal = example && signalFor(slug,example,locale)
+const exception = pick(exceptions[slug as keyof typeof exceptions], locale)
+const t = translator(locale)
 const editable = slug === 'email-marketing' || slug === 'web-content' || slug === 'graphic-design'
 const slider = ['calendar','drawing','ledger','bars','stock'].includes(example?.layout ?? '') && (example?.frames.length ?? 0) === 3
 const amount = (value: string) => parseFloat(value.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.'))
@@ -165,7 +167,7 @@ const summaries = example?.frames.map(({action,cells}) => {
           </div>
         </div>
       </product-lab>
-      <ProductComparison lang={lang} example={example} insight={insight} exception={exception} />
+      <ProductComparison lang={lang} locale={locale} example={example} insight={insight} exception={exception} />
     </div>
   </section>
 )}

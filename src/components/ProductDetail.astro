@@ -1,4 +1,5 @@
 ---
+import { pick, spelling } from '../i18n/pick.mjs';
 import ProductWorkshop from './ProductWorkshop.astro';
 import ParticleField from './ParticleField.astro';
 import ProductBrief from './ProductBrief.astro';
@@ -39,8 +40,8 @@ const copy = {
     contactText: `Schreiben Sie „${tr.title}“ in den Betreff Ihrer E-Mail. Ein Beispiel aus Ihrem Arbeitsalltag hilft uns, Ihren Bedarf zu verstehen.`,
   },
 };
-const locale = ctx.locale as keyof typeof copy;
-const labels = copy[locale];
+const locale = ctx.locale;
+const labels = pick(copy, locale);
 const criterionIndex = locale === 'tr-TR' ? 0 : locale === 'de-DE' ? 1 : 2;
 const status = ctx.tr(ctx.records.pages.find((page: any) => page.id === 'product_status'));
 const { group, related } = record.topic;
@@ -102,7 +103,7 @@ const corecore = ctx.record('portfolio', 'corecore');
       </div>
     </div>
   </section>
-  <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} insight={insight[locale]} />
+  <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} locale={locale} insight={pick(insight, locale)} />
   <ProductBrief ctx={ctx} record={record} />
   <ProductWorkshop ctx={ctx} record={record} />
   <ProductInvestment ctx={ctx} group={group} focus={insight.focus} />
@@ -124,7 +125,7 @@ const corecore = ctx.record('portfolio', 'corecore');
                 <h3>{linked.contactTitle}</h3>
                 <p>{linked.scenario}</p>
                 <h3>{labels.criterion}</h3>
-                <p>{criteria[linked.slug][criterionIndex]}</p>
+                <p>{spelling(locale)(criteria[linked.slug][criterionIndex])}</p>
               </details>
             </li>
             );

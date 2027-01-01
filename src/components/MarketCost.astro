@@ -1,4 +1,5 @@
 ---
+import { spelling } from '../i18n/pick.mjs';
 import type { CostModel } from '../data/market-costs'
 interface Props {
   model: CostModel
@@ -6,77 +7,158 @@ interface Props {
   lang: 0 | 1 | 2
 }
 const { model, locale, lang } = Astro.props
-const { base, count, cost, planned, limited, unit, setting, delay } = model
-const copy = (tr: string, en: string, de: string) => [tr,en,de][lang]
-const amount = new Intl.NumberFormat(locale, { style:'currency', currency:'EUR', minimumFractionDigits:2 })
+const { base, count, cost, planned, limited } = model
+const spell = spelling(locale)
+const copy = (tr: string, en: string, de: string) => spell([tr,en,de][lang])
 const number = new Intl.NumberFormat(locale)
-const percent = new Intl.NumberFormat(locale, { style:'percent', maximumFractionDigits:1, signDisplay:'exceptZero' })
-const money = (value: number) => amount.format(value)
-const threshold = Math.ceil(cost * count / base)
+// Whole euros stay whole. The unbroken space keeps the amount and its sign on one line.
+const money = (value: number) => {
+  const digits = Number.isInteger(value) ? 0 : 2
+  return lang === 0
+    ? new Intl.NumberFormat(locale, { minimumFractionDigits:digits, maximumFractionDigits:digits }).format(value)+'\u00a0€'
+    : new Intl.NumberFormat(locale, { style:'currency', currency:'EUR', minimumFractionDigits:digits, maximumFractionDigits:digits }).format(value)
+}
+const percent = new Intl.NumberFormat(locale, { style:'percent', maximumFractionDigits:0 })
+const text = (key: 'now' | 'next' | 'withNext' | 'one' | 'many' | 'period' | 'yields' | 'story' | 'counted' | 'drop') => spell(model[key][lang])
+const start = (value: string) => value.charAt(0).toLocaleUpperCase(locale)+value.slice(1)
+const now = start(text('now')), next = start(text('next')), withNext = text('withNext'), one = text('one')
+const amount = (total: number) => number.format(total)+' '+text('many')
+const spend = (budget: number) => copy(
+  start(text('period'))+' '+money(budget)+'.',
+  start(text('period'))+' costs '+money(budget)+'.',
+  start(text('period'))+' kostet '+money(budget)+'.'
+)
+const formula = (budget: number, total: number) => money(budget)+' ÷ '+amount(total)+' = '+money(budget / total)
+
 const reference = base / count
+// The smallest whole number at which the second option costs no more per result than the first.
+const threshold = Math.ceil(cost * count / base)
 const maximum = Math.max(reference, cost / limited, cost / planned)
-const width = (value:number) => value / maximum
+const width = (value: number) => value / maximum
 const scenarios = [
-  { id: 'planned', label: copy('Planlanan miktar', 'Planned volume', 'Geplante Menge'), total: planned },
-  { id: 'limited', label: copy('Düşük miktar', 'Lower volume', 'Geringere Menge'), total: limited },
-]
-const formula = (budget:number, total:number) => money(budget)+' ÷ '+number.format(total)
+  { id:'planned', total:planned, label:copy('İşler beklendiği gibi giderse', 'If things go as expected', 'Wenn es läuft wie erwartet') },
+  { id:'limited', total:limited, label:copy('Beklenenden az olursa', 'If there are fewer than expected', 'Wenn es weniger werden als erwartet') },
+].map(scenario => {
+  const price = cost / scenario.total
+  const cheaper = price < reference
+  const gap = money(Math.abs(Math.round((price - reference) * 100) / 100))
+  const share = Math.abs(price / reference - 1) * 100
+  const exact = Math.abs(share - Math.round(share)) < 1e-6
+  const ratio = (exact ? '' : copy('yaklaşık ', 'about ', 'etwa '))+percent.format(share / 100)
+  return {
+    ...scenario, price,
+    verdict: cheaper
+      ? copy(start(withNext)+' '+one+' daha ucuza geliyor.', start(withNext)+', '+one+' costs less.', start(withNext)+' kostet '+one+' weniger.')
+      : copy(start(withNext)+' '+one+' daha pahalıya geliyor.', start(withNext)+', '+one+' costs more.', start(withNext)+' kostet '+one+' mehr.'),
+    detail: copy(
+      start(one)+' '+money(reference)+' yerine '+money(price)+' tutuyor. Fark '+gap+', yani '+ratio+'.',
+      'The cost is '+money(price)+' instead of '+money(reference)+'. That is '+gap+' '+(cheaper ? 'less' : 'more')+', or '+ratio+'.',
+      'Die Kosten betragen '+money(price)+' statt '+money(reference)+'. Das sind '+gap+' '+(cheaper ? 'weniger' : 'mehr')+', also '+ratio+'.'
+    ),
+  }
+})
 ---
 <section class="model" data-cost-model aria-labelledby="market-cost-title">
-  <header>
-    <p class="caption">{copy('Kurgusal maliyet hesabı', 'Illustrative cost calculation', 'Fiktive Kostenrechnung')}</p>
-    <h3 id="market-cost-title">{unit[lang]}</h3>
-    <p>{setting[lang]}</p>
-    <p>{copy('Örnekteki tutarlar piyasa fiyatı değildir. İki durumda da ikinci seçeneğin toplam gideri sabit kalır.', 'Figures are illustrative. The second option has the same total cost in both scenarios.', 'Die Zahlen sind fiktiv. Die Gesamtkosten der zweiten Variante bleiben in beiden Fällen gleich.')}</p>
-  </header>
+  <div class="story">
+    <header>
+      <p class="caption">{copy('Kurgusal örnek hesap', 'Worked example with invented figures', 'Rechenbeispiel mit erfundenen Zahlen')}</p>
+      <h3 id="market-cost-title">{copy(
+        start(withNext)+' '+one+' daha ucuza gelir mi?',
+        'Does '+one+' cost less '+withNext+'?',
+        'Kostet '+one+' '+withNext+' weniger?'
+      )}</h3>
+      <p>{text('story')}</p>
+      <p>{text('counted')}</p>
+      <p>{copy('Bu örnek kurgudur. Sayılar gerçek fiyat değildir.', 'This example is fictional. The figures are not real prices.', 'Dieses Beispiel ist erfunden. Die Zahlen sind keine echten Preise.')}</p>
+    </header>
+    <div class="sides">
+      <div data-cost-option="now">
+        <h4>{now}</h4>
+        <p>{spend(base)} {text('yields').replace('{n}', number.format(count))}</p>
+      </div>
+      <div data-cost-option="next">
+        <h4>{next}</h4>
+        <p>{spend(cost)} {copy(
+          'Beklenen sayı '+amount(planned)+'. Sayı azalsa da gider aynı kalır.',
+          'The expected number is '+amount(planned)+'. The cost stays the same even if the number falls.',
+          'Erwartet werden '+amount(planned)+'. Die Kosten bleiben gleich, auch wenn die Zahl sinkt.'
+        )}</p>
+      </div>
+    </div>
+  </div>
   <div class="experiment">
     <fieldset>
-      <legend>{copy('İkinci seçeneğin miktarını seçin', 'Choose the volume for option two', 'Menge für die zweite Variante wählen')}</legend>
+      <legend>{copy('Sonucu görmek için bir durum seçin', 'Choose a case to see the result', 'Wählen Sie einen Fall, um das Ergebnis zu sehen')}</legend>
       <div class="options">
         {scenarios.map(({id, label, total}, index) =>
           <label class="choice">
             <input type="radio" name="market-volume" value={id} checked={index === 0}/>
-            <span>{label} ({number.format(total)})</span>
+            <span><b>{label}</b> <span class="amount">{amount(total)}</span></span>
           </label>
         )}
       </div>
     </fieldset>
     <div class="result">
-      <div>
-        <p>{copy('Mevcut birim maliyet','Current unit cost','Bisherige Stückkosten')}</p>
-        <span class="formula">{formula(base,count)}</span>
-        <strong>{money(reference)}</strong>
-        <div class="track" aria-hidden="true"><div style={'--proportion:'+width(reference)}></div></div>
+      <h4>{copy('Sonuç', 'Result', 'Ergebnis')}</h4>
+      <div class="variants" aria-live="polite" aria-atomic="true">
+        {scenarios.map(({id, verdict, detail}) =>
+          <div data-case={id} data-cost-result={id}>
+            <strong>{verdict}</strong>
+            <p>{detail}</p>
+          </div>
+        )}
       </div>
-      <div>
-        <p>{copy('İkinci seçenekte birim maliyet','Unit cost for option two','Stückkosten der zweiten Variante')}</p>
-        <div class="variants" aria-live="polite" aria-atomic="true">
-          {scenarios.map(({id, total}) =>
-            <div data-cost-result={id}>
-              <span class="formula">{formula(cost,total)}</span>
-              <strong>{money(cost/total)}</strong>
-              <span>{copy('Mevcut maliyete göre değişim', 'Change from current cost', 'Änderung zum bisherigen Wert')} {percent.format(cost / total / reference - 1)}</span>
-            </div>
-          )}
+      <div class="bars" aria-hidden="true">
+        <div>
+          <p class="bar-label"><span>{now}</span><b>{money(reference)}</b></p>
+          <div class="track"><div style={'--proportion:'+width(reference)}></div></div>
         </div>
-        <div class="track" aria-hidden="true"><div class="alternate" style={'--expected:'+width(cost/planned)+';--limited:'+width(cost/limited)}></div></div>
+        <div>
+          <p class="bar-label"><span>{next}</span><span class="variants">{scenarios.map(({id, price}) => <b data-case={id}>{money(price)}</b>)}</span></p>
+          <div class="track"><div class="alternate" style={'--expected:'+width(cost/planned)+';--limited:'+width(cost/limited)}></div></div>
+        </div>
+      </div>
+      <div class="working">
+        <p>{copy('Hesapta toplam gider sayıya bölünüyor.', 'The total cost is divided by the number.', 'Die Gesamtkosten werden durch die Anzahl geteilt.')}</p>
+        <p><span>{now}</span> <span class="formula">{formula(base, count)}</span></p>
+        <div><span>{next}</span> <span class="variants">{scenarios.map(({id, total}) => <span class="formula" data-case={id}>{formula(cost, total)}</span>)}</span></div>
       </div>
     </div>
-    <p class="minimum">{copy(
-      'İkinci seçenekte mevcut birim maliyeti aşmamak için gereken en az miktar',
-      'Minimum volume for option two to match or beat the current unit cost',
-      'Mindestmenge für höchstens die bisherigen Stückkosten in Variante zwei'
-    )} <b>{number.format(threshold)}</b></p>
+    <div class="minimum">
+      <h4>{copy('Sayı en az kaç olmalı?', 'What is the lowest number that works?', 'Welche Anzahl ist mindestens nötig?')}</h4>
+      <p>{copy(
+        start(withNext)+' en az ', start(withNext)+', at least ', start(withNext)+' sind mindestens '
+      )}<b>{amount(threshold)}</b>{copy(
+        ' gerekir. Sayı bunun altında kalırsa '+one+' daha pahalıya gelir.',
+        ' are needed. With fewer, '+one+' costs more.',
+        ' nötig. Bei weniger kostet '+one+' mehr.'
+      )}</p>
+    </div>
   </div>
-  <div class="reason">
-    <h4>{copy('Miktar neden düşebilir?', 'What could reduce volume?', 'Warum könnte die Menge sinken?')}</h4>
-    <p>{delay[lang]}</p>
+  <div class="reasons">
+    <div>
+      <h4>{copy('Bu neden önemli?', 'Why does this matter?', 'Warum ist das wichtig?')}</h4>
+      <p>{copy(
+        'İki durumda da '+money(cost)+' harcanıyor. Sayı azalınca aynı para daha az sonuç için ödenmiş olur. Bu yüzden karar vermeden önce kötü durumu da hesaplayın.',
+        'Both cases cost '+money(cost)+'. When the number falls, the same money pays for fewer results. So work out the weaker case before you decide.',
+        'Beide Fälle kosten '+money(cost)+'. Sinkt die Zahl, bringt dasselbe Geld weniger Ergebnisse. Rechnen Sie deshalb vor der Entscheidung auch den schlechteren Fall durch.'
+      )}</p>
+    </div>
+    <div>
+      <h4>{copy('Sayı neden düşebilir?', 'Why might the number fall?', 'Warum könnte die Zahl sinken?')}</h4>
+      <p>{text('drop')}</p>
+    </div>
   </div>
 </section>
 <style>
-  .model, header, .experiment, .result, .reason { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--sp-3); align-content: start; }
-  .model { gap: var(--sp-5) var(--sp-7); }
-  p, h3, h4, fieldset, legend { margin: 0; padding: 0; }
+  .model, .story, header, .sides, .experiment, .result, .bars, .minimum, .reasons, .working { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-3); align-content:start; }
+  .model { gap:var(--sp-5) var(--sp-7); }
+  .story, .reasons { gap:var(--sp-5); }
+  .sides { gap:var(--sp-4); }
+  p, h3, h4, fieldset, legend { margin:0; padding:0; }
+  h4 { font-size:var(--fs-text); }
+  h4 + p { margin-block-start:var(--sp-1); }
+  .minimum h4 + p { margin-block-start:0; }
   .caption, strong { color:var(--c-primary-ink); font-weight:var(--fw-strong); }
   .experiment { background:var(--c-surface); padding:var(--sp-4); gap:var(--sp-5); font-variant-numeric:tabular-nums; }
   fieldset { border:0; min-inline-size:0; }
@@ -84,28 +166,32 @@ const formula = (budget:number, total:number) => money(budget)+' ÷ '+number.for
   .options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--action-min)),1fr)); gap:var(--sp-2); margin-block-start:var(--sp-3); }
   .choice { padding-block:var(--sp-2); transition:background-color var(--dur-fast) var(--ease); }
   .choice span { min-inline-size:0; }
+  .choice b, .amount { display:block; }
   .choice:hover { background-color:var(--c-surface-2); }
   .choice:has(:checked) { background-color:var(--c-primary-soft); }
   .choice:active { background-color:var(--c-lab-press); }
-  .formula { color:var(--c-ink-2); }
   strong { display:block; font-size:var(--fs-lead); }
+  strong + p { margin-block-start:var(--sp-2); }
+  /* Both cases share one grid cell, so the taller one sets the height and the page never jumps. */
   .variants { display:grid; grid-template-columns:minmax(0,1fr); }
-  [data-cost-result] { grid-area:1 / 1; }
-  .experiment:has([value="planned"]:checked) [data-cost-result="limited"],
-  .experiment:has([value="limited"]:checked) [data-cost-result="planned"] { visibility:hidden; }
+  .variants > [data-case] { grid-area:1 / 1; }
+  .experiment:has([value="planned"]:checked) [data-case="limited"],
+  .experiment:has([value="limited"]:checked) [data-case="planned"] { visibility:hidden; }
+  .bar-label { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 var(--sp-3); }
+  .bar-label .variants { text-align:end; }
   .track { margin-block-start:var(--sp-2); background:var(--c-surface-2); }
   .track div { block-size:var(--sp-2); transform-origin:left; transform:scaleX(var(--proportion)); background:var(--c-ink-2); transition:transform var(--dur-slow) var(--ease); }
   .track .alternate { --proportion:var(--expected); background:var(--c-primary-ink); }
   .experiment:has([value="limited"]:checked) .alternate { --proportion:var(--limited); }
-  .minimum { border-block-start:var(--line-w) solid var(--c-line); padding-block-start:var(--sp-3); }
-  .minimum b { display:block; font-size:var(--fs-h3); }
-  h4 { font-size:var(--fs-text); }
+  .working { color:var(--c-ink-2); gap:var(--sp-2); }
+  .working .formula { display:block; }
+  .minimum { border-block-start:var(--line-w) solid var(--c-line); padding-block-start:var(--sp-4); }
   @media(min-width:54rem) {
-    .model { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows:auto 1fr; }
+    .model { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto 1fr; }
     .experiment { grid-column:2; grid-row:1 / 3; }
-    .reason { grid-column:1; grid-row:2; }
+    .reasons { grid-column:1; grid-row:2; }
   }
   @media(prefers-reduced-motion:reduce) {
-    .track div { transition:none; }
+    .track div, .choice { transition:none; }
   }
 </style>

@@ -1,4 +1,5 @@
 ---
+import { pick } from '../i18n/pick.mjs';
 import MarketReview from './MarketReview.astro'
 interface Props {
   ctx: import('astro').ComponentProps<typeof MarketReview>['ctx']
@@ -419,10 +420,9 @@ const fields: Record<string, Field> = {
     ],
   },
 }
-const locale = ctx.locale === 'tr-TR' || ctx.locale === 'de-DE' ? ctx.locale : 'en-GB'
-const t = labels[locale]
+const t = pick(labels, ctx.locale)
 const field = fields[id]
-const review = field?.[locale]
+const review = field && pick(field, ctx.locale)
 ---
 {review && <MarketReview ctx={ctx} id={id} />}
 {review && (

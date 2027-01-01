@@ -5,8 +5,11 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { site, company, SITE_BASE } from '../site.config.mjs';
-import status from '../product-status.json' with { type: 'json' };
+import statusSource from '../product-status.json' with { type: 'json' };
 import { withoutDemo } from '../lib/demo.mjs';
+import { withAmerican } from '../i18n/american.mjs';
+
+const status = withAmerican(statusSource);
 
 export const TOKENS = {
   holding: site.holdingName,
@@ -49,7 +52,10 @@ export function fillTokens(value, where) {
 
 // The CLI checks and the Astro build must see the same localised status.
 export function parseRecord(text, folder, where) {
-  const record = fillTokens(parse(text), where);
+  // American English is derived before the tokens are filled: names and addresses stay untouched.
+  const source = parse(text);
+  if (source?.translations) source.translations = withAmerican(source.translations);
+  const record = fillTokens(source, where);
   if (folder === 'portfolio' && !record.demo) {
     for (const [locale, translation] of Object.entries(record.translations)) {
       const label = status.products[record.id]?.labels[locale];

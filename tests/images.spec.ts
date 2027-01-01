@@ -138,10 +138,10 @@ for (const width of [320, 1366]) {
   });
 }
 
-test('photo pages exist in all three languages', () => {
+test('photo pages exist in every language', () => {
   const withPhoto = ROUTES.filter((r) => r.record.image).map((r) => rel(r.path));
   // Demo pages never ship, so fewer pages carry a photo; every language still has the same set.
   const count = (prefix: string) => withPhoto.filter((p) => p === prefix || p.startsWith(`${prefix}/`)).length;
-  for (const prefix of ['de', 'en-gb', 'tr']) expect(count(prefix), prefix).toBeGreaterThanOrEqual(5);
-  expect(new Set(['de', 'en-gb', 'tr'].map(count)).size).toBe(1);
+  for (const prefix of ['de', 'en-gb', 'en-us', 'tr']) expect(count(prefix), prefix).toBeGreaterThanOrEqual(5);
+  expect(new Set(['de', 'en-gb', 'en-us', 'tr'].map(count)).size).toBe(1);
 });

@@ -14,6 +14,9 @@ const ALLOWED_HOSTS = new Set(['github.com', 'docs.github.com', ...[site.corecor
 const LEGAL_HOSTS = new Set([
   'datenschutz.hessen.de',
   'www.kvkk.gov.tr',
+  'ico.org.uk',
+  'cppa.ca.gov',
+  'oag.ca.gov',
   'yandex.com',
   'policies.google.com',
   'tools.google.com',

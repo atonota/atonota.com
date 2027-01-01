@@ -1,13 +1,14 @@
 ---
+import { pick } from '../i18n/pick.mjs';
 import { focusSources } from '../lib/focus-sources.mjs';
 interface Props { ctx: any; id: keyof typeof focusSources }
 const { ctx, id } = Astro.props;
 const [organisation, name, url] = focusSources[id];
-const text = {
+const text = pick({
   'tr-TR': ['Kaynak ve yayın bilgisi', 'Kurumsal yazar', 'Kaynak inceleme tarihi'],
   'en-GB': ['Source and publication details', 'Corporate author', 'Source reviewed'],
   'de-DE': ['Quelle und Veröffentlichung', 'Verfasser', 'Quellenprüfung'],
-}[ctx.locale as 'tr-TR' | 'en-GB' | 'de-DE'];
+}, ctx.locale);
 const reviewed = '2026-12-30';
 ---
 <section class="section band" aria-labelledby="publication">

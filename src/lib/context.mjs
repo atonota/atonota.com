@@ -5,7 +5,8 @@ import { familyLink } from 'bulunabilirlik/language';
 import { LOCALES } from './registry.mjs';
 import { pageHref, recordHref, resolveLinks } from './site-data.mjs';
 
-const PREFIXES = Object.fromEntries(LOCALES.map((l) => [l.code, l.prefix]));
+// The sister sites have one English edition, so American readers arrive there.
+const PREFIXES = Object.fromEntries(LOCALES.map((l) => [l.code, l.code === 'en-US' ? '/en-gb' : l.prefix]));
 
 export function makeContext({ locale, records, routes, route }) {
   // Sister sites open in the language of this page; every other address stays as it is.
@@ -35,7 +36,7 @@ export function makeContext({ locale, records, routes, route }) {
     record: (collection, id) => recordHref(records, collection, id, locale),
     // A paragraph that holds only a link is a standalone control: it gets the full hit area.
     html: (html, where) =>
-      resolveLinks(html ?? '', records, locale, where).replace(/href="(https:[^"]+)"/g, (m, href) => `href="${external(href)}"`).replace(/<p>\s*<a href="([^"]+)">([^<]+)<\/a>\s*<\/p>/g, '<p><a class="more" href="$1">$2</a></p>'),
+      resolveLinks(html ?? '', records, locale, where).replace(/<a (href="[^"]+")>((?:[\w-]+\.)+[a-z]{2,})<\/a>/g, '<a translate="no" $1>$2</a>').replace(/href="(https:[^"]+)"/g, (m, href) => `href="${external(href)}"`).replace(/<p>\s*<a href="([^"]+)">([^<]+)<\/a>\s*<\/p>/g, '<p><a class="more" href="$1">$2</a></p>'),
     /** Resolves a target written in content: "/~page/id", "/~collection/id" or an absolute URL. */
     target: (value, where) => {
       const m = /^\/~([a-z_]+)\/([a-z0-9_-]+)$/.exec(value);

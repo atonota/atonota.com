@@ -1,10 +1,11 @@
 ---
+import { translator } from '../i18n/pick.mjs';
 import { cases } from './GuideLabCases'
 import GuideLabIndex from './GuideLabIndex.astro'
 import LabScene from './LabScene.astro'
 interface Props { lang:string; path:string; ctx:any }
 const {lang,path,ctx} = Astro.props
-const t = (tr:string,en:string,de:string) => lang==='de' ? de : lang==='en' ? en : tr
+const t = translator(ctx.locale)
 const slug = path.split('/')[1]
 const example = cases(t,ctx.money)[slug]
 const pilot = slug==='pilot-proje'

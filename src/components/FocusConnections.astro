@@ -1,4 +1,5 @@
 ---
+import { spelling } from '../i18n/pick.mjs';
 import {questions} from '../data/constraints';
 import Icon from './Icon.astro';
 interface Props { ctx: any; id: string }
@@ -23,6 +24,7 @@ const links: Record<string,string[]> = {
 };
 const title = (key: string) => ctx.tr(ctx.records.pages.find((record: any) => record.id === 'focus_'+key)).title;
 const lang=ctx.locale==='tr-TR'?0:ctx.locale==='de-DE'?2:1;
+const spell = spelling(ctx.locale);
 const heading = ctx.locale==='tr-TR' ? 'Bağlantılı alanlar' : ctx.locale==='de-DE' ? 'Verwandte Bereiche' : 'Related areas';
 ---
 <section class="section wrap boundary">
@@ -30,7 +32,7 @@ const heading = ctx.locale==='tr-TR' ? 'Bağlantılı alanlar' : ctx.locale==='d
   <div class="columns">
     {questions[area].map((row,i)=><div>
       <h3>{[['Ticari eşik','Commercial threshold','Wirtschaftliche Schwelle'],['Yetki ve sorumluluk','Authority and responsibility','Befugnis und Verantwortung']][i][lang]}</h3>
-      <p>{row[lang]}</p>
+      <p>{spell(row[lang])}</p>
     </div>)}
   </div>
 </section>

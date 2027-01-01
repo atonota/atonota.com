@@ -55,9 +55,11 @@ const colours = [
       <h2>{copy.assets}</h2>
       <fieldset class="chips" data-brand hidden>
         <legend class="chips-legend">{copy.background}</legend>
-        {[copy.light,copy.dark].map((label,i)=>
-          <label class="chip-option"><input type="radio" name="lab-bg" value={i} checked={!i}/><span aria-hidden="true">✓</span>{label}</label>
-        )}
+        <div class="segments">
+          {[copy.light,copy.dark].map((label,i)=>
+            <label class="chip-option"><input type="radio" name="lab-bg" value={i} checked={!i}/><span aria-hidden="true">✓</span>{label}</label>
+          )}
+        </div>
       </fieldset>
       {assets.map(({ext, light, dark},i) => (
         <div class="asset">
@@ -181,7 +183,29 @@ const colours = [
   [data-copy-status] {flex-basis:100%;color:var(--c-primary-ink);}
   [data-copy-fallback] {max-width:var(--measure);user-select:all;}
   .chips {justify-content:start;min-width:0;margin:0;}
-  .chip-option {flex:0 1 auto;gap:var(--sp-2);}
+  /* One control with two joined halves. Both halves are equally wide, and the tick has its own place at the
+     start with the same room at the end: the word stays centred and nothing moves when the choice changes. */
+  .segments {
+    --tick-room:calc(var(--sp-4) + 1em + var(--sp-1));
+    display:inline-grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-inline-size:100%;
+    border-radius:var(--r-pill);
+    background:var(--c-surface-2);
+  }
+  .segments .chip-option {padding-inline:var(--tick-room);}
+  .segments .chip-option span {position:absolute;inset-inline-start:var(--sp-4);}
+  /* The keyboard bar is straight, so the shared surface also loses its lower corners while it shows. */
+  :global(html[data-kbd]) .segments:has(input:focus),
+  :global(html:not(.js)) .segments:has(input:focus-visible) {
+    border-end-start-radius:0;
+    border-end-end-radius:0;
+  }
+  /* Enlarged text on a phone: the halves stand one above the other, still on one surface. */
+  @container filters (max-width:16rem) {
+    .segments {grid-template-columns:minmax(0,1fr);border-radius:var(--r-lg);}
+    .segments .chip-option {border-radius:var(--r-lg);}
+  }
   .chip-option:not(:has(input:checked)) span {visibility:hidden;}
   .asset {display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:flex-start;}
   .asset details {flex:1 1 var(--lab-choice-min);min-width:0;}

@@ -2,15 +2,18 @@
 // Sentences are whole messages with named placeholders ({name}); plurals use Intl.PluralRules.
 // PSEUDO=1 at build time turns on pseudo-localisation: every message grows by about 40 percent
 // and uses accented letters, so layout problems with long German text show up early.
-import deDE from './de-DE.json';
-import enGB from './en-GB.json';
-import trTR from './tr-TR.json';
+import deDE from './de-DE.json' with { type: 'json' };
+import enGB from './en-GB.json' with { type: 'json' };
+import trTR from './tr-TR.json' with { type: 'json' };
 import { site } from '../site.config.mjs';
+import { withAmerican } from './american.mjs';
 import { DATE_OPTIONS } from './format.mjs';
 
 export { DATE_OPTIONS };
 
-const MESSAGES = { 'de-DE': deDE, 'en-GB': enGB, 'tr-TR': trTR };
+// The language names itself; every other American message is derived from the British one.
+const enUS = { language: { name: 'English (US)' } };
+export const MESSAGES = withAmerican({ 'de-DE': deDE, 'en-GB': enGB, 'en-US': enUS, 'tr-TR': trTR });
 const PSEUDO = typeof process !== 'undefined' && process.env && process.env.PSEUDO === '1';
 
 const ACCENTS = { a: 'á', e: 'é', i: 'í', o: 'ö', u: 'ü', c: 'ç', n: 'ñ', s: 'š', y: 'ý', z: 'ž', A: 'Å', E: 'É', I: 'Î', O: 'Ö', U: 'Ü', C: 'Ç', N: 'Ñ', S: 'Š' };

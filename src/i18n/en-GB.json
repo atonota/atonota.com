@@ -272,7 +272,7 @@
     "save": "Save selection"
   },
   "language": {
-    "name": "English",
+    "name": "English (UK)",
     "title": "Choose your language",
     "text": "Which language would you like to read this website in?",
     "confirm": "Continue",
@@ -305,5 +305,6 @@
   },
   "toc": {
     "title": "On this page"
-  }
+  },
+  "table": { "scrollHint": "The table is wider than the screen. Scroll it sideways to see the rest." }
 }

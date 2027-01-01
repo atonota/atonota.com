@@ -1,10 +1,11 @@
 ---
 // One 404 page for every address (GitHub Pages serves a single 404.html). It has a minimal
-// header and footer with the logo and the three locale homes, and one block per language in
-// the order Deutsch, English (UK), Türkçe. A small script reads the path prefix, moves the
+// header and footer with the logo and the locale homes, and one block per language in
+// the order Deutsch, English (UK), English (US), Türkçe. A small script reads the path prefix, moves the
 // matching block first and sets the page language and title. Without JavaScript the order stays.
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
+import Flag from '../components/Flag.astro';
 import { loadSite } from '../lib/content';
 import { makeContext } from '../lib/context.mjs';
 import { LOCALES } from '../lib/registry.mjs';
@@ -27,7 +28,7 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
           <Logo />
         </a>
         <ul class="min-langs" data-language-links>
-          {blocks.map((b) => <li><a class="nav-link" href={b.home} hreflang={b.code} lang={b.code}>{b.name}</a></li>)}
+          {blocks.map((b) => <li><a class="nav-link" href={b.home} hreflang={b.code} lang={b.code}><Flag locale={b.code} />{b.name}</a></li>)}
         </ul>
       </div>
     </div>
@@ -35,7 +36,7 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
 
   {
     blocks.map((b, i) => (
-      <section class="section nf-block" lang={b.code} data-title={b.title} data-home={b.home} data-skip={b.ctx.t('meta.skip')} aria-labelledby={`nf-${b.code}`}>
+      <section class="section nf-block" lang={b.code} data-title={b.title} data-home={b.home} data-skip={b.ctx.t('meta.skip')} aria-label={`${b.ctx.t('notFound.title')}, ${b.name}`}>
         <div class="wrap">
           <div class="not-found">
             <p class="kicker">{b.ctx.t('notFound.eyebrow')}</p>
@@ -57,7 +58,7 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
         <Logo play="view" />
       </p>
       <ul class="footer-inline" data-language-links>
-        {blocks.map((b) => <li><a class="footer-link" href={b.home} hreflang={b.code} lang={b.code}>{b.ctx.t('meta.homeName')}</a></li>)}
+        {blocks.map((b) => <li><a class="footer-link" href={b.home} hreflang={b.code} lang={b.code}><Flag locale={b.code} />{b.ctx.t('meta.homeName')}<span class="sr-only">, {b.name}</span></a></li>)}
       </ul>
     </div>
   </footer>

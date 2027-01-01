@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { withAmerican } from '../src/i18n/american.mjs';
 import { parse } from 'yaml';
 import { HEADER_NAV, FOOTER_COLUMNS, SITEMAP_GROUPS, LOCALE_CODES, PAGE_REGISTRY, registryPath } from '../src/lib/registry.mjs';
 
-const home = parse(readFileSync(new URL('../src/content/pages/home.yaml', import.meta.url), 'utf8'));
+const home = withAmerican(parse(readFileSync(new URL('../src/content/pages/home.yaml', import.meta.url), 'utf8')));
 const links = groups => groups.flatMap(group => group.pages ?? [group.page]);
 
 test('Product directory has eight distinct destinations covering 73 areas', () => {
-  const groups = JSON.parse(readFileSync(new URL('../src/data/product-vision.json', import.meta.url), 'utf8'));
+  const groups = withAmerican(JSON.parse(readFileSync(new URL('../src/data/product-vision.json', import.meta.url), 'utf8')));
   assert.equal(groups.length, 8);
   assert.equal(new Set(groups.map(group => group.id)).size, groups.length);
   assert.equal(groups.flatMap(group => group.items).length, 73);
@@ -30,12 +31,13 @@ for (const locale of LOCALE_CODES) {
     const [approach, focus] = {
       'tr-TR': ['Yaklaşımımız', 'Alanlarımız'],
       'en-GB': ['Our approach', 'Our focus'],
+      'en-US': ['Our approach', 'Our focus'],
       'de-DE': ['Unser Ansatz', 'Unsere Bereiche'],
     }[locale];
     assert.equal(texts.hero.secondary, focus);
     assert.ok(texts.approach.md.includes('[' + approach + '](/~page/approach)'));
     for (const [id, label] of [['approach', approach], ['investment_focus', focus]]) {
-      const page = parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8'));
+      const page = withAmerican(parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8')));
       assert.equal(PAGE_REGISTRY[id][locale][0], label);
       assert.equal(page.translations[locale].title, label);
     }
@@ -66,7 +68,7 @@ test('Investment focus is a first-class multilingual directory with 15 distinct 
     assert.equal(new Set(paths).size, 15);
     assert.ok(paths.every(path => path.startsWith(base + '/')));
     for (const id of ids) {
-      const entry = parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8'));
+      const entry = withAmerican(parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8')));
       assert.equal(entry.translations[locale].status, 'published');
       assert.ok(entry.translations[locale].summary);
     }
@@ -79,7 +81,7 @@ test('The 15 investment notes each have a named source, evidence, uncertainty an
   assert.deepEqual(Object.keys(focusSources).sort(), Object.keys(FOCUS_PAGES).sort());
   for (const [id, [publisher, name, url]] of Object.entries(focusSources)) {
     assert.ok(publisher && name && new URL(url).protocol === 'https:');
-    const page = parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8'));
+    const page = withAmerican(parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8')));
     for (const locale of LOCALE_CODES) {
       const {thesis, evidence, example} = page.translations[locale].texts;
       assert.ok(thesis.md && evidence.lead && example.lead);
@@ -91,7 +93,7 @@ test('The 15 investment notes each have a named source, evidence, uncertainty an
 test('Investment criteria speak for the investor, while application instructions stay on the founder path', async () => {
   const { FOCUS_PAGES } = await import('../src/lib/focus-registry.mjs');
   for (const id of Object.keys(FOCUS_PAGES)) {
-    const { translations } = parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8'));
+    const { translations } = withAmerican(parse(readFileSync(new URL('../src/content/pages/' + id + '.yaml', import.meta.url), 'utf8')));
     for (const locale of LOCALE_CODES) {
       const criteria = translations[locale].texts.evidence.lead;
       assert.doesNotMatch(criteria, /^(?:Compare|Show|List|Describe|Provide)\b|\b(?:gösterin|karşılaştırın|belirtin|açıklayın|paylaşın)\b|\bSie\b/u, id + ' ' + locale);

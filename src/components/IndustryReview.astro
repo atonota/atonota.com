@@ -1,4 +1,5 @@
 ---
+import { spelling } from '../i18n/pick.mjs';
 import MarketReview from './MarketReview.astro'
 interface Props {
   ctx: import('astro').ComponentProps<typeof MarketReview>['ctx']
@@ -198,10 +199,10 @@ const examples: Record<string, Example> = {
 }
 
 const { ctx, id } = Astro.props
-const language = ctx.locale === 'tr-TR' ? 0 : ctx.locale === 'en-GB' ? 1 : 2
+const language = ctx.locale === 'tr-TR' ? 0 : ctx.locale === 'de-DE' ? 2 : 1
 const example = examples[id]
 const [title, intro, a, first, b, second, c, third, exception] =
-  example?.lines.map(line => line[language]) ?? []
+  example?.lines.map(line => spelling(ctx.locale)(line[language])) ?? []
 const rows = [[a, first], [b, second], [c, third]]
 const label = ['Kurgusal örnek', 'Illustrative example', 'Fiktives Beispiel'][language]
 const caution = ['Dikkat edilecek nokta', 'What to watch for', 'Worauf Sie achten sollten'][language]

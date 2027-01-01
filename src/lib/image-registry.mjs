@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { withAmerican } from '../i18n/american.mjs';
 
 export const IMAGE_DIR = 'src/assets/images';
 export const REGISTRY_FILE = 'src/data/images.yaml';
@@ -20,7 +21,7 @@ export function parseRegistry(text) {
     }
     e.downloaded = String(e.downloaded instanceof Date ? e.downloaded.toISOString().slice(0, 10) : e.downloaded);
   }
-  return list;
+  return list.map((e) => (e.alt ? { ...e, alt: withAmerican(e.alt) } : e));
 }
 
 export function loadRegistry(root = '.') {
