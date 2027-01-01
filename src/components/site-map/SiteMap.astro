@@ -112,15 +112,14 @@ const summary = t('Özet', 'Summary', 'Kurzinfo');
       <ol class="results" role="list" data-results hidden></ol>
       <div class="empty" data-empty hidden>
         <p data-none="search">{t('Aramanıza uyan sayfa bulunamadı.', 'No page matches your search.', 'Zu Ihrer Suche gibt es keine Seite.')}</p>
+        <p data-none="filtered" hidden>{t('Seçtiğiniz süzgeçler, aramanıza uyan sayfaları gizliyor.', 'Your filters hide the pages that match your search.', 'Ihre Filter blenden die passenden Seiten aus.')}</p>
         <p data-none="filter" hidden>{t('Seçiminize uyan sayfa bulunamadı.', 'No page matches your choice.', 'Zu Ihrer Auswahl gibt es keine Seite.')}</p>
         <div data-suggestions hidden>
-          <p class="empty-title">{t('Yakın sayfalar', 'Close matches', 'Ähnliche Seiten')}</p>
+          <p class="empty-title" id="close-title" data-suggestions-title="close">{t('Yakın sayfalar', 'Close matches', 'Ähnliche Seiten')}</p>
+          <p class="empty-title" id="outside-title" data-suggestions-title="outside" hidden>{t('Süzgeçlerin dışında kalan uygun sayfalar', 'Matching pages outside your filters', 'Passende Seiten außerhalb Ihrer Filter')}</p>
           <ul role="list"></ul>
         </div>
-        <div class="bar-actions">
-          <button class="btn btn-secondary" type="button" data-clear hidden>{t('Süzgeçleri temizle', 'Clear filters', 'Filter zurücksetzen')}</button>
-          <a class="btn btn-secondary" href={ctx.page('contact')}>{t('Bize yazın', 'Write to us', 'Schreiben Sie uns')}</a>
-        </div>
+        <a class="btn btn-secondary" href={ctx.page('contact')}>{t('Bize yazın', 'Write to us', 'Schreiben Sie uns')}</a>
       </div>
     </div>
   </div>

@@ -531,8 +531,14 @@ html.js .info {
   gap: var(--sp-4);
 }
 
+.empty > .btn {
+  justify-self: start;
+}
+
 .empty ul {
   list-style: none;
+  display: grid;
+  gap: var(--sp-2);
 }
 
 .empty-title {

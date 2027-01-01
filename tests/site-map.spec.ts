@@ -312,3 +312,55 @@ test('choosing a page moves neither its name nor its button', async ({ page }) =
     expect([await text(), await button()]).toEqual(from);
   }
 });
+
+test('a search that only the filter keeps empty names the filter and shows the matching pages', async ({ page }) => {
+  await open(page, `${TR}?type=legal`);
+  const [filtered, search, filter] = ['filtered', 'search', 'filter'].map((name) => page.locator(`[data-none="${name}"]`));
+  for (const [words, title] of [['CRM', 'CRM'], ['ik', 'Çekirdek İK']]) {
+    await query(page).fill(words);
+    expect(await count(page)).toBe(0);
+    await expect(filtered).toBeVisible();
+    await expect(search).toBeHidden();
+    await expect(filter).toBeHidden();
+    await expect(page.locator('[data-suggestions-title="close"]')).toBeHidden();
+    await expect(page.locator('[data-suggestions-title="outside"]')).toBeVisible();
+    await expect(page.locator('[data-suggestions] a').filter({ hasText: title }).first()).toBeVisible();
+  }
+  // Without a match anywhere the message speaks of the search again.
+  await query(page).fill('muhasbe');
+  await expect(search).toBeVisible();
+  await expect(filtered).toBeHidden();
+  await expect(page.locator('[data-suggestions-title="close"]')).toBeVisible();
+  // Clearing the filter keeps the words and shows the results.
+  await query(page).fill('CRM');
+  await page.locator('[data-clear]').click();
+  await expect(results(page).first()).toHaveText('CRM');
+});
+
+for (const locale of LOCALE_CODES) {
+  test(`the filtered-out message is heard, complete and fits the page (${locale})`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await open(page, at(locale));
+    await query(page).fill('a');
+    const everywhere = await count(page);
+    expect(everywhere).toBeGreaterThan(5);
+    await open(page, `${at(locale)}?type=industry&role=candidate`);
+    await query(page).fill('a');
+    const message = page.locator('[data-none="filtered"]');
+    await expect(message).toBeVisible();
+    await expect(page.locator('[data-status]')).toContainText(await message.innerText());
+    await expect(page.locator('[data-clear]:visible')).toHaveCount(1);
+    const list = page.getByRole('list', { name: await page.locator('[data-suggestions-title="outside"]').innerText() });
+    await expect(list.getByRole('link')).toHaveCount(everywhere);
+    await expect(page.locator('[data-status]')).toContainText(`: ${everywhere}.`);
+    expect((await page.locator('[data-clear]').boundingBox())!.y).toBeLessThan((await list.boundingBox())!.y);
+    await expect(page).toHaveURL((url) => [...url.searchParams.keys()].join() === 'type,role');
+    await query(page).press('ArrowDown');
+    await expect(list.getByRole('link').first()).toBeFocused();
+    const axe = await new AxeBuilder({ page }).include('[data-site-map="pages"]').analyze();
+    expect(axe.violations.map((v) => v.id)).toEqual([]);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+  });
+}

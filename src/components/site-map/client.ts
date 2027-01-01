@@ -145,13 +145,17 @@ function setOpen(open: (d: HTMLDetailsElement, i: number) => boolean) {
   requestAnimationFrame(() => { setByScript = false; });
 }
 
+function placeOf(entry: any) {
+  const where = element('p', 'result-place');
+  where.append(...entry.places.map((p: string) => element('span', '', p)));
+  return where;
+}
+
 function showResults(list: any[]) {
   results.replaceChildren(...list.map((e) => {
     const item = document.createElement('li');
-    const where = element('p', 'result-place');
-    where.append(...e.places.map((p: string) => element('span', '', p)));
     const head = element('div', 'result-head');
-    head.append(link(e), where);
+    head.append(link(e), placeOf(e));
     item.append(head, element('p', 'result-summary', e.summary));
     return item;
   }));
@@ -164,7 +168,9 @@ function update() {
   const allowed = entries.filter((e) => (!type || e.kind === type) && (!role || e.roles.includes(role)));
   const words = query.value.trim();
   const found = words ? search(allowed, words) : allowed;
-  const close = words && !found.length ? suggest(entries, words) : [];
+  // Pages that match but lie outside the chosen filters come before mere look-alikes.
+  const outside = words && !found.length && filtered ? search(entries, words) : [];
+  const close = words && !found.length && !outside.length ? suggest(entries, words) : [];
 
   tree.hidden = !!words || !found.length;
   results.hidden = !words || !found.length;
@@ -177,13 +183,19 @@ function update() {
   $('[data-filter-toggle]').toggleAttribute('data-active', filtered);
 
   if (words) showResults(found);
-  $('[data-none="search"]', empty).hidden = !words;
-  $('[data-none="filter"]', empty).hidden = !!words;
+  const reason = outside.length ? 'filtered' : words ? 'search' : 'filter';
+  for (const message of $$('[data-none]', empty)) message.hidden = message.dataset.none !== reason;
   const suggestions = $('[data-suggestions]', empty);
-  suggestions.hidden = !close.length;
-  $('ul', suggestions).replaceChildren(...close.map((e) => {
+  const offered = outside.length ? outside : close;
+  suggestions.hidden = !offered.length;
+  for (const title of $$('[data-suggestions-title]', suggestions)) title.hidden = (title.dataset.suggestionsTitle === 'outside') !== (outside.length > 0);
+  const heading = $(`#${outside.length ? 'outside' : 'close'}-title`);
+  $('ul', suggestions).setAttribute('aria-labelledby', heading.id);
+  // The reason and the list are on the page already; the status line says them to screen readers.
+  if (!found.length) status.append(element('span', 'sr-only', `. ${$(`[data-none="${reason}"]`, empty).textContent}${offered.length ? ` ${heading.textContent}: ${offered.length}.` : ''}`));
+  $('ul', suggestions).replaceChildren(...offered.map((e) => {
     const item = document.createElement('li');
-    item.append(link(e));
+    item.append(link(e), placeOf(e));
     return item;
   }));
 
