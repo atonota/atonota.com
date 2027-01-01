@@ -1,0 +1,99 @@
+---
+// One choice out of several. The options stand in one frame; the chosen ground slides to the new choice.
+// The script that moves the ground is in Ecosystem.astro. Without JavaScript the choice has no effect and is hidden.
+interface Props {
+  name: string;
+  legend: string;
+  options: { value: string; label: string }[];
+  /** Without it no option is chosen at the start. */
+  checked?: string;
+}
+const { name, legend, options, checked } = Astro.props;
+---
+<fieldset class="slide-choice">
+  <legend>{legend}</legend>
+  <div class="frame" data-slide>
+    <span class="thumb" data-thumb aria-hidden="true"></span>
+    {options.map((option) => (
+      <label class="chip-option option">
+        <input type="radio" name={`eco-${name}`} value={option.value} checked={option.value === checked} autocomplete="off" />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>
+<style>
+  .slide-choice {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-block-end: var(--sp-2);
+    padding: 0;
+    color: var(--c-ink);
+    font-weight: var(--fw-medium);
+  }
+
+  .frame {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    padding: var(--sp-1);
+    border: var(--line-w) solid var(--c-line-strong);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+    /* The ground keeps its old place for a moment when the window gets narrower. */
+    overflow: clip;
+  }
+
+  .thumb {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    border-radius: var(--r-sm);
+    background: var(--c-inverse);
+    opacity: 0;
+    transition-property: transform, width, height;
+    transition-duration: var(--dur);
+    transition-timing-function: var(--ease);
+  }
+
+  .frame[data-ready] .thumb {
+    opacity: 1;
+  }
+
+  .frame .option {
+    flex: 1 1 auto;
+    max-width: 100%;
+    padding-inline: var(--sp-3);
+    border-radius: var(--r-sm);
+    background: transparent;
+    transition: color var(--dur) var(--ease), background-color var(--dur-fast) var(--ease);
+  }
+
+  .frame .option:not(:has(input:checked)):hover {
+    background: var(--c-surface-3);
+  }
+
+  .frame .option:has(input:checked) {
+    background: var(--c-inverse);
+  }
+
+  .frame[data-ready] .option:has(input:checked) {
+    background: transparent;
+  }
+
+  .option span {
+    min-width: 0;
+  }
+
+  @media (forced-colors: active) {
+    .frame .option:has(input:checked) span {
+      text-decoration: underline;
+      text-decoration-thickness: var(--focus-bar);
+    }
+  }
+</style>

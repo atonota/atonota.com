@@ -19,7 +19,7 @@ translations:
   tr-TR:
     status: published
     title: Teknoloji ekosistemi
-    summary: Teknoloji ekosisteminde kimlik, platform ve uygulama birbirini tamamlar. Her biri kullanıcının işleminde farklı bir rol üstlenir.
+    summary: Ekosistemde ortak bir hesap, ortak bir platform ve 73 ürün planı var. Aşağıda parçaları seçebilir, kendi senaryonuzu kurabilir ve örnek işleri deneyebilirsiniz.
     texts:
       example:
         title: İki şirkette çalışan bir muhasebeci
@@ -34,13 +34,13 @@ translations:
         title: Davet yetkisi
         text: İkinci şirkette davet izni yoksa muhasebeci üye davet edemez. İlk şirketteki izin burada geçmez.
       boundary:
-        title: Şirket kayıtları nerede tutulur?
+        title: Her şirketin kaydı ayrı durur
         md: "{{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Amaç, bir şirketin yedeğini diğer şirketlerin kayıtlarına başvurmadan alabilmek. [Veri ayrımı üzerine araştırma](/~page/research)."
       docs:
         title: Teknik belgeler
         md: "[{{idpass}} ile giriş]({{idpass_url}}) ve [{{corecore}} mimarisi]({{corecore_dev}}) hakkında bilgi alın. İş uygulamaları için [ürün durumunu](/~page/product_status) kontrol edin."
       network:
-        title: Kimlik, platform ve uygulama nasıl bağlanır?
+        title: Kimlik, platform ve uygulamanın görevleri
         md: |-
           Kimlik hizmeti işlemi kimin başlattığını doğrular. Platform farklı uygulamaların yararlandığı ortak hizmetleri sunar. Uygulama ise kullanıcının yapmak istediği işe ait adımları gösterir.
 
@@ -48,7 +48,7 @@ translations:
   en-GB:
     status: published
     title: Technology ecosystem
-    summary: Identity, platform and application services play distinct roles in the technology ecosystem as a user completes a task.
+    summary: The ecosystem has one shared account, one shared platform and 73 planned products. Explore its parts below, build your own scenario and try the examples.
     texts:
       example:
         title: An accountant working for two companies
@@ -63,7 +63,7 @@ translations:
         title: Check invitation rights
         text: Without invitation rights at the second company, the accountant cannot invite colleagues there. Permissions from the first company do not carry over.
       boundary:
-        title: Where do company records live?
+        title: Each company’s records stay separate
         md: The {{corecore}} design calls for a separate site and database per company. The aim is to back up one company’s records independently of the others. [Research on data separation](/~page/research).
       docs:
         title: Technical documentation
@@ -77,7 +77,7 @@ translations:
   de-DE:
     status: published
     title: Technologieökosystem
-    summary: Identität, Plattform und Anwendung übernehmen im Technologieökosystem unterschiedliche Aufgaben bei einem Vorgang.
+    summary: Das Ökosystem umfasst ein gemeinsames Konto, eine gemeinsame Plattform und 73 geplante Produkte. Erkunden Sie die Teile, erstellen Sie ein Szenario und testen Sie die Beispiele.
     texts:
       example:
         title: Eine Buchhalterin betreut zwei Unternehmen
@@ -92,7 +92,7 @@ translations:
         title: Einladungsrecht prüfen
         text: Ohne entsprechende Berechtigung darf sie im zweiten Unternehmen niemanden einladen. Die Rechte des ersten Unternehmens gelten dort nicht.
       boundary:
-        title: Wo liegen die Firmendaten?
+        title: Firmendaten bleiben getrennt
         md: Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll sich der Datenbestand eines Unternehmens unabhängig sichern lassen. [Forschung zur Datentrennung](/~page/research).
       docs:
         title: Technische Dokumentation

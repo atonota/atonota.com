@@ -71,7 +71,7 @@ for(const slug of ['web-content','email-marketing']){
 }
 test('scene icons remain within their nodes',async({page})=>{
   await page.setViewportSize({width:393,height:852});
-  await open(page,'tr/ekosistem');
+  await open(page,'tr/is-ortaklari');
   const icons=page.locator('.scene .symbol');
   await expect(icons.first()).toBeVisible();
   expect(await icons.evaluateAll(list=>list.every(icon=>icon.getBoundingClientRect().width<32))).toBe(true);

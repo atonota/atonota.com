@@ -1,0 +1,73 @@
+---
+// Every planned product by area. All links are in the HTML; the script only hides the other areas.
+import SlideChoice from './SlideChoice.astro';
+import { PRODUCT_NOTES } from '../../data/ecosystem-products.mjs';
+import { groups, products } from '../../lib/products.mjs';
+
+interface Props {
+  ctx: any;
+  eco: any;
+}
+const { ctx, eco } = Astro.props;
+const { ui, nodes } = eco;
+const L = (map: any) => map[ctx.locale];
+const short = (id: string) => L(nodes.find((node: any) => node.id === id).short);
+const count = (n: number) => `${ctx.number(n)} ${L(ui.plans)}`;
+const first = groups[0];
+---
+<div class="eco-stack products eco" data-eco-products data-area={first.id}>
+  <SlideChoice
+    name="area"
+    legend={L(ui.area)}
+    options={[...groups.map((g: any) => ({ value: g.id, label: short(g.id) })), { value: 'all', label: L(ui.all) }]}
+    checked={first.id}
+  />
+  <p class="count eco-note" role="status" data-all={count(products.length)}>{count(first.items.length)}</p>
+  {groups.map((group: any) => (
+    <section data-group={group.id} data-count={count(group.items.length)} data-on={group === first ? '' : undefined} aria-labelledby={`eco-list-${group.id}`}>
+      <h3 id={`eco-list-${group.id}`}>{L(group.title)}</h3>
+      <ul role="list">
+        {group.items.map((item: any) => (
+          <li data-slug={item.slug} data-related={products.find((p: any) => p.id === `product-${item.slug}`)!.topic.related.map((id: string) => id.slice(8)).join(' ')}>
+            <a href={ctx.record('products', `product-${item.slug}`)}>{L(item)}</a>
+            <p class="eco-note">{L(item.description ?? PRODUCT_NOTES[item.slug])}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+<style>
+  .products {
+    gap: var(--sp-5);
+  }
+
+  :global(html.js) [data-group]:not([data-on]) {
+    display: none;
+  }
+
+  h3 {
+    margin-block-end: var(--sp-3);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    column-gap: var(--sp-6);
+  }
+
+  li {
+    min-width: 0;
+    padding-block: var(--sp-2) var(--sp-3);
+    border-block-start: var(--line-w) solid var(--c-line);
+  }
+
+  /* The full list shows names only, so all areas fit on a few screens. */
+  [data-area="all"] li p {
+    display: none;
+  }
+
+  [data-area="all"] li {
+    padding-block: 0;
+  }
+</style>
