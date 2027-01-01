@@ -63,6 +63,16 @@ test('arrow keys change the situation and the focus mark is a straight bar', asy
   expect(await focusIndicatorProblem(page)).toBe('');
 });
 
+test('very large text on a small phone keeps whole words in every box', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await open(page, path('de-DE'));
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  // A column narrower than six letter heights breaks ordinary words into single letters.
+  const columns = await page.locator('.weak p, .options p, .mit dd, .mit > p, .scope li > span').evaluateAll((all) => all.map((e) => ({ text: e.textContent!.slice(0, 30), ems: e.getBoundingClientRect().width / parseFloat(getComputedStyle(e).fontSize) })));
+  expect(columns.length).toBeGreaterThan(20);
+  expect(columns.filter(({ ems }) => ems < 6 && ems > 0).filter(({ text }) => text.length > 20)).toEqual([]);
+});
+
 test('forced colours keep the keyboard focus visible on the marked choice', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only Chromium emulates forced colours');
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });

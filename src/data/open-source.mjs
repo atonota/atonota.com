@@ -182,9 +182,9 @@ export const CASES = [
 export const AI_NOTE = {
   title: ['Açık yapay zekâ için ayrı bir tanım var', 'Open source AI has its own definition', 'Für Open-Source-KI gibt es eine eigene Definition'],
   text: [
-    'Ağırlıklar, modelin eğitimde öğrendiği sayılardır. Yalnız bu sayıları yayımlamak tanıma yetmez. Eğitim ve çalıştırma kodu ile eğitim verisinin ayrıntılı bilgisi de gerekir.',
-    'Weights are the numbers a model learned in training. Publishing only these numbers does not meet the definition. It also requires the code for training and running the model, and detailed information about the training data.',
-    'Gewichte sind die Zahlen, die ein Modell im Training gelernt hat. Nur diese Zahlen zu veröffentlichen genügt der Definition nicht. Nötig sind auch der Code für Training und Betrieb sowie genaue Angaben zu den Trainingsdaten.',
+    'Açık kaynak tanımını yapan Open Source Initiative, yapay zekâ için ayrı bir tanım yayımladı. Ağırlıklar, modelin eğitimde öğrendiği sayılardır. Yalnız bu sayıları yayımlamak tanıma yetmez. Eğitim ve çalıştırma kodu ile eğitim verisinin ayrıntılı bilgisi de gerekir.',
+    'The Open Source Initiative maintains the definition of open source. It has published a separate one for AI. Weights are the numbers a model learned in training. Publishing only these numbers does not meet the definition. It also requires the code for training and running the model, and detailed information about the training data.',
+    'Die Open Source Initiative pflegt die Definition von Open Source. Für KI hat sie eine eigene veröffentlicht. Gewichte sind die Zahlen, die ein Modell im Training gelernt hat. Nur diese Zahlen zu veröffentlichen genügt der Definition nicht. Nötig sind auch der Code für Training und Betrieb sowie genaue Angaben zu den Trainingsdaten.',
   ],
   source: { href: 'https://opensource.org/ai/open-source-ai-definition', label: ['Açık kaynak yapay zekâ tanımı 1.0', 'Open Source AI Definition 1.0', 'Open Source AI Definition 1.0 (Englisch)'] },
 };

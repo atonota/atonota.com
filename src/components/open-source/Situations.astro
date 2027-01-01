@@ -66,6 +66,8 @@ const { t } = Astro.props;
     transition: transform var(--dur) var(--ease);
   }
   .switcher .chip-option { min-inline-size: 0; padding: var(--sp-3); border-radius: 0; background: transparent; font-weight: var(--fw-medium); overflow-wrap: break-word; }
+  /* The name changes colour in step with the ground that slides under it. */
+  .switcher .chip-option { transition-duration: var(--dur); }
   .chip-option > span { min-inline-size: 0; }
   .switcher .chip-option:hover:not(:has(input:checked)) { background: var(--c-surface-2); }
   .switcher .chip-option:has(input:checked) > span { text-decoration: underline; text-underline-offset: var(--underline-offset); }
@@ -102,6 +104,11 @@ const { t } = Astro.props;
     .situations:has([value="5"]:checked) [data-case="5"] { visibility: visible; opacity: 1; transition: opacity var(--dur) var(--ease) var(--dur-fast), visibility var(--dur) var(--ease) var(--dur-fast); }
   }
 
+  /* Very large text on a small phone: the words need the room more than the padding does. */
+  @container situations (max-width: 13rem) {
+    .cases { padding: var(--sp-3); }
+    .weak { flex-direction: column; padding: 0; background: transparent; }
+  }
   @container situations (min-width: 18rem) {
     .switcher { --cols: 2; --rows: 3; --x: var(--x2, 0); --y: var(--y2, 0); }
   }
