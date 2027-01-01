@@ -7,31 +7,31 @@
     "partsPerUnit": 1000,
     "copy": {
       "tr-TR": {
-        "title": "Bir iş ne kadar elektrik harcıyor?",
+        "title": "Bir işin harcadığı elektrik",
         "story": "Yazıdaki veri merkezi bir günde toplam {total} elektrik harcıyor. kWh, elektrik faturasında yazan ölçüdür. 1 kWh, 1.000 Wh eder. Toplam elektrik bu örnekte hep aynı kalıyor.",
-        "question": "Bir günde kaç iş zamanında bitiyor?",
+        "label": "Bir günde zamanında biten iş sayısı",
         "count": "{n} iş",
         "result": "Zamanında biten her iş için {value} elektrik harcanıyor.",
         "why": "Bu örnekte az elektrik iyi sonuçtur. Zamanında biten iş çoğalınca iş başına harcanan elektrik azalır. Zamanında biten iş azalınca iş başına harcanan elektrik artar. Bu yüzden işlemcinin hızından önce zamanında biten işi sayarız.",
-        "caution": "Toplam elektrik de değişebilir. Örneğin sıcak bir günde soğutma daha çok elektrik harcayabilir. Karar vermeden önce toplam elektriğe ve biten işe birlikte bakın."
+        "caution": "Gerçek hayatta toplam elektrik de değişebilir. Örneğin sıcak bir günde soğutma daha çok elektrik harcayabilir. Karar vermeden önce toplam elektriğe ve biten işe birlikte bakın."
       },
       "en-GB": {
-        "title": "How much electricity does one job use?",
+        "title": "Electricity used by one job",
         "story": "The data centre in the article uses {total} of electricity in a day. kWh is the unit printed on an electricity bill. 1 kWh equals 1,000 Wh. The total always stays the same in this example.",
-        "question": "How many jobs finish on time in a day?",
+        "label": "Jobs finished on time in a day",
         "count": "{n} jobs",
         "result": "Each job finished on time uses {value} of electricity.",
-        "why": "In this example, less electricity is the better result. When more jobs finish on time, each job uses less electricity. When fewer jobs finish on time, each job uses more. That is why we count the jobs finished on time before we look at processor speed.",
-        "caution": "The total electricity may change too. For example, cooling may use more electricity on a hot day. Look at the total and the finished jobs together before you decide."
+        "why": "In this example, less electricity is the better result. When more jobs finish on time, each job uses less electricity. When fewer jobs finish on time, each job uses more. That is why we count jobs finished on time before we look at processor speed.",
+        "caution": "In real life, the total electricity may change too. For example, cooling may use more electricity on a hot day. Look at the total and the finished jobs together before you decide."
       },
       "de-DE": {
-        "title": "Wie viel Strom braucht ein Auftrag?",
+        "title": "Stromverbrauch für einen Auftrag",
         "story": "Das Rechenzentrum aus dem Text verbraucht an einem Tag insgesamt {total} Strom. kWh ist die Einheit auf der Stromrechnung. 1 kWh sind 1.000 Wh. Die Strommenge bleibt in diesem Beispiel immer gleich.",
-        "question": "Wie viele Aufträge werden an einem Tag pünktlich fertig?",
+        "label": "Pünktlich fertige Aufträge an einem Tag",
         "count": "{n} Aufträge",
         "result": "Jeder pünktlich erledigte Auftrag braucht {value} Strom.",
         "why": "In diesem Beispiel ist weniger Strom das bessere Ergebnis. Werden mehr Aufträge pünktlich fertig, braucht jeder Auftrag weniger Strom. Werden weniger pünktlich fertig, braucht jeder Auftrag mehr. Deshalb zählen wir zuerst die pünktlichen Aufträge und sehen dann auf das Tempo des Prozessors.",
-        "caution": "Auch die gesamte Strommenge kann sich ändern. An einem heißen Tag braucht die Kühlung zum Beispiel vielleicht mehr Strom. Sehen Sie vor einer Entscheidung auf beides: den gesamten Strom und die fertigen Aufträge."
+        "caution": "In der Praxis kann sich auch die gesamte Strommenge ändern. An einem heißen Tag braucht die Kühlung zum Beispiel vielleicht mehr Strom. Sehen Sie vor einer Entscheidung auf den gesamten Strom und die fertigen Aufträge."
       }
     }
   },
@@ -40,31 +40,31 @@
     "start": 600,
     "copy": {
       "tr-TR": {
-        "title": "Kabul edilen bir kapak kaça mal oluyor?",
+        "title": "Kabul edilen bir kapağın gideri",
         "story": "Yazıdaki fabrika bir vardiyada toplam {total} harcıyor. Bu paranın içinde maaş, metal ve elektrik var. Toplam bu örnekte hep aynı kalıyor.",
-        "question": "Müşteri bu vardiyadan kaç kapak kabul ediyor?",
+        "label": "Müşterinin kabul ettiği kapak sayısı",
         "count": "{n} kapak",
         "result": "Fabrika, kabul edilen her kapak için {value} harcamış oluyor.",
         "why": "Bu örnekte düşük tutar fabrika için iyidir. Kabul edilen kapak çoğalınca her kapağın gideri azalır. Kabul edilen kapak azalınca her kapağın gideri artar. Bu yüzden robotun hızından önce kabul edilen kapağı sayarız.",
-        "caution": "Toplam gider de değişebilir. Örneğin yeniden işlenen kapaklar için daha çok çalışmak gerekebilir. Bu yüzden toplam gidere ve kabul edilen kapağa birlikte bakın."
+        "caution": "Gerçek hayatta toplam gider de değişebilir. Örneğin yeniden işlenen kapaklar için daha çok çalışmak gerekebilir. Bu yüzden toplam gidere ve kabul edilen kapağa birlikte bakın."
       },
       "en-GB": {
-        "title": "What does one accepted lid cost?",
+        "title": "The cost of one accepted lid",
         "story": "The factory in the article spends {total} in total on one shift. This money covers wages, metal and electricity. The total always stays the same in this example.",
-        "question": "How many lids from this shift does the customer accept?",
+        "label": "Lids the customer accepts",
         "count": "{n} lids",
         "result": "The factory has spent {value} for each accepted lid.",
         "why": "In this example, a lower amount is better for the factory. When more lids are accepted, each lid costs less. When fewer lids are accepted, each lid costs more. That is why we count accepted lids before we look at robot speed.",
-        "caution": "The total cost may change too. For example, reworking lids may take extra hours. Look at the total cost and the accepted lids together before you decide."
+        "caution": "In real life, the total cost may change too. For example, reworking lids may take extra hours. Look at the total cost and the accepted lids together before you decide."
       },
       "de-DE": {
-        "title": "Was kostet ein abgenommener Deckel?",
+        "title": "Kosten für einen abgenommenen Deckel",
         "story": "Die Fabrik aus dem Text gibt für eine Schicht insgesamt {total} aus. Darin stecken Löhne, Metall und Strom. Die Summe bleibt in diesem Beispiel immer gleich.",
-        "question": "Wie viele Deckel aus dieser Schicht nimmt der Kunde ab?",
+        "label": "Vom Kunden abgenommene Deckel",
         "count": "{n} Deckel",
         "result": "Die Fabrik hat für jeden abgenommenen Deckel {value} ausgegeben.",
         "why": "In diesem Beispiel ist ein niedriger Betrag gut für die Fabrik. Nimmt der Kunde mehr Deckel ab, kostet jeder Deckel weniger. Nimmt er weniger ab, kostet jeder Deckel mehr. Deshalb zählen wir zuerst die abgenommenen Deckel und sehen dann auf das Tempo des Roboters.",
-        "caution": "Auch die Gesamtkosten können sich ändern. Nacharbeit an Deckeln kann zum Beispiel zusätzliche Stunden kosten. Sehen Sie vor einer Entscheidung auf beides: die Gesamtkosten und die abgenommenen Deckel."
+        "caution": "In der Praxis können sich auch die Gesamtkosten ändern. Nacharbeit an Deckeln kann zum Beispiel zusätzliche Stunden kosten. Sehen Sie vor einer Entscheidung auf die Gesamtkosten und die abgenommenen Deckel."
       }
     }
   },
@@ -73,31 +73,31 @@
     "start": 300,
     "copy": {
       "tr-TR": {
-        "title": "Bir müşteri kaydını taşımak kaça mal oluyor?",
+        "title": "Bir müşteri kaydını taşımanın gideri",
         "story": "Yazıdaki dağıtım şirketi, müşteri kayıtlarını eski programdan yeni programa taşıyor. Şirket bu iş için toplam {total} harcıyor. Toplam bu örnekte hep aynı kalıyor.",
-        "question": "Ekip bu parayla kaç müşteri kaydı taşıyor?",
+        "label": "Taşınan müşteri kaydı sayısı",
         "count": "{n} kayıt",
         "result": "Şirket, taşınan her kayıt için {value} harcamış oluyor.",
         "why": "Bu örnekte düşük tutar şirket için iyidir. Özel durumlar ekibin zamanını alır. Ekip az kayıt taşırsa her kaydın gideri artar. Her yeni müşteri aynı emeği isterse programı satan firma zor büyür.",
-        "caution": "Toplam gider de değişebilir. Örneğin iki program daha uzun süre birlikte çalışırsa toplam artabilir. Karar vermeden önce toplam gidere ve taşınan kayda birlikte bakın."
+        "caution": "Gerçek hayatta toplam gider de değişebilir. Örneğin iki program daha uzun süre birlikte çalışırsa toplam artabilir. Karar vermeden önce toplam gidere ve taşınan kayda birlikte bakın."
       },
       "en-GB": {
-        "title": "What does it cost to move one customer record?",
-        "story": "The distributor in the article moves its customer records from the old program to the new one. It spends {total} in total on this work. The total always stays the same in this example.",
-        "question": "How many customer records does the team move for this money?",
+        "title": "The cost of moving one customer record",
+        "story": "The distributor in the article is changing programs. It moves its customer records to the new one. It spends {total} in total on this work. The total always stays the same in this example.",
+        "label": "Customer records moved",
         "count": "{n} records",
         "result": "The company has spent {value} for each record moved.",
-        "why": "In this example, a lower amount is better for the company. Special cases take up the team’s time. When the team moves fewer records, each one costs more. If every new customer needs the same work, the firm that sells the program will find it hard to grow.",
-        "caution": "The total cost may change too. For example, it may rise if the two programs run side by side for longer. Look at the total cost and the records moved together before you decide."
+        "why": "In this example, a lower amount is better for the company. Special cases take up the team’s time. When the team moves fewer records, each one costs more. Every new customer may need the same work. Then the firm that sells the program will find it hard to grow.",
+        "caution": "In real life, the total cost may change too. For example, it may rise if the two programs run side by side for longer. Look at the total cost and the records moved together before you decide."
       },
       "de-DE": {
-        "title": "Was kostet der Umzug eines Kundenkontos?",
+        "title": "Kosten für den Umzug eines Kundenkontos",
         "story": "Der Händler aus dem Text überträgt seine Kundenkonten vom alten in das neue Programm. Dafür gibt er insgesamt {total} aus. Die Summe bleibt in diesem Beispiel immer gleich.",
-        "question": "Wie viele Kundenkonten überträgt das Team für dieses Geld?",
+        "label": "Übertragene Kundenkonten",
         "count": "{n} Konten",
         "result": "Der Händler hat für jedes übertragene Konto {value} ausgegeben.",
         "why": "In diesem Beispiel ist ein niedriger Betrag gut für den Händler. Sonderfälle kosten das Team Zeit. Überträgt das Team weniger Konten, kostet jedes Konto mehr. Braucht jeder neue Kunde dieselbe Arbeit, kann der Anbieter des Programms nur schwer wachsen.",
-        "caution": "Auch die Gesamtkosten können sich ändern. Sie können zum Beispiel steigen, wenn beide Programme länger nebeneinander laufen. Sehen Sie vor einer Entscheidung auf beides: die Gesamtkosten und die übertragenen Konten."
+        "caution": "In der Praxis können sich auch die Gesamtkosten ändern. Sie können zum Beispiel steigen, wenn beide Programme länger nebeneinander laufen. Sehen Sie vor einer Entscheidung auf die Gesamtkosten und die übertragenen Konten."
       }
     }
   },
@@ -106,31 +106,31 @@
     "start": 120,
     "copy": {
       "tr-TR": {
-        "title": "İşe yarayan bir kayıt kaça mal oluyor?",
-        "story": "Yazıdaki soru şuydu: İlk iyi sonuca güvenebilir miyiz? Ekip bunu anlamak için pil denemelerinin kayıtlarını dışarıdan bir uzmana veriyor. Ekip bu inceleme için toplam {total} ödüyor. Toplam bu örnekte hep aynı kalıyor.",
-        "question": "Uzman kaç kaydı incelemede kullanabiliyor?",
+        "title": "İşe yarayan bir kaydın gideri",
+        "story": "Yazı, ilk iyi sonuca ne kadar güvenebileceğimizi anlatıyor. Ekip bunu anlamak için pil denemelerinin kayıtlarını dışarıdan bir uzmana veriyor. Ekip bu inceleme için toplam {total} ödüyor. Toplam bu örnekte hep aynı kalıyor.",
+        "label": "Uzmanın kullanabildiği kayıt sayısı",
         "count": "{n} kayıt",
         "result": "Ekip, işe yarayan her kayıt için {value} harcamış oluyor.",
         "why": "Bu örnekte düşük tutar ekip için iyidir. Uzman, ilk sonucu yalnız işe yarayan kayıtlarla denetleyebilir. Eksik yazılmış bir kaydı kullanamayabilir. Ekip inceleme parasını yine de öder. Bu yüzden kayıtları baştan eksiksiz tutmak önemlidir.",
-        "caution": "Toplam gider de değişebilir. Örneğin uzman daha çok kaydı incelemek için daha çok para isteyebilir. Kayıt sayısı tek başına sonucun doğru olduğunu da göstermez. Uzman, ilk sonuca uymayan kayıtları da okumalıdır."
+        "caution": "Gerçek hayatta toplam gider de değişebilir. Örneğin uzman daha çok kaydı incelemek için daha çok para isteyebilir. Kayıt sayısı tek başına sonucun doğru olduğunu da göstermez. Uzman, ilk sonuca uymayan kayıtları da okumalıdır."
       },
       "en-GB": {
-        "title": "What does one usable record cost?",
-        "story": "The article asked: can we trust the first good result? To find out, the team gives the records of its battery trials to an outside expert. The team pays {total} in total for this review. The total always stays the same in this example.",
-        "question": "How many records can the expert use in the review?",
+        "title": "The cost of one usable record",
+        "story": "The article is about how far we can trust the first good result. To find out, the team gives its battery trial records to an outside expert. The team pays {total} in total for this review. The total always stays the same in this example.",
+        "label": "Records the expert can use",
         "count": "{n} records",
         "result": "The team has spent {value} for each usable record.",
         "why": "In this example, a lower amount is better for the team. The expert can only check the first result with usable records. An incomplete record may be of no use. The team still pays for the review. That is why it matters to keep complete records from the start.",
-        "caution": "The total cost may change too. For example, the expert may ask for more money to review more records. The number of records does not prove that the result is right either. The expert should also read the records that do not fit the first result."
+        "caution": "In real life, the total cost may change too. For example, the expert may ask for more money to review more records. The number of records does not prove that the result is right either. The expert should also read the records that do not fit the first result."
       },
       "de-DE": {
-        "title": "Was kostet ein brauchbarer Eintrag?",
-        "story": "Im Text ging es um die Frage: Kann man dem ersten guten Ergebnis trauen? Um das zu klären, gibt das Team die Einträge zu seinen Batterieversuchen einer Fachperson von außen. Für diese Prüfung zahlt es insgesamt {total}. Die Summe bleibt in diesem Beispiel immer gleich.",
-        "question": "Wie viele Einträge kann die Fachperson für die Prüfung nutzen?",
+        "title": "Kosten für einen brauchbaren Eintrag",
+        "story": "Im Text geht es darum, wie weit man dem ersten guten Ergebnis trauen kann. Um das zu klären, gibt das Team die Einträge seiner Batterieversuche einer externen Fachperson. Für diese Prüfung zahlt es insgesamt {total}. Die Summe bleibt in diesem Beispiel immer gleich.",
+        "label": "Für die Prüfung brauchbare Einträge",
         "count": "{n} Einträge",
         "result": "Das Team hat für jeden brauchbaren Eintrag {value} ausgegeben.",
         "why": "In diesem Beispiel ist ein niedriger Betrag gut für das Team. Die Fachperson kann das erste Ergebnis nur mit brauchbaren Einträgen prüfen. Einen unvollständigen Eintrag kann sie vielleicht nicht nutzen. Das Team bezahlt die Prüfung trotzdem. Deshalb sind vollständige Einträge von Anfang an wichtig.",
-        "caution": "Auch die Gesamtkosten können sich ändern. Die Fachperson verlangt für mehr Einträge zum Beispiel vielleicht mehr Geld. Die Zahl der Einträge zeigt auch nicht, dass das Ergebnis stimmt. Die Fachperson sollte auch Einträge lesen, die nicht zum ersten Ergebnis passen."
+        "caution": "In der Praxis können sich auch die Gesamtkosten ändern. Die Fachperson verlangt für mehr Einträge zum Beispiel vielleicht mehr Geld. Die Zahl der Einträge zeigt auch nicht, dass das Ergebnis stimmt. Die Fachperson sollte auch Einträge lesen, die nicht zum ersten Ergebnis passen."
       }
     }
   },
@@ -139,31 +139,31 @@
     "start": 60,
     "copy": {
       "tr-TR": {
-        "title": "Ödeyen bir müşteri kaça mal oluyor?",
+        "title": "Ödeyen bir müşteri kazanmanın gideri",
         "story": "Yazıdaki firmanın programını 200 işletme denedi. Market zinciri bu işletmelerden biridir. Firma satış çalışmaları için toplam {total} harcadı. Toplam bu örnekte hep aynı kalıyor.",
-        "question": "Deneme bitince kaç müşteri ücret ödüyor?",
+        "label": "Deneme bitince ödeyen müşteri sayısı",
         "count": "{n} müşteri",
         "result": "Firma, ödeyen her müşteri için {value} harcamış oluyor.",
         "why": "Bu örnekte düşük tutar firma için iyidir. 200 işletmenin hepsi programı denedi. Az müşteri öderse her müşteri firmaya pahalıya gelir. Bu yüzden yatırımcı deneyenlerden önce ödeyenleri sayar.",
-        "caution": "Toplam gider de değişebilir. Örneğin firma daha çok müşteri için yeni bir satışçı alabilir. Karar vermeden önce toplam gidere ve ödeyen müşteriye birlikte bakın."
+        "caution": "Gerçek hayatta toplam gider de değişebilir. Örneğin firma daha çok müşteri için yeni bir satışçı alabilir. Karar vermeden önce toplam gidere ve ödeyen müşteriye birlikte bakın."
       },
       "en-GB": {
-        "title": "What does one paying customer cost?",
+        "title": "The cost of winning one paying customer",
         "story": "The company in the article let 200 businesses try its program. The supermarket chain is one of them. The company spent {total} in total on sales work. The total always stays the same in this example.",
-        "question": "How many customers pay after the trial?",
+        "label": "Customers who pay after the trial",
         "count": "{n} customers",
         "result": "The company has spent {value} for each paying customer.",
         "why": "In this example, a lower amount is better for the company. All 200 businesses tried the program. If few of them pay, each customer costs the company a lot. That is why an investor counts those who pay before those who try.",
-        "caution": "The total cost may change too. For example, the company may hire another salesperson to serve more customers. Look at the total cost and the paying customers together before you decide."
+        "caution": "In real life, the total cost may change too. For example, the company may hire another salesperson to serve more customers. Look at the total cost and the paying customers together before you decide."
       },
       "de-DE": {
-        "title": "Was kostet ein zahlender Kunde?",
+        "title": "Kosten für einen zahlenden Kunden",
         "story": "Die Firma aus dem Text ließ 200 Betriebe ihr Programm testen. Die Supermarktkette ist einer davon. Für den Vertrieb gab die Firma insgesamt {total} aus. Die Summe bleibt in diesem Beispiel immer gleich.",
-        "question": "Wie viele Kunden bezahlen nach dem Test?",
+        "label": "Zahlende Kunden nach dem Test",
         "count": "{n} Kunden",
         "result": "Die Firma hat für jeden zahlenden Kunden {value} ausgegeben.",
         "why": "In diesem Beispiel ist ein niedriger Betrag gut für die Firma. Alle 200 Betriebe haben das Programm getestet. Bezahlen nur wenige, kostet jeder Kunde die Firma viel. Deshalb zählt ein Investor zuerst die zahlenden Kunden und dann die Tests.",
-        "caution": "Auch die Gesamtkosten können sich ändern. Die Firma stellt für mehr Kunden zum Beispiel vielleicht eine weitere Person im Vertrieb ein. Sehen Sie vor einer Entscheidung auf beides: die Gesamtkosten und die zahlenden Kunden."
+        "caution": "In der Praxis können sich auch die Gesamtkosten ändern. Die Firma stellt für mehr Kunden zum Beispiel vielleicht eine weitere Person im Vertrieb ein. Sehen Sie vor einer Entscheidung auf die Gesamtkosten und die zahlenden Kunden."
       }
     }
   }

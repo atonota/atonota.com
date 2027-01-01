@@ -1,16 +1,69 @@
 import { test, expect } from '@playwright/test';
 import { live, open } from './helpers';
+import { pick } from '../src/i18n/pick.mjs';
+import { cases } from '../src/data/product-cases/index.mjs';
 
-// The examples write every value behind its label, one sentence for each. Two values never run together.
-for (const path of live(['tr/portfoy/whiteboards', 'tr/portfoy/web-content', 'tr/portfoy/graphic-design', 'en-gb/portfolio/real-estate', 'de/portfolio/payment-gateways'])) {
-  test(`/${path}: the summary of the example reads as sentences`, async ({ page }) => {
+// Every choice answers with its own whole sentence, never with "label: value" pairs.
+for (const path of live(['tr/portfoy/whiteboards', 'tr/portfoy/web-content', 'tr/portfoy/graphic-design', 'en-gb/portfolio/real-estate', 'en-us/portfolio/erp', 'de/portfolio/payment-gateways'])) {
+  test(`/${path}: each choice answers with its result sentence`, async ({ page }) => {
     await open(page, path);
-    for (const text of await page.locator('[data-product-lab] [data-summary]').allTextContents()) {
-      expect(text).not.toMatch(/\.,|·|–|(?<!\.)\.\.(?!\.)/);
-      expect(text.trim()).toMatch(/[.!?…]$/);
+    const locale = (await page.locator('html').getAttribute('lang'))!;
+    const { options, results } = pick(cases[path.split('/').pop() as keyof typeof cases], locale);
+    const lab = page.locator('product-lab');
+    const group = lab.getByRole('group', { name: /^(Etkileşimli örnek|Interactive example|Interaktives Beispiel)$/ });
+    await expect(lab.getByRole('heading')).toHaveCount(0);
+    await expect(group.getByRole('button')).toHaveText(options);
+    for (const [i, result] of results.entries()) {
+      await group.getByRole('button').nth(i).click();
+      await expect(lab.getByRole('status')).toHaveText(result);
+      await expect(lab.getByRole('status')).toHaveText(/[.!?]$/);
+      await expect(lab.getByRole('status')).not.toHaveText(/\.,|·|–|→|(?<!\.)\.\.(?!\.)/);
     }
   });
 }
+
+// A typed text makes the prepared sentence untrue, so a general one takes its place.
+const TYPED: Record<string, string> = {
+  tr: 'Aşağıdaki örnek şimdi sizin metninizi gösteriyor.',
+  'en-gb': 'The example below now shows your text.',
+  'en-us': 'The example below now shows your text.',
+  de: 'Das Beispiel unten zeigt jetzt Ihren Text.',
+};
+for (const [lang, typed] of Object.entries(TYPED)) {
+  test(`${lang}: a typed text replaces the prepared result until a choice or the way back`, async ({ page }) => {
+    await open(page, `${lang}/${lang === 'tr' ? 'portfoy' : 'portfolio'}/email-marketing`);
+    const locale = (await page.locator('html').getAttribute('lang'))!;
+    const { results } = pick(cases['email-marketing'], locale);
+    const lab = page.locator('product-lab');
+    const result = lab.getByRole('status');
+    const subject = lab.locator('input[data-cell="1"]');
+    const original = await subject.inputValue();
+    await subject.fill('Luma');
+    await expect(result).toHaveText(typed);
+    await subject.fill(original);
+    await expect(result).toHaveText(results[0]);
+    await subject.fill('Luma');
+    await lab.locator('[data-choice="1"]').click();
+    await expect(result).toHaveText(results[1]);
+    await subject.fill('Luma');
+    await lab.locator('[data-reset-example]').click();
+    await expect(result).toHaveText(results[0]);
+    await expect(subject).toHaveValue(original);
+  });
+}
+
+test('the result names what is missing or shortened after typing', async ({ page }) => {
+  await open(page, 'tr/portfoy/email-marketing');
+  const lab = page.locator('product-lab');
+  const result = lab.getByRole('status');
+  await lab.locator('input[data-cell="1"]').fill('Yeni eğitim takvimi ve ayrıntılı kayıt bilgileri');
+  await expect(result).toHaveText(TYPED.tr + ' Mobil görünümde konu kısalıyor.');
+  await lab.locator('input[data-cell="3"]').fill('');
+  await expect(result).toContainText('Görsel açıklaması eksik.');
+  await open(page, 'tr/portfoy/web-content');
+  await lab.locator('input[data-cell="3"]').fill('');
+  await expect(result).toHaveText(TYPED.tr + ' Bağlantı eksik.');
+});
 
 // A visitor who types the example of the search box finds a product.
 for (const path of live(['tr/urun-durumu', 'en-gb/product-status', 'de/produktstatus'])) {

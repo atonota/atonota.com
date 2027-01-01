@@ -6,6 +6,7 @@ import CompanyLabSearch from './CompanyLabSearch.astro';
 import { site } from '../site.config.mjs';
 import LabScene from './LabScene.astro';
 import Icon from './Icon.astro';
+import Segments from './Segments.astro';
 
 interface Props { lang:string, path:string, ctx:any, record:any }
 const {lang,path,ctx,record} = Astro.props;
@@ -29,19 +30,17 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
      <div class="workspace">
        <div class="pickers" data-pickers hidden>
          {data.style==='archive' && <strong>{site.asOf.slice(0,4)}</strong>}
-         <div class="options" role="group" aria-labelledby="lab-title">
+         <Segments class="options" role="group" aria-labelledby="lab-title">
            {data.choices.map(({label},i)=>
-             <button type="button" class="pick" data-choice={i} aria-pressed={i===0?'true':'false'} aria-controls="lab-result">
-               <span class="pick-check" aria-hidden="true">✓</span>
-               <span>
-                 {['journal','flow','route','archive'].includes(data.style) && <span class="step" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}
-                 {label}
-               </span>
+             <button type="button" data-choice={i} aria-pressed={i===0?'true':'false'} aria-controls="lab-result">
+               {['journal','flow','route','archive'].includes(data.style) && <span class="step" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}{' '}{label}
              </button>)}
-         </div>
+         </Segments>
          {data.sub && <fieldset class="chips">
            <legend class="chips-legend">{t('Yetki','Role','Rolle')}</legend>
-           {data.sub.map((s,i)=><label class="chip-option"><input type="radio" name="lab-role" value={i} checked={i===0}/>{s}</label>)}
+           <Segments>
+             {data.sub.map((s,i)=><label><input type="radio" name="lab-role" value={i} checked={i===0}/>{s}</label>)}
+           </Segments>
          </fieldset>}
          {data.style==='compare' && <>
            <div class="difference-controls">
@@ -50,7 +49,7 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
                <span class="switch-title">{t('Yalnızca farkları göster','Show differences only','Nur Unterschiede anzeigen')}</span>
              </button>
              <button type="button" data-difference-info aria-expanded="false" aria-controls="lab-difference-help"
-               aria-label={t('Hangi bilgiler gizlenir?','What gets hidden?','Was wird ausgeblendet?')}>
+               aria-label={t('Gizlenen bilgiler','Hidden details','Ausgeblendete Angaben')}>
                <Icon name="info" />
              </button>
            </div>
@@ -263,12 +262,11 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
   .company h2 {font-size:var(--fs-quote);}
   .company :is(h2,h3,summary,p,code,.options,.chips,.side) {margin-block-end:var(--sp-4);}
   .company p {max-width:var(--measure);}
-  .company :is(summary,.pick,.more) {cursor:pointer;min-height:var(--hit);max-width:100%;text-align:start;}
+  .company :is(summary,.more) {cursor:pointer;min-height:var(--hit);max-width:100%;text-align:start;}
   .company summary {padding-block:var(--sp-3);font-weight:var(--fw-strong);}
-  .company .chip-option:has(input:checked) {--c-focus:var(--c-inverse-focus);}
+  .company .chips {justify-content:start;}
   .workspace,.side {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);}
   .pickers {container-type:inline-size;min-inline-size:0;}
-  .options {display:flex;flex-wrap:wrap;gap:var(--sp-3);}
   .difference-controls {display:flex;align-items:center;}
   .difference-controls button {
     min-height:var(--hit);
@@ -286,33 +284,12 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
   .destinations {display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;padding:0;}
   .destinations li,.destination-label {min-width:0;max-width:100%;overflow-wrap:break-word;white-space:normal;}
   .destinations a {min-width:var(--hit);}
-  .pick {
-    flex:1 1 var(--lab-choice-min);
-    display:grid;
-    grid-template-columns:var(--sp-4) minmax(0,1fr);
-    align-items:center;
-    gap:var(--sp-2);
-    min-width:0;
-    padding:var(--sp-3);
-    border:0;
-    border-radius:var(--r-md);
-    background:var(--c-surface-2);
-    color:var(--c-ink);
-    font-weight:var(--fw-strong);
-    overflow-wrap:break-word;
-    transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
-  }
-  .pick-check {text-align:center;line-height:var(--lh-check);font-size:var(--fs-body);}
-  .pick .step {margin-inline-end:var(--sp-2);font-variant-numeric:tabular-nums;}
-  .pick[aria-pressed=false] .pick-check {visibility:hidden;}
-  .pick:is(:hover,:active) {background:var(--c-surface-3);}
-  .pick[aria-pressed=true] {background:var(--c-primary-soft);color:var(--c-primary-ink);}
+  .step {font-variant-numeric:tabular-nums;}
   [data-reset] {border:0;background:transparent;padding:0;}
   .company article {padding:var(--sp-5);background:var(--c-surface);border-radius:var(--r-lg);}
   .journal article {background:transparent;padding-inline:0;}
   .route article,.experiment article {background:var(--c-surface-2);}
   .route .destinations li {flex:1 1 var(--action-min);}
-  .journal .pick,.archive .pick {border-radius:0;}
   .company code {display:block;color:var(--c-primary-ink);}
   .company [data-notice]:empty {margin:0;}
   @media(min-width:48rem){

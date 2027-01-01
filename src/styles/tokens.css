@@ -123,6 +123,9 @@
   --sh-1: 0 1px 2px rgb(15 38 32 / 0.06);
   --sh-2: 0 14px 40px rgb(15 38 32 / 0.14);
   --line-w: 1px;
+  /* The tick of a chosen segment (src/components/Segments.astro) grows with the text. */
+  --segment-tick: 0.75em;
+  --segment-stroke: 0.125em;
 
   /* Interaction: visible size and real hit area are separate tokens. */
   --hit: 44px;

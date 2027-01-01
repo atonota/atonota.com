@@ -41,7 +41,9 @@ for (const locale of LOCALE_CODES) {
       const same=t('aynı','same as','derselbe|dasselbe');
       const less=t('daha az','less','weniger');
       const more=t('daha çok','more','mehr');
-      await expect(model.locator('h3')).toHaveCount(5);
+      // The owner's rule of 1 January 2027: a box shows its result and asks nothing.
+      await expect(model.locator('h3,h4')).toHaveCount(0);
+      expect(await model.evaluate(el=>el.textContent)).not.toContain('?');
       await shows(start);
       await expect(change).toHaveText(new RegExp(same));
       await range.focus();
@@ -78,6 +80,36 @@ test('a result that is not a whole number keeps the sum and the comparison in st
   await expect(model.locator('.change')).toHaveText('Başlangıçta bu sonuç 1.000 TL idi. Şimdiki sonuç 142,86 TL daha az.');
 });
 
+for(const [width,beside] of [[320,false],[1366,true]] as const){
+  test('the result stays next to its slider and nothing moves at '+width,async({page})=>{
+    await page.setViewportSize({width,height:810});
+    for(const locale of LOCALE_CODES) for(const id of ESSAYS){
+      await open(page,pathOf('pages',id,locale));
+      await page.evaluate(()=>document.fonts.ready);
+      const model=page.locator('.model');
+      const range=model.getByRole('slider');
+      const geometry=()=>model.locator('input,output,.change,.sum,.notes').evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().top+scrollY));
+      const [input,output]=[(await model.locator('.control').boundingBox())!,(await model.locator('.outcome').boundingBox())!];
+      if(beside) expect(output.x).toBeGreaterThanOrEqual(input.x+input.width);
+      else expect(output.y).toBeGreaterThanOrEqual(input.y+input.height);
+      await range.focus();
+      await page.keyboard.press('Home');
+      const before=await geometry();
+      const heights=new Set<number>();
+      for(let i=0;i<10;i++){
+        heights.add((await model.boundingBox())!.height);
+        expect(await geometry(),id+' '+locale+' '+i).toEqual(before);
+        await page.keyboard.press('ArrowRight');
+      }
+      expect(heights.size,id+' '+locale).toBe(1);
+      // The result is the largest text after the title.
+      const size=(selector:string)=>model.locator(selector).first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+      expect(await size('output')).toBeGreaterThan(await size('.notes p'));
+      expect(await size('output')).toBeGreaterThan(await size('.intro p'));
+    }
+  });
+}
+
 test('the worked examples can be read without scripts',async({browser,baseURL})=>{
   const page=await browser.newPage({baseURL,javaScriptEnabled:false,viewport:{width:320,height:810}});
   for(const id of ESSAYS){
@@ -90,7 +122,8 @@ test('the worked examples can be read without scripts',async({browser,baseURL})=
     await expect(model.locator('output')).toContainText(fmt(value)+' '+unitOf(id,'tr-TR'));
     await expect(model.locator('.hint')).toBeHidden();
     await expect(model.locator('noscript p')).toBeVisible();
-    await expect(model.getByRole('heading',{name:'Bu neden önemli?'})).toBeVisible();
+    await expect(model.locator('.notes p')).toHaveCount(2);
+    await expect(model.locator('.notes')).toBeVisible();
   }
   await page.close();
 });
