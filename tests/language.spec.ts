@@ -678,6 +678,6 @@ test('the notice of a legal page gives the date the text itself gives', async ({
 test('a choice kept in the address stays when the language changes in the header', async ({ page }) => {
   await page.goto('en-gb/founders?focus=ai', { waitUntil: 'load' });
   const link = page.locator('[data-language-links] a[hreflang="tr-TR"]').first();
-  await link.evaluate((a: HTMLAnchorElement) => { a.addEventListener('click', (e) => e.preventDefault()); a.click(); });
-  expect(new URL(await link.evaluate((a: HTMLAnchorElement) => a.href)).search).toBe('?focus=ai');
+  await link.evaluate((a: HTMLAnchorElement) => { a.addEventListener('click', (e) => e.preventDefault()); a.click(); history.replaceState(null, '', '?focus=cloud'); a.click(); });
+  expect(new URL(await link.evaluate((a: HTMLAnchorElement) => a.href)).search).toBe('?focus=cloud');
 });

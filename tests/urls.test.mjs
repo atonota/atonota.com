@@ -69,6 +69,17 @@ test('the press room keeps its earlier Markdown address', { skip: !existsSync('d
   for (const [locale, path] of Object.entries(OLD_PAGE_PATHS.media)) if (locale !== 'also') assert.ok(existsSync(`dist${localPath(locale, path)}.md`), path);
 });
 
+test('the sitemap lists every page, British English first', { skip: !existsSync('dist/sitemap.xml') }, () => {
+  const xml = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>https:\/\/atonota\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
+  const text = readFileSync('dist/sitemap.txt', 'utf8').trim().split('\n').map((l) => l.replace('https://atonota.com', ''));
+  const indexed = routes.filter((r) => r.indexable !== false).length;
+  for (const list of [xml, text]) {
+    assert.deepEqual([...new Set(list.map((p) => p.split('/')[1]))], ['en-gb', 'en-us', 'de', 'tr']);
+    assert.ok(new Set(list).size === list.length && list.length <= indexed && list.length > 500);
+  }
+  assert.deepEqual([...xml].sort(), [...text].sort());
+});
+
 test('robots.txt names every parameter that only keeps a choice', { skip: !existsSync('dist/robots.txt') }, () => {
   const line = readFileSync('dist/robots.txt', 'utf8').match(/^Clean-param: (.*)$/m)[1];
   for (const name of ['intent', 'focus', 'compare', 'task', 'type', 'role']) assert.ok(line.split(/[&\s]/).includes(name), name);
