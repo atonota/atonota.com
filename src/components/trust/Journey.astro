@@ -32,7 +32,7 @@ const claimOf = (id: string): any => CLAIMS.find((c) => c.id === id);
                     <div><dt>{t('Ne olur', 'What happens', 'Was geschieht')}</dt><dd>{say(s.what, ctx.locale)}</dd></div>
                     <div><dt>{t('Nerede durur', 'Where it is kept', 'Wo es liegt')}</dt><dd>{say(s.where, ctx.locale)}</dd></div>
                     <div><dt>{t('Kim görür', 'Who sees it', 'Wer es sieht')}</dt><dd>{say(s.who, ctx.locale)}</dd></div>
-                    <div><dt>{t('Ne yaptık', 'What we did', 'Was wir getan haben')}</dt><dd>{say(claim.text, ctx.locale)}</dd></div>
+                    <div><dt>{claim.status === 'none' ? t('Eksik olan', 'What is missing', 'Was fehlt') : t('Koruma', 'Protection', 'Schutz')}</dt><dd>{say(claim.text, ctx.locale)}</dd></div>
                     <div><dt>{t('Sınırı', 'Its limit', 'Grenze')}</dt><dd>{say(claim.limit, ctx.locale)}</dd></div>
                     <div><dt>{t('Durumu', 'Where it stands', 'Stand')}</dt><dd><Status ctx={ctx} id={claim.status} />{claim.proof && <Proof ctx={ctx} items={claim.proof} />}</dd></div>
                   </dl>
