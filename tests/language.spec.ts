@@ -643,10 +643,10 @@ const STORED = {
   'tr-TR': 'Tarayıcınız dil seçiminizi de saklar. Dil penceresini kapattıysanız bunu saklar. Kaydın adı site-language olur. Siz silene kadar bu kayıt cihazınızda kalır.',
 } as const;
 const NECESSARY = {
-  'de-DE': 'Speichert Ihre Wahl, Ihr Design und Ihre Sprache auf diesem Gerät. Immer aktiv.',
-  'en-GB': 'Keeps your choice, your theme and your language on this device. Always on.',
-  'en-US': 'Keeps your choice, your theme and your language on this device. Always on.',
-  'tr-TR': 'Seçiminizi, temanızı ve dilinizi bu cihazda saklar. Her zaman açık.',
+  'de-DE': 'Speichert Ihre Auswahl auf diesem Gerät, etwa Design und Barrierefreiheit. Immer aktiv.',
+  'en-GB': 'Keeps your consent, theme, language, accessibility and paused motion choices on this device. Always on.',
+  'en-US': 'Keeps your consent, theme, language, accessibility and paused motion choices on this device. Always on.',
+  'tr-TR': 'Onay, tema, dil, erişilebilirlik ve hareket seçiminizi bu cihazda saklar. Her zaman açık.',
 } as const;
 test('privacy notice and cookie policy describe the language entry in every language', async ({ page }) => {
   for (const [locale, sentence] of Object.entries(STORED)) {
