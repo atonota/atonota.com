@@ -63,7 +63,7 @@ translations:
         plain_areas: "Alanınıza özel sorular"
       stages:
         title: "Başvurudan sonra ne olur?"
-        text: "Kararımızı dört adımda veririz."
+        text: "Konunuz alanlarımıza uyarsa kararımızı dört adımda veririz."
       stage_note:
         title: "Yazınızı okuruz"
         text: "Konunuzun 15 yatırım alanımızdan birine uyup uymadığına bakarız. Konunuz uymazsa yanıt vermeyebiliriz. Bu konuda her hakkımız saklıdır."
@@ -145,7 +145,7 @@ translations:
         plain_areas: "Questions about your field"
       stages:
         title: "What happens after you apply?"
-        text: "We reach our decision in four steps."
+        text: "If your topic fits our fields, we reach our decision in four steps."
       stage_note:
         title: "We read your text"
         text: "We check whether your topic fits one of our 15 investment areas. If it does not, we may not reply. We reserve all rights in this matter."
@@ -227,7 +227,7 @@ translations:
         plain_areas: "Fragen zu Ihrem Bereich"
       stages:
         title: "Was passiert nach Ihrer Anfrage?"
-        text: "Wir entscheiden in vier Schritten."
+        text: "Passt Ihr Thema zu unseren Bereichen, entscheiden wir in vier Schritten."
       stage_note:
         title: "Wir lesen Ihren Text"
         text: "Wir prüfen, ob Ihr Thema zu einem unserer 15 Investitionsbereiche passt. Passt es nicht, antworten wir möglicherweise nicht. Alle Rechte bleiben uns hierbei vorbehalten."

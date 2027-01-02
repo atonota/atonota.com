@@ -72,7 +72,7 @@ test.describe('branches', () => {
   test('another field: its own question, and no step about an area', async ({ page }) => {
     await open(page, PAGE);
     await choose(page, 'sector', 'other');
-    expect(await shown(page)).toEqual(['sector', 'otherField']);
+    await expect.poll(() => shown(page)).toEqual(['sector', 'otherField']);
     await next(page);
     await expect(page.locator('.form-errors')).toBeFocused();
     await write(page, 'otherField', 'Tarım');
@@ -273,7 +273,7 @@ test('after a change of branch the old answers stay out of the summary and retur
   // Only the step with new questions is shown again, then the summary.
   await next(page);
   await arrive(page, 'focus');
-  expect(await shown(page)).toEqual(['cloud-1', 'cloud-2']);
+  await expect.poll(() => shown(page)).toEqual(['cloud-1', 'cloud-2']);
   await next(page);
   await arrive(page, 'summary');
   const summary = page.locator('#founder-preview');

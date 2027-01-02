@@ -147,7 +147,7 @@ function buildPreset(): Preset {
       contextLabel: t('Mevcut doğrulama aşaması ve karşılaştırma ölçütü', 'Current validation stage and baseline measure', 'Aktueller Prüfstand und Vergleichsmaßstab'),
       detailLabel: t('Çözdüğünüz kısıt, elinizdeki kanıt ve bir sonraki adım için kaynak ihtiyacı', 'Constraint addressed, supporting evidence and capital needed for the next step', 'Gelöster Engpass, vorhandene Belege und Mittelbedarf für den nächsten Schritt'),
       privacyNote: t('Taslak tarayıcınızda üretilir. Gizli müşteri sözleşmelerini ve ticari sırları ilk mesaja eklemeyin.', 'Your draft is created locally in the browser. Keep confidential client contracts and trade secrets out of the first email.', 'Der Entwurf entsteht lokal im Browser. Fügen Sie keine vertraulichen Verträge oder Geschäftsgeheimnisse bei.'),
-      secondaryLink: { label: t('Başvuru formunu bu alan seçili olarak açın', 'Open the founder application with this area selected', 'Start-up-Anfrage mit diesem Bereich öffnen'), href: ctx.page('founders', { focus: areaKey }) },
+      secondaryLink: { label: t('Başvuru formunu bu alan seçili olarak açın', 'Open the founder application with this area selected', 'Start-up-Anfrage mit vorausgewähltem Bereich öffnen'), href: ctx.page('founders', { focus: areaKey }) },
     };
   }
   return {
