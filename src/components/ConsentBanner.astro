@@ -106,7 +106,7 @@ const policy = ctx.page('cookies');
 </section>
 
 <script is:inline>
-  (function () {
+  (() => {
     var KEY = 'atonota-consent';
     // Raise this number when the services behind a category change: an older choice is asked again.
     // Version 1 was stored before the site had any measurement.
@@ -115,7 +115,7 @@ const policy = ctx.page('cookies');
     var skip = document.querySelector('[data-consent-skip]');
     if (!box) return;
     var d = document.documentElement;
-    var read = function () {
+    var read = () => {
       try {
         var v = JSON.parse(localStorage.getItem(KEY) || 'null');
         return v && v.v === VERSION ? v : null;
@@ -124,12 +124,12 @@ const policy = ctx.page('cookies');
       }
     };
     var state = read();
-    var publish = function (s) {
+    var publish = (s) => {
       window.consent = { necessary: true, analytics: !!(s && s.analytics), marketing: !!(s && s.marketing), decided: !!s, date: s ? s.date : null };
       document.dispatchEvent(new CustomEvent('consentchange', { detail: window.consent }));
     };
     var settings = box.querySelector('#consent-settings');
-    var btn = function (name) { return box.querySelector('[data-consent-action="' + name + '"]'); };
+    var btn = (name) => { return box.querySelector('[data-consent-action="' + name + '"]'); };
     var toggles = { analytics: box.querySelector('[data-category="analytics"]'), marketing: box.querySelector('[data-category="marketing"]') };
     var inner = box.querySelector('.consent-inner');
     var body = box.querySelector('.consent-body');
@@ -137,31 +137,31 @@ const policy = ctx.page('cookies');
     var rows = box.querySelectorAll('.switch');
     var more = box.querySelector('.consent-more');
     var aimed = null;
-    var area = function () { return box.hasAttribute('data-consent-whole') ? box : body; };
-    var rect = function (el) { return el.getBoundingClientRect(); };
-    var release = function () { aimed = null; body.style.clipPath = ''; };
-    var mark = function () {
+    var area = () => { return box.hasAttribute('data-consent-whole') ? box : body; };
+    var rect = (el) => { return el.getBoundingClientRect(); };
+    var release = () => { aimed = null; body.style.clipPath = ''; };
+    var mark = () => {
       var a = area();
       more.hidden = settings.hidden || a.scrollTop + a.clientHeight >= a.scrollHeight - 2;
     };
-    var pad = function () { return parseFloat(getComputedStyle(body).scrollPaddingTop) || 0; };
-    var grow = function () {
+    var pad = () => { return parseFloat(getComputedStyle(body).scrollPaddingTop) || 0; };
+    var grow = () => {
       var end = rect(rows[2]).bottom;
       var all = rect(box.querySelector('.consent-text')).top;
       var chrome = parseFloat(box.style.getPropertyValue('--consent-chrome'));
-      [all, rect(settings).top - pad(), rect(rows[1]).top].some(function (start) {
+      [all, rect(settings).top - pad(), rect(rows[1]).top].some((start) => {
         if (start === all && end - all + chrome > innerHeight * 0.45) return false;
         var need = Math.ceil(end - start);
         box.style.setProperty('--consent-settings-need', need + 'px');
         return body.clientHeight >= need;
       });
     };
-    var aim = function () {
+    var aim = () => {
       var a = area();
       var whole = a === box;
-      var name = function (row) { return rect(row.querySelector('.switch-title')); };
+      var name = (row) => { return rect(row.querySelector('.switch-title')); };
       var end = rect(rows[2]).bottom;
-      var starts = [rect(settings).top - pad(), rect(rows[1]).top].filter(function (y) { return end - y <= a.clientHeight; });
+      var starts = [rect(settings).top - pad(), rect(rows[1]).top].filter((y) => { return end - y <= a.clientHeight; });
       body.style.clipPath = '';
       a.scrollTop += (starts.length ? starts[0] : name(rows[1]).top - 2) - rect(a).top;
       aimed = a.scrollTop;
@@ -171,25 +171,25 @@ const policy = ctx.page('cookies');
       var parts = [], range = document.createRange(), walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
       while (walk.nextNode()) {
         range.selectNodeContents(walk.currentNode);
-        [...range.getClientRects()].forEach(function (r) { parts.push([r.top, r.bottom]); });
+        [...range.getClientRects()].forEach((r) => { parts.push([r.top, r.bottom]); });
       }
-      var cats = [...rows].map(function (row) {
+      var cats = [...rows].map((row) => {
         var n = name(row), t = rect(row.querySelector('.switch-track'));
         parts.push([Math.min(n.top, t.top), Math.max(n.bottom, t.bottom)]);
         return [n.top, Math.max(rect(row.querySelector('.switch-note')).bottom, t.bottom)];
       });
       for (var i = 0, was; i < 9 && was !== high + low; i++) {
         was = high + low;
-        parts.forEach(function (p) {
+        parts.forEach((p) => {
           if (a.scrollTop > 0 && p[0] < high - 0.5 && p[1] > high + 0.5) high = p[1];
           if (p[0] < low - 0.5 && p[1] > low + 0.5) low = p[0];
         });
-        cats.forEach(function (c) { if (a.scrollTop > 0 && c[0] < high - 0.5 && c[1] > high + 0.5) high = c[1]; });
+        cats.forEach((c) => { if (a.scrollTop > 0 && c[0] < high - 0.5 && c[1] > high + 0.5) high = c[1]; });
       }
       var off = [high > view.top ? Math.max(0, high - text.top) : 0, low < view.bottom ? Math.max(0, text.bottom - low) : 0];
       if (off[0] || off[1]) body.style.clipPath = 'inset(' + off[0] + 'px 0 ' + off[1] + 'px)';
     };
-    var fit = function () {
+    var fit = () => {
       if (!shown) return;
       var tops = [box.scrollTop, body.scrollTop];
       box.removeAttribute('data-consent-whole');
@@ -210,7 +210,7 @@ const policy = ctx.page('cookies');
       watch.observe(box.querySelector('.consent-actions'));
     }
     var before = null;
-    var reveal = function (open) {
+    var reveal = (open) => {
       if (!open) {
         aimed = null;
         fit();
@@ -222,19 +222,19 @@ const policy = ctx.page('cookies');
       aimed = 0;
       fit();
     };
-    [box, body].forEach(function (el) {
-      el.addEventListener('scroll', function () {
+    [box, body].forEach((el) => {
+      el.addEventListener('scroll', () => {
         if (settings.hidden) return;
         if (aimed !== null && Math.abs(area().scrollTop - aimed) > 1) release();
         mark();
       }, { passive: true });
     });
-    body.addEventListener('focusin', function () { if (!settings.hidden) { release(); mark(); } });
-    var unfold = function (open) {
+    body.addEventListener('focusin', () => { if (!settings.hidden) { release(); mark(); } });
+    var unfold = (open) => {
       settings.hidden = btn('save').hidden = !open;
       btn('settings').setAttribute('aria-expanded', String(open));
     };
-    var fold = function () {
+    var fold = () => {
       unfold(false);
       release();
       mark();
@@ -247,7 +247,7 @@ const policy = ctx.page('cookies');
     var home = null;
     var last = null;
     var press = null;
-    document.addEventListener('click', function (e) {
+    document.addEventListener('click', (e) => {
       var key = !e.detail;
       var stop = !shown && box.contains(e.target);
       if (e.isTrusted) {
@@ -262,13 +262,13 @@ const policy = ctx.page('cookies');
         e.stopImmediatePropagation();
       }
     }, true);
-    document.addEventListener('keydown', function (e) {
+    document.addEventListener('keydown', (e) => {
       if (e.repeat && e.key === 'Enter' && (e.target === opener || box.contains(e.target))) e.preventDefault();
     }, true);
-    box.addEventListener('mousedown', function (e) { if (!shown) e.preventDefault(); });
-    box.addEventListener('focusin', function () { if (!shown && home) home.focus({ preventScroll: true }); });
+    box.addEventListener('mousedown', (e) => { if (!shown) e.preventDefault(); });
+    box.addEventListener('focusin', () => { if (!shown && home) home.focus({ preventScroll: true }); });
     var showToken = 0;
-    var show = function () {
+    var show = () => {
       fold();
       toggles.analytics.checked = !!(state && state.analytics);
       toggles.marketing.checked = !!(state && state.marketing);
@@ -279,9 +279,9 @@ const policy = ctx.page('cookies');
       fit();
       if (skip) skip.hidden = false;
       var token = ++showToken;
-      requestAnimationFrame(function () { requestAnimationFrame(function () { if (token === showToken) d.setAttribute('data-consent-shown', ''); }); });
+      requestAnimationFrame(() => { requestAnimationFrame(() => { if (token === showToken) d.setAttribute('data-consent-shown', ''); }); });
     };
-    var hide = function () {
+    var hide = () => {
       // Reopening before the timer ends changes the token, so the old timer cannot hide the new banner.
       var token = ++showToken;
       if (skip) skip.hidden = true;
@@ -289,7 +289,7 @@ const policy = ctx.page('cookies');
       shown = false;
       d.style.removeProperty('--consent-height');
       btn('settings').setAttribute('aria-expanded', 'false');
-      var done = function () {
+      var done = () => {
         if (token !== showToken) return;
         box.hidden = true;
         fold();
@@ -297,7 +297,7 @@ const policy = ctx.page('cookies');
       var ms = parseFloat(getComputedStyle(box).transitionDuration) * 1000 || 0;
       setTimeout(done, ms + 20);
     };
-    var save = function (analytics, marketing) {
+    var save = (analytics, marketing) => {
       state = { v: VERSION, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10) };
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       publish(state);
@@ -311,16 +311,16 @@ const policy = ctx.page('cookies');
       fromFooter = false;
       if (back) home.focus({ preventScroll: !end });
     };
-    btn('accept').addEventListener('click', function () { save(true, true); });
-    btn('reject').addEventListener('click', function () { save(false, false); });
-    btn('save').addEventListener('click', function () { save(toggles.analytics.checked, toggles.marketing.checked); });
-    btn('settings').addEventListener('click', function () {
+    btn('accept').addEventListener('click', () => { save(true, true); });
+    btn('reject').addEventListener('click', () => { save(false, false); });
+    btn('save').addEventListener('click', () => { save(toggles.analytics.checked, toggles.marketing.checked); });
+    btn('settings').addEventListener('click', () => {
       if (!shown) return;
       var open = settings.hidden;
       unfold(open);
       reveal(open);
     });
-    document.addEventListener('keydown', function (e) {
+    document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && shown && !settings.hidden) {
         unfold(false);
         reveal(false);
@@ -328,12 +328,12 @@ const policy = ctx.page('cookies');
       }
     });
     // The banner comes first in the document, so the footer button exists only once parsing is done.
-    var wire = function () {
+    var wire = () => {
       opener = document.querySelector('button[data-consent-open]');
       if (!opener) return;
-      document.querySelectorAll('button[data-consent-open], button[data-consent-policy]').forEach(function (trigger) {
+      document.querySelectorAll('button[data-consent-open], button[data-consent-policy]').forEach((trigger) => {
         trigger.hidden = false;
-        trigger.addEventListener('click', function () {
+        trigger.addEventListener('click', () => {
           opener = trigger;
           press = last;
           fromFooter = true;
@@ -352,12 +352,12 @@ const policy = ctx.page('cookies');
     // Measurement. Nothing runs, and no dataLayer exists, until analytics or marketing is allowed.
     var gtm = box.getAttribute('data-gtm');
     var loaded = false;
-    document.addEventListener('consentchange', function (e) {
+    document.addEventListener('consentchange', (e) => {
       var c = e.detail;
       var on = c.analytics || c.marketing;
       // Without analytics consent, remove the measurement cookies on this host and its parents.
       if (!c.analytics) {
-        document.cookie.split(/; */).forEach(function (pair) {
+        document.cookie.split(/; */).forEach((pair) => {
           var name = pair.split('=')[0];
           if (!/^(_ga|_gid|_ym_|_clck|_clsk)/.test(name)) return;
           var host = location.hostname.split('.');
@@ -388,7 +388,7 @@ const policy = ctx.page('cookies');
     publish(state);
     // While the language window may still open (LanguageDialog.astro), the first question waits for its
     // end. The visitor may have decided elsewhere by then, so the stored choice is read again.
-    if (d.hasAttribute('data-language-wait')) document.addEventListener('languagesettled', function () {
+    if (d.hasAttribute('data-language-wait')) document.addEventListener('languagesettled', () => {
       if (state) return;
       state = read();
       if (state) publish(state);

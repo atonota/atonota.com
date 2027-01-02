@@ -44,7 +44,6 @@ const type = scene === 'ridge' ? 'ridge'
     control.onclick = () => {
       root.toggleAttribute('data-still');
       try { localStorage.setItem('atonota-still', still() ? '1' : '0'); } catch {}
-      refresh();
     };
     const height = terrain ? 460 : 400;
     const width = terrain ? 600 : 480;
@@ -141,13 +140,11 @@ const type = scene === 'ridge' ? 'ridge'
     host.onpointerleave = () => {target = 0};
     new ResizeObserver(refresh).observe(host);
     new IntersectionObserver(([entry]) => {active = entry.isIntersecting; refresh()}).observe(host);
-    new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-theme']});
+    // The pause button above, the theme and the accessibility settings (src/scripts/access.js) all show on <html>.
+    new MutationObserver(refresh).observe(root,{attributeFilter:['data-theme','data-still','data-access']});
     document.addEventListener('visibilitychange',refresh);
-    addEventListener('pageshow',event=>{
-      if (!event.persisted) return;
-      try {root.toggleAttribute('data-still',localStorage.getItem('atonota-still')==='1')} catch {}
-      refresh();
-    });
+    // The head script (Base.astro) has read the stored choice again by then.
+    addEventListener('pageshow',refresh);
     reduced.addEventListener('change',refresh);
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refresh);
   })();

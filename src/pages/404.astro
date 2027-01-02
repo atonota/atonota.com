@@ -36,7 +36,7 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
 
   {
     blocks.map((b, i) => (
-      <section class="section nf-block" lang={b.code} data-title={b.title} data-home={b.home} data-skip={b.ctx.t('meta.skip')} aria-label={`${b.ctx.t('notFound.title')}, ${b.name}`}>
+      <section class="section nf-block" lang={b.code} data-title={b.title} data-home={b.home} data-skip={b.ctx.t('meta.skip')} data-access-tab={b.ctx.t('access.tab')} data-access-error={b.ctx.t('access.error')} aria-label={`${b.ctx.t('notFound.title')}, ${b.name}`}>
         <div class="wrap">
           <div class="not-found">
             <p class="kicker">{b.ctx.t('notFound.eyebrow')}</p>
@@ -86,6 +86,10 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
       document.title = target.getAttribute('data-title');
       var skip = document.querySelector('.skip-link');
       if (skip) skip.textContent = target.getAttribute('data-skip');
+      var tab = document.querySelector('.access-tab');
+      tab.setAttribute('aria-label', target.getAttribute('data-access-tab'));
+      tab.setAttribute('data-error', target.getAttribute('data-access-error'));
+      tab.querySelector('button span').textContent = target.getAttribute('data-access-tab');
       var brand = document.querySelector('.site-header .brand');
       if (brand) brand.setAttribute('href', target.getAttribute('data-home'));
     })();

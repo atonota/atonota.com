@@ -1,13 +1,14 @@
 ---
 import '../styles/global.css';
 import '../styles/motion.css';
+import '../styles/access.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SeoHead from '../components/SeoHead.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import LanguageDialog from '../components/LanguageDialog.astro';
+import AccessTab from '../components/AccessTab.astro';
 import { site } from '../site.config.mjs';
-import readingPlace from '../scripts/reading-place.js?url&no-inline';
 // Only the face used above the fold is preloaded (Outfit, latin subset).
 import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 
@@ -39,13 +40,6 @@ interface Props {
 const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail, reading = false, language } = Astro.props;
 const { locale } = ctx;
 const fullTitle = home ? `${site.productName}: ${title}` : `${title} | ${site.productName}`;
-// The theme button says what its next press does. From "system" the first press turns the theme that shows
-// around, so that press always changes something.
-const theme = {
-  light: ctx.t('meta.themeToLight'),
-  dark: ctx.t('meta.themeToDark'),
-  auto: ctx.t('meta.themeToAuto'),
-};
 ---
 <!doctype html>
 <html lang={locale} dir="ltr" data-language-wait={language ? '' : undefined}>
@@ -58,30 +52,51 @@ const theme = {
     <link rel="preload" href={outfitLatin} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <script is:inline>
-      // Runs before first paint: stored theme, the js flag and the central keyboard focus mode.
-      (function () {
+      // Runs before first paint: stored theme, accessibility settings, the js flag and the central keyboard focus mode.
+      (() => {
         var d = document.documentElement;
         d.classList.add('js');
+        // The stored accessibility settings (src/scripts/access.js writes them; "on" is ready for the page) and the
+        // pause button of the moving graphics: its latest press counts, "1" for still and "0" for playing.
+        // Also when the visitor comes back to a page the browser kept, and when another tab changes the choice.
+        // A broken record means no settings. Where the browser stores nothing, window.access holds the choice: a link inside
+        // the site hands it to the next page through the name of the tab (carry() in src/scripts/access.js), and that page
+        // empties the name at once, so no other site can read it there.
+        if (/^{"v"/.test(name)) {
+          window.access = name;
+          name = '';
+        }
+        var look = (again) => {
+          var raw, still;
+          try {
+            raw = localStorage['atonota-access'];
+            still = localStorage['atonota-still'];
+          } catch (e) { if (again) return; }
+          var on = (/"on":"([^"]*)/.exec(raw || window.access) || '')[1] || '';
+          d.setAttribute('data-access', on);
+          d.toggleAttribute('data-still', still === '1' || (still !== '0' && on.includes('motion-still')));
+        };
+        look();
+        addEventListener('pageshow', look);
+        addEventListener('storage', look);
         var choice = 'auto';
         try {
-          if (localStorage.getItem('atonota-still') === '1') d.setAttribute('data-still', '');
-          var saved = localStorage.getItem('atonota-theme');
-          if (saved === 'light' || saved === 'dark') choice = saved;
+          var saved = localStorage['atonota-theme'];
+          if (saved === 'light' || saved === 'dark') d.setAttribute('data-theme', choice = saved);
         } catch (e) {}
-        if (choice !== 'auto') d.setAttribute('data-theme', choice);
         d.setAttribute('data-theme-choice', choice);
         // Only Tab and Shift+Tab turn the visible focus mode on; pointer input turns it off.
-        addEventListener('keydown', function (e) {
+        addEventListener('keydown', (e) => {
           if (e.key === 'Tab') d.setAttribute('data-kbd', '');
         }, true);
-        var off = function () { d.removeAttribute('data-kbd'); };
+        var off = () => { d.removeAttribute('data-kbd'); };
         addEventListener('pointerdown', off, { capture: true, passive: true });
         addEventListener('touchstart', off, { capture: true, passive: true });
         // Some browsers have no hyphenation dictionary for the page language (Linux WebKit, for
         // example). WebKit then ignores overflow-wrap while hyphens is auto, so a long word would
         // push the page sideways. A long word in a narrow test box shows whether hyphenation works;
         // if not, html.no-hyphenation switches the text to the last-resort word break.
-        var check = window.checkHyphenation = function () {
+        var check = window.checkHyphenation = () => {
           var t = document.createElement('span');
           t.lang = d.lang;
           t.style.cssText = 'position:absolute;visibility:hidden;display:block;width:6em;font-size:16px;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:auto;-webkit-hyphens:auto;';
@@ -102,6 +117,7 @@ const theme = {
         the page first). While the banner is shown, this second skip link leads to it. */}
     <a class="skip-link-consent" href="#consent-title" data-consent-skip hidden>{ctx.t('consent.skip')}</a>
     {minimal ? <slot name="header" /> : <Header ctx={ctx} versions={versions} />}
+    {language !== 'wait' && <AccessTab ctx={ctx} />}
     <main id="main" tabindex="-1">
       <slot />
     </main>
@@ -118,23 +134,46 @@ const theme = {
         startLanguageChoice();
       </script>
     )}
-    {/* Keeps the reading place of keyboard users. The file comes with the first key or press, so the first
-        view stays light; until it is there the browser's own order holds. After a failure the next key or
-        press asks again. */}
+    {/* Two files that come only when they are needed; their addresses stand on the accessibility tab (AccessTab.astro).
+        - The reading place of keyboard users comes with the first key or press, so the first view stays light; until it is
+          there the browser's own order holds. After a failure the next key or press asks again.
+        - The accessibility settings come with the first press on any [data-access-open] button. The button is busy
+          meanwhile and takes no second press. After a failure a note stands beside it, and the next press asks again under a
+          new address, because a browser may remember the failed one.
+        - Where the browser stores nothing and a choice came along, the same file hands it on to the next page. */}
     {language !== 'wait' && (
-      <script is:inline define:vars={{ readingPlace }}>
-        let pressed;
-        let loading;
-        const load = (e) => {
-          pressed = e.type === 'mousedown' ? e : null;
-          loading ??= import(readingPlace).then((m) => {
-            removeEventListener('mousedown', load, true);
-            removeEventListener('keydown', load, true);
-            m.setupReadingPlace(pressed);
-          }).catch(() => { loading = null; });
-        };
-        addEventListener('mousedown', load, true);
-        addEventListener('keydown', load, true);
+      <script is:inline>
+        (() => {
+          const tab = document.querySelector('.access-tab');
+          const note = tab.lastElementChild;
+          let { reading, script } = tab.dataset;
+          let pressed;
+          let loading;
+          if (window.access) import(script).then((m) => m.carry());
+          const load = (e) => {
+            pressed = e.type === 'mousedown' ? e : null;
+            loading ??= import(reading).then((m) => {
+              removeEventListener('mousedown', load, true);
+              removeEventListener('keydown', load, true);
+              m.setupReadingPlace(pressed);
+            }).catch(() => { loading = null; });
+          };
+          addEventListener('mousedown', load, true);
+          addEventListener('keydown', load, true);
+          document.querySelectorAll('[data-access-open]').forEach((b) => {
+            b.hidden = false;
+            b.onclick = () => {
+              if (b.ariaBusy) return;
+              b.ariaBusy = 'true';
+              note.textContent = '';
+              import(script).then((m) => m.press(b)).catch(() => {
+                script += '?';
+                b.after(note);
+                note.textContent = tab.dataset.error;
+              }).finally(() => { b.ariaBusy = null; });
+            };
+          });
+        })();
       </script>
     )}
     {/* What this script does, in its order. The notes stand here because its own comments would travel to
@@ -152,127 +191,102 @@ const theme = {
         - Animated logo: plays once (on load, or when it first scrolls into view) and again on hover
           or keyboard focus of its link. CSS keeps it still with reduced motion. */}
     <script is:inline>
-      (function () {
-        var scrim = document.querySelector('.scrim');
-        if (scrim) {
-          scrim.addEventListener('click', function () {
-            var opener = document.querySelector('.site-header [aria-expanded="true"], .select-button[aria-expanded="true"], .consent [aria-expanded="true"]');
-            if (!opener) return;
-            opener.click();
-            opener.focus();
-          });
-        }
-        var bands = document.querySelectorAll('.band-photo');
-        if (bands.length && 'IntersectionObserver' in window) {
-          var near = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
+      (() => {
+        document.querySelector('.scrim').addEventListener('click', () => {
+          var opener = document.querySelector('.site-header [aria-expanded="true"], .select-button[aria-expanded="true"], .consent [aria-expanded="true"]');
+          if (!opener) return;
+          opener.click();
+          opener.focus();
+        });
+        // Calls "seen" once for each item, when it first comes into the viewport (or near it, with a margin).
+        var watch = (items, rootMargin, seen) => {
+          var io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
               if (!e.isIntersecting) return;
-              e.target.setAttribute('data-near', '');
-              near.unobserve(e.target);
+              io.unobserve(e.target);
+              seen(e.target);
             });
-          }, { rootMargin: '50% 0px' });
-          bands.forEach(function (b) { near.observe(b); });
-        }
-        if ('IntersectionObserver' in window) {
-          var items = document.querySelectorAll('main :is(.grid, .stats, .steps, .pillars, .paths, .people, .bento, .quotes, .events, .icon-list, .facts, .branches) > *, main .plot');
-          var seen = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              e.target.setAttribute('data-revealed', '');
-              seen.unobserve(e.target);
-            });
-          }, { rootMargin: '0px 0px -5% 0px' });
-          [...items].forEach(function (el) {
-            if (el.getBoundingClientRect().top < innerHeight) return;
-            var i = [...el.parentElement.children].indexOf(el);
-            el.style.setProperty('--reveal-i', String(i % 6));
-            el.setAttribute('data-reveal', '');
-            seen.observe(el);
-          });
-          document.documentElement.classList.add('reveal');
-        }
+          }, { rootMargin });
+          items.forEach((el) => { io.observe(el); });
+        };
+        watch(document.querySelectorAll('.band-photo'), '50% 0px', (el) => { el.setAttribute('data-near', ''); });
+        var items = [...document.querySelectorAll('main :is(.grid, .stats, .steps, .pillars, .paths, .people, .bento, .quotes, .events, .icon-list, .facts, .branches) > *, main .plot')]
+          .filter((el) => el.getBoundingClientRect().top >= innerHeight);
+        items.forEach((el) => {
+          el.style.setProperty('--reveal-i', [...el.parentElement.children].indexOf(el) % 6);
+          el.setAttribute('data-reveal', '');
+        });
+        watch(items, '0px 0px -5%', (el) => { el.setAttribute('data-revealed', ''); });
+        document.documentElement.classList.add('reveal');
         var toc = document.querySelector('[data-toc]');
         if (toc) {
           var links = [...toc.querySelectorAll('a[href^="#"]')];
-          var mark = function (id) {
-            links.forEach(function (l) {
+          var heads = links.map((l) => document.getElementById(decodeURIComponent(l.hash.slice(1)))).filter(Boolean);
+          var queued = false;
+          var spy = () => {
+            queued = false;
+            var id = null;
+            heads.forEach((t) => { if (t.getBoundingClientRect().top <= innerHeight * 0.3) id = t.id; });
+            if (id) links.forEach((l) => {
               if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'location');
               else l.removeAttribute('aria-current');
             });
           };
-          var heads = links.map(function (l) { return document.getElementById(decodeURIComponent(l.getAttribute('href').slice(1))); }).filter(Boolean);
-          var queued = false;
-          var spy = function () {
-            queued = false;
-            var id = null;
-            heads.forEach(function (t) { if (t.getBoundingClientRect().top <= innerHeight * 0.3) id = t.id; });
-            if (id) mark(id);
-          };
-          addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+          addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
           spy();
         }
         var TEXT = 'h1, h2, h3, h4, p, li, dt, dd, figcaption, legend, label, summary, blockquote';
         var fitting = false;
-        var fit = function () {
+        var fit = () => {
           fitting = false;
-          var marked = document.querySelectorAll('[data-fit]');
-          [...marked].forEach(function (el) { el.removeAttribute('data-fit'); });
-          [...document.querySelectorAll(TEXT)].forEach(function (el) {
+          document.querySelectorAll('[data-fit]').forEach((el) => { el.removeAttribute('data-fit'); });
+          document.querySelectorAll(TEXT).forEach((el) => {
             if (el.clientWidth > 1 && el.scrollWidth > el.clientWidth + 1) el.setAttribute('data-fit', '');
           });
         };
-        if ('ResizeObserver' in window) {
-          new ResizeObserver(function () {
-            if (fitting) return;
-            fitting = true;
-            requestAnimationFrame(fit);
-          }).observe(document.body);
-        }
+        new ResizeObserver(() => {
+          if (fitting) return;
+          fitting = true;
+          requestAnimationFrame(fit);
+        }).observe(document.body);
         fit();
-        var play = function (logo) {
+        var play = (logo) => {
           logo.removeAttribute('data-logo-play');
           void logo.offsetWidth;
           logo.setAttribute('data-logo-play', '');
         };
-        var logos = [...document.querySelectorAll('[data-logo]')];
-        logos.forEach(function (logo) {
+        document.querySelectorAll('[data-logo]').forEach((logo) => {
           var host = logo.closest('a') || logo.parentElement;
-          if (logo.getAttribute('data-logo') === 'view' && 'IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (entries) {
-              if (!entries[0].isIntersecting) return;
-              io.disconnect();
-              play(logo);
-            });
-            io.observe(logo);
-          } else play(logo);
-          host.addEventListener('pointerenter', function () { play(logo); });
-          host.addEventListener('focus', function () { play(logo); });
+          if (logo.getAttribute('data-logo') === 'view') watch([logo], '0px', play);
+          else play(logo);
+          host.addEventListener('pointerenter', () => { play(logo); });
+          host.addEventListener('focus', () => { play(logo); });
         });
       })();
     </script>
     <script>import "../lib/depth";</script>
-    <script is:inline define:vars={{ themeNames: theme }}>
+    <script is:inline>
       // Progressive enhancement: theme button, menu disclosure, dropdowns and the wide-header check.
-      (function () {
+      (() => {
         var d = document.documentElement;
         var KEY = 'atonota-theme';
 
         var themeBtn = document.querySelector('.theme-toggle');
         if (themeBtn) {
           var systemDark = matchMedia('(prefers-color-scheme: dark)');
-          var after = function (choice) {
+          var after = (choice) => {
             var order = systemDark.matches ? ['auto', 'light', 'dark'] : ['auto', 'dark', 'light'];
             return order[(order.indexOf(choice) + 1) % order.length];
           };
           var label = themeBtn.querySelector('.theme-label');
-          var render = function (choice) {
+          var render = (choice) => {
             themeBtn.setAttribute('data-choice', choice);
-            label.textContent = themeNames[after(choice)];
+            label.textContent = themeBtn.getAttribute('data-' + after(choice));
           };
           render(d.getAttribute('data-theme-choice') || 'auto');
-          systemDark.addEventListener('change', function () { render(themeBtn.getAttribute('data-choice')); });
+          systemDark.addEventListener('change', () => { render(themeBtn.getAttribute('data-choice')); });
           themeBtn.hidden = false;
-          themeBtn.addEventListener('click', function () {
+          themeBtn.addEventListener('click', () => {
             var next = after(themeBtn.getAttribute('data-choice'));
             if (next === 'auto') d.removeAttribute('data-theme');
             else d.setAttribute('data-theme', next);
@@ -287,60 +301,48 @@ const theme = {
 
         // Disclosure buttons: the main menu and every dropdown. State changes at once.
         var buttons = [...document.querySelectorAll('[data-disclosure]')];
-        var panelOf = function (b) { return document.getElementById(b.getAttribute('aria-controls')); };
+        var panelOf = (b) => document.getElementById(b.getAttribute('aria-controls'));
+        var isOpen = (b) => b.getAttribute('aria-expanded') === 'true';
+        var menu = document.querySelector('.nav-toggle');
         // The main menu panel stays in the layout on wide screens, so it uses data-open;
         // dropdown lists use the hidden attribute.
-        var isMenu = function (b) { return b.getAttribute('data-disclosure') === 'menu'; };
-        var setOpen = function (b, open) {
-          b.setAttribute('aria-expanded', String(open));
-          var p = panelOf(b);
-          if (!p) return;
-          if (isMenu(b)) {
-            p.toggleAttribute('data-open', open);
-          } else p.hidden = !open;
+        var setOpen = (b, open) => {
+          b.setAttribute('aria-expanded', open);
+          if (b === menu) panelOf(b).toggleAttribute('data-open', open);
+          else panelOf(b).hidden = !open;
         };
-        // Dropdowns are never nested, so opening one closes the others; the main menu stays open.
-        var closeOthers = function (keep) {
-          buttons.forEach(function (b) {
-            if (b !== keep && b.getAttribute('data-disclosure') === 'dropdown') setOpen(b, false);
-          });
-        };
-        buttons.forEach(function (b) {
-          var p = panelOf(b);
+        buttons.forEach((b) => {
           b.hidden = false;
-          var alt = b.parentElement && b.parentElement.querySelector(':scope > .disclosure-label');
+          var alt = b.parentElement.querySelector(':scope > .disclosure-label');
           if (alt) alt.hidden = true;
-          if (p && !isMenu(b)) p.hidden = b.getAttribute('aria-expanded') !== 'true';
-          b.addEventListener('click', function () {
-            var open = b.getAttribute('aria-expanded') !== 'true';
-            if (open) closeOthers(b);
+          if (b !== menu) setOpen(b, isOpen(b));
+          b.addEventListener('click', () => {
+            var open = !isOpen(b);
+            // Dropdowns are never nested, so opening one closes the others; the main menu stays open.
+            if (open) buttons.forEach((other) => { if (other !== b && other !== menu) setOpen(other, false); });
             setOpen(b, open);
           });
         });
-        document.addEventListener('keydown', function (e) {
+        document.addEventListener('keydown', (e) => {
           if (e.key !== 'Escape') return;
           // Close the innermost open disclosure that holds the focus, else any open one.
-          var open = buttons.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+          var open = buttons.filter(isOpen);
           if (!open.length) return;
           var active = document.activeElement;
-          var target = open.filter(function (b) { var p = panelOf(b); return p && p.contains(active); }).pop() || open.filter(function (b) { return b === active; }).pop() || open[open.length - 1];
+          var target = open.filter((b) => panelOf(b).contains(active)).pop() || open.find((b) => b === active) || open.pop();
           setOpen(target, false);
           target.focus();
         });
-        document.addEventListener('click', function (e) {
-          buttons.forEach(function (b) {
-            if (b.getAttribute('data-disclosure') !== 'dropdown' || b.getAttribute('aria-expanded') !== 'true') return;
-            var p = panelOf(b);
-            if (!b.contains(e.target) && !(p && p.contains(e.target))) setOpen(b, false);
+        document.addEventListener('click', (e) => {
+          buttons.forEach((b) => {
+            if (b !== menu && isOpen(b) && !b.contains(e.target) && !panelOf(b).contains(e.target)) setOpen(b, false);
           });
         });
 
-
-
         // Scroll boxes (tables) join the Tab order only while they really overflow.
         var boxes = [...document.querySelectorAll('[data-scroll-box]')];
-        var fit = function () {
-          boxes.forEach(function (b) {
+        var fit = () => {
+          boxes.forEach((b) => {
             var wide = b.scrollWidth > b.clientWidth + 1;
             if (wide) b.tabIndex = 0;
             else b.removeAttribute('tabindex');
@@ -351,51 +353,49 @@ const theme = {
         };
         if (boxes.length) {
           fit();
-          if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.body);
+          new ResizeObserver(fit).observe(document.body);
         }
 
         // Wide header only when the navigation really fits; otherwise the menu disclosure is used.
         var header = document.querySelector('.site-header');
-        var row = header && header.querySelector('.header-main');
-        if (header && row && 'ResizeObserver' in window) {
-          var check = function () {
+        var row = header.querySelector('.header-main');
+        if (row) {
+          // Also called when the accessibility settings change the letters (src/scripts/access.js).
+          var check = window.checkHeader = () => {
             header.removeAttribute('data-compact');
             d.style.setProperty('--header-h', header.offsetHeight + 'px');
             if (getComputedStyle(row).getPropertyValue('--wide').trim() !== '1') return;
             measure();
             // The wide row has no menu to close, so a menu left open ends here (its scrim goes with it).
-            var menu = buttons.filter(isMenu)[0];
-            if (menu && !header.hasAttribute('data-compact') && menu.getAttribute('aria-expanded') === 'true') {
+            if (!header.hasAttribute('data-compact') && isOpen(menu)) {
               var lost = document.activeElement === menu;
               setOpen(menu, false);
               if (lost) header.querySelector('.brand').focus();
             }
           };
-          var measure = function () {
+          var measure = () => {
             if (row.scrollWidth > row.clientWidth + 1) return header.setAttribute('data-compact', '');
             // The navigation sits in a shrinking grid track: it does not fit when it reaches its neighbours.
             var parts = [...row.querySelectorAll('.brand, .nav-main, .lang-group, .theme-toggle, .header-cta')]
-              .map(function (el) { return el.getBoundingClientRect(); })
-              .filter(function (r) { return r.width; });
+              .map((el) => el.getBoundingClientRect())
+              .filter((r) => r.width);
             for (var i = 1; i < parts.length; i++) {
               if (parts[i].left < parts[i - 1].right - 1) return header.setAttribute('data-compact', '');
             }
           };
           // The menu lies over the page: when the focus moves on to the page, it closes and hides nothing.
-          header.addEventListener('focusout', function (e) {
-            if (!e.relatedTarget || header.contains(e.relatedTarget)) return;
-            buttons.forEach(function (b) { if (isMenu(b)) setOpen(b, false); });
+          header.addEventListener('focusout', (e) => {
+            if (e.relatedTarget && !header.contains(e.relatedTarget)) setOpen(menu, false);
           });
           // A press on the cookie banner, which lies over the scrim, closes the menu too.
-          document.addEventListener('click', function (e) {
-            if (header.contains(e.target) || e.target.closest('.scrim')) return;
-            buttons.forEach(function (b) { if (isMenu(b) && b.getAttribute('aria-expanded') === 'true') setOpen(b, false); });
+          document.addEventListener('click', (e) => {
+            if (!header.contains(e.target) && !e.target.closest('.scrim')) setOpen(menu, false);
           }, true);
           var queued = false;
-          new ResizeObserver(function () {
+          new ResizeObserver(() => {
             if (queued) return;
             queued = true;
-            requestAnimationFrame(function () { queued = false; check(); });
+            requestAnimationFrame(() => { queued = false; check(); });
           }).observe(header);
           check();
         }
@@ -405,17 +405,17 @@ const theme = {
       <script is:inline>
         // Tabs (WAI-ARIA APG, automatic activation). Without JavaScript every panel is shown in
         // order under its own heading; with it the tab list appears and one panel is visible.
-        [...document.querySelectorAll('[data-tabs]')].forEach(function (box) {
+        [...document.querySelectorAll('[data-tabs]')].forEach((box) => {
           var list = box.querySelector('[role="tablist"]');
           var tabs = [...list.querySelectorAll('[role="tab"]')];
-          var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-          panels.forEach(function (p, i) {
+          var panels = tabs.map((t) => { return document.getElementById(t.getAttribute('aria-controls')); });
+          panels.forEach((p, i) => {
             p.setAttribute('role', 'tabpanel');
             p.setAttribute('aria-labelledby', tabs[i].id);
             p.tabIndex = 0;
           });
-          var select = function (i, focus) {
-            tabs.forEach(function (t, k) {
+          var select = (i, focus) => {
+            tabs.forEach((t, k) => {
               t.setAttribute('aria-selected', k === i ? 'true' : 'false');
               t.tabIndex = k === i ? 0 : -1;
               panels[k].hidden = k !== i;
@@ -425,9 +425,9 @@ const theme = {
           list.hidden = false;
           box.classList.add('tabs-on');
           select(0, false);
-          tabs.forEach(function (t, i) {
-            t.addEventListener('click', function () { select(i, false); });
-            t.addEventListener('keydown', function (e) {
+          tabs.forEach((t, i) => {
+            t.addEventListener('click', () => { select(i, false); });
+            t.addEventListener('keydown', (e) => {
               var n = tabs.length;
               var to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
               if (to < 0) return;

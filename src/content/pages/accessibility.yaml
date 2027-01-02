@@ -2,12 +2,19 @@ id: accessibility
 type: page
 owner: legal
 legal: true
-written: "2026-12-29"
-# Draft accessibility statement awaiting legal review. Prepared on 1 December 2026, last changed on 29 December 2026.
+written: "2027-01-02"
+# Draft accessibility statement awaiting legal review. Prepared on 1 December 2026, last changed on 2 January 2027.
+# The settings described here are real: rules in src/scripts/access.js, looks in src/styles/access.css, tests in tests/access.spec.ts
+# and tests/access-page.spec.ts. The W3C criteria were read at https://www.w3.org/TR/WCAG22/ on 2 January 2027.
 sections:
+  - { id: settings, type: prose }
+  - { id: choices, type: table }
+  - { id: device, type: table }
   - { id: feedback, type: prose }
   - { id: commitment, type: prose }
   - { id: status, type: prose }
+  - { id: enhanced, type: table }
+  - { id: remaining, type: table }
   - { id: testing, type: table }
   - { id: limits, type: prose }
   - { id: enforcement, type: prose }
@@ -16,8 +23,53 @@ translations:
   de-DE:
     status: published
     title: Erklärung zur Barrierefreiheit
-    summary: Wenn Sie auf eine Barriere stoßen, schreiben Sie uns. Sie können Inhalte auch in einem anderen Format anfordern.
+    summary: Hier stellen Sie Kontrast, Schrift und Bewegung nach Ihrem Bedarf ein. Wenn Sie auf eine Barriere stoßen, schreiben Sie uns.
     texts:
+      settings:
+        title: "Einstellungen zur Barrierefreiheit"
+        md: |
+          Diese Website hat Einstellungen zur Barrierefreiheit. Der Reiter „Barrierefreiheit“ am rechten Bildschirmrand öffnet sie. Auf schmalen Bildschirmen steht der Reiter am Anfang der Seite. Auf dem Telefon zeigt er nur ein Symbol. Am Ende jeder Seite gibt es außerdem eine Schaltfläche.
+
+          1. Drücken Sie auf den Reiter.
+          2. Wählen Sie „Wie mein Gerät“, „WCAG 2.2 AA“ oder „WCAG 2.2 AAA“. Ihre Wahl gilt sofort.
+          3. Wenn Sie einzeln wählen möchten, drücken Sie auf „Einzelne Einstellungen“.
+          4. Mit „Zurücksetzen“ kehren Sie zur ursprünglichen Ansicht zurück.
+
+          Ihr Browser merkt sich Ihre Wahl. Sie verlässt Ihr Gerät nicht. Erlaubt Ihr Browser keine Speicherung, gelten die Einstellungen nur für diesen Besuch. Wählen Sie nach dem Neuladen einer Seite erneut. Einzelheiten nennt unser [Datenschutzhinweis](/~page/privacy).
+
+          Widersprechen sich Wünsche, gilt diese Reihenfolge:
+
+          1. Ihre Wahl in den einzelnen Einstellungen
+          2. Die gewählte Stufe
+          3. Der Wunsch Ihres Geräts
+          4. Die normale Ansicht der Website
+
+          Wünscht Ihr Gerät weniger Bewegung, folgt die Website diesem Wunsch immer. Auch erzwungene Systemfarben bleiben immer erhalten.
+      choices:
+        title: "Drei fertige Möglichkeiten"
+        text: "WCAG sind die Regeln für barrierefreie Webseiten. AA ist die mittlere Stufe, AAA die höchste."
+        caption: "Was die fertigen Möglichkeiten bewirken"
+        head: ["Möglichkeit", "Was sie bewirkt", "Für wen sie passt"]
+        rows:
+          - ["Wie mein Gerät", "Die Website folgt den Wünschen, die Ihr Gerät und Ihr Browser melden. Diese Möglichkeit ist am Anfang aktiv.", "Menschen, die ihr Gerät bereits passend eingestellt haben"]
+          - ["WCAG 2.2 AA", "Schon die normale Ansicht richtet sich nach Stufe AA. Diese Wahl unterstreicht zusätzlich alle Links im Text. Auf dem Telefon ist die Linie schon da.", "Menschen, die Links schwer an der Farbe erkennen"]
+          - ["WCAG 2.2 AAA", "Schaltet die AAA-Kriterien ein, die diese Website umsetzt. Der Kontrast steigt, Bewegung stoppt und die Zeilen stehen weiter auseinander. Die Zeilen werden kürzer und die Tastaturmarkierung größer.", "Menschen mit Sehbehinderung, Menschen, die Bewegung stört, und Tastaturnutzer"]
+        note: "Die Wahl AAA bedeutet nicht, dass die ganze Website die Stufe AAA erfüllt. Zwei Tabellen weiter unten zeigen, was erfüllt ist und was fehlt."
+      device:
+        title: "Was die Website von Ihrem Gerät erfährt"
+        text: "Ihr Gerät meldet dem Browser einige Ihrer Wünsche. Die Website sieht nur, was der Browser weitergibt."
+        caption: "Was das Gerät wünscht und was die Website tut"
+        head: ["Was Ihr Gerät meldet", "Was die Website tut"]
+        rows:
+          - ["Wunsch nach mehr Kontrast", "Sie hebt Text- und Hintergrundfarben deutlicher voneinander ab"]
+          - ["Wunsch nach weniger Bewegung", "Sie stoppt Übergänge und bewegte Grafiken"]
+          - ["Wunsch nach weniger Transparenz", "Sie ersetzt durchsichtige und unscharfe Flächen durch feste Farben"]
+          - ["Helles oder dunkles Design", "Sie nutzt dasselbe Design, die Schaltfläche im Kopfbereich ändert es"]
+          - ["Erzwungene Systemfarben", "Sie nutzt die Farben Ihres Systems statt der eigenen"]
+          - ["Die im Browser gewählte Schriftgröße", "Sie vergrößert alle Texte und Abstände im gleichen Verhältnis"]
+          - ["Ein Touchscreen", "Sie vergrößert die Fläche, auf die Sie drücken können"]
+          - ["Keine Maus", "Sie unterstreicht Links immer"]
+        note: "Manche Browser geben nicht alle Wünsche weiter. Eine nicht gemeldete Einstellung kann die Website nicht kennen. Sie weiß nicht, ob Sie einen Screenreader nutzen, und versucht nicht, es herauszufinden. Wünsche wie Touch und weniger Bewegung brauchen kein JavaScript."
       commitment:
         title: Unser Anspruch
         md: |
@@ -28,6 +80,35 @@ translations:
         title: Stand der Vereinbarkeit
         md: |
           Diese Website ist nach unserer eigenen Prüfung **teilweise mit WCAG 2.2 AA vereinbar**. Eine unabhängige Prüfung durch Dritte hat noch nicht stattgefunden.
+      enhanced:
+        title: "Was die Wahl AAA abdeckt"
+        text: "Diese Tabelle zeigt die AAA-Kriterien, um die es in den Einstellungen geht. Der Stand beruht auf unserer eigenen Prüfung an ausgewählten Seiten."
+        caption: "AAA-Kriterien, um die es in den Einstellungen geht"
+        head: ["WCAG-Kriterium", "Was es verlangt", "Welche Einstellung", "Stand"]
+        rows:
+          - ["1.4.6 Kontrast (erhöht)", "Kontrast von mindestens 7:1 bei Text und 4,5:1 bei großem Text", "Kontrast", "Die Einstellung für Kontrast erfüllt es"]
+          - ["1.4.8 Visuelle Darstellung", "Höchstens 80 Zeichen je Zeile, mindestens 1,5-facher Zeilenabstand, größerer Absatzabstand, kein Blocksatz, bis 200 % vergrößerbarer Text, Farbwahl", "Zeilenlänge, Zeilen- und Absatzabstand, Schriftgröße", "Teilweise erfüllt, die Farbwahl bietet der Browser und nicht die Website"]
+          - ["2.3.3 Animation durch Interaktionen", "Eine Möglichkeit, Bewegung abzuschalten", "Bewegung", "Die Einstellung für Bewegung erfüllt es"]
+          - ["2.4.13 Aussehen des Fokus", "Eine große, deutliche Markierung der Stelle, die per Tastatur erreicht wurde", "Tastaturmarkierung", "Teilweise erfüllt, große Bereiche wie Tabellen zum Verschieben behalten die schmale Linie"]
+          - ["2.5.5 Zielgröße (erhöht)", "Eine Fläche von mindestens 44 x 44 CSS-Pixeln zum Drücken", "Druckfläche", "Die Einstellung für die Druckfläche erfüllt es"]
+        note: "Den vollständigen Wortlaut enthält das Dokument WCAG 2.2 auf der Website des W3C. Das W3C empfiehlt die Stufe AAA nicht als allgemeine Vorgabe für ganze Websites."
+      remaining:
+        title: "Die übrigen AAA-Kriterien"
+        text: "WCAG 2.2 enthält 31 AAA-Kriterien. Diese Tabelle nennt die 26 Kriterien, die oben nicht stehen."
+        caption: "AAA-Kriterien, zu denen es keine Einstellung gibt"
+        head: ["WCAG-Kriterium", "Stand", "Warum"]
+        rows:
+          - ["3.1.3 Ungewöhnliche Wörter, 3.1.4 Abkürzungen", "Nicht erfüllt", "Die Website erklärt nicht jeden Begriff und jede Abkürzung"]
+          - ["3.1.5 Leseniveau", "Nicht erfüllt", "Für rechtliche und technische Texte fehlt eine leichtere Fassung"]
+          - ["2.4.8 Position", "Die normale Ansicht erfüllt es", "Navigationspfad und Sitemap zeigen, wo Sie sind"]
+          - ["1.2.6, 1.2.7, 1.2.8, 1.2.9 und 1.4.7 Audio und Video", "Nicht anwendbar", "Die Website enthält weder Audio noch Video"]
+          - ["2.2.5 Erneute Anmeldung, 3.3.9 Barrierefreie Anmeldung (erhöht)", "Nicht anwendbar", "Die Website hat keine Anmeldung"]
+          - ["1.3.6 Zweck bestimmen, 1.4.9 Bilder von Text", "Nicht geprüft", "Wir haben die Website noch nicht nach diesem Kriterium geprüft"]
+          - ["2.1.3 Tastatur, 2.2.3 Zeitvorgaben, 2.2.4 Unterbrechungen, 2.2.6 Zeitüberschreitungen", "Nicht geprüft", "Wir haben die Website noch nicht nach diesem Kriterium geprüft"]
+          - ["2.3.2 Drei Blitze, 2.4.9 Linkzweck, 2.4.10 Abschnittsüberschriften", "Nicht geprüft", "Wir haben die Website noch nicht nach diesem Kriterium geprüft"]
+          - ["2.4.12 Nicht verdeckter Fokus (erhöht), 2.5.6 Gleichzeitige Eingabemethoden", "Nicht geprüft", "Wir haben die Website noch nicht nach diesem Kriterium geprüft"]
+          - ["3.1.6 Aussprache, 3.2.5 Änderung auf Anfrage", "Nicht geprüft", "Wir haben die Website noch nicht nach diesem Kriterium geprüft"]
+          - ["3.3.5 Hilfe, 3.3.6 Fehlervermeidung (alle)", "Nicht geprüft", "Wir haben die Website noch nicht nach diesem Kriterium geprüft"]
       testing:
         title: Wie wir prüfen
         caption: Prüfverfahren für diese Website
@@ -38,6 +119,7 @@ translations:
           - ["Kleine Bildschirme", "Darstellung ohne waagerechtes Scrollen ab 320 CSS-Pixeln, dazu Querformat, Tablet und Desktop", "Chromium und WebKit"]
           - ["Vergrößerter Text", "Lesbarkeit und Bedienbarkeit bei 200 % Schriftgröße", "Chromium und WebKit"]
           - ["Reduzierte Bewegung", "keine Übergänge und Animationen, wenn die Systemeinstellung aktiv ist", "Chromium und WebKit"]
+          - ["Einstellungen zur Barrierefreiheit", "jede Einstellung, dazu Kontrast und Tastaturmarkierung bei AAA auf ausgewählten Seiten", "Chromium und WebKit"]
         note: Automatische Prüfungen erkennen nur einen Teil der möglichen Barrieren. Volle Konformität weisen sie nicht nach.
       limits:
         title: Bekannte Grenzen
@@ -64,12 +146,57 @@ translations:
       date:
         title: Erstellung dieser Erklärung
         md: |
-          Diese Erklärung wurde am 1. Dezember 2026 erstellt und zuletzt am 29. Dezember 2026 geändert. Sie beruht auf einer Selbstbewertung und den oben beschriebenen automatischen Prüfungen. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
+          Diese Erklärung wurde erstmals am 1. Dezember 2026 erstellt und zuletzt am 2. Januar 2027 geändert. Sie beruht auf einer Selbstbewertung und den oben beschriebenen automatischen Prüfungen. Diese Fassung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
   en-GB:
     status: published
     title: Accessibility statement
-    summary: Tell us if you encounter a barrier. You can also ask for content in another format.
+    summary: Set contrast, text and motion to suit you. Tell us if you encounter a barrier.
     texts:
+      settings:
+        title: "Accessibility settings"
+        md: |
+          This website has accessibility settings. The “Accessibility” tab at the right edge of the screen opens them. On narrow screens the tab is at the start of the page. On a phone it shows only a symbol. There is also a button at the end of every page.
+
+          1. Press the tab.
+          2. Choose “Follow my device”, “WCAG 2.2 AA” or “WCAG 2.2 AAA”. Your choice applies at once.
+          3. To choose each setting yourself, press “Detailed settings”.
+          4. To return to the original view, press “Reset”.
+
+          Your browser remembers your choice, and the choice never leaves your device. If your browser does not allow storage, the settings last for this visit only. After reloading a page, choose again. Our [privacy notice](/~page/privacy) gives the details.
+
+          If wishes conflict, this order applies:
+
+          1. Your choice in the detailed settings
+          2. The level you chose
+          3. What your device asks for
+          4. The website's normal view
+
+          If your device asks for less motion, the website always complies. Colours that your system forces on pages are always kept too.
+      choices:
+        title: "Three ready-made choices"
+        text: "WCAG is the set of accessibility rules for web pages. AA is the middle level and AAA is the highest."
+        caption: "What the ready-made choices do"
+        head: ["Choice", "What it does", "Who it suits"]
+        rows:
+          - ["Follow my device", "The website follows the wishes that your device and browser report. This is the choice at the start.", "People who have set up their device to suit them"]
+          - ["WCAG 2.2 AA", "The normal view already follows level AA. This choice also underlines links in the text at all times. On phones the line is already there.", "People who find it hard to tell links by colour"]
+          - ["WCAG 2.2 AAA", "Turns on the AAA criteria this website applies. Contrast rises, motion stops and lines are further apart. Lines become shorter and the keyboard mark larger.", "People with low vision, people disturbed by motion and keyboard users"]
+        note: "The AAA choice does not mean that the whole website meets level AAA. Two tables below show what is met and what is missing."
+      device:
+        title: "What the website learns from your device"
+        text: "Your device reports some of your wishes to the browser. The website sees only what the browser passes on."
+        caption: "What the device asks for and what the website does"
+        head: ["What your device reports", "What the website does"]
+        rows:
+          - ["A wish for more contrast", "Makes text and background colours more distinct"]
+          - ["A wish for less motion", "Stops transitions and moving graphics"]
+          - ["A wish for less transparency", "Turns transparent and blurred surfaces into solid colours"]
+          - ["Light or dark appearance", "Uses the same appearance. The theme button in the header changes it"]
+          - ["Forced system colours", "Uses the colours of your system instead of its own"]
+          - ["The text size chosen in the browser", "Enlarges all text and spacing in proportion"]
+          - ["A touchscreen", "Enlarges the area you can press on buttons"]
+          - ["No mouse", "Underlines links at all times"]
+        note: "Some browsers do not pass on all of these wishes. The website cannot know a setting that is not passed on. It does not know whether you use a screen reader and does not try to find out. Wishes such as touch and less motion need no JavaScript."
       commitment:
         title: Our commitment
         md: |
@@ -80,6 +207,35 @@ translations:
         title: Compliance status
         md: |
           Based on our own assessment, this website is **partially compliant with WCAG 2.2 AA**. No independent third-party audit has yet taken place.
+      enhanced:
+        title: "What the AAA choice covers"
+        text: "This table shows the AAA criteria that the settings deal with. The status is based on our own checks of selected pages."
+        caption: "AAA criteria that the settings deal with"
+        head: ["WCAG criterion", "What it asks for", "Which setting", "Status"]
+        rows:
+          - ["1.4.6 Contrast (Enhanced)", "Contrast of at least 7:1 for text and 4.5:1 for large text", "Contrast", "The contrast setting meets it"]
+          - ["1.4.8 Visual Presentation", "Lines of at most 80 characters, line spacing of at least 1.5, wider paragraph spacing, text that is not justified and grows to 200%, a choice of colours", "Line length, line and paragraph spacing, text size", "Partly met. The browser, not the website, offers the choice of colours"]
+          - ["2.3.3 Animation from Interactions", "A way for the user to turn motion off", "Motion", "The motion setting meets it"]
+          - ["2.4.13 Focus Appearance", "A large and distinct mark at the place reached by keyboard", "Keyboard mark", "Partly met. Large areas such as scrolling tables keep the thin line"]
+          - ["2.5.5 Target Size (Enhanced)", "An area of at least 44 by 44 CSS pixels to press", "Press area", "The press area setting meets it"]
+        note: "The full criteria are in the WCAG 2.2 document on the W3C website. The W3C does not recommend level AAA as a general requirement for entire websites."
+      remaining:
+        title: "The other AAA criteria"
+        text: "WCAG 2.2 has 31 AAA criteria. This table lists the 26 that are not among the 5 above."
+        caption: "AAA criteria that have no setting"
+        head: ["WCAG criterion", "Status", "Why"]
+        rows:
+          - ["3.1.3 Unusual Words, 3.1.4 Abbreviations", "Not met", "The website does not explain every term and abbreviation"]
+          - ["3.1.5 Reading Level", "Not met", "There is no easier version of the legal and technical texts"]
+          - ["2.4.8 Location", "Met by the normal view", "The breadcrumb trail and the sitemap show where you are"]
+          - ["1.2.6, 1.2.7, 1.2.8, 1.2.9 and 1.4.7 Audio and video", "Not applicable", "The website has no audio or video"]
+          - ["2.2.5 Re-authenticating, 3.3.9 Accessible Authentication (Enhanced)", "Not applicable", "The website has no login"]
+          - ["1.3.6 Identify Purpose, 1.4.9 Images of Text", "Not checked", "We have not reviewed the website against this criterion"]
+          - ["2.1.3 Keyboard, 2.2.3 No Timing, 2.2.4 Interruptions, 2.2.6 Timeouts", "Not checked", "We have not reviewed the website against this criterion"]
+          - ["2.3.2 Three Flashes, 2.4.9 Link Purpose, 2.4.10 Section Headings", "Not checked", "We have not reviewed the website against this criterion"]
+          - ["2.4.12 Focus Not Obscured (Enhanced), 2.5.6 Concurrent Input Mechanisms", "Not checked", "We have not reviewed the website against this criterion"]
+          - ["3.1.6 Pronunciation, 3.2.5 Change on Request", "Not checked", "We have not reviewed the website against this criterion"]
+          - ["3.3.5 Help, 3.3.6 Error Prevention (All)", "Not checked", "We have not reviewed the website against this criterion"]
       testing:
         title: How we test
         caption: Test procedures for this website
@@ -90,6 +246,7 @@ translations:
           - ["Small screens", "layout without horizontal scrolling from 320 CSS pixels, plus landscape, tablet and desktop", "Chromium and WebKit"]
           - ["Enlarged text", "readability and operation at 200% text size", "Chromium and WebKit"]
           - ["Reduced motion", "no transitions or animations when the system setting is on", "Chromium and WebKit"]
+          - ["Accessibility settings", "every setting, plus contrast and keyboard mark with AAA on selected pages", "Chromium and WebKit"]
         note: Automated checks detect only some of the possible barriers. They do not prove full conformance.
       limits:
         title: Known limits
@@ -116,12 +273,57 @@ translations:
       date:
         title: Preparation of this statement
         md: |
-          This statement was prepared on 1 December 2026 and last changed on 29 December 2026. It is based on a self-assessment and the automated checks described above. This version is a draft. The legal review is still to come.
+          This statement was first prepared on 1 December 2026 and last changed on 2 January 2027. It is based on a self-assessment and the automated checks described above. This version is a draft. The legal review is still to come.
   tr-TR:
     status: published
     title: Erişilebilirlik beyanı
-    summary: Erişim sorunlarını bize bildirebilirsiniz. İhtiyacınız olan içeriği farklı bir biçimde de isteyebilirsiniz.
+    summary: Kontrastı, yazıyı ve hareketi kendinize göre ayarlayabilirsiniz. Erişim sorunlarını bize bildirebilirsiniz.
     texts:
+      settings:
+        title: "Erişilebilirlik ayarları"
+        md: |
+          Bu sitede erişilebilirlik ayarları vardır. Ayarları ekranın sağ kenarındaki “Erişilebilirlik” kulakçığı açar. Dar ekranda kulakçık sayfanın başındadır. Telefonda kulakçık yalnızca bir simge gösterir. Her sayfanın en altında da bir düğme vardır.
+
+          1. Kulakçığa basın.
+          2. “Cihazıma göre”, “WCAG 2.2 AA” ya da “WCAG 2.2 AAA” seçeneğini seçin. Seçiminiz hemen uygulanır.
+          3. Tek tek seçmek isterseniz “Ayrıntılı ayarlar” düğmesine basın.
+          4. Baştaki görünüme dönmek isterseniz “Sıfırlayın” düğmesine basın.
+
+          Tarayıcınız seçiminizi hatırlar. Seçiminiz cihazınızdan çıkmaz. Tarayıcınız kayda izin vermezse ayarlar yalnızca bu ziyaret boyunca geçerli olur. Sayfayı yenilerseniz yeniden seçin. Ayrıntılar [gizlilik bildirimimizde](/~page/privacy) yer alır.
+
+          İstekler çelişirse şu sıra geçerlidir:
+
+          1. Ayrıntılı ayarlarda yaptığınız seçim
+          2. Seçtiğiniz düzey
+          3. Cihazınızın isteği
+          4. Sitenin normal görünümü
+
+          Cihazınız az hareket istiyorsa site bu isteğe her durumda uyar. Cihazınızın zorunlu renkleri de her durumda korunur.
+      choices:
+        title: "Üç hazır seçenek"
+        text: "WCAG, web sayfalarının erişilebilirlik kurallarıdır. AA orta düzeydir, AAA en yüksek düzeydir."
+        caption: "Hazır seçeneklerin yaptıkları"
+        head: ["Seçenek", "Ne yapar?", "Kime uygundur?"]
+        rows:
+          - ["Cihazıma göre", "Site, cihazınızın ve tarayıcınızın bildirdiği isteklere uyar. Başlangıçta bu seçenek açıktır.", "Cihazını kendine göre ayarlamış olanlara"]
+          - ["WCAG 2.2 AA", "Sitenin normal görünümü AA düzeyini esas alır. Bu seçenek ayrıca metindeki bağlantıların altını her zaman çizer. Telefonda bu çizgi zaten vardır.", "Bağlantıları renkten ayırmakta zorlananlara"]
+          - ["WCAG 2.2 AAA", "Sitenin uyguladığı AAA ölçütlerini açar. Kontrast artar, hareket durur ve satırlar açılır. Satırlar kısalır ve klavye işareti büyür.", "Az gören, hareketten rahatsız olan ya da klavye kullanan ziyaretçilere"]
+        note: "AAA seçeneği bütün sitenin AAA düzeyine uyduğu anlamına gelmez. Aşağıdaki iki tablo neyin karşılandığını ve neyin eksik olduğunu gösterir."
+      device:
+        title: "Site cihazınızdan neyi öğrenir?"
+        text: "Cihazınız bazı isteklerinizi tarayıcıya bildirir. Site yalnızca tarayıcının ilettiği istekleri görür."
+        caption: "Cihazın isteği ve sitenin yaptığı"
+        head: ["Cihazınız ne bildirir?", "Site ne yapar?"]
+        rows:
+          - ["Daha yüksek kontrast isteği", "Yazı ve zemin renklerini daha belirgin yapar"]
+          - ["Daha az hareket isteği", "Geçişleri ve hareketli çizimleri durdurur"]
+          - ["Daha az saydamlık isteği", "Saydam ve bulanık yüzeyleri düz renge çevirir"]
+          - ["Açık ya da koyu görünüm", "Aynı görünümü kullanır, başlıktaki tema düğmesi bunu değiştirir"]
+          - ["Zorunlu sistem renkleri", "Sistemin renklerini kullanır, site kendi renklerinde ısrar etmez"]
+          - ["Tarayıcıda seçilen yazı boyutu", "Bütün yazıları ve boşlukları aynı oranda büyütür"]
+          - ["Dokunmatik ekran", "Düğmelerin basma alanını büyütür"]
+          - ["Farenin olmaması", "Bağlantıların altını her zaman çizer"]
+        note: "Bazı tarayıcılar bu isteklerin hepsini iletmez. Site, iletilmeyen ayarı bilemez. Ekran okuyucu kullanıp kullanmadığınızı da bilmez ve anlamaya çalışmaz. Dokunma ve az hareket gibi istekler için JavaScript gerekmez."
       commitment:
         title: Hedefimiz
         md: |
@@ -132,6 +334,35 @@ translations:
         title: Uyum durumu
         md: |
           Kendi değerlendirmemize göre bu site **WCAG 2.2 AA ile kısmen uyumludur**. Bağımsız bir kuruluş henüz denetim yapmadı.
+      enhanced:
+        title: "AAA seçeneği neyi karşılar?"
+        text: "Bu tablo, ayarların ilgili olduğu AAA ölçütlerini gösterir. Durum, seçilmiş sayfalarda yaptığımız kendi denetimimize dayanır."
+        caption: "Ayarların ilgili olduğu AAA ölçütleri"
+        head: ["WCAG ölçütü", "Ne ister?", "Hangi ayar?", "Durum"]
+        rows:
+          - ["1.4.6 Kontrast (gelişmiş)", "Yazıda en az 7:1, büyük yazıda en az 4,5:1 kontrast", "Kontrast", "Kontrast ayarı karşılar"]
+          - ["1.4.8 Görsel sunum", "En çok 80 karakterlik satır, en az 1,5 satır aralığı, daha geniş paragraf aralığı, iki yana yaslanmamış ve yüzde 200 büyüyen yazı, renk seçimi", "Satır uzunluğu, satır ve paragraf aralığı, yazı boyutu", "Kısmen karşılanır, renkleri site değil tarayıcı seçtirir"]
+          - ["2.3.3 Etkileşimle gelen hareket", "Kullanıcının hareketi kapatabilmesi", "Hareket", "Hareket ayarı karşılar"]
+          - ["2.4.13 Odak görünümü", "Klavyeyle gelinen yerin büyük ve belirgin biçimde görünmesi", "Klavye işareti", "Kısmen karşılanır, kaydırılan tablolar gibi büyük alanlarda ince çizgi kalır"]
+          - ["2.5.5 Hedef boyutu (gelişmiş)", "En az 44 x 44 CSS piksel basma alanı", "Basma alanı", "Basma alanı ayarı karşılar"]
+        note: "Ölçütlerin İngilizce tam metni W3C sitesindeki WCAG 2.2 belgesindedir. W3C, AAA düzeyini bütün siteler için genel bir zorunluluk olarak önermez."
+      remaining:
+        title: "Öteki AAA ölçütlerinin durumu"
+        text: "WCAG 2.2 belgesinde 31 AAA ölçütü vardır. Yukarıdaki 5 ölçütün dışında kalan 26 ölçüt bu tablodadır."
+        caption: "Ayarı olmayan AAA ölçütleri"
+        head: ["WCAG ölçütü", "Durum", "Neden?"]
+        rows:
+          - ["3.1.3 Alışılmadık sözcükler, 3.1.4 Kısaltmalar", "Karşılanmıyor", "Site bütün terimleri ve kısaltmaları açıklamıyor"]
+          - ["3.1.5 Okuma düzeyi", "Karşılanmıyor", "Hukuk ve teknik metinlerinin daha kolay bir sürümü yok"]
+          - ["2.4.8 Konum", "Normal görünüm karşılar", "Sayfa yolu ve site haritası bulunduğunuz yeri gösterir"]
+          - ["1.2.6, 1.2.7, 1.2.8, 1.2.9 ve 1.4.7 Ses ve video", "Uygulanmaz", "Sitede ses ve video yok"]
+          - ["2.2.5 Yeniden giriş, 3.3.9 Erişilebilir giriş (gelişmiş)", "Uygulanmaz", "Sitede kullanıcı girişi yok"]
+          - ["1.3.6 Amacı belirleme, 1.4.9 Yazı görselleri", "Denetlenmedi", "Ölçüte göre ayrı bir inceleme yapmadık"]
+          - ["2.1.3 Klavye, 2.2.3 Süre, 2.2.4 Kesintiler, 2.2.6 Süre aşımı", "Denetlenmedi", "Ölçüte göre ayrı bir inceleme yapmadık"]
+          - ["2.3.2 Üç parlama, 2.4.9 Bağlantı amacı, 2.4.10 Bölüm başlıkları", "Denetlenmedi", "Ölçüte göre ayrı bir inceleme yapmadık"]
+          - ["2.4.12 Örtülmeyen odak (gelişmiş), 2.5.6 Birlikte giriş yöntemleri", "Denetlenmedi", "Ölçüte göre ayrı bir inceleme yapmadık"]
+          - ["3.1.6 Söyleniş, 3.2.5 İstek üzerine değişiklik", "Denetlenmedi", "Ölçüte göre ayrı bir inceleme yapmadık"]
+          - ["3.3.5 Yardım, 3.3.6 Hata önleme (tümü)", "Denetlenmedi", "Ölçüte göre ayrı bir inceleme yapmadık"]
       testing:
         title: Nasıl denetliyoruz?
         caption: Bu sitenin denetim yöntemleri
@@ -142,6 +373,7 @@ translations:
           - ["Küçük ekranlar", "320 CSS pikselden itibaren yatay kaydırma olmadan görünüm, ayrıca yatay telefon, tablet ve masaüstü", "Chromium ve WebKit"]
           - ["Büyütülmüş metin", "yüzde 200 yazı boyutunda okunabilirlik ve kullanım", "Chromium ve WebKit"]
           - ["Azaltılmış hareket", "sistem ayarı açıkken geçiş ve animasyon olmaması", "Chromium ve WebKit"]
+          - ["Erişilebilirlik ayarları", "her ayar, ayrıca seçilmiş sayfalarda AAA kontrastı ve klavye işareti", "Chromium ve WebKit"]
         note: Otomatik denetimler olası engellerin yalnızca bir bölümünü bulur. Tam uyumu kanıtlamaz.
       limits:
         title: Bilinen sınırlar
@@ -168,4 +400,4 @@ translations:
       date:
         title: Bu beyanın hazırlanması
         md: |
-          Bu beyan 1 Aralık 2026 Salı günü hazırlandı. Beyan en son 29 Aralık 2026 Salı günü değişti. Beyan, kendi değerlendirmemize ve yukarıda anlatılan otomatik denetimlere dayanır. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.
+          Bu beyan ilk kez 1 Aralık 2026 Salı günü hazırlandı. Beyan en son 2 Ocak 2027 Cumartesi günü değişti. Beyan, kendi değerlendirmemize ve yukarıda anlatılan otomatik denetimlere dayanır. Bu sürüm bir taslaktır. Hukuki inceleme henüz yapılmadı.

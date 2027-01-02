@@ -279,6 +279,116 @@
     "close": "Close",
     "note": "You can change the language later in the menu."
   },
+  "access": {
+    "tab": "Accessibility",
+    "open": "Open accessibility settings",
+    "title": "Accessibility settings",
+    "close": "Close",
+    "error": "The settings could not be loaded. Press the button again.",
+    "intro": "Settings apply at once and are kept in this browser.",
+    "introVisit": "Your browser does not allow storage. The settings last for this visit only. After reloading a page, choose again.",
+    "level": "Choose how the site looks",
+    "auto": "Follow my device",
+    "autoText": "The site follows the settings of your browser and your device.",
+    "aa": "WCAG 2.2 AA",
+    "aaText": "The site is built on this level in any case. This option also underlines every link in the text. On phones the line is already there.",
+    "aaa": "WCAG 2.2 AAA",
+    "aaaText": "Turns on the AAA criteria this site supports. For example, contrast increases and motion stops.",
+    "wcag": "WCAG is the international set of rules for web pages that everyone can use. AAA holds more criteria than AA.",
+    "now": "Current state",
+    "nowPlain": "Your browser has passed on no wish for more contrast, less motion or less transparency. Your text size and theme are kept.",
+    "nowDevice": "Turned on to suit your device: {list}.",
+    "nowLevel": "The chosen level turns on: {list}.",
+    "nowOwn": "You have changed: {list}.",
+    "item": "{name} ({value})",
+    "details": "Detailed settings",
+    "reset": "Reset",
+    "done": "Done",
+    "detailsText": "You can choose each setting separately. Your choice applies at once.",
+    "follow": "As in the ready-made choice",
+    "followNow": "Now: {value}",
+    "lockedMotion": "Your device asks for less motion. The site always respects this, so the setting cannot be changed here.",
+    "lockedContrast": "Your device uses its own colours. The site always respects this, so the setting cannot be changed here.",
+    "settings": {
+      "text": {
+        "name": "Text size",
+        "text": "Enlarges all text.",
+        "values": {
+          "100": "100%",
+          "125": "125%",
+          "150": "150%",
+          "200": "200%"
+        }
+      },
+      "spacing": {
+        "name": "Line and paragraph spacing",
+        "text": "Adds space between lines and paragraphs. “Very wide” also adds space between letters.",
+        "values": {
+          "normal": "Normal",
+          "wide": "Wide",
+          "widest": "Very wide"
+        }
+      },
+      "width": {
+        "name": "Line length",
+        "text": "A short line holds at most 80 characters.",
+        "values": {
+          "normal": "Normal",
+          "narrow": "Short"
+        }
+      },
+      "contrast": {
+        "name": "Contrast",
+        "text": "Increases the difference between text and background colours.",
+        "values": {
+          "normal": "Normal",
+          "high": "High",
+          "forced": "Your device’s colours"
+        }
+      },
+      "motion": {
+        "name": "Motion",
+        "text": "Stops transitions and moving graphics.",
+        "values": {
+          "normal": "Normal",
+          "still": "Stopped"
+        }
+      },
+      "links": {
+        "name": "Link underline",
+        "text": "Underlines every link in the page text.",
+        "values": {
+          "normal": "Normal",
+          "underlined": "Always"
+        }
+      },
+      "targets": {
+        "name": "Press area",
+        "text": "Enlarges the area you can press on buttons and links.",
+        "values": {
+          "normal": "Normal",
+          "large": "Large"
+        }
+      },
+      "focus": {
+        "name": "Keyboard mark",
+        "text": "Shows where you are when you use the keyboard.",
+        "values": {
+          "bar": "Line below",
+          "filled": "Solid colour",
+          "forced": "Your device’s mark"
+        }
+      },
+      "surfaces": {
+        "name": "Transparent surfaces",
+        "text": "Turns photographs and transparent layers behind text into plain colour.",
+        "values": {
+          "normal": "Normal",
+          "solid": "Plain colour"
+        }
+      }
+    }
+  },
   "sitemap": {
     "total": {
       "one": "{count} page in English",

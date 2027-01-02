@@ -1,0 +1,330 @@
+/*
+ * Accessibility settings: the tab at the edge and everything a setting changes. It loads with every page, so a stored
+ * choice is there at the first paint and the wishes of the device work without JavaScript. The choices stand as words in
+ * html[data-access] (tokens() in src/scripts/access.js). Each device condition here has its twin in fromDevice() there, and a
+ * word such as "contrast-normal" is the visitor's own choice against it. The panel itself is access-panel.css.
+ */
+
+/* ---------- The tab ---------- */
+
+:root {
+  --access-tab: max(var(--hit), 2.75rem);
+}
+
+/* No height in the flow: the button hangs from the lower edge of the header and scrolls away with the page. */
+.access-tab {
+  position: relative;
+}
+
+.access-tab > button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-width: var(--access-tab);
+  min-height: var(--access-tab);
+  padding: var(--sp-2);
+  border: 0;
+  border-bottom-left-radius: var(--r-md);
+  background: var(--c-primary-soft);
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.access-tab > button:hover,
+.access-tab > button[aria-expanded="true"] {
+  background: var(--c-surface-3);
+}
+
+[data-access-open][aria-busy="true"] {
+  cursor: progress;
+}
+
+/* Phones: the name is for screen readers only, the picture stands for it. */
+@media (width < 48rem) {
+  .access-tab > button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The first line of a page keeps clear of the button that hangs beside it. */
+html.js {
+  --access-room: calc(var(--access-tab) + var(--sp-2) - var(--gutter));
+}
+
+@media (min-width: 48rem) {
+  html.js {
+    --access-room: 11rem;
+    --tab-clear: var(--access-tab);
+  }
+}
+
+/* Wide screens: the content ends well before the edge (--page-max), so the tab stands still in the empty margin and
+   its name runs down the edge. Physical sides: the turned text would turn the logical ones with it. */
+@media (min-width: 82rem) and (min-height: 34rem) {
+  html.js {
+    --access-room: 0px;
+    --tab-clear: 0px;
+  }
+
+  /* Larger text widens the tab, but the margin beside the content only grows to the gutter: the tab stays inside it. */
+  .access-tab {
+    --access-tab: max(var(--hit), min(2.75rem, var(--gutter)));
+  }
+
+  .access-tab > button {
+    position: fixed;
+    top: calc(var(--header-h, 4.25rem) + var(--sp-5));
+    writing-mode: vertical-rl;
+    padding: var(--sp-3) var(--sp-2);
+    border-top-left-radius: var(--r-md);
+    border-bottom-left-radius: var(--r-md);
+  }
+}
+
+/* Where the tab hangs beside a page head with a moving graphic, the pause button of the graphic stands below it. */
+@media (min-width: 56rem) {
+  .head-layout .field-toggle {
+    top: var(--tab-clear, 0px);
+  }
+}
+
+:is(.breadcrumbs, .hero-about) {
+  margin-inline-end: var(--access-room, 0px);
+}
+
+.access-note:not(:empty) {
+  width: fit-content;
+  max-width: 20rem;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--c-error-soft);
+  color: var(--c-error);
+  font-weight: var(--fw-medium);
+}
+
+.access-tab > .access-note:not(:empty) {
+  position: absolute;
+  top: calc(var(--access-tab) + var(--sp-2));
+  right: var(--sp-2);
+  z-index: 16;
+}
+
+@media (min-width: 82rem) and (min-height: 34rem) {
+  .access-tab > .access-note:not(:empty) {
+    position: fixed;
+    top: calc(var(--header-h, 4.25rem) + var(--sp-5));
+    right: calc(var(--access-tab) + var(--sp-2));
+  }
+}
+
+@media print {
+  .access-tab {
+    display: none;
+  }
+}
+
+/* ---------- Text size: a share of the size the visitor has set in the browser ---------- */
+
+:root[data-access~="text-125"] { font-size: 125%; }
+:root[data-access~="text-150"] { font-size: 150%; }
+:root[data-access~="text-200"] { font-size: 200%; }
+
+/* ---------- Spacing (WCAG 1.4.8; the widest step also holds the values of 1.4.12) ---------- */
+
+:root:is([data-access~="spacing-wide"], [data-access~="spacing-widest"]) {
+  --lh-body: 1.7;
+  --paragraph: 1.5lh;
+}
+
+:root[data-access~="spacing-widest"] {
+  --paragraph: max(1.5lh, 2.1em);
+}
+
+:root:is([data-access~="spacing-wide"], [data-access~="spacing-widest"]) :is(p, li, dd, blockquote, figcaption, td, .hint):not(.sr-only, .stat-value) {
+  line-height: var(--lh-body);
+}
+
+:root:is([data-access~="spacing-wide"], [data-access~="spacing-widest"]) :is(main, .access-panel, .access-dialog) p:not([class]) + p:not([class]) {
+  margin-block-start: var(--paragraph);
+}
+
+/* These boxes already keep a gap between their paragraphs; it counts toward the distance. */
+:root:is([data-access~="spacing-wide"], [data-access~="spacing-widest"]) .prose > p:not([class]) + p:not([class]) {
+  margin-block-start: calc(var(--paragraph) - var(--sp-4));
+}
+
+:root[data-access~="spacing-widest"] body :not(svg, svg *, .wordmark, .wordmark *, .sr-only) {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+/* A word wider than the screen breaks inside it. */
+:root[data-access~="spacing-widest"] p {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Line length: at most 80 characters (WCAG 1.4.8) ---------- */
+
+/* Measured in em, because an average letter of Outfit is about half an em wide (tests/access.spec.ts counts the letters). */
+:root[data-access~="width-narrow"][data-access] :is(main, .site-footer, .consent) :is(p, dd, blockquote, figcaption, .prose li, .pub-sequence li, .destination-label, li:not(:has(> *)), caption > span) {
+  max-inline-size: 30em;
+}
+
+/* ---------- Contrast: every text at least 7:1, large text 4.5:1 (WCAG 1.4.6) ---------- */
+/* The same palette twice, for the choice and for the device (tests/access.spec.ts keeps the two alike). light-dark()
+   reads the colour scheme, so the theme button sets that as well. --c-line stays: some figures use it as a surface. */
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root[data-access~="contrast-high"][data-access] {
+  --c-ink-2: light-dark(#2c3b36, #c3d3cc);
+  --c-line-strong: light-dark(#5f7068, #8fa89f);
+  --c-primary: #35cfa6;
+  --c-primary-hover: #4fdcb6;
+  --c-primary-press: #6fe6c6;
+  --c-primary-ink: light-dark(#054a39, #6fe6c6);
+  --c-primary-ink-hover: light-dark(#03392b, #a5f2dd);
+  --c-inverse-selected: light-dark(#054a39, #6fe6c6);
+  --c-on-inverse-2: light-dark(#c3d3cc, #2c3b36);
+  --c-inverse-link: light-dark(#83f0d2, #054a39);
+  --c-error: light-dark(#7d110d, #ffc4bb);
+  --c-field-border: light-dark(#3f5048, #a9c0b7);
+  --c-scrim: rgb(6 22 18 / 0.86);
+  --c-scrim-strong: rgb(6 22 18 / 0.92);
+  --hero-photo: 0.12;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-access~="contrast-normal"]) {
+    --c-ink-2: light-dark(#2c3b36, #c3d3cc);
+    --c-line-strong: light-dark(#5f7068, #8fa89f);
+    --c-primary: #35cfa6;
+    --c-primary-hover: #4fdcb6;
+    --c-primary-press: #6fe6c6;
+    --c-primary-ink: light-dark(#054a39, #6fe6c6);
+    --c-primary-ink-hover: light-dark(#03392b, #a5f2dd);
+    --c-inverse-selected: light-dark(#054a39, #6fe6c6);
+    --c-on-inverse-2: light-dark(#c3d3cc, #2c3b36);
+    --c-inverse-link: light-dark(#83f0d2, #054a39);
+    --c-error: light-dark(#7d110d, #ffc4bb);
+    --c-field-border: light-dark(#3f5048, #a9c0b7);
+    --c-scrim: rgb(6 22 18 / 0.86);
+    --c-scrim-strong: rgb(6 22 18 / 0.92);
+    --hero-photo: 0.12;
+  }
+}
+
+/* ---------- Link underlines ---------- */
+
+/* Devices without hover: the line that appears under a pointer elsewhere stands there from the start. */
+:root[data-access~="links-underlined"] main :is(a[href]:not(.btn, .card, .link-row, .story, .product-index-list a, .paths a), .card-title, .card-more, .link-row-title, .story h3, .product-index-list a > span:nth-child(2), .paths strong) {
+  text-decoration-line: underline;
+}
+
+@media (hover: none) {
+  :root:not([data-access~="links-normal"]) main :is(a[href]:not(.btn, .card, .link-row, .story, .product-index-list a, .paths a), .card-title, .card-more, .link-row-title, .story h3, .product-index-list a > span:nth-child(2), .paths strong) {
+    text-decoration-line: underline;
+  }
+}
+
+/* ---------- Press area ---------- */
+
+:root[data-access~="targets-large"] { --hit: 48px; }
+:root[data-access~="targets-normal"] { --hit: 44px; }
+
+/* ---------- Plain surfaces: no photograph, blur or see-through layer behind text ---------- */
+
+:root[data-access~="surfaces-solid"] {
+  --c-scrim: #061612;
+  --c-scrim-strong: #061612;
+  --hero-glow: transparent;
+  --field-wash: transparent;
+  --scrim-blur: 0px;
+  --scrim-color: transparent;
+  --window-line: var(--c-line-strong);
+  --photo-layer: hidden;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-access~="surfaces-normal"]) {
+    --c-scrim: #061612;
+    --c-scrim-strong: #061612;
+    --hero-glow: transparent;
+    --field-wash: transparent;
+    --scrim-blur: 0px;
+    --scrim-color: transparent;
+    --window-line: var(--c-line-strong);
+    --photo-layer: hidden;
+  }
+}
+
+/* The bands keep their dark layer, which is solid then. */
+:is(.hero-media, .band-media) .photo { visibility: var(--photo-layer, visible); }
+
+/* ---------- Keyboard marker: the whole control changes sides, text and ground (WCAG 2.4.13) ---------- */
+/* Large regions (main content, tab panels, code boxes, the list of form errors) keep the bar of global.css: a filled
+   page would hide what it holds. High-contrast colours of the system keep their outline. */
+
+html[data-access~="focus-filled"] {
+  --f-bg: var(--c-ink);
+  --f-ink: var(--c-bg);
+}
+
+html[data-access~="focus-filled"] :is(.band-ink, .horizon, .site-footer, .consent, .section-cta) {
+  --f-bg: var(--c-on-inverse);
+  --f-ink: var(--c-inverse);
+}
+
+html[data-access~="focus-filled"] :is(.hero, .band-photo) {
+  --f-bg: var(--c-on-scrim);
+  --f-ink: var(--hero-base);
+}
+
+/* The green button and the chosen options are filled already: they change to the other colour of their own pair. The
+   line under the text keeps a chosen option apart from the others. */
+html[data-access~="focus-filled"] .btn-primary {
+  --f-bg: var(--c-on-primary);
+  --f-ink: var(--c-primary);
+}
+
+html[data-kbd][data-access~="focus-filled"] :is([role="tab"][aria-selected="true"]:not(.tab-list > *), .segments > [aria-pressed="true"], :is(.segments > label, .chip-option, .seg-option, .option):has(input:checked)) {
+  --f-bg: var(--c-bg);
+  --f-ink: var(--c-ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--focus-bar);
+}
+
+html[data-kbd][data-access~="focus-filled"] :is(:is(a, button, summary, textarea, input:not([type="radio"], [type="checkbox"], [type="range"])):focus-visible, [role="tab"]:focus, label:has(input:is([type="radio"], [type="checkbox"]):focus)) {
+  --c-ink: var(--f-ink);
+  --c-ink-2: var(--f-ink);
+  --c-primary-ink: var(--f-ink);
+  --c-primary-ink-hover: var(--f-ink);
+  background: var(--f-bg) !important;
+  color: var(--f-ink) !important;
+  box-shadow: none !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+html[data-kbd][data-access~="focus-filled"] :is(:is(a, button, summary, textarea, input:not([type="radio"], [type="checkbox"], [type="range"])):focus-visible, [role="tab"]:focus, label:has(input:is([type="radio"], [type="checkbox"]):focus)) :not(input, svg *) {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+html[data-kbd][data-access~="focus-filled"] :is(input, textarea):focus-visible::placeholder {
+  color: inherit;
+}

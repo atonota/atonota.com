@@ -1,0 +1,31 @@
+---
+// The accessibility tab at the edge of the page. It is the first thing after the header, so keyboard and
+// screen-reader visitors meet it early, and it takes no room in the flow (src/styles/access.css). On wide screens it
+// stays in the empty margin beside the content; on narrower ones it hangs under the header and scrolls away with the page,
+// so it never covers what is being read. A press loads the panel (the small script in Base.astro, then src/scripts/access.js);
+// every other [data-access-open] button opens the same one. Without JavaScript the button stays hidden, and the wishes of the
+// device work through CSS alone.
+// The last element is the note the script fills when loading fails. It moves beside the button that was pressed.
+import Icon from './Icon.astro';
+import accessScript from '../scripts/access.js?url&no-inline';
+import accessStyles from '../styles/access-panel.css?url&no-inline';
+import readingPlace from '../scripts/reading-place.js?url&no-inline';
+import { SITE_BASE } from '../site.config.mjs';
+
+interface Props {
+  ctx: any;
+}
+const { ctx } = Astro.props;
+---
+<section
+  class="access-tab"
+  aria-label={ctx.t('access.tab')}
+  data-reading={readingPlace}
+  data-script={accessScript}
+  data-styles={accessStyles}
+  data-texts={`${SITE_BASE}/access/`}
+  data-error={ctx.t('access.error')}
+>
+  <button type="button" data-access-open aria-expanded="false" hidden><Icon name="access" /><span>{ctx.t('access.tab')}</span></button>
+  <p class="access-note" role="alert"></p>
+</section>
