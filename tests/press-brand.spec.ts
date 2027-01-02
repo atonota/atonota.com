@@ -144,7 +144,13 @@ for (const locale of LOCALE_CODES) {
       await expect(choices).toHaveCount(2);
       const looks: string[] = [];
       for (const [i, ground] of [[1, 'dark'], [0, 'light']] as const) {
-        await part.locator('[data-brand] label').nth(i).click();
+        // With JavaScript off, Playwright's WebKit loses every mouse event in about one run out of ten, also on an
+        // empty page. The keyboard always arrives, so that round uses the arrow keys.
+        if (javaScriptEnabled) await part.locator('[data-brand] label').nth(i).click();
+        else {
+          await choices.nth(1 - i).focus();
+          await page.keyboard.press(i ? 'ArrowRight' : 'ArrowLeft');
+        }
         await expect(choices.nth(i)).toBeChecked();
         const expected = LOGO_FILES.filter((file: string[]) => file[2] === ground).flatMap(([name]: string[]) => [`/brand/${name}.svg`, `/brand/${name}.png`]).sort();
         const shown = await part.locator('a[download]').filter({ visible: true }).evaluateAll((all) => all.map((a) => a.getAttribute('href')!).sort());
