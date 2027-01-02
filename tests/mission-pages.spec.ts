@@ -1,6 +1,14 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { LOCALE_CODES } from '../src/lib/registry.mjs';
 import { open, pageOverflow, pathOf, smallText } from './helpers';
+
+/** Waits for the colour change of a control and its surroundings to end, so that the final colours are measured. */
+const settled = (control: Locator) =>
+  expect.poll(() => control.evaluate((el) => {
+    let running = 0;
+    for (let node: Element | null = el; node; node = node.parentElement) running += node.getAnimations().length;
+    return running + el.getAnimations({ subtree: true }).length;
+  })).toBe(0);
 
 const TEAM_NAMES = [
   'İsmail Karaca',
@@ -264,6 +272,7 @@ test('group architecture, R&D workbench and primary buttons maintain >= 3:1 inte
       await page.keyboard.press('Tab');
       const selected = page.locator(`${btnSel}[aria-selected="true"]`).first();
       await selected.focus();
+      await settled(selected);
       const { innerContrast, outerContrast } = await selected.evaluate((el, containerSel) => {
         const parse = (c: string) => (c.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
         const lum = ([r, g, b]: number[]) => {
@@ -281,7 +290,8 @@ test('group architecture, R&D workbench and primary buttons maintain >= 3:1 inte
         const style = getComputedStyle(el);
         const bg = parse(style.backgroundColor);
         const outerBg = parse(getComputedStyle(el.closest(containerSel)!).backgroundColor);
-        const shadowRgb = style.boxShadow.match(/rgba?\([^)]+\)/)?.[0] ?? 'rgb(0,0,0)';
+        const shadowRgb = style.boxShadow.match(/rgba?\([^)]+\)/)?.[0];
+        if (!shadowRgb) throw new Error('The focused control shows no focus bar');
         const bar = parse(shadowRgb);
         return { innerContrast: ratio(bg, bar), outerContrast: ratio(outerBg, bar) };
       }, outerSel);
@@ -290,7 +300,7 @@ test('group architecture, R&D workbench and primary buttons maintain >= 3:1 inte
 
       const unselected = page.locator(`${btnSel}[aria-selected="false"]`).first();
       await unselected.hover();
-      await page.waitForTimeout(220);
+      await settled(unselected);
       const hoverContrast = await unselected.evaluate((el, sel) => {
         const parse = (c: string) => (c.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
         const lum = ([r, g, b]: number[]) => {
@@ -319,7 +329,7 @@ test('group architecture, R&D workbench and primary buttons maintain >= 3:1 inte
     await page.keyboard.press('Tab');
     const primaryBtn = page.locator('[data-mission-form] .btn-primary').first();
     await primaryBtn.focus();
-    await page.waitForTimeout(220);
+    await settled(primaryBtn);
     const { innerContrast, outerContrast } = await primaryBtn.evaluate((el) => {
       const parse = (c: string) => (c.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
       const lum = ([r, g, b]: number[]) => {
@@ -337,7 +347,8 @@ test('group architecture, R&D workbench and primary buttons maintain >= 3:1 inte
       const style = getComputedStyle(el);
       const bg = parse(style.backgroundColor);
       const outerBg = parse(getComputedStyle(el.closest('[data-mission-form]')!).backgroundColor);
-      const shadowRgb = style.boxShadow.match(/rgba?\([^)]+\)/)?.[0] ?? 'rgb(0,0,0)';
+      const shadowRgb = style.boxShadow.match(/rgba?\([^)]+\)/)?.[0];
+      if (!shadowRgb) throw new Error('The focused control shows no focus bar');
       const bar = parse(shadowRgb);
       return { innerContrast: ratio(bg, bar), outerContrast: ratio(outerBg, bar) };
     });
