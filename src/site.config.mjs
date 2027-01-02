@@ -57,7 +57,6 @@ export const site = {
   githubOrgUrl,
   siteRepoUrl: `${githubOrgUrl}/atonota.com`,
   siteIssuesUrl: `${githubOrgUrl}/atonota.com/issues`,
-  githubPrivacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
 
   // Browser UI colour per scheme: the same values as --c-bg in tokens.css (a test compares them).
   themeColor: { light: '#f5f7f6', dark: '#0a1613' },

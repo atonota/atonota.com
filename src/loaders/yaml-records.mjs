@@ -27,7 +27,6 @@ export const TOKENS = {
   github: site.githubOrgUrl,
   site_repo: site.siteRepoUrl,
   issues: site.siteIssuesUrl,
-  github_privacy: site.githubPrivacyUrl,
   security_txt: `${SITE_BASE}/.well-known/security.txt`,
   company: company.legal_company_name,
   address: company.registered_address,

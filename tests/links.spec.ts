@@ -11,7 +11,7 @@ const origin = base.origin;
 
 // External hosts the site may link to. Anything else is a mistake.
 // The portfolio companies' own sites and the source code host.
-const ALLOWED_HOSTS = new Set(['github.com', 'docs.github.com', ...[site.corecore.devUrl, site.corecore.appUrl, site.idpass.url].map((u) => new URL(u).host)]);
+const ALLOWED_HOSTS = new Set(['github.com', ...[site.corecore.devUrl, site.corecore.appUrl, site.idpass.url].map((u) => new URL(u).host)]);
 // Legal pages may also cite supervisory authorities and the vendors' own privacy and opt-out pages.
 const LEGAL_HOSTS = new Set([
   'datenschutz.hessen.de',

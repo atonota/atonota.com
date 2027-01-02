@@ -5,10 +5,9 @@ legal: true
 legal_draft: false
 written: "2027-01-02"
 # Approved by a lawyer (owner, 2 January 2027).
-# Hosting: the site is moving from GitHub Pages to our own server in Germany. The name of the
-# hosting company stays out of the site (white label guard, owner's order of 1 December 2026). When the move is
-# complete, remove the last paragraph of `hosting`, the GitHub sentence in `transfers` and the moving sentences in
-# `overview` and `hosting` in every language; the same facts stand in src/data/trust.mjs and src/data/easy.mjs.
+# Hosting: the site runs on our own server in Germany (owner, 2 January 2027). The name of the hosting company stays
+# out of the site (white label guard, owner's order of 1 December 2026). The same facts stand in src/data/trust.mjs
+# and src/data/easy.mjs.
 # The log periods come from the server's Caddy setting (10 MiB per file, 5 old files, 90 days by default).
 # The location rules (`rules`) run in the browser: src/lib/privacy-rules.mjs and src/components/PrivacyPlace.astro.
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
@@ -39,7 +38,7 @@ translations:
       overview:
         title: Das Wichtigste vorab
         md: |
-          Diese Website ist statisch. Wir ziehen sie auf unseren eigenen Server in einem Rechenzentrum in Deutschland um. Sie besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
+          Diese Website ist statisch. Sie besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden. Unser Server steht in einem Rechenzentrum in Deutschland.
 
           Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann höchstens fünf Einstellungen ab, die Ihr Gerät nicht verlassen. Das sind Ihre Design-Wahl, Ihre Entscheidung im Cookie-Hinweis, Ihre Einstellungen zur Barrierefreiheit und angehaltene Bewegungen. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen.
 
@@ -84,15 +83,13 @@ translations:
       hosting:
         title: Bereitstellung und Server-Protokolle
         md: |
-          Wir ziehen diese Website auf einen Server um, den wir selbst verwalten. Der Server steht im Rechenzentrum eines Hosting-Unternehmens in Deutschland. Dieses Unternehmen stellt die Hardware und die Netzanbindung bereit. Möchten Sie seinen Namen erfahren, schreiben Sie uns.
+          Diese Website läuft auf einem Server, den wir selbst verwalten. Der Server steht im Rechenzentrum eines Hosting-Unternehmens in Deutschland. Dieses Unternehmen stellt die Hardware und die Netzanbindung bereit. Möchten Sie seinen Namen erfahren, schreiben Sie uns.
 
-          Wenn Sie eine Seite von diesem Server aufrufen, protokolliert er technisch notwendige Daten. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem. Zugriff auf diese Protokolle haben nur die Personen, die den Server verwalten. Wir nutzen die Protokolle, um Fehler zu finden und Angriffe abzuwehren.
+          Wenn Sie eine Seite aufrufen, protokolliert der Server technisch notwendige Daten. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem. Zugriff auf diese Protokolle haben nur die Personen, die den Server verwalten. Wir nutzen die Protokolle, um Fehler zu finden und Angriffe abzuwehren.
 
           Ist eine Protokolldatei voll, beginnt der Server eine neue. Er behält höchstens fünf alte Dateien. Bei jedem Wechsel löscht er Dateien, die älter als 90 Tage sind. Füllt sich eine Datei langsam, kann ein Eintrag länger als 90 Tage bestehen.
 
           Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Auslieferung der Website (Art. 6 Abs. 1 lit. f DSGVO und UK GDPR, Art. 5 Abs. 2 lit. f KVKK).
-
-          Heute liefert GitHub Pages die Seiten aus. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. GitHub protokolliert dabei Ihre IP-Adresse aus Sicherheitsgründen. Auf die Protokolle von GitHub haben wir keinen Zugriff. Einzelheiten nennt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
       storage:
         title: Einstellungen im lokalen Speicher
         text: Höchstens fünf Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ein Eintrag entsteht erst, wenn Sie die jeweilige Wahl treffen. Ohne Ihre Einwilligung setzt die Website keine Cookies. Stimmen Sie der Analyse zu, können Yandex und Microsoft eigene Einträge hinzufügen.
@@ -208,8 +205,6 @@ translations:
         md: |
           Unser Server steht in Deutschland. Dort und damit in der EU speichern wir die Server-Protokolle. Das Vereinigte Königreich erkennt das Schutzniveau in Deutschland als angemessen an.
 
-          Heute liefert GitHub die Seiten aus. Die GitHub, Inc. hat ihren Sitz in den USA. Für die USA besteht ein Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, dem GitHub nach eigenen Angaben beigetreten ist. Ergänzend gelten Standardvertragsklauseln.
-
           Haben Sie der Analyse zugestimmt, können Daten auch außerhalb der EU und der Türkei verarbeitet werden. Google kann Daten an die Google LLC in den USA übermitteln. Microsoft kann Daten an die Microsoft Corporation in den USA übermitteln. Yandex verarbeitet die Daten in Russland. Für Russland gibt es keinen Angemessenheitsbeschluss, die Übermittlung beruht dort allein auf Ihrer ausdrücklichen Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO. Einzelheiten nennt die [Cookie-Richtlinie](/~page/cookies).
 
           Für Besucherinnen und Besucher aus der Türkei richtet sich die Übermittlung ins Ausland nach Art. 9 KVKK in der seit dem 1. Juni 2024 geltenden Fassung.
@@ -225,7 +220,7 @@ translations:
       overview:
         title: The essentials first
         md: |
-          This is a static website. We are moving it to our own server in a data centre in Germany. It consists of finished pages that are simply delivered when you visit.
+          This is a static website. It consists of finished pages that are simply delivered when you visit. Our server is in a data centre in Germany.
 
           Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep at most five settings, and they never leave your device. They are your theme choice, your decision in the cookie notice, your accessibility settings and paused motion. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it.
 
@@ -270,15 +265,13 @@ translations:
       hosting:
         title: Hosting and server logs
         md: |
-          We are moving this website to a server that we manage ourselves. The server is in the data centre of a hosting company in Germany. This company provides the hardware and the network connection. If you would like to know its name, please write to us.
+          This website runs on a server that we manage ourselves. The server is in the data centre of a hosting company in Germany. This company provides the hardware and the network connection. If you would like to know its name, please write to us.
 
-          When you open a page from this server, it records the data that is technically necessary. This includes your IP address, the date and time, the address requested and details of your browser and operating system. Only the people who manage the server have access to these logs. We use them to find faults and to prevent attacks.
+          When you open a page, the server records the data that is technically necessary. This includes your IP address, the date and time, the address requested and details of your browser and operating system. Only the people who manage the server have access to these logs. We use them to find faults and to prevent attacks.
 
           When a log file is full, the server starts a new one. It keeps no more than five old files. Each time it starts a new file, it deletes files older than 90 days. If a file fills slowly, an entry can remain for longer than 90 days.
 
           The legal basis is our legitimate interest in delivering the website securely and reliably (Art. 6(1)⁠(f) GDPR and UK GDPR, Art. 5(2)⁠(f) KVKK).
-
-          Today GitHub Pages delivers the pages. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. GitHub logs your IP address for security purposes. We have no access to GitHub's logs. Details are in [GitHub's privacy statement]({{github_privacy}}).
       storage:
         title: Settings in local storage
         text: At most five entries in your browser's local storage (localStorage). An entry appears only when you make that choice. Without your consent the website sets no cookies. If you agree to analytics, Yandex and Microsoft may add entries of their own.
@@ -394,8 +387,6 @@ translations:
         md: |
           Our server is in Germany. We store the server logs there, and so within the EU. The United Kingdom recognises Germany as a country with adequate protection.
 
-          Today GitHub delivers the pages. GitHub, Inc. is based in the USA. The European Commission has adopted an adequacy decision for the USA under the EU-US Data Privacy Framework, which GitHub states it has joined. Standard contractual clauses apply in addition.
-
           If you have agreed to analytics, data may also be processed outside the EU and Türkiye. Google may transfer data to Google LLC in the USA. Microsoft may transfer data to Microsoft Corporation in the USA. Yandex processes the data in Russia. There is no adequacy decision for Russia, so that transfer rests solely on your explicit consent under Art. 49(1)⁠(a) GDPR. Our [cookie policy](/~page/cookies) gives the details.
 
           For visitors from Türkiye, transfers abroad are governed by Art. 9 KVKK as in force since 1 June 2024.
@@ -411,7 +402,7 @@ translations:
       overview:
         title: Ziyaret sırasında işlenen veriler
         md: |
-          Bu site durağan bir sitedir. Siteyi Almanya'daki bir veri merkezinde bulunan sunucumuza taşıyoruz. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
+          Bu site durağan bir sitedir. Sunucumuz Almanya'daki bir veri merkezindedir. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
           Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde en çok beş ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Üçüncüsü erişilebilirlik ayarlarınızdır. Dördüncüsü hareketi durdurma seçiminizdir. Tarayıcınız dil seçiminizi de saklar. Dil penceresini kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır.
 
@@ -456,15 +447,13 @@ translations:
       hosting:
         title: Barındırma ve sunucu kayıtları
         md: |
-          Bu siteyi kendi yönettiğimiz bir sunucuya taşıyoruz. Sunucu, Almanya'daki bir barındırma şirketinin veri merkezindedir. Bu şirket sunucunun donanımını ve ağ bağlantısını sağlar. Şirketin adını öğrenmek isterseniz bize yazabilirsiniz.
+          Bu site kendi yönettiğimiz bir sunucuda çalışır. Sunucu, Almanya'daki bir barındırma şirketinin veri merkezindedir. Bu şirket sunucunun donanımını ve ağ bağlantısını sağlar. Şirketin adını öğrenmek isterseniz bize yazabilirsiniz.
 
-          Sunucudan bir sayfa açtığınızda sunucu teknik olarak gerekli verileri kaydeder. IP adresiniz, tarih ve saat, açılan adres ile tarayıcınıza ve işletim sisteminize ilişkin bilgiler bunlar arasındadır. Bu kayıtlara yalnızca sunucuyu yöneten kişiler erişir. Kayıtları hataları bulmak ve saldırıları önlemek için kullanırız.
+          Bir sayfa açtığınızda sunucu teknik olarak gerekli verileri kaydeder. IP adresiniz, tarih ve saat, açılan adres ile tarayıcınıza ve işletim sisteminize ilişkin bilgiler bunlar arasındadır. Bu kayıtlara yalnızca sunucuyu yöneten kişiler erişir. Kayıtları hataları bulmak ve saldırıları önlemek için kullanırız.
 
           Kayıt dosyası dolunca sunucu yeni bir dosya açar. En çok beş eski dosya tutulur. Sunucu yeni dosya açarken 90 günden eski dosyaları siler. Dosya yavaş dolarsa bir kayıt 90 günden uzun kalabilir.
 
           Meşru menfaat, haklarınıza zarar vermeyen haklı bir ihtiyaçtır. Hukuki dayanak, sitenin güvenli ve kesintisiz sunulmasındaki meşru menfaatimizdir (GDPR ve UK GDPR 6. madde 1. fıkra f bendi, KVKK 5. madde 2. fıkra f bendi).
-
-          Bugün sayfaları GitHub Pages iletir. Sağlayıcı GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, ABD adresindedir. GitHub, IP adresinizi güvenlik amacıyla kaydeder. GitHub'daki kayıtlara erişimimiz yoktur. Ayrıntıları [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
       storage:
         title: Yerel bellekteki ayarlar
         text: Tarayıcınızın yerel belleğinde (localStorage) en çok beş kayıt bulunur. Her kayıt, siz o seçimi yapınca oluşur. Onayınız olmadan site çerez kullanmaz. Analize onay verirseniz Yandex ve Microsoft buraya kendi kayıtlarını da ekleyebilir.
@@ -579,8 +568,6 @@ translations:
         title: Yurt dışına aktarım
         md: |
           Sunucumuz Almanya'dadır. Sunucu kayıtlarını orada, yani AB içinde saklarız. Birleşik Krallık, Almanya'yı yeterli koruma sağlayan bir ülke sayar.
-
-          Bugün sayfaları GitHub iletir. GitHub, Inc. ABD'de yerleşiktir. Avrupa Komisyonu, AB-ABD Veri Gizliliği Çerçevesi (Data Privacy Framework) için bir yeterlilik kararı verdi. Bu karar, çerçeveye katılan şirketlerin verileri yeterince koruduğunu kabul eder. GitHub kendi açıklamasına göre bu çerçeveye katılmıştır. Buna ek olarak standart sözleşme hükümleri uygulanır. Bunlar Avrupa Komisyonu'nun hazırladığı veri koruma kurallarıdır.
 
           Analize onay verdiyseniz veriler AB ve Türkiye dışında da işlenebilir. Google verileri ABD'deki Google LLC şirketine aktarabilir. Microsoft verileri ABD'deki Microsoft Corporation şirketine aktarabilir. Yandex verileri Rusya'da işler. Rusya için bir yeterlilik kararı yoktur. Bu yüzden bu aktarım yalnızca GDPR 49. madde 1. fıkra a bendi uyarınca açık onayınıza dayanır. Ayrıntıları [çerez politikamız](/~page/cookies) verir.
 

@@ -372,8 +372,8 @@ export const JOURNEYS = [
       {
         id: 'open', claim: 'retention', name: l('Sayfayı açarsınız', 'You open a page', 'Sie öffnen eine Seite'),
         what: l('Sunucu IP adresinizi, saati ve açtığınız sayfayı kaydeder. Tarayıcınızın ve işletim sisteminizin bilgisini de yazar. IP adresi, internet bağlantınızın numarasıdır.', 'The server records your IP address, the time and the page, and details of your browser and operating system. An IP address is the number of your internet connection.', 'Der Server erfasst Ihre IP-Adresse, die Uhrzeit und die Seite sowie Angaben zu Browser und Betriebssystem. Die IP-Adresse ist die Nummer Ihres Internetanschlusses.'),
-        where: l('Kayıt sunucuda durur. Siteyi Almanya’daki sunucumuza taşıyoruz.', 'The record stays on the server. We are moving the site to our server in Germany.', 'Die Daten liegen auf dem Server. Wir ziehen die Website auf unseren Server in Deutschland um.'),
-        who: l('Kayıtları yalnız sunucuyu yöneten kişiler görür. Bugün sayfaları GitHub iletir. GitHub kendi kaydını tutar.', 'Only the people who run the server see these logs. Today GitHub delivers the pages and keeps its own logs.', 'Nur die Personen, die den Server betreiben, sehen diese Protokolle. Heute liefert GitHub die Seiten aus. GitHub führt eigene Protokolle.'),
+        where: l('Kayıt, Almanya’daki sunucumuzda durur.', 'The record stays on our server in Germany.', 'Die Daten liegen auf unserem Server in Deutschland.'),
+        who: l('Kayıtları yalnız sunucuyu yöneten kişiler görür.', 'Only the people who run the server see these logs.', 'Nur die Personen, die den Server betreiben, sehen diese Protokolle.'),
       },
       {
         id: 'choose', claim: 'consent', name: l('Ölçüme karar verirsiniz', 'You decide on measurement', 'Sie entscheiden über die Messung'),

@@ -29,3 +29,14 @@ test('no page says that something is still being made (owner, 2 January 2027)', 
   }
   assert.deepEqual(found, []);
 });
+
+// Owner, 2 January 2027: the site runs on the company's own server in Germany.
+// GitHub stays in the texts only as a place for source code and for messages sent there.
+test('no text says that GitHub delivers the site or that a move is under way', () => {
+  for (const file of ['src/content/pages/privacy.yaml', 'src/data/trust.mjs', 'src/data/easy.mjs', 'public/plan/index.html']) {
+    const text = readFileSync(file, 'utf8');
+    assert.doesNotMatch(text, /GitHub Pages|GitHub, Inc|GitHub (delivers|sends|logs|keeps|iletir|gönderir|kaydeder)|(liefert|sendet|protokolliert) GitHub|GitHub protokolliert|sunucu\S*(?: \S+)? taşıyoruz|moving (it|the site|this website) to|ziehen (sie|diese Website|die Website|mit der Website) auf/, file);
+  }
+  for (const server of ['Unser Server steht in Deutschland', 'Our server is in Germany', "Sunucumuz Almanya'dadır"])
+    assert.ok(readFileSync('src/content/pages/privacy.yaml', 'utf8').includes(server), server);
+});
