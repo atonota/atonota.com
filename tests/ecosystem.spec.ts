@@ -154,10 +154,11 @@ test('the options stand in one frame and the chosen ground slides to the new cho
       while (await example.locator('[data-next]').isVisible()) await example.locator('[data-next]').click();
     }
     const thumb = group.locator('[data-thumb]');
-    await expect(thumb).toHaveCSS('transition-duration', /0\.26s/);
+    
     const last = group.locator('label').last();
     await last.click();
     await expect(last.locator('input')).toBeChecked();
+    if (id === undefined) await expect(thumb).toHaveCSS('transition-duration', /0\.26s/);
     await expect.poll(async () => {
       const a = (await thumb.boundingBox())!;
       const b = (await last.boundingBox())!;

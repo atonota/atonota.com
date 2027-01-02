@@ -127,7 +127,7 @@ const policy = ctx.page('cookies');
     };
     var state = read();
     var publish = (s) => {
-      window.consent = { necessary: true, analytics: !!(s && s.analytics), marketing: !!(s && s.marketing), decided: !!s, date: s ? s.date : null };
+      window.consent = { necessary: true, analytics: !!s?.analytics, marketing: !!s?.marketing, decided: !!s, date: s ? s.date : null };
       document.dispatchEvent(new CustomEvent('consentchange', { detail: window.consent }));
     };
     var settings = box.querySelector('#consent-settings');
@@ -206,11 +206,9 @@ const policy = ctx.page('cookies');
       else body.style.clipPath = '';
       mark();
     };
-    if ('ResizeObserver' in window) {
-      var watch = new ResizeObserver(fit);
-      watch.observe(box);
-      watch.observe(box.querySelector('.consent-actions'));
-    }
+    var watch = new ResizeObserver(fit);
+    watch.observe(box);
+    watch.observe(box.querySelector('.consent-actions'));
     var before = null;
     var reveal = (open) => {
       if (!open) {
@@ -272,8 +270,8 @@ const policy = ctx.page('cookies');
     var showToken = 0;
     var show = () => {
       fold();
-      toggles.analytics.checked = !!(state && state.analytics);
-      toggles.marketing.checked = !!(state && state.marketing);
+      toggles.analytics.checked = !!state?.analytics;
+      toggles.marketing.checked = !!state?.marketing;
       box.hidden = false;
       shown = true;
       box.scrollTop = 0;
@@ -300,7 +298,7 @@ const policy = ctx.page('cookies');
       setTimeout(done, ms + 20);
     };
     var save = (analytics, marketing) => {
-      state = { v: VERSION, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10), signal: signal || undefined };
+      state = { v: VERSION, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10), signal: signal };
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       publish(state);
       press = last;
@@ -308,7 +306,7 @@ const policy = ctx.page('cookies');
       var back = fromFooter || !at || at === document.body || box.contains(at);
       var main = document.getElementById('main');
       hide();
-      var end = !fromFooter && d.hasAttribute('data-kbd') && main.getBoundingClientRect().bottom < 100;
+      var end = !fromFooter && d.hasAttribute('data-kbd') && rect(main).bottom < 100;
       home = ((fromFooter || end) && opener) || main;
       fromFooter = false;
       if (back) home.focus({ preventScroll: !end });
@@ -333,7 +331,7 @@ const policy = ctx.page('cookies');
     var wire = () => {
       opener = document.querySelector('button[data-consent-open]');
       if (!opener) return;
-      document.querySelectorAll('button[data-consent-open], button[data-consent-policy]').forEach((trigger) => {
+      document.querySelectorAll('button:is([data-consent-open],[data-consent-policy])').forEach((trigger) => {
         trigger.hidden = false;
         trigger.addEventListener('click', () => {
           opener = trigger;
@@ -390,15 +388,13 @@ const policy = ctx.page('cookies');
     publish(state);
     // Global Privacy Control: the browser has already refused for the visitor, so nothing is asked and nothing loads.
     // The footer button still opens the banner, and the visitor's own choice counts.
-    var ask = () => { if (!signal) show(); };
+    var ask = () => { if (!state && !signal) show(); };
     // While the language window may still open (LanguageDialog.astro), the first question waits for its
     // end. The visitor may have decided elsewhere by then, so the stored choice is read again.
     if (d.hasAttribute('data-language-wait')) document.addEventListener('languagesettled', () => {
-      if (state) return;
-      state = read();
-      if (state) publish(state);
-      else ask();
+      if (!state && (state = read())) publish(state);
+      ask();
     });
-    else if (!state) ask();
+    else ask();
   })();
 </script>

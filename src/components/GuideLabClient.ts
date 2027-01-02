@@ -91,8 +91,8 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-guide-lab]')) {
     if (copy) history.replaceState(history.state,'',location.pathname+location.search)
     render()
   })
-  window.addEventListener('pageshow',restore)
-  if (copy) window.addEventListener('hashchange',restore)
+  addEventListener('pageshow',restore)
+  if (copy) addEventListener('hashchange',restore)
   restore()
   lab.hidden=false
   const fallback = document.querySelector<HTMLElement>('[data-faq-fallback]')
