@@ -190,7 +190,7 @@ translations:
       forward-looking:
         title: Geleceğe yönelik ifadeler
         md: |
-          Bu site, geliştirmesi süren ürünleri anlatır. Bu ürünlerin gelecekteki özellikleriyle ilgili ifadeler bugünkü değerlendirmelerimize ve varsayımlarımıza dayanır.
+          Bu site, bugün satışta olmayan ürünleri de anlatır. Bu ürünlerin gelecekteki özellikleriyle ilgili ifadeler bugünkü değerlendirmelerimize ve varsayımlarımıza dayanır.
 
           Bu tür ifadeler risk ve belirsizlik taşır. Gerçek gelişme bunlardan önemli ölçüde farklı olabilir. Pazardaki değişiklikler, teknik gecikmeler, düzenleyici kararlar ya da rekabet buna yol açabilir. Yasa gerektirmedikçe geleceğe yönelik ifadeleri güncelleme yükümlülüğü üstlenmeyiz.
       no-advice:

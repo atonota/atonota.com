@@ -16,7 +16,7 @@ const RIGHTS = {
 export function plan({ role, sector, country, job }) {
   const right = RIGHTS[role]?.[job] ?? RIGHTS[role]?.['*'];
   const work = [`job-${job}-1`, `sector-${sector}`, right === 'start' ? 'approval-wait' : 'approval-own', `job-${job}-2`, `job-${job}-3`, 'notice'];
-  const law = [`country-${country}`, ...(country === 'ca' ? ['signal'] : []), 'measure'];
+  const law = [`country-${country}`, 'signal', 'measure'];
   if (!right) return { outcome: 'stopped', steps: ['signin', 'company', `denied-${job}`], skipped: work, rules: ['access-no', ...law] };
   return {
     outcome: right === 'start' ? 'waiting' : 'done',

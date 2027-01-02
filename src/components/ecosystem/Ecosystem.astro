@@ -186,8 +186,10 @@ const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZon
   // The chosen ground of every option frame.
   const place = (frame: HTMLElement) => {
     const label = frame.querySelector('input:checked')?.parentElement;
+    // The first ground stands at once: a slide from the corner would leave the chosen text without its ground.
+    const still = frame.hasAttribute('data-ready') ? '' : 'transition:none;';
     frame.toggleAttribute('data-ready', !!label?.offsetWidth);
-    if (label) $('[data-thumb]', frame).style.cssText = `width:${label.offsetWidth}px;height:${label.offsetHeight}px;transform:translate(${label.offsetLeft}px,${label.offsetTop}px)`;
+    if (label) $('[data-thumb]', frame).style.cssText = `${still}width:${label.offsetWidth}px;height:${label.offsetHeight}px;transform:translate(${label.offsetLeft}px,${label.offsetTop}px)`;
   };
   const resize = new ResizeObserver(() => $$('[data-slide]').forEach(place));
   for (const frame of $$('[data-slide]')) {

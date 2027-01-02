@@ -84,7 +84,7 @@ translations:
         md: |-
           Ein einzelnes Unternehmen kann mehrere Anwendungen unter verschiedenen Marken entwickeln. Ebenso trennen wir in unserer Kommunikation vier Sachverhalte konsequent voneinander.
 
-          Im [Portfolio](/~page/portfolio) erscheinen ausschließlich Beteiligungen, deren Nennung von den beteiligten Parteien freigegeben wurde. Unter [Produktstatus](/~page/product_status) dokumentieren wir den Entwicklungsstand der Plattformen {{corecore}} und {{idpass}}, die derzeit entwickelt werden.
+          Im [Portfolio](/~page/portfolio) erscheinen ausschließlich Beteiligungen, deren Nennung von den beteiligten Parteien freigegeben wurde. Unter [Produktstatus](/~page/product_status) steht, wo {{corecore}} und {{idpass}} heute stehen.
 
           Die [15 Investitionsschwerpunkte](/~page/investment_focus) beschreiben Felder unserer technischen und wirtschaftlichen Analyse. Die [73 Produktpläne](/~page/product_vision) bilden den langfristigen Anwendungskatalog für {{corecore}}. Keines dieser Verzeichnisse stellt eine Liste bestehender Konzerngesellschaften dar.
 
@@ -252,7 +252,7 @@ translations:
         md: |-
           Tek bir şirket farklı markalar altında birden fazla yazılım veya hizmet geliştirebilir. Kamuya açık kayıtlarımızda birbiriyle karıştırılmaması gereken dört ayrı kategori bulunur.
 
-          [Portföy sayfasında](/~page/portfolio) yalnızca tarafların yayın izni verdiği sermaye ortaklıkları yer alır. [Ürün durumu sayfasında](/~page/product_status) ise geliştirme çalışmaları süren {{corecore}} ve {{idpass}} platformlarının güncel erişim aşaması izlenir.
+          [Portföy sayfasında](/~page/portfolio) yalnızca tarafların yayın izni verdiği sermaye ortaklıkları yer alır. [Ürün durumu sayfası](/~page/product_status) ise {{corecore}} ve {{idpass}} ürünlerinin bugünkü durumunu gösterir.
 
           [15 yatırım alanı](/~page/investment_focus) teknik ve ekonomik araştırma yürüttüğümüz konuları tanımlar. [73 ürün planı](/~page/product_vision) ise {{corecore}} için tasarlanan uzun vadeli kurumsal uygulama kataloğudur. Bu iki dizin mevcut bağlı ortaklık listesi değildir.
 

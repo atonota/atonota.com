@@ -48,7 +48,8 @@ const places: Record<string, { name: string; law: string; time: string; where: s
 const states = [
   ['measure-off', t('Ziyaret ölçümü kapalı. Çünkü onay vermediniz.', 'Measurement is off, because you have not agreed to it.', 'Die Messung ist aus, weil Sie nicht eingewilligt haben.')],
   ['measure-on', t('Onay verdiğiniz hizmetler açık. Sayfanın altındaki “Çerez ayarları” düğmesiyle kapatabilirsiniz.', 'The services you agreed to are on. You can switch them off with “Cookie settings” in the footer.', 'Die Dienste, denen Sie zugestimmt haben, sind an. Über „Cookie-Einstellungen“ im Fußbereich schalten Sie sie aus.')],
-  ['withdrawn', t('Onayınızı geri aldınız. Sonraki sayfadan başlayarak hiçbir ölçüm hizmeti yüklenmez.', 'You have withdrawn your consent. From the next page on, no measurement service loads.', 'Sie haben Ihre Einwilligung widerrufen. Ab der nächsten Seite lädt kein Messdienst mehr.')],
+  ['marketing-only', t('Yalnızca pazarlamaya onay verdiniz. Ziyaret ölçümü kapalı. Site yalnızca Google Tag Manager aracını yükler.', 'You agreed only to marketing. Measurement is off. The website loads only Google Tag Manager.', 'Sie haben nur dem Marketing zugestimmt. Die Messung ist aus. Die Website lädt nur den Google Tag Manager.')],
+  ['withdrawn', t('Ölçüm onayınızı geri aldınız. Sonraki sayfadan başlayarak hiçbir ölçüm hizmeti yüklenmez.', 'You have withdrawn your consent to measurement. From the next page on, no measurement service loads.', 'Sie haben Ihre Einwilligung in die Messung widerrufen. Ab der nächsten Seite lädt kein Messdienst mehr.')],
   ['signal-kept', t('Tarayıcınız itiraz sinyali gönderiyor. Bu yüzden size onay sormadık.', 'Your browser sends an opt-out signal, so we did not ask for consent.', 'Ihr Browser sendet ein Widerspruchssignal. Deshalb haben wir nicht nach einer Einwilligung gefragt.')],
   ['signal-overruled', t('Tarayıcınız itiraz sinyali gönderiyor. Ama siz bu sitede kendiniz onay verdiniz. Sizin kararınız geçerlidir.', 'Your browser sends an opt-out signal, but you agreed on this website yourself. Your own choice counts.', 'Ihr Browser sendet ein Widerspruchssignal. Sie haben auf dieser Website aber selbst zugestimmt. Ihre eigene Wahl gilt.')],
   ['signal-california', t('Kaliforniya’da bu sinyal, verinin paylaşılmasına itiraz sayılır. Paylaşım kapalı.', 'In California this signal counts as opting out of sharing. Sharing is off.', 'In Kalifornien gilt dieses Signal als Widerspruch gegen die Weitergabe. Die Weitergabe ist aus.')],
@@ -79,11 +80,12 @@ const states = [
   import { actions, placeOf } from '../lib/privacy-rules.mjs';
   const root = document.querySelector<HTMLElement>('[data-privacy-place]')!;
   const inputs = [...root.querySelectorAll<HTMLInputElement>('input')];
-  const facts = { place: placeOf(Intl.DateTimeFormat().resolvedOptions().timeZone), signal: (navigator as any).globalPrivacyControl === true, consent: false, withdrawn: false };
+  const facts = { place: placeOf(Intl.DateTimeFormat().resolvedOptions().timeZone), signal: (navigator as any).globalPrivacyControl === true, consent: false, marketing: false, withdrawn: false };
   const look = () => {
     const c = (window as any).consent;
     const was = facts.consent;
-    facts.consent = !!(c && (c.analytics || c.marketing));
+    facts.consent = !!c?.analytics;
+    facts.marketing = !!c?.marketing;
     facts.withdrawn = !facts.consent && (was || facts.withdrawn);
   };
   const run = () => {
@@ -93,8 +95,10 @@ const states = [
   };
   for (const input of inputs) {
     input.checked = input.value === facts.place;
-    input.addEventListener('change', () => { root.querySelector('.answer')!.setAttribute('aria-live', 'polite'); facts.place = input.value; run(); });
+    input.addEventListener('change', () => { facts.place = input.value; run(); });
   }
+  // Announced only once the visitor uses the choice, so opening the page reads nothing out.
+  root.addEventListener('focusin', () => root.querySelector('.answer')!.setAttribute('aria-live', 'polite'), { once: true });
   document.addEventListener('consentchange', run);
   run();
 </script>

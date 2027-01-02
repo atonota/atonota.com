@@ -313,3 +313,19 @@ for (const path of ['tr/ekosistem', 'de/oekosystem']) {
     }
   });
 }
+
+test('the chosen ground stands under its text as soon as the page is open', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/tr/ekosistem');
+  const off = await page.evaluate(() => {
+    const frames = [...document.querySelectorAll<HTMLElement>('.slide-choice [data-slide]')].filter((f) => f.offsetWidth && f.querySelector('input:checked'));
+    return new Promise<number[]>((done) => {
+      const look = () => frames.every((f) => f.hasAttribute('data-ready'))
+        ? done(frames.map((f) => Math.abs(f.querySelector('[data-thumb]')!.getBoundingClientRect().left - f.querySelector('input:checked')!.parentElement!.getBoundingClientRect().left)))
+        : requestAnimationFrame(look);
+      look();
+    });
+  });
+  expect(off.length).toBeGreaterThan(1);
+  for (const gap of off) expect(gap).toBeLessThanOrEqual(1);
+});

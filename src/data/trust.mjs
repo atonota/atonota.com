@@ -13,7 +13,7 @@ export const COMMITS = {
   corecore: 'fe16103aca4f64139e2d8dafe5c38c2df6e13780',
   'corecore-web': '584516613246e63f08f59ad2544ea8b60eb1da13',
   idpass: 'e51e8d80c0d59516fb52d31177e2b0f82ee5a36a',
-  'atonota.com': 'b248750dccd1b61b43eb81446802d6c97b8b241c',
+  'atonota.com': 'f007abe2b0df0ba41487e0a5c15d2d03250e5117',
 };
 
 const l = (tr, en, de) => ({ 'tr-TR': tr, 'en-GB': en, 'de-DE': de });

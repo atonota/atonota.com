@@ -19,16 +19,17 @@ export const placeOf = (zone) => ZONES[zone] ?? (EEA.includes(zone) ? 'eu' : 'ot
 
 /**
  * The events are in PrivacyPlace.astro: the page opens, the visitor chooses a place, the consent changes.
- * Facts: place, signal (the browser sends Global Privacy Control), consent (a measurement service is allowed),
- * withdrawn (consent was taken back on this page). Several rules can answer; a rule can look at several facts.
+ * Facts: place, signal (the browser sends Global Privacy Control), consent (measurement is allowed),
+ * marketing (marketing is allowed), withdrawn (consent to measurement was taken back on this page). Several rules can answer; a rule can look at several facts.
  */
 export const RULES = [
   { when: () => true, then: (f) => `place-${f.place}` },
   { when: (f) => f.consent, then: () => 'measure-on' },
-  { when: (f) => !f.consent && !f.withdrawn, then: () => 'measure-off' },
+  { when: (f) => !f.consent && !f.marketing && !f.withdrawn, then: () => 'measure-off' },
+  { when: (f) => !f.consent && f.marketing, then: () => 'marketing-only' },
   { when: (f) => !f.consent && f.withdrawn, then: () => 'withdrawn' },
-  { when: (f) => f.signal && !f.consent && !f.withdrawn, then: () => 'signal-kept' },
-  { when: (f) => f.signal && f.consent, then: () => 'signal-overruled' },
-  { when: (f) => f.signal && f.place === 'california' && !f.consent && !f.withdrawn, then: () => 'signal-california' },
+  { when: (f) => f.signal && !f.consent && !f.marketing && !f.withdrawn, then: () => 'signal-kept' },
+  { when: (f) => f.signal && (f.consent || f.marketing), then: () => 'signal-overruled' },
+  { when: (f) => f.signal && f.place === 'california' && !f.consent && !f.marketing && !f.withdrawn, then: () => 'signal-california' },
 ];
 export const actions = (facts) => RULES.filter((r) => r.when(facts)).map((r) => r.then(facts));

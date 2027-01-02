@@ -51,6 +51,8 @@ translations:
         md: |
           Bevor ein Dienst geladen wird, der eine Einwilligung erfordert, zeigt die Website einen Hinweis. Dort entscheiden Sie für jede Kategorie einzeln. Ablehnen ist genauso einfach wie Zustimmen. Solange Sie nicht zustimmen, bleibt jeder Dienst ausgeschaltet.
 
+          Ihr Browser kann das Widerspruchssignal Global Privacy Control senden. Dann erscheint kein Hinweis und jeder Dienst bleibt ausgeschaltet. Eine frühere Einwilligung gilt nicht mehr. Über die Schaltfläche im Fußbereich können Sie trotzdem selbst entscheiden.
+
           - **Unbedingt erforderlich.** Speicherungen, ohne die die Website nicht wie gewünscht funktioniert, etwa Ihre Designauswahl, Ihre Einwilligungsentscheidung und Ihre Sprachwahl. Auch Ihre Einstellungen zur Barrierefreiheit und angehaltene Bewegungen gehören dazu. Sie sind immer aktiv und brauchen keine Einwilligung.
           - **Analyse.** Dienste, die Besuche zählen und zeigen, welche Seiten gelesen werden. Wir nutzen Google Analytics 4, Yandex Metrica und Microsoft Clarity.
           - **Marketing.** Dienste, die den Erfolg von Werbung messen. Heute nutzen wir keinen solchen Dienst. Stimmen Sie nur dem Marketing zu, lädt die Website den Google Tag Manager. Die Messdienste bleiben dann ausgeschaltet.
@@ -182,6 +184,8 @@ translations:
         md: |
           Before any service that needs consent is loaded, the website shows a notice. There you decide on each category separately. Declining is as easy as accepting. Until you agree, every service stays switched off.
 
+          Your browser may send the opt-out signal Global Privacy Control. The notice then does not appear and every service stays switched off. Consent you gave earlier no longer counts. You can still decide for yourself with the button in the footer.
+
           - **Strictly necessary.** Storage without which the website cannot work as you asked, such as your theme choice, your consent decision and your language choice. Your accessibility settings and paused motion belong here too. It is always active and needs no consent.
           - **Analytics.** Services that count visits and show which pages are read. We use Google Analytics 4, Yandex Metrica and Microsoft Clarity.
           - **Marketing.** Services that measure the success of advertising. We use no such service today. If you agree to marketing only, the website loads Google Tag Manager. The measurement services then stay switched off.
@@ -312,6 +316,8 @@ translations:
         title: Onay bildirimi ve kategoriler
         md: |
           Onay gerektiren bir hizmet yüklenmeden önce site bir bildirim gösterir. Bu bildirimde her kategori için ayrı karar verirsiniz. Reddetmek, kabul etmek kadar kolaydır. Onay vermediğiniz sürece her hizmet kapalı kalır.
+
+          Tarayıcınız Global Privacy Control adlı itiraz sinyalini gönderebilir. O zaman bildirim açılmaz ve her hizmet kapalı kalır. Daha önce verdiğiniz onay da geçersiz olur. Sayfanın altındaki düğmeyle yine kendiniz karar verebilirsiniz.
 
           - **Zorunlu.** Sitenin istediğiniz gibi çalışması için gereken kayıtlardır. Tema tercihiniz, onay kararınız ve dil seçiminiz bu gruptadır. Erişilebilirlik ayarlarınız ve durdurduğunuz hareket de bu gruptadır. Bu kayıtlar her zaman etkindir ve onay gerektirmez.
           - **Analiz.** Ziyaretleri sayan ve hangi sayfaların okunduğunu gösteren hizmetlerdir. Bu grupta Google Analytics 4, Yandex Metrica ve Microsoft Clarity kullanıyoruz.

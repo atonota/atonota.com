@@ -365,7 +365,7 @@ translations:
 
           If you agree to analytics, this data goes to Google, Yandex and Microsoft. If you agree only to marketing, only Google receives your IP address. The CCPA may treat this as “sharing”. To stop it, use the “Cookie settings” button in the footer.
 
-          The website reads the Global Privacy Control signal, an opt-out sent by your browser. It then does not ask for consent and keeps sharing switched off. Consent you gave before the signal no longer counts. If you agree again while the signal is on, your own choice counts.
+          The website reads the Global Privacy Control signal, an opt-out sent by your browser. If it receives this signal, the website does not ask for consent and keeps sharing switched off. Consent you gave before the signal no longer counts. If you agree again while the signal is on, your own choice counts.
 
           We do not treat you differently because you use your rights.
       exercise:
@@ -451,7 +451,7 @@ translations:
 
           Bir kural birden çok koşula birlikte bakabilir. Örneğin Kaliforniya'daki bir ziyaretçinin tarayıcısı itiraz sinyali gönderebilir. Site o zaman onay sormaz, ölçümü kapalı tutar ve bu sinyalin Kaliforniya'daki anlamını yazar.
 
-          Site yerinizi yalnızca tarayıcınızın saat diliminden tahmin eder. Bu bilgi cihazınızdan çıkmaz. Site bu bilgiyi kaydetmez. Saat dilimi kesin yerinizi göstermez, bu yüzden yerinizi aşağıda kendiniz de seçebilirsiniz.
+          Site yerinizi yalnızca tarayıcınızın saat diliminden tahmin eder. Bu bilgi cihazınızdan çıkmaz. Site bu bilgiyi kaydetmez. Saat dilimi kesin yerinizi göstermez. Bu yüzden yerinizi aşağıda kendiniz de seçebilirsiniz.
       hosting:
         title: Barındırma ve sunucu kayıtları
         md: |
