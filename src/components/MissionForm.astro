@@ -107,7 +107,7 @@ function buildPreset(): Preset {
       contextLabel: t('Faaliyet alanı ve mevcut aşama', 'Technology domain and current stage', 'Technologiefeld und aktueller Stand'),
       detailLabel: t('Ölçtüğünüz sonuç, açık kalan belirsizlik ve sermaye hedefi', 'Measured result, remaining uncertainty and capital goal', 'Gemessenes Ergebnis, offene Frage und Kapitalziel'),
       privacyNote: t('İlk mesajda müşteri isimlerini, ticari sırları ve gizli sözleşmeleri paylaşmayın.', 'Leave customer names, trade secrets and confidential contracts out of your first message.', 'Nennen Sie in der ersten Nachricht keine Kundennamen, Geschäftsgeheimnisse oder vertraulichen Verträge.'),
-      secondaryLink: { label: t('Beş soruluk tam girişim başvurusunu açın', 'Open the five-question founder application', 'Vollständige Start-up-Anfrage öffnen'), href: ctx.page('founders') },
+      secondaryLink: { label: t('Tam girişim başvurusunu açın', 'Open the full founder application', 'Vollständige Start-up-Anfrage öffnen'), href: ctx.page('founders') },
     };
   }
   if (isGuide) {
@@ -147,7 +147,7 @@ function buildPreset(): Preset {
       contextLabel: t('Mevcut doğrulama aşaması ve karşılaştırma ölçütü', 'Current validation stage and baseline measure', 'Aktueller Prüfstand und Vergleichsmaßstab'),
       detailLabel: t('Çözdüğünüz kısıt, elinizdeki kanıt ve bir sonraki adım için kaynak ihtiyacı', 'Constraint addressed, supporting evidence and capital needed for the next step', 'Gelöster Engpass, vorhandene Belege und Mittelbedarf für den nächsten Schritt'),
       privacyNote: t('Taslak tarayıcınızda üretilir. Gizli müşteri sözleşmelerini ve ticari sırları ilk mesaja eklemeyin.', 'Your draft is created locally in the browser. Keep confidential client contracts and trade secrets out of the first email.', 'Der Entwurf entsteht lokal im Browser. Fügen Sie keine vertraulichen Verträge oder Geschäftsgeheimnisse bei.'),
-      secondaryLink: { label: t('Bu alan seçili olarak beş soruluk başvuru aracını açın', 'Open the five-question founder tool pre-filled for this area', 'Fünf-Fragen-Anfrage für dieses Feld öffnen'), href: ctx.page('founders', { focus: areaKey }) },
+      secondaryLink: { label: t('Başvuru formunu bu alan seçili olarak açın', 'Open the founder application with this area selected', 'Start-up-Anfrage mit diesem Bereich öffnen'), href: ctx.page('founders', { focus: areaKey }) },
     };
   }
   return {

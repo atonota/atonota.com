@@ -52,7 +52,7 @@ translations:
         failed: "Özet kopyalanamadı. Aşağıdaki metni seçip kendiniz kopyalayın."
         cut: "E-posta açılmazsa veya metin eksik görünürse özeti kopyalayın. Sonra metni yeni bir e-postaya yapıştırın."
         after: "Gönderdikten sonra ne olur?"
-        after_text: "Yazınızı okuruz. Konunuz alanlarımıza uyarsa sizinle bir görüşme yaparız."
+        after_text: "Yazınızı okuruz. Konunuz alanlarımıza uyarsa sizinle bir görüşme yaparız. Uymazsa yanıt vermeyebiliriz."
         after_link: "Dört adımı görün"
         privacy_title: "Yanıtlarınız sizde kalır"
         privacy: "Bu form bize hiçbir şey göndermez ve yanıtlarınızı saklamaz. Sayfayı kapatırsanız yanıtlarınız silinebilir. Müşteri adı, kişisel veri ve ticari sır yazmayın."
@@ -66,7 +66,7 @@ translations:
         text: "Kararımızı dört adımda veririz."
       stage_note:
         title: "Yazınızı okuruz"
-        text: "Konunuzun 15 yatırım alanımızdan birine uyup uymadığına bakarız."
+        text: "Konunuzun 15 yatırım alanımızdan birine uyup uymadığına bakarız. Konunuz uymazsa yanıt vermeyebiliriz. Bu konuda her hakkımız saklıdır."
       stage_call:
         title: "İlk görüşmeyi yaparız"
         text: "Müşterinizin bugün ne yaptığını ve ürününüzü konuşuruz. Uzun bir sunum gerekmez."
@@ -134,7 +134,7 @@ translations:
         failed: "The summary could not be copied. Select the text below and copy it yourself."
         cut: "If no e-mail opens or the text looks incomplete, copy the summary. Then paste it into a new e-mail."
         after: "What happens after you send it?"
-        after_text: "We read your text. If your topic fits our fields, we have a conversation with you."
+        after_text: "We read your text. If your topic fits our fields, we have a conversation with you. If it does not, we may not reply."
         after_link: "See the four steps"
         privacy_title: "Your answers stay with you"
         privacy: "This form sends us nothing and does not save your answers. They may be lost if you close the page. Leave out customer names, personal data and trade secrets."
@@ -148,7 +148,7 @@ translations:
         text: "We reach our decision in four steps."
       stage_note:
         title: "We read your text"
-        text: "We check whether your topic fits one of our 15 investment areas."
+        text: "We check whether your topic fits one of our 15 investment areas. If it does not, we may not reply. We reserve all rights in this matter."
       stage_call:
         title: "We have a first conversation"
         text: "We talk about what your customers do today and about your product. You need no long presentation."
@@ -216,7 +216,7 @@ translations:
         failed: "Der Text konnte nicht kopiert werden. Markieren Sie ihn unten und kopieren Sie ihn selbst."
         cut: "Öffnet sich keine E-Mail oder fehlt ein Teil des Textes, kopieren Sie die Zusammenfassung. Fügen Sie sie dann in eine neue E-Mail ein."
         after: "Was passiert nach dem Senden?"
-        after_text: "Wir lesen Ihren Text. Passt Ihr Thema zu unseren Bereichen, sprechen wir mit Ihnen."
+        after_text: "Wir lesen Ihren Text. Passt Ihr Thema zu unseren Bereichen, sprechen wir mit Ihnen. Passt es nicht, antworten wir möglicherweise nicht."
         after_link: "Die vier Schritte ansehen"
         privacy_title: "Ihre Antworten bleiben bei Ihnen"
         privacy: "Dieses Formular sendet uns nichts und speichert Ihre Antworten nicht. Wenn Sie die Seite schließen, können sie verloren gehen. Lassen Sie Kundennamen, personenbezogene Daten und Geschäftsgeheimnisse weg."
@@ -230,7 +230,7 @@ translations:
         text: "Wir entscheiden in vier Schritten."
       stage_note:
         title: "Wir lesen Ihren Text"
-        text: "Wir prüfen, ob Ihr Thema zu einem unserer 15 Investitionsbereiche passt."
+        text: "Wir prüfen, ob Ihr Thema zu einem unserer 15 Investitionsbereiche passt. Passt es nicht, antworten wir möglicherweise nicht. Alle Rechte bleiben uns hierbei vorbehalten."
       stage_call:
         title: "Wir führen ein erstes Gespräch"
         text: "Wir sprechen darüber, was Ihre Kunden heute tun, und über Ihr Produkt. Eine lange Präsentation ist nicht nötig."
