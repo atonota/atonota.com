@@ -9,7 +9,7 @@ interface Props { ctx: any }
 const { ctx } = Astro.props;
 const t = translator(ctx.locale);
 const nameOf = (id: string) => t(...(COLOURS.find((c) => c.id === id)!.name as [string, string, string]));
-const copy = t('Kopyala', 'Copy', 'Kopieren');
+const copy = t('Kopyalayın', 'Copy', 'Kopieren');
 const icons: Record<string, string> = { text: 'check', large: 'info', never: 'close' };
 ---
 <section class="section band" id="colours" aria-labelledby="colours-title">

@@ -18,10 +18,10 @@ const { ctx } = Astro.props;
 const t = translator(ctx.locale);
 const date = (iso: string) => new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(iso)) + (ctx.locale === 'tr-TR' ? ' günü' : '');
 const texts = [
-  { id: 'sentence', title: t('Tek cümle', 'One sentence', 'Ein Satz'), copy: t('Cümleyi kopyala', 'Copy the sentence', 'Satz kopieren'), parts: [SENTENCE] },
-  { id: 'short', title: t('Kısa tanıtım', 'Short description', 'Kurzes Profil'), copy: t('Kısa tanıtımı kopyala', 'Copy the short description', 'Kurzes Profil kopieren'), parts: [SHORT] },
-  { id: 'long', title: t('Uzun tanıtım', 'Long description', 'Langes Profil'), copy: t('Uzun tanıtımı kopyala', 'Copy the long description', 'Langes Profil kopieren'), parts: LONG },
-  { id: 'credit', title: t('Kaynak satırı', 'Credit line', 'Quellenangabe'), copy: t('Kaynak satırını kopyala', 'Copy the credit line', 'Quellenangabe kopieren'), parts: [PERMISSION.credit] },
+  { id: 'sentence', title: t('Tek cümle', 'One sentence', 'Ein Satz'), copy: t('Cümleyi kopyalayın', 'Copy the sentence', 'Satz kopieren'), parts: [SENTENCE] },
+  { id: 'short', title: t('Kısa tanıtım', 'Short description', 'Kurzes Profil'), copy: t('Kısa tanıtımı kopyalayın', 'Copy the short description', 'Kurzes Profil kopieren'), parts: [SHORT] },
+  { id: 'long', title: t('Uzun tanıtım', 'Long description', 'Langes Profil'), copy: t('Uzun tanıtımı kopyalayın', 'Copy the long description', 'Langes Profil kopieren'), parts: LONG },
+  { id: 'credit', title: t('Kaynak satırı', 'Credit line', 'Quellenangabe'), copy: t('Kaynak satırını kopyalayın', 'Copy the credit line', 'Quellenangabe kopieren'), parts: [PERMISSION.credit] },
 ];
 const details = [
   [t('Ticaret unvanı', 'Registered company name', 'Eingetragener Firmenname'), company.legal_company_name],

@@ -77,7 +77,7 @@ export const CLAIMS = [
   },
   {
     id: 'device', topic: 'privacy', scope: 'site', status: 'live',
-    text: l('Tema, onay ve dil seçiminizi tarayıcınızda saklarız.', 'We keep your theme, consent and language choices in your browser.', 'Ihre Auswahl zu Design, Einwilligung und Sprache speichern wir in Ihrem Browser.'),
+    text: l('Tema, onay ve dil seçiminizi tarayıcınızda saklarız. Erişilebilirlik ayarlarınız ve durdurduğunuz hareket de orada durur.', 'We keep your theme, consent and language choices in your browser. Your accessibility settings and paused motion are kept there too.', 'Ihre Auswahl zu Design, Einwilligung und Sprache speichern wir in Ihrem Browser. Dort liegen auch Ihre Einstellungen zur Barrierefreiheit und angehaltene Bewegungen.'),
     limit: l('Kayıtlar siz silene ya da değiştirene kadar kalır.', 'They remain until you change or delete them.', 'Die Einträge bleiben, bis Sie sie ändern oder löschen.'),
     proof: [
       { kind: 'page', page: 'cookies', name: l('çerez politikası', 'cookie policy', 'Cookie-Richtlinie') },
@@ -86,7 +86,7 @@ export const CLAIMS = [
   },
   {
     id: 'no-account', topic: 'privacy', scope: 'site', status: 'live',
-    text: l('Site üyelik istemez. Girişim başvurusunun taslağını tarayıcınız hazırlar.', 'The site needs no account. Your browser prepares the draft of a founder enquiry.', 'Die Website verlangt kein Konto. Den Entwurf einer Gründungsanfrage erstellt Ihr Browser.'),
+    text: l('Site üyelik istemez. Girişim başvurusunun taslağını tarayıcınız hazırlar.', 'The site needs no account. Your browser prepares the draft of a founder application.', 'Die Website verlangt kein Konto. Den Entwurf einer Anfrage für Start-ups erstellt Ihr Browser.'),
     limit: l('Taslağı siz gönderirseniz mesajınız bize ulaşır.', 'Your message reaches us only if you send the draft.', 'Ihre Nachricht erreicht uns erst, wenn Sie den Entwurf absenden.'),
     proof: [
       siteTest('tests/editorial.spec.ts', 'site taslağı göndermez', 'the site does not send the draft', 'die Website sendet den Entwurf nicht'),
@@ -383,7 +383,7 @@ export const JOURNEYS = [
       },
       {
         id: 'settings', claim: 'device', name: l('Ayarlarınız sizde kalır', 'Your settings stay with you', 'Ihre Einstellungen bleiben bei Ihnen'),
-        what: l('Tarayıcınız tema, onay ve dil seçiminizi hatırlar.', 'Your browser remembers your theme, consent and language choices.', 'Ihr Browser merkt sich Design, Einwilligung und Sprache.'),
+        what: l('Tarayıcınız tema, onay ve dil seçiminizi hatırlar. Erişilebilirlik ayarlarınızı ve durdurduğunuz hareketi de hatırlar.', 'Your browser remembers your theme, consent and language choices. It also remembers your accessibility settings and paused motion.', 'Ihr Browser merkt sich Design, Einwilligung und Sprache. Er merkt sich auch Ihre Einstellungen zur Barrierefreiheit und angehaltene Bewegungen.'),
         where: l('Bu kayıtlar tarayıcınızda durur.', 'These entries are kept in your browser.', 'Diese Einträge liegen in Ihrem Browser.'),
         who: l('Ölçüme onay vermezseniz bu kayıtlar cihazınızdan çıkmaz.', 'If you do not agree to measurement, these entries do not leave your device.', 'Ohne Einwilligung in die Messung verlassen diese Einträge Ihr Gerät nicht.'),
       },

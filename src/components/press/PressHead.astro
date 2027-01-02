@@ -9,7 +9,7 @@ const { ctx } = Astro.props;
 const t = translator(ctx.locale);
 ---
 <div class="actions">
-  <FileLink ctx={ctx} file={documentFile('profile', ctx.locale)} label={t('Bilgi notunu aç', 'Open the fact sheet', 'Faktenblatt öffnen')} button="primary" />
+  <FileLink ctx={ctx} file={documentFile('profile', ctx.locale)} label={t('Bilgi notunu açın', 'Open the fact sheet', 'Faktenblatt öffnen')} button="primary" />
   <MailLink />
 </div>
 <style>

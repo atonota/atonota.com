@@ -261,7 +261,7 @@
     "policy": "Read the cookie policy",
     "categories": "Categories",
     "necessary": "Necessary",
-    "necessaryText": "Keeps your choice, your theme and your language on this device. Always on.",
+    "necessaryText": "Keeps your consent, theme and language choices on this device. It also keeps your accessibility settings and paused motion. Always on.",
     "analytics": "Analytics",
     "analyticsText": "Google Analytics, Yandex Metrica and Microsoft Clarity show us which pages are read.",
     "marketing": "Marketing",

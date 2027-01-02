@@ -8,8 +8,8 @@ const { ctx } = Astro.props;
 const t = translator(ctx.locale);
 ---
 <div class="actions">
-  <FileLink ctx={ctx} file="atonota-kit.zip" label={t('Marka paketini indir', 'Download the brand kit', 'Markenpaket herunterladen')} button="primary" />
-  <FileLink ctx={ctx} file={documentFile('guide', ctx.locale)} label={t('Marka kılavuzunu aç', 'Open the brand guide', 'Markenleitfaden öffnen')} button="secondary" />
+  <FileLink ctx={ctx} file="atonota-kit.zip" label={t('Marka paketini indirin', 'Download the brand kit', 'Markenpaket herunterladen')} button="primary" />
+  <FileLink ctx={ctx} file={documentFile('guide', ctx.locale)} label={t('Marka kılavuzunu açın', 'Open the brand guide', 'Markenleitfaden öffnen')} button="secondary" />
 </div>
 <p class="scope">{t(...PERMISSION.scope)}</p>
 <style>

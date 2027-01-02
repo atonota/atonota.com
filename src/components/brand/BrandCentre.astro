@@ -57,7 +57,7 @@ const [latest, ...older] = CHANGES;
         <h2 id="kit-title">{t('Paket içeriği', 'What is in the kit', 'Inhalt des Pakets')}</h2>
         <p>{t('Belgeler Türkçe, İngilizce ve Almancadır. İngilizce belgelerin Britanya ve ABD sürümü vardır.', 'The documents are in Turkish, English and German. English comes in a British and an American version.', 'Die Dokumente gibt es auf Türkisch, Englisch und Deutsch. Englisch liegt in britischer und amerikanischer Fassung vor.')}</p>
         <p>{t('Son güncelleme', 'Last updated', 'Zuletzt aktualisiert')}: <time datetime={EDITION}>{date(EDITION)}</time></p>
-        <FileLink ctx={ctx} file="atonota-kit.zip" label={t('Marka paketini indir', 'Download the brand kit', 'Markenpaket herunterladen')} button="primary" />
+        <FileLink ctx={ctx} file="atonota-kit.zip" label={t('Marka paketini indirin', 'Download the brand kit', 'Markenpaket herunterladen')} button="primary" />
       </div>
       <dl class="folders">
         {KIT.map(({ folder, formats, text }) => <div><dt><code translate="no" lang="en-GB">{folder}</code></dt><dd>{say(text)}<span>{formats}</span></dd></div>)}
@@ -82,7 +82,7 @@ const [latest, ...older] = CHANGES;
         <p class="section-lead">{say(PERMISSION.scope)}</p>
         <h3>{t('Posta adresi', 'Postal address', 'Postanschrift')}</h3>
         <address id="postal"><p>{PERMISSION.address.join('\n')}</p></address>
-        <CopyButton label={t('Posta adresini kopyala', 'Copy the postal address', 'Postanschrift kopieren')} from="postal" />
+        <CopyButton label={t('Posta adresini kopyalayın', 'Copy the postal address', 'Postanschrift kopieren')} from="postal" />
       </div>
       <div class="stack">
         <ol class="steps-list">{PERMISSION.steps.map((step) => <li>{say(step)}</li>)}</ol>
@@ -90,7 +90,7 @@ const [latest, ...older] = CHANGES;
         <p>{say(PERMISSION.partner)}</p>
         <h3>{t('Kaynak satırı', 'Credit line', 'Quellenangabe')}</h3>
         <div id="credit"><p>{say(PERMISSION.credit)}</p></div>
-        <CopyButton label={t('Kaynak satırını kopyala', 'Copy the credit line', 'Quellenangabe kopieren')} from="credit" />
+        <CopyButton label={t('Kaynak satırını kopyalayın', 'Copy the credit line', 'Quellenangabe kopieren')} from="credit" />
         <p>{t('Haber hazırlıyorsanız tanıtım metinleri ve basın iletişimi basın odasındadır.', 'If you are writing a story, the press room has texts and the press contact.', 'Für Ihren Beitrag finden Sie Texte und den Pressekontakt im Presseraum.')}</p>
         <a class="more" href={ctx.page('media')}><span>{registryLabel('media', ctx.locale)}</span><Icon name="arrow" /></a>
       </div>
