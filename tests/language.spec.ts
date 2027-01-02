@@ -89,13 +89,13 @@ for (const [name, visitor, expected] of [
   ['Australian English gets the first English', { locale: 'en-AU', timezoneId: 'Australia/Sydney' }, 'en-GB'],
   ['the first supported entry of the list wins', { languages: ['fr-FR', 'en-US', 'tr-TR'] }, 'en-US'],
   ['no supported language: the time zone decides', { languages: ['fr-FR'], timezoneId: 'Europe/London' }, 'en-GB'],
-  ['no supported language and an unknown market: German', { languages: ['ja-JP'], timezoneId: 'Asia/Tokyo' }, 'de-DE'],
+  ['no supported language and an unknown market: British English', { languages: ['ja-JP'], timezoneId: 'Asia/Tokyo' }, 'en-GB'],
 ] as [string, Visitor, Locale][]) {
-  test(`root address, ${name}: the window opens on /de and offers ${expected}`, async ({ browser }) => {
+  test(`root address, ${name}: the window opens on /en-gb and offers ${expected}`, async ({ browser }) => {
     const { context, page } = await visit(browser, '/', visitor);
     await expectWindow(page, expected);
-    expect(page.url()).toBe(`${origin}/de`);
-    expect(await dialog(page).locator('.choice').allInnerTexts()).toEqual(['Deutsch', 'English (UK)', 'English (US)', 'Türkçe']);
+    expect(page.url()).toBe(`${origin}/en-gb`);
+    expect(await dialog(page).locator('.choice').allInnerTexts()).toEqual(['English (UK)', 'English (US)', 'Deutsch', 'Türkçe']);
     await context.close();
   });
 }
@@ -109,10 +109,10 @@ test('an earlier choice comes before the browser language: the root address lead
   }
 });
 
-test('the root address after closing the window leads to /de without a window', async ({ browser }) => {
+test('the root address after closing the window leads to /en-gb without a window', async ({ browser }) => {
   const { context, page } = await visit(browser, '/', { stored: 'closed' });
   await expectNoWindow(page);
-  expect(page.url()).toBe(`${origin}/de`);
+  expect(page.url()).toBe(`${origin}/en-gb`);
   await context.close();
 });
 
@@ -384,6 +384,8 @@ test('keyboard: focus starts on the selected language, arrows change it, Tab sta
   expect([...stops].sort()).toEqual(['Devam edin', 'Kapatın', 'language']);
   await dialog(page).locator('input[value="tr-TR"]').focus();
   await page.keyboard.press('ArrowUp');
+  await expect(dialog(page).locator('input[value="de-DE"]')).toBeChecked();
+  await page.keyboard.press('ArrowUp');
   await expect(dialog(page).locator('input[value="en-US"]')).toBeChecked();
   await page.keyboard.press('ArrowUp');
   await expect(dialog(page).locator('input[value="en-GB"]')).toBeChecked();
@@ -587,9 +589,9 @@ test('every page carries one inert window per language that points to its own ve
     const html = await (await request.get(`${origin}${r.path}`)).text();
     const block = html.match(/<template[^>]*data-language-choice[\s\S]*?<\/template>/)?.[0] ?? '';
     if (!/<html[^>]* data-language-wait/.test(html)) problems.push(`${r.path}: no wait mark`);
-    if (!block.includes(`data-page-locale="${r.locale}"`) || !block.includes('data-default-locale="de-DE"') || !block.includes('data-base="/"')) problems.push(`${r.path}: template data`);
+    if (!block.includes(`data-page-locale="${r.locale}"`) || !block.includes('data-default-locale="en-GB"') || !block.includes('data-base="/"')) problems.push(`${r.path}: template data`);
     const langs = [...block.matchAll(/<dialog[^>]* lang="([^"]+)"/g)].map((m) => m[1]);
-    if (langs.join() !== 'de-DE,en-GB,en-US,tr-TR') problems.push(`${r.path}: dialogs ${langs}`);
+    if (langs.join() !== 'en-GB,en-US,de-DE,tr-TR') problems.push(`${r.path}: dialogs ${langs}`);
     for (const l of LOCALES) {
       const version = ROUTES.find((x) => x.collection === r.collection && x.id === r.id && x.locale === l.code)?.path ?? l.prefix;
       const hrefs = [...block.matchAll(new RegExp(`value="${l.code}" data-href="([^"]+)"`, 'g'))].map((m) => m[1]);

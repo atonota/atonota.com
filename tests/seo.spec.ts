@@ -185,7 +185,7 @@ test('llms.txt lists every published page; llms-full.txt carries the text of eac
 test('the web app manifest parses and its icons exist', () => {
   const manifest = JSON.parse(readFileSync(join(DIST, 'site.webmanifest'), 'utf8'));
   expect(manifest.name).toBeTruthy();
-  expect(manifest.start_url).toBe(`${SITE_BASE}/de`);
+  expect(manifest.start_url).toBe(`${SITE_BASE}/en-gb`);
   for (const icon of manifest.icons) expect(existsSync(join(DIST, icon.src.slice(SITE_BASE.length))), icon.src).toBe(true);
 });
 

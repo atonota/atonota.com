@@ -23,8 +23,8 @@ test('production addresses: the custom domain at its root', () => {
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(locs.length).toBe(ROUTES.filter((r) => r.indexable).length);
   for (const loc of locs) expect(loc).toMatch(/^https:\/\/atonota\.com\/(de|en-gb|en-us|tr)(\/|$)/);
-  const home = readFileSync(join(DIST, 'de.html'), 'utf8');
-  expect(home).toContain('<link rel="canonical" href="https://atonota.com/de">');
+  const home = readFileSync(join(DIST, 'en-gb.html'), 'utf8');
+  expect(home).toContain('<link rel="canonical" href="https://atonota.com/en-gb">');
   expect(home).toContain('hreflang="x-default" href="https://atonota.com/en-gb"');
   // No address of a sister site's build leaks in as this site's own address.
   expect(home).not.toMatch(/<link rel="canonical" href="https:\/\/(corecore|idpass)/);
@@ -53,12 +53,12 @@ test('every built page carries the robots and googlebot tags the indexing switch
 test('the root address hands over to the British English home page without a contradicting noindex', () => {
   test.skip(!SEARCH_INDEXING, 'indexing is switched off');
   const root = readFileSync(join(DIST, 'index.html'), 'utf8');
-  const home = readFileSync(join(DIST, 'de.html'), 'utf8');
+  const home = readFileSync(join(DIST, 'en-gb.html'), 'utf8');
   const title = (html: string) => html.match(/<title>([^<]+)<\/title>/)![1];
   const description = (html: string) => html.match(/<meta name="description" content="([^"]+)">/)![1];
   expect(root).not.toMatch(/<meta name="(robots|googlebot)" content="[^"]*(noindex|none)/);
   expect(root).toContain('<meta http-equiv="refresh" content="0; url=/en-gb">');
-  expect(root.match(/<link rel="canonical"[^>]*>/g)).toEqual(['<link rel="canonical" href="https://atonota.com/de">']);
+  expect(root.match(/<link rel="canonical"[^>]*>/g)).toEqual(['<link rel="canonical" href="https://atonota.com/en-gb">']);
   // A search result or a shared link for the bare domain names the company, not the redirect.
   expect(title(root)).toBe(title(home));
   expect(description(root)).toBe(description(home));
@@ -89,11 +89,11 @@ test('robots.txt allows the 11 search bots, the 11 AI model bots and every other
   expect(robots).not.toMatch(/^Disallow:/m);
   expect(groupOf('*')).toContain('Allow: /');
   expect(robots).toContain(`Sitemap: ${SITE_URL}${SITE_BASE}/sitemap.xml`);
-  // Yandex: the contact page's own query parameters are not separate pages.
-  expect(robots).toMatch(new RegExp(`^Clean-param: ${CONTACT_CONTEXT_FIELDS.join('&')} ${SITE_BASE}/$`, 'm'));
+  // Yandex: a parameter that only keeps a choice does not make a separate page.
+  expect(robots).toMatch(new RegExp(`^Clean-param: ${[...CONTACT_CONTEXT_FIELDS, 'focus', 'compare', 'task', 'type', 'role'].join('&')} ${SITE_BASE}/$`, 'm'));
 });
 
 test('no notice bar: the pages show the finished look', () => {
-  const home = readFileSync(join(DIST, 'de.html'), 'utf8');
+  const home = readFileSync(join(DIST, 'en-gb.html'), 'utf8');
   expect(home).not.toContain('demo-bar');
 });
