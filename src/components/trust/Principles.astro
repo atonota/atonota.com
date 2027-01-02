@@ -13,7 +13,7 @@ const t = translator(ctx.locale);
   <div class="wrap">
     <div class="section-head">
       <h2 id="principles-title">{t('İlkelerimiz', 'Our principles', 'Unsere Grundsätze')}</h2>
-      <p class="section-lead">{say({ 'tr-TR': 'Altı ilkemiz var. İki ürün geliştiriyoruz. {{corecore}} şirket işleri için, {{idpass}} giriş içindir.', 'en-GB': 'We follow six principles. We are developing two products: {{corecore}} for running a company and {{idpass}} for signing in.', 'de-DE': 'Wir folgen sechs Grundsätzen. Wir entwickeln zwei Produkte: {{corecore}} für die Arbeit im Unternehmen und {{idpass}} für die Anmeldung.' }, ctx.locale)}</p>
+      <p class="section-lead">{say({ 'tr-TR': 'Altı ilkemiz var. İki ürünün yatırımcısıyız. {{corecore}} şirket işleri içindir. {{idpass}} uygulamalara giriş yapmak içindir.', 'en-GB': 'We follow six principles. We are an investor in two products: {{corecore}} for running a company and {{idpass}} for signing in.', 'de-DE': 'Wir folgen sechs Grundsätzen. Wir investieren in zwei Produkte: {{corecore}} für die Arbeit im Unternehmen und {{idpass}} für die Anmeldung.' }, ctx.locale)}</p>
     </div>
     <ul role="list" class="principles">
       {PRINCIPLES.map((p: any) => {

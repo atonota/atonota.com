@@ -5,7 +5,6 @@ import { readFileSync } from 'node:fs';
 import CopyButton from '../CopyButton.astro';
 import CopyScript from '../CopyScript.astro';
 import Icon from '../Icon.astro';
-import MailLink from '../MailLink.astro';
 import FileLink from './FileLink.astro';
 import LogoParts from './LogoParts.astro';
 import ColourParts from './ColourParts.astro';
@@ -81,10 +80,13 @@ const [latest, ...older] = CHANGES;
       <div class="stack">
         <h2 id="permission-title">{t('Kullanım izni', 'Permission to use', 'Nutzungserlaubnis')}</h2>
         <p class="section-lead">{say(PERMISSION.scope)}</p>
-        <MailLink />
+        <h3>{t('Posta adresi', 'Postal address', 'Postanschrift')}</h3>
+        <address id="postal"><p>{PERMISSION.address.join('\n')}</p></address>
+        <CopyButton label={t('Posta adresini kopyala', 'Copy the postal address', 'Postanschrift kopieren')} from="postal" />
       </div>
       <div class="stack">
         <ol class="steps-list">{PERMISSION.steps.map((step) => <li>{say(step)}</li>)}</ol>
+        <p>{say(PERMISSION.texts)}</p>
         <p>{say(PERMISSION.partner)}</p>
         <h3>{t('Kaynak satırı', 'Credit line', 'Quellenangabe')}</h3>
         <div id="credit"><p>{say(PERMISSION.credit)}</p></div>
@@ -107,6 +109,7 @@ const [latest, ...older] = CHANGES;
   .columns { gap: var(--sp-7); }
   .stack { gap: var(--sp-4); justify-items: start; }
   .stack > * { max-inline-size: 100%; }
+  address { font-style: normal; white-space: pre-line; }
   .stack > p { max-inline-size: var(--measure); }
   .folders > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); padding-block: var(--sp-3); border-block-start: var(--line-w) solid var(--c-line); }
   .folders dd span { display: block; color: var(--c-ink-2); font-size: var(--fs-small); }

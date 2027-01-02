@@ -174,18 +174,18 @@ for (const [locale, code] of KIT_LANGUAGES) {
   add(`04-press/atonota-press-texts-${code}.docx`, word(t(...W.sheet), pressTexts(t)));
   const part = (title, body) => [t(...title), '', body, ''];
   note(`04-press/atonota-press-texts-${code}.txt`, [
-    t(...W.sheet), longDate(locale), '', part(W.one, t(...SENTENCE)), part(W.short, t(...SHORT)), part(W.long, LONG.flatMap((x) => [t(...x), '']).slice(0, -1)),
+    t(...W.sheet), longDate(locale), '', t(...PERMISSION.texts), t(...PERMISSION.credit), '', part(W.one, t(...SENTENCE)), part(W.short, t(...SHORT)), part(W.long, LONG.flatMap((x) => [t(...x), '']).slice(0, -1)),
     part(W.products, PRODUCTS.map((x) => [`${Array.isArray(x.name) ? t(...x.name) : x.name}: ${t(...x.text)}`, t(...x.state), ''])),
     part(W.facts, factRows(t).map(([k, v]) => `${k}: ${v}`)),
   ]);
 
   /* 00 Start */
   note(`00-start/read-me-${code}.txt`, [
-    `AtonotA: ${t(...W.readMe)}`, `${t(...W.edition)}: ${longDate(locale)}`, '', t(...W.readMeIntro), '', t(...W.folders), '',
+    `AtonotA: ${t(...W.readMe)}`, `${t(...W.edition)}: ${longDate(locale)}`, '', t(...W.readMeIntro), '', t(...W.permission), '', t(...PERMISSION.scope), t(...PERMISSION.texts), t(...W.seeUsage), '', t(...W.folders), '',
     KIT.map((k) => [k.folder, t(...k.text), k.formats, '']), t(...W.tips), '', W.tipList.map((x, i) => `${i + 1}. ${t(...x)}`), '',
     t(...W.signature), '', W.mailFiles.map((x) => `- ${t(...x)}`), '', W.mailTip.map((x, i) => `${i + 1}. ${t(...x)}`), '', t(...W.files), t(...W.noFont), `${t(...W.email)}: ${email}`,
   ]);
-  note(`00-start/usage-${code}.txt`, [t(...W.permission), '', t(...PERMISSION.scope), '', PERMISSION.steps.map((x, i) => `${i + 1}. ${t(...x)}`), '', t(...PERMISSION.partner), '', `${t(...W.credit)}: ${t(...PERMISSION.credit)}`, `${t(...W.email)}: ${email}`]);
+  note(`00-start/usage-${code}.txt`, [t(...W.permission), '', t(...PERMISSION.scope), t(...PERMISSION.texts), '', PERMISSION.steps.map((x, i) => `${i + 1}. ${t(...x)}`), '', `${t(...W.postal)}:`, PERMISSION.address, '', t(...PERMISSION.partner), '', `${t(...W.credit)}: ${t(...PERMISSION.credit)}`]);
   note(`00-start/changes-${code}.txt`, [t(...W.changes), '', CHANGES.map((c) => [longDate(locale, c.date), c.items.map((x) => `- ${t(...x)}`), ''])]);
 }
 

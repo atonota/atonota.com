@@ -194,20 +194,30 @@ export const VOICE = [
 
 export const PERMISSION = {
   scope: [
-    'Dosyayı indirmek kullanım izni vermez. Logoyu yayımlamadan önce bizden izin alın.',
-    'Downloading a file does not give you permission to use it. Ask us before you publish the logo.',
-    'Der Download ist keine Nutzungserlaubnis. Fragen Sie uns, bevor Sie das Logo veröffentlichen.',
+    'Dosyayı indirmek kullanım izni vermez. Logoyu yayımlamadan önce bizden postayla izin isteyin.',
+    'Downloading a file does not give you permission to use it. Ask us for permission by post before you publish the logo.',
+    'Der Download ist keine Nutzungserlaubnis. Bitten Sie uns per Post um Erlaubnis, bevor Sie das Logo veröffentlichen.',
   ],
   steps: [
     ['Kullanacağınız dosyayı seçin.', 'Choose the file you want to use.', 'Wählen Sie die Datei aus, die Sie verwenden möchten.'],
-    ['Yayının adını, yerini ve tarihini bize e-postayla yazın. Tasarım taslağını ekleyin.', 'E-mail us the name, place and date of the publication. Attach a draft of the design.', 'Schreiben Sie uns per E-Mail Name, Ort und Datum der Veröffentlichung. Fügen Sie einen Entwurf bei.'],
+    ['Bir mektup yazın. Mektuba yayının adını, yerini ve tarihini yazın.', 'Write a letter. State the name, place and date of the publication.', 'Schreiben Sie einen Brief. Nennen Sie Name, Ort und Datum der Veröffentlichung.'],
+    ['Mektuba tasarım taslağını ve kendi adresinizi ekleyin.', 'Enclose a draft of the design and your own address.', 'Legen Sie einen Entwurf und Ihre eigene Anschrift bei.'],
+    ['Mektubu posta adresimize gönderin.', 'Send the letter to our postal address.', 'Senden Sie den Brief an unsere Postanschrift.'],
     ['Yazılı onayımızı bekleyin.', 'Wait for our written approval.', 'Warten Sie auf unsere schriftliche Freigabe.'],
     ['Onay gelince logoyu onayladığımız biçimde yayımlayın.', 'After approval, publish the logo in the form we approved.', 'Veröffentlichen Sie das Logo nach der Freigabe in der freigegebenen Form.'],
   ],
+  /** Where the letter goes: the same address as in the legal notice and the terms of use. */
+  address: [company.legal_company_name, company.registered_address],
+  /** The press texts are free to use in full (owner, 2 January 2027); only the logo needs a letter. */
+  texts: [
+    'Basın metinleri için mektup gerekmez. Bu metinlerin tamamını kaynak yazarak kullanabilirsiniz.',
+    'You do not need to write to us about the press texts. You may use them in full if you name the source.',
+    'Für die Pressetexte ist kein Brief nötig. Mit Quellenangabe dürfen Sie diese Texte vollständig verwenden.',
+  ],
   partner: [
-    `${corecore.name} ve ${idpass.name} ürün adlarıdır. Ortaklık veya yatırım haberini ilgili tarafların onayıyla duyurun.`,
-    `${corecore.name} and ${idpass.name} are product names. Announce a partnership or an investment only with the approval of everyone involved.`,
-    `${corecore.name} und ${idpass.name} sind Produktnamen. Geben Sie Partnerschaften oder Investitionen nur mit Zustimmung aller Beteiligten bekannt.`,
+    `${corecore.name} ve ${idpass.name} ürün adlarıdır. Basın metinlerinde olmayan bir ortaklık veya yatırım haberini ilgili tarafların onayıyla duyurun.`,
+    `${corecore.name} and ${idpass.name} are product names. Announce a partnership or an investment that is not in the press texts only with the approval of everyone involved.`,
+    `${corecore.name} und ${idpass.name} sind Produktnamen. Partnerschaften oder Investitionen, die nicht in den Pressetexten stehen, geben Sie nur mit Zustimmung aller Beteiligten bekannt.`,
   ],
   credit: [`Kaynak: ${company.legal_company_name}, atonota.com`, `Source: ${company.legal_company_name}, atonota.com`, `Quelle: ${company.legal_company_name}, atonota.com`],
 };
@@ -233,6 +243,7 @@ export const CHANGES = [
     items: [
       ['Şirket tanıtımını ve ürünlerin bugünkü durumunu güncelledik.', 'We updated the company description and the present state of the products.', 'Unternehmensprofil und Stand der Produkte sind aktualisiert.'],
       [`${PLANS.products} ürün planını ekledik. ${idpass.name} adının yazımını düzelttik.`, `We added the ${PLANS.products} product plans and corrected the spelling of ${idpass.name}.`, `Die ${PLANS.products} Produktpläne sind ergänzt. Die Schreibweise von ${idpass.name} ist korrigiert.`],
+      ['Logo izni artık postayla istenir. Kılavuza posta adresini ekledik.', 'Permission to use the logo is now requested by post. The guide gives the postal address.', 'Die Erlaubnis für das Logo wird jetzt per Post angefragt. Der Leitfaden nennt die Postanschrift.'],
       ['ABD İngilizcesi dosyalarını ekledik.', 'We added files in American English.', 'Dateien in amerikanischem Englisch sind neu.'],
       ['Belge şablonunu, logolu e-posta imzasını ve profil görselini ekledik.', 'We added a document template, an e-mail signature with the logo and a profile image.', 'Neu sind eine Dokumentvorlage, eine E-Mail-Signatur mit Logo und ein Profilbild.'],
       ['Renklerin kontrastını, adların yazımını ve yazım dilini kılavuza ekledik.', 'The guide now covers colour contrast, the spelling of names and our writing style.', 'Der Leitfaden enthält jetzt Farbkontraste, die Schreibweise der Namen und unseren Schreibstil.'],

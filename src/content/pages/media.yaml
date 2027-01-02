@@ -43,11 +43,11 @@ translations:
         text: Hayır. {{company}} payları borsada işlem görmez ve halka arz edilmez.
       q_logo:
         title: Logoyu haberimde kullanabilir miyim?
-        text: Önce bizden izin alın. Dosyayı indirmek kullanım izni vermez. İzin adımları marka sayfasındadır.
+        text: Önce bizden postayla izin isteyin. Dosyayı indirmek kullanım izni vermez. İzin adımları ve posta adresi marka sayfasındadır.
   en-GB:
     status: published
     title: Press room
-    summary: Facts for your story about {{holding}}. This page holds texts you can quote, the present state of the products and the contact for the press.
+    summary: Facts for your story about {{holding}}. This page holds texts you can use, the present state of the products and the contact for the press.
     texts:
       questions:
         title: Frequently asked questions
@@ -71,11 +71,11 @@ translations:
         text: No. The shares of {{company}} are not listed on any stock exchange and are not offered to the public.
       q_logo:
         title: May I use the logo in my story?
-        text: Please ask us first. Downloading a file does not give you permission to use it. The brand page explains the steps.
+        text: Please ask us for permission by post first. Downloading a file does not give you permission to use it. The brand page gives the steps and the postal address.
   de-DE:
     status: published
     title: Presseraum
-    summary: Angaben für Ihren Beitrag über {{holding}}. Hier finden Sie Texte zum Zitieren, den Stand der Produkte und den Pressekontakt.
+    summary: Angaben für Ihren Beitrag über {{holding}}. Hier finden Sie Texte zum Übernehmen, den Stand der Produkte und den Pressekontakt.
     texts:
       questions:
         title: Häufige Fragen
@@ -99,4 +99,4 @@ translations:
         text: Nein. Die Aktien der {{company}} sind an keiner Börse notiert und werden nicht öffentlich angeboten.
       q_logo:
         title: Darf ich das Logo in meinem Beitrag verwenden?
-        text: Fragen Sie uns bitte zuerst. Der Download ist keine Nutzungserlaubnis. Die Schritte stehen auf der Seite Marke.
+        text: Bitten Sie uns zuerst per Post um Erlaubnis. Der Download ist keine Nutzungserlaubnis. Schritte und Postanschrift stehen auf der Seite Marke.

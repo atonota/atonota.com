@@ -1,7 +1,7 @@
 // Word and PowerPoint templates, written as plain Office Open XML: real styles, a real slide master and
 // real layouts, so "New slide" and "Heading 1" work as people expect.
 import { company, site } from '../../src/site.config.mjs';
-import { EDITION, LONG, PRODUCTS, SENTENCE, SHORT } from '../../src/data/brand.mjs';
+import { EDITION, LONG, PERMISSION, PRODUCTS, SENTENCE, SHORT } from '../../src/data/brand.mjs';
 import { colour } from './art.mjs';
 import { W } from './words.mjs';
 import { zip } from './zip.mjs';
@@ -97,6 +97,7 @@ export const factRows = (t) => [
 
 export const pressTexts = (t) => [
   p(t(...W.sheet), 'Title'),
+  p(t(...PERMISSION.texts)), p(t(...PERMISSION.credit)),
   p(t(...W.one), 'Heading1'), p(t(...SENTENCE)),
   p(t(...W.short), 'Heading1'), p(t(...SHORT)),
   p(t(...W.long), 'Heading1'), ...LONG.map((x) => p(t(...x))),

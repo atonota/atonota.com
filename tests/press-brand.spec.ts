@@ -88,10 +88,12 @@ for (const locale of LOCALE_CODES) {
     expect(new Set(names).size, 'every button has its own name').toBe(names.length);
   });
 
-  test(`the brand page copies the credit line in ${locale}`, async ({ page }) => {
+  test(`the brand page copies the postal address and the credit line in ${locale}`, async ({ page }) => {
     await clipboard(page);
     await open(page, brand(locale));
-    await page.locator('#permission button[data-copy-from]').click();
+    await page.locator('#permission button[data-copy-from="postal"]').click();
+    expect((await copied(page)).split(/\n+/)).toEqual(PERMISSION.address);
+    await page.locator('#permission button[data-copy-from="credit"]').click();
     expect(await copied(page)).toBe(say(locale, PERMISSION.credit));
   });
 
@@ -125,6 +127,10 @@ for (const locale of LOCALE_CODES) {
     }
     for (const part of KIT) await expect(main.locator('#kit')).toContainText(part.folder);
     for (const text of PERMISSION.steps) await expect(main.locator('#permission ol')).toContainText(say(locale, text));
+    await expect(main.locator('#permission')).toContainText(say(locale, PERMISSION.texts));
+    // Permission is requested by post, as the terms of use say.
+    for (const line of PERMISSION.address) await expect(main.locator('#postal')).toContainText(line);
+    await expect(main.locator('#permission a[href^="mailto:"]')).toHaveCount(0);
   });
 
   test(`the background choice changes preview and downloads in ${locale}, also without JavaScript`, async ({ browser }) => {

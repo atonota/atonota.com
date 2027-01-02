@@ -30,8 +30,8 @@ const ui = {
 
   planTitle: x('Kendi senaryonuzu kurun', 'Build your own scenario', 'Ihr eigenes Szenario'),
   planLead: x(
-    'Dört seçim yapın. Sayfa devreye giren parçaları, adımları ve geçerli kuralları gösterir. Bu bir örnektir. Sistemi geliştiriyoruz.',
-    'Make four choices. The page shows the parts involved, the steps and the rules that apply. This is an example. We are still developing the system.',
+    'Dört seçim yapın. Sayfa devreye giren parçaları, adımları ve geçerli kuralları gösterir. Bu bir örnektir. Sistem geliştirme aşamasındadır.',
+    'Make four choices. The page shows the parts involved, the steps and the rules that apply. This is an example. The system is still in development.',
     'Treffen Sie vier Entscheidungen. Die Seite zeigt beteiligte Teile, Schritte und geltende Regeln. Dies ist ein Beispiel. Das System ist noch in Entwicklung.',
   ),
   role: x('Kişinin rolü', 'Role of the person', 'Rolle der Person'),

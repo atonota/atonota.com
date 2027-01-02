@@ -81,7 +81,7 @@ test('guide and fact sheet exist in four languages, match the site and can be re
     const g = squash(guide.text);
     for (const c of brand.COLOURS) assert.ok(g.includes(c.hex) && g.includes(squash(t(locale, c.name))), `${locale}: ${c.id}`);
     for (const p of brand.PAIRS) assert.ok(g.includes(squash(new Intl.NumberFormat(locale).format(p.ratio))), `${locale}: contrast ${p.ratio}`);
-    for (const list of [brand.SPACE, brand.USAGE.map((u) => u.text), brand.NAMES.map((n) => n.text), brand.VOICE.map((v) => v.write), brand.PERMISSION.steps]) for (const text of list) assert.ok(g.includes(squash(t(locale, text))), `${locale}: ${text[1]}`);
+    for (const list of [brand.SPACE, brand.USAGE.map((u) => u.text), brand.NAMES.map((n) => n.text), brand.VOICE.map((v) => v.write), brand.PERMISSION.steps, [brand.PERMISSION.scope, brand.PERMISSION.texts]]) for (const text of list) assert.ok(g.includes(squash(t(locale, text))), `${locale}: ${text[1]}`);
     const s = flat(sheet.text);
     for (const text of [brand.SENTENCE, ...brand.LONG, ...brand.PRODUCTS.map((p) => p.state)]) assert.ok(squash(s).includes(squash(t(locale, text))), `${locale}: ${text[1]}`);
     for (const fact of [company.legal_company_name, company.registered_address, company.tax_office, company.tax_number, company.contact_channels.email]) assert.ok(squash(s).includes(squash(fact)), `${locale}: ${fact}`);
@@ -184,6 +184,11 @@ test('start notes, permission and changes are there in every language; no font f
     const note = (name) => flat(kit.get(`00-start/${name}-${code}.txt`).toString());
     for (const k of brand.KIT) assert.ok(note('read-me').includes(k.folder) && note('read-me').includes(flat(t(locale, k.text))), `${locale}: ${k.folder}`);
     for (const s of [brand.PERMISSION.scope, ...brand.PERMISSION.steps, brand.PERMISSION.partner]) assert.ok(note('usage').includes(flat(t(locale, s))), locale);
+    for (const line of brand.PERMISSION.address) assert.ok(note('usage').includes(flat(line)), `${locale}: ${line}`);
+    for (const s of [brand.PERMISSION.scope, brand.PERMISSION.texts]) for (const name of ['read-me', 'usage']) assert.ok(note(name).includes(flat(t(locale, s))), `${locale}: ${name}`);
+    assert.ok(flat(kit.get(`04-press/atonota-press-texts-${code}.txt`).toString()).includes(flat(t(locale, brand.PERMISSION.texts))), `${locale}: press texts`);
+    assert.doesNotMatch(note('read-me'), /doğrudan paylaş|post the PNG files as they are|direkt veröffentlichen/);
+    assert.ok(!note('usage').includes(company.contact_channels.email), `${locale}: permission is requested by post`);
     for (const c of brand.CHANGES) for (const item of c.items) assert.ok(note('changes').includes(flat(t(locale, item))), locale);
   }
   assert.deepEqual(files.filter((f) => /\.(ttf|otf|woff2?)$/.test(f)), []);
@@ -191,4 +196,17 @@ test('start notes, permission and changes are there in every language; no font f
   for (const f of brand.FONTS) assert.ok(types.includes(f.licence) && types.includes(f.url), f.name);
   const tokens = JSON.parse(kit.get('03-colour-and-type/tokens.json'));
   for (const c of brand.COLOURS) assert.equal(tokens.color[c.id].$value, c.hex);
+});
+
+test('the logo needs permission by post; the press texts may be used in full', () => {
+  assert.deepEqual(brand.PERMISSION.address, [company.legal_company_name, company.registered_address]);
+  for (const text of [brand.PERMISSION.scope, ...brand.PERMISSION.steps].flat()) assert.doesNotMatch(text, /e-?posta|e-?mail/i);
+  const post = { 'tr-TR': /postayla izin/, 'en-GB': /permission by post/, 'de-DE': /per Post um Erlaubnis/ };
+  const full = { 'tr-TR': /kısa alıntılar[\s\S]*metinlerin tamamını/, 'en-GB': /Short quotations[\s\S]*in full with attribution/, 'de-DE': /Kurze Zitate[\s\S]*diese Texte vollständig/ };
+  const read = (id) => readFileSync(new URL(`../src/content/pages/${id}.yaml`, import.meta.url), 'utf8');
+  for (const locale of Object.keys(post)) {
+    assert.match(t(locale, brand.PERMISSION.scope), post[locale]);
+    assert.match(read('media'), post[locale]);
+    assert.match(read('terms'), full[locale]);
+  }
 });
