@@ -1,0 +1,73 @@
+---
+// The colours with their values, and the measured contrast of the pairs. The sample colours are content, so
+// they come straight from src/data/brand.mjs.
+import CopyButton from '../CopyButton.astro';
+import Icon from '../Icon.astro';
+import { translator } from '../../i18n/pick.mjs';
+import { COLOURS, PAIRS, PAIR_USE, hexOf, rgbOf } from '../../data/brand.mjs';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+const nameOf = (id: string) => t(...(COLOURS.find((c) => c.id === id)!.name as [string, string, string]));
+const copy = t('Kopyalayın', 'Copy', 'Kopieren');
+const icons: Record<string, string> = { text: 'check', large: 'info', never: 'close' };
+---
+<section class="section band" id="colours" aria-labelledby="colours-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="colours-title">{t('Renkler', 'Colours', 'Farben')}</h2></div>
+    <ul class="palette" role="list">
+      {COLOURS.map(({ hex, name }) => (
+        <li>
+          <span class="swatch" style={`background:${hex}`}></span>
+          <h3>{t(...(name as [string, string, string]))}</h3>
+          <p class="values"><code>{hex}</code> <span>RGB {rgbOf(hex).join(', ')}</span></p>
+          <CopyButton label={copy} text={hex} name={`${copy} ${hex}`} />
+        </li>
+      ))}
+    </ul>
+    <div class="contrast">
+      <div class="section-head">
+        <h3 class="title">{t('Yazı ve zemin kontrastı', 'Contrast of text and background', 'Kontrast von Schrift und Grund')}</h3>
+        <p>{t('Kontrast, yazının zeminden ne kadar ayrıldığını gösterir. Sayı büyüdükçe yazı daha kolay okunur. Küçük yazı için en az 4,5 gerekir.', 'Contrast shows how clearly text stands out from its background. A higher number is easier to read. Small text needs at least 4.5.', 'Der Kontrast zeigt, wie deutlich sich Schrift vom Grund abhebt. Je höher die Zahl, desto besser lesbar ist die Schrift. Kleine Schrift braucht mindestens 4,5.')}</p>
+      </div>
+      <ul class="pairs" role="list">
+        {PAIRS.map(({ text, ground, ratio, use }) => (
+          <li>
+            <span class="pair" aria-hidden="true" style={`color:${hexOf(text)};background:${hexOf(ground)}`}>{use === 'never' ? <span class="line"></span> : 'Aa'}</span>
+            <div>
+              <h4>{nameOf(text)}</h4>
+              <p>{t('Zemin', 'Background', 'Grund')}: {nameOf(ground)}</p>
+              <p>{t('Kontrast', 'Contrast', 'Kontrast')}: <strong data-ratio>{ctx.number(ratio, { minimumFractionDigits: 2 })}:1</strong></p>
+              <p class:list={['use', use]}><Icon name={icons[use]} /><span>{t(...(PAIR_USE[use as keyof typeof PAIR_USE] as [string, string, string]))}</span></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .wrap { overflow-wrap: break-word; }
+  .palette, .pairs { display: grid; gap: var(--sp-6) var(--sp-5); list-style: none; }
+  .palette { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); }
+  .palette li { display: grid; align-content: start; gap: var(--sp-2); }
+  /* A sample can have the colour of the page: the line shows where it ends. */
+  .swatch, .pair { border: var(--line-w) solid var(--c-line-strong); border-radius: var(--r-md); }
+  .swatch { block-size: 5rem; }
+  .values { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); color: var(--c-ink-2); }
+  .values code { color: var(--c-ink); line-height: inherit; }
+  .contrast { margin-block-start: var(--sp-8); }
+  .title { font-size: var(--fs-quote); }
+  .pairs { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--lab-match-min)), 1fr)); }
+  .pairs li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+  .pair { display: grid; place-items: center; inline-size: min(5rem, 25vw); block-size: 5rem; font-size: var(--fs-stat); line-height: 1; }
+  /* A pair that is no good for text shows what it may be used for: a line. */
+  .line { inline-size: 60%; block-size: var(--sp-1); background: currentColor; }
+  .pairs div { display: grid; gap: var(--sp-1); }
+  .pairs p { color: var(--c-ink-2); }
+  .pairs strong { color: var(--c-ink); font-variant-numeric: tabular-nums; }
+  .use { display: flex; gap: var(--sp-2); }
+  .use > :global(svg) { margin-block-start: 0.15em; color: var(--c-primary-ink); }
+  .use.never > :global(svg) { color: var(--c-error); }
+  .use > span { min-inline-size: 0; }
+</style>

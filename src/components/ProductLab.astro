@@ -3,26 +3,26 @@ import { pick, translator } from '../i18n/pick.mjs';
 import { productExample } from './ProductLabExamples'
 import ProductComparison from './ProductComparison.astro'
 import ProductSignal from './ProductSignal.astro'
-import { signalFor } from './productSignals'
-import { exceptions } from '../data/product-exceptions.mjs'
+import Segments from './Segments.astro'
+import { numeric, signalFor } from './productSignals'
+import { cases } from '../data/product-cases/index.mjs'
 
 interface Props {
   lang: string
   locale: string
   slug: string
-  insight: string
 }
-const { lang, locale, slug, insight } = Astro.props
+const { lang, locale, slug } = Astro.props
 const example = productExample(slug, lang, locale)
+// An amount stays on one line with its sign, as in the example's cells.
+const joined = (value: string) => value.replace(/(\d) (?=[€%])/g, '$1\u00a0')
+const { story, options, results, why } = pick(cases[slug as keyof typeof cases], locale)
+const text = { story: joined(story), options: options.map(joined), results: results.map(joined), why: joined(why) }
 const signal = example && signalFor(slug,example,locale)
-const exception = pick(exceptions[slug as keyof typeof exceptions], locale)
 const t = translator(locale)
 const editable = slug === 'email-marketing' || slug === 'web-content' || slug === 'graphic-design'
-const slider = ['calendar','drawing','ledger','bars','stock'].includes(example?.layout ?? '') && (example?.frames.length ?? 0) === 3
-const amount = (value: string) => parseFloat(value.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.'))
-const reset = t('Sıfırla','Reset','Zurücksetzen')
 const empty = t('Bir metin girin.','Enter some text.','Bitte Text eingeben.')
-const missingAlt = t('Görsel açıklaması eksik.', 'Alt text is missing.', 'Alternativtext fehlt.')
+const missingAlt = t('Görsel açıklaması eksik.', 'Image description is missing.', 'Bildbeschreibung fehlt.')
 const missingLink = t('Bağlantı eksik.', 'Link is missing.', 'Link fehlt.')
 const shortSubject = t('Mobil görünümde konu kısalıyor.', 'The subject is shortened on mobile.', 'Der Betreff wird mobil gekürzt.')
 const graphic = example?.layout === 'poster'
@@ -36,45 +36,54 @@ const isNetwork = ['links','match','flow','board'].includes(visual)
 const chartValues = example?.frames.map(frame => {
   const i = visual==='stock' ? 1 : frame.cells.length-1
   const value = slug==='non-profits' ? frame.cells[1] : frame.cells[i]
-  return amount(value.match(/[\d.,]+/)?.[0] ?? '0') || 0
+  return numeric(value) || 0
 }) ?? []
 const chartMax = Math.max(1,...chartValues)
-const resetMessage = t('Başlangıca döndünüz.','Example reset.','Beispiel zurückgesetzt.')
 const previewValue = (value:string,i:number) =>
   email && i === 1 && value.length > 24 ? value.slice(0,23)+'…' : value || fallback(i)
-const sentence = (part: string) => /[.!?…:]\s*$/.test(part) ? part : part+'.'
-const summaries = example?.frames.map(({action,cells}) => {
-  const changes = cells.flatMap((value,i) => {
-    if (i !== cells.length - 1 && value === example.frames[0].cells[i]) return []
-    const text = graphic && i === 2 ? '' : previewValue(value,i)
-    return [example.labels[i]+': '+text]
-  })
-  // One sentence for each value: values hold commas of their own. The poster's title is added behind its label.
-  const prefix = [action,...changes].map(sentence).join(' ')
-  return {prefix, message: graphic ? prefix + sentence(previewValue(cells[2],2)) : prefix}
-}) ?? []
+// After typing, the prepared sentence may be untrue. This one holds for every text.
+const typed = t('Aşağıdaki örnek şimdi sizin metninizi gösteriyor.','The example below now shows your text.','Das Beispiel unten zeigt jetzt Ihren Text.')
+const warnings = [empty, ...(email ? [shortSubject, missingAlt] : web ? [missingLink, missingAlt] : [])]
+// Every sentence the result may show. They share one place, so the longest sets its height.
+const sentences = editable ? [...text.results, ...warnings.map(warning => typed+' '+warning)] : text.results
 ---
 {example && (
   <section class="section band" data-product-lab={slug} aria-labelledby="sample-title">
     <div class="wrap">
-      <div class="lab-heading">
-        <h2 id="sample-title">{t('Etkileşimli örnek','Interactive example','Interaktives Beispiel')}</h2>
-        <p>{t('Örnek veriler. Değişiklikler kaydedilmez.', 'Sample data. Changes are not saved.', 'Beispieldaten. Änderungen werden nicht gespeichert.')}</p>
-      </div>
-      <product-lab data-layout={example.layout} data-empty={empty} data-reset={resetMessage} data-short={shortSubject}>
-        <div class="lab-tools">
-          <div class="lab-controls" role="group" aria-labelledby="sample-title">
-            {example.frames.map((frame, i) => (
-              <button type="button" data-choice={i} aria-pressed={i===0 ? 'true' : 'false'}>{frame.action}</button>
-            ))}
+      <h2 id="sample-title">{t('Bir örnek daha','One more example','Noch ein Beispiel')}</h2>
+      <p class="note">{t('Bu örnek, yukarıdaki iş akışından ayrıdır. Kişiler ve rakamlar kurgudur. Seçiminiz kaydedilmez.', 'This example is separate from the workflow above. The people and figures are fictional. Your choice is not saved.', 'Dieses Beispiel gehört nicht zum Ablauf oben. Die Personen und Zahlen sind erfunden. Ihre Auswahl wird nicht gespeichert.')}</p>
+      <product-lab data-layout={example.layout} data-short={shortSubject} data-typed={typed}>
+        <div class="lab-cause">
+          <p class="lab-story" id="sample-story">{text.story}</p>
+          <div class="lab-tools">
+            <Segments role="group" aria-labelledby="sample-title" aria-describedby="sample-story">
+              {text.options.map((option, i) => (
+                <button type="button" data-choice={i} aria-pressed={i===0 ? 'true' : 'false'}>{option}</button>
+              ))}
+            </Segments>
+            {editable && (
+              <div class="lab-fields" role="group" aria-labelledby="sample-fields">
+                <p id="sample-fields">{t(...(graphic ? ['İsterseniz metni de değiştirin.', 'You can also change the text.', 'Sie können auch den Text ändern.'] as const : ['İsterseniz metni de değiştirin. Başka bir seçeneğe basarsanız hazır metin geri gelir.', 'You can also change the text. If you choose another option, the sample text comes back.', 'Sie können auch den Text ändern. Wählen Sie eine andere Option, erscheint wieder der Beispieltext.'] as const))}</p>
+                {example.labels.map((label,i)=> (i>0 && (!graphic||i===2)) && (
+                  <label>{label}<input type="text" maxlength="70" data-cell={i} data-fallback={fallback(i)} value={example.frames[0].cells[i]} /></label>
+                ))}
+              </div>
+            )}
+            <button type="button" data-reset-example>{t('Başa dönün','Back to the start','Zurück zum Anfang')}</button>
+            <noscript><p class="note">{t(
+              `Seçenekler bu tarayıcıda çalışmıyor. Gösterilen sonuç “${text.options[0]}” seçeneği içindir.`,
+              `The options do not work in this browser. The result shown is for “${text.options[0]}”.`,
+              `Die Auswahl funktioniert in diesem Browser nicht. Das gezeigte Ergebnis gilt für „${text.options[0]}“.`
+            )}</p></noscript>
           </div>
-          {slider && <input type="range" min="0" max={example.frames.length-1} step="1" value="0" aria-label={example.labels[0]} aria-valuetext={example.frames[0].action}/>}
-          {editable && example.labels.map((label,i)=> (i>0 && (slug !== 'graphic-design'||i===2)) && (
-            <label>{label}<input type="text" maxlength="70" data-cell={i} data-fallback={fallback(i)} value={example.frames[0].cells[i]} /></label>
-          ))}
-          <button type="button" data-reset-example>{reset}</button>
         </div>
-        <div class="lab-preview">
+        <div class="lab-effect">
+          <div class="lab-stack result">
+            {sentences.map(sentence => <p aria-hidden="true" data-result>{sentence}</p>)}
+            <p role="status" aria-atomic="true">{text.results[0]}</p>
+          </div>
+          <p class="lab-why">{text.why}</p>
+          <div class="lab-preview">
           {(email || web) && <div class="lab-browser" aria-hidden="true">
             <svg viewBox="0 0 300 94" aria-hidden="true" fill="none" stroke="currentColor">
               <rect x="1" y="1" width="298" height="92" rx="8"/>
@@ -136,7 +145,7 @@ const summaries = example?.frames.map(({action,cells}) => {
               )}
               {example.layout==='strip' && <div class="lab-strip" aria-hidden="true">{Array.from({length:Number(frame.cells[1])}, (_,i)=><span>
                 <svg viewBox="0 0 72 42" aria-hidden="true" stroke="currentColor" fill="none"><rect x="1" y="1" width="70" height="40" rx="4"/><circle cx={15+i*12} cy="14" r="6"/><path d="M1 38l23-18 17 12 13-9 17 12"/></svg>
-                {t(`${i*3} ile ${i*3+3} saniye arası`,`${i*3} to ${i*3+3} s`,`${i*3} bis ${i*3+3} s`)}</span>)}</div>}
+                {t(`${i*3} ile ${i*3+3} saniye arası`,`${i*3} to ${i*3+3} seconds`,`${i*3} bis ${i*3+3} Sekunden`)}</span>)}</div>}
               <dl>
                 {example.labels.map((label,i)=>{
                   // A page address such as "/luma" is code, not two joined words.
@@ -150,7 +159,7 @@ const summaries = example?.frames.map(({action,cells}) => {
                       </svg>}
                       <Value data-value>{previewValue(frame.cells[i],i)}</Value>
                       {example.layout==='bars' && i===frame.cells.length-1 && (
-                        <meter min="0" max={Math.max(...example.frames.map(f=>amount(f.cells[i])))} value={amount(frame.cells[i])} aria-label={label} />
+                        <meter min="0" max={Math.max(...example.frames.map(f=>numeric(f.cells[i])))} value={numeric(frame.cells[i])} aria-label={label} />
                       )}
                     </dd>
                   </div>
@@ -161,13 +170,10 @@ const summaries = example?.frames.map(({action,cells}) => {
             </div>
           ))}
           </div>
-          <div class="lab-stack sr-only">
-            {summaries.map(({prefix,message}) => <p aria-hidden="true" data-summary={graphic ? prefix : ''}>{message}</p>)}
-            <p role="status" aria-atomic="true"></p>
           </div>
         </div>
       </product-lab>
-      <ProductComparison lang={lang} locale={locale} example={example} insight={insight} exception={exception} />
+      <ProductComparison lang={lang} locale={locale} example={example} options={text.options} />
     </div>
   </section>
 )}
@@ -178,10 +184,9 @@ const summaries = example?.frames.map(({action,cells}) => {
       this.dataset.ready = 'true'
       const frames = Array.from(this.querySelectorAll<HTMLElement>('[data-frame]'))
       const choices = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-choice]'))
-      const range = this.querySelector<HTMLInputElement>('[type="range"]')
-      const inputs = this.querySelectorAll<HTMLInputElement>('[data-cell]')
+      const inputs = Array.from(this.querySelectorAll<HTMLInputElement>('[data-cell]'))
       const status = this.querySelector<HTMLElement>('[role="status"]')!
-      const summaries = this.querySelectorAll<HTMLElement>('[data-summary]')
+      const results = this.querySelectorAll<HTMLElement>('[data-result]')
       const options = this.parentElement!.querySelectorAll<HTMLElement>('[data-comparison] [data-option]')
       const readout = this.querySelector<HTMLElement>('[data-readings]')
       const readings = JSON.parse(readout?.dataset.readings ?? '[]')
@@ -201,16 +206,18 @@ const summaries = example?.frames.map(({action,cells}) => {
         const shorten = cut && i === 1 && value.length > 24
         if (cut && i === 1) cut.hidden = !shorten
         const display = shorten ? value.slice(0,23)+'…' : value || input.dataset.fallback!
-        if (graphic) {
-          frames.forEach((frame,index) => {
-            frame.querySelectorAll('[data-value]')[i].textContent = display
-            const summary = summaries[index]
-            summary.textContent = summary.dataset.summary + display + (/[.!?…]$/.test(display) ? '' : '.')
-          })
-        } else {
-          cell.querySelector('[data-value]')!.textContent = display
-        }
-        return shorten ? this.dataset.short! : display
+        if (graphic) frames.forEach(frame => { frame.querySelectorAll('[data-value]')[i].textContent = display })
+        else cell.querySelector('[data-value]')!.textContent = display
+        return shorten ? this.dataset.short! : value ? '' : input.dataset.fallback!
+      }
+      // The prepared sentence belongs to the prepared texts. A typed text gets the general one and its warnings.
+      const renderResult = (typing = false) => {
+        const warnings = new Set(inputs.map(renderInput).filter(Boolean))
+        const original = frames[selected].querySelectorAll<HTMLElement>('dd')
+        const edited = inputs.some(input => input.value.trim() !== original[Number(input.dataset.cell)].dataset.original)
+        const sentence = [typing && edited ? this.dataset.typed : results[selected].textContent, ...edited ? warnings : []].join(' ')
+        // The same sentence is not announced again with every letter.
+        if (status.textContent !== sentence) status.textContent = sentence
       }
 
       const show = (index: number, reset = false) => {
@@ -224,27 +231,19 @@ const summaries = example?.frames.map(({action,cells}) => {
           mark.classList.toggle('active', Number(mark.dataset.mark) === index))
         frames.forEach((frame,i) => { frame.hidden = i !== index })
         choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
-        const action = choices[index].textContent!.trim()
-        if (range) {
-          range.value = String(index)
-          range.setAttribute('aria-valuetext', action)
-        }
         const cells = frames[index].querySelectorAll<HTMLElement>('dd')
         inputs.forEach(input => {
           const cell = cells[Number(input.dataset.cell)]
           input.value = graphic && !reset ? title : cell.dataset.original!
           if (graphic) title = input.value
-          renderInput(input)
         })
-        status.textContent = reset ? this.dataset.reset! : summaries[index].textContent
+        renderResult()
       }
       choices.forEach((button,i)=>button.addEventListener('click',()=>show(i)))
-      range?.addEventListener('input',()=>show(range.valueAsNumber))
       this.querySelector('[data-reset-example]')!.addEventListener('click',()=>show(0,true))
       inputs.forEach(input=>input.addEventListener('input',()=>{
-        const i = Number(input.dataset.cell)
         if (graphic) title = input.value
-        status.textContent = frames[selected].querySelectorAll('dt')[i].textContent+': '+renderInput(input)
+        renderResult(true)
       }))
     }
   }
@@ -252,43 +251,34 @@ const summaries = example?.frames.map(({action,cells}) => {
 </script>
 <style>
   [data-product-lab] { overflow-wrap:break-word;font-family:var(--font-sans);font-size:var(--fs-body); }
-  .lab-heading {display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;justify-content:space-between}
-  .lab-heading h2 {margin:0}
-  .lab-heading p {margin:0;font-size:var(--fs-body)}
-  .lab-heading p,dt {color:var(--c-ink-2)}
-  product-lab {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(var(--sp-4),3vw,var(--sp-6));align-items:start;color:var(--c-ink);padding-block:var(--sp-4)}
-  .lab-tools,.lab-controls {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
-  .lab-tools {container-type:inline-size}
-  product-lab:not([data-ready]) {grid-template-columns:minmax(0,1fr)}
-  product-lab:not([data-ready]) .lab-tools {display:none}
-  .lab-controls {grid-auto-rows:1fr}
-  @container (min-width:24rem) {
-    .lab-controls:has(> :last-child:nth-child(2)) {grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-  @container (min-width:36rem) {
-    .lab-controls {grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-  }
-  .lab-tools button,.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit;accent-color:var(--c-primary-ink)}
-  .lab-tools button,.lab-tools input[type=text] {border:var(--line-w) solid var(--c-line);background:var(--c-bg);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm)}
-  .lab-tools button {
+  product-lab {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5) var(--sp-7);margin-block:var(--sp-5) var(--sp-7);color:var(--c-ink)}
+  .lab-cause,.lab-effect {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4);align-content:start}
+  product-lab p {margin:0}
+  .lab-story {max-inline-size:var(--measure);font-size:var(--fs-text)}
+  .lab-why {max-inline-size:var(--measure);color:var(--c-ink-2)}
+  .note,dt {color:var(--c-ink-2)}
+  h2 + .note {margin-block:var(--sp-3) 0}
+  .result p {color:var(--c-primary-ink);font-size:var(--fs-quote);line-height:var(--lh-chip)}
+  .lab-tools,.lab-fields {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+  .lab-tools [data-reset-example] {justify-self:start}
+  :global(html:not(.js)) .lab-tools > :not(noscript) {display:none}
+  .lab-tools [data-reset-example],.lab-tools input {max-width:100%;min-width:0;min-height:var(--hit);font:inherit;color:inherit}
+  .lab-tools [data-reset-example],.lab-tools input[type=text] {border:var(--line-w) solid var(--c-field-border);background:var(--c-field);padding:var(--sp-2) min(var(--sp-4),var(--menu-gutter-limit));border-radius:var(--r-sm)}
+  .lab-tools [data-reset-example] {
+    border:0;background:transparent;color:var(--c-primary-ink);
+    text-decoration:underline;text-decoration-thickness:var(--underline);text-underline-offset:var(--underline-offset);
     cursor:pointer;white-space:normal;overflow-wrap:break-word;
-    transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);
+    transition:background-color var(--dur-fast) var(--ease);
   }
+  /* Long words on the button break at a syllable, as in the text (src/styles/global.css). */
+  :global(html:not(.no-hyphenation)) .lab-tools [data-reset-example] {hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:12 5 5}
   .lab-tools input {display:block;width:100%;margin:0}
-  .lab-tools button:hover {border-color:currentColor}
-  .lab-tools button:is(:hover,:active) {transform:none}
-  .lab-tools button:active {background-color:var(--c-lab-press)}
-  .lab-tools button[aria-pressed=true]:active {background-color:var(--c-lab-selected-press)}
-  .lab-tools [aria-pressed] {font-weight:var(--fw-medium)}
-  .lab-tools [aria-pressed=true] {--c-focus:currentColor;background:var(--c-primary-ink);color:var(--c-bg)}
-  .lab-tools [aria-pressed=true],.lab-tools [data-reset-example] {text-decoration:underline;text-decoration-thickness:var(--underline);text-underline-offset:var(--underline-offset)}
-  .lab-tools [data-reset-example] {border:0;color:var(--c-primary-ink)}
-  .lab-preview {min-width:0;background:var(--c-surface);border:var(--line-w) solid var(--c-line);border-radius:var(--r-lg);padding:clamp(var(--r-md),2.4vw,var(--sp-6));font-variant-numeric:tabular-nums}
-  .lab-preview p {margin:var(--sp-4) 0 0;color:var(--c-ink-2);font-size:var(--fs-body)}
+  .lab-tools [data-reset-example]:active {background-color:var(--c-lab-press)}
+  .lab-preview {min-width:0;background:var(--c-surface);border-radius:var(--r-lg);padding:min(var(--sp-5),var(--menu-gutter-limit));font-variant-numeric:tabular-nums}
   /* Inactive examples still size the shared row at every viewport and text scale. */
-  .lab-stack:not(.sr-only) {display:grid;grid-template-columns:minmax(0,1fr)}
+  .lab-stack {display:grid;grid-template-columns:minmax(0,1fr)}
   .lab-stack > * {grid-area:1/1;min-width:0}
-  .lab-frame[hidden],.lab-stack p[aria-hidden=true] {visibility:hidden}
+  .lab-frame[hidden],[data-result] {visibility:hidden}
   .lab-frame[hidden] {display:block !important}
   dl,dd {margin:0}
   dd code {font-size:inherit;font-weight:inherit}
@@ -297,19 +287,19 @@ const summaries = example?.frames.map(({action,cells}) => {
   dd {font-size:var(--fs-text);font-weight:var(--fw-strong);margin-top:var(--sp-1)}
   dt {font-size:var(--fs-body)}
   meter {width:100%;height:var(--sp-5)}
-  [data-layout=board] .lab-item,[data-layout=stock] .lab-item,[data-layout=calendar] .lab-item,.lab-strip span {padding:var(--sp-4);background:var(--c-bg);border-radius:var(--r-sm)}
+  [data-layout=board] .lab-item,[data-layout=stock] .lab-item,[data-layout=calendar] .lab-item,.lab-strip span {padding:min(var(--sp-4),var(--menu-gutter-limit));background:var(--c-bg);border-radius:var(--r-sm)}
   [data-layout=calendar] dd {font-size:var(--fs-text)}
-  [data-layout=board] dd {padding:var(--sp-2);border:var(--line-w) solid var(--c-line);border-radius:var(--r-sm)}
   [data-layout=stock] dd {font-size:var(--fs-text)}
   [data-layout=drawing] svg {display:block;width:min(100%,16rem);margin:0 auto var(--sp-4);color:var(--c-primary-ink)}
   [data-layout=ledger] dl,[data-layout=rank] dl,[data-layout=receipt] dl,[data-layout=chat] dl,[data-layout=paper] dl,[data-layout=mail] dl {grid-template-columns:minmax(0,1fr)}
   :is([data-layout=rank],[data-layout=ledger],[data-layout=receipt],[data-layout=mail]) .lab-item {display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:baseline;justify-content:space-between}
-  [data-layout=receipt] dl {margin:auto;max-width:24rem;background:var(--c-bg);padding:var(--sp-4)}
+  [data-layout=receipt] dl {margin:auto;max-width:24rem;background:var(--c-bg);padding:min(var(--sp-4),var(--menu-gutter-limit))}
+  :is([data-layout=ledger],[data-layout=rank],[data-layout=mail]) dl {margin:auto;max-width:28rem}
   [data-layout=receipt] .lab-item:last-child {border-block-start:var(--line-w) dashed var(--c-line);padding-block-start:var(--sp-2)}
   :is([data-layout=ledger],[data-layout=match],[data-layout=diff]) .lab-item:last-child dd {color:var(--c-primary-ink);font-size:var(--fs-text)}
-  [data-layout=chat] .lab-item {max-width:85%;justify-self:start}
+  [data-layout=chat] .lab-item {max-width:max(85%,min(100%,16rem));justify-self:start}
   [data-layout=chat] .lab-item:last-child {justify-self:end}
-  [data-layout=chat] dd {background:var(--c-bg);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md) var(--r-md) var(--r-md) 0}
+  [data-layout=chat] dd {background:var(--c-bg);padding:var(--sp-3) min(var(--sp-4),var(--menu-gutter-limit));border-radius:var(--r-md) var(--r-md) var(--r-md) 0}
   [data-layout=chat] .lab-item:last-child dd {background:var(--c-primary-ink);color:var(--c-bg);border-radius:var(--r-md) var(--r-md) 0 var(--r-md)}
   [data-layout=diff] .lab-item:first-child dd {text-decoration:line-through}
   [data-layout=paper] .lab-item:first-child dd {font-size:var(--fs-text);max-width:8ch}
@@ -318,17 +308,8 @@ const summaries = example?.frames.map(({action,cells}) => {
   [data-layout=poster] dd {font-size:var(--fs-text)}
   .lab-strip {display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-4)}
   .lab-strip span {flex:auto;text-align:center}
-  :is([data-layout=flow],[data-layout=links]) .lab-item:not(:last-child) dd::after {content:" →";color:var(--c-primary-ink)}
-  :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) {grid-template-columns:minmax(0,1fr)}
   @media(min-width:56rem) {
-    :is([data-layout=calendar],[data-layout=flow],[data-layout=links],[data-layout=match],[data-layout=board],[data-layout=diff]) .lab-tools {grid-template-columns:minmax(0,1fr) auto}
-    [data-layout=calendar] .lab-controls:has(+ input[type=range]) {grid-column:1/-1}
-  }
-  @media(max-width:48rem) {
-    product-lab {grid-template-columns:minmax(0,1fr)}
-    .lab-tools {gap:var(--sp-2)}
-    .lab-controls {gap:var(--sp-2)}
-    .lab-preview {padding:var(--sp-4)}
+    product-lab {grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
   }
   .lab-diagram,.lab-browser svg {display:block;width:min(100%,24rem);margin:0 auto var(--sp-4);color:var(--c-primary-ink);stroke-width:1.5}
   .lab-lines {opacity:.3}
@@ -344,6 +325,6 @@ const summaries = example?.frames.map(({action,cells}) => {
     .lab-mark {transition:opacity var(--dur) var(--ease),stroke-width var(--dur) var(--ease)}
   }
   @media (prefers-reduced-motion:reduce) {
-    .lab-tools button {transition:none}
+    .lab-tools [data-reset-example] {transition:none}
   }
 </style>

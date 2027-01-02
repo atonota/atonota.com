@@ -1,0 +1,225 @@
+/*
+ * The accessibility panel and the window with every single setting. This file comes with the first press on the tab
+ * (src/scripts/access.js). Colours, sizes and motion come from the tokens; the options are the shared .choice rows.
+ */
+
+/* On phones and narrow windows a sheet at the lower edge, so the page stays visible above it while the settings change.
+   It lies over the cookie banner (30) and under an open menu (32). */
+.access-panel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 31;
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+  max-height: 70dvh;
+  /* The same side spacing as the language window: it gives way with large text. */
+  --edge: min(var(--gutter), 5vw);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: var(--sh-2);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease),
+    translate var(--dur) var(--ease),
+    visibility var(--dur) var(--ease);
+}
+
+/* Without "visibility" in this list the panel can take the focus at once. */
+.access-panel[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity var(--dur) var(--ease),
+    translate var(--dur) var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .access-panel:not([data-open]) {
+    translate: 0 var(--sp-3);
+  }
+}
+
+/* From here the panel stands beside the page text instead of below it. */
+@media (min-width: 48rem) {
+  .access-panel {
+    /* Under the tab, which hangs from the header here. */
+    --panel-top: calc(var(--header-h, 4.25rem) + var(--access-tab) + var(--sp-2));
+    inset: var(--panel-top) var(--sp-4) auto auto;
+    width: min(24rem, 100% - 2 * var(--sp-4));
+    max-height: calc(100vh - var(--panel-top) - var(--sp-3));
+    max-height: calc(100dvh - var(--panel-top) - var(--sp-3));
+    --edge: var(--sp-5);
+    border-radius: var(--r-lg);
+  }
+}
+
+/* Short windows, such as a phone held sideways, need the whole height. */
+@media (min-width: 48rem) and (height < 34rem) {
+  .access-panel {
+    --panel-top: var(--sp-3);
+  }
+}
+
+@media (min-width: 82rem) and (min-height: 34rem) {
+  .access-panel {
+    --panel-top: calc(var(--header-h, 4.25rem) + var(--sp-3));
+    inset-inline-end: calc(var(--access-tab) + var(--sp-3));
+  }
+}
+
+.access-dialog {
+  --edge: min(var(--gutter), 5vw);
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  flex-direction: column;
+  width: min(100% - 2 * var(--edge), 56rem);
+  height: fit-content;
+  max-width: none;
+  max-height: calc(100vh - 2 * var(--edge));
+  max-height: calc(100dvh - 2 * var(--edge));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  /* Without the see-through layer over the page a line on all sides marks where the window ends (access.css). */
+  border: var(--line-w) solid var(--window-line, transparent);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: var(--sh-2);
+}
+
+/* The shared rule (motion.css) keeps a closing window on the page with display: block. */
+.access-dialog.access-dialog {
+  display: flex;
+}
+
+/* The panel behind steps aside while the window is open, so only one of the two shows its controls. */
+html:has(.access-dialog[open]) .access-panel {
+  opacity: 0;
+}
+
+.access-dialog::backdrop {
+  background: none;
+}
+
+/* Title and close button stay; only the part below them scrolls, so nothing ever lies over a focused option. */
+.access-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--edge) var(--sp-2);
+}
+
+.access-head h2 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+}
+
+.access-head .icon-btn {
+  flex: none;
+}
+
+.access-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  min-height: 0;
+  padding: var(--sp-1) var(--edge) max(var(--sp-4), env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--sp-3);
+}
+
+:is(.access-panel, .access-dialog) fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:is(.access-panel, .access-dialog) legend {
+  padding: 0;
+  margin-block-end: var(--sp-1);
+  font-weight: var(--fw-strong);
+}
+
+/* The chosen option: a filled row and a dot in the darker shade (3:1 against the field). */
+:is(.access-panel, .access-dialog) .choice {
+  align-items: start;
+  gap: min(var(--sp-3), 4vw);
+  padding: var(--sp-2) min(var(--sp-2), 2.5vw);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+:is(.access-panel, .access-dialog) .choice input {
+  margin-block-start: calc((var(--lh-body) * 1rem - 1.25rem) / 2);
+}
+
+:is(.access-panel, .access-dialog) .choice:hover {
+  background: var(--c-surface-2);
+}
+
+:is(.access-panel, .access-dialog) .choice:has(input:checked) {
+  background: var(--c-primary-soft);
+}
+
+:is(.access-panel, .access-dialog) :is(.access-name, .choice .hint) {
+  display: block;
+}
+
+.access-name {
+  font-weight: var(--fw-medium);
+}
+
+.access-now {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.access-now h3 {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-strong);
+}
+
+.access-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--sp-2) var(--sp-3);
+}
+
+/* The window: two columns of settings where there is room, separated by space alone. */
+.access-sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--sp-6) var(--sp-7);
+}
+
+.access-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--sp-1);
+  margin-block-start: var(--sp-2);
+}
+
+/* The first option gives the choice back to the level, so it stands on a row of its own. */
+.access-options .choice:first-child {
+  grid-column: 1 / -1;
+}
+
+.access-lock {
+  margin-block-start: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+}
+
+.access-dialog fieldset:disabled .choice {
+  background: none;
+  color: var(--c-ink-2);
+  cursor: not-allowed;
+}

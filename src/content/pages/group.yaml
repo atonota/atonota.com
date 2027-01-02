@@ -60,8 +60,8 @@ translations:
         title: Langfristige Kapitalallokation
         text: "{{holding}} konzentriert sich auf die Bereitstellung von Eigenkapital, die Prüfung wirtschaftlicher Meilensteine und die langfristige Begleitung auf Gesellschafterebene."
       data_isolation:
-        title: Getrennte Daten- und Systemgrenzen
-        text: Gemeinsame Softwarearchitekturen wie {{corecore}} sehen je Unternehmen eine eigene Website und Datenbank vor. Eine Beteiligung führt niemals zur Zusammenlegung von Kundendatenbeständen.
+        title: Trennung von Daten und Technik
+        text: "{{separation_de}} Eine Beteiligung allein legt keine Kundendaten zusammen."
       matrix:
         title: Zuständigkeits- und Vertragsmatrix
         text: Übersicht darüber, welche Aufgaben bei der Dachgesellschaft liegen und welche Entscheidungen die jeweiligen Unternehmen selbst treffen.
@@ -112,7 +112,7 @@ translations:
         text: Nein. Die 73 Einträge beschreiben geplante Softwaremodule innerhalb der Produktvision von {{corecore}}. Sie sind weder eigenständige Firmen noch bereits verfügbare Produkte.
       q_platform:
         title: Teilen Unternehmen bei Nutzung derselben Plattform ihre Geschäftsdaten?
-        text: Nein. Das Architekturkonzept von {{corecore}} sieht für jedes Unternehmen eine getrennte Website und eine eigene Datenbank vor, damit Sicherung und Zugriff strikt getrennt bleiben.
+        text: "Die Daten sollen in getrennten Datenbanken liegen. Auf einer gemeinsamen Installation ist die Trennung nicht vollständig. Mehr dazu steht oben unter „Trennung von Daten und Technik“. Eine Beteiligung legt keine Kundendaten zusammen."
       q_disclosure:
         title: Wo sehe ich, an welchen Unternehmen {{holding}} beteiligt ist?
         text: Öffentlich freigegebene Beteiligungen stehen auf der Seite Portfolio. Fehlt dort ein Name, liegt entweder keine Beteiligung oder keine Freigabe zur Veröffentlichung vor.
@@ -144,8 +144,8 @@ translations:
         title: Long-horizon capital allocation
         text: "{{holding}} focuses on allocating equity capital, assessing economic milestones and supporting long-term resilience at the shareholder level."
       data_isolation:
-        title: Isolated data and system boundaries
-        text: Shared software designs such as {{corecore}} specify a separate site and database per company. Equity ownership never merges customer databases across companies.
+        title: Separating data and systems
+        text: "{{separation_en}} Owning a stake does not by itself merge customer records."
       matrix:
         title: Authority and contracting matrix
         text: How governance, commercial contracting and operational responsibilities divide between the parent company and independent ventures.
@@ -196,7 +196,7 @@ translations:
         text: No. Those 73 records form the planned software module catalogue within the {{corecore}} product vision. They are neither separate companies nor commercially active services today.
       q_platform:
         title: Does shared software architecture pool records across group companies?
-        text: No. The {{corecore}} architecture specifies a dedicated site and database for each company so backups and access controls remain strictly isolated.
+        text: "Records are meant to sit in separate databases. On a shared installation the separation is not complete. The section “Separating data and systems” above explains this. Owning a stake does not merge customer records."
       q_disclosure:
         title: Where can I verify confirmed equity investments by {{holding}}?
         text: Confirmed investments with permission for public naming appear on the portfolio page. Absence from that page means either no investment exists or public disclosure has not been authorised.
@@ -229,7 +229,7 @@ translations:
         text: "{{holding}}, pay karşılığı sermaye sağlama, ekonomik dayanıklılığı izleme ve hissedar düzeyindeki kurumsal kararlara odaklanır."
       data_isolation:
         title: Veri ve altyapı ayrımı
-        text: "{{corecore}} mimarisinde her şirket için ayrı site ve ayrı veritabanı öngörülür. Sermaye ortaklığı veya ortak yazılım kullanımı, şirketlerin müşteri kayıtlarını tek havuzda birleştirmez."
+        text: "{{separation_tr}} Ortaklık tek başına müşteri kayıtlarını birleştirmez."
       matrix:
         title: Yetki, sözleşme ve sorumluluk matrisi
         text: Çatı şirket ile bağımsız girişimler arasındaki görev dağılımını beş temel başlıkta karşılaştırın.
@@ -280,7 +280,7 @@ translations:
         text: Hayır. Bu 73 başlık, {{corecore}} ürün vizyonundaki planlı kurumsal yazılım konularını listeler. Bunlar ayrı şirket değildir ve henüz kullanıma açılmış hizmetleri göstermez.
       q_platform:
         title: Aynı yazılım altyapısını kullanmak şirketlerin verilerini birleştirir mi?
-        text: Hayır. {{corecore}} mimarisi her şirket için ayrı bir site ve ayrı bir veritabanı öngörür. Böylece yedekleme ve erişim yetkisi şirket bazında ayrılır.
+        text: "Kayıtlar ayrı veritabanlarında duracak. Paylaşılan kurulumda ise ayrım tam olmaz. Ayrıntıyı yukarıdaki “Veri ve altyapı ayrımı” başlığında okuyabilirsiniz. Ortaklık müşteri kayıtlarını birleştirmez."
       q_disclosure:
         title: "{{holding}} tarafından yatırım yapılan şirketleri nereden doğrulayabilirim?"
         text: Tarafların açıklama izni verdiği yatırımlar yalnızca portföy sayfasında yayımlanır. Bir şirketin orada yer almaması ortaklık bulunmadığını veya yayın izni olmadığını gösterir.

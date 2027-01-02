@@ -1,0 +1,16 @@
+id: glossary
+type: page
+owner: company
+translations:
+  de-DE:
+    status: published
+    title: Glossar
+    summary: "Hier erklären wir schwierige Wörter und Abkürzungen dieser Website in kurzen Sätzen."
+  en-GB:
+    status: published
+    title: Glossary
+    summary: "Here we explain the difficult words and abbreviations of this website in short sentences."
+  tr-TR:
+    status: published
+    title: Sözlük
+    summary: "Bu sitede geçen zor sözcükleri ve kısaltmaları burada kısa cümlelerle açıklıyoruz."

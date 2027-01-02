@@ -65,7 +65,8 @@ const itemWidth = Math.min(42,256/scale)
 <style>
   .signal {display:grid;grid-template-columns:minmax(0,1fr);margin:0 auto var(--sp-5);gap:var(--sp-2);justify-items:center;color:var(--c-primary-ink)}
   svg {display:block;width:min(100%,var(--lab-comparison-min))}
-  figcaption {display:flex;align-items:baseline;gap:var(--sp-2);justify-content:center;flex-wrap:wrap;text-align:center;color:var(--c-ink-2)}
+  /* The reading has its own line, so a longer one never changes the height. */
+  figcaption {display:grid;text-align:center;color:var(--c-ink-2)}
   strong {font-size:var(--fs-h3);color:var(--c-ink)}
   .track {stroke:var(--c-line)}
   .point {opacity:0}

@@ -71,7 +71,7 @@ test('the skip link is first and moves focus to the main content', async ({ page
   await page.keyboard.press(KEYS.next);
   const skip = page.locator('.skip-link');
   await expect(skip).toBeFocused();
-  await expect(skip).toHaveText('İçeriğe geç');
+  await expect(skip).toHaveText('İçeriğe geçin');
   await expect(skip).toBeInViewport();
   expect(await focusIndicatorProblem(page)).toBe('');
   await page.keyboard.press('Enter');

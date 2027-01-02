@@ -6,16 +6,14 @@ import type { Translate } from './CompanyLabData';
 interface Props { ctx:any; path:string; t:Translate }
 const { ctx,path,t } = Astro.props;
 const sitemap=path==='site-haritasi';
-const compare=path==='urun-durumu';
 const locale=ctx.locale as keyof typeof groups[number]['title'];
 const all=t('Tümü','All','Alle');
-const { access } = ctx.tr(ctx.records.pages.find((page:any)=>page.id==='product_status')).texts.content;
 const words=t('müşteri takibi müşteri yönetimi','customer tracking customer management','kundenverfolgung kundenverwaltung');
 const stages=[...Object.keys(status.products).map((id)=>({
   title:ctx.tr(ctx.records.portfolio.find((r:any)=>r.id===id)).title,
-  id,href:ctx.record('portfolio',id),stage:1,group:'technology',summary:ctx.tr(ctx.records.portfolio.find((r:any)=>r.id===id)).summary
+  id,href:ctx.record('portfolio',id),group:'technology',summary:ctx.tr(ctx.records.portfolio.find((r:any)=>r.id===id)).summary
 })), ...groups.flatMap(group=>group.items.map(item=>({
-  id:item.slug,title:item[locale],href:ctx.record('products','product-'+item.slug),stage:2,group:group.id,
+  id:item.slug,title:item[locale],href:ctx.record('products','product-'+item.slug),group:group.id,
   summary:ctx.tr(ctx.records.products.find((r:any)=>r.id==='product-'+item.slug)).summary
 })))];
 const synonyms=[
@@ -28,58 +26,39 @@ const synonyms=[
  [ctx.record('products','product-crm'),words]
 ];
 ---
-<div data-library hidden data-synonyms={JSON.stringify(synonyms)} data-compare={compare?'yes':'no'}>
- <h2>{sitemap?t('Sayfa bulun','Find a page','Seite finden'):compare?t('İki ürünü karşılaştırın','Compare two products','Zwei Produkte vergleichen'):t('Ürün bulun','Find a product','Produkt finden')}</h2>
+<div data-library hidden data-synonyms={JSON.stringify(synonyms)}>
+ <h2>{sitemap?t('Sayfa bulun','Find a page','Seite finden'):t('Ürün bulun','Find a product','Produkt finden')}</h2>
  <form class="form">
    <div class="field">
      <label for="lab-query">{sitemap?t('Başlık veya konu','Title or topic','Titel oder Thema'):t('Ürün adı veya ihtiyaç','Product or need','Produkt oder Bedarf')}</label>
      <input type="search" id="lab-query" autocomplete="off" placeholder={sitemap?t('Örnek: iş','Try jobs','Beispiel Jobs'):t('müşteri takibi','customer tracking','Kundenverwaltung')}/>
    </div>
-   {!sitemap && !compare && <details>
+   {!sitemap && <details>
      <summary>{t('İş alanı','Business area','Bereich')}</summary>
      <fieldset class="chips">
        {[all,...groups.map(g=>g.title[locale])].map((label,i)=><label class="chip-option"><input type="radio" name="lab-area" value={i?groups[i-1].id:''} checked={!i}/>{label}</label>)}
      </fieldset>
    </details>}
    <div class="actions">
-     <button type="reset" class="btn btn-secondary">{t('Temizle','Clear','Zurücksetzen')}</button>
+     <button type="reset" class="btn btn-secondary">{t('Temizleyin','Clear','Zurücksetzen')}</button>
      <p role="status"><span data-count></span> <span data-empty hidden>{sitemap?t('Daha kısa bir başlık deneyin.','Try a shorter title.','Versuchen Sie einen kürzeren Titel.'):t('CRM yazın veya filtreleri temizleyin.','Try CRM or clear filters.','Versuchen Sie CRM oder löschen Sie die Filter.')}</span></p>
    </div>
  </form>
- {compare && <div>
-   <p>{t('Seçimi değiştirmek için önce bir ürünü kaldırın.','To replace a selection, remove a product first.','Entfernen Sie zuerst ein Produkt, um die Auswahl zu ändern.')}</p>
-   <a class="more" href="#lab-comparison">{t('Karşılaştırmaya git','Go to comparison','Zum Vergleich')}</a>
- </div>}
  {!sitemap && <ul role="list" class="matches">
    {stages.map((s,i)=><li data-match data-group={s.group} data-label={s.title} data-summary={s.summary} hidden={i>=6}>
-     {compare?<button type="button" class="btn btn-secondary" aria-pressed="false"><span aria-hidden="true">✓</span><span>{s.title}</span></button>:<a class="more" href={s.href}>{s.title}</a>}
-     {compare && <template>
-       <article>
-         <h3><a href={s.href}>{s.title}</a></h3>
-         <p>{s.stage===1?s.summary:access}</p>
-         {s.stage===2 && <p>{s.summary}</p>}
-         <button class="more" type="button" aria-label={s.title+': '+t('Kaldır','Remove','Entfernen')}>{t('Kaldır','Remove','Entfernen')}</button>
-       </article>
-     </template>}
+     <a class="more" href={s.href}>{s.title}</a>
    </li>)}
  </ul>}
- {!sitemap && <button class="more" type="button" data-more>{t('Daha fazla göster','Show more','Mehr anzeigen')}</button>}
- {compare && <section aria-labelledby="lab-comparison">
-   <h3 id="lab-comparison" tabindex="-1">{t('Karşılaştırma','Comparison','Vergleich')}</h3>
-   <p data-no-selection>{t('Yukarıdaki listeden iki ürün seçin.','Choose two products from the list above.','Wählen Sie oben zwei Produkte aus.')}</p>
-   <div class="comparison" aria-live="polite"></div>
- </section>}
+ {!sitemap && <button class="more" type="button" data-more>{t('Daha fazla gösterin','Show more','Mehr anzeigen')}</button>}
 </div>
 <script>
+  import { normal } from '../lib/search-text';
   document.querySelectorAll<HTMLElement>('[data-library]').forEach(root=>{
     const form=root.querySelector('form')!;
     const query=form.querySelector('input')!;
     const more=root.querySelector<HTMLButtonElement>('[data-more]');
     const summary=root.querySelector<HTMLElement>('[data-count]')!;
     const empty=root.querySelector<HTMLElement>('[data-empty]')!;
-    const compare=root.querySelector<HTMLElement>('.comparison');
-    const chosen=new Map<HTMLElement,HTMLElement>();
-    const normal=(s:string)=>s.toLocaleLowerCase(document.documentElement.lang).normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i');
     const aliases=new Map<string,string>(JSON.parse(root.dataset.synonyms!));
     const map=!more;
     const matches=[...document.querySelectorAll<HTMLElement>(map?'.sitemap-list .map-link':'[data-match]')];
@@ -115,48 +94,18 @@ const synonyms=[
       summary.textContent=count+' / '+records.length;
       empty.hidden=count!==0;
     }
-    function sync(){
-      root.querySelector<HTMLElement>('[data-no-selection]')!.hidden=chosen.size>0;
-      for(const node of matches){
-        const button=node.querySelector('button')!;
-        button.setAttribute('aria-pressed',String(chosen.has(node)));
-        button.disabled=chosen.size===2&&!chosen.has(node);
-      }
-    }
-    if(compare) matches.forEach(node=>{
-      const toggle=node.querySelector('button')!;
-      const remove=()=>{
-        chosen.get(node)?.remove();
-        chosen.delete(node);
-        sync();
-      };
-      toggle.addEventListener('click',()=>{
-        if(chosen.has(node)) return remove();
-        if(chosen.size>=2) return;
-        const article=node.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
-        article.querySelector('button')!.addEventListener('click',()=>{
-          remove();
-          (node.hidden?query:toggle).focus();
-        });
-        chosen.set(node,article);
-        compare.append(article);
-        sync();
-      });
-    });
     more?.addEventListener('click',()=>{
       const next=matches.filter(n=>!n.hidden).length;
       limit+=12;
       filter();
-      matches.filter(n=>!n.hidden)[next]?.querySelector<HTMLElement>('a,button:not(:disabled)')?.focus();
+      matches.filter(n=>!n.hidden)[next]?.querySelector('a')?.focus();
       if(more.hidden&&document.activeElement===more) query.focus();
     });
     form.addEventListener('submit',e=>e.preventDefault());
     form.addEventListener('input',()=>{limit=6;filter();});
     form.addEventListener('reset',()=>{
       limit=6;
-      chosen.clear();
-      if(compare){compare.replaceChildren();sync();}
-      queueMicrotask(filter);
+      setTimeout(filter);
     });
     root.hidden=false;
     filter();
@@ -165,21 +114,14 @@ const synonyms=[
 </script>
 <style>
  h2 {font-size:var(--fs-quote);margin-block-end:var(--sp-5);}
- .matches,.comparison {display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-block:var(--sp-5);list-style:none;padding:0;}
+ .matches {display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-block:var(--sp-5);list-style:none;padding:0;}
  .matches li {flex:1 1 max(var(--lab-match-min),calc((100% - 2 * var(--sp-4)) / 3));display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);}
- .comparison article {flex:1 1 var(--lab-comparison-min);}
- .matches li,.comparison article {min-width:0;background:var(--c-surface);padding:var(--sp-4);border-radius:var(--r-md);}
+ .matches li {min-width:0;background:var(--c-surface);padding:var(--sp-4);border-radius:var(--r-md);}
  .matches a {min-width:var(--hit);overflow-wrap:break-word;}
  details:not([open]) > fieldset {display:none;}
- .matches :is(button,a) {max-width:100%;text-align:start;white-space:normal;}
- .matches button[aria-pressed="true"],.chip-option:has(input:checked) {background:var(--c-inverse);color:var(--c-on-inverse);--c-focus:var(--c-inverse-focus);}
- .matches button[aria-pressed="false"] [aria-hidden] {visibility:hidden;}
- .matches button[aria-pressed] {display:grid;grid-template-columns:var(--sp-4) minmax(0,1fr);width:100%;padding:var(--sp-3);overflow-wrap:break-word;}
- .matches button [aria-hidden] {text-align:center;line-height:var(--lh-check);font-size:var(--fs-body);}
- [data-more],.comparison button {background:transparent;border:0;padding:0;cursor:pointer;}
+ .matches a {max-width:100%;text-align:start;white-space:normal;}
+ [data-more] {background:transparent;border:0;padding:0;cursor:pointer;}
  .actions {align-items:center;}
  .actions [role="status"] {margin:0;}
- .matches button:disabled {background:var(--c-field-disabled);color:var(--c-ink-2);cursor:not-allowed;}
- .comparison dt {font-weight:var(--fw-strong);}
  summary {min-height:var(--hit);cursor:pointer;}
 </style>

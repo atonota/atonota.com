@@ -303,15 +303,15 @@ textarea {
 /* Radio buttons, check boxes and switches: the bar sits under the whole option label. WebKit does
    not match :focus-visible when arrow keys move focus inside a radio group or tablist, so in keyboard
    mode (set only by Tab) any focus inside the option or tab counts. */
-:is(html[data-kbd], html:not(.js)) :is(.choice, .chip-option, .switch):has(input:focus-visible),
-html[data-kbd] :is(.choice, .chip-option, .switch):has(input:focus),
+:is(html[data-kbd], html:not(.js)) :is(.choice, .chip-option, .switch, .segments > label):has(input:focus-visible),
+html[data-kbd] :is(.choice, .chip-option, .switch, .segments > label):has(input:focus),
 html[data-kbd] [role="tab"]:focus {
   box-shadow: inset 0 calc(-1 * var(--focus-bar)) 0 0 var(--c-focus);
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
 
-:is(html[data-kbd], html:not(.js)) :is(.choice, .chip-option, .switch) input:focus-visible {
+:is(html[data-kbd], html:not(.js)) :is(.choice, .chip-option, .switch, .segments > label) input:focus-visible {
   box-shadow: none;
 }
 
@@ -354,7 +354,7 @@ html[data-kbd] [role="tab"]:focus {
 
 /* Grid and flex children may shrink below their longest word, so a long German word or a large
    text size wraps inside its box instead of pushing the page sideways. */
-:where(.grid, .pillars, .bento, .icon-list, .icon-list > li, .steps, .timeline, .timeline > li, .people, .person, .quotes, .paths, .paths > li, .stats, .stat, .facts, .facts > div, .allocation > li, .events, .event, .logos, .split, .statement, .showcase, .venture, .venture-text, .venture-facts, .venture-facts > div, .hero-inner, .hero-copy, .hero-facts, .hero-facts > div, .head-facts, .head-facts > div, .actions, .card, .card-meta, .feature-story, .feature-text, .news-items > li, .news-item, .news-copy, .article-layout, .form-layout, .form, .field, .choices, .footer-grid, .footer-nav, .footer-brand, .sitemap-grid, .sitemap-group, .sitemap-group-head, .section-head, .cta, .consent-inner, .consent-actions, .switch, .switch-text, .tab-list, .faq-layout, .split-head, .detail-meta, .link-row, .chips) > * {
+:where(.grid, .pillars, .bento, .icon-list, .icon-list > li, .steps, .timeline, .timeline > li, .people, .person, .quotes, .paths, .paths > li, .stats, .stat, .facts, .facts > div, .allocation > li, .events, .event, .logos, .split, .statement, .showcase, .venture, .venture-text, .venture-facts, .venture-facts > div, .hero-inner, .hero-copy, .hero-facts, .hero-facts > div, .head-facts, .head-facts > div, .actions, .card, .card-meta, .feature-story, .feature-text, .news-items > li, .news-item, .news-copy, .article-layout, .form-layout, .form, .field, .choices, .footer-grid, .footer-nav, .footer-brand, .section-head, .cta, .consent-inner, .consent-actions, .switch, .switch-text, .tab-list, .faq-layout, .split-head, .detail-meta, .link-row, .chips) > * {
   min-width: 0;
 }
 
@@ -1025,7 +1025,7 @@ html.no-hyphenation .lang-group .lang-option {
   height: 100%;
   object-fit: cover;
   filter: grayscale(1);
-  opacity: .24;
+  opacity: var(--hero-photo, .24);
 }
 
 .hero::before {
@@ -2174,9 +2174,9 @@ a[translate="no"] {
 }
 
 .chip-option:has(input:checked) {
-  --c-focus: var(--c-inverse-focus);
-  background: var(--c-inverse);
-  color: var(--c-on-inverse);
+  --c-focus: currentColor;
+  background: var(--c-primary-ink);
+  color: var(--c-bg);
 }
 
 .chip-option:hover {
@@ -2184,7 +2184,7 @@ a[translate="no"] {
 }
 
 .chip-option:has(input:checked):hover {
-  background: var(--c-inverse-2);
+  background: var(--c-lab-selected-press);
 }
 
 :is(.section, .wrap):has(.chips input[value="press"]:checked) [data-filterable] [data-kind]:not([data-kind="press"]),
@@ -3776,80 +3776,6 @@ html.no-hyphenation .footer-company .footer-link {
   .footer-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
   }
-}
-
-/* ---------- Sitemap ---------- */
-
-.sitemap-total {
-  margin-block-end: var(--sp-6);
-  color: var(--c-ink-2);
-}
-
-.sitemap-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: var(--sp-8) var(--sp-7);
-}
-
-.sitemap-group {
-  display: grid;
-  align-content: start;
-  gap: var(--sp-3);
-  padding-block-start: var(--sp-4);
-  border-block-start: 2px solid var(--c-primary);
-}
-
-.sitemap-group-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--sp-1) var(--sp-4);
-}
-
-.sitemap-group h2 {
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-medium);
-}
-
-.sitemap-count {
-  color: var(--c-ink-2);
-  font-size: var(--fs-small);
-}
-
-.sitemap-text {
-  color: var(--c-ink-2);
-}
-
-.sitemap-list,
-.sitemap-children {
-  list-style: none;
-  display: grid;
-}
-
-.sitemap-children {
-  padding-inline-start: var(--sp-4);
-  margin-block-end: var(--sp-2);
-}
-
-.map-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--hit);
-  min-width: var(--hit);
-  color: var(--c-ink);
-  font-weight: var(--fw-medium);
-  text-decoration: none;
-}
-
-.map-link:hover {
-  color: var(--c-primary-ink);
-  text-decoration: underline;
-}
-
-.map-child {
-  color: var(--c-ink-2);
-  font-weight: var(--fw-regular);
 }
 
 /* ---------- 404 and redirect ---------- */

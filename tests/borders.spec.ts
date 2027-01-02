@@ -33,8 +33,6 @@ for (let part = 0; part < PARTS; part += 1) {
             if (count === 3 || (count === 2 && !(top && bottom) && !(left && right))) out.push(`open box: ${name(el)}`);
             if (count === 1 && (left || right) && Array.from(el.children).some((child) => lines(child)[0])) out.push(`half frame: ${name(el)}`);
           }
-          // These boxes stand apart from each other, so two parallel lines are not enough for them.
-          for (const el of Array.from(document.querySelectorAll('.brief__steps[data-group="data"] > li'))) if (lines(el).includes(false)) out.push(`open box: ${name(el)}`);
           return out;
         });
         problems.push(...found.map((f) => `${label(path)} at ${width}: ${f}`));

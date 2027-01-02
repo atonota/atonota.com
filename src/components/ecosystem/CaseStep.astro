@@ -1,0 +1,76 @@
+---
+// One step of an example: who acts, with which part, what happens and what the record shows afterwards.
+interface Props {
+  step: any;
+  L: (map: any) => string;
+  part: { name: string; href: string };
+  number: string;
+  first?: boolean;
+  main?: boolean;
+}
+const { step, L, part, number, first = false, main = false } = Astro.props;
+const who = L(step.who);
+---
+<li class="case-step" data-step={main ? '' : undefined} data-on={first ? '' : undefined}>
+  <span class="number" aria-hidden="true">{number}</span>
+  <div class="text">
+    <p class="who">{who !== part.name && <strong>{who}</strong>} <a href={part.href} class="part">{part.name}</a></p>
+    <p>{L(step.does)}</p>
+  </div>
+  <p class="record"><span>{L(step.label)}</span> <strong>{L(step.value)}</strong></p>
+</li>
+<style>
+  .case-step {
+    display: grid;
+    grid-template-columns: var(--sp-6) minmax(0, 1fr);
+    gap: var(--sp-2) var(--sp-3);
+    min-width: 0;
+    padding-block: var(--sp-3);
+    border-block-start: var(--line-w) solid var(--c-line-strong);
+  }
+
+  :global(html.js) [data-step]:not([data-on]) {
+    display: none;
+  }
+
+  .number {
+    display: grid;
+    align-content: center;
+    height: var(--hit);
+    color: var(--c-primary-ink);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-medium);
+  }
+
+  .text {
+    min-width: 0;
+  }
+
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--sp-3);
+  }
+
+  .record {
+    display: grid;
+    grid-column: 2;
+    align-content: center;
+    min-width: 0;
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--r-sm);
+    background: var(--c-surface);
+  }
+
+  @media (min-width: 48rem) {
+    .case-step {
+      grid-template-columns: var(--sp-6) minmax(0, 1fr) minmax(0, 18rem);
+      column-gap: var(--sp-5);
+    }
+
+    .record {
+      grid-column: 3;
+    }
+  }
+</style>

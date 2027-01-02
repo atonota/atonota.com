@@ -21,22 +21,11 @@ const guides: Record<string, Entry> = {
     intro: t('28 Aralık 2026 Pazartesi günü yayımlanan duyuru, 73 ürün planını sekiz grupta bir araya getiriyor. Sayılar planlama kapsamını gösteriyor.', 'The announcement of 28 December 2026 brings together 73 product plans in eight groups. These figures describe the scope of planning.', 'Die Mitteilung vom 28. Dezember 2026 fasst 73 Produktpläne in acht Gruppen zusammen. Die Zahlen beschreiben den Umfang der Planung.'),
     rows: [
       [t('Duyurunun kapsamı', 'Scope of the announcement', 'Umfang der Mitteilung'), t('Her plan bir ürün fikrini ele alır. Aynı gruptaki planları birlikte okurken hangi kullanıcı ihtiyacına karşılık verdiklerini karşılaştırın.', 'Each plan describes a product idea. Compare the user needs addressed by plans in the same group.', 'Jeder Plan beschreibt eine Produktidee. Vergleichen Sie innerhalb einer Gruppe, welche Bedürfnisse die einzelnen Pläne aufgreifen.')],
-      [t('Grup içi geliştirmeler', 'Group developments', 'Entwicklungen der Gruppe'), t('corecore ve idpass grup içinde geliştiriliyor. Bu çalışmaları değerlendirirken geliştirme bilgisiyle kullanıcıya erişim tarihini ayrı ele alın.', 'The group is developing corecore and idpass. Distinguish news about development from dates when people can use the products.', 'Die Gruppe entwickelt corecore und idpass. Unterscheiden Sie zwischen dem Entwicklungsstand und einem Termin für die Nutzung.')],
+      [t('corecore ve idpass', 'corecore and idpass', 'corecore und idpass'), t('corecore ve idpass, AtonotA yatırımıdır. İkisi de geliştiriliyor. Geliştirme haberi, ürünün kullanıma açıldığı anlamına gelmez.', 'corecore and idpass are AtonotA investments. Both are in development. News about development does not mean that a product is open for use.', 'corecore und idpass sind Beteiligungen von AtonotA. Beide sind in Entwicklung. Eine Entwicklungsmeldung bedeutet nicht, dass ein Produkt nutzbar ist.')],
       [t('Kullanıma açılma', 'Availability', 'Verfügbarkeit'), t('Duyuru tarihi ürünlerin kullanıma açıldığı tarihi belirtmez. Erişim bilgisi için ilgili ürünün durum açıklamasını inceleyin.', 'The announcement date does not establish a launch date. Check the status of the individual product for access information.', 'Aus dem Datum der Mitteilung ergibt sich kein Starttermin. Hinweise zum Zugang finden Sie im Status des jeweiligen Produkts.')]
     ],
     example: t('Bu duyuruyu aktarırken “Sekiz grupta 73 ürün planı açıklandı” ifadesini kullanabilirsiniz.', 'A concise summary is “The group announced 73 product plans across eight groups.”', 'Eine mögliche Kurzfassung lautet „Die Gruppe hat 73 Produktpläne in acht Gruppen vorgestellt.“'),
     links: ['product_vision','product_status','media']
-  },
-  media: {
-    title: t('Haber metni için kaynak notu', 'Source notes for a news story', 'Quellen für einen redaktionellen Beitrag'),
-    intro: t('Bir haberde şirketi, geliştirme çalışmalarını ve planlama sayılarını ayrı cümlelerde aktarın. Okur böylece her iddiayı kendi kaynağından doğrulayabilir.', 'Describe the company, development work and planning figures separately so readers can trace each statement to its source.', 'Beschreiben Sie das Unternehmen, die Entwicklungsarbeit und die Planzahlen getrennt. So lässt sich jede Aussage an ihrer Quelle prüfen.'),
-    rows: [
-      [t('Şirket adı', 'Company name', 'Firmenname'), t('İlk kullanımda künyedeki tam unvanı esas alın. Bir ürün adının şirketi temsil ettiğini varsaymayın.', 'Use the full registered name from the legal notice on first mention. A product name alone may not identify the company.', 'Verwenden Sie bei der ersten Nennung die vollständige Firma aus dem Impressum. Ein Produktname allein bezeichnet das Unternehmen nicht eindeutig.')],
-      [t('Sayı ve tarih', 'Figures and dates', 'Zahlen und Datum'), t('73 sayısının yanına “ürün planı” yazın. Duyurunun 28 Aralık 2026 Pazartesi günü yayımlandığını belirtin.', 'Label the figure 73 as product plans. Attribute 28 December 2026 to the announcement.', 'Bezeichnen Sie die Zahl 73 ausdrücklich als Anzahl der Produktpläne. Der 28. Dezember 2026 ist das Datum der Mitteilung.')],
-      [t('Yayın öncesi kontrol', 'Pre-publication check', 'Vor der Veröffentlichung'), t('Erişim veya fiyat hakkında bir ifade kullanacaksanız ürüne özgü kaynağı kontrol edin. Doğrulayamadığınız ayrıntıları çıkarın.', 'Check a product-specific source before describing access or price. Omit details you cannot verify.', 'Prüfen Sie Angaben zu Zugang oder Preis anhand einer produktspezifischen Quelle. Lassen Sie unbelegte Details weg.')]
-    ],
-    example: t('Basın talebinizde yayın adını, açıklanmasını istediğiniz konuyu ve planlanan yayın tarihini belirtin.', 'For a press enquiry, include the publication, the point you need clarified and your intended publication date.', 'Nennen Sie bei einer Presseanfrage das Medium, das gewünschte Thema und den geplanten Erscheinungstermin.'),
-    links: ['impressum','developments','contact']
   },
   product_vision: {
     title: t('İhtiyaçtan ürün fikrine', 'From a need to a product idea', 'Vom Bedarf zur Produktidee'),
@@ -57,7 +46,7 @@ const guides: Record<string, Entry> = {
       [t('Denemeye katılmak', 'Joining a trial', 'An einem Test teilnehmen'), t('Katılımcı koşullarını, tarih aralığını ve başvuru yolunu arayın. Bir geliştirme haberi tek başına davet sayılmaz.', 'Look for participant criteria, dates and an application route. A development update alone is not an invitation.', 'Suchen Sie nach Teilnahmebedingungen, Zeitraum und Anmeldung. Eine Entwicklungsmeldung allein ist keine Einladung.')],
       [t('Satın almak', 'Making a purchase', 'Einen Kauf planen'), t('Sağlayıcının açıklamasında hizmet kapsamını, fiyatı ve sipariş yolunu kontrol edin. Eksik bilgiyle bütçe oluşturmayın.', 'Check the provider’s scope, price and ordering instructions before budgeting.', 'Prüfen Sie Leistungsumfang, Preis und Bestellweg beim Anbieter, bevor Sie ein Budget festlegen.')]
     ],
-    example: t('corecore ve idpass grup geliştirmeleridir. Bu bilgi tek başına herkese açık erişim veya satış tarihi vermez.', 'The group is developing corecore and idpass. That information alone establishes no public access or sale date.', 'Die Gruppe entwickelt corecore und idpass. Daraus ergibt sich kein Termin für einen öffentlichen Zugang oder Verkauf.'),
+    example: t('corecore ve idpass, AtonotA yatırımıdır. İkisi de henüz kullanıma açık değil. Bu sayfada satış tarihi yoktur.', 'corecore and idpass are AtonotA investments. Neither is open for use yet. This page gives no sale date.', 'corecore und idpass sind Beteiligungen von AtonotA. Beide sind noch nicht nutzbar. Diese Seite nennt keinen Verkaufstermin.'),
     links: ['product_vision','developments','contact']
   },
   cases: {
@@ -92,17 +81,6 @@ const guides: Record<string, Entry> = {
     ],
     example: t('Gruplar farklı kaynaklardan geldiyse farkı yalnız forma bağlamayın. Sonucu yeni bir grupla tekrar inceleyin.', 'If recruitment channels differed, the form alone may not explain the gap. Repeat the comparison with a new group.', 'Bei unterschiedlicher Rekrutierung kann der Unterschied weitere Ursachen haben. Wiederholen Sie den Vergleich mit einer neuen Gruppe.'),
     links: ['metrics','validation','cases']
-  },
-  open_source: {
-    title: t('Katkı hazırlarken kaynak kontrolü', 'Checking sources before contributing', 'Quellen vor einem Beitrag prüfen'),
-    intro: t('Bir kurulum belgesinde eksik adım fark ettiğinizi düşünün. Değişikliği önermeden önce kaynağı, kullandığınız sürümü ve katkı yolunu netleştirin.', 'Imagine finding a missing step in an installation guide. Confirm the source, version and contribution route before proposing an edit.', 'Angenommen, in einer Installationsanleitung fehlt ein Schritt. Prüfen Sie vor einem Änderungsvorschlag Quelle, Version und Beitragsweg.'),
-    rows: [
-      [t('Proje kaynağı', 'Project source', 'Projektquelle'), t('Yayıncının bağlantısıyla proje deposunu eşleştirin. Benzer ad taşıyan bir kopyanın güncel olduğunu varsaymayın.', 'Match the repository to the publisher’s link. A similarly named copy may be out of date.', 'Vergleichen Sie das Projektarchiv mit dem Link des Herausgebers. Eine ähnlich benannte Kopie kann veraltet sein.')],
-      [t('Sürüm ve lisans', 'Version and licence', 'Version und Lizenz'), t('İncelediğiniz sürümü not edin. Lisans dosyasıyla katkı yönergesini o sürümde okuyun.', 'Record the version you reviewed. Read its licence file and contribution instructions.', 'Notieren Sie die geprüfte Version. Lesen Sie die zugehörige Lizenzdatei und die Beitragshinweise.')],
-      [t('Öneri metni', 'Suggested edit', 'Änderungsvorschlag'), t('Eksik adımın yerini ve beklenen sonucu yazın. Örnekte kişisel dizinleri ve hesap bilgilerini çıkarın.', 'Identify where the step belongs and the expected outcome. Remove personal paths and account details from the example.', 'Nennen Sie die Stelle und das erwartete Ergebnis. Entfernen Sie persönliche Verzeichnisse und Kontodaten aus dem Beispiel.')]
-    ],
-    example: t('Bir ürün planında adın geçmesi, kaynak kodunun açık olduğunu göstermez. İlgili projenin yayın ve lisans bilgilerini arayın.', 'A product plan alone does not establish that code is open source. Check the project’s release and licence information.', 'Ein Produktplan belegt keine offene Quellcodefreigabe. Prüfen Sie Veröffentlichung und Lizenz des Projekts.'),
-    links: ['product_status','trust','contact']
   },
   ecosystem: {
     title: t('İş birliğinde tarafların katkısı', 'Contributions in a collaboration', 'Beiträge zur Zusammenarbeit'),
@@ -149,13 +127,7 @@ const date = ctx.locale === 'tr-TR' ? '28 Aralık 2026 Pazartesi günü' : new I
           </div>
         </div>
       )}
-      {id === 'open_source' || id === 'media' ? (
-        <div class="pub-steps">
-          {guide.rows.map(([heading, body]) => (
-            <details><summary>{heading}</summary><p>{body}</p></details>
-          ))}
-        </div>
-      ) : id === 'product_status' ? (
+      {id === 'product_status' ? (
         <div class="pub-steps">
           {guide.rows.map(([heading, body],i) => (
             <details open={i === 0}><summary>{heading}</summary><p>{body}</p></details>

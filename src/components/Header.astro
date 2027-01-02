@@ -117,7 +117,9 @@ const current = LOCALES.find((l) => l.code === locale)!;
           </ul>
         </div>
 
-        <button class="icon-btn theme-toggle" type="button" data-choice="auto" hidden>
+        {/* The button says what its next press does. From "system" the first press turns the theme that shows around, so
+            that press always changes something. The script in Base.astro picks the text. */}
+        <button class="icon-btn theme-toggle" type="button" data-choice="auto" data-auto={ctx.t('meta.themeToAuto')} data-light={ctx.t('meta.themeToLight')} data-dark={ctx.t('meta.themeToDark')} hidden>
           <Icon name="auto" class="icon-auto" />
           <Icon name="sun" class="icon-light" />
           <Icon name="moon" class="icon-dark" />

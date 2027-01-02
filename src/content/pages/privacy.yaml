@@ -3,7 +3,7 @@ type: page
 owner: legal
 legal: true
 legal_draft: true
-written: "2027-01-01"
+written: "2027-01-02"
 # Earlier version reviewed on 27 December. The new draft describes the local email workflow.
 # Hosting: the site is moving from GitHub Pages to our own server in Germany. The name of the
 # hosting company stays out of the site (white label guard, owner's order of 1 December 2026). When the move is
@@ -40,7 +40,7 @@ translations:
         md: |
           Diese Website ist statisch. Wir ziehen sie auf unseren eigenen Server in einem Rechenzentrum in Deutschland um. Sie besteht aus fertigen Seiten, die bei Ihrem Besuch nur ausgeliefert werden.
 
-          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann nur drei Einstellungen ab, die Ihr Gerät nicht verlassen. Zwei davon sind Ihre Design-Wahl und Ihre Entscheidung im Cookie-Hinweis. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen.
+          Ohne Ihre Einwilligung setzen wir keine Cookies und laden keine Dienste anderer Anbieter. Im Speicher Ihres Browsers legen wir dann höchstens fünf Einstellungen ab, die Ihr Gerät nicht verlassen. Das sind Ihre Design-Wahl, Ihre Entscheidung im Cookie-Hinweis, Ihre Einstellungen zur Barrierefreiheit und angehaltene Bewegungen. Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag „site-language“). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen.
 
           Mit Ihrer Einwilligung messen wir Besuche mit Google Analytics 4, Yandex Metrica und Microsoft Clarity. Wir laden diese Dienste über den Google Tag Manager. Einzelheiten stehen im Abschnitt zur Reichweitenmessung und in der [Cookie-Richtlinie](/~page/cookies).
 
@@ -67,7 +67,7 @@ translations:
       rules:
         title: Regeln nach Ihrem Standort
         md: |
-          Wir entwickeln ein neues System, das Datenschutzregeln nach dem Standort der Besucherinnen und Besucher anwendet. Auf dieser Website läuft es noch nicht.
+          Ein neues System, das Datenschutzregeln nach dem Standort der Besucherinnen und Besucher anwendet, ist in Entwicklung. Auf dieser Website läuft es noch nicht.
 
           Heute gilt für alle dieselbe Regel. Wo Sie auch sind: Ohne Ihre Einwilligung lädt kein Messdienst.
 
@@ -94,14 +94,16 @@ translations:
           Der Umzug läuft. Bis er abgeschlossen ist, kann auch GitHub Pages die Seiten ausliefern. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. In diesem Fall protokolliert GitHub Ihre IP-Adresse aus Sicherheitsgründen. Auf die Protokolle von GitHub haben wir keinen Zugriff. Einzelheiten nennt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
       storage:
         title: Einstellungen im lokalen Speicher
-        text: Drei Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ohne Ihre Einwilligung setzt die Website keine Cookies.
+        text: Höchstens fünf Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ein Eintrag entsteht erst, wenn Sie die jeweilige Wahl treffen. Ohne Ihre Einwilligung setzt die Website keine Cookies. Stimmen Sie der Analyse zu, können Yandex und Microsoft eigene Einträge hinzufügen.
         caption: Einträge, die diese Website im Browser ablegt
         head: ["Eintrag", "Zweck", "Speicherdauer", "Art"]
         rows:
           - ["Design-Wahl", "merkt sich, ob Sie das helle oder das dunkle Design gewählt haben", "bis Sie die Einstellung zurücksetzen oder den Browserspeicher leeren", "lokaler Speicher, unbedingt erforderlich"]
           - ["Einwilligungsentscheidung", "merkt sich Ihre Entscheidung im Cookie-Hinweis", "bis Sie die Entscheidung ändern oder den Browserspeicher leeren", "lokaler Speicher, unbedingt erforderlich"]
           - ["Sprachwahl", "merkt sich, welche Sprache Sie gewählt haben oder dass Sie das Sprachfenster geschlossen haben", "bis Sie den Eintrag löschen", "lokaler Speicher, unbedingt erforderlich"]
-        note: Alle drei Einträge bleiben auf Ihrem Gerät und werden an keinen Server übertragen.
+          - ["Einstellungen zur Barrierefreiheit", "merkt sich die gewählte Stufe und Ihre eigenen Einstellungen, zum Beispiel Schriftgröße und Kontrast (Eintrag „atonota-access“)", "bis Sie die Einstellungen zurücksetzen oder den Browserspeicher leeren. Erlaubt Ihr Browser keine Speicherung, steht die Wahl nur in der geöffneten Seite und geht bei einem Link innerhalb der Website an die nächste Seite über", "lokaler Speicher, unbedingt erforderlich"]
+          - ["Angehaltene Bewegung", "merkt sich, ob Sie die bewegten Grafiken angehalten haben (Eintrag „atonota-still“)", "bis Sie die Einstellungen zur Barrierefreiheit ändern oder den Browserspeicher leeren", "lokaler Speicher, unbedingt erforderlich"]
+        note: Alle Einträge bleiben auf Ihrem Gerät. Stimmen Sie der Analyse oder dem Marketing zu, teilt die Website Ihre Entscheidung dem Google Tag Manager mit. Die übrigen Einträge überträgt sie nicht. Die Wünsche Ihres Geräts, zum Beispiel weniger Bewegung, wertet nur Ihr Browser aus. Wir speichern sie nicht.
       tracking:
         title: Reichweitenmessung nur mit Einwilligung
         md: |
@@ -113,13 +115,13 @@ translations:
 
           Die Dienste verarbeiten Ihre IP-Adresse, pseudonyme Kennungen, aufgerufene Seiten, Angaben zu Gerät und Browser sowie Ihre Interaktionen. Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO, in der Türkei Ihre ausdrückliche Einwilligung nach Art. 5 Abs. 1 KVKK. Im Vereinigten Königreich ist es Ihre Einwilligung nach Art. 6 Abs. 1 lit. a UK GDPR. Sie können die Einwilligung jederzeit mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich widerrufen.
 
-          Die drei Einstellungen im lokalen Speicher sind unbedingt erforderlich, um eine von Ihnen ausdrücklich gewünschte Funktion bereitzustellen. Sie beruhen auf § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO.
+          Die Einstellungen im lokalen Speicher sind unbedingt erforderlich, um eine von Ihnen ausdrücklich gewünschte Funktion bereitzustellen. Sie beruhen auf § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO.
 
           Welche Cookies die Dienste setzen und wie lange sie gelten, erklärt unsere [Cookie-Richtlinie](/~page/cookies).
       forms:
         title: E-Mail-Entwürfe und Anfragen
         md: |
-          Für eine [Gründungsanfrage](/~page/founders) erstellt Ihr Browser einen E-Mail-Entwurf. Prüfen Sie ihn, bevor Sie ihn über Ihr E-Mail-Programm senden. Das Erstellen oder Öffnen des Entwurfs verschickt keine Nachricht. Geben Sie keine vertraulichen Daten ein.
+          Für eine [Anfrage für Start-ups](/~page/founders) erstellt Ihr Browser einen E-Mail-Entwurf. Prüfen Sie ihn, bevor Sie ihn über Ihr E-Mail-Programm senden. Das Erstellen oder Öffnen des Entwurfs verschickt keine Nachricht. Geben Sie keine vertraulichen Daten ein.
 
           Wir verwenden Ihre Kontaktdaten und Ihre Nachricht, um Ihre Anfrage zu beantworten.
 
@@ -224,7 +226,7 @@ translations:
         md: |
           This is a static website. We are moving it to our own server in a data centre in Germany. It consists of finished pages that are simply delivered when you visit.
 
-          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep only three settings, and they never leave your device. Two of them are your theme choice and your decision in the cookie notice. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it.
+          Without your consent we set no cookies and load no services from other providers. In your browser's storage we then keep at most five settings, and they never leave your device. They are your theme choice, your decision in the cookie notice, your accessibility settings and paused motion. Your browser also stores your language choice, or that you closed the language window (entry “site-language”). This entry stays on your device until you delete it.
 
           With your consent we measure visits with Google Analytics 4, Yandex Metrica and Microsoft Clarity. We load these services through Google Tag Manager. The section on audience measurement and our [cookie policy](/~page/cookies) give the details.
 
@@ -251,7 +253,7 @@ translations:
       rules:
         title: Rules that follow your location
         md: |
-          We are developing a new system that applies privacy rules according to where the visitor is. It does not run on this website yet.
+          A new system that applies privacy rules according to where the visitor is located is in development. It does not run on this website yet.
 
           Today the same rule applies to every visitor. Wherever you are, no measurement service loads without your consent.
 
@@ -278,14 +280,16 @@ translations:
           The move is under way. Until it is complete, GitHub Pages may also deliver the pages. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. In that case GitHub logs your IP address for security purposes. We have no access to GitHub's logs. Details are in [GitHub's privacy statement]({{github_privacy}}).
       storage:
         title: Settings in local storage
-        text: Three entries in your browser's local storage (localStorage). Without your consent the website sets no cookies.
+        text: At most five entries in your browser's local storage (localStorage). An entry appears only when you make that choice. Without your consent the website sets no cookies. If you agree to analytics, Yandex and Microsoft may add entries of their own.
         caption: Entries this website keeps in the browser
         head: ["Entry", "Purpose", "Storage period", "Type"]
         rows:
           - ["Theme choice", "remembers whether you chose the light or the dark theme", "until you reset the setting or clear your browser storage", "local storage, strictly necessary"]
           - ["Consent decision", "remembers your choice in the cookie notice", "until you change your choice or clear your browser storage", "local storage, strictly necessary"]
           - ["Language choice", "remembers which language you chose, or that you closed the language window", "until you delete the entry", "local storage, strictly necessary"]
-        note: All three entries stay on your device and are never sent to a server.
+          - ["Accessibility settings", "remembers the level you chose and your own settings, for example text size and contrast (entry “atonota-access”)", "until you reset the settings or clear your browser storage. If your browser does not allow storage, only the open page holds the choice, and a link inside the website passes it to the next page", "local storage, strictly necessary"]
+          - ["Paused motion", "remembers whether you paused the moving graphics (entry “atonota-still”)", "until you change the accessibility settings or clear your browser storage", "local storage, strictly necessary"]
+        note: All entries stay on your device. If you agree to analytics or marketing, the website tells Google Tag Manager your decision. It does not send the other entries. Only your browser reads your device's wishes, for example less motion. We do not store them.
       tracking:
         title: Audience measurement only with consent
         md: |
@@ -297,13 +301,13 @@ translations:
 
           The services process your IP address, pseudonymous identifiers, pages visited, device and browser details and your interactions. The legal basis is your consent under § 25(1) TDDDG and Art. 6(1)⁠(a) GDPR, and in Türkiye your explicit consent under Art. 5(1) KVKK. In the United Kingdom it is your consent under Art. 6(1)⁠(a) UK GDPR. You can withdraw your consent at any time with the "Cookie settings" button in the footer.
 
-          The three settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)⁠(f) GDPR.
+          The settings in local storage are strictly necessary to provide a function you have expressly asked for. They rest on § 25(2) no. 2 of the German TDDDG and Art. 6(1)⁠(f) GDPR.
 
           Our [cookie policy](/~page/cookies) explains which cookies the services set and how long they last.
       forms:
         title: Email drafts and enquiries
         md: |
-          For a [startup application](/~page/founders), your browser prepares an email draft. Review it before sending it from your email app. Creating or opening the draft does not send us a message. Leave out confidential information.
+          For a [founder application](/~page/founders), your browser prepares an email draft. Review it before sending it from your email app. Creating or opening the draft does not send us a message. Leave out confidential information.
 
           We use your contact details and message to answer your enquiry.
 
@@ -319,7 +323,7 @@ translations:
 
           We keep business correspondence for as long as commercial and tax law require. Under Art. 82 of the Turkish Commercial Code (Türk Ticaret Kanunu) this is up to ten years.
       applications:
-        title: Applications
+        title: Job applications
         md: |
           We use applications sent by email only for the selection process. The legal basis is Art. 6(1)⁠(b) GDPR, because the processing serves steps prior to an employment relationship. The same provisions of the UK GDPR apply. Under the KVKK we rely on Art. 5(2)⁠(c).
 
@@ -406,9 +410,9 @@ translations:
       overview:
         title: Ziyaret sırasında işlenen veriler
         md: |
-          Bu site statik bir sitedir. Siteyi Almanya'daki bir veri merkezinde bulunan sunucumuza taşıyoruz. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
+          Bu site durağan bir sitedir. Siteyi Almanya'daki bir veri merkezinde bulunan sunucumuza taşıyoruz. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
-          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde yalnızca üç ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır.
+          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde en çok beş ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Üçüncüsü erişilebilirlik ayarlarınızdır. Dördüncüsü hareketi durdurma seçiminizdir. Tarayıcınız dil seçiminizi de saklar. Dil penceresini kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır.
 
           Onay verirseniz ziyaretleri Google Analytics 4, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetleri Google Tag Manager ile yükleriz. Ayrıntılar ziyaret ölçümü bölümünde ve [çerez politikamızda](/~page/cookies) yer alır.
 
@@ -435,7 +439,7 @@ translations:
       rules:
         title: Konuma göre çalışan kurallar
         md: |
-          Gizlilik kurallarını ziyaretçinin bulunduğu yere göre uygulayan yeni bir sistem geliştiriyoruz. Sistem henüz bu sitede çalışmıyor.
+          Gizlilik kurallarını ziyaretçinin bulunduğu yere göre uygulayan yeni bir sistem geliştiriliyor. Sistem henüz bu sitede çalışmıyor.
 
           Bugün bütün ziyaretçilere aynı kural uygulanır. Nerede olursanız olun, onayınız olmadan hiçbir ölçüm hizmeti yüklenmez.
 
@@ -462,14 +466,16 @@ translations:
           Taşıma sürüyor. Taşıma bitene kadar sayfaları GitHub Pages da iletebilir. Sağlayıcı GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, ABD adresindedir. Bu durumda GitHub, IP adresinizi güvenlik amacıyla kaydeder. GitHub'daki kayıtlara erişimimiz yoktur. Ayrıntıları [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
       storage:
         title: Yerel bellekteki ayarlar
-        text: Tarayıcınızın yerel belleğinde (localStorage) üç kayıt bulunur. Onayınız olmadan site çerez kullanmaz.
+        text: Tarayıcınızın yerel belleğinde (localStorage) en çok beş kayıt bulunur. Her kayıt, siz o seçimi yapınca oluşur. Onayınız olmadan site çerez kullanmaz. Analize onay verirseniz Yandex ve Microsoft buraya kendi kayıtlarını da ekleyebilir.
         caption: Bu sitenin tarayıcıda sakladığı kayıtlar
         head: ["Kayıt", "Amaç", "Saklama süresi", "Tür"]
         rows:
           - ["Tema tercihi", "açık ya da koyu temayı seçip seçmediğinizi hatırlar", "ayarı sıfırlayana ya da tarayıcı belleğini temizleyene kadar", "yerel bellek, zorunlu"]
           - ["Onay kararı", "çerez bildirimindeki kararınızı hatırlar", "kararınızı değiştirene ya da tarayıcı belleğini temizleyene kadar", "yerel bellek, zorunlu"]
           - ["Dil seçimi", "seçtiğiniz dili ya da dil penceresini kapattığınızı hatırlar", "siz kaydı silene kadar", "yerel bellek, zorunlu"]
-        note: Üç kayıt da cihazınızda kalır ve hiçbir sunucuya gönderilmez.
+          - ["Erişilebilirlik ayarları", "seçtiğiniz düzeyi ve kendi ayarlarınızı hatırlar, örneğin yazı boyutu ve kontrast (kaydın adı “atonota-access”)", "ayarları sıfırlayana ya da tarayıcı belleğini temizleyene kadar. Tarayıcınız kayda izin vermezse seçim yalnızca açık sayfada durur. Site içindeki bir bağlantı seçimi sonraki sayfaya taşır", "yerel bellek, zorunlu"]
+          - ["Durdurulan hareket", "hareketli çizimleri durdurup durdurmadığınızı hatırlar (kaydın adı “atonota-still”)", "erişilebilirlik ayarlarını değiştirene ya da tarayıcı belleğini temizleyene kadar", "yerel bellek, zorunlu"]
+        note: Bütün kayıtlar cihazınızda kalır. Analize ya da pazarlamaya onay verirseniz site bu kararı Google Tag Manager'a bildirir. Öbür kayıtları göndermez. Cihazınızın isteklerini yalnızca tarayıcınız okur. Az hareket isteği buna örnektir. Biz bu istekleri saklamayız.
       tracking:
         title: Ziyaret ölçümü yalnızca onayla
         md: |
@@ -481,7 +487,7 @@ translations:
 
           Bu hizmetler IP adresinizi ve takma adlı kimlikleri işler. Takma adlı kimlik, adınız yerine kullanılan bir koddur. Hizmetler açılan sayfaları, cihaz ve tarayıcı bilgilerini de işler. Sayfadaki etkileşimlerinizi de işler. Hukuki dayanak TDDDG 25. madde 1. fıkra ve GDPR 6. madde 1. fıkra a bendi uyarınca onayınızdır. Türkiye'de dayanak KVKK 5. madde 1. fıkra uyarınca açık rızanızdır. Birleşik Krallık'ta dayanak UK GDPR 6. madde 1. fıkra a bendi uyarınca onayınızdır. Onayınızı istediğiniz zaman geri alabilirsiniz. Bunun için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
 
-          Yerel bellekteki üç ayar, açıkça istediğiniz bir işlevi sunmak için zorunludur. Bu ayarlar Alman TDDDG 25. madde 2. fıkra 2. bent ile GDPR 6. madde 1. fıkra f bendine dayanır.
+          Yerel bellekteki ayarlar, açıkça istediğiniz bir işlevi sunmak için zorunludur. Bu ayarlar Alman TDDDG 25. madde 2. fıkra 2. bent ile GDPR 6. madde 1. fıkra f bendine dayanır.
 
           Hizmetlerin hangi çerezleri koyduğunu ve bu çerezlerin ne kadar kaldığını [çerez politikamız](/~page/cookies) açıklar.
       forms:

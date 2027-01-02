@@ -16,7 +16,7 @@ interface Props {
   titleLang?: string;
 }
 const { ctx, title, lead, eyebrow, trail, image, where = 'page head', titleLang } = Astro.props;
-const sculpture = !/\/(privacy|terms|cookies|impressum|site_map|accessibility|thank_you)$/.test(where);
+const sculpture = !/\/(privacy|terms|cookies|impressum|site_map|glossary|accessibility|thank_you)$/.test(where);
 ---
 <section class={`page-head${image ? ' page-head-photo' : ''}`} aria-labelledby="page-title">
   <div class="wrap head-layout">

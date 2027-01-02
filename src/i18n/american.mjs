@@ -5,7 +5,7 @@
 
 /** British word -> American word, in lower case. Inflected forms are listed one by one on purpose. */
 export const WORDS = {
-  acknowledgement: 'acknowledgment', afterwards: 'afterward', ageing: 'aging', aluminium: 'aluminum', amongst: 'among',
+  acknowledgement: 'acknowledgment', advert: 'ad', adverts: 'ads', afterwards: 'afterward', ageing: 'aging', aluminium: 'aluminum', amongst: 'among',
   analyse: 'analyze', analysed: 'analyzed', analysing: 'analyzing',
   artefact: 'artifact', artefacts: 'artifacts', authorisation: 'authorization', authorisations: 'authorizations', authorise: 'authorize', authorised: 'authorized',
   authorises: 'authorizes', authorising: 'authorizing', behaviour: 'behavior', behavioural: 'behavioral',
@@ -35,7 +35,7 @@ export const WORDS = {
 const PHRASES = {
   // "Flat" is also an adjective (a flat route), so the home is named by the words around it.
   'a flat with': 'an apartment with', 'each flat': 'each apartment', 'one flat': 'one apartment', 'third flat': 'third apartment',
-  'a lift': 'an elevator', 'by post': 'by mail', 'car park': 'parking lot', 'car parks': 'parking lots',
+  'a lift': 'an elevator', 'straight away': 'right away', 'by post': 'by mail', 'car park': 'parking lot', 'car parks': 'parking lots',
   'cyber security': 'cybersecurity', 'equipment hire': 'equipment rental', 'per cent': 'percent', 'postal vote': 'mail-in vote',
 };
 

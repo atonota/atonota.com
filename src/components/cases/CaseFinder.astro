@@ -1,0 +1,155 @@
+---
+// Four choices lead to a product chain, a starting order and the closest examples. The result is put together
+// from the goals and examples further down the page, which hold every text without a script.
+import { pick, translator } from '../../i18n/pick.mjs';
+import { examples, goals, roles, sectors, sizes } from '../../data/cases.mjs';
+import Segmented from './Segmented.astro';
+interface Props { ctx: any; copy: Record<string, string> }
+const { ctx, copy } = Astro.props;
+const t = translator(ctx.locale);
+const text = (value: any): string => pick(value, ctx.locale);
+const START: Record<string, string> = { goal: 'revenue', role: 'ceo', sector: 'retail', size: 'teams' };
+const groups = [
+  { id: 'goal', columns: 2, legend: t('Hedefiniz', 'Your goal', 'Ihr Ziel'), options: goals.map((g) => ({ id: g.id, label: text(g.title) })) },
+  { id: 'role', columns: 2, legend: t('Rolünüz', 'Your role', 'Ihre Rolle'), options: roles.map((r) => ({ id: r.id, label: text(r.label), data: { 'data-start': text(r.start) } })) },
+  { id: 'sector', columns: 2, legend: t('Sektörünüz', 'Your industry', 'Ihre Branche'), options: sectors.map((s) => ({ id: s.id, label: text(s.label), data: { 'data-product': ctx.record('products', `product-${s.product}`), 'data-name': ctx.tr(ctx.records.products.find((p: any) => p.id === `product-${s.product}`)).title } })) },
+  { id: 'size', columns: 1, legend: t('Şirketinizin büyüklüğü', 'Size of your company', 'Größe Ihres Unternehmens'), options: sizes.map((s) => ({ id: s.id, label: text(s.label), data: { 'data-why': text(s.why), 'data-next': text(s.next) } })) },
+];
+const facts = {
+  goals: goals.map(({ id, chain }) => ({ id, chain })),
+  examples: examples.map(({ id, sector, goals, roles, sizes }) => ({ id, sector, goals, roles, sizes })),
+  reasons: {
+    goal: t('Hedefiniz aynı.', 'Same goal as yours.', 'Gleiches Ziel.'),
+    sector: t('Sektörünüz aynı.', 'Same industry as yours.', 'Gleiche Branche.'),
+    role: t('Örnek, rolünüzü ilgilendirir.', 'It concerns your role.', 'Es betrifft Ihre Rolle.'),
+    size: t('Şirketinizin büyüklüğüne uyuyor.', 'Fits the size of your company.', 'Passt zur Größe Ihres Unternehmens.'),
+  },
+  larger: t('Bu örnek birkaç ekip gerektirir.', 'This example needs several teams.', 'Dieses Beispiel erfordert mehrere Teams.'),
+  closest: t('En yakın örnek', 'Closest example', 'Passendstes Beispiel'),
+  changed: t('Sonuç güncellendi.', 'Result updated.', 'Ergebnis aktualisiert.'),
+};
+---
+<section class="section band finder" id="finder" aria-labelledby="finder-title" data-case-finder={JSON.stringify(facts)}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="finder-title">{copy.title}</h2>
+      <p class="section-lead">{copy.text}</p>
+    </div>
+    <div class="layout">
+      <form class="choices-list" autocomplete="off">
+        {groups.map((group, i) => (
+          <details open={i === 0} data-group={group.id}>
+            <summary><span>{group.legend}</span><strong data-current>{group.options.find((o) => o.id === START[group.id])?.label}</strong></summary>
+            <Segmented legend={group.legend} legendHidden name={`case-${group.id}`} options={group.options} value={START[group.id]} columns={group.columns} />
+          </details>
+        ))}
+      </form>
+      <div class="result" role="region" aria-labelledby="finder-result">
+        <p class="sr-only" role="status" data-status></p>
+        <h3 id="finder-result" data-goal-title></h3>
+        <p><span class="label">{t('Hedeflenen çalışma biçimi', 'The way of working we aim for', 'So soll es laufen')}</span> <span data-goal-target></span></p>
+        <p>{t('Bu ürünler plan aşamasındadır ve henüz kullanıma açık değildir.', 'These products are plans and are not yet available.', 'Diese Produkte sind geplant und noch nicht verfügbar.')} <a href={ctx.page('product_status')}>{t('Ürün durumu', 'Product status', 'Stand der Produkte')}</a></p>
+        <h4>{t('Başlangıç için planlanan ürünler', 'Planned products to start with', 'Geplante Produkte für den Einstieg')}</h4>
+        <ol class="chain" role="list" data-result-chain></ol>
+        <div data-later><h4>{t('Sonra eklenecek ürünler', 'Products to add later', 'Später folgende Produkte')}</h4><ol class="chain" role="list" data-result-later></ol></div>
+        <p class="why" data-size-why></p>
+        <p><span class="label">{t('Sektörünüz için planlanan ürün', 'Product planned for your industry', 'Geplantes Produkt für Ihre Branche')}</span> <a data-sector-product></a></p>
+        <h4>{t('Başlangıç sırası', 'Where to start', 'Reihenfolge für den Einstieg')}</h4>
+        <ol class="order" data-order><li></li><li></li><li></li></ol>
+        <h4>{t('Size en yakın örnekler', 'Closest examples', 'Passende Beispiele')}</h4>
+        <ul class="matches" role="list" data-matches></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Without a script the choices cannot answer, so their texts are listed instead. -->
+<section class="section band plain" aria-labelledby="plain-title">
+  <div class="wrap">
+    <h2 id="plain-title">{t('Role ve büyüklüğe göre ilk adım', 'First step by role and size', 'Erster Schritt nach Rolle und Größe')}</h2>
+    <dl>
+      {roles.map((r) => <div><dt>{text(r.label)}</dt><dd>{text(r.start)}</dd></div>)}
+      {sizes.map((s) => <div><dt>{text(s.label)}</dt><dd>{text(s.why)} {text(s.next)}</dd></div>)}
+    </dl>
+  </div>
+</section>
+<script>
+  import { recommend } from '../../lib/case-match.mjs';
+  const root = document.querySelector<HTMLElement>('[data-case-finder]');
+  if (root) {
+    const facts = JSON.parse(root.dataset.caseFinder!);
+    const one = (selector: string, from: ParentNode = root) => from.querySelector<HTMLElement>(selector)!;
+    const checked = (group: string) => root.querySelector<HTMLInputElement>(`input[name="case-${group}"]:checked`)!;
+    const wide = matchMedia('(min-width: 60rem)');
+    const groups = [...root.querySelectorAll<HTMLDetailsElement>('[data-group]')];
+    // A wide screen has room for every choice; a phone shows one at a time with the others summed up in a line.
+    const fit = () => groups.forEach((group, i) => { group.open = wide.matches || i === 0 || group.contains(document.activeElement); });
+    const show = () => {
+      const pick = Object.fromEntries(groups.map((group) => [group.dataset.group!, checked(group.dataset.group!).value])) as any;
+      const goal = document.getElementById(`goal-${pick.goal}`)!;
+      const { matches, chain, later } = recommend(pick, facts.examples, facts.goals.find((item: any) => item.id === pick.goal));
+      const size = checked('size').dataset;
+      groups.forEach((group) => { one('[data-current]', group).textContent = checked(group.dataset.group!).parentElement!.textContent!.trim(); });
+      one('[data-goal-title]').textContent = one('h3', goal).textContent;
+      one('[data-goal-target]').textContent = one('[data-target]', goal).textContent;
+      const links = [...one('[data-chain]', goal).children].map((link) => link.cloneNode(true));
+      one('[data-result-chain]').replaceChildren(...links.slice(0, chain.length));
+      one('[data-result-later]').replaceChildren(...links.slice(chain.length));
+      one('[data-later]').hidden = !later.length;
+      const sector = checked('sector').dataset;
+      const product = one('[data-sector-product]') as HTMLAnchorElement;
+      product.href = sector.product!;
+      product.textContent = sector.name!;
+      one('[data-size-why]').textContent = size.why!;
+      const order = [checked('role').dataset.start!, one('[data-first]', goal).textContent!, size.next!];
+      [...one('[data-order]').children].forEach((item, i) => { item.textContent = order[i]; });
+      one('[data-matches]').replaceChildren(...matches.map(({ id, reasons }: { id: string; reasons: string[] }) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'more';
+        link.href = `#case-${id}`;
+        link.textContent = one('h3', document.getElementById(`case-${id}`)!).textContent;
+        const why = document.createElement('p');
+        why.textContent = [...reasons.map((reason) => facts.reasons[reason]), ...(pick.size === 'team' && !reasons.includes('size') ? [facts.larger] : [])].join(' ');
+        item.append(link, why);
+        return item;
+      }));
+    };
+    one('form').addEventListener('change', () => {
+      show();
+      const status = one('[data-status]');
+      status.textContent = '';
+      requestAnimationFrame(() => { status.textContent = `${facts.changed} ${one('[data-goal-title]').textContent}. ${facts.closest}: ${one('[data-matches] a').textContent}.`; });
+    });
+    wide.addEventListener('change', fit);
+    fit();
+    show();
+  }
+</script>
+<style>
+  :global(html:not(.js)) .finder { display: none; }
+  .layout { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .choices-list { display: grid; gap: var(--sp-4); }
+  summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); min-block-size: var(--hit); padding-block: var(--sp-2); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+" / ""; margin-inline-start: auto; font-size: var(--fs-h3); line-height: 1; }
+  details[open] > summary::after { content: "−" / ""; }
+  summary strong { color: var(--c-primary-ink); font-weight: var(--fw-medium); }
+  .result { display: grid; gap: var(--sp-3); background: var(--c-surface); padding: var(--sp-5); border-radius: var(--r-md); overflow-wrap: break-word; }
+  .result h3 { font-size: var(--fs-lead); }
+  .result h4 { margin-block-start: var(--sp-3); }
+  .label { display: block; color: var(--c-ink-2); font-size: var(--fs-small); }
+  .result a { color: var(--c-primary-ink); }
+  .why, .matches :global(p) { color: var(--c-ink-2); }
+  .order { display: grid; gap: var(--sp-2); padding-inline-start: 1.5em; }
+  .matches { display: grid; gap: var(--sp-4); list-style: none; }
+  .result [data-later] { display: grid; gap: var(--sp-3); }
+  .plain dl { display: grid; gap: var(--sp-5) var(--sp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin: 0; }
+  .plain dt { font-weight: var(--fw-medium); }
+  .plain dd { margin: 0; }
+  :global(html.js) .plain { display: none; }
+  /* A long German word in large text breaks at a syllable. */
+  .matches :global(.more) { display: inline-grid; grid-template-columns: minmax(0, max-content); align-items: center; max-inline-size: 100%; hyphens: auto; }
+  @media (min-width: 60rem) {
+    .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-7); }
+  }
+</style>

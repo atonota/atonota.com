@@ -89,7 +89,7 @@ translations:
         text: Teknik doğruluk, kullanıcı kanıtı ve anlaşılır anlatım aynı çalışma düzeninin birbirini tamamlayan parçalarıdır.
       sys_eng:
         title: Yazılım ve altyapı bütünlüğü
-        text: Uygulama kodu ile dağıtım altyapısı birlikte tasarlanır. Şirket başına veri ayrımı ve otomatik doğrulama ilk günden sürece dahildir.
+        text: Uygulama kodu ile dağıtım altyapısı birlikte tasarlanır. Veri ayrımını ve otomatik denetimleri işin başında tasarlarız.
       tech_ux:
         title: Teknik ve kullanıcı araştırması
         text: Bir teknolojinin sistem düzeyindeki maliyeti ile gerçek kullanıcının ekranda yaşadığı güçlük aynı araştırma masasında değerlendirilir.
@@ -169,7 +169,7 @@ translations:
         text: Systems rigour, empirical user evidence and clear communication reinforce one another in our daily work.
       sys_eng:
         title: Software and infrastructure unity
-        text: Application code and deployment isolation evolve together so per-company database boundaries and automated checks hold from day one.
+        text: Application code and servers are designed together. We plan data separation and automated checks at the start of the work.
       tech_ux:
         title: Technical and user research together
         text: System-level unit economics and the practical friction a person faces on screen are examined side by side.
@@ -219,7 +219,7 @@ translations:
         text: Seit Dezember 2025 befasst er sich bei {{holding}} mit Unternehmertum, Technologie und Gruppenstrategie.
       bora_aydeger:
         role: Softwareentwickler
-        text: Arbeitet an mandantengetrennten Anwendungsarchitekturen, Dienstschichten und offenen Softwarekomponenten.
+        text: Arbeitet an Anwendungen für mehrere Unternehmen, Dienstschichten und offenen Softwarekomponenten.
       ali_bal:
         role: Softwareentwickler
         text: Entwickelt Weboberflächen, konsistente Komponenten, barrierefreie Interaktionsabläufe und Anwendungsfunktionen.
@@ -249,7 +249,7 @@ translations:
         text: Technische Sorgfalt, empirische Nutzungsbefunde und klare Darstellung greifen im Arbeitsalltag ineinander.
       sys_eng:
         title: Einheit von Software und Infrastruktur
-        text: Anwendungscode und Betriebsumgebung entstehen gemeinsam, damit Mandantentrennung und automatisierte Prüfungen durchgängig greifen.
+        text: Anwendungscode und Betriebsumgebung entstehen gemeinsam. Datentrennung und automatische Prüfungen planen wir von Anfang an mit.
       tech_ux:
         title: Technologie- und UX-Forschung im Verbund
         text: Systemische Wirtschaftlichkeit und konkrete Hürden in der Bedienung werden gemeinsam untersucht und gegeneinander abgewogen.

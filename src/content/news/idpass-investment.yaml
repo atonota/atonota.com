@@ -6,11 +6,12 @@ kind: press
 date: 2026-11-04
 image: news-idpass-investment
 company_ids: [idp-pass]
+old_slugs: { de-DE: atonota-beteiligt-sich-an-idp-pass, en-GB: atonota-invests-in-idp-pass, en-US: atonota-invests-in-idp-pass, tr-TR: atonota-idp-passe-yatirim-yapiyor }
 translations:
   de-DE:
     status: published
     title: "{{holding}} beteiligt sich an {{idpass}} und schützt die Eingangstür ihres Portfolios"
-    slug: atonota-beteiligt-sich-an-idp-pass
+    slug: atonota-beteiligt-sich-an-idpass
     summary: "{{holding}} übernimmt 51 Prozent an {{idpass}}, dem Anmeldeprodukt mit eigener Identitäts- und Zugriffsverwaltung, und sagt 7 Mio. Euro für Produkt, Prüfungen, Team und Märkte zu."
     location: Frankfurt am Main
     body: |
@@ -34,7 +35,7 @@ translations:
   en-GB:
     status: published
     title: "{{holding}} invests in {{idpass}} to guard the front door of its portfolio"
-    slug: atonota-invests-in-idp-pass
+    slug: atonota-invests-in-idpass
     summary: "{{holding}} acquires a 51 per cent stake in {{idpass}}, the sign-in product with its own identity and access management, committing €7 million to product, audits, team and markets."
     location: Frankfurt am Main
     body: |
@@ -58,7 +59,7 @@ translations:
   tr-TR:
     status: published
     title: "{{holding}}, {{idpass}} şirketine yatırım yaparak portföyünün kapısını güvenceye alıyor"
-    slug: atonota-idp-passe-yatirim-yapiyor
+    slug: atonota-idpass-yatirimi
     summary: "{{holding}}, kendi kimlik ve erişim yönetimi olan giriş ürününü geliştiren {{idpass}} şirketinin yüzde 51'ini alıyor. Holding, ürün, denetim, ekip ve pazarlar için 7 milyon avro taahhüt ediyor."
     location: Frankfurt am Main
     body: |

@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 import {open,tabKeys} from './helpers';
+import {cases} from '../src/data/product-cases/index.mjs';
 
 test('peaks, live branch selection and reduced motion',async({page})=>{
   await page.setViewportSize({width:390,height:844});
@@ -39,12 +40,15 @@ test('graphic title persists across aspect ratios until reset',async({page})=>{
   const original=await input.inputValue();
   const title='Kurumsal teknoloji ve yatırımlar';
   await input.fill(title);
+  await expect(page.locator('product-lab').getByRole('status')).toHaveText('Aşağıdaki örnek şimdi sizin metninizi gösteriyor.');
   for(const n of [1,0]){
     const choice=page.locator('product-lab [data-choice="'+n+'"]');
     await choice.focus();
     await page.keyboard.press('Enter');
     await expect(input).toHaveValue(title);
     await expect(page.locator('product-lab [data-frame]:visible')).toContainText(title);
+    // The typed title stays, and the result tells what the chosen shape changes.
+    await expect(page.locator('product-lab').getByRole('status')).toHaveText(cases['graphic-design']['tr-TR'].results[n]);
   }
   await page.locator('[data-reset-example]').click();
   await expect(input).toHaveValue(original);
@@ -71,7 +75,7 @@ for(const slug of ['web-content','email-marketing']){
 }
 test('scene icons remain within their nodes',async({page})=>{
   await page.setViewportSize({width:393,height:852});
-  await open(page,'tr/ekosistem');
+  await open(page,'tr/is-ortaklari');
   const icons=page.locator('.scene .symbol');
   await expect(icons.first()).toBeVisible();
   expect(await icons.evaluateAll(list=>list.every(icon=>icon.getBoundingClientRect().width<32))).toBe(true);
@@ -100,7 +104,7 @@ test('the keyboard focus bar stays visible throughout a Space press',async({page
   await expect(next).toBeFocused();
   const bar=()=>next.evaluate(el=>getComputedStyle(el).boxShadow);
   const marker=await bar();
-  await expect(next).toHaveCSS('transition-property', /^(none|background-color, color, border-color)$/);
+  await expect(next).toHaveCSS('transition-property', /^(none|color)$/);
   expect(marker).toContain('0px -3px 0px 0px inset');
   const bounds=await next.boundingBox();
   await page.keyboard.down('Space');

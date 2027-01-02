@@ -11,7 +11,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "Mit {{corecore}} sollen Unternehmen in einer gemeinsamen Anwendung ihre Daten und Zugriffsrechte getrennt verwalten können."
+    summary: "{{corecore}} entsteht, damit mehrere Unternehmen dieselbe Anwendung nutzen können. Jedes Unternehmen soll seine Daten und Rechte selbst verwalten."
     tagline: "Daten und Rechte je Unternehmen"
     sector: "Anwendungsplattform"
     body: |
@@ -19,13 +19,9 @@ translations:
 
       ## Eine Anwendung für mehrere Unternehmen
 
-      Zwei Unternehmen können dieselbe Anwendung nutzen und unterschiedliche Zugriffsregeln benötigen. Die Architektur von {{corecore}} sieht eine eigene Website und Datenbank je Unternehmen vor. So soll jedes seine Mitgliedschaften und Rechte eigenständig verwalten können.
+      Zwei Unternehmen können dieselbe Anwendung nutzen und unterschiedliche Zugriffsregeln benötigen. Jedes Unternehmen soll seine Mitglieder und Rechte selbst verwalten.
 
-      ## Beispielentscheidung
-
-      Im Beispiel stammt der Urlaubsantrag aus HRMS TR, einer Anwendung für Personalabteilungen in der Türkei.
-
-      Eine Beraterin arbeitet für zwei Unternehmen. Beim ersten darf sie Urlaubsanträge genehmigen. Beim zweiten darf sie nur ihren eigenen Antrag sehen. Im Beispiel bestätigt [{{idpass}}](/~portfolio/idp-pass) ihre Identität. {{corecore}} prüft ihre Rechte für das gewählte Unternehmen.
+      [{{idpass}}](/~portfolio/idp-pass) bestätigt, wer die Person ist. {{corecore}} prüft ihre Rechte.
 
       [Produktpläne ansehen](/~page/product_vision)
 
@@ -41,7 +37,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "With {{corecore}}, companies using the same application would manage their records and access rights independently."
+    summary: "{{corecore}} is being developed so that several companies can use the same application. Each company will manage its own data and permissions."
     tagline: "Data and access management for each company"
     sector: "Application platform"
     body: |
@@ -49,13 +45,9 @@ translations:
 
       ## One application, separate companies
 
-      Two companies using the same application may need different access rules. The {{corecore}} architecture calls for a separate site and database for each company so that each can manage its own memberships and permissions.
+      Two companies using the same application may need different access rules. Each company will manage its own members and permissions.
 
-      ## Example decision
-
-      In this example, a leave request comes from HRMS TR, an application for human resources teams in Türkiye.
-
-      A manager advises two companies. At the first she can approve leave requests. At the second she can only view her own request. In this example, [{{idpass}}](/~portfolio/idp-pass) verifies her identity. {{corecore}} checks her permissions for the selected company.
+      [{{idpass}}](/~portfolio/idp-pass) verifies who the person is. {{corecore}} checks what they may do.
 
       [Explore the product plans](/~page/product_vision)
 
@@ -71,7 +63,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "{{corecore}} ile aynı uygulamayı kullanan şirketlerin verilerini ve erişim yetkilerini bağımsız yönetmesi hedefleniyor."
+    summary: "{{corecore}}, birden çok şirketin aynı uygulamayı kullanması için geliştiriliyor. Her şirket kendi verisini ve yetkilerini ayrı yönetecek."
     tagline: "Şirketlere özgü veri ve yetki yönetimi"
     sector: "Uygulama altyapısı"
     body: |
@@ -79,17 +71,13 @@ translations:
 
       ## Uygulama ile şirket arasındaki fark
 
-      Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. {{corecore}} mimarisi her şirket için ayrı bir site ve veritabanı öngörüyor. Bu yapıda her şirket kendi üyeliklerini ve işlem yetkilerini yönetebilir.
+      Aynı yazılımı kullanan iki şirket farklı erişim kuralları belirleyebilir. Her şirket kendi üyelerini ve yetkilerini yönetebilecek.
 
-      ## Örnek karar
-
-      Örnekteki izin talebi, Türkiye’deki insan kaynakları ekiplerine yönelik HRMS TR uygulamasından geliyor.
-
-      Bir yönetici iki şirkete danışmanlık veriyor. İlk şirkette izin taleplerini onaylayabiliyor. İkinci şirkette yalnızca kendi talebini görebiliyor. Bu örnekte [{{idpass}}](/~portfolio/idp-pass) kişinin kimliğini doğruluyor. {{corecore}} seçilen şirketteki yetkiyi kontrol ediyor.
+      Kişinin kim olduğunu [{{idpass}}](/~portfolio/idp-pass) doğrular. {{corecore}} kişinin yetkisini kontrol eder.
 
       [Ürün planlarını inceleyin](/~page/product_vision)
 
-      [Ürünlerin durumunu inceleyin](/~page/product_status)
+      [Ürün durumunu inceleyin](/~page/product_status)
     texts:
       link-dev:
         title: corecore.dev

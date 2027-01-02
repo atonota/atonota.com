@@ -1,74 +1,116 @@
 id: cases
 type: page
 owner: company
-sections:
-  - id: production
-    type: statement
-  - id: commerce
-    type: statement
-    band: true
-  - id: service
-    type: statement
-  - id: plan
-    type: statement
+# The goals, worked examples, choices and stages are in src/data/cases.mjs.
 translations:
   tr-TR:
     status: published
-    title: "Sektörlerden örnek iş akışları"
-    summary: "Satışta verilen bir karar üretimi, teslimatı ve hizmeti nasıl etkiler? Üç kurgusal örnek, planlanan uygulamalar arasındaki bilgi akışını gösteriyor."
+    title: "Şirketinizin hedefinden başlayan kullanım örnekleri"
+    summary: "Şirketinizin önceliğini seçin. Hangi ekiplerin ve ürünlerin birlikte çalışabileceğini kurgusal örneklerle görün."
     texts:
-      production:
-        title: "Mobilya üretimi"
-        lead: "Bir otel, odaları için iki farklı ölçüde dolap ister."
-        md: "Satış ekibi oda listesinden teklif hazırlar. Otel onay verince atölye her ölçü için kesim listesini çıkarır. Atölyeye yalnızca ölçüler ve adetler gider. Sevkiyat ekibi teslimatı oda listesiyle karşılaştırır. Muhasebe teslim edilen dolapları faturaya işler.\n\n[Üretim örneği](/~page/industry_manufacturing)\n\n[Kurumsal kaynak planlaması](/~products/product-erp)"
-      commerce:
-        title: "Perakende"
-        lead: "Bir müşteri çevrim içi mağazadan altı sandalye sipariş eder. Depoda dört tane vardır."
-        md: "Depo dört sandalyeyi ayırır. Satış ekibi müşteriye iki ayrı teslimat önerir. Müşteri kabul ederse depo ilk partiyi gönderir. Kalan iki sandalye gelince ekip ikinci teslimatı tamamlar. Müşteri her iki gönderiyi aynı siparişte izler.\n\n[Perakende örneği](/~page/industry_retail)\n\n[E-ticaret](/~products/product-ecommerce)"
-      service:
-        title: "Teknik servis"
-        lead: "Bir kafe, soğutucusundaki arızayı müşteri portalından bildirir."
-        md: "Destek ekibi cihaz kaydını kontrol edip servis randevusu oluşturur. Teknisyen arızalı parçayı değiştirir ve kullandığı parçayı kaydeder. Depo stok miktarını günceller. Kafe onarımı onaylayınca destek ekibi talebi kapatır.\n\n[Lojistik örneği](/~page/industry_logistics)\n\n[Saha hizmeti](/~products/product-field-service)"
-      plan:
-        title: "Hangi uygulamalar geliştiriliyor?"
-        md: "[Ürün durumunu inceleyin](/~page/product_status) veya [sektörlere göre ürün fikirlerine](/~page/sectors) gidin."
+      view:
+        title: "Şirketler en büyük kaybı iş el değiştirirken yaşar"
+        lead: "Her ekip kendi programında iyi çalışabilir. Ama iş bir ekipten öbürüne geçerken bilgi durur, yeniden yazılır ya da kaybolur. Bu, bizim görüşümüzdür."
+      time:
+        title: "Zaman kaybı"
+        text: "Satış siparişi yazar. Depo aynı siparişi kendi tablosuna yeniden yazar. Müşteri bu sırada bekler."
+      money:
+        title: "Para kaybı"
+        text: "İş bitmiştir, ama belgesi muhasebeye ulaşmamıştır. Fatura geç kesilir, para geç gelir."
+      knowledge:
+        title: "Bilgi kaybı"
+        text: "Müşteriye verilen söz bir çalışanın notunda durur. O kişi ayrılınca söz de unutulur."
+      future:
+        title: "Hedeflediğimiz gelecek"
+        lead: "Bilgiyi bir kez, işi yapan kişi yazar. Yetkisi olan herkes aynı kaydı görür."
+        text: "{{corecore}} için 73 ürün planı var. Amaç, bu ürünlerin tek bir şirketin parçaları gibi birlikte çalışması. Yazılım işi taşır. Önemli kararı insan verir."
+      note:
+        text: "Bu sayfadaki şirketler ve olaylar kurgudur. 73 ürün plan aşamasındadır ve henüz kullanıma açık değildir."
+      finder:
+        title: "Size uygun başlangıcı bulun"
+        text: "Dört seçim yapın. Sonuç her seçimde değişir ve nedenini açıklar."
+      goals:
+        title: "Sekiz iş hedefi"
+        text: "Her hedef bugünkü engeli ve hedeflenen çalışma biçimini gösterir. Ardından işi taşıyacak ürünler gelir."
+      examples:
+        title: "Baştan sona kullanım örnekleri"
+        text: "Her örnek bir olayla başlar. Kimin ne yaptığını ve sonraki kişiye hangi bilginin gittiğini izleyin. Dört örnekte kararı siz verirsiniz."
+      stages:
+        title: "Tek ekipten şirketler arası çalışmaya"
+        text: "Bütün ürünlere aynı anda geçmek gerekmez. Bir aşama işe yarayınca sonraki aşama başlar."
+      links:
+        text: "Kimlik, platform ve uygulamaların teknik olarak nasıl bağlandığını ekosistem sayfası anlatır."
   en-GB:
     status: published
-    title: "Workflows by industry"
-    summary: "How does a sales decision affect production, delivery and service? Three fictional examples trace the flow of information between planned applications."
+    title: "Use cases that start with your company’s goal"
+    summary: "Choose your company’s priority. Fictional examples show which teams and planned products could work together to reach it."
     texts:
-      production:
-        title: "Furniture manufacturing"
-        lead: "A hotel needs wardrobes in two sizes for its rooms."
-        md: "Sales prepares a quote from the room list. After approval, the workshop draws up cutting lists using only measurements and quantities. Dispatch checks deliveries against the room list. Accounting invoices the hotel for the wardrobes delivered.\n\n[Manufacturing example](/~page/industry_manufacturing)\n\n[Enterprise resource planning](/~products/product-erp)"
-      commerce:
-        title: "Retail"
-        lead: "A customer orders six chairs online. The warehouse has four."
-        md: "The warehouse reserves four chairs. Sales offers two deliveries. If the customer agrees, the warehouse dispatches the first four and sends the balance when stock arrives. The customer tracks both shipments under one order.\n\n[Retail example](/~page/industry_retail)\n\n[E-commerce](/~products/product-ecommerce)"
-      service:
-        title: "Field service"
-        lead: "A café reports a faulty fridge through its customer portal."
-        md: "Support checks the equipment record and books a visit. A technician replaces the faulty part and records the replacement. The warehouse updates stock. Once the café confirms the repair, support closes the request.\n\n[Logistics example](/~page/industry_logistics)\n\n[Field service](/~products/product-field-service)"
-      plan:
-        title: "Which applications are in development?"
-        md: "Check [product status](/~page/product_status) or explore [product concepts by sector](/~page/sectors)."
+      view:
+        title: "Companies lose most when work changes hands"
+        lead: "Each team may work well in its own program. But when work passes to the next team, information stops, gets typed again or goes missing. That is our view."
+      time:
+        title: "Lost time"
+        text: "Sales enters an order. The warehouse types the same order into its own spreadsheet. Meanwhile, the customer waits."
+      money:
+        title: "Lost money"
+        text: "The job is finished, but its paperwork has not reached accounting. The invoice goes out late and so the money comes in late."
+      knowledge:
+        title: "Lost knowledge"
+        text: "A promise to a customer sits in one employee’s notes. When that person leaves, the promise is forgotten."
+      future:
+        title: "The future we are working towards"
+        lead: "The person doing the work records information once. Everyone with permission sees the same record."
+        text: "There are 73 product plans for {{corecore}}. The aim is for the products to work together like parts of one company. Software carries the work, and people make the decisions that matter."
+      note:
+        text: "The companies and events on this page are fictional. All 73 products are plans and are not yet available."
+      finder:
+        title: "Find your starting point"
+        text: "Make four choices. The result changes with each one and explains why."
+      goals:
+        title: "Eight business goals"
+        text: "Each goal shows today’s obstacle and the way of working we aim for. The products that would carry the work follow."
+      examples:
+        title: "Use cases from start to finish"
+        text: "Each example begins with an event. Follow who does what and which information reaches the next person. In four of them, you make the decision."
+      stages:
+        title: "From one team to working across companies"
+        text: "There is no need to adopt every product at once. Each stage begins once the previous one has proved useful."
+      links:
+        text: "The ecosystem page explains how identity, platform and applications connect technically."
   de-DE:
     status: published
-    title: "Abläufe aus drei Branchen"
-    summary: "Wie beeinflusst eine Vertriebsentscheidung Fertigung, Lieferung und Service? Drei fiktive Beispiele zeigen den Informationsfluss zwischen geplanten Anwendungen."
+    title: "Anwendungsbeispiele, die bei Ihrem Ziel beginnen"
+    summary: "Wählen Sie das wichtigste Ziel Ihres Unternehmens. Fiktive Beispiele zeigen, welche Teams und geplanten Produkte zusammenarbeiten könnten."
     texts:
-      production:
-        title: "Möbelbau"
-        lead: "Ein Hotel benötigt Schränke in zwei Größen."
-        md: "Der Vertrieb erstellt anhand der Zimmerliste ein Angebot. Nach der Freigabe erhält die Werkstatt nur Maße und Stückzahlen für den Zuschnitt. Der Versand prüft die Lieferung anhand der Zimmerliste. Die Buchhaltung stellt die gelieferten Schränke in Rechnung.\n\n[Fertigungsbeispiel](/~page/industry_manufacturing)\n\n[Ressourcenplanung](/~products/product-erp)"
-      commerce:
-        title: "Einzelhandel"
-        lead: "Ein Kunde bestellt online sechs Stühle. Vier sind auf Lager."
-        md: "Das Lager reserviert vier Stühle. Der Vertrieb bietet zwei Lieferungen an. Stimmt der Kunde zu, verschickt das Lager zuerst vier Stühle. Die übrigen zwei folgen nach Wareneingang. Der Kunde verfolgt beide Sendungen unter derselben Bestellung.\n\n[Einzelhandelsbeispiel](/~page/industry_retail)\n\n[Onlinehandel](/~products/product-ecommerce)"
-      service:
-        title: "Technischer Kundendienst"
-        lead: "Ein Café meldet einen defekten Kühlschrank im Kundenportal."
-        md: "Der Kundendienst prüft die Gerätedaten und vereinbart einen Termin. Ein Techniker tauscht das defekte Teil aus und erfasst das Ersatzteil. Das Lager aktualisiert den Bestand. Sobald das Café die Reparatur bestätigt, schließt der Kundendienst den Vorgang.\n\n[Logistikbeispiel](/~page/industry_logistics)\n\n[Außendienst](/~products/product-field-service)"
-      plan:
-        title: "Welche Anwendungen sind in Entwicklung?"
-        md: "Prüfen Sie den [Produktstatus](/~page/product_status) oder erkunden Sie die [Produktideen nach Branche](/~page/sectors)."
+      view:
+        title: "Unternehmen verlieren am meisten bei der Übergabe"
+        lead: "Jedes Team kann im eigenen Programm gut arbeiten. Geht die Arbeit an das nächste Team, bleiben Informationen liegen, werden neu getippt oder gehen verloren. Das ist unsere Sicht."
+      time:
+        title: "Verlorene Zeit"
+        text: "Der Vertrieb erfasst eine Bestellung. Das Lager tippt sie in die eigene Tabelle ab. Währenddessen wartet der Kunde."
+      money:
+        title: "Verlorenes Geld"
+        text: "Die Arbeit ist erledigt, doch der Beleg fehlt in der Buchhaltung. Die Rechnung geht spät hinaus, das Geld kommt spät."
+      knowledge:
+        title: "Verlorenes Wissen"
+        text: "Eine Zusage an einen Kunden steht in den Notizen einer Person. Verlässt sie das Unternehmen, gerät die Zusage in Vergessenheit."
+      future:
+        title: "Die Zukunft, auf die wir hinarbeiten"
+        lead: "Wer die Arbeit erledigt, erfasst die Information einmal. Alle Berechtigten sehen denselben Eintrag."
+        text: "Für {{corecore}} gibt es 73 Produktpläne. Die Produkte sollen zusammenarbeiten wie Teile eines Unternehmens. Software trägt die Arbeit, wichtige Entscheidungen treffen Menschen."
+      note:
+        text: "Die Unternehmen und Ereignisse auf dieser Seite sind fiktiv. Alle 73 Produkte sind geplant und noch nicht verfügbar."
+      finder:
+        title: "Finden Sie Ihren Einstieg"
+        text: "Treffen Sie viermal eine Auswahl. Das Ergebnis ändert sich jedes Mal und nennt den Grund."
+      goals:
+        title: "Acht Unternehmensziele"
+        text: "Zu jedem Ziel lesen Sie das heutige Hindernis und die angestrebte Arbeitsweise. Danach folgen die Produkte, die die Arbeit tragen sollen."
+      examples:
+        title: "Anwendungsbeispiele von Anfang bis Ende"
+        text: "Jedes Beispiel beginnt mit einem Ereignis. Verfolgen Sie, wer was erledigt und welche Information weitergeht. In vier Beispielen entscheiden Sie."
+      stages:
+        title: "Vom ersten Team zur Arbeit über Firmengrenzen"
+        text: "Sie müssen nicht alle Produkte auf einmal einführen. Jede Stufe beginnt, wenn sich die vorige bewährt hat."
+      links:
+        text: "Die Seite zum Ökosystem erklärt, wie Identität, Plattform und Anwendungen technisch verbunden sind."

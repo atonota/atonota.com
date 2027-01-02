@@ -1,0 +1,8 @@
+---
+// The logo or the symbol, drawn from the one drawing in the page (BrandCentre.astro puts it there once).
+// The letters take the text colour; --bar changes the colour of the bar where an example needs it.
+interface Props { part?: 'logo' | 'symbol'; label?: string; class?: string; width?: number; [data: `data-${string}`]: unknown }
+const { part = 'logo', label, width, class: extra, ...rest } = Astro.props;
+const [w, h] = part === 'logo' ? [138, 32] : [32, 32];
+---
+<svg {...rest} class={extra} viewBox={`0 0 ${w} ${h}`} width={width} height={width && (width * h) / w} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false"><use href={`#brand-${part}`} /></svg>

@@ -13,7 +13,7 @@ translations:
       intro:
         title: Welches Anliegen haben Sie?
         lead: Übermitteln Sie bei Sicherheitsmeldungen keine Passwörter oder personenbezogenen Daten.
-        md: "[Stellen Sie Ihr Start-up vor](/~page/founders) oder [fragen Sie Unterlagen an](/~page/capital). Für Veröffentlichungsrechte besuchen Sie das [Medienzentrum](/~page/media). Nutzen Sie die jeweiligen Wege für [Kooperationen](/~page/partners) und [Sicherheitsmeldungen](/~page/trust)."
+        md: "[Stellen Sie Ihr Start-up vor](/~page/founders) oder [fragen Sie Unterlagen an](/~page/capital). Presseinformationen finden Sie im [Presseraum](/~page/media). Zur Logonutzung lesen Sie die Seite [Marke](/~page/brand). Nutzen Sie die jeweiligen Wege für [Kooperationen](/~page/partners) und [Sicherheitsmeldungen](/~page/trust)."
       address:
         title: Postanschrift
         rows:
@@ -29,7 +29,7 @@ translations:
       intro:
         title: What do you need help with?
         lead: Leave passwords and personal data out of security reports.
-        md: "[Introduce your start-up](/~page/founders) or [request company documents](/~page/capital). For publication permissions, see the [media centre](/~page/media). Use the separate channels for [partnership proposals](/~page/partners) and [security reports](/~page/trust)."
+        md: "[Introduce your start-up](/~page/founders) or [request company documents](/~page/capital). Press information is in the [press room](/~page/media). For logo use, read the [brand page](/~page/brand). Use the separate channels for [partnership proposals](/~page/partners) and [security reports](/~page/trust)."
       address:
         title: Postal address
         rows:
@@ -45,7 +45,7 @@ translations:
       intro:
         title: Hangi konuda yazıyorsunuz?
         lead: Güvenlik açığı bildirirken parola veya kişisel veri göndermeyin.
-        md: "[Girişiminizi tanıtın](/~page/founders) veya [şirket belgesi isteyin](/~page/capital). Yayın izinleri için [basın ve marka](/~page/media) bölümüne bakın. [İş birliği önerilerini](/~page/partners) ve [güvenlik bildirimlerini](/~page/trust) ayrı kanallardan iletin."
+        md: "[Girişiminizi tanıtın](/~page/founders) veya [şirket belgesi isteyin](/~page/capital). Basın bilgileri [basın odasındadır](/~page/media). Logo kullanımı için [marka sayfasını](/~page/brand) okuyun. [İş birliği önerilerini](/~page/partners) ve [güvenlik bildirimlerini](/~page/trust) ayrı kanallardan iletin."
       address:
         title: Posta adresi
         rows:

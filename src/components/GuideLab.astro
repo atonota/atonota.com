@@ -3,6 +3,7 @@ import { translator } from '../i18n/pick.mjs';
 import { cases } from './GuideLabCases'
 import GuideLabIndex from './GuideLabIndex.astro'
 import LabScene from './LabScene.astro'
+import Segments from './Segments.astro'
 interface Props { lang:string; path:string; ctx:any }
 const {lang,path,ctx} = Astro.props
 const t = translator(ctx.locale)
@@ -13,7 +14,7 @@ const metrics = slug==='erken-asama-olcumleri'
 const checklist = slug==='bilgi-dosyasi'
 const faq = slug==='sorular'
 const title = example?.title ?? (pilot ? t('Depoda deneme planı','Warehouse trial plan','Testplan im Lager')
-  : metrics ? t('İkinci hafta kaç ekip döndü?','How many teams returned in week two?','Wie viele Teams kamen in Woche zwei zurück?')
+  : metrics ? t('İkinci hafta geri dönen ekipler','Teams that returned in week two','Teams, die in Woche zwei zurückkamen')
   : checklist ? t('İlk görüşme dosyanız','Your first meeting pack','Unterlagen fürs Erstgespräch')
   : t('Bir soru seçin','Choose a question','Frage auswählen'))
 const getPage = (id:string) => ctx.tr(ctx.records.pages.find((record:any)=>record.id===id))
@@ -48,6 +49,8 @@ if (example) {
 const review = t('Depo sorumlusu sonuçları inceler.','The warehouse lead reviews results.','Die Lagerleitung prüft die Ergebnisse.')
 const zero = t('İlk hafta paylaşım yok. Oran hesaplanamaz.','No shares in week one. Rate unavailable.','Keine Freigaben in Woche eins. Quote nicht berechenbar.')
 const invalid = t('0 ile 999999 arasında tam sayı girin.','Enter a whole number between 0 and 999999.','Ganze Zahl zwischen 0 und 999999 eingeben.')
+const shared = t('İlk haftadaki {all} ekipten {again} tanesi ikinci hafta yine rapor paylaştı.','{again} of the {all} teams from week one shared a report again in week two.','Von {all} Teams aus Woche eins haben {again} in Woche zwei wieder einen Bericht geteilt.')
+const longest = shared.replace('{all}','999999').replace('{again}','999999')
 const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exceed the first.','Die zweite Zahl darf die erste nicht übersteigen.')
 ---
 {!slug ? <div data-guide-index>
@@ -65,12 +68,9 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
         {controls.map(([label,choices],i)=>
           <fieldset>
             <legend>{label}</legend>
-            <div class="options">
-              {choices.map((item,j)=><label class="choice">
-                <input type="radio" name={'group'+i} value={j} checked={j===(pilot && i<2 ? 1 : 0)}/>
-                <span>{item}</span>
-              </label>)}
-            </div>
+            <Segments class="options">
+              {choices.map((item,j)=><label><input type="radio" name={'group'+i} value={j} checked={j===(pilot && i<2 ? 1 : 0)}/>{item}</label>)}
+            </Segments>
           </fieldset>)}
         {metrics && <>
           <p>{t('Rapor paylaşan her ekibi haftada bir kez sayın.','Count each team sharing a report once per week.','Jedes Team mit geteiltem Bericht einmal pro Woche zählen.')}</p>
@@ -84,14 +84,13 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
           {docs.map(doc=><label class="choice"><input type="checkbox" name="doc" value={doc}/>{doc}</label>)}
         </fieldset>}
         {faq && <fieldset>
-          <legend>{t('Başvuru','Application','Bewerbung')}</legend>
-          {['method','example','template'].map((key,i)=><label class="choice">
-            <input name="question" type="radio" value={key} checked={i===0}/><span>{questions[key].title}</span>
-          </label>)}
+          <legend>{t('Başvuru','Application','Anfrage')}</legend>
+          <Segments class="options">
+            {['method','example','template'].map((key,i)=><label><input name="question" type="radio" value={key} checked={i===0}/>{questions[key].title}</label>)}
+          </Segments>
         </fieldset>}
       </div>
       <div class="outcome" role="status" aria-atomic="true">
-        <LabScene topic={slug} layout={path.startsWith('sektorler/')?'sector':faq?'map':'journal'} count={checklist?docs.length:faq?3:(controls[0]?.[1].length??0)}/>
         {example && <>
           {slug==='lojistik' && <h3 class="alternatives"><span data-parcel></span><span aria-hidden="true">{controls[0][1].at(-1)}</span></h3>}
           {example.layout==='drawing' && <svg viewBox="0 0 220 130" aria-hidden="true" fill="none" stroke="currentColor">
@@ -113,11 +112,11 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
             <dd class="alternatives">{stop.map((rule,i)=><span data-when={'..'+i}>{review} {rule}</span>)}</dd></div>
         </dl>}
         {metrics && <div>
-          <p>{t('Tekrar paylaşım oranı','Repeat sharing rate','Anteil erneuter Freigaben')}</p>
           <strong class="alternatives rate">
-            <span id="rate" data-zero={zero} data-invalid={invalid} data-limit={limit}></span>
-            {[zero,invalid,limit,'999999 / 999999 = 99,99 %'].map(text=><span aria-hidden="true">{text}</span>)}
+            <span id="rate" data-result={shared} data-zero={zero} data-invalid={invalid} data-limit={limit}></span>
+            {[zero,invalid,limit,longest].map(text=><span aria-hidden="true">{text}</span>)}
           </strong>
+          <p class="sum">{t('Tekrar paylaşım oranı','Repeat sharing rate','Anteil erneuter Freigaben')}: <span data-sum></span></p>
         </div>}
         {checklist && <dl>
           <div><dt>{t('Eksik başlıklar','Missing sections','Fehlende Abschnitte')}</dt>
@@ -132,6 +131,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
             {['diligence','validation','pitch'].slice(i,i+1).map(id=><a class="more" href={ctx.page(id)}>{getPage(id).title}</a>)}
             {!questions[key].md.includes('](/~page/founders)') && <a class="more" href={ctx.page('founders')}>{getPage('founders').title}</a>}
           </div>)}</div>}
+        <LabScene topic={slug} layout={path.startsWith('sektorler/')?'sector':faq?'map':'journal'} count={checklist?docs.length:faq?3:(controls[0]?.[1].length??0)}/>
       </div>
       <div class="actions">
         {faq && <button type="button" class="btn btn-primary" data-copy>{t('Yanıt adresini kopyalayın','Copy answer link','Antwortlink kopieren')}</button>}
@@ -156,35 +156,31 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
   form {gap:var(--sp-5); align-items:start;}
   form.timeline {max-width:none;}
   form > *, fieldset {min-width:0;}
-  fieldset {border:0; margin:0; padding:0; container-type:inline-size;}
+  fieldset {border:0; margin:0; padding:0;}
   legend {padding:0; font-weight:var(--fw-strong);}
-  .options {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-2); margin-block-start:var(--sp-2);}
+  .options {margin-block-start:var(--sp-2);}
   .actions {grid-column:1/-1; margin-block-start:0;}
   .actions:has([data-copy]) {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-2);}
   [data-copied] {grid-column:1/-1;}
   .choice {display:grid; grid-template-columns:auto minmax(0,1fr); background:var(--c-surface); padding:var(--sp-3); font-weight:var(--fw-medium); max-inline-size:100%; min-inline-size:0;}
   fieldset > .choice {margin-block-start:var(--sp-2);}
-  @container (min-width:22rem) {
-    .options:has(> :last-child:nth-child(even)) {grid-template-columns:repeat(2,minmax(0,1fr));}
-  }
-  @container (min-width:36rem) {
-    .options:has(> :last-child:nth-child(3)) {grid-template-columns:repeat(3,minmax(0,1fr));}
-  }
-  @container (min-width:44rem) {
-    .options:has(> :last-child:nth-child(8)) {grid-template-columns:repeat(4,minmax(0,1fr));}
-  }
   .choice:has(:checked) {background:var(--c-primary-soft);}
   .choice input:checked {border-color:var(--c-primary-ink);}
-  .choice input[type=radio]:checked {background-image:radial-gradient(circle,var(--c-primary-ink) 0 42%,transparent 46%);}
   input[type=number] {display:block; width:100%; min-height:var(--hit); background:var(--c-field); color:var(--c-ink); padding:var(--sp-2); font:inherit; border:var(--line-w) solid var(--c-field-border); border-radius:var(--r-sm);}
   input[aria-invalid=true] {background:var(--c-field-invalid); border-color:var(--c-error);}
   input:read-only[type=number] {background:var(--c-field-disabled);}
+  /* The result comes first, next to the choice. The drawing below it keeps its own space. */
+  .outcome > :global([data-lab-scene]) {margin-block:var(--sp-4) 0;}
   .outcome {padding:var(--sp-5); background:var(--c-surface); font-variant-numeric:tabular-nums;}
   dt {font-weight:var(--fw-strong); color:var(--c-primary-ink);}
   dd {font-size:var(--fs-text);}
   .timeline .outcome > dl, :is(.timeline,.stock) .results {grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--col-min-person)),1fr));}
   .comparison .results {grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(3,auto); grid-auto-flow:column;}
   .stock dd, .rate {font-size:var(--fs-quote);}
+  .rate {line-height:var(--lh-chip); color:var(--c-primary-ink);}
+  .sum {margin-block:var(--sp-3) 0;}
+  .sum span {display:block;}
+  .sum[aria-hidden=true] {visibility:hidden;}
   .drawing svg:not([data-lab-scene]) {width:100%; max-height:var(--hero-peak); margin-block-end:var(--sp-4);}
   .notes dd {font-size:var(--fs-lead);}
   h3.alternatives {margin-block-end:var(--sp-4);}
@@ -192,7 +188,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
   [data-guide-lab="sorular"] :is(.bench, form, .controls, [data-answer]) {
     grid-template-columns:minmax(0,1fr);
   }
-  [data-guide-lab="sorular"] :is(.choice span, [data-answer] > *, .actions > *, h2) {
+  [data-guide-lab="sorular"] :is([data-answer] > *, .actions > *, h2) {
     min-inline-size:0;
     max-inline-size:100%;
     overflow-wrap:break-word;

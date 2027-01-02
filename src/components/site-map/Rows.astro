@@ -1,0 +1,21 @@
+---
+// Pages of one part or group: the link, a button for the summary and the summary itself.
+// Without JavaScript the summaries simply stand under their links.
+// Two pages may share a title (a sector and a product): `twins` names them, and their link says which one it is.
+interface Props { pages: any[]; label: string; twins: Map<string, string> }
+const { pages, label, twins } = Astro.props;
+---
+<ul class="rows" role="list">
+  {pages.map((p) => {
+    const id = `info-${p.key.replace(/\W+/g, '-')}`;
+    return (
+      <li data-page={p.key} data-kind={p.kind} data-roles={p.roles.join(' ')} data-terms={p.terms} data-related={p.related.join(' ')}>
+        <div class="row">
+          <a class="map-link" href={p.href} aria-label={twins.get(p.key)}>{p.title}</a>
+          <button class="row-more js-only" type="button" aria-expanded="false" aria-controls={id} aria-label={`${p.title}, ${label}`}>{label}</button>
+        </div>
+        <div class="info" id={id}><p class="info-text">{p.summary}</p></div>
+      </li>
+    );
+  })}
+</ul>

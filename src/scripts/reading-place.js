@@ -25,6 +25,7 @@ const sticks = (el, main) =>
 
 /** @param {MouseEvent | null} [first] the press that came before this file was there */
 export function setupReadingPlace(first) {
+  keepFocusInView();
   const main = document.getElementById('main');
   if (!main) return;
   /** @type {Element | null} */
@@ -108,5 +109,36 @@ export function setupReadingPlace(first) {
       }
       if (!own) el.removeAttribute('tabindex');
     }
+  });
+}
+
+// A control reached by keyboard stands on the screen as a whole (WCAG 2.2, 2.4.12). Browsers scroll a large text field only
+// as far as its caret, and a banner can lie over the last line; the page moves on by what is still covered.
+const FIXED = '.consent, .site-header, .access-tab, .access-panel, dialog';
+
+/** How far to scroll so that a box from top to bottom lies between two lines. A box that does not fit begins at the first. */
+export const distance = (top, bottom, from, to) => {
+  if (top >= from && bottom <= to) return 0;
+  if (top < from || bottom - top > to - from) return top - from;
+  return bottom - to;
+};
+
+function keepFocusInView() {
+  document.addEventListener('focusin', (event) => {
+    const el = event.target;
+    if (!(el instanceof Element) || el.id === 'main' || el.closest(FIXED) || !document.documentElement.hasAttribute('data-kbd')) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== el) return;
+      const header = document.querySelector('.site-header');
+      const sticks = header && getComputedStyle(header).position === 'sticky';
+      const from = Math.max(0, sticks ? header.getBoundingClientRect().bottom : 0);
+      const banner = document.documentElement.hasAttribute('data-consent-shown') ? document.querySelector('.consent') : null;
+      const to = banner && getComputedStyle(banner).position === 'fixed' ? banner.getBoundingClientRect().top : innerHeight;
+      const { top, bottom } = el.getBoundingClientRect();
+      // A region taller than the room for it is read by scrolling; moving it would lose the reader's place.
+      if (bottom - top > to - from && !el.matches('textarea, input, a, button, summary')) return;
+      const by = distance(top, bottom, from, to);
+      if (by) scrollBy({ top: by, behavior: 'instant' });
+    });
   });
 }

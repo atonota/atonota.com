@@ -1,0 +1,45 @@
+---
+import { translator } from '../../i18n/pick.mjs';
+import { registryLabel } from '../../lib/registry.mjs';
+import { GAPS } from '../../data/trust.mjs';
+import { say } from './say.mjs';
+import Status from './Status.astro';
+import Icon from '../Icon.astro';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+const hashes: Record<string, string> = {
+  '#report': t('Bildirim yolunu açın', 'See how to report', 'Meldeweg ansehen'),
+  '#laws': t('Yasaları açın', 'See the laws', 'Gesetze ansehen'),
+};
+---
+<section class="section" id="gaps" aria-labelledby="gaps-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="gaps-title">{t('Henüz olmayanlar', 'What does not exist yet', 'Was es noch nicht gibt')}</h2>
+      <p class="section-lead">{t('Bir güven sayfasında görmeyi bekleyeceğiniz bazı işler henüz yapılmadı. En önemlilerini burada yazıyoruz. Diğerleri kanıt tablosundadır.', 'Some of the things you would expect on a trust page have not been done yet. The most important ones are listed here. The rest are in the evidence table.', 'Einiges, was Sie auf einer solchen Seite erwarten, ist noch nicht getan. Das Wichtigste steht hier. Alles Weitere finden Sie in der Tabelle der Nachweise.')}</p>
+    </div>
+    <ul role="list" class="gaps">
+      {GAPS.map((g: any) => (
+        <li data-gap={g.id}>
+          <div class="name"><h3>{say(g.title, ctx.locale)}</h3><Status ctx={ctx} id="none" /></div>
+          <div class="today">
+            <p>{say(g.text, ctx.locale)}</p>
+            <p class="muted">{say(g.today, ctx.locale)}</p>
+            {g.link && <a class="more" href={g.link.page ? ctx.page(g.link.page) : g.link.hash}>{g.link.page ? registryLabel(g.link.page, ctx.locale) : hashes[g.link.hash]}<Icon name={g.link.page ? 'arrow' : 'arrow-up'} /></a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .section-lead { max-inline-size: var(--text-max); font-size: var(--fs-lead); }
+  .gaps { list-style: none; display: grid; gap: var(--sp-7); }
+  li, .name, .today { display: grid; gap: var(--sp-2); align-content: start; }
+  .name, .today { justify-items: start; }
+  li { gap: var(--sp-3); }
+  p { max-inline-size: var(--text-max); font-size: var(--fs-text); }
+  .muted { color: var(--c-ink-2); }
+  @media (min-width: 60rem) { li { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--sp-8); } }
+</style>

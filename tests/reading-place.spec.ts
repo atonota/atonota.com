@@ -150,6 +150,9 @@ for (const [width, height] of [[320, 640], [640, 320], [1280, 800]] as const) {
       expect((await focused(page)).index, way).toBe(0);
       await arrive(page, PLACES[0][1], 0, way);
       await page.keyboard.press(key(browserName, true));
+      // The accessibility tab stands between the header and the main content.
+      await expect(page.locator('.access-tab > button'), `${way}: back to the accessibility tab`).toBeFocused();
+      await page.keyboard.press(key(browserName, true));
       expect(await page.evaluate(() => !!document.activeElement?.closest('header, .skip-link, [data-consent-skip]')), `${way}: back to the header`).toBe(true);
     }
   });

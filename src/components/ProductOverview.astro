@@ -1,0 +1,210 @@
+---
+// What a product does in plain words. Texts: src/data/product-flows. The workflow goes into the slot.
+import { translator } from '../i18n/pick.mjs';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: string;
+  copy: {
+    what: string;
+    who: { role: string; gain: string }[];
+    before: string[];
+    after: string[];
+    features: { title: string; text: string }[];
+    limits: string[];
+  };
+}
+const { copy, locale } = Astro.props;
+const t = translator(locale);
+const today = t('Bugün', 'Today', 'Heute');
+const withProduct = t('Bu ürünle', 'With this product', 'Mit diesem Produkt');
+---
+<section class="section" aria-labelledby="flow-who">
+  <div class="wrap">
+      <h2 id="flow-who">{t('İşi kolaylaşacak kişiler', 'People whose work gets easier', 'Menschen, deren Arbeit leichter wird')}</h2>
+      <ul class="icon-list people-list" role="list" aria-labelledby="flow-who">
+        {copy.who.map(({ role, gain }) => (
+          <li><Icon name="person" /><div><strong>{role}</strong><p>{gain}</p></div></li>
+        ))}
+      </ul>
+  </div>
+</section>
+
+<section class="section band" aria-labelledby="flow-compare">
+  <div class="wrap">
+    <h2 id="flow-compare">{t('Bugün ve bu ürünle', 'Today and with this product', 'Heute und mit diesem Produkt')}</h2>
+    <p class="intro">{t('Her satır aynı işi anlatır. Önce bugünkü durum, sonra ürünün hedefi gelir.', 'Each row describes the same piece of work. Today comes first, then the goal of the product.', 'Jede Zeile beschreibt dieselbe Arbeit. Zuerst steht der heutige Stand, dann das Ziel des Produkts.')}</p>
+    <ol class="pairs" role="list">
+      {copy.before.map((line, i) => (
+        <li>
+          <div class="today"><strong class="when">{today}</strong><Icon name="close" /><p class="line">{line}</p></div>
+          <div class="planned"><strong class="when">{withProduct}</strong><Icon name="check" /><p class="line">{copy.after[i]}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<slot />
+
+<section class="section band" aria-labelledby="flow-features">
+  <div class="wrap">
+    <h2 id="flow-features">{t('Ürünün yapacakları', 'What the product will do', 'Was das Produkt können soll')}</h2>
+    <ul class="icon-list features" role="list">
+      {copy.features.map(({ title, text }) => (
+        <li><Icon name="check" /><div><h3>{title}</h3><p>{text}</p></div></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="flow-limits">
+  <div class="wrap">
+    <h2 id="flow-limits">{t('Ürünün yapmadıkları', 'What the product does not do', 'Was das Produkt nicht tut')}</h2>
+    <ul class="icon-list limits" role="list">
+      {copy.limits.map((text) => <li><Icon name="close" /><p>{text}</p></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .people-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--sp-4);
+    margin-block-start: var(--sp-4);
+    list-style: none;
+  }
+
+  .people-list li,
+  .icon-list > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: min(var(--sp-3), 3vw);
+    align-items: start;
+  }
+
+  /* The sign stands at the middle of the first line. Large text on a phone keeps its room: signs and gaps follow the screen. */
+  li :global(.icon) {
+    --icon: min(1.25rem, 6vw);
+    margin-block-start: calc((1lh - var(--icon)) / 2);
+    color: var(--c-primary-ink);
+  }
+
+  strong {
+    font-weight: var(--fw-strong);
+  }
+
+  .people-list p,
+  .intro,
+  .today,
+  .limits p {
+    color: var(--c-ink-2);
+  }
+
+  .intro {
+    max-inline-size: var(--text-max);
+    margin-block-start: var(--sp-3);
+  }
+
+  .pairs {
+    display: grid;
+    gap: var(--sp-5);
+    margin-block-start: var(--sp-5);
+    list-style: none;
+  }
+
+  .pairs li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-1);
+  }
+
+  .today,
+  .planned {
+    display: grid;
+    grid-template-areas: "sign when" "line line";
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    gap: var(--sp-1) var(--sp-2);
+    padding: var(--sp-4) min(var(--sp-4), 5vw);
+  }
+
+  .planned {
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+
+  .when {
+    grid-area: when;
+    font-weight: var(--fw-strong);
+  }
+
+  .pairs :global(.icon) {
+    grid-area: sign;
+  }
+
+  .line {
+    grid-area: line;
+  }
+
+  .planned .when {
+    color: var(--c-primary-ink);
+  }
+
+  .today :global(.icon),
+  .limits :global(.icon) {
+    color: var(--c-ink-2);
+  }
+
+  .icon-list {
+    margin-block-start: var(--sp-5);
+  }
+
+  .features :global(.icon) {
+    margin-block-start: calc((1.25 * var(--fs-h3) - var(--icon)) / 2);
+  }
+
+  /* Large text in a narrow screen: the title gets the whole line, below its sign. */
+  .features {
+    container-type: inline-size;
+  }
+
+  @container (width < 15rem) {
+    .features > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .pairs {
+      gap: var(--sp-2);
+    }
+
+    .pairs li {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-5);
+    }
+
+    /* The signs stand before the lines, the words above them as column heads. */
+    .today,
+    .planned {
+      grid-template-areas: "when when" "sign line";
+      column-gap: var(--sp-3);
+    }
+
+    .today {
+      padding-inline-start: 0;
+    }
+
+    /* Side by side the first row names both columns; the other rows keep the words for screen readers. */
+    .pairs li:not(:first-child) .when {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

@@ -1,0 +1,550 @@
+/* The visitor's site map. Widths depend on the room in the page column, so large text falls back to the
+   narrow layout by itself. Astro may load this file on other pages too, so every rule stays inside .site-map. */
+.site-map {
+  --map-picker: 20rem;
+  --map-info: 21rem;
+  --map-segment: 8.25rem;
+  --map-gap: var(--sp-6);
+  --map-number: 2.25rem;
+}
+
+html:not(.js) :where(.site-map) .js-only {
+  display: none;
+}
+
+.site-map > .wrap > h2 {
+  font-size: var(--fs-quote);
+}
+
+.site-map > .wrap > h2 + .section-note,
+.site-map > .wrap > h2 + :not(.section-note) {
+  margin-block-start: var(--sp-3);
+}
+
+:where(.site-map) .section-note,
+.site-map .count {
+  color: var(--c-ink-2);
+}
+
+.site-map .count {
+  font-size: var(--fs-small);
+}
+
+/* ---------- One frame, sliding surface ---------- */
+
+:where(.site-map) .seg-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:where(.site-map) .seg-field legend {
+  margin-block-end: var(--sp-2);
+  padding: 0;
+  font-weight: var(--fw-medium);
+}
+
+:where(.site-map) .seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--map-segment)), 1fr));
+  padding: var(--sp-1);
+  border: var(--line-w) solid var(--c-field-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+
+:where(.site-map) .seg .thumb {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-radius: var(--r-sm);
+  background: var(--c-primary-ink);
+}
+
+:where(.site-map) .seg[data-placed] .thumb {
+  transition:
+    transform var(--dur) var(--ease),
+    width var(--dur) var(--ease),
+    height var(--dur) var(--ease);
+}
+
+:where(.site-map) .seg .chip-option {
+  min-width: 0;
+  padding: var(--sp-2);
+  border-radius: var(--r-sm);
+}
+
+:where(.site-map) .seg .chip-option:not(:has(input:checked)) {
+  background: transparent;
+}
+
+:where(.site-map) .seg .chip-option:not(:has(input:checked)):hover {
+  background: var(--c-surface-2);
+}
+
+/* Until the script has placed the sliding surface, the chosen option carries its own. */
+:where(.site-map) .seg .chip-option:has(input:checked):hover {
+  background: var(--c-primary-ink);
+}
+
+:where(.site-map) .seg[data-placed] .chip-option:has(input:checked) {
+  background: transparent;
+  transition: none;
+}
+
+:where(.site-map) .column .chip-option {
+  justify-content: start;
+  text-align: start;
+  padding-inline: var(--sp-3);
+}
+
+/* System colours remove the sliding surface: the chosen option carries the system selection colour. */
+@media (forced-colors: active) {
+  :where(.site-map) .seg[data-seg] .chip-option:has(input:checked) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :is(html[data-kbd], html:not(.js)) :where(.site-map) .seg .chip-option:has(input:focus-visible) {
+    outline: var(--focus-outline) solid CanvasText;
+  }
+}
+
+/* ---------- Paths ---------- */
+
+.site-map > .wrap {
+  container: site-map / inline-size;
+}
+
+:where(.site-map) .paths-layout {
+  display: grid;
+  gap: var(--sp-5) var(--map-gap);
+  margin-block-start: var(--sp-5);
+}
+
+:where(.site-map) .path-panels {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-7);
+}
+
+/* Until the script has read the address, only the first path shows, so nothing jumps. */
+html.js :where(.site-map) .path-panels:not([data-ready]) .path-panel ~ .path-panel {
+  display: none;
+}
+
+:where(.site-map) .path-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-4);
+  margin-block-end: var(--sp-4);
+}
+
+:where(.site-map) .path-head h3 {
+  font-size: var(--fs-h3);
+}
+
+:where(.site-map) .path-steps {
+  list-style: none;
+  display: grid;
+}
+
+:where(.site-map) .path-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--map-number) minmax(0, 1fr);
+  gap: 0 var(--sp-4);
+  padding-block-end: var(--sp-5);
+}
+
+/* The line that leads from one number to the next. */
+:where(.site-map) .path-steps > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--map-number) 0;
+  inset-inline-start: calc(var(--map-number) / 2);
+  width: var(--line-w);
+  background: var(--c-line-strong);
+}
+
+:where(.site-map) .path-number {
+  display: grid;
+  place-items: center;
+  width: var(--map-number);
+  height: var(--map-number);
+  border-radius: var(--r-pill);
+  background: var(--c-primary-soft);
+  color: var(--c-ink);
+  font-weight: var(--fw-strong);
+}
+
+:where(.site-map) .path-task {
+  padding-block-start: var(--sp-1);
+  font-weight: var(--fw-medium);
+}
+
+:where(.site-map) .path-summary {
+  grid-column: 2;
+  max-width: var(--measure);
+  color: var(--c-ink-2);
+}
+
+@container site-map (min-width: 52rem) {
+  :where(.site-map) .paths-layout {
+    grid-template-columns: var(--map-picker) minmax(0, 1fr);
+  }
+
+  html:not(.js) :where(.site-map) .paths-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :where(.site-map) .column .seg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container site-map (min-width: 62rem) {
+  :where(.site-map) .path-steps > li {
+    grid-template-columns: var(--map-number) minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  :where(.site-map) .path-summary {
+    grid-column: 3;
+    padding-block-start: var(--sp-1);
+  }
+}
+
+/* ---------- Search, filters and the line above the list ---------- */
+
+:where(.site-map) .tools {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+:where(.site-map) .search-field input {
+  max-width: var(--measure);
+}
+
+:where(.site-map) .search-field input::-webkit-search-cancel-button {
+  appearance: none;
+  /* The mark is small, the area that takes the press is not. */
+  width: var(--hit);
+  height: 1.5rem;
+  margin-inline-end: calc(-1 * var(--sp-3));
+  background:
+    linear-gradient(45deg, transparent 45%, currentcolor 45% 55%, transparent 55%) center / 1rem 1rem no-repeat,
+    linear-gradient(-45deg, transparent 45%, currentcolor 45% 55%, transparent 55%) center / 1rem 1rem no-repeat;
+  cursor: pointer;
+}
+
+:where(.site-map) .filter-toggle {
+  justify-self: start;
+}
+
+:where(.site-map) .filter-toggle[data-active] {
+  border-color: var(--c-primary-ink);
+  background: var(--c-primary-soft);
+}
+
+:where(.site-map) .filter-toggle[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+:where(.site-map) .filters {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+:where(.site-map) .filter-toggle[aria-expanded="false"] + .filters {
+  display: none;
+}
+
+@container site-map (min-width: 44rem) {
+  .site-map .tools .filter-toggle {
+    display: none;
+  }
+
+  :where(.site-map) .filter-toggle[aria-expanded="false"] + .filters {
+    display: grid;
+  }
+}
+
+:where(.site-map) .bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-5);
+  margin-block: var(--sp-5) var(--sp-4);
+}
+
+:where(.site-map) .bar-status {
+  font-weight: var(--fw-medium);
+}
+
+:where(.site-map) .bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+html:not(.js) :where(.site-map) .bar-actions {
+  display: none;
+}
+
+/* ---------- Map ---------- */
+
+:where(.site-map) .area {
+  position: relative;
+}
+
+:where(.site-map) .part {
+  border-block-start: var(--line-w) solid var(--c-line-strong);
+  padding-block-end: var(--sp-4);
+}
+
+:where(.site-map) .part:not([open]) {
+  padding-block-end: 0;
+}
+
+/* Closed content takes no place, so it is never measured or reached. */
+:where(.site-map) :is(.part, .group):not([open]) > :not(summary) {
+  display: none;
+}
+
+:where(.site-map) .part-head,
+:where(.site-map) .group-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--hit);
+  list-style: none;
+  cursor: pointer;
+}
+
+:where(.site-map) :is(.part-head, .group-head)::-webkit-details-marker {
+  display: none;
+}
+
+:where(.site-map) :is(.part-head, .group-head):hover :is(h3, h4) {
+  color: var(--c-primary-ink);
+}
+
+:where(.site-map) .part-head {
+  padding-block: var(--sp-3);
+}
+
+:where(.site-map) .part-head h3 {
+  font-size: var(--fs-h3);
+}
+
+:where(.site-map) .part-text {
+  margin-block-end: var(--sp-3);
+  color: var(--c-ink-2);
+}
+
+:where(.site-map) .group {
+  border-block-start: var(--line-w) solid var(--c-line);
+}
+
+:where(.site-map) .group-head {
+  padding-block: var(--sp-2);
+}
+
+:where(.site-map) .group-head h4 {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+}
+
+:where(.site-map) .rows {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0 var(--sp-6);
+  padding-block-end: var(--sp-3);
+}
+
+:where(.site-map) .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  border-radius: var(--r-sm);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+:where(.site-map) .map-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  min-width: var(--hit);
+  color: var(--c-ink);
+  text-decoration: none;
+}
+
+:where(.site-map) .map-link:hover {
+  color: var(--c-primary-ink);
+  text-decoration: underline;
+}
+
+:where(.site-map) .row-more {
+  min-height: var(--hit);
+  min-width: var(--hit);
+  padding-inline: var(--sp-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-primary-ink);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+:where(.site-map) .row-more:hover {
+  background: var(--c-surface-2);
+}
+
+/* The surface reaches out to the side, so the name keeps its place. */
+:where(.site-map) [data-current] > .row {
+  margin-inline-start: calc(-1 * var(--sp-3));
+  max-width: none;
+  background: var(--c-surface-3);
+}
+
+:where(.site-map) [data-current] > .row .row-more:hover {
+  background: transparent;
+}
+
+:where(.site-map) [data-current] > .row .map-link {
+  padding-inline-start: var(--sp-3);
+}
+
+html.js :where(.site-map) .rows > li:not([data-current]) > .info {
+  display: none;
+}
+
+:where(.site-map) .info {
+  padding-block-end: var(--sp-3);
+  color: var(--c-ink-2);
+}
+
+html.js :where(.site-map) .info {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+  margin-block: var(--sp-2) var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+
+:where(.site-map) .info-title {
+  color: var(--c-ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+}
+
+:where(.site-map) .info-label {
+  margin-block-start: var(--sp-2);
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+}
+
+:where(.site-map) .info-related {
+  list-style: none;
+  display: grid;
+}
+
+:where(.site-map) .info-related .map-link {
+  color: var(--c-primary-ink);
+}
+
+@container site-map (min-width: 62rem) {
+  html.js :where(.site-map) [data-tree],
+  html.js :where(.site-map) .empty {
+    margin-inline-end: calc(var(--map-info) + var(--map-gap));
+  }
+
+  html.js :where(.site-map) .info {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: var(--info-top, 0);
+    width: var(--map-info);
+    margin: 0;
+    padding: var(--sp-5);
+  }
+}
+
+/* ---------- Results ---------- */
+
+:where(.site-map) .results {
+  list-style: none;
+  display: grid;
+}
+
+:where(.site-map) .results > li {
+  display: grid;
+  gap: var(--sp-1) var(--map-gap);
+  padding: var(--sp-3);
+  border-block-start: var(--line-w) solid var(--c-line);
+}
+
+/* The focused result is also the chosen one, whichever key or pointer brought the visitor there. */
+:where(.site-map) .results > li:focus-within {
+  background: var(--c-surface-3);
+}
+
+:where(.site-map) .results .map-link {
+  font-weight: var(--fw-medium);
+}
+
+:where(.site-map) .result-place,
+:where(.site-map) .result-summary {
+  color: var(--c-ink-2);
+}
+
+:where(.site-map) .result-place {
+  font-size: var(--fs-small);
+}
+
+:where(.site-map) .result-place span + span::before {
+  content: "/";
+  margin-inline: var(--sp-2);
+  color: var(--c-line-strong);
+}
+
+@container site-map (min-width: 44rem) {
+  :where(.site-map) .results > li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+
+  :where(.site-map) .result-summary {
+    padding-block-start: var(--sp-2);
+  }
+}
+
+:where(.site-map) .empty {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+:where(.site-map) .empty > .btn {
+  justify-self: start;
+}
+
+:where(.site-map) .empty ul {
+  list-style: none;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+:where(.site-map) .empty-title {
+  font-weight: var(--fw-medium);
+}
+
+:where(.site-map) .empty .map-link {
+  color: var(--c-primary-ink);
+}

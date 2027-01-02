@@ -1,0 +1,66 @@
+---
+import { pick, translator } from '../../i18n/pick.mjs';
+import { goals, roles } from '../../data/cases.mjs';
+import CaseChain from './CaseChain.astro';
+interface Props { ctx: any; copy: Record<string, string> }
+const { ctx, copy } = Astro.props;
+const t = translator(ctx.locale);
+const text = (value: any): string => pick(value, ctx.locale);
+// Inside a sentence only German keeps the capital letter.
+const roleNames = (ids: string[]) => ctx.list(ids.map((id, i) => {
+  const label = text(roles.find((r) => r.id === id)!.label);
+  return i && !ctx.locale.startsWith('de') && !/^\p{Lu}{2}/u.test(label) ? label[0].toLocaleLowerCase(ctx.locale) + label.slice(1) : label;
+}));
+const more = t('Roller, ölçü, ilk adım ve risk', 'Roles, measure, first step and risk', 'Rollen, Messgröße, erster Schritt und Risiko');
+---
+<section class="section" aria-labelledby="goals-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="goals-title">{copy.title}</h2>
+      <p class="section-lead">{copy.text}</p>
+    </div>
+    {goals.map((goal) => (
+      <article id={`goal-${goal.id}`} class="goal">
+        <h3>{text(goal.title)}</h3>
+        <div class="body">
+          <dl class="pair">
+            <div><dt>{t('Bugünkü engel', 'Today’s obstacle', 'Heutiges Hindernis')}</dt><dd>{text(goal.today)}</dd></div>
+            <div><dt>{t('Hedeflenen çalışma biçimi', 'The way of working we aim for', 'So soll es laufen')}</dt><dd data-target>{text(goal.target)}</dd></div>
+          </dl>
+          <h4>{t('Birlikte çalışması planlanan ürünler', 'Products planned to work together', 'Produkte, die zusammenarbeiten sollen')}</h4>
+          <CaseChain ctx={ctx} products={goal.chain} ordered />
+          <details>
+            <summary>{more}<span class="sr-only">: {text(goal.title)}</span></summary>
+            <dl class="pair">
+              <div><dt>{t('İlgili roller', 'Roles involved', 'Beteiligte Rollen')}</dt><dd>{roleNames(goal.roles)}</dd></div>
+              <div><dt>{t('Ölçü', 'Measure', 'Messgröße')}</dt><dd><strong>{text(goal.measure)}.</strong> {text(goal.method)}</dd></div>
+              <div><dt>{t('İlk küçük adım', 'First small step', 'Erster kleiner Schritt')}</dt><dd data-first>{text(goal.first)}</dd></div>
+              <div><dt>{t('Kararı değiştirecek risk', 'Risk that would change the decision', 'Risiko, das die Entscheidung ändert')}</dt><dd>{text(goal.risk)}</dd></div>
+            </dl>
+            <h4>{t('Destek verecek öbür ürünler', 'Other products that would help', 'Weitere unterstützende Produkte')}</h4>
+            <CaseChain ctx={ctx} products={goal.support} />
+          </details>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .goal { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); padding-block: var(--sp-6); border-block-start: var(--line-w) solid var(--c-line); overflow-wrap: break-word; }
+  .goal h3 { font-size: var(--fs-quote); font-weight: var(--fw-light); line-height: 1.2; }
+  .body { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+  .pair { display: grid; gap: var(--sp-5) var(--sp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin: 0; }
+  details > * + * { margin-block-start: var(--sp-5); }
+  details > .pair { margin-block-start: var(--sp-3); }
+  details > h4 + :global(*) { margin-block-start: 0; }
+  dt { color: var(--c-ink-2); font-size: var(--fs-small); }
+  dd { margin: 0; max-inline-size: 52ch; }
+  dd strong { font-weight: var(--fw-medium); }
+  h4 { font-size: var(--fs-small); font-weight: var(--fw-regular); color: var(--c-ink-2); }
+  /* The hidden end of the name starts at the edge, so large text cannot push it past the screen. */
+  summary .sr-only { inset-inline-start: 0; }
+  summary { position: relative; min-block-size: var(--hit); padding-block: var(--sp-3); cursor: pointer; color: var(--c-primary-ink); font-weight: var(--fw-medium); }
+  @media (min-width: 60rem) {
+    .goal { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--sp-7); }
+  }
+</style>

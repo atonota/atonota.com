@@ -1,0 +1,428 @@
+---
+// The ecosystem page below its head: map, scenario builder, examples, products, status, permissions,
+// repositories and ways in. Texts: src/data/ecosystem.mjs and src/content/pages/ecosystem.yaml.
+import Icon from '../Icon.astro';
+import Sections from '../Sections.astro';
+import EcoMap from './EcoMap.astro';
+import EcoPlanner from './EcoPlanner.astro';
+import EcoCases from './EcoCases.astro';
+import EcoProducts from './EcoProducts.astro';
+import { ecosystem } from '../../data/ecosystem.mjs';
+import { fillTokens } from '../../loaders/yaml-records.mjs';
+import { products } from '../../lib/products.mjs';
+import { registryLabel } from '../../lib/registry.mjs';
+import { site } from '../../site.config.mjs';
+import status from '../../product-status.json';
+
+interface Props {
+  ctx: any;
+  record: any;
+}
+const { ctx, record } = Astro.props;
+const eco: any = fillTokens(ecosystem, 'data/ecosystem');
+const { ui } = eco;
+const L = (map: any) => map[ctx.locale];
+const where = 'pages/ecosystem';
+const only = (...ids: string[]) => ({ ...record, sections: record.sections.filter((s: any) => ids.includes(s.id)) });
+
+const ventures = ['idp-pass', 'corecore'].map((id) => ctx.records.portfolio.find((p: any) => p.id === id));
+const venture: Record<string, any> = { idpass: ventures[0], corecore: ventures[1] };
+/** Name and page of a part: one of the two platforms or a planned product. */
+const part = (id: string) => {
+  if (venture[id]) return { name: ctx.tr(venture[id]).title, href: ctx.record('portfolio', venture[id].id) };
+  const product = products.find((p: any) => p.id === `product-${id}`);
+  if (!product) throw new Error(`ecosystem: unknown part ${id}`);
+  return { name: (product.translations as any)[ctx.locale].title, href: ctx.record('products', product.id) };
+};
+
+const sections = [
+  ['eco-map', ui.mapTitle], ['eco-plan', ui.planTitle], ['eco-cases', ui.casesTitle], ['eco-products', ui.productsTitle],
+  ['eco-status', ui.statusTitle], ['eco-rights', ui.rightsTitle], ['eco-repos', ui.reposTitle], ['eco-paths', ui.pathsTitle],
+];
+const urls: Record<string, string> = { idpass: site.idpass.url, corecore: site.corecore.devUrl };
+const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(status.checkedAt));
+---
+<nav class="section jump-list" data-eco aria-labelledby="eco-jump">
+  <div class="wrap">
+    <h2 id="eco-jump">{L(ui.jump)}</h2>
+    <ol role="list">
+      {sections.map(([id, title]: any) => <li><a href={`#${id}`}>{L(title)}</a></li>)}
+    </ol>
+  </div>
+</nav>
+
+<section class="section band" data-eco aria-labelledby="eco-map">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="eco-map">{L(ui.mapTitle)}</h2>
+      <p class="section-lead">{L(ui.mapLead)}</p>
+    </div>
+    <EcoMap ctx={ctx} eco={eco} />
+  </div>
+</section>
+<Sections ctx={ctx} record={only('network')} where={where} />
+
+<section class="section" data-eco aria-labelledby="eco-plan">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="eco-plan">{L(ui.planTitle)}</h2>
+      <p class="section-lead">{L(ui.planLead)}</p>
+    </div>
+    <EcoPlanner ctx={ctx} eco={eco} part={part} />
+  </div>
+</section>
+
+<section class="section band" data-eco aria-labelledby="eco-cases">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="eco-cases">{L(ui.casesTitle)}</h2>
+      <p class="section-lead">{L(ui.casesLead)}</p>
+    </div>
+    <EcoCases ctx={ctx} eco={eco} part={part} />
+  </div>
+</section>
+
+<section class="section" data-eco aria-labelledby="eco-products">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="eco-products">{L(ui.productsTitle)}</h2>
+      <p class="section-lead">{L(ui.productsLead)}</p>
+    </div>
+    <EcoProducts ctx={ctx} eco={eco} />
+  </div>
+</section>
+
+<section class="section band" data-eco aria-labelledby="eco-status">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="eco-status">{L(ui.statusTitle)}</h2>
+      <p>{L(ui.checked)} <time datetime={status.checkedAt}>{checked}</time>.</p>
+    </div>
+    <div class="columns">
+      <div>
+        <h3><Icon name="check" /><span>{L(eco.stages[0])}</span></h3>
+        <ul role="list">{eco.today.map((text: any) => <li>{L(text)}</li>)}</ul>
+      </div>
+      <div>
+        <h3><Icon name="code" /><span>{L(eco.stages[1])}</span></h3>
+        <ul role="list">
+          {ventures.map((v: any) => <li><strong translate="no">{ctx.tr(v).title}</strong><br />{ctx.tr(v).stage_label}</li>)}
+          {eco.building.map((text: any) => <li>{L(text)}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3><Icon name="calendar" /><span>{L(eco.stages[2])}</span></h3>
+        <ul role="list"><li><strong>{ctx.number(products.length)} {L(ui.plans)}</strong><br />{L(eco.plannedText)}</li></ul>
+      </div>
+    </div>
+    <a class="more" href={ctx.page('product_status')}>{registryLabel('product_status', ctx.locale)}<Icon name="arrow" /></a>
+  </div>
+</section>
+
+<section class="section" data-eco aria-labelledby="eco-rights">
+  <div class="wrap">
+    <div class="section-head"><h2 id="eco-rights">{L(ui.rightsTitle)}</h2></div>
+    <div class="table-wrap rights" role="region" aria-labelledby="eco-rights-caption" tabindex="0" data-scroll-box>
+      <table>
+        <caption id="eco-rights-caption"><span>{L(ui.rightsCaption)}</span></caption>
+        <thead><tr>{ui.rightsHead.map((cell: any) => <th scope="col">{L(cell)}</th>)}</tr></thead>
+        <tbody>
+          {ui.rightsRows.map((row: any[]) => <tr><th scope="row">{L(row[0])}</th>{row.slice(1).map((cell) => <td>{L(cell)}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<Sections ctx={ctx} record={only('boundary')} where={where} />
+
+<section class="section" data-eco aria-labelledby="eco-repos">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="eco-repos">{L(ui.reposTitle)}</h2>
+      <p class="section-lead">{L(ui.reposLead)}</p>
+    </div>
+    <ul class="repos" role="list">
+      {eco.repos.map((repo: any) => (
+        <li>
+          <h3 translate="no">{repo.name}</h3>
+          <p>{L(repo.does)}</p>
+          <p class="eco-note">{L(ui.licence)}: {repo.licence}</p>
+          <a class="more" href={`${site.githubOrgUrl}/${repo.name}`}>{L(ui.repoLink)}<span class="sr-only">: {repo.name}</span><Icon name="external" /></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section band" data-eco aria-labelledby="eco-paths">
+  <div class="wrap">
+    <div class="section-head"><h2 id="eco-paths">{L(ui.pathsTitle)}</h2></div>
+    <div class="columns">
+      {eco.paths.map((path: any) => (
+        <div>
+          <h3><Icon name={path.icon} /><span>{L(path.title)}</span></h3>
+          <ol>{path.steps.map((text: any) => <li>{L(text)}</li>)}</ol>
+          <ul class="links" role="list">
+            {path.links.map((link: any) => <li>{link.url
+              ? <a class="more" href={ctx.external(urls[link.url])}>{L(link.label)}<Icon name="external" /></a>
+              : <a class="more" href={ctx.page(link.page)}>{registryLabel(link.page, ctx.locale)}<Icon name="arrow" /></a>}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<Sections ctx={ctx} record={only('docs')} where={where} />
+
+<script>
+  // Option frames, examples, the product list and the scenario builder. The map keeps its own script:
+  // in one script they would pass the size up to which Astro writes scripts into the page.
+  import { plan } from '../../lib/ecosystem.mjs';
+
+  const $ = <T extends HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
+  const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
+  const value = (name: string) => $<HTMLInputElement>(`input[name="eco-${name}"]:checked`).value;
+  const on = (el: Element, state: boolean) => el.toggleAttribute('data-on', state);
+
+  // The chosen ground of every option frame.
+  const place = (frame: HTMLElement) => {
+    const label = frame.querySelector('input:checked')?.parentElement;
+    frame.toggleAttribute('data-ready', !!label?.offsetWidth);
+    if (label) $('[data-thumb]', frame).style.cssText = `width:${label.offsetWidth}px;height:${label.offsetHeight}px;transform:translate(${label.offsetLeft}px,${label.offsetTop}px)`;
+  };
+  const resize = new ResizeObserver(() => $$('[data-slide]').forEach(place));
+  for (const frame of $$('[data-slide]')) {
+    for (const label of $$('label', frame)) resize.observe(label);
+    resize.observe(frame);
+    frame.addEventListener('change', () => place(frame));
+  }
+
+  // Examples
+  const cases = $('[data-eco-cases]');
+  cases.addEventListener('change', () => $$('[data-case]', cases).forEach((item) => on(item, item.dataset.case === value('case'))));
+  for (const item of $$('[data-case]', cases)) {
+    const steps = $$('[data-step]', item);
+    const choice = $('[data-choice]', item);
+    const options = $$<HTMLInputElement>('input', choice);
+    const branches = $$('[data-branch]', item);
+    const next = $('[data-next]', item);
+    const choose = () => branches.forEach((branch, i) => on(branch, options[i].checked));
+    const back = $('[data-back]', item);
+    const closeChoice = () => {
+      options.forEach((option) => (option.checked = false));
+      place($('[data-slide]', choice));
+      choose();
+      on(choice, false);
+    };
+    back.addEventListener('click', () => {
+      const shown = $$('[data-step][data-on]', item);
+      // The last step and the decision appear together, so they also leave together.
+      closeChoice();
+      on(shown.at(-1)!, false);
+      if (shown.length === 2) next.focus();
+    });
+    next.addEventListener('click', () => {
+      const hidden = $$('[data-step]:not([data-on])', item);
+      on(hidden[0], true);
+      if (hidden.length > 1) return;
+      on(choice, true);
+      options[0].focus({ preventScroll: true });
+    });
+    choice.addEventListener('change', choose);
+    $('[data-restart]', item).addEventListener('click', () => {
+      closeChoice();
+      steps.forEach((step, i) => on(step, i === 0));
+      next.focus();
+    });
+  }
+
+  // Products
+  const list = $('[data-eco-products]');
+  list.addEventListener('change', () => {
+    const area = value('area');
+    list.dataset.area = area;
+    $$('[data-group]', list).forEach((group) => on(group, area === 'all' || group.dataset.group === area));
+    const count = $('[role="status"]', list);
+    count.textContent = list.querySelector<HTMLElement>(`[data-group="${area}"]`)?.dataset.count ?? count.dataset.all!;
+  });
+
+  // Scenario builder
+  const planner = $('[data-eco-plan]');
+  const copy = (key: string) => $(`[data-plan-source] [data-key="${key}"]`, planner).cloneNode(true) as HTMLElement;
+  const element = (tag: string, textContent: string) => Object.assign(document.createElement(tag), { textContent });
+  planner.addEventListener('change', () => {
+    const result = plan({ role: value('role'), sector: value('sector'), country: value('country'), job: value('job') });
+    const list = $('[data-plan-steps]', planner);
+    const steps = result.steps.map(copy);
+    const skipped = result.skipped.map((key: string) => {
+      const item = copy(key);
+      item.dataset.skipped = '';
+      item.replaceChildren($('a', item), element('p', list.dataset.skipText!));
+      return item;
+    });
+    planner.dataset.outcome = result.outcome;
+    const answer = $('[data-plan-answer]', planner);
+    answer.textContent = answer.dataset[result.outcome]!;
+    $('[data-plan-choice]', planner).textContent = $$('input:checked', planner).map((input) => input.parentElement!.textContent!.trim()).join(', ');
+    list.replaceChildren(...steps, ...skipped);
+    $('[data-plan-rules]', planner).replaceChildren(...result.rules.map(copy));
+    $('[data-plan-parts]', planner).replaceChildren(...[...new Set(steps.map((step) => $('a', step).textContent!))].map((name) => element('li', name)));
+  });
+</script>
+<style>
+  :global(.eco-stack) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global(.eco :is(ol, ul)) {
+    list-style: none;
+  }
+
+  :global(.eco-note) {
+    color: var(--c-ink-2);
+  }
+
+  :global(.eco :is(dt, .linked-title, .record span)) {
+    color: var(--c-ink-2);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+  }
+
+  :global(.eco dd) {
+    margin: 0;
+  }
+
+  /* How a job ends, in the planner and in the examples. */
+  :global(.eco-outcome) {
+    display: grid;
+    gap: var(--sp-1);
+    padding: var(--sp-4);
+    border-radius: var(--r-md);
+    background: var(--c-primary-soft);
+    color: var(--c-ink);
+    font-size: var(--fs-text);
+    transition: background-color var(--dur) var(--ease);
+  }
+
+  :global(:is([data-outcome="waiting"], [data-kind="wait"]) .eco-outcome) {
+    background: var(--c-surface-3);
+  }
+
+  :global(:is([data-outcome="stopped"], [data-kind="stop"]) .eco-outcome) {
+    background: var(--c-error-soft);
+  }
+
+  /* Links that stand alone, in every part of the page: a full target, and long words wrap. */
+  :global(:is(.eco .part, .eco [data-group] li a)),
+  .jump-list a {
+    display: inline-grid;
+    grid-template-columns: minmax(0, max-content);
+    align-content: center;
+    min-width: var(--hit);
+    max-width: 100%;
+    min-height: var(--hit);
+    font-weight: var(--fw-medium);
+  }
+
+  /* Without scripts every text is open, so the controls are not shown. */
+  :global(html:not(.js) .eco :is(button, fieldset, .choices-column, .count)) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js .eco :is(.panel, .case-step, .choice-box, .ending)) {
+      animation: eco-open var(--dur) var(--ease);
+    }
+  }
+
+  @keyframes eco-open {
+    from {
+      opacity: 0;
+    }
+  }
+
+  h2[id] {
+    scroll-margin-block-start: calc(var(--header-h, var(--hit)) + var(--sp-4));
+  }
+
+  .jump-list h2 {
+    margin-block-end: var(--sp-3);
+    font-size: var(--fs-h3);
+  }
+
+  .jump-list ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    column-gap: var(--sp-6);
+  }
+
+  :is(ol, ul)[role="list"] {
+    list-style: none;
+  }
+
+  .columns,
+  .repos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--sp-6) var(--sp-7);
+  }
+
+  .columns {
+    margin-block-end: var(--sp-5);
+  }
+
+  .columns > *,
+  .repos > * {
+    min-width: 0;
+  }
+
+  .columns h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-block-end: var(--sp-3);
+  }
+
+  /* A word that does not fit beside the icon moves below it. */
+  .columns h3 span {
+    flex: 1 1 0;
+    min-width: min-content;
+    max-width: 100%;
+  }
+
+  .columns h3 :global(.icon) {
+    flex: none;
+    color: var(--c-primary-ink);
+  }
+
+  .columns ul:not(.links) li {
+    padding-block: var(--sp-3);
+    border-block-start: var(--line-w) solid var(--c-line-strong);
+  }
+
+  .columns ol {
+    display: grid;
+    gap: var(--sp-3);
+    margin-block-end: var(--sp-4);
+    padding-inline-start: var(--sp-5);
+  }
+
+  .repos h3 {
+    margin-block-end: var(--sp-2);
+  }
+
+  /* Three short columns fit a phone; with large text the table scrolls in its own box. */
+  .rights table {
+    min-width: min-content;
+  }
+
+  .rights :is(th, td) {
+    padding-inline: var(--sp-2);
+  }
+
+  .rights tbody th {
+    font-weight: var(--fw-medium);
+  }
+</style>

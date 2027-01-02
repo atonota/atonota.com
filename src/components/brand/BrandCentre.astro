@@ -1,0 +1,127 @@
+---
+// The brand page: logo files, rules, colours, typefaces, names, language, the kit and the permission.
+// Every text and value comes from src/data/brand.mjs, which the downloadable kit uses too.
+import { readFileSync } from 'node:fs';
+import CopyButton from '../CopyButton.astro';
+import CopyScript from '../CopyScript.astro';
+import Icon from '../Icon.astro';
+import FileLink from './FileLink.astro';
+import LogoParts from './LogoParts.astro';
+import ColourParts from './ColourParts.astro';
+import WordParts from './WordParts.astro';
+import { translator } from '../../i18n/pick.mjs';
+import { registryLabel } from '../../lib/registry.mjs';
+import { CHANGES, EDITION, KIT, PERMISSION } from '../../data/brand.mjs';
+
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+type Text = [string, string, string];
+const say = (text: string[]) => t(...(text as Text));
+const date = (iso: string) => new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(iso)) + (ctx.locale === 'tr-TR' ? ' günü' : '');
+
+// The official drawing, read from the file that visitors download: peak, bar and letters.
+const drawing = readFileSync('public/brand/atonota.svg', 'utf8').match(/(<path [^>]*\/>)\s*(<rect [^>]*) fill="(#[0-9a-f]{6})"\/>\s*(<path [^>]*\/>)\s*<\/svg>/i);
+if (!drawing) throw new Error('public/brand/atonota.svg: expected the peak, the bar and the letters');
+const [, peak, bar, green, letters] = drawing;
+const symbols = `<symbol id="brand-symbol" viewBox="0 0 32 32"><g fill="currentColor">${peak}</g>${bar} style="fill:var(--bar,${green})"/></symbol><symbol id="brand-logo" viewBox="0 0 138 32"><use href="#brand-symbol" width="32" height="32"/><g fill="currentColor">${letters}</g></symbol>`;
+
+const parts = [
+  ['logo', t('Logo dosyaları', 'Logo files', 'Logodateien')],
+  ['space', t('Boşluk ve boyut', 'Space and size', 'Schutzraum und Größe')],
+  ['usage', t('Doğru ve yanlış', 'Right and wrong', 'Richtig und falsch')],
+  ['colours', t('Renkler', 'Colours', 'Farben')],
+  ['type', t('Yazı tipleri', 'Typefaces', 'Schriften')],
+  ['names', t('Adların yazımı', 'Names', 'Namen')],
+  ['voice', t('Marka dili', 'How we write', 'Schreibstil')],
+  ['kit', t('Paket içeriği', 'Kit contents', 'Paketinhalt')],
+  ['permission', t('İzin', 'Permission', 'Freigabe')],
+];
+const [latest, ...older] = CHANGES;
+---
+<div data-brand-centre data-copy-root data-success={t('Kopyalandı.', 'Copied.', 'Kopiert.')} data-error={t('Kopyalanamadı. Metni seçip kopyalayın.', 'Copy failed. Select and copy the text.', 'Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text.')}>
+  <svg class="store" width="0" height="0" aria-hidden="true" focusable="false" set:html={symbols} />
+  <div class="wrap">
+    <nav class="parts" data-page-nav aria-label={ctx.t('toc.title')}>
+      <ul role="list">{parts.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+  </div>
+
+  <LogoParts ctx={ctx} />
+  <ColourParts ctx={ctx} />
+  <WordParts ctx={ctx} />
+
+  <section class="section band" id="kit" aria-labelledby="kit-title">
+    <div class="wrap columns">
+      <div class="stack">
+        <h2 id="kit-title">{t('Paket içeriği', 'What is in the kit', 'Inhalt des Pakets')}</h2>
+        <p>{t('Belgeler Türkçe, İngilizce ve Almancadır. İngilizce belgelerin Britanya ve ABD sürümü vardır.', 'The documents are in Turkish, English and German. English comes in a British and an American version.', 'Die Dokumente gibt es auf Türkisch, Englisch und Deutsch. Englisch liegt in britischer und amerikanischer Fassung vor.')}</p>
+        <p>{t('Son güncelleme', 'Last updated', 'Zuletzt aktualisiert')}: <time datetime={EDITION}>{date(EDITION)}</time></p>
+        <FileLink ctx={ctx} file="atonota-kit.zip" label={t('Marka paketini indirin', 'Download the brand kit', 'Markenpaket herunterladen')} button="primary" />
+      </div>
+      <dl class="folders">
+        {KIT.map(({ folder, formats, text }) => <div><dt><code translate="no" lang="en-GB">{folder}</code></dt><dd>{say(text)}<span>{formats}</span></dd></div>)}
+      </dl>
+    </div>
+    <div class="wrap changes">
+      <h3>{t('Bu sürümde değişenler', 'Changes in this edition', 'Änderungen in dieser Ausgabe')}</h3>
+      <div>
+        <ul>{latest.items.map((item) => <li>{say(item)}</li>)}</ul>
+        <details>
+          <summary>{t('Önceki sürümler', 'Earlier editions', 'Frühere Ausgaben')}</summary>
+          <dl>{older.map((edition) => <div><dt><time datetime={edition.date}>{date(edition.date)}</time></dt>{edition.items.map((item) => <dd>{say(item)}</dd>)}</div>)}</dl>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="permission" aria-labelledby="permission-title">
+    <div class="wrap columns">
+      <div class="stack">
+        <h2 id="permission-title">{t('Kullanım izni', 'Permission to use', 'Nutzungserlaubnis')}</h2>
+        <p class="section-lead">{say(PERMISSION.scope)}</p>
+        <h3>{t('Posta adresi', 'Postal address', 'Postanschrift')}</h3>
+        <address id="postal"><p>{PERMISSION.address.join('\n')}</p></address>
+        <CopyButton label={t('Posta adresini kopyalayın', 'Copy the postal address', 'Postanschrift kopieren')} from="postal" />
+      </div>
+      <div class="stack">
+        <ol class="steps-list">{PERMISSION.steps.map((step) => <li>{say(step)}</li>)}</ol>
+        <p>{say(PERMISSION.texts)}</p>
+        <p>{say(PERMISSION.partner)}</p>
+        <h3>{t('Kaynak satırı', 'Credit line', 'Quellenangabe')}</h3>
+        <div id="credit"><p>{say(PERMISSION.credit)}</p></div>
+        <CopyButton label={t('Kaynak satırını kopyalayın', 'Copy the credit line', 'Quellenangabe kopieren')} from="credit" />
+        <p>{t('Haber hazırlıyorsanız tanıtım metinleri ve basın iletişimi basın odasındadır.', 'If you are writing a story, the press room has texts and the press contact.', 'Für Ihren Beitrag finden Sie Texte und den Pressekontakt im Presseraum.')}</p>
+        <a class="more" href={ctx.page('media')}><span>{registryLabel('media', ctx.locale)}</span><Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</div>
+<CopyScript />
+
+<style>
+  .store { position: absolute; }
+  .wrap { overflow-wrap: break-word; }
+  .parts { margin-block-end: var(--section); padding-block: var(--sp-2); border-block: var(--line-w) solid var(--c-line); }
+  .parts ul { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); list-style: none; }
+  .parts a { display: inline-flex; align-items: center; min-block-size: var(--hit); min-inline-size: var(--hit); }
+  .columns, .stack, .folders, .changes, .changes > div, .changes ul { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .columns { gap: var(--sp-7); }
+  .stack { gap: var(--sp-4); justify-items: start; }
+  .stack > * { max-inline-size: 100%; }
+  address { font-style: normal; white-space: pre-line; }
+  .stack > p { max-inline-size: var(--measure); }
+  .folders > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); padding-block: var(--sp-3); border-block-start: var(--line-w) solid var(--c-line); }
+  .folders dd span { display: block; color: var(--c-ink-2); font-size: var(--fs-small); }
+  .changes { gap: var(--sp-4); margin-block-start: var(--sp-7); }
+  .changes ul { gap: var(--sp-2); padding-inline-start: var(--sp-5); max-inline-size: var(--measure); }
+  .changes summary { min-block-size: var(--hit); padding-block: var(--sp-3); color: var(--c-primary-ink); font-weight: var(--fw-medium); cursor: pointer; }
+  .changes dl { display: grid; gap: var(--sp-4); }
+  .changes dt { font-weight: var(--fw-medium); }
+  .steps-list { display: grid; gap: var(--sp-3); padding-inline-start: var(--sp-5); max-inline-size: var(--measure); }
+  .steps-list li::marker { color: var(--c-primary-ink); font-weight: var(--fw-strong); }
+  @media (min-width: 40rem) { .folders > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+  @media (min-width: 56rem) {
+    .columns, .changes { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-8); }
+  }
+</style>

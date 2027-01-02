@@ -1,6 +1,8 @@
 import { translator } from '../i18n/pick.mjs';
 type Example = {labels: string[], frames: {cells: string[]}[]}
-const numeric = (value:string) => parseFloat(value.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.'))
+/** The first figure of a value: "€1,200", "1.200 €" and "8/10" give 1200, 1200 and 8. */
+export const numeric = (value:string) =>
+  parseFloat((value.match(/\d[\d.,]*/)?.[0] ?? '').replace(/[.,](?=\d{3}\b)/g,'').replace(',','.'))
 
 // Geometry is calculated from the same local sample as the text. Do not send the catalogue.
 export function signalFor(slug:string, example:Example, locale:string) {

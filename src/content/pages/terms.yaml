@@ -2,7 +2,7 @@ id: terms
 type: page
 owner: legal
 legal: true
-written: "2026-12-29"
+written: "2027-01-02"
 # Draft terms of use awaiting legal review. The governing law and the place of jurisdiction need the
 # owner's decision for the Turkish company: the `law` section stays demo until then.
 sections:
@@ -61,7 +61,7 @@ translations:
 
           ### Inhalte
 
-          Texte, Grafiken und Gestaltung der Website sind urheberrechtlich geschützt und fallen nicht unter die MIT-Lizenz. Die Rechte an den Texten liegen bei uns. Kurze Zitate mit Quellenangabe sind im gesetzlichen Rahmen erlaubt. Ohne unsere schriftliche Zustimmung dürfen Sie die Inhalte nicht über die gesetzlich erlaubten Zwecke hinaus vervielfältigen, verbreiten oder bearbeiten. Für KI-Systeme gilt die Erlaubnis im Abschnitt „Nutzung durch KI-Systeme“.
+          Texte, Grafiken und Gestaltung der Website sind urheberrechtlich geschützt und fallen nicht unter die MIT-Lizenz. Die Rechte an den Texten liegen bei uns. Kurze Zitate mit Quellenangabe sind im gesetzlichen Rahmen erlaubt. Ohne unsere schriftliche Zustimmung dürfen Sie die Inhalte nicht über die gesetzlich erlaubten Zwecke hinaus vervielfältigen, verbreiten oder bearbeiten. Die Pressetexte im [Presseraum](/~page/media) sind davon ausgenommen. Mit Quellenangabe dürfen Sie diese Texte vollständig verwenden. Für KI-Systeme gilt die Erlaubnis im Abschnitt „Nutzung durch KI-Systeme“.
 
           ### Marken
 
@@ -138,7 +138,7 @@ translations:
 
           ### Content
 
-          The texts, graphics and design of the website are protected by copyright and are not covered by the MIT licence. We hold the rights to the texts. Short quotations with attribution are permitted within the limits of the law. Without our written consent you may not reproduce, distribute or adapt the content beyond the purposes permitted by law. For AI systems, the permission in the section “Use by AI systems” applies.
+          The texts, graphics and design of the website are protected by copyright and are not covered by the MIT licence. We hold the rights to the texts. Short quotations with attribution are permitted within the limits of the law. Without our written consent you may not reproduce, distribute or adapt the content beyond the purposes permitted by law. The press texts in the [press room](/~page/media) are an exception: you may use them in full with attribution. For AI systems, the permission in the section “Use by AI systems” applies.
 
           ### Names
 
@@ -213,7 +213,7 @@ translations:
 
           ### İçerik
 
-          Sitedeki metinler, grafikler ve tasarım telif hakkıyla korunur. Bunlar MIT lisansının kapsamında değildir. Metinlerin hakları bize aittir. Kaynak gösterilerek yapılan kısa alıntılar yasal sınırlar içinde serbesttir. Yazılı onayımız olmadan içerikleri yasanın izin verdiği amaçların ötesinde çoğaltamaz, yayamaz ve uyarlayamazsınız. Yapay zekâ sistemleri için “Yapay zekâ kullanımı” bölümündeki izin geçerlidir.
+          Sitedeki metinler, grafikler ve tasarım telif hakkıyla korunur. Bunlar MIT lisansının kapsamında değildir. Metinlerin hakları bize aittir. Kaynak gösterilerek yapılan kısa alıntılar yasal sınırlar içinde serbesttir. Yazılı onayımız olmadan içerikleri yasanın izin verdiği amaçların ötesinde çoğaltamaz, yayamaz ve uyarlayamazsınız. [Basın odasındaki](/~page/media) basın metinleri bu kuralın istisnasıdır. Bu metinlerin tamamını kaynak göstererek kullanabilirsiniz. Yapay zekâ sistemleri için “Yapay zekâ kullanımı” bölümündeki izin geçerlidir.
 
           ### Adlar
 

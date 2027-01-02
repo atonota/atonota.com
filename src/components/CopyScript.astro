@@ -1,0 +1,32 @@
+---
+// The one script behind every copy button (CopyButton.astro and the company examples). A page loads it once.
+// The part that holds the buttons carries data-copy-root, data-success and data-error. A button carries its
+// text (data-copy) or the id of the element with the paragraphs to copy (data-copy-from).
+// When the browser refuses, the message says so and the text on the page is selected, ready to copy by hand.
+---
+<script is:inline>
+  document.querySelectorAll('[data-copy-root]').forEach(root=>{
+    const notice=root.querySelector('[data-notice]');
+    let version=0;
+    root.querySelector('[data-pickers]')?.addEventListener('click',()=>version++);
+    root.querySelectorAll('[data-copy],[data-copy-from]').forEach(button=>{
+      button.hidden=false;
+      button.addEventListener('click',async ()=>{
+        const id=++version;
+        const status=button.parentElement.querySelector('[data-copy-status]') ?? notice;
+        const source=document.getElementById(button.dataset.copyFrom);
+        root.querySelectorAll('[data-copy-status]').forEach(el=>el.textContent='');
+        status.textContent='';
+        try{
+          await navigator.clipboard.writeText(source ? [...source.children].map(el=>el.textContent.trim()).join('\n\n') : button.dataset.copy);
+          if(version===id) status.textContent=root.dataset.success;
+        }catch{
+          if(version===id) {
+            status.textContent=root.dataset.error;
+            if(source) getSelection().selectAllChildren(source);
+          }
+        }
+      });
+    });
+  });
+</script>

@@ -171,7 +171,7 @@ translations:
         text: Only where every party has specifically authorised public release of those financial figures alongside the company name.
       q_apply:
         title: How can a founding team introduce a technology venture for investment?
-        text: Draft a non-confidential five-question summary on the founder applications page after reviewing our fifteen technology domains under our focus.
+        text: Draft a short, non-confidential summary on the founder applications page after reviewing our fifteen technology domains under our focus.
       cta:
         title: Portfolio disclosure enquiries
         text: Prepare a verification request on disclosed records directly with the enquiry form on this page.
@@ -243,7 +243,7 @@ translations:
         text: Yalnızca tarafların unvan dışında mali tutar ve pay oranının yayımlanmasına ayrıca izin verdiği durumlarda yer verilir.
       q_apply:
         title: Girişimimizi yatırım değerlendirmesi için nereden tanıtabiliriz?
-        text: Önce yatırım alanlarımız sayfasındaki on beş teknoloji başlığını inceleyebilir, ardından girişim başvurusu sayfasındaki beş soruluk özet aracını kullanabilirsiniz.
+        text: Önce yatırım alanlarımız sayfasındaki on beş teknoloji başlığını inceleyebilir, ardından girişim başvurusu sayfasındaki kısa başvuru formunu kullanabilirsiniz.
       cta:
         title: Portföy kayıtları hakkında bilgi alın
         text: Yayımlanan ortaklık kayıtlarına ilişkin doğrulama talebinizi doğrudan bu sayfadaki form üzerinden hazırlayabilirsiniz.

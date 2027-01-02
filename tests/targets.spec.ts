@@ -16,7 +16,7 @@ async function overlapsOutsideOpenMenu(page: Page) {
   const covered = await page.evaluate(() => {
     const menu = document.querySelector('#site-nav[data-open]')?.getBoundingClientRect();
     if (!menu) return [];
-    return Array.from(document.querySelectorAll<HTMLElement>('main a[href], main button, main summary, main label.chip-option')).filter((el) => {
+    return Array.from(document.querySelectorAll<HTMLElement>('.access-tab > button, main a[href], main button, main summary, main label.chip-option, main .segments > label')).filter((el) => {
       const r = el.getBoundingClientRect();
       const [left, right, top, bottom] = [Math.max(r.left, menu.left), Math.min(r.right, menu.right), Math.max(r.top, menu.top), Math.min(r.bottom, menu.bottom)];
       if (right - left <= 1 || bottom - top <= 1) return false;

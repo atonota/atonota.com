@@ -1,13 +1,22 @@
 ---
 import ReadingPaths from '../components/ReadingPaths.astro';
-import CompanyLab from '../components/CompanyLab.astro';
 // A detail record: a portfolio company, a news item, a report or a job.
 // Every detail page links back to its listing page; relations are shown in both directions
 // (a portfolio company lists its news, a news item names its companies).
 // Repeated building blocks (figures, bars, quote, milestones) reuse the section renderer
 // with a small section list built from the record.
 import PageHead from '../components/PageHead.astro';
+import EasySummary from '../components/EasySummary.astro';
 import ProductDetail from '../components/ProductDetail.astro';
+import IdpassFlow from '../components/IdpassFlow.astro';
+import IdpassDetail from '../components/IdpassDetail.astro';
+import { idpassPage } from '../data/idpass.mjs';
+import { pick, translator } from '../i18n/pick.mjs';
+import ProductOverview from '../components/ProductOverview.astro';
+import ProductFlow from '../components/ProductFlow.astro';
+import { corecoreFlow } from '../data/corecore-flow.mjs';
+import { platformFacts } from '../data/platform-facts.mjs';
+import productStatus from '../product-status.json';
 import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import Form from '../components/Form.astro';
@@ -76,6 +85,24 @@ const BANDS: Record<string, { intent: string; photos: string[] }> = {
 };
 // The headings of the article body form the "On this page" list in the side column.
 const tocItems = [...String(tr.body_html ?? '').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], label: m[2].replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') }));
+// The idpass page has detailed sections of its own below the article text; the list names them too.
+const stateLabels = collection === 'portfolio' && (productStatus.products as any)[record.id]?.labels;
+const productState = stateLabels && pick(stateLabels, locale);
+const detailed = collection === 'portfolio' && record.id === 'idp-pass';
+if (detailed) {
+  const page = idpassPage(translator(locale));
+  tocItems.push({ id: 'labels', label: page.labels.title }, ...page.sections.map((s: any) => ({ id: s.id, label: s.title })));
+}
+// corecore shows the same facts here as in the comparison on the product status page.
+const facts = collection === 'portfolio' && !detailed && (platformFacts as any)[record.id] ? pick((platformFacts as any)[record.id], locale) : null;
+const overview = facts && {
+  what: tr.summary,
+  who: facts.who.map(([role, gain]: string[]) => ({ role, gain })),
+  before: facts.before,
+  after: facts.after,
+  features: facts.features.map(([title, text]: string[]) => ({ title, text })),
+  limits: facts.limits,
+};
 const bandPhoto = BANDS[collection]?.photos.find((id) => id !== record.image);
 const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page('contact', { intent: BANDS[collection].intent }), key: `detail.band.${collection}` } : null;
 ---
@@ -91,6 +118,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
       {tr.hq && <div><dt>{ctx.t('portfolio.hq')}</dt><dd>{tr.hq}</dd></div>}
     </dl>
   )}
+  {productState && <p>{productState}</p>}
   {collection === 'news' && (
     <p class="detail-meta">
       <time datetime={record.date}>{ctx.date(record.date)}</time>
@@ -123,8 +151,10 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
     {requestReport && <a class="btn btn-primary" href={requestReport}>{ctx.t('report.request')}<Icon name="arrow" /></a>}
     {listing && <a class="btn btn-secondary" href={listing}>{ctx.t(`detail.back.${collection}`)}</a>}
   </div>
+  <EasySummary ctx={ctx} id={where} />
 </PageHead>
-  {collection === 'portfolio' && <CompanyLab lang={locale.slice(0, 2)} path={'portfoy/' + record.id} ctx={ctx} record={record} />}
+  {detailed && <IdpassFlow ctx={ctx} record={record} />}
+  {overview && <ProductOverview copy={overview} locale={locale}><ProductFlow flow={pick(corecoreFlow, locale)} locale={locale} /></ProductOverview>}
 
 {blocks?.before && <Sections ctx={ctx} record={blocks.before} where={where} />}
 
@@ -149,7 +179,11 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
 <div class="section">
   <div class="wrap article-layout">
     <article class="article">
-      <div class="prose prose-article" set:html={html(tr.body_html)} />
+      {detailed ? (
+        <IdpassDetail ctx={ctx} record={record} toc={tocItems}><div class="prose prose-article" set:html={html(tr.body_html)} /></IdpassDetail>
+      ) : (
+        <div class="prose prose-article" set:html={html(tr.body_html)} />
+      )}
     </article>
     <aside class="article-aside" aria-label={ctx.t('detail.aside')}>
       <Toc ctx={ctx} items={tocItems} />

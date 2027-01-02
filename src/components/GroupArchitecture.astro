@@ -78,14 +78,14 @@ const content: Record<
       },
       {
         code: '03',
-        badge: 'Ortak yazılım mimarisi',
+        badge: 'Ortak yazılım yatırımları',
         title: 'Kimlik ve Platform Altyapısı',
         entity: `${site.idpass.name} ve ${site.corecore.name} (geliştiriliyor)`,
-        lead: 'Kimlik doğrulama ve çok şirketli iş yazılımı katmanları ayrı teknik mimariler olarak geliştirilir ve dış girişim yatırımlarından ayrı izlenir.',
+        lead: `${site.idpass.name} ve ${site.corecore.name}, ${site.holdingName} yatırımıdır. ${site.holdingName}, Aralık 2025’ten beri ikisinin de yatırımcısıdır.`,
         authorityLabel: 'Karar ve temsil yetkisi',
         authority: `${site.idpass.name} oturum açan kullanıcının kimliğini doğrular. ${site.corecore.name} mimarisi ise şirket üyeliğini ve uygulama içi işlem yetkisini denetler.`,
         boundaryLabel: 'Sözleşme ve sorumluluk sınırı',
-        boundary: `${site.corecore.name} tasarımında her şirket için ayrı site ve ayrı veritabanı öngörülür. Aynı altyapıyı kullanmak iki şirketin kayıtlarını veya ortaklık yapısını birleştirmez.`,
+        boundary: 'Aynı altyapıyı kullanmak ortaklık yapısını değiştirmez. Her şirket kendi sözleşmelerinden sorumlu kalır.',
         recordLabel: 'Doğrulama kaydı',
         recordText: 'Her iki platform da geliştirme aşamasındadır ve canlı ticari kayıt henüz açık değildir.',
         links: [
@@ -155,14 +155,14 @@ const content: Record<
       },
       {
         code: '03',
-        badge: 'Shared software architecture',
+        badge: 'Shared software investments',
         title: 'Identity and Platform Infrastructure',
         entity: `${site.idpass.name} and ${site.corecore.name} (in development)`,
-        lead: 'Authentication and multi-company application platform layers are developed as dedicated technical architectures, tracked separately from external venture investments.',
+        lead: `${site.idpass.name} and ${site.corecore.name} are ${site.holdingName} investments. ${site.holdingName} has been an investor in both since December 2025.`,
         authorityLabel: 'Decision and representation authority',
         authority: `${site.idpass.name} verifies the identity of a user signing in. The ${site.corecore.name} design governs company membership and task-level permissions within applications.`,
         boundaryLabel: 'Contractual and legal boundary',
-        boundary: `The ${site.corecore.name} architecture specifies a separate site and database per company. Sharing technical infrastructure never merges company records or equity ownership.`,
+        boundary: 'Sharing technology does not change who owns a company. Each company stays responsible for its own contracts.',
         recordLabel: 'Verification record',
         recordText: 'Both platforms remain in development and are not yet open for commercial registration.',
         links: [
@@ -232,14 +232,14 @@ const content: Record<
       },
       {
         code: '03',
-        badge: 'Gemeinsame Softwarearchitektur',
+        badge: 'Gemeinsame Softwarebeteiligungen',
         title: 'Identitäts- und Plattforminfrastruktur',
         entity: `${site.idpass.name} und ${site.corecore.name} (in Entwicklung)`,
-        lead: 'Authentifizierung und mandantenfähige Anwendungsplattform entstehen als eigene technische Architekturen und werden getrennt von externen Beteiligungen geführt.',
+        lead: `${site.idpass.name} und ${site.corecore.name} sind Beteiligungen von ${site.holdingName}. ${site.holdingName} ist seit Dezember 2025 in beide investiert.`,
         authorityLabel: 'Entscheidungs- und Vertretungsbefugnis',
         authority: `${site.idpass.name} prüft die Identität bei der Anmeldung. Das Konzept von ${site.corecore.name} regelt Unternehmensmitgliedschaft und Berechtigungen je Vorgang.`,
         boundaryLabel: 'Vertrags- und Haftungsgrenze',
-        boundary: `Die Architektur von ${site.corecore.name} sieht je Unternehmen eine eigene Website und Datenbank vor. Gemeinsame Technik verbindet weder Datenbestände noch Eigentumsverhältnisse.`,
+        boundary: 'Gemeinsame Technik ändert nichts an den Eigentumsverhältnissen. Jedes Unternehmen bleibt für seine eigenen Verträge verantwortlich.',
         recordLabel: 'Prüfungsgrundlage',
         recordText: 'Beide Plattformen befinden sich in Entwicklung und sind noch nicht für den produktiven Betrieb geöffnet.',
         links: [
@@ -672,7 +672,15 @@ const copy = pick(content, ctx.locale);
     border-block-start: var(--line-w) solid var(--c-inverse-line);
   }
 
+  /* A long German word wraps inside its link at large text sizes. */
+  .tier-links li,
+  .tier-links span {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .tier-links .more {
+    max-width: 100%;
     color: var(--c-inverse-link);
   }
 

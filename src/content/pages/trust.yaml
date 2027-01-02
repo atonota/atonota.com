@@ -1,85 +1,85 @@
 id: trust
 type: page
 owner: company
+# The view of this page is src/components/trust/TrustCentre.astro. The claims and their evidence are in
+# src/data/trust.mjs; this record holds the promise and the security report section.
 sections:
   - id: intro
     type: statement
   - id: report
     type: steps
-    band: true
     items:
       - { id: scope }
       - { id: impact }
       - { id: details }
-  - id: privacy
-    type: statement
+      - { id: omit }
 translations:
   tr-TR:
     status: published
     title: "Güven merkezi"
-    summary: "Bu site, {{corecore}} ve {{idpass}} ile ilgili güvenlik bildirimlerini özel kanallardan alıyoruz. Ayrıntıları kamuya açıklamadan önce bize iletin."
+    summary: "Verinizi nasıl koruduğumuzu, her iddianın kanıtını açarak gösteriyoruz."
     texts:
       intro:
         title: "Güvenlik açığı bildirimi"
         lead: "Bildiriminizi {{email}} adresine gönderin."
-        md: "Konu satırına “Güvenlik açığı” ve ürün adını yazın. GitHub’da herkese açık kayıt oluşturmayın. Parola, erişim anahtarı veya kişisel veri göndermeyin. Siteyle ilgili sorunlar için [GitHub üzerinden özel bildirim gönderin]({{site_repo}}/security/advisories/new)."
+        md: "Konu satırına “Güvenlik açığı” ve ürünün adını yazın. Site, {{corecore}} ve {{idpass}} için aynı adresi kullanın. Siteyle ilgili sorunlarda [GitHub üzerinden özel bildirim de gönderebilirsiniz]({{site_repo}}/security/advisories/new). Ayrıntıları herkese duyurmadan önce bize iletin. GitHub’da herkese açık kayıt oluşturmayın."
       report:
-        title: "Bildiriminize neler ekleyebilirsiniz?"
+        title: "Bildirime ekleyin"
       scope:
         title: "Etkilenen bölüm"
-        text: "Sayfanın adresini veya ürünün sürümünü belirtin. Bağlantıdaki özel bilgileri silin."
+        text: "Sayfanın adresini veya ürünün sürümünü yazın. Bağlantıdaki özel bilgileri silin."
       impact:
         title: "Olası etki"
-        text: "Ne olmasını bekliyordunuz? Bunun yerine ne gördünüz?"
+        text: "Beklediğiniz sonucu yazın. Ardından gördüğünüz sonucu yazın."
       details:
         title: "Gözlemleriniz"
-        text: "Sorunu fark ettiğiniz adımları anlatın. Başkalarının verilerine erişmeyin. Hizmeti aksatacak denemeler yapmayın."
-      privacy:
-        title: "Gizlilik ve destek"
-        md: "[Gizlilik bildiriminde](/~page/privacy) bu sitenin verilerinizi nasıl işlediğini okuyun. Ürün desteği için [iletişim kanallarına](/~page/contact) bakın."
+        text: "Sorunu fark ettiğiniz adımları sırayla anlatın. Gözlem saatini ekleyin."
+      omit:
+        title: "Göndermeyin ve yapmayın"
+        text: "Parola, erişim anahtarı, oturum bilgisi veya kişisel veri göndermeyin. Ekran görüntüsündeki kişisel bilgileri kapatın. Başkalarının verilerine erişmeyin. Hizmeti aksatacak denemeler yapmayın."
   en-GB:
     status: published
     title: "Trust centre"
-    summary: "We receive security reports about this site, {{corecore}} and {{idpass}} through private channels. Please contact us before disclosing details publicly."
+    summary: "We show how we protect your data by opening the evidence behind every claim."
     texts:
       intro:
         title: "Report a vulnerability"
         lead: "Email your report to {{email}}."
-        md: "Include “Security vulnerability” and the product name in the subject. Avoid public GitHub issues. Leave out passwords, access keys and personal data. For website issues, [report privately on GitHub]({{site_repo}}/security/advisories/new)."
+        md: "Put “Security vulnerability” and the product name in the subject. Use the same address for this site, {{corecore}} and {{idpass}}. For website issues, you can also [report privately on GitHub]({{site_repo}}/security/advisories/new). Please contact us before you disclose details publicly. Avoid public GitHub issues."
       report:
-        title: "What to include"
+        title: "Include"
       scope:
         title: "Affected area"
-        text: "Identify the page or product version. Remove sensitive information from links."
+        text: "Name the page or product version. Remove private information from links."
       impact:
         title: "Potential impact"
-        text: "What did you expect to happen? What did you see instead?"
+        text: "Describe the result you expected. Then describe the result you saw."
       details:
         title: "Observations"
-        text: "Describe the steps that led to your discovery. Avoid accessing other people’s data or disrupting services."
-      privacy:
-        title: "Privacy and support"
-        md: "Read our [privacy notice](/~page/privacy) to see how this site handles your data. For product support, [contact us](/~page/contact)."
+        text: "List the steps that led to your discovery in order. Add the time."
+      omit:
+        title: "What to leave out and avoid"
+        text: "Leave out passwords, access keys, session data and personal data. Redact personal details in screenshots. Do not access other people’s data. Do not run tests that disrupt the service."
   de-DE:
     status: published
     title: "Vertrauenszentrum"
-    summary: "Für Sicherheitsmeldungen zu dieser Website, {{corecore}} und {{idpass}} stehen vertrauliche Wege bereit. Bitte melden Sie uns Details vor der Veröffentlichung."
+    summary: "Wir zeigen, wie wir Ihre Daten schützen, und legen zu jeder Aussage den Nachweis offen."
     texts:
       intro:
         title: "Sicherheitslücke melden"
         lead: "Senden Sie Ihren Bericht an {{email}}."
-        md: "Nennen Sie im Betreff „Sicherheitslücke“ und den Produktnamen. Verzichten Sie auf öffentliche GitHub-Einträge. Senden Sie keine Passwörter, Zugriffsschlüssel oder personenbezogenen Daten. Für diese Website können Sie [eine vertrauliche Meldung auf GitHub erstellen]({{site_repo}}/security/advisories/new)."
+        md: "Nennen Sie im Betreff „Sicherheitslücke“ und den Produktnamen. Die Adresse gilt für diese Website, {{corecore}} und {{idpass}}. Zu dieser Website können Sie auch [eine vertrauliche Meldung auf GitHub erstellen]({{site_repo}}/security/advisories/new). Melden Sie uns Einzelheiten bitte vor der Veröffentlichung. Verzichten Sie auf öffentliche GitHub-Einträge."
       report:
-        title: "Was gehört in den Bericht?"
+        title: "Das gehört in den Bericht"
       scope:
         title: "Betroffener Bereich"
         text: "Nennen Sie die Seite oder die Produktversion. Entfernen Sie vertrauliche Angaben aus Links."
       impact:
         title: "Mögliche Folgen"
-        text: "Was hatten Sie erwartet? Was ist stattdessen passiert?"
+        text: "Beschreiben Sie das erwartete Ergebnis. Beschreiben Sie dann, was Sie gesehen haben."
       details:
         title: "Beobachtungen"
-        text: "Beschreiben Sie die Schritte bis zur Entdeckung. Greifen Sie nicht auf fremde Daten zu. Vermeiden Sie Störungen des Betriebs."
-      privacy:
-        title: "Datenschutz und Hilfe"
-        md: "Unsere [Datenschutzerklärung](/~page/privacy) erläutert, wie diese Website Ihre Daten verarbeitet. Bei Produktfragen [kontaktieren Sie uns](/~page/contact)."
+        text: "Beschreiben Sie die Schritte bis zur Entdeckung der Reihe nach. Ergänzen Sie die Uhrzeit."
+      omit:
+        title: "Bitte weglassen und unterlassen"
+        text: "Senden Sie keine Passwörter, Zugriffsschlüssel, Sitzungsdaten oder personenbezogenen Daten. Schwärzen Sie persönliche Angaben auf Bildschirmfotos. Greifen Sie nicht auf fremde Daten zu. Vermeiden Sie Tests, die den Betrieb stören."

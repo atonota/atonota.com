@@ -76,6 +76,7 @@ const portfolio = ctx.records.portfolio.filter((p: any) => p.translations[locale
         <ul class="footer-inline">
           {bottom.map((link) => <li><a class="footer-link" href={link.href}>{link.label}</a></li>)}
           <li><button class="footer-link footer-button" type="button" data-consent-open hidden>{ctx.t('footer.cookieSettings')}</button></li>
+          <li><button class="footer-link footer-button" type="button" data-access-open hidden>{ctx.t('access.title')}</button></li>
         </ul>
       </nav>
       {social.length > 0 && (

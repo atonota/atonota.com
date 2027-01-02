@@ -87,18 +87,19 @@ html:has(.site-header [aria-expanded="true"], .select-button[aria-expanded="true
   z-index: 19;
 }
 
-/* The language window: the scrim also covers the header and the skip links while the window is on the
-   page. The package closes the dialog at once and removes it when its transition has ended. */
-html:has(.language-dialog) .scrim {
+/* The language window and the window with the accessibility settings: the scrim also covers the header and the skip
+   links while the window is on the page. The scripts close the dialog at once and remove it when its transition has
+   ended. */
+html:has(.language-dialog, .access-dialog) .scrim {
   z-index: 35;
 }
 
-html:has(.language-dialog[open]) .scrim {
+html:has(.language-dialog[open], .access-dialog[open]) .scrim {
   opacity: 1;
   pointer-events: auto;
 }
 
-.language-dialog {
+:is(.language-dialog, .access-dialog) {
   /* WebKit does not run a transition on the way to display: none, so the closed window keeps its box
      and visibility hides it. "overlay" keeps it in the top layer while it leaves, where supported. */
   display: block;
@@ -112,24 +113,24 @@ html:has(.language-dialog[open]) .scrim {
   transition-behavior: allow-discrete;
 }
 
-.language-dialog[open] {
+:is(.language-dialog, .access-dialog)[open] {
   visibility: visible;
   opacity: 1;
 }
 
 @starting-style {
-  .language-dialog[open] {
+  :is(.language-dialog, .access-dialog)[open] {
     opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .language-dialog:not([open]) {
+  :is(.language-dialog, .access-dialog):not([open]) {
     translate: 0 var(--sp-3);
   }
 
   @starting-style {
-    .language-dialog[open] {
+    :is(.language-dialog, .access-dialog)[open] {
       translate: 0 var(--sp-3);
     }
   }
@@ -659,6 +660,8 @@ html[data-still] .band-photo[data-near] .band-media {
   height: 100%;
 }
 html[data-still] .reading-progress { display: none; }
+/* Without the progress bar the focused main content has its bar right under the header. */
+html[data-still] { --progress-top: var(--header-h, 0px); }
 html[data-still] :is(.hero-media,.page-head-media,.split-media) img.photo {
   translate: none;
 }

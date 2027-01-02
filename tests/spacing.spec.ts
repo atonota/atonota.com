@@ -17,8 +17,10 @@ for (const width of [320,393,768,1440]) {
     expect(boxes).toHaveLength(3);
     for(const y of new Set(boxes.map(b=>b[2]))){
       const row=boxes.filter(b=>b[2]===y);
-      expect(row[0][0]).toBe(0);
-      expect(row.at(-1)![1]).toBe(0);
+      // The shared frame keeps the same small room on both sides.
+      expect(row[0][0]).toBeGreaterThan(0);
+      expect(row[0][0]).toBeLessThanOrEqual(8);
+      expect(Math.abs(row.at(-1)![1]-row[0][0])).toBeLessThanOrEqual(1);
       for(const b of row) expect(Math.abs(b[3]-row[0][3])).toBeLessThanOrEqual(1);
     }
     expect(await list.locator('.mark').count()).toBe(0);

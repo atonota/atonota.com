@@ -1,0 +1,37 @@
+---
+import { pick, translator } from '../../i18n/pick.mjs';
+interface Props { ctx: any; steps: any[]; start?: number }
+const { ctx, steps, start = 1 } = Astro.props;
+const t = translator(ctx.locale);
+const text = (value: any): string => pick(value, ctx.locale);
+const product = (slug: string) => ctx.tr(ctx.records.products.find((p: any) => p.id === `product-${slug}`)).title;
+---
+<ol class="steps-of-case" role="list" start={start}>
+  {steps.map((step, i) => (
+    <li>
+      <span class="number">{start + i}</span>
+      <p><strong>{text(step.who)}</strong>{' '}{text(step.does)}</p>
+      <p class="passes"><span class="label">{t('Aktarılan bilgi', 'Passed on', 'Weitergegeben')}</span>{' '}<span>{text(step.passes)}</span></p>
+      <p class="product"><span class="label">{t('Planlanan ürün', 'Planned product', 'Geplantes Produkt')}</span>{' '}<a href={ctx.record('products', `product-${step.product}`)}>{product(step.product)}</a></p>
+    </li>
+  ))}
+</ol>
+<style>
+  ol { container: case-steps / inline-size; display: grid; list-style: none; }
+  li { display: grid; gap: var(--sp-2) var(--sp-3); grid-template-columns: 1.5em minmax(0, 1fr); padding-block: var(--sp-4); }
+  li + li { border-block-start: var(--line-w) solid var(--c-line); }
+  li > * { grid-column: 2; }
+  li > .number { grid-column: 1; grid-row: 1; color: var(--c-primary-ink); font-weight: var(--fw-strong); }
+  /* Large text on a phone: the number stands above the text, which then has the whole width. */
+  @container case-steps (max-width: 13rem) {
+    li { grid-template-columns: minmax(0, 1fr); }
+    li > *, li > .number { grid-column: 1; grid-row: auto; }
+  }
+  strong { display: block; font-weight: var(--fw-medium); }
+  .label { display: block; color: var(--c-ink-2); font-size: var(--fs-small); }
+  a { display: inline-block; max-inline-size: 100%; min-block-size: var(--hit); padding-block: var(--sp-2); color: var(--c-primary-ink); }
+  @media (min-width: 60rem) {
+    li { grid-template-columns: 1.5em minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); column-gap: var(--sp-5); }
+    li > * { grid-column: auto; grid-row: 1; }
+  }
+</style>

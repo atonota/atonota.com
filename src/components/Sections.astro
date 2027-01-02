@@ -1,4 +1,5 @@
 ---
+import EasySummary from './EasySummary.astro';
 import Institution from './Institution.astro';
 import CompanyLab from './CompanyLab.astro';
 // Renders the `sections` list of a page record. Each section reads its text from the translation's
@@ -99,6 +100,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
             )}
           </div>
         </section>
+        <div class="wrap hero-easy"><EasySummary ctx={ctx} id={record.id} /></div>
         </>
       );
     }

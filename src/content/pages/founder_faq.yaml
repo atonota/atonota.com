@@ -67,7 +67,7 @@ translations:
         text: Tahmini rakam uydurmak yerine hangi ölçümün henüz yapılmadığını ve o ölçümü hangi deneyle elde etmeyi planladığınızı açıkça yazın.
       readiness:
         title: Başvuru öncesi hızlı kontrol tablosu
-        text: Gönderim düğmesine basmadan önce beş temel noktayı doğrulayın.
+        text: Gönderim düğmesine basmadan önce dört temel noktayı doğrulayın.
         caption: Girişim başvurusu öncesinde içerik ve gizlilik kontrol listesi
         head:
           - "Kontrol kalemi"

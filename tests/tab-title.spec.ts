@@ -50,11 +50,11 @@ test('the plan page: no plan and no tab title holds a middle dot, a long dash or
 });
 
 // The icon of a link stays with its last word, also when the link takes two lines.
-for (const [path, width] of [['de/medienzentrum', 320], ['de/medienzentrum', 768], ['tr/basin-ve-marka', 320]] as const) {
+for (const [path, width] of [['de/marke', 320], ['de/marke', 768], ['tr/marka', 320]] as const) {
   if (live([path]).length) test(`/${path} at ${width} px: the icon of a brand link follows its text`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await open(page, path);
-    const gaps = await page.locator('.brand-kit .more:has(svg)').evaluateAll((links) => links.filter((a) => a.getClientRects().length).map((a) => {
+    const gaps = await page.locator('[data-brand-centre] .more:has(svg)').evaluateAll((links) => links.filter((a) => a.getClientRects().length).map((a) => {
       const icon = a.querySelector('svg')!.getBoundingClientRect();
       const range = document.createRange();
       range.selectNodeContents(a);

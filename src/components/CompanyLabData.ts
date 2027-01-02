@@ -41,9 +41,6 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
   const sales = t('Satış','Sales','Vertrieb');
   const stock = t('Depo','Warehouse','Lager');
   const team = t('Ekip üyesi','Team member','Teammitglied');
-  const manager = t('Yönetici','Manager','Leitung');
-  const order = t('Sipariş','Order','Bestellung');
-  const leave = t('İzin talebi','Leave request','Urlaubsantrag');
   const repo = (id:string, suffix='') => id === 'core' ? link('corecore',site.corecore.repoUrl+suffix) : link('idpass',site.idpass.repoUrl+suffix);
   const product = (slug:string) => {
     const item = ctx.records.products.find((r:any)=>r.id==='product-'+slug);
@@ -51,9 +48,9 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
   };
   switch (path) {
     case '': return {title:t('AtonotA ile iletişim','Connect with AtonotA','Kontakt zu AtonotA'),style:'route',choices:[
-      {label:t('Kurucular','Founders','Gründungsteams'),body:t('Girişiminizi kısa bir e-postayla tanıtabilirsiniz. Kurucu rehberlerimizde örnekler bulabilirsiniz.', 'A short email is enough to introduce your company. Our founder guides include examples.', 'Eine kurze E-Mail genügt für die Vorstellung. Unsere Leitfäden enthalten Beispiele.'),links:pages('founders','founder_library')},
+      {label:t('Kurucular','Founders','Gründungsteams'),body:t('Birkaç soruyu yanıtlayın. Başvuru özetini kendi e-postanızdan siz gönderin. Kurucu rehberlerimizde örnekler var.', 'Answer a few questions. You then send the summary from your own email. Our founder guides include examples.', 'Beantworten Sie einige Fragen. Die Zusammenfassung senden Sie dann aus Ihrem eigenen E-Mail-Programm. Unsere Leitfäden enthalten Beispiele.'),links:pages('founders','founder_library')},
       {label:t('Yatırımcılar','Investors','Investoren'),body:t('Yatırım kararlarımıza yön veren ölçütleri ve kamuya açıklayabildiğimiz bilgileri paylaşıyoruz.', 'We share our investment criteria and the details we have permission to publish.', 'Wir erläutern unsere Kriterien und veröffentlichen Angaben zu Beteiligungen, sobald sie freigegeben sind.'),links:pages('approach','portfolio','capital')},
-      {label:t('Basın','Media','Presse'),body:t('Şirket profili, yönetim bilgileri ve marka dosyaları basın mensuplarının kullanımına açıktır.', 'Journalists can access our company profile, governance information and brand assets.', 'Für Medien stehen unser Unternehmensprofil, Angaben zur Unternehmensführung und Markenmaterial bereit.'),links:pages('media','about','stewardship')}
+      {label:t('Basın','Media','Presse'),body:t('Şirket tanıtımı ve ürünlerin bugünkü durumu basın odasındadır. Logo dosyaları marka sayfasındadır.', 'The press room holds the company description and the present state of the products. The logo files are on the brand page.', 'Im Presseraum finden Sie das Unternehmensprofil und den Stand der Produkte. Die Logodateien liegen auf der Seite Marke.'),links:pages('media','brand','about')}
     ]};
     case 'grup-yapisi': return {
       title:t('Muhatap ve karar sınırı rehberi','Counterparty and authority guide','Leitfaden zu Zuständigkeit und Rechtsträgern'),
@@ -89,7 +86,7 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       ]
     };
     case 'hakkimizda': return {
-      title:t('AtonotA’yı hangi rolden inceliyorsunuz?','Explore AtonotA from your perspective','AtonotA aus Ihrer Perspektive'),
+      title:t('AtonotA’yı rolünüze göre inceleyin','Explore AtonotA from your perspective','AtonotA aus Ihrer Perspektive'),
       style:'register',
       choices:[
         {
@@ -112,9 +109,9 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
         },
         {
           label:t('Araştırma ve mühendislik','Research and engineering','Forschung und Technik'),
-          body:t('Çok şirketli veri izolasyonu, açık kimlik standartları ve 15 teknoloji alanındaki ekonomik darboğazlar Ar-Ge gündemimizi oluşturur.','Multi-company data isolation, open identity standards and bottlenecks across 15 technology fields shape our R&D agenda.','Mandantengetrennte Datenhaltung, offene Identitätsstandards und Engpässe in 15 Technologiefeldern prägen unsere Forschung.'),
+          body:t('Veri ayrımı, açık kimlik standartları ve 15 teknoloji alanındaki ekonomik darboğazlar Ar-Ge gündemimizi oluşturur.','Data separation, open identity standards and bottlenecks across 15 technology fields shape our R&D agenda.','Datentrennung, offene Identitätsstandards und Engpässe in 15 Technologiefeldern prägen unsere Forschung.'),
           columns:[
-            [t('Teknik odak','Technical focus','Technischer Fokus'),t('Şirket başına ayrı veritabanı tasarımı ve bağlama duyarlı yetki denetimi.','Database-per-company architecture and context-bound permission checks.','Datenbanktrennung je Unternehmen und kontextgebundene Berechtigungsprüfung.')],
+            [t('Teknik odak','Technical focus','Technischer Fokus'),t('Şirketlerin kayıtlarını ayırmak ve kişinin yetkisini her işlemde kontrol etmek.','Keeping company records apart and checking permissions for every action.','Firmendaten trennen und Rechte bei jedem Vorgang prüfen.')],
             [t('Açık kaynaklar','Open sources','Offene Quellen'),t('Mimari belgeleri, açık depoları ve güvenli bildirim kanalını inceleyin.','Review architectural documentation, public repositories and private reporting.','Prüfen Sie Architekturdokumente, öffentliche Repositories und den Sicherheitsmeldeweg.')]
           ],
           links:pages('research','open_source','investment_focus')
@@ -137,18 +134,18 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
         },
         {
           label:t('2. Şirket ve veri sınırı','2. Tenant boundary','2. Mandantengrenze'),
-          body:t('corecore mimarisi seçilen şirketin ayrı çalışma alanını ve yalnızca o şirkete ait veritabanını belirler.','The corecore design resolves the selected company’s dedicated site and isolated database.','Das Konzept von corecore ordnet die Anfrage der eigenen Website und Datenbank des gewählten Unternehmens zu.'),
+          body:t('corecore seçilen şirketi belirler ve kişinin o şirkete üye olup olmadığını kontrol eder.','corecore identifies the selected company and checks whether the person is a member.','corecore bestimmt das gewählte Unternehmen und prüft, ob die Person dort Mitglied ist.'),
           columns:[
-            [t('İzolasyon birimi','Isolation unit','Isolationseinheit'),t('Her şirket için ayrı site ve ayrı veritabanı öngörülür.','Each company is designed to run on a separate site and database.','Je Unternehmen sind eine eigene Website und eine getrennte Datenbank vorgesehen.')],
-            [t('Operasyonel sonuç','Operational effect','Betriebliche Wirkung'),t('Bir şirketin yedeği alınırken başka şirketlerin kayıtlarını ayıklamak gerekmez.','Backing up one company requires no filtering out of another company’s records.','Bei einer Datensicherung müssen keine fremden Unternehmensdaten herausgefiltert werden.')]
+            [t('Hedef','Aim','Ziel'),t('Şirketlerin kayıtlarını birbirinden ayırmak.','Keeping the records of companies apart.','Die Daten der Unternehmen voneinander trennen.')],
+            [t('Beklenen yarar','Expected benefit','Erwarteter Nutzen'),t('Bir şirketin yedeği tek başına alınabilecek.','One company can then be backed up on its own.','Ein Unternehmen lässt sich dann einzeln sichern.')]
           ],
           links:[core,page('product_status')]
         },
         {
           label:t('3. İşlem yetkisi','3. Action permission','3. Vorgangsberechtigung'),
-          body:t('Uygulama, kullanıcının o şirkette ilgili adımı başlatma veya onaylama iznini işlem anında ayrıca denetler.','The application checks separately whether the user holds permission for that specific action in that company.','Die Anwendung prüft gesondert, ob die Person genau diesen Schritt im gewählten Unternehmen ausführen darf.'),
+          body:t('corecore, kişinin o şirkette bu işi yapma iznini her işlemde ayrıca kontrol eder.','corecore checks separately whether the person may take that step in that company.','corecore prüft gesondert, ob die Person genau diesen Schritt im gewählten Unternehmen ausführen darf.'),
           columns:[
-            [t('Bağlam ayrımı','Context separation','Kontexttrennung'),t('Bir şirketteki yönetici yetkisi, aynı kullanıcının ikinci şirketindeki rolüne taşınmaz.','Administrative rights in one company never carry over to a second company.','Verwaltungsrechte aus einem Unternehmen gelten nicht in einem zweiten Unternehmen.')],
+            [t('Bağlam ayrımı','Context separation','Kontexttrennung'),t('Bir şirketteki yönetici yetkisi, aynı kullanıcının ikinci şirketindeki rolüne taşınmaz.','Administrative rights in one company are not meant to apply in a second company.','Verwaltungsrechte aus einem Unternehmen gelten nicht in einem zweiten Unternehmen.')],
             [t('Açık inceleme','Open inspection','Offene Prüfung'),t('Tasarım ilkelerini ve kaynak kodlarını açık kaynak sayfasından inceleyin.','Inspect design contracts and source repositories on the open-source page.','Prüfen Sie Entwurfsprinzipien und Quelltexte auf der Open-Source-Seite.')]
           ],
           links:pages('open_source','trust')
@@ -165,16 +162,6 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
       {label:t('İnceleme','Analysis','Analyse'),body:t('Bir alandaki görüşünüzü değiştiren bulguyu ve kaynağını anlatın.','Describe a finding that changed your view of a field and cite its source.','Nennen Sie einen Befund, der Ihre Einschätzung eines Bereichs verändert hat, und seine Quelle.'),links:pages('investment_focus')},
       {label:t('Karar notu','Decision memo','Entscheidungsvorlage'),body:t('İki seçeneği hangi ölçütle karşılaştırdınız ve hangi riski kabul ettiniz?','How did you compare two options and which risk did you accept?','Wie haben Sie zwei Optionen verglichen und welches Risiko nahmen Sie in Kauf?'),links:pages('approach')},
       {label:t('Kişisel katkı','Your contribution','Eigener Beitrag'),body:t('Ekibin sonucunu ve kendi sorumluluğunuzu ayrı ayrı belirtin. Gizli belgeleri paylaşmayın.','Distinguish your role from the team’s result. Leave out confidential material.','Beschreiben Sie Ihren Beitrag und das Teamergebnis getrennt. Verzichten Sie auf vertrauliche Unterlagen.'),links:[mail(t('Kariyer','Careers','Karriere'))]}
-    ]};
-    case 'ekosistem': return {style:'flow',title:t('Kimlikten uygulamaya','From identity to application','Von der Identität zur Anwendung'),choices:[
-      {label:'idpass',body:t('Oturumu açan kişiyi doğrulamak, o kişiye şirket kayıtlarını değiştirme hakkı vermez.','Verifying a user’s identity does not grant permission to edit company records.','Die Anmeldung allein berechtigt nicht dazu, Firmendaten zu ändern.'),links:[identity]},
-      {label:'corecore',body:t('Platform tasarımında şirket seçimi hangi veri tabanının kullanılacağını belirler.','In the platform design, the selected company determines which database is used.','Im Plattformkonzept bestimmt die ausgewählte Firma, welche Datenbank verwendet wird.'),links:[core]},
-      {label:t('İş uygulamaları','Business applications','Geschäftsanwendungen'),body:t('Bir faturayı görmek ve onaylamak iki ayrı işlemdir. Uygulama her işlem için kullanıcının yetkisini kontrol eder.','Viewing and approving an invoice are separate actions. The application checks each permission independently.','Eine Rechnung zu lesen und sie freizugeben erfordert jeweils eine eigene Berechtigung.'),links:pages('product_vision','product_status')}
-    ]};
-    case 'kullanim-ornekleri': return {style:'compare',title:t('Ekipler nerede birbirini bekler?','Where do teams depend on each other?','Wann warten Teams aufeinander?'),note:example,choices:[
-      {label:order,body:texts.commerce.lead,columns:[[sales,t('İki gönderi için onay alın.','Get approval for split delivery.','Teillieferung bestätigen lassen.')],[stock,t('Eksik iki sandalyeyi bekleyin.','Wait for the two missing chairs.','Auf zwei fehlende Stühle warten.')]],links:[product('ecommerce'),product('supply-chain')]},
-      {label:leave,body:t('İki kişi aynı gün izin istedi.','Two people requested the same day off.','Zwei Personen möchten am selben Tag frei nehmen.'),columns:[[team,t('Alternatif gün önerin.','Suggest another day.','Anderen Tag vorschlagen.')],[manager,t('Vardiyayı kontrol edin.','Check shift coverage.','Schichtplanung prüfen.')]],links:[product('core-hr'),product('workforce-management')]},
-      {label:texts.production.title,body:texts.production.lead,columns:[[sales,t('Oda listesini doğrulayın.','Confirm the room list.','Zimmerliste prüfen.')],[t('Atölye','Workshop','Werkstatt'),t('Kesim için ölçüleri bekleyin.','Wait for dimensions before cutting.','Vor dem Zuschnitt Maße abwarten.')]],links:[product('erp'),product('supply-chain')]}
     ]};
     case 'yatirim-yaklasimi': {
       const internal=t('Bugünkü durum','Current position','Ausgangslage');
@@ -199,14 +186,6 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
     case 'iletisim': return {style:'register',title:t('E-posta konusunu seçin','Choose an email subject','E-Mail-Betreff wählen'),choices:[
       [t('Basın','Press','Presse'),'media'],[t('Yatırım','Investment','Investition'),'approach'],[t('Teknik soru','Technical question','Technische Frage'),'open_source'],[security,'trust']
     ].map(([label,id])=>({label,body:label+': '+site.productName,copy:company.contact_channels.email,links:[mail(label+': '+site.productName),page(id)]}))};
-    case 'portfoy/corecore': return {style:'map',title:t('Uygulama ve yetki','Application and permission','Anwendung und Berechtigung'),note:example,sub:[team,manager],choices:[
-      {label:order,body:t('corecore şirket üyeliğini denetler. Ekip siparişi hazırlar.','corecore checks membership. The team prepares the order.','corecore prüft die Mitgliedschaft. Das Team erfasst die Bestellung.'),detail:t('corecore şirket yetkisini denetler. Yönetici siparişi onaylayabilir.','corecore checks company permissions. The manager can approve the order.','corecore prüft Rechte im Unternehmen. Die Leitung kann die Bestellung freigeben.'),links:[product('erp')]},
-      {label:leave,body:t('Şirket üyeliği doğrulanınca kendi talebinizi yazabilirsiniz.','Verified company membership lets you draft your own request.','Nach Prüfung der Mitgliedschaft können Sie einen eigenen Antrag stellen.'),detail:t('corecore şirket yetkisini denetler. Yönetici ekip taleplerini görebilir.','corecore checks company permissions. The manager can view team requests.','corecore prüft die Berechtigung. Die Leitung sieht Anträge des Teams.'),links:[product('core-hr')]}
-    ]};
-    case 'portfoy/idp-pass': return {style:'flow',title:t('Tek hesap, iki şirket','One account, two companies','Ein Konto, zwei Unternehmen'),note:example,choices:[
-      {label:'Ada',body:t('Deniz, Ada şirketinde yönetici. Üye davet edebilir.','Deniz manages Ada and can invite members.','Deniz verwaltet Ada und kann Mitglieder einladen.'),links:[core]},
-      {label:'Koru',body:t('Aynı Deniz, Koru şirketinde ekip üyesi. Davet yetkisi yok.','Same account, different role. Deniz cannot invite anyone at Koru.','Gleiches Konto, andere Rolle. Bei Koru darf Deniz niemanden einladen.'),links:[core]}
-    ]};
     case 'urun-vizyonu': return {style:'map',title:t('Bağlantılı alanlar','Connected areas','Verbundene Bereiche'),choices:groups.map(group=>{
       const locale = ctx.locale as keyof typeof group.title;
       const topic = ctx.records.products.find((r:any)=>r.id==='product-'+group.items[0].slug);

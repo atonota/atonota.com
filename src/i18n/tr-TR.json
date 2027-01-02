@@ -1,6 +1,6 @@
 {
   "meta": {
-    "skip": "İçeriğe geç",
+    "skip": "İçeriğe geçin",
     "homeName": "Ana sayfa",
     "mainNav": "Ana menü",
     "breadcrumb": "Sayfa yolu",
@@ -15,7 +15,9 @@
     "themeToDark": "Koyu tema",
     "themeToAuto": "Sistem teması",
     "ogDefaultAlt": "AtonotA işareti: bir ufuk çizgisinin kestiği zirve.",
-    "externalLink": "(dış site)"
+    "externalLink": "(dış site)",
+    "easy": "Bu sayfanın kısa özeti",
+    "glossaryParts": "Sözlüğün bölümleri"
   },
   "nav": {
     "founders": "Kurucular",
@@ -101,7 +103,7 @@
     "thesis": "Kısaca",
     "links": "Siteler ve kaynak kodu",
     "news": "{name} ile ilgili haberler",
-    "ctaTitle": "{name} hakkında sorunuz mu var?",
+    "ctaTitle": "{name} hakkında bize yazın",
     "ctaText": "İletişim sayfasında e-posta adresimiz, posta adresimiz ve GitHub'daki açık kanallar yazılıdır.",
     "ctaButton": "İletişim sayfasına gidin"
   },
@@ -255,34 +257,156 @@
     }
   },
   "consent": {
-    "skip": "Çerez ayarlarına geç",
+    "skip": "Çerez ayarlarına geçin",
     "title": "Gizliliğiniz, sizin kararınız",
     "text": "Onay verirseniz ziyaretleri Google Analytics, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetler ancak onayınızdan sonra yüklenir. Onayınızı istediğiniz zaman geri alabilirsiniz.",
     "policy": "Çerez politikasını okuyun",
     "categories": "Kategoriler",
-    "necessary": "Gerekli",
-    "necessaryText": "Seçiminizi, temanızı ve dilinizi bu cihazda saklar. Her zaman açık.",
+    "necessary": "Zorunlu",
+    "necessaryText": "Onay, tema, dil, erişilebilirlik ve hareket seçiminizi bu cihazda saklar. Her zaman açık.",
     "analytics": "Analiz",
-    "analyticsText": "Google Analytics, Yandex Metrica ve Microsoft Clarity hangi sayfaların okunduğunu gösterir.",
+    "analyticsText": "Google, Yandex (Rusya) ve Microsoft ziyaretleri ölçer. Yandex ve Microsoft sayfadaki hareketlerinizi kaydedebilir.",
     "marketing": "Pazarlama",
-    "marketingText": "Reklamların ölçülmesine izin verir. Bugün hiçbir reklam hizmeti kullanmıyoruz.",
-    "accept": "Tümünü kabul et",
-    "reject": "Tümünü reddet",
+    "marketingText": "Bugün hiçbir reklam hizmeti kullanmıyoruz. Yine de Google Tag Manager yüklenir ve Google IP adresinizi görür.",
+    "accept": "Tümünü kabul edin",
+    "reject": "Tümünü reddedin",
     "settings": "Ayarlar",
-    "save": "Seçimi kaydet"
+    "save": "Seçimi kaydedin"
   },
   "language": {
     "name": "Türkçe",
     "title": "Dil seçin",
     "text": "Bu siteyi hangi dilde okumak istersiniz?",
-    "confirm": "Devam et",
-    "close": "Kapat",
+    "confirm": "Devam edin",
+    "close": "Kapatın",
     "note": "Dili daha sonra menüden değiştirebilirsiniz."
+  },
+  "access": {
+    "tab": "Erişilebilirlik",
+    "open": "Erişilebilirlik ayarlarını açın",
+    "title": "Erişilebilirlik ayarları",
+    "close": "Kapatın",
+    "error": "Ayarlar yüklenemedi. Düğmeye yeniden basın.",
+    "intro": "Ayarlar hemen uygulanır ve bu tarayıcıda saklanır.",
+    "introVisit": "Tarayıcınız kayda izin vermiyor. Ayarlar yalnızca bu ziyaret boyunca geçerli olur. Sayfayı yenilerseniz yeniden seçin.",
+    "level": "Görünümü seçin",
+    "auto": "Cihazıma göre",
+    "autoText": "Site, tarayıcınızın ve cihazınızın ayarlarına uyar.",
+    "aa": "WCAG 2.2 AA",
+    "aaText": "Site temelde bu düzeyi esas alır. Bu seçenek ayrıca metindeki bağlantıların altını hep çizer. Telefonda bu çizgi zaten vardır.",
+    "aaa": "WCAG 2.2 AAA",
+    "aaaText": "Sitenin uyguladığı AAA ölçütlerini açar. Örneğin kontrast artar ve hareket durur.",
+    "wcag": "WCAG, web sayfalarını herkesin kullanabilmesi için hazırlanan uluslararası kurallardır. AAA, AA düzeyinden daha çok ölçüt içerir.",
+    "now": "Şu anki durum",
+    "nowPlain": "Tarayıcınız daha çok kontrast, daha az hareket ya da daha az saydamlık için bir istek bildirmedi. Yazı boyutunuz ve temanız korunur.",
+    "nowDevice": "Cihazınıza göre açılan ayarlar: {list}.",
+    "nowLevel": "Seçtiğiniz düzeyin açtığı ayarlar: {list}.",
+    "nowOwn": "Sizin değiştirdiğiniz ayarlar: {list}.",
+    "item": "{name} ({value})",
+    "details": "Ayrıntılı ayarlar",
+    "reset": "Sıfırlayın",
+    "done": "Bitti",
+    "detailsText": "Her ayarı ayrı ayrı seçebilirsiniz. Seçiminiz hemen uygulanır.",
+    "follow": "Hazır seçeneğe göre",
+    "followNow": "Şu an: {value}",
+    "lockedMotion": "Cihazınız daha az hareket istiyor. Site bu isteğe her zaman uyar. Bu yüzden ayar burada değişmez.",
+    "lockedContrast": "Cihazınız kendi renklerini kullanıyor. Site bu renklere her zaman uyar. Bu yüzden ayar burada değişmez.",
+    "settings": {
+      "text": {
+        "name": "Yazı boyutu",
+        "text": "Bütün yazıları büyütür.",
+        "values": {
+          "100": "%100",
+          "125": "%125",
+          "150": "%150",
+          "200": "%200"
+        }
+      },
+      "spacing": {
+        "name": "Satır ve paragraf aralığı",
+        "text": "Satırların ve paragrafların arasını açar. “Çok geniş” harflerin arasını da açar.",
+        "values": {
+          "normal": "Normal",
+          "wide": "Geniş",
+          "widest": "Çok geniş"
+        }
+      },
+      "width": {
+        "name": "Satır uzunluğu",
+        "text": "Kısa satırda en çok 80 karakter bulunur.",
+        "values": {
+          "normal": "Normal",
+          "narrow": "Kısa"
+        }
+      },
+      "contrast": {
+        "name": "Kontrast",
+        "text": "Yazı ile zemin arasındaki renk farkını artırır.",
+        "values": {
+          "normal": "Normal",
+          "high": "Yüksek",
+          "forced": "Cihazınızın renkleri"
+        }
+      },
+      "colors": {
+        "name": "Renkler",
+        "text": "Yazının ve zeminin rengini değiştirir. Fotoğrafları da gizler. Seçtiğiniz renkler temanın ve kontrast ayarının yerine geçer.",
+        "values": {
+          "normal": "Sitenin renkleri",
+          "light": "Beyaz zeminde siyah",
+          "cream": "Krem zeminde siyah",
+          "dark": "Siyah zeminde beyaz",
+          "yellow": "Siyah zeminde sarı",
+          "forced": "Cihazınızın renkleri"
+        }
+      },
+      "motion": {
+        "name": "Hareket",
+        "text": "Geçişleri ve hareketli çizimleri durdurur.",
+        "values": {
+          "normal": "Normal",
+          "still": "Durur"
+        }
+      },
+      "links": {
+        "name": "Bağlantı çizgisi",
+        "text": "Sayfa metnindeki bağlantıların altını hep çizer.",
+        "values": {
+          "normal": "Normal",
+          "underlined": "Hep çizili"
+        }
+      },
+      "targets": {
+        "name": "Basma alanı",
+        "text": "Düğmelerin ve bağlantıların basılan alanını büyütür.",
+        "values": {
+          "normal": "Normal",
+          "large": "Büyük"
+        }
+      },
+      "focus": {
+        "name": "Klavye işareti",
+        "text": "Klavyeyle geldiğiniz yeri gösterir.",
+        "values": {
+          "bar": "Alt çizgi",
+          "filled": "Dolu renk",
+          "forced": "Cihazınızın işareti"
+        }
+      },
+      "surfaces": {
+        "name": "Saydam yüzeyler",
+        "text": "Yazının arkasındaki fotoğrafları ve saydam katmanları düz renk yapar.",
+        "values": {
+          "normal": "Normal",
+          "solid": "Düz renk"
+        }
+      }
+    }
   },
   "sitemap": {
     "total": {
-      "one": "Türkçe {count} sayfa",
-      "other": "Türkçe {count} sayfa"
+      "one": "Türkçe sitede {count} sayfa var.",
+      "other": "Türkçe sitede {count} sayfa var."
     },
     "count": {
       "one": "{count} sayfa",
@@ -301,10 +425,14 @@
     "text": "Almanca ana sayfaya yönlendiriliyorsunuz.",
     "link": "Almanca ana sayfaya gidin",
     "movedText": "Bu iş ilanının adresi değişti.",
-    "movedLink": "İş ilanına gidin"
+    "movedLink": "İş ilanına gidin",
+    "pageText": "Bu sayfanın adresi değişti.",
+    "pageLink": "Yeni adrese gidin"
   },
   "toc": {
     "title": "Bu sayfada"
   },
-  "table": { "scrollHint": "Tablo ekrana sığmıyor. Devamını görmek için tabloyu yana kaydırın." }
+  "table": {
+    "scrollHint": "Tablo ekrana sığmıyor. Devamını görmek için tabloyu yana kaydırın."
+  }
 }

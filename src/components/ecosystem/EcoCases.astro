@@ -1,0 +1,79 @@
+---
+// Four made-up jobs. The visitor goes on step by step, decides and sees the result. Without JavaScript
+// every step and every ending is on the page.
+import Icon from '../Icon.astro';
+import SlideChoice from './SlideChoice.astro';
+import CaseStep from './CaseStep.astro';
+
+interface Props {
+  ctx: any;
+  eco: any;
+  part: (id: string) => { name: string; href: string };
+}
+const { ctx, eco, part } = Astro.props;
+const { ui, cases } = eco;
+const L = (map: any) => map[ctx.locale];
+---
+<div class="eco-stack cases eco" data-eco-cases>
+  <SlideChoice name="case" legend={L(ui.cases)} options={cases.map((c: any) => ({ value: c.id, label: L(c.label) }))} checked={cases[0].id} />
+  {cases.map((c: any, index: number) => (
+    <article class="eco-stack case" data-case={c.id} data-on={index === 0 ? '' : undefined} aria-labelledby={`eco-case-${c.id}`}>
+      <h3 id={`eco-case-${c.id}`}>{L(c.label)}</h3>
+      <p class="story">{L(c.story)}</p>
+      <ol role="list" class="eco-stack steps-list" aria-live="polite">
+        {c.steps.map((s: any, i: number) => <CaseStep step={s} L={L} part={part(s.part)} number={ctx.number(i + 1)} first={i === 0} main />)}
+      </ol>
+      <div class="moves">
+        <button class="btn btn-secondary" type="button" data-back>{L(ui.back)}</button>
+        <button class="btn btn-primary" type="button" data-next>{L(ui.next)}<Icon name="arrow-down" /></button>
+      </div>
+      <div class="eco-stack choice-box" data-choice role="group" aria-labelledby={`eco-choice-${c.id}`}>
+        <h4 id={`eco-choice-${c.id}`}>{L(c.choice.title)}</h4>
+        <SlideChoice name={`choice-${c.id}`} legend={L(ui.decision)} options={c.choice.options.map((option: any, i: number) => ({ value: String(i), label: L(option.label) }))} />
+      </div>
+      <div class="eco-stack endings" aria-live="polite">
+        {c.choice.options.map((option: any) => (
+          <div class="eco-stack ending" data-branch data-kind={option.kind}>
+            <h4>{L(option.label)}</h4>
+            <ol role="list" class="eco-stack steps-list">
+              {option.steps.map((s: any, i: number) => <CaseStep step={s} L={L} part={part(s.part)} number={ctx.number(c.steps.length + i + 1)} />)}
+            </ol>
+            <p class="eco-outcome" data-result><strong>{L(ui.result)}</strong> <span>{L(option.result)}</span></p>
+          </div>
+        ))}
+      </div>
+      <button class="btn btn-secondary" type="button" data-restart>{L(ui.restart)}</button>
+    </article>
+  ))}
+</div>
+<style>
+  :is(.cases, .case, .choice-box, .endings, .ending) {
+    gap: var(--sp-4);
+  }
+
+  .cases {
+    gap: var(--sp-6);
+  }
+
+  .moves {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+
+  .case > .btn {
+    justify-self: start;
+  }
+
+  .story {
+    max-width: var(--measure);
+    font-size: var(--fs-text);
+  }
+
+  :global(html.js) :is([data-case], [data-choice], [data-branch]):not([data-on]),
+  :global(html.js) .case:not(:has([data-step][data-on] ~ [data-step][data-on])) [data-back],
+  :global(html.js) .case:has([data-choice][data-on]) [data-next],
+  :global(html.js) .case:not(:has([data-branch][data-on])) [data-restart] {
+    display: none;
+  }
+</style>

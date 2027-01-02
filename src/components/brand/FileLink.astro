@@ -1,0 +1,18 @@
+---
+// A link to a file in public/brand with its type and real size. The type and the size stay on one line, and
+// the icon stays beside the last word when the link takes two lines.
+import Icon from '../Icon.astro';
+import { brandFile } from '../../lib/brand-files.mjs';
+interface Props { ctx: any; file: string; /** Visible text; without it the type stands alone. */ label?: string; /** Words only a screen reader needs. */ about?: string; button?: 'primary' | 'secondary'; class?: string }
+const { ctx, file, label, about, button, class: extra } = Astro.props;
+const { href, type, size } = brandFile(file, ctx.locale);
+const pdf = type === 'PDF';
+const wide = size.replace(' ', '\u00a0');
+---
+<a class:list={['file', button ? `btn btn-${button}` : 'more', extra]} href={href} download={!pdf}><span>{about && <span class="sr-only">{about}{' '}</span>}{label ? <>{label}{' '}</> : <>{type}{' '}</>}<span class="note">({label && <>{type}, </>}{wide})&nbsp;<Icon name={pdf ? 'doc' : 'download'} /></span></span></a>
+<style>
+  .file { flex-wrap: nowrap; max-inline-size: 100%; }
+  .file > span { min-inline-size: 0; }
+  .note { display: inline-block; max-inline-size: 100%; font-weight: var(--fw-regular); }
+  .note > :global(svg) { display: inline-block; vertical-align: middle; }
+</style>

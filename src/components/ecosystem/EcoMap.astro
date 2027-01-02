@@ -1,0 +1,452 @@
+---
+// The map: every part is a button with a panel. On a wide container the buttons stand on a drawing with
+// lines and the panel opens beside it; on a narrow one the same list opens in place.
+import Icon from '../Icon.astro';
+import { groups, products } from '../../lib/products.mjs';
+import { nodeLinks } from '../../lib/ecosystem.mjs';
+import { registryLabel } from '../../lib/registry.mjs';
+
+interface Props {
+  ctx: any;
+  eco: any;
+}
+const { ctx, eco } = Astro.props;
+const { ui, nodes } = eco;
+const L = (map: any) => map[ctx.locale];
+const links = nodeLinks(groups, products);
+const portfolio: Record<string, string> = { idpass: 'idp-pass', corecore: 'corecore' };
+const start = 'corecore';
+const parts = nodes.map((node: any) => {
+  const group = groups.find((g: any) => g.id === node.id);
+  const record = portfolio[node.id] && ctx.records.portfolio.find((p: any) => p.id === portfolio[node.id]);
+  return {
+    ...node,
+    group,
+    record,
+    name: record ? ctx.tr(record).title : L(node.short ?? node.title),
+    title: record ? ctx.tr(record).title : L(group?.title ?? node.title),
+    status: record ? ctx.tr(record).stage_label : L(node.state ?? ui.planned),
+    linked: links.filter((pair: string[]) => pair.includes(node.id)).map((pair: string[]) => pair.find((id) => id !== node.id)!),
+  };
+});
+// Lines run in the two gaps between the three columns, so no line passes behind a box it does not belong to.
+const gap = (node: any) => (node.px < 50 ? 33.5 : 66.5);
+const route = (a: any, b: any) => {
+  if (a.px === 50 && b.px === 50) return `M50 ${a.py}V${b.py}`;
+  if (a.px === 50) return route(b, a);
+  const begin = `M${a.px} ${a.py}H${gap(a)}`;
+  if (b.px === 50 || gap(a) === gap(b)) return `${begin}V${b.py}H${b.px}`;
+  const [cross] = [28, 68].sort((m, n) => Math.abs(a.py - m) + Math.abs(b.py - m) - Math.abs(a.py - n) - Math.abs(b.py - n));
+  return `${begin}V${cross}H${gap(b)}V${b.py}H${b.px}`;
+};
+/** Lines between two areas, and the longer ways in, show only while one of their ends is chosen. */
+const extra = (from: string, to: string) => !['idpass', 'corecore'].includes(from) && to !== 'idpass' || (from !== 'idpass' && to === 'corecore');
+const byId = Object.fromEntries(parts.map((part: any) => [part.id, part]));
+---
+<div class="map-box eco">
+  <template data-product-button><li><button class="jump" type="button"></button></li></template>
+  <template data-product-text><li class="eco-stack product-detail">
+    <p></p>
+    <p class="eco-note">{L(ui.planned)}</p>
+    <a class="more"><span></span><Icon name="arrow" /></a>
+    <p class="linked-title">{L(ui.related)}</p>
+    <ul class="linked" role="list"></ul>
+  </li></template>
+  <div class="map" data-eco-map>
+    <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {[...links].sort((a, b) => Number(a.includes(start)) - Number(b.includes(start))).map(([from, to]: string[]) => (
+        <path
+          d={route(byId[from], byId[to])}
+          data-line={`${from} ${to}`}
+          data-on={[from, to].includes(start) ? '' : undefined}
+          class:list={{ extra: extra(from, to) }}
+        />
+      ))}
+    </svg>
+    <ol class="eco-stack" role="list">
+      {parts.map((part: any) => (
+        <li
+          id={`eco-${part.id}`}
+          data-node={part.id}
+          data-links={part.linked.join(' ')}
+          data-linked={byId[start].linked.includes(part.id) ? '' : undefined}
+          class:list={{ core: part.record, area: part.group }}
+          style={`--x:${part.px};--y:${part.py}`}
+        >
+          <button class="node" type="button" aria-expanded={part.id === start ? 'true' : 'false'} aria-controls={`eco-panel-${part.id}`}>
+            <Icon name={part.icon} />
+            <span class="label">
+              <span class="name" translate={part.record ? 'no' : undefined}>{part.name}</span>
+              {part.group && <span class="amount eco-note">{ctx.number(part.group.items.length)} {L(ui.plans)}</span>}
+            </span>
+            <span class="sign"><Icon name="chevron" /></span>
+          </button>
+          <div class="panel" id={`eco-panel-${part.id}`} data-panel>
+            <h3 translate={part.record ? 'no' : undefined}>{part.title}</h3>
+            <p class="does">{L(part.does)}</p>
+            <dl>
+              <div><dt>{L(ui.takes)}</dt><dd>{L(part.takes)}</dd></div>
+              <div><dt>{L(ui.gives)}</dt><dd>{L(part.gives)}</dd></div>
+              <div><dt>{L(ui.state)}</dt><dd>{part.status}</dd></div>
+            </dl>
+            <p class="linked-title">{L(ui.links)}</p>
+            <ul class="linked" role="list">
+              {part.linked.map((id: string) => <li><a class="jump" href={`#eco-${id}`} data-go={id}>{byId[id].name}<span class="sr-only"> ({L(ui.onMap)})</span></a></li>)}
+            </ul>
+            {part.group && <div class="eco-stack area-products" data-area-products hidden>
+              <p class="linked-title">{L(ui.areaProducts)}</p>
+              <ul class="linked" role="list" data-product-buttons></ul>
+            </div>}
+            {part.group && <a class="more to-list" href="#eco-products">{L(ui.showArea)}<Icon name="arrow-down" /></a>}
+            {part.record && <a class="more" href={ctx.record('portfolio', part.record.id)}>{L(ui.more)}<span class="sr-only">: {part.name}</span><Icon name="arrow" /></a>}
+            {part.page && <a class="more" href={ctx.page(part.page)}>{registryLabel(part.page, ctx.locale)}<Icon name="arrow" /></a>}
+            {part.anchor && <a class="more" href={`#${part.anchor}`}>{L(ui.reposTitle)}<Icon name="arrow-down" /></a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+<script>
+  const $ = <T extends HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
+  const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
+
+  // Map
+  const map = $('[data-eco-map]');
+  const nodes = $$('[data-node]', map);
+  const nodeButton = (id: string) => $(`[data-node="${id}"] > button`, map);
+  const light = (ids: string[]) => {
+    for (const node of nodes) node.toggleAttribute('data-linked', ids.includes(node.dataset.node!));
+    for (const line of $$<SVGElement>('[data-line]', map)) {
+      const ends = line.dataset.line!.split(' ');
+      const lit = ends.includes(open) && ends.some((id) => ids.includes(id));
+      line.toggleAttribute('data-on', lit);
+      // The lit lines lie above the others where they share a gap.
+      if (lit) line.parentNode!.append(line);
+    }
+  };
+  let open = 'corecore';
+  const select = (id: string) => {
+    const button = nodeButton(id || open);
+    const before = button.getBoundingClientRect().top;
+    open = id;
+    for (const node of nodes) node.firstElementChild!.setAttribute('aria-expanded', String(node.dataset.node === id));
+    light(id ? button.parentElement!.dataset.links!.split(' ') : []);
+    if (id) fill(button.parentElement!);
+    // In the list an open panel above may close: the chosen button stays where the finger is.
+    scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
+  };
+  // The products of an area come from the product list further down, which holds every name, text and link.
+  const product = (slug: string) => $(`[data-eco-products] [data-slug="${slug}"]`);
+  const areaOf = (slug: string) => product(slug).closest<HTMLElement>('[data-group]')!.dataset.group!;
+  const template = (name: string) => $<HTMLTemplateElement>(`template[data-product-${name}]`).content.cloneNode(true) as DocumentFragment;
+  const chips = (slugs: string[]) => slugs.map((slug) => {
+    const item = template('button');
+    const button = $('button', item);
+    button.dataset.product = slug;
+    button.textContent = $('a', product(slug)).textContent;
+    return item;
+  });
+  const mark = (box: HTMLElement, slug = '') => $$('[data-product-buttons] button', box).forEach((button) => {
+    const chosen = button.dataset.product === slug;
+    button.setAttribute('aria-pressed', String(chosen));
+    if (chosen) button.focus();
+  });
+  const fill = (node: HTMLElement) => {
+    const box = $('[data-area-products]', node);
+    if (!box) return;
+    box.hidden = false;
+    $('[data-product-buttons]', box).replaceChildren(...chips($$(`[data-group="${node.dataset.node}"] [data-slug]`).map((item) => item.dataset.slug!)));
+    mark(box);
+  };
+  const show = (slug: string) => {
+    const area = areaOf(slug);
+    select(area);
+    const box = $(`[data-node="${area}"] [data-area-products]`, map);
+    const source = product(slug);
+    const related = source.dataset.related!.split(' ');
+    const detail = template('text');
+    $('p', detail).textContent = $('p', source).textContent;
+    const link = $<HTMLAnchorElement>('a', detail);
+    link.href = $<HTMLAnchorElement>('a', source).href;
+    $('span', link).textContent = $('a', source).textContent;
+    $('ul', detail).append(...chips(related));
+    mark(box, slug);
+    // The details open right below the pressed button.
+    $(`[data-product="${slug}"]`, box).parentElement!.after(detail);
+    light(['corecore', ...related.map(areaOf).filter((id) => id !== area)]);
+  };
+  map.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    const node = target.closest('[data-node] > button')?.parentElement;
+    if (node) return select(node.dataset.node === open ? '' : node.dataset.node!);
+    const slug = target.closest<HTMLElement>('[data-product]')?.dataset.product;
+    if (slug) return show(slug);
+    const go = target.closest<HTMLElement>('[data-go]')?.dataset.go;
+    if (go) {
+      event.preventDefault();
+      select(go);
+      nodeButton(go).focus();
+    }
+  });
+</script>
+<style>
+  .map-box {
+    container: eco-map / inline-size;
+  }
+
+  .map {
+    --map-h: 44rem;
+    --draw: 62%;
+    position: relative;
+  }
+
+  ol {
+    gap: var(--sp-2);
+  }
+
+  .map > ol > li {
+    min-width: 0;
+    scroll-margin-block-start: calc(var(--header-h, var(--hit)) + var(--sp-4));
+  }
+
+  .lines {
+    display: none;
+  }
+
+  .node {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    width: 100%;
+    min-height: var(--hit);
+    padding: var(--sp-3) var(--sp-4);
+    border: var(--line-w) solid var(--c-line-strong);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+    color: var(--c-ink);
+    font: inherit;
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-chip);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
+  }
+
+  .node > :global(.icon) {
+    flex: none;
+    color: var(--c-primary-ink);
+    transition: color var(--dur) var(--ease);
+  }
+
+  .label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .name {
+    min-width: 0;
+  }
+
+  .sign {
+    display: grid;
+    flex: none;
+    transition: rotate var(--dur) var(--ease);
+  }
+
+  .node[aria-expanded="true"] .sign {
+    rotate: 180deg;
+  }
+
+  .node:hover {
+    background: var(--c-surface-3);
+  }
+
+  [data-linked] > .node {
+    border-color: var(--c-primary-ink);
+    background: var(--c-primary-soft);
+  }
+
+  .node[aria-expanded="true"] {
+    --c-focus: var(--c-inverse-focus);
+    border-color: var(--c-inverse);
+    background: var(--c-inverse);
+    color: var(--c-on-inverse);
+  }
+
+  .node[aria-expanded="true"] > :global(.icon) {
+    color: var(--c-inverse-link);
+  }
+
+  .amount {
+    font-weight: var(--fw-regular);
+  }
+
+  .node[aria-expanded="true"] .amount {
+    color: var(--c-on-inverse-2);
+  }
+
+  .panel {
+    display: grid;
+    gap: var(--sp-4);
+    justify-items: start;
+    padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  }
+
+  .panel > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :global(html.js) .node[aria-expanded="false"] + .panel {
+    display: none;
+  }
+
+  .does {
+    font-size: var(--fs-text);
+  }
+
+  dl {
+    display: grid;
+    gap: var(--sp-3);
+    width: 100%;
+  }
+
+  .linked-title {
+    margin-block-end: calc(-1 * var(--sp-2));
+  }
+
+  .linked {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .linked li {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* With scripts the panel itself lists the products. */
+  :global(html.js) .to-list {
+    display: none;
+  }
+
+  .area-products,
+  .product-detail {
+    gap: var(--sp-4);
+  }
+
+  .linked .product-detail {
+    flex: 0 0 100%;
+    padding-block: var(--sp-3);
+  }
+
+  .area-products[hidden] {
+    display: none;
+  }
+
+  .jump {
+    max-width: 100%;
+    display: inline-grid;
+    grid-template-columns: minmax(0, max-content);
+    align-content: center;
+    min-height: var(--hit);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--r-sm);
+    background: var(--c-primary-soft);
+    color: var(--c-ink);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-chip);
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+
+  button.jump {
+    border: 0;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .jump[aria-pressed="true"] {
+    --c-focus: var(--c-inverse-focus);
+    background: var(--c-inverse);
+    color: var(--c-on-inverse);
+  }
+
+  .jump:not([aria-pressed="true"]):hover {
+    background: var(--c-surface-3);
+  }
+
+  /* The drawing. Its own width decides, so large text falls back to the list. */
+  @container eco-map (min-width: 56rem) {
+    :global(html.js) .map {
+      min-height: var(--map-h);
+    }
+
+    :global(html.js) .lines {
+      display: block;
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      width: var(--draw);
+      height: var(--map-h);
+    }
+
+    path {
+      fill: none;
+      stroke: var(--c-line-strong);
+      stroke-width: 1.5px;
+      vector-effect: non-scaling-stroke;
+      transition: stroke var(--dur) var(--ease), opacity var(--dur) var(--ease);
+    }
+
+    .extra:not([data-on]) {
+      opacity: 0;
+    }
+
+    path[data-on] {
+      stroke: var(--c-primary-ink);
+      stroke-width: 2.5px;
+    }
+
+    :global(html.js) ol {
+      display: block;
+    }
+
+    .node {
+      position: absolute;
+      inset-block-start: calc(var(--y) * var(--map-h) / 100);
+      inset-inline-start: calc(var(--x) * var(--draw) / 100);
+      gap: var(--sp-2);
+      width: calc(var(--draw) * 0.28);
+      min-height: 5.5rem;
+      translate: -50% -50%;
+    }
+
+    .core > .node {
+      min-height: 6.5rem;
+      font-size: var(--fs-h3);
+    }
+
+    .sign {
+      display: none;
+    }
+
+    :global(html.js) .panel {
+      margin-inline-start: calc(var(--draw) + var(--sp-5));
+      min-height: var(--map-h);
+      align-content: start;
+      padding: var(--sp-5);
+      border-radius: var(--r-md);
+      background: var(--c-surface);
+    }
+  }
+</style>

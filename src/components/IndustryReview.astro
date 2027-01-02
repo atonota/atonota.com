@@ -9,7 +9,7 @@ interface Props {
 type Copy = [string, string, string]
 type Example = {
   layout: 'flow' | 'roles' | 'comparison' | 'check' | 'calculation'
-  // Başlık, durum, üç başlık ve açıklama çifti, istisna
+  // Başlık, durum, üç başlık ve açıklama çifti, istisna. Boş başlık ekranda yer almaz.
   lines: [Copy, Copy, Copy, Copy, Copy, Copy, Copy, Copy, Copy]
 }
 
@@ -30,7 +30,7 @@ const examples: Record<string, Example> = {
   industry_education: { layout: "comparison",
     lines: [
       ["Atölye için yeni ders saati","Rescheduling a workshop","Neuer Termin für einen Workshop"],
-      ["Bir atölye perşembeye taşınacak. Program sorumlusu hangi çakışmaları araştırmalı?","A workshop may move to Thursday. Which clashes should the coordinator check?","Ein Workshop soll auf Donnerstag wechseln. Welche Überschneidungen sollte die Kursleitung prüfen?"],
+      ["Bir atölye perşembeye taşınacak. Program sorumlusu çakışmaları araştırır.","A workshop may move to Thursday. The coordinator checks for clashes.","Ein Workshop soll auf Donnerstag wechseln. Die Kursleitung prüft mögliche Überschneidungen."],
       ["Öğretmen","Tutor","Lehrkraft"],
       ["Önceki dersin bitişiyle binalar arası yürüyüş süresini karşılaştırın.","Allow time to walk between buildings after the previous class.","Berücksichtigen Sie den Weg zwischen den Gebäuden nach der vorigen Stunde."],
       ["Öğrenciler","Students","Lerngruppe"],
@@ -68,7 +68,7 @@ const examples: Record<string, Example> = {
   },
   industry_manufacturing: { layout: "comparison",
     lines: [
-      ["Hat neden durdu?","Why did the line stop?","Warum stand die Linie still?"],
+      ["Hattın duruş nedenleri","Reasons the line stopped","Gründe für den Stillstand der Linie"],
       ["Vardiya amiri aynı uzunluktaki duruşları nedenlerine göre ayırarak hangi sorunun tekrarlandığını izler.","The shift supervisor separates stops of equal length by cause to spot recurring problems.","Die Schichtleitung unterscheidet gleich lange Stillstände nach Ursache, um wiederkehrende Probleme zu erkennen."],
       ["Ürün değişimi","Changeover","Produktwechsel"],
       ["Hazırlık süresini planda ayrılan süreyle karşılaştırın.","Compare actual setup time with the planned allowance.","Vergleichen Sie tatsächliche und geplante Rüstzeit."],
@@ -82,7 +82,7 @@ const examples: Record<string, Example> = {
   industry_nonprofit: { layout: "roles",
     lines: [
       ["Gönüllü vardiyasında görev devri","Volunteer shift handover","Schichtwechsel im Ehrenamt"],
-      ["Etkinlik kayıt masasına yeni ekip geliyor. Katılımcı listesini kopyalamadan açık işleri nasıl devredebilirsiniz?","A new team takes over event registration. How can you hand over work without copying attendee details?","Ein neues Team übernimmt die Anmeldung. Wie lassen sich Aufgaben ohne Kopie der Teilnahmeliste übergeben?"],
+      ["Etkinlik kayıt masasına yeni ekip geliyor. Açık işleri katılımcı listesini kopyalamadan devredebilirsiniz.","A new team takes over event registration. You can hand over work without copying attendee details.","Ein neues Team übernimmt die Anmeldung. Aufgaben lassen sich ohne Kopie der Teilnahmeliste übergeben."],
       ["İlk ekip","Outgoing team","Erste Schicht"],
       ["Açık talepleri konuya göre gruplar ve sayar.","Groups and counts open requests by topic.","Sortiert und zählt offene Anfragen nach Thema."],
       ["Koordinatör","Coordinator","Koordination"],
@@ -95,7 +95,7 @@ const examples: Record<string, Example> = {
   industry_property: { layout: "flow",
     lines: [
       ["Ortak alan bakım talebi","Shared area maintenance","Wartung von Gemeinschaftsflächen"],
-      ["Aynı iş merkezinden iki aydınlatma arızası bildirildi. Bina yöneticisi bunları tek iş emrinde birleştirebilir mi?","Two lighting faults were reported in one office block. Can the building manager combine them?","Zwei Beleuchtungsstörungen betreffen dasselbe Bürogebäude. Kann die Hausverwaltung beide Meldungen zusammenfassen?"],
+      ["Aynı iş merkezinden iki aydınlatma arızası bildirildi. Bina yöneticisi bunların tek iş emrinde birleşip birleşemeyeceğini inceler.","Two lighting faults were reported in one office block. The building manager checks whether they can be combined.","Zwei Beleuchtungsstörungen betreffen dasselbe Bürogebäude. Die Hausverwaltung prüft, ob sich beide Meldungen zusammenfassen lassen."],
       ["Konumu karşılaştırın","Compare locations","Ort abgleichen"],
       ["Kat ve koridor aynıysa hangi lambanın etkilendiğini belirleyin.","If floor and corridor match, identify the affected light fitting.","Stimmen Etage und Flur überein, ermitteln Sie die betroffene Leuchte."],
       ["İşi atayın","Assign the work","Auftrag vergeben"],
@@ -121,7 +121,7 @@ const examples: Record<string, Example> = {
   pitch: { layout: "comparison",
     lines: [
       ["Sunumda zaman tasarrufu iddiası","A time-saving claim in a pitch","Zeitersparnis in der Präsentation"],
-      ["Kurucu sipariş hazırlama süresindeki değişimi anlatmak istiyor. Dinleyici hangi bilgiyi kontrol edebilir?","A founder wants to explain faster order preparation. What can the audience verify?","Ein Gründer möchte kürzere Bearbeitungszeiten zeigen. Was kann das Publikum prüfen?"],
+      ["Kurucu sipariş hazırlama süresindeki değişimi anlatmak istiyor. Dinleyici aşağıdaki bilgileri kontrol edebilir.","A founder wants to explain faster order preparation. The audience can verify the details below.","Ein Gründer möchte kürzere Bearbeitungszeiten zeigen. Das Publikum kann die folgenden Angaben prüfen."],
       ["Başlangıç","Baseline","Ausgangswert"],
       ["Ekip on benzer siparişi ortalama 15 dakikada hazırladı.","Ten comparable orders took 15 minutes each on average.","Zehn ähnliche Bestellungen dauerten im Schnitt je 15 Minuten."],
       ["Deneme","Trial","Test"],
@@ -161,12 +161,12 @@ const examples: Record<string, Example> = {
     lines: [
       ["Son iptal edilen randevuyu sorun","Ask about the last cancellation","Nach der letzten Absage fragen"],
       ["Bir kurucu küçük işletmelerin boşalan saatleri nasıl doldurduğunu araştırıyor.","A founder investigates how small businesses fill unexpected gaps in their calendars.","Ein Gründungsteam untersucht, wie kleine Betriebe freie Termine nachbesetzen."],
-      ["Ne oldu?","What happened?","Was ist passiert?"],
-      ["Son iptal haberini aldığınızda ilk ne yaptınız?","What did you do first when you heard about the cancellation?","Was haben Sie nach der letzten Absage zuerst getan?"],
-      ["Nasıl ilerlediniz?","What came next?","Wie ging es weiter?"],
-      ["Bekleyen müşterilere hangi sırayla ulaştınız?","In what order did you contact waiting customers?","In welcher Reihenfolge haben Sie wartende Kunden kontaktiert?"],
-      ["Sonuç neydi?","What was the outcome?","Was war das Ergebnis?"],
-      ["Saat boş mu kaldı? Yeni randevu için ne kadar zaman harcadınız?","Did the slot remain empty? How long did rebooking take?","Blieb der Termin frei? Wie lange dauerte die Neubesetzung?"],
+      ["","",""],
+      ["Katılımcıya son iptal haberini aldığında ilk ne yaptığını sorun.","Ask what the participant did first when they heard about the cancellation.","Fragen Sie, was die Person nach der letzten Absage zuerst getan hat."],
+      ["","",""],
+      ["Bekleyen müşterilere hangi sırayla ulaştığını sorun.","Ask in what order they contacted waiting customers.","Fragen Sie, in welcher Reihenfolge sie wartende Kunden kontaktiert hat."],
+      ["","",""],
+      ["Saatin boş kalıp kalmadığını sorun. Yeni randevu için ne kadar zaman harcadığını da sorun.","Ask whether the slot remained empty. Also ask how long rebooking took.","Fragen Sie, ob der Termin frei blieb. Fragen Sie auch, wie lange die Neubesetzung dauerte."],
       ["Katılımcı örnek hatırlamıyorsa varsayımsal yanıtı yaşanmış olaylardan ayrı kaydedin.","Keep hypothetical answers separate if the participant cannot recall an incident.","Trennen Sie Vermutungen von Erlebnissen, wenn die Person sich an keinen Fall erinnert."],
     ]
   },
@@ -185,14 +185,14 @@ const examples: Record<string, Example> = {
   },
   founder_faq: { layout: "comparison",
     lines: [
-      ["Başvuruya hangi örnek eklenebilir?","Which example could support an application?","Welches Beispiel passt zur Bewerbung?"],
-      ["İlk satışını henüz yapmamış bir ekip ürünün hangi aşamada olduğunu nasıl anlatabilir?","How can a team describe progress before its first sale?","Wie kann ein Team vor dem ersten Verkauf seinen Fortschritt beschreiben?"],
+      ["Başvuruya eklenebilecek örnekler","Examples that could support an application","Passende Beispiele für die Anfrage"],
+      ["İlk satışını henüz yapmamış bir ekip de ürünün hangi aşamada olduğunu anlatabilir.","A team can describe its progress before its first sale.","Ein Team kann seinen Fortschritt schon vor dem ersten Verkauf beschreiben."],
       ["Fikir","Idea","Idee"],
       ["Görüşmelerde tekrar eden bir sorunu ve kimlerin yaşadığını anlatın.","Describe a recurring problem from interviews and who experienced it.","Beschreiben Sie ein wiederkehrendes Problem aus Gesprächen und die Betroffenen."],
       ["Prototip","Prototype","Prototyp"],
       ["Bir kullanıcının yardım almadan tamamladığı görevi gösterin.","Show a task someone completed without help.","Zeigen Sie eine Aufgabe, die jemand ohne Hilfe erledigt hat."],
       ["Deneme","Trial","Test"],
-      ["Ekip hangi geri bildirime dayanarak neyi değiştirdi?","What feedback prompted the team to change the product?","Welche Rückmeldung führte zu welcher Änderung am Produkt?"],
+      ["Ekibin hangi geri bildirime dayanarak neyi değiştirdiğini anlatın.","Describe what feedback prompted the team to change the product.","Beschreiben Sie, welche Rückmeldung zu welcher Änderung am Produkt führte."],
       ["Görüşme talebini satış olarak saymayın. Örnekleri paylaşırken kişisel bilgileri çıkarın.","Keep meeting requests separate from sales. Remove personal details from examples.","Trennen Sie Gesprächsanfragen von Verkäufen. Entfernen Sie persönliche Angaben aus Beispielen."],
     ]
   },
@@ -221,7 +221,7 @@ const caution = ['Dikkat edilecek nokta', 'What to watch for', 'Worauf Sie achte
         </ol>
       ) : example.layout === 'check' ? (
         <ul class="check">
-          {rows.map(([name, text]) => <li><strong>{name}</strong><p>{text}</p></li>)}
+          {rows.map(([name, text]) => <li>{name && <strong>{name}</strong>}<p>{text}</p></li>)}
         </ul>
       ) : (
         <dl class={example.layout}>
@@ -239,6 +239,7 @@ const caution = ['Dikkat edilecek nokta', 'What to watch for', 'Worauf Sie achte
   strong { display: block; }
   .intro, .exception { max-inline-size: 74ch; }
   .intro, dd, li p { margin: var(--sp-3) 0 0; }
+  li p:first-child { margin-block-start: 0; }
   dl, ol, ul { margin: var(--sp-5) 0; padding: 0; }
   .comparison, .flow, .calculation { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--sp-4); }
   .comparison div { background: var(--c-surface-2); padding: var(--sp-4); }

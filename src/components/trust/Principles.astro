@@ -1,0 +1,42 @@
+---
+import { translator } from '../../i18n/pick.mjs';
+import { CLAIMS, PRINCIPLES } from '../../data/trust.mjs';
+import { say } from './say.mjs';
+import Status from './Status.astro';
+import Proof from './Proof.astro';
+import Icon from '../Icon.astro';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+---
+<section class="section" id="principles" aria-labelledby="principles-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="principles-title">{t('İlkelerimiz', 'Our principles', 'Unsere Grundsätze')}</h2>
+      <p class="section-lead">{say({ 'tr-TR': 'Altı ilkemiz var. {{corecore}} ve {{idpass}}, {{holding}} yatırımıdır. İkisi de geliştiriliyor. {{corecore}} şirket işleri için, {{idpass}} giriş içindir.', 'en-GB': 'We follow six principles. {{corecore}} and {{idpass}} are {{holding}} investments. Both are in development. {{corecore}} is for running a company and {{idpass}} is for signing in.', 'de-DE': 'Wir folgen sechs Grundsätzen. {{corecore}} und {{idpass}} sind Beteiligungen von {{holding}}. Beide sind in Entwicklung. {{corecore}} ist für die Arbeit im Unternehmen, {{idpass}} für die Anmeldung.' }, ctx.locale)}</p>
+    </div>
+    <ul role="list" class="principles">
+      {PRINCIPLES.map((p: any) => {
+        const claim: any = CLAIMS.find((c) => c.id === p.claim);
+        return (
+          <li class="principle" data-principle>
+            <h3>{say(p.title, ctx.locale)}</h3>
+            <p>{say(p.text, ctx.locale)}</p>
+            <div class="evidence">
+              {claim ? <><Status ctx={ctx} id={claim.status} /><Proof ctx={ctx} items={claim.proof.slice(0, 1)} /></>
+                : <a class="more" href={p.hash}>{t('Henüz olmayanlar', 'What does not exist yet', 'Was es noch nicht gibt')}<Icon name="arrow-down" /></a>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+<style>
+  .principles { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--sp-7) var(--sp-7); }
+  .principle { display: grid; gap: var(--sp-3); align-content: start; }
+  h3 { font-size: var(--fs-quote); font-weight: var(--fw-book); line-height: 1.15; letter-spacing: var(--ls-head); }
+  p { max-inline-size: 34ch; font-size: var(--fs-text); color: var(--c-ink-2); }
+  .evidence { display: grid; justify-items: start; }
+  .section-lead { max-inline-size: var(--text-max); font-size: var(--fs-lead); }
+</style>
