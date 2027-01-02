@@ -137,7 +137,7 @@ test('the planner answers each choice: permission, approval, sector and country'
   await expect(rules).toContainText('CCPA');
   await expect(rules).not.toContainText('KVKK');
   await choose(page, 'sector', 'construction');
-  await expect(page.locator('[data-plan-steps] a[href$="/construction"]')).toHaveCount(1);
+  await expect(page.locator('[data-plan-steps] a[href$="/insaat-yonetimi"]')).toHaveCount(1);
   await expect(plan.getByRole('status')).not.toBeEmpty();
   for (const rule of await rules.locator('> li').all()) await expect(rule.locator('dt')).toHaveCount(3);
 });

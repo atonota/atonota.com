@@ -56,6 +56,8 @@ const trail =
 ---
 {legacy ? (
   <Base ctx={ctx} title={`${ctx.t(`${moved}Link`)}: ${tr.title}`} description={ctx.t(`${moved}Text`)} alternates={[]} versions={versions} canonical={absolute(legacy.target)}>
+    {/* Without a referrer the next page knows that the visitor came from outside, and the language window can open. */}
+    <meta slot="head" name="referrer" content="no-referrer" />
     <meta slot="head" http-equiv="refresh" content={`0; url=${legacy.target}`} />
     <section class="section" aria-labelledby="page-title">
       <div class="wrap">

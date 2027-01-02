@@ -300,6 +300,12 @@ const fullTitle = home ? `${site.productName}: ${title}` : title.length > 55 ? t
           });
         }
 
+        // A choice kept in the address (comparison, site map, founder form) stays when the language changes.
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest('[data-language-links] a');
+          if (link && !link.search) link.search = location.search;
+        });
+
         // Disclosure buttons: the main menu and every dropdown. State changes at once.
         var buttons = [...document.querySelectorAll('[data-disclosure]')];
         var panelOf = (b) => document.getElementById(b.getAttribute('aria-controls'));

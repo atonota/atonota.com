@@ -33,10 +33,10 @@ test('the build expects exactly the published, indexable routes of AtonotA\'s ow
   assert.ok(!INDEXABLE.some((p) => p.startsWith('/en-gb/investor-relations')));
 });
 
-test('robots.txt: every crawler, AI training bots included, reads every page; Clean-param names the contact fields', () => {
+test('robots.txt: every crawler, AI training bots included, reads every page; Clean-param names the fields that only keep a choice', () => {
   const txt = robotsTxt({ siteRoot: 'https://atonota.com/', cleanParams: findability.robots.cleanParams });
-  assert.deepEqual(findability.robots.cleanParams, CONTACT_CONTEXT_FIELDS);
-  assert.match(txt, new RegExp(`^Clean-param: ${CONTACT_CONTEXT_FIELDS.join('&')} /$`, 'm'));
+  assert.deepEqual(findability.robots.cleanParams, [...CONTACT_CONTEXT_FIELDS, 'focus', 'compare', 'task', 'type', 'role']);
+  assert.match(txt, new RegExp(`^Clean-param: ${findability.robots.cleanParams.join('&')} /$`, 'm'));
   const groups = parseRobots(txt);
   for (const bot of [...ALL_CRAWLERS, 'GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot']) assert.ok(isAllowed(groups, bot, '/de'), bot);
   assert.ok(!/^Disallow:/m.test(txt), 'no crawler is refused');

@@ -1,12 +1,12 @@
 // The last part of every product address, in the words a visitor searches for: product key -> [English, Turkish, German].
-// Rules (tests/urls.test.mjs): lowercase ASCII, one to three words, no filler word, unique in its language.
+// Rules (tests/urls.test.mjs): lowercase ASCII, one to four words, no filler word, unique in its language.
 // British and American English share one word. To change an address later, add the old one to old-paths.json.
 const SLUGS = {
   'crm': ['crm', 'crm', 'crm'],
-  'sales-intelligence': ['sales-intelligence', 'satis-analizi', 'vertriebsanalysen'],
+  'sales-intelligence': ['sales-intelligence', 'satis-zekasi', 'vertriebsanalysen'],
   'sales-engagement': ['sales-engagement', 'satis-hizlandirma', 'vertriebsbeschleunigung'],
   'sales-enablement': ['sales-enablement', 'satis-destegi', 'vertriebsunterstuetzung'],
-  'revenue-operations': ['revenue-operations', 'gelir-operasyonlari', 'umsatzsteuerung'],
+  'revenue-operations': ['revenue-operations', 'gelir-operasyonlari', 'revenue-operations'],
   'contract-management': ['contract-management', 'sozlesme-yonetimi', 'vertragsmanagement'],
   'marketing-automation': ['marketing-automation', 'pazarlama-otomasyonu', 'marketingautomatisierung'],
   'digital-advertising': ['digital-advertising', 'dijital-reklam', 'digitale-werbung'],

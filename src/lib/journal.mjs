@@ -30,7 +30,7 @@ export const JOURNAL = {
   "essay_yield": {
     "tr-TR": [
       "İkinci vardiyanın ekonomisi",
-      "/incelemeler/hatta-ikinci-vardiya"
+      "/incelemeler/ikinci-vardiya"
     ],
     "en-GB": [
       "The economics of a second shift",
@@ -58,11 +58,11 @@ export const JOURNAL = {
   "essay_evidence": {
     "tr-TR": [
       "Bir bulgunun ömrü",
-      "/incelemeler/kanitin-omru"
+      "/incelemeler/bulgunun-omru"
     ],
     "en-GB": [
       "The life of a finding",
-      "/perspectives/life-of-evidence"
+      "/perspectives/finding-lifespan"
     ],
     "de-DE": [
       "Die Aussagekraft eines Befunds",

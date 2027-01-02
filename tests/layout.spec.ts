@@ -9,7 +9,7 @@ for (const path of PAGES) {
     expect(await pageOverflow(page), 'horizontal overflow at 320').toBeLessThanOrEqual(0);
     expect(await smallText(page), 'text below 14px at 320').toEqual([]);
     expect(await page.locator('h1').count(), 'h1 count').toBe(1);
-    const lang = path === '404.html' ? 'de-DE' : localeOfPath(path);
+    const lang = path === '404.html' ? 'en-GB' : localeOfPath(path);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
   });
 }

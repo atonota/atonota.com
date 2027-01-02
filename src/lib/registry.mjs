@@ -20,7 +20,7 @@ export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
 
 /** id -> menu label and path per locale (paths start with "/" or are empty for the home page). */
 export const PAGE_REGISTRY = withAmerican({
-  investment_focus: { 'de-DE': ['Unsere Bereiche', '/investitionen'], 'en-GB': ['Our focus', '/investment-focus'], 'tr-TR': ['Alanlarımız', '/yatirim-alanlari'] },
+  investment_focus: { 'de-DE': ['Unsere Bereiche', '/schwerpunkte'], 'en-GB': ['Our focus', '/investment-focus'], 'tr-TR': ['Alanlarımız', '/yatirim-alanlari'] },
   ...FOCUS_PAGES,
   ...JOURNAL,
   home: { 'de-DE': ['Startseite', ''], 'en-GB': ['Home', ''], 'tr-TR': ['Ana sayfa', ''] },
