@@ -27,7 +27,7 @@ const options = (list: any[]) => [all, ...list.map((o) => ({ value: o.id, label:
     </div>
     <div class="result" data-result hidden data-some={t('{n} kayıt gösteriliyor.', 'Records shown: {n}.', 'Angezeigte Einträge: {n}.')} data-empty={t('Bu seçimle eşleşen kayıt yok. Konuyu ya da durumu değiştirin.', 'No record matches this choice. Change the topic or the state.', 'Zu dieser Auswahl gibt es keinen Eintrag. Ändern Sie Thema oder Stand.')}>
       <p role="status" data-evidence-note></p>
-      <button type="button" class="btn btn-secondary" data-evidence-reset hidden>{t('Bütün kayıtları göster', 'Show all records', 'Alle Einträge zeigen')}</button>
+      <button type="button" class="btn btn-secondary" data-evidence-reset hidden>{t('Bütün kayıtları gösterin', 'Show all records', 'Alle Einträge zeigen')}</button>
     </div>
     <div data-evidence-table>
       <p class="table-hint" data-scroll-hint hidden>{ctx.t('table.scrollHint')}</p>

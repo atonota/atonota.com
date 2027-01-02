@@ -31,7 +31,7 @@ export const technology = {
   'identity-management': {
     'tr-TR': {
       story: 'Şirketinizde ortak bir metin var. Bir çalışana bu metin için bir rol veriyorsunuz. Rol, çalışanın metinde neler yapabileceğini belirler.',
-      options: ['Okur rolü ver', 'Editör rolü ver'],
+      options: ['Okur rolü verin', 'Editör rolü verin'],
       results: [
         'Çalışan metni okuyabilir ama değiştiremez.',
         'Çalışan metni hem okuyabilir hem değiştirebilir.',
@@ -153,7 +153,7 @@ export const technology = {
   'mobile-deployment': {
     'tr-TR': {
       story: 'Bir telefon uygulamanız var. Uygulamayı her yenilediğinizde yeni bir sürüm çıkar. Kullanıcılarınızda şimdi A sürümü var. Yeni B sürümünü de hazırladınız. Her sürüm dağıtımdan önce kontrolden geçer.',
-      options: ['A sürümünde kal', 'B sürümüne geç'],
+      options: ['A sürümünde kalın', 'B sürümüne geçin'],
       results: [
         'A sürümü kontrolden geçti. Uygulamayı kullananların %100’ü bu sürümü alıyor.',
         'Kontrol, B sürümünde hata buldu. Hiçbir kullanıcı bu sürümü almıyor (%0).',

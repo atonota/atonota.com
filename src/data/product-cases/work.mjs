@@ -34,7 +34,7 @@ export const work = {
   'product-management': {
     'tr-TR': {
       story: 'Kullanıcılar, uygulamanızda görmek istedikleri yenilikler için oy veriyor. Koyu tema önerisi 8 oy aldı. Koyu tema, koyu renkli ekran demektir. 17 numaralı istek de koyu renkli ekran istiyor.',
-      options: ['İsteği ayrı bırak', 'İsteği koyu temaya bağla'],
+      options: ['İsteği ayrı bırakın', 'İsteği koyu temaya bağlayın'],
       results: [
         'İstek hiçbir öneriye bağlı değil. Koyu temanın oy sayısı 8 olarak kaldı.',
         'İstek koyu tema önerisine bağlandı. Önerinin oy sayısı 9 oldu.',

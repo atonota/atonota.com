@@ -67,7 +67,7 @@ const options = choice.options.map((option) => ({
         </div>
         <button type="button" class="btn btn-secondary" data-back aria-disabled="true">{t('Önceki adım', 'Previous step', 'Vorheriger Schritt')}</button>
         <button type="button" class="btn btn-primary" data-next aria-disabled="false">{t('Sonraki adım', 'Next step', 'Nächster Schritt')}</button>
-        <button type="button" class="btn restart" data-restart aria-disabled="true">{t('Baştan başla', 'Start again', 'Von vorn beginnen')}</button>
+        <button type="button" class="btn restart" data-restart aria-disabled="true">{t('Baştan başlayın', 'Start again', 'Von vorn beginnen')}</button>
       </div>
       <div class="stage">
         {common.map((step) => <ProductFlowStep step={step} locale={locale} />)}

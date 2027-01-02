@@ -127,7 +127,7 @@ export const data = {
   'ai-agents': {
     'tr-TR': {
       story: 'Bir yapay zekâ yardımcısına mesaj işi veriyorsunuz. Yardımcının mesaj yazma izni var. Mesaj gönderme izni yok.',
-      options: ['Mesaj taslağı iste', 'Mesajın gönderilmesini iste'],
+      options: ['Mesaj taslağı isteyin', 'Mesajın gönderilmesini isteyin'],
       results: [
         'Yardımcı mesajın taslağını yazdı. Taslak, henüz gönderilmemiş metindir.',
         'Yardımcının gönderme izni olmadığı için isteğiniz reddedildi. Mesaj gönderilmedi.',

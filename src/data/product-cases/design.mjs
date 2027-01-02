@@ -2,7 +2,7 @@ export const design = {
   'graphic-design': {
     'tr-TR': {
       story: 'Sosyal medya için “Yeni sezon” başlıklı bir görsel hazırlıyorsunuz. Görseli akışta, yani gönderi listesinde paylaşabilirsiniz. Hikâyede, yani tam ekran açılan kısa paylaşımda da kullanabilirsiniz. Ölçüler piksel, yani ekrandaki küçük noktalar ile yazılır.',
-      options: ['Akışta paylaş', 'Hikâyede paylaş'],
+      options: ['Akışta paylaşın', 'Hikâyede paylaşın'],
       results: [
         'Hazır görsel kare biçiminde. Eni de boyu da 1080 piksel.',
         'Hazır görsel dik ve uzun. Eni 1080 piksel, boyu 1920 piksel.',
@@ -31,7 +31,7 @@ export const design = {
   'desktop-publishing': {
     'tr-TR': {
       story: 'Baskı için bir sayfa hazırlıyorsunuz. Sayfada önce başlık, onun altında yazı var. Kısa başlıkta “Kent” yazıyor. Uzun başlıkta “Kentin yeni yüzü” yazıyor.',
-      options: ['Kısa başlığı kullan', 'Uzun başlığı kullan'],
+      options: ['Kısa başlığı kullanın', 'Uzun başlığı kullanın'],
       results: [
         'Başlık tek satıra sığdı. Altındaki yazı, sayfanın üst kenarından 24 milimetre aşağıda başlıyor.',
         'Başlık iki satır oldu. Altındaki yazı artık sayfanın üst kenarından 36 milimetre aşağıda başlıyor.',
@@ -60,7 +60,7 @@ export const design = {
   'whiteboards': {
     'tr-TR': {
       story: 'Ekibiniz fikirlerini ekrandaki ortak bir tahtaya yazdı. Tahtada A1, A2 ve B1 adlı üç not var. A1 ve A2 arama hakkında. B1 ise ödeme hakkında.',
-      options: ['Notları bir arada bırak', 'Notları konularına ayır'],
+      options: ['Notları bir arada bırakın', 'Notları konularına ayırın'],
       results: [
         'Üç not da “Diğer” bölümünde duruyor. Arama ve ödeme bölümleri boş.',
         'A1 ve A2 arama bölümüne geçti. B1 ise ödeme bölümüne geçti.',
@@ -89,7 +89,7 @@ export const design = {
   'web-content': {
     'tr-TR': {
       story: 'Luma adlı firmanın sitesi için bir ürün sayfası hazırlıyorsunuz. Sayfanın menü adını, başlığını ve bağlantısını yazıyorsunuz. Bir de görsel açıklaması yazıyorsunuz. Bu açıklama, resmi göremeyen kişiye resimde ne olduğunu anlatır.',
-      options: ['Ürün kataloğunu tanıt', 'Yaz koleksiyonunu tanıt'],
+      options: ['Ürün kataloğunu tanıtın', 'Yaz koleksiyonunu tanıtın'],
       results: [
         'Hazır metinde menü adı “Ürünler”, başlık “Katalog”. Bağlantı ve görsel açıklaması da dolu.',
         'Hazır metinde menü adı “Yeniler”, başlık “Yaz koleksiyonu”. Bağlantı ve görsel açıklaması ise boş.',
@@ -118,7 +118,7 @@ export const design = {
   'digital-assets': {
     'tr-TR': {
       story: 'Ekibinizde “atlas” adlı bir görselin iki dosyası var. Biri internet sitesi için, diğeri baskı için hazırlandı. Ekran ölçüsü piksel, yani ekrandaki küçük noktalar ile yazılır. Kâğıt ölçüsü milimetre ile yazılır.',
-      options: ['Görseli sitede kullan', 'Görseli A4 kâğıda bas'],
+      options: ['Görseli sitede kullanın', 'Görseli A4 kâğıda bas'],
       results: [
         'Size atlas.webp dosyası gerekiyor. Dosyanın eni 1280 piksel, boyu 720 piksel.',
         'Size atlas.pdf dosyası gerekiyor. Dosyanın eni 210 milimetre, boyu 297 milimetre.',

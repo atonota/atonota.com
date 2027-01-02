@@ -25,7 +25,7 @@ const ui = {
   state: x('Bugünkü durum', 'Status today', 'Stand heute'),
   more: x('Ayrıntılar', 'More details', 'Weitere Einzelheiten'),
   planned: x('Plan aşamasında. Henüz kullanıma açık değil.', 'Planned. Not yet available.', 'Geplant. Noch nicht verfügbar.'),
-  showArea: x('Bu alanın ürünlerini listede göster', 'Show the products of this area in the list', 'Produkte dieses Bereichs in der Liste zeigen'),
+  showArea: x('Bu alanın ürünlerini listede gösterin', 'Show the products of this area in the list', 'Produkte dieses Bereichs in der Liste zeigen'),
   plans: x('ürün planı', 'planned products', 'geplante Produkte'),
 
   planTitle: x('Kendi senaryonuzu kurun', 'Build your own scenario', 'Ihr eigenes Szenario'),
@@ -79,7 +79,7 @@ const ui = {
   cases: x('Örnek iş', 'Example', 'Beispiel'),
   back: x('Önceki adım', 'Previous step', 'Vorheriger Schritt'),
   next: x('Sonraki adım', 'Next step', 'Nächster Schritt'),
-  restart: x('Baştan başla', 'Start again', 'Von vorn beginnen'),
+  restart: x('Baştan başlayın', 'Start again', 'Von vorn beginnen'),
   decision: x('Karar', 'Decision', 'Entscheidung'),
   result: x('Sonuç', 'Result', 'Ergebnis'),
 

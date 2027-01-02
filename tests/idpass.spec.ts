@@ -77,7 +77,7 @@ test('the visitor walks through the example, decides and sees what follows', asy
   await expect(outcomes.nth(0)).toBeVisible();
   await expect(outcomes.nth(0)).toContainText('11');
   await expect(outcomes.nth(1)).toBeHidden();
-  await flow(page).getByRole('button', { name: 'Baştan başla', exact: true }).click();
+  await flow(page).getByRole('button', { name: 'Baştan başlayın', exact: true }).click();
   await expect(stops.nth(0)).toBeVisible();
   for (const radio of await radios.all()) await expect(radio).not.toBeChecked();
 });
@@ -97,7 +97,7 @@ test('the example works with the keyboard and never loses the focus', async ({ p
   await page.keyboard.press('ArrowDown');
   await expect(flow(page).getByRole('radio').nth(1)).toBeFocused();
   await expect(flow(page).locator('[data-outcome="1"]')).toBeVisible();
-  await flow(page).getByRole('button', { name: 'Baştan başla', exact: true }).focus();
+  await flow(page).getByRole('button', { name: 'Baştan başlayın', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(flow(page).locator('[data-stop="0"] h3')).toBeFocused();
 });

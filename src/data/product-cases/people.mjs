@@ -60,7 +60,7 @@ export const people = {
   'workforce-management': {
     'tr-TR': {
       story: 'Ada ve Ekin için günün nöbetlerini yazıyorsunuz. İlk nöbet 08.00 ile 16.00 arasında ve Ada’nın. İkinci nöbet 12.00 ile 20.00 arasında. Bu nöbeti Ada’ya ya da Ekin’e verebilirsiniz.',
-      options: ['İkinci nöbeti Ada’ya ver', 'İkinci nöbeti Ekin’e ver'],
+      options: ['İkinci nöbeti Ada’ya verin', 'İkinci nöbeti Ekin’e verin'],
       results: [
         'Ada’nın iki nöbeti 4 saat üst üste geliyor. Ekin’in nöbeti yok.',
         'Ada’nın bir nöbeti, Ekin’in de bir nöbeti var. Kimse aynı anda iki nöbette değil.',

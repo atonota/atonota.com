@@ -84,7 +84,7 @@ const limit = t('İkinci sayı ilk grubu aşamaz.','The second number cannot exc
           {docs.map(doc=><label class="choice"><input type="checkbox" name="doc" value={doc}/>{doc}</label>)}
         </fieldset>}
         {faq && <fieldset>
-          <legend>{t('Başvuru','Application','Bewerbung')}</legend>
+          <legend>{t('Başvuru','Application','Anfrage')}</legend>
           <Segments class="options">
             {['method','example','template'].map((key,i)=><label><input name="question" type="radio" value={key} checked={i===0}/>{questions[key].title}</label>)}
           </Segments>

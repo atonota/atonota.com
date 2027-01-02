@@ -31,7 +31,7 @@ export const sales = {
   'sales-intelligence': {
     'tr-TR': {
       story: 'Üç müşteriniz var. Adları Ada, Ekin ve Can. Önce kimi arayacağınıza karar vermek için bir liste hazırlıyorsunuz. Yanıt oranı, müşterinin mesajlarınızın ne kadarına yanıt verdiğini gösterir.',
-      options: ['Son görüşmeye göre sırala', 'Yanıt oranına göre sırala'],
+      options: ['Son görüşmeye göre sıralayın', 'Yanıt oranına göre sıralayın'],
       results: [
         'En son Ada ile görüştünüz. Bu yüzden listenin başında Ada var.',
         'En yüksek yanıt oranı %80 ile Can’da. Bu yüzden listenin başında Can var.',
@@ -150,7 +150,7 @@ export const sales = {
   'contract-management': {
     'tr-TR': {
       story: 'Sözleşmeye göre ürünü müşteriye 10 gün içinde teslim edeceksiniz. Süre 1 Haziran’da başladı. Son teslim günü 11 Haziran. Bu süreyi uzatabilirsiniz.',
-      options: ['Süreyi 10 günde bırak', 'Süreyi 15 güne çıkar', 'Süreyi 20 güne çıkar'],
+      options: ['Süreyi 10 günde bırakın', 'Süreyi 15 güne çıkarın', 'Süreyi 20 güne çıkarın'],
       results: [
         'Teslim süresi değişmedi. Son teslim günü yine 11 Haziran.',
         'Teslim süresi 15 gün oldu. Yeni son teslim günü 16 Haziran.',
@@ -275,7 +275,7 @@ export const sales = {
   'social-media': {
     'tr-TR': {
       story: 'Sosyal medyadan üç mesaj aldınız. 41 ve 42 numaralı mesajlar aynı kargo sorununu anlatıyor. 50 numaralı mesajın konusu başka. Her mesaj için ayrı bir iş kaydı açıldı.',
-      options: ['Kayıtları ayrı tut', 'Kargo kayıtlarını birleştir'],
+      options: ['Kayıtları ayrı tutun', 'Kargo kayıtlarını birleştirin'],
       results: [
         'Üç ayrı kayıt var. Kayıtlar bir ekibe verilmeyi bekliyor.',
         'Artık iki kayıt var. Kargo kaydına lojistik ekibi, diğerine destek ekibi bakıyor.',
@@ -333,7 +333,7 @@ export const sales = {
   'partner-marketing': {
     'tr-TR': {
       story: 'İş ortağınız Luma size bir müşteri gönderdi. Bu yönlendirmenin kayıt numarası R-41. Aynı müşteriyle bir satış görüşmesi yürütüyorsunuz. Satış görüşmesinin kayıt numarası F-18.',
-      options: ['Kayıtları ayrı tut', 'Kayıtları birbirine bağla'],
+      options: ['Kayıtları ayrı tutun', 'Kayıtları birbirine bağlayın'],
       results: [
         'R-41 kaydı hiçbir satış görüşmesine bağlı değil. Müşteriyi kimin gönderdiği de kayıtta görünmüyor.',
         'R-41 kaydı artık F-18 numaralı satış görüşmesine bağlı. Müşteriyi Luma’nın gönderdiği kayıtta görünüyor.',
@@ -362,7 +362,7 @@ export const sales = {
   'customer-data': {
     'tr-TR': {
       story: 'Bir müşteri sitenizdeki forma adını “Ada” diye yazdı. Mağaza kaydında ise “Ada S.” yazıyor. Siz bu müşteri için tek bir profil, yani ortak bir müşteri kaydı tutuyorsunuz. Profilde yalnız bir ad yazabilir.',
-      options: ['Formdaki adı kullan', 'Mağaza kaydındaki adı kullan'],
+      options: ['Formdaki adı kullanın', 'Mağaza kaydındaki adı kullanın'],
       results: [
         'Ad formdan alındı. Müşterinin profilinde “Ada” yazıyor.',
         'Ad mağaza kaydından alındı. Müşterinin profilinde “Ada S.” yazıyor.',
@@ -391,7 +391,7 @@ export const sales = {
   'online-reputation': {
     'tr-TR': {
       story: 'Beş müşteri işletmenize internette yorum yazdı. Her müşteri farklı bir puan verdi. En düşük puan 1 yıldız, en yüksek puan 5 yıldız. Yorumları belirli bir puana kadar listeleyebilirsiniz.',
-      options: ['5 yıldıza kadar göster', '3 yıldıza kadar göster', '2 yıldıza kadar göster'],
+      options: ['5 yıldıza kadar gösterin', '3 yıldıza kadar gösterin', '2 yıldıza kadar gösterin'],
       results: [
         'Beş yorumun hepsini görüyorsunuz.',
         'Beş yorumdan üçünü görüyorsunuz. En yüksek puanlı iki yorum listede görünmüyor.',
@@ -423,7 +423,7 @@ export const sales = {
   'help-desk': {
     'tr-TR': {
       story: 'Bir müşteri sizden yardım istedi. Bu isteğin numarası 25. İsteğin konusunu siz seçiyorsunuz. İstek, seçtiğiniz konuya bakan ekibe gidiyor.',
-      options: ['Konuyu boş bırak', 'Teslimat konusunu seç', 'İade konusunu seç'],
+      options: ['Konuyu boş bırakın', 'Teslimat konusunu seçin', 'İade konusunu seçin'],
       results: [
         '25 numaralı istek bekliyor. İstek henüz hiçbir ekibe gitmedi.',
         'İsteğin konusu teslimat oldu. 25 numaralı istek lojistik ekibine, yani taşıma işlerine bakan ekibe gitti.',
@@ -455,7 +455,7 @@ export const sales = {
   'live-chat': {
     'tr-TR': {
       story: 'Bir müşteri sitenizdeki sohbete “Kargom nerede?” yazdı. Sohbette ilk yanıtı otomatik bir asistan veriyor. Ada ise ekibinizde müşterilere yanıt veren bir çalışan. Sohbeti Ada’ya aktarabilirsiniz.',
-      options: ['Sohbeti asistanda bırak', 'Sohbeti Ada’ya aktar'],
+      options: ['Sohbeti asistanda bırakın', 'Sohbeti Ada’ya aktar'],
       results: [
         'Müşteriye otomatik asistan yanıt verdi. Asistan sipariş numarasını sordu.',
         'Müşteriye artık Ada yanıt veriyor. Ada gönderiyi kontrol ettiğini yazdı.',

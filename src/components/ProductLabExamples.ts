@@ -174,7 +174,7 @@ export function productExample(slug: string, lang: string, locale: string): Exam
         row(start,'P-85',unwritten,waiting),row('Mesai ekle|Add overtime|Überstunden ergänzen','P-85',length(4),'Süre eklendi|Hours added|Stunden erfasst'))
     case 'workforce-management':
       return demo('calendar','Ada’nın nöbeti/Ekin’in nöbeti/Üst üste gelen süre|Shifts for Ada/Shifts for Ekin/Overlap|Schichten von Ada/Schichten von Ekin/Überschneidung',
-        row(start,[hours(8,16),hours(12,20)].map(t).join(t(' ve | and | und ')),'Nöbeti yok|No shift|Keine Schicht',length(4)),row('İkinci nöbeti Ekin’e ver|Assign second shift to Ekin|Zweite Schicht an Ekin geben',hours(8,16),hours(12,20),length(0)))
+        row(start,[hours(8,16),hours(12,20)].map(t).join(t(' ve | and | und ')),'Nöbeti yok|No shift|Keine Schicht',length(4)),row('İkinci nöbeti Ekin’e verin|Assign second shift to Ekin|Zweite Schicht an Ekin geben',hours(8,16),hours(12,20),length(0)))
     case 'hr-analytics':
       return calc('Ön eleme/Görüşme/Toplam bekleme|Screening/Interview/Total wait|Vorauswahl/Gespräch/Wartezeit',[8,4,2],
         n=>[days(n),days(3),days(n),days(n+3)],'bars')

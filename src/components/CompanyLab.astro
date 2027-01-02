@@ -12,8 +12,8 @@ interface Props { lang:string, path:string, ctx:any, record:any }
 const {lang,path,ctx,record} = Astro.props;
 const t:Translate = translator(ctx.locale);
 const data = makeLab(path,ctx,record,t);
-const copy = t('Kopyala','Copy','Kopieren');
-const reset = t('Başa dön','Start over','Neu beginnen');
+const copy = t('Kopyalayın','Copy','Kopieren');
+const reset = t('Başa dönün','Start over','Neu beginnen');
 const cookies = path==='yasal/cerezler';
 const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
 ---
@@ -45,7 +45,7 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
            <div class="difference-controls">
              <button class="switch" type="button" role="switch" aria-checked="false" aria-controls="lab-result" aria-describedby="lab-difference-help" data-difference>
                <span class="switch-track" aria-hidden="true"></span>
-               <span class="switch-title">{t('Yalnızca farkları göster','Show differences only','Nur Unterschiede anzeigen')}</span>
+               <span class="switch-title">{t('Yalnızca farkları gösterin','Show differences only','Nur Unterschiede anzeigen')}</span>
              </button>
              <button type="button" data-difference-info aria-expanded="false" aria-controls="lab-difference-help"
                aria-label={t('Gizlenen bilgiler','Hidden details','Ausgeblendete Angaben')}>

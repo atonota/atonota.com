@@ -40,7 +40,7 @@ const synonyms=[
      </fieldset>
    </details>}
    <div class="actions">
-     <button type="reset" class="btn btn-secondary">{t('Temizle','Clear','Zurücksetzen')}</button>
+     <button type="reset" class="btn btn-secondary">{t('Temizleyin','Clear','Zurücksetzen')}</button>
      <p role="status"><span data-count></span> <span data-empty hidden>{sitemap?t('Daha kısa bir başlık deneyin.','Try a shorter title.','Versuchen Sie einen kürzeren Titel.'):t('CRM yazın veya filtreleri temizleyin.','Try CRM or clear filters.','Versuchen Sie CRM oder löschen Sie die Filter.')}</span></p>
    </div>
  </form>
@@ -49,7 +49,7 @@ const synonyms=[
      <a class="more" href={s.href}>{s.title}</a>
    </li>)}
  </ul>}
- {!sitemap && <button class="more" type="button" data-more>{t('Daha fazla göster','Show more','Mehr anzeigen')}</button>}
+ {!sitemap && <button class="more" type="button" data-more>{t('Daha fazla gösterin','Show more','Mehr anzeigen')}</button>}
 </div>
 <script>
   import { normal } from '../lib/search-text';
