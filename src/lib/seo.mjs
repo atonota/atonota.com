@@ -6,7 +6,7 @@ import { breadcrumbList, faqPage, graph as jsonLdGraphOf, jsonLdJson, organizati
 /**
  * Robots meta value for a page. While the site-wide switch (SEARCH_INDEXING in site.config.mjs) is
  * false, every page says "noindex, nofollow". Once it is true, only pages that are never indexed
- * (the thank-you page, the root redirect and the 404 page) say "noindex"; the others allow large
+ * (the thank-you page and the 404 page) say "noindex"; the others allow large
  * image previews.
  */
 export function robotsContent({ indexing, noindex }) {

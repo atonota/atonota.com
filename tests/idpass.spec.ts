@@ -15,7 +15,8 @@ for (const folder of Object.keys(PAGES)) {
     const html = await old.text();
     expect(html).toMatch(new RegExp(`<meta http-equiv="refresh" content="0; url=/${folder}/idpass"`));
     expect(html).toContain(`<link rel="canonical" href="https://atonota.com/${folder}/idpass"`);
-    expect(html).toMatch(/<meta name="robots" content="noindex/);
+    // No noindex: it would block the old address instead of passing it on.
+    expect(html).not.toMatch(/<meta name="(robots|googlebot)" content="[^"]*noindex/);
     expect(html).toContain(`href="/${folder}/idpass"`);
     // The text speaks about a page, not about a job advert.
     expect(html).not.toMatch(/Stellenanzeige|job advert|iş ilanı/i);

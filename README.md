@@ -13,7 +13,7 @@ Site dört dilde yayımlanır:
 3. Amerikan İngilizcesi (`/en-us`). Derleme bu metni İngiliz İngilizcesinden üretir. Yazım farklarının listesi `src/i18n/american.mjs` dosyasındadır.
 4. Türkçe (`/tr`).
 
-Kök adres ziyaretçiyi Almanca ana sayfaya gönderir. GitHub Pages gerçek bir 301 yönlendirmesi veremez. Bu yüzden kök sayfa `meta refresh` kullanır. Site, tarayıcı diline veya konuma göre yönlendirme yapmaz.
+Kök adres ziyaretçiyi Almanca ana sayfaya gönderir. GitHub Pages gerçek bir 301 yönlendirmesi veremez. Bu yüzden kök sayfa `meta refresh` kullanır. Google bu yöntemi kalıcı yönlendirme sayar. Kök sayfaya `noindex` etiketi koymayın. O etiket sayfayı Google'dan gizler. Site, tarayıcı diline veya konuma göre yönlendirme yapmaz.
 
 ## Komutlar
 

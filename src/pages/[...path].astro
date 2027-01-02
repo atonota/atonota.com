@@ -45,7 +45,7 @@ const trail =
     : [crumb('home'), ...chain(DETAIL_TEMPLATES[route.template].parent).map(crumb), { label: tr.title, href: null }];
 ---
 {legacy ? (
-  <Base ctx={ctx} title={`${ctx.t(`${moved}Link`)}: ${tr.title}`} description={ctx.t(`${moved}Text`)} alternates={[]} versions={versions} canonical={absolute(legacy.target)} noindex>
+  <Base ctx={ctx} title={`${ctx.t(`${moved}Link`)}: ${tr.title}`} description={ctx.t(`${moved}Text`)} alternates={[]} versions={versions} canonical={absolute(legacy.target)}>
     <meta slot="head" http-equiv="refresh" content={`0; url=${legacy.target}`} />
     <section class="section" aria-labelledby="page-title">
       <div class="wrap">
