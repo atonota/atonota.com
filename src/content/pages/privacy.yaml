@@ -7,7 +7,8 @@ written: "2027-01-02"
 # Approved by a lawyer (owner, 2 January 2027).
 # Hosting: the site is moving from GitHub Pages to our own server in Germany. The name of the
 # hosting company stays out of the site (white label guard, owner's order of 1 December 2026). When the move is
-# complete, remove the last paragraph of `hosting` and the GitHub sentence in `transfers` in every language.
+# complete, remove the last paragraph of `hosting`, the GitHub sentence in `transfers` and the moving sentences in
+# `overview` and `hosting` in every language; the same facts stand in src/data/trust.mjs and src/data/easy.mjs.
 # The log periods come from the server's Caddy setting (10 MiB per file, 5 old files, 90 days by default).
 # The location rules (`rules`) run in the browser: src/lib/privacy-rules.mjs and src/components/PrivacyPlace.astro.
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
@@ -177,7 +178,7 @@ translations:
         md: |
           Nach dem CCPA nennen wir die Kategorien der Daten. Wir erheben drei. Die erste Kategorie sind Kennungen, zum Beispiel Ihre IP-Adresse und Ihre E-Mail-Adresse. Die zweite Kategorie sind Angaben zur Internetnutzung, zum Beispiel die aufgerufenen Seiten. Die dritte Kategorie ist Ihr ungefährer Standort. Ihn verarbeiten die Messdienste nur, wenn Sie der Analyse zustimmen.
 
-          Stimmen Sie der Analyse zu, gehen diese Daten an Google, Yandex und Microsoft. Stimmen Sie nur dem Marketing zu, erhält allein Google Ihre IP-Adresse. Der CCPA kann das als Weitergabe („sharing“) einordnen. Mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich beenden Sie die Weitergabe.
+          Stimmen Sie der Analyse zu, gehen Ihre IP-Adresse, die Angaben zur Nutzung und Ihr ungefährer Standort an Google, Yandex und Microsoft. Stimmen Sie nur dem Marketing zu, erhält allein Google Ihre IP-Adresse. Der CCPA kann das als Weitergabe („sharing“) einordnen. Mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich beenden Sie die Weitergabe.
 
           Die Website liest das Signal Global Privacy Control. Mit diesem Signal widerspricht Ihr Browser der Weitergabe. Die Website fragt dann nicht nach einer Einwilligung und lässt die Weitergabe ausgeschaltet. Eine Einwilligung von früher gilt dann nicht mehr. Stimmen Sie bei aktivem Signal erneut selbst zu, gilt Ihre eigene Wahl.
 
@@ -363,7 +364,7 @@ translations:
         md: |
           The CCPA asks us to name the categories of data. We collect three. The first is identifiers, such as your IP address and your email address. The second is internet activity, such as the pages you open. The third is your approximate location. The measurement services process it only if you agree to analytics.
 
-          If you agree to analytics, this data goes to Google, Yandex and Microsoft. If you agree only to marketing, only Google receives your IP address. The CCPA may treat this as “sharing”. To stop it, use the “Cookie settings” button in the footer.
+          If you agree to analytics, your IP address, your activity and your approximate location go to Google, Yandex and Microsoft. If you agree only to marketing, only Google receives your IP address. The CCPA may treat this as “sharing”. To stop it, use the “Cookie settings” button in the footer.
 
           The website reads the Global Privacy Control signal, an opt-out sent by your browser. If it receives this signal, the website does not ask for consent and keeps sharing switched off. Consent you gave before the signal no longer counts. If you agree again while the signal is on, your own choice counts.
 
@@ -549,7 +550,7 @@ translations:
         md: |
           CCPA, topladığımız veri gruplarını adıyla saymamızı ister. Biz üç grup veri toplarız. Birincisi kimlik belirleyicilerdir. IP adresiniz ve e-posta adresiniz buna örnektir. İkincisi internet kullanım bilgileridir. Açtığınız sayfalar buna örnektir. Üçüncüsü yaklaşık konumunuzdur. Bu bilgiyi yalnızca analize onay verirseniz ölçüm hizmetleri işler.
 
-          Analize onay verirseniz bu veriler Google, Yandex ve Microsoft şirketlerine gider. Yalnızca pazarlamaya onay verirseniz IP adresiniz yalnızca Google'a gider. CCPA bunu “paylaşma” sayabilir. Paylaşımı durdurmak için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
+          Analize onay verirseniz IP adresiniz, kullanım bilgileriniz ve yaklaşık konumunuz Google, Yandex ve Microsoft şirketlerine gider. Yalnızca pazarlamaya onay verirseniz IP adresiniz yalnızca Google'a gider. CCPA bunu “paylaşma” sayabilir. Paylaşımı durdurmak için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
 
           Site, Global Privacy Control sinyalini okur. Bu sinyal tarayıcınızın gönderdiği bir itirazdır. Site bu sinyali alınca size onay sormaz ve paylaşımı kapalı tutar. Sinyalden önce verdiğiniz onay da geçersiz olur. Sinyal açıkken kendiniz yeniden onay verirseniz sizin kararınız geçerlidir.
 

@@ -119,8 +119,10 @@ const policy = ctx.page('cookies');
     var read = () => {
       try {
         var v = JSON.parse(localStorage.getItem(KEY) || 'null');
-        // Under an opt-out signal (Global Privacy Control), only a choice made under that signal counts.
-        return v && v.v === VERSION && (!signal || v.signal) ? v : null;
+        // An opt-out signal (Global Privacy Control) ends an older choice for good; only a choice made under it counts.
+        if (signal && v && !v.signal) localStorage.removeItem(KEY);
+        else if (v && v.v === VERSION) return v;
+        return null;
       } catch (e) {
         return null;
       }

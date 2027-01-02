@@ -1,6 +1,7 @@
 ---
 // The part of the privacy notice that follows the visitor's place (src/lib/privacy-rules.mjs). Every text is in
 // the page, so it can be read without JavaScript and by search engines; the script only picks what applies.
+// The choice and the status need the script, so they are hidden until it runs and stay out of the text copies.
 import Segments from './Segments.astro';
 import { translator } from '../i18n/pick.mjs';
 import { PLACES } from '../lib/privacy-rules.mjs';
@@ -56,7 +57,7 @@ const states = [
 ];
 ---
 <div class="place" data-privacy-place>
-  <fieldset class="js-only">
+  <fieldset data-live hidden>
     <legend>{t('Bulunduğunuz yer', 'Where you are', 'Ihr Standort')}</legend>
     <p class="hint">{t('Yerinizi tarayıcınızın saat diliminden tahmin ettik. Yanlışsa doğrusunu seçin.', 'We guessed your place from your browser’s time zone. If it is wrong, choose the right one.', 'Ihren Standort haben wir aus der Zeitzone Ihres Browsers geschätzt. Stimmt er nicht, wählen Sie den richtigen.')}</p>
     <Segments wrap>
@@ -70,7 +71,7 @@ const states = [
         <ul><li>{places[id].law}</li><li>{places[id].time}</li><li>{places[id].where}</li></ul>
       </div>
     ))}
-    <div class="js-only">
+    <div data-live hidden>
       <h3>{t('Bu ziyaretteki durum', 'Status of this visit', 'Stand dieses Besuchs')}</h3>
       <ul>{states.map(([id, text]) => <li data-action={id} hidden>{text}</li>)}</ul>
     </div>
@@ -100,10 +101,10 @@ const states = [
   // Announced only once the visitor uses the choice, so opening the page reads nothing out.
   root.addEventListener('focusin', () => root.querySelector('.answer')!.setAttribute('aria-live', 'polite'), { once: true });
   document.addEventListener('consentchange', run);
+  root.querySelectorAll<HTMLElement>('[data-live]').forEach((el) => { el.hidden = false; });
   run();
 </script>
 <style>
-  :global(html:not(.js)) .js-only { display: none; }
   .place { display: grid; gap: var(--sp-5); margin-block-start: var(--sp-6); }
   fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
   legend { padding: 0; font-weight: var(--fw-medium); font-size: var(--fs-lead); }

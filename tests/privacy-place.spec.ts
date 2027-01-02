@@ -67,6 +67,8 @@ test('consent from before the signal no longer counts; a withdrawal is said in p
   await context.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }));
   await page.reload();
   await expect(page.locator('[data-action="signal-kept"]')).toBeVisible();
+  // The old consent is gone for good, also when the signal is switched off later.
+  expect(await page.evaluate(() => localStorage.getItem('atonota-consent'))).toBeNull();
   expect(await page.evaluate(() => 'dataLayer' in window)).toBe(false);
   await page.locator('button[data-consent-open]').click();
   await page.locator('#consent [data-consent-action="accept"]').click();
