@@ -10,7 +10,7 @@ export const platformFacts = {
       before: ['İki şirketin kayıtları aynı veritabanında durabiliyor.', 'Şirket, üye eklemek için yazılım firmasını bekleyebiliyor.'],
       after: ['Her şirketin kayıtları ayrı bir veritabanında duracak.', 'Şirket yöneticisi üyeleri kendisi ekleyecek.'],
       features: [['Ayrı veri', 'Her şirketin sitesi ve veritabanı ayrı olacak. Tam ayrılık için şirketin kendi kurulumu gerekir.'], ['Şirkete özel yetki', 'Her şirket üyelerini ve yetkilerini kendisi yönetecek.'], ['Yetki kontrolü', 'Sistem, kişinin seçtiği şirketteki yetkisini kontrol edecek.']],
-      limits: ['Birkaç şirket aynı kurulumu paylaşırsa verileri tam ayrılmaz. Tam ayrılık için şirketin kendi kurulumu gerekir. Bunu gerçek sunucuda henüz denemedik.', 'corecore kişinin kimliğini doğrulamaz. Bu işi idpass yapar.'],
+      limits: ['Birkaç şirket aynı kurulumu paylaşırsa verileri tam ayrılmaz. Tam ayrılık için şirketin kendi kurulumu gerekir. Bu, gerçek sunucuda henüz denenmedi.', 'corecore kişinin kimliğini doğrulamaz. Bu işi idpass yapar.'],
       example: ['Bir yönetici iki şirkete danışmanlık verir. İlk şirkette izin taleplerini onaylar. İkinci şirkette yalnız kendi talebini görür.'],
     },
     'en-GB': {
@@ -18,7 +18,7 @@ export const platformFacts = {
       before: ['The records of two companies may sit in the same database.', 'A company may have to wait for the software provider to add a member.'],
       after: ['Each company’s records will be kept in a separate database.', 'The company administrator will add members directly.'],
       features: [['Separate data', 'Each company will have its own site and database. Full separation needs its own installation.'], ['Permissions for each company', 'Each company will manage its own members and permissions.'], ['Permission check', 'The system will check what the person may do in the selected company.']],
-      limits: ['If several companies share one installation, their data is not fully separate. Full separation needs an installation of the company’s own. We have not tested it on a real server yet.', 'corecore does not verify who the person is. idpass does that.'],
+      limits: ['If several companies share one installation, their data is not fully separate. Full separation needs an installation of the company’s own. It has not been tested on a real server yet.', 'corecore does not verify who the person is. idpass does that.'],
       example: ['A manager advises two companies. At the first she approves leave requests. At the second she sees only her own request.'],
     },
     'de-DE': {

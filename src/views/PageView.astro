@@ -99,7 +99,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
         <dl class="facts">
           {[
             [t('Ar-Ge tüzel kişiliği', 'Research entity', 'Trägergesellschaft'), company.legal_company_name],
-            [t('Sistem mimarileri', 'System architectures', 'Systemarchitekturen'), t('corecore ve idpass (geliştiriliyor)', 'corecore and idpass (in development)', 'corecore und idpass (in Entwicklung)')],
+            [t('İncelenen yatırımlar', 'Investments studied', 'Untersuchte Beteiligungen'), t('corecore ve idpass (geliştiriliyor)', 'corecore and idpass (in development)', 'corecore und idpass (in Entwicklung)')],
             [t('Araştırma kapsamı', 'Analytical breadth', 'Analysebreite'), t(`${ctx.number(5)} eksende ${ctx.number(15)} teknoloji alanı`, `${ctx.number(15)} technology fields across ${ctx.number(5)} axes`, `${ctx.number(15)} Technologiefelder auf ${ctx.number(5)} Achsen`)],
           ].map(([term, desc]) => (
             <div>

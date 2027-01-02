@@ -17,7 +17,7 @@ translations:
   tr-TR:
     status: published
     title: Açık kaynak
-    summary: "{{holding}} ortak temelinin kodunu herkese açık tutar. Bu sayfa nedenini, size ne kazandırdığını ve sınırlarını anlatır."
+    summary: "{{corecore}} ve {{idpass}} kodu herkese açıktır. Bu sayfa nedenini, size ne kazandırdığını ve sınırlarını anlatır."
     texts:
       limits:
         title: Açık kaynağın sınırları
@@ -50,7 +50,7 @@ translations:
   en-GB:
     status: published
     title: Open source
-    summary: "{{holding}} keeps the code of its shared foundation open to everyone. This page explains why, what it gives you and where its limits are."
+    summary: "The code of {{corecore}} and {{idpass}} is open to everyone. This page explains why, what it gives you and where its limits are."
     texts:
       limits:
         title: The limits of open source
@@ -83,7 +83,7 @@ translations:
   de-DE:
     status: published
     title: Open Source
-    summary: "{{holding}} hält den Code seiner gemeinsamen Grundlage für alle offen. Diese Seite erklärt die Gründe, den Nutzen für Sie und die Grenzen."
+    summary: "Der Code von {{corecore}} und {{idpass}} ist für alle offen. Diese Seite erklärt die Gründe, den Nutzen für Sie und die Grenzen."
     texts:
       limits:
         title: Die Grenzen von Open Source

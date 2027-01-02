@@ -13,12 +13,12 @@ export const VIEW = {
     'Mit KI entsteht Code schneller. Aus unserer Sicht lässt sich auch ein geschlossenes Programm leichter nachbauen. Geheimer Code allein schützt ein Unternehmen deshalb weniger als früher.',
   ],
   stance: [
-    '{{corecore}} ve {{idpass}} ürünlerimizin ortak temelidir. Bu temeli açık tutuyoruz.',
-    '{{corecore}} and {{idpass}} are the shared foundation of our products. We keep this foundation open.',
-    '{{corecore}} und {{idpass}} bilden die gemeinsame Grundlage unserer Produkte. Diese Grundlage halten wir offen.',
+    '{{corecore}} ve {{idpass}}, {{holding}} yatırımıdır. İkisinin de kodu herkese açıktır.',
+    '{{corecore}} and {{idpass}} are {{holding}} investments. The code of both is open to everyone.',
+    '{{corecore}} und {{idpass}} sind Beteiligungen von {{holding}}. Der Code beider Produkte ist für alle offen.',
   ],
   status: [
-    'İki ürünü de geliştiriyoruz. Ürünler henüz kullanıma hazır değil.',
+    'İki ürün de geliştiriliyor. Ürünler henüz kullanıma hazır değil.',
     'Both products are in development. They are not yet available.',
     'Beide Produkte sind in Entwicklung. Sie sind noch nicht verfügbar.',
   ],
@@ -207,7 +207,7 @@ export const READERS = [
     id: 'founder',
     icon: 'leaf',
     title: ['Kurucu', 'Founder', 'Gründerin und Gründer'],
-    text: ['Ürünlerimiz hazır olunca hesap ve giriş parçalarını baştan yazmanız gerekmez. Zamanınızı müşterinizin sorununa ayırırsınız.', 'Once our products are ready, you will not have to write accounts and sign-in again. You spend your time on your customer’s problem.', 'Sind unsere Produkte fertig, müssen Sie Konten und Anmeldung nicht neu schreiben. Ihre Zeit gehört dem Problem Ihrer Kunden.'],
+    text: ['Ürünler hazır olunca hesap ve giriş parçalarını baştan yazmanız gerekmez. Zamanınızı müşterinizin sorununa ayırırsınız.', 'Once the products are ready, you will not have to write accounts and sign-in again. You spend your time on your customer’s problem.', 'Sind die Produkte fertig, müssen Sie Konten und Anmeldung nicht neu schreiben. Ihre Zeit gehört dem Problem Ihrer Kunden.'],
     example: ['Randevu uygulaması yapan bir kurucu, işe randevu ekranından başlar.', 'A founder building a booking app starts with the booking screen.', 'Wer eine Termin-App baut, beginnt mit dem Terminbildschirm.'],
   },
   {

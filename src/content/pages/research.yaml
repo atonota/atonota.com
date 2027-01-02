@@ -47,7 +47,7 @@ translations:
         text: "Bir şirketin yedeğini, öbür şirketlerin kayıtlarına dokunmadan almayı araştırıyoruz."
       identity:
         title: Açık standartlı kimlik ve yetki ayrımı
-        text: "{{idpass}} kişinin kim olduğunu doğrulayacak. Bunun için OpenID Connect adlı açık yöntemi kullanıyoruz. {{corecore}} ise kişinin o şirketteki üyeliğini ve iznini kontrol edecek."
+        text: "{{idpass}} kişinin kim olduğunu doğrulayacak. Bunun için OpenID Connect adlı açık yöntemi kullanıyor. {{corecore}} ise kişinin o şirketteki üyeliğini ve iznini kontrol edecek."
       economics:
         title: Altyapı ve birim ekonomi modellemesi
         text: Yarı iletken, elektrik şebekesi, veri merkezi, endüstriyel robotik ve biyoteknoloji alanlarında fiziksel kapasite kısıtlarının birim maliyete etkisini inceliyoruz.
@@ -183,7 +183,7 @@ translations:
         text: "Wir untersuchen, wie sich die Daten eines Unternehmens sichern lassen, ohne andere zu berühren."
       identity:
         title: Offene Identitätsstandards und Kontexttrennung
-        text: "{{idpass}} soll bestätigen, wer die Person ist. Dafür nutzen wir das offene Verfahren OpenID Connect. {{corecore}} soll Mitgliedschaft und Rechte im jeweiligen Unternehmen prüfen."
+        text: "{{idpass}} soll bestätigen, wer die Person ist. Dafür nutzt {{idpass}} das offene Verfahren OpenID Connect. {{corecore}} soll Mitgliedschaft und Rechte im jeweiligen Unternehmen prüfen."
       economics:
         title: Infrastruktur- und Stückkostenmodelle
         text: Untersuchung physischer Kapazitätsgrenzen in Halbleiterfertigung, Stromnetzen, Rechenzentren, Robotik und Biotechnologie sowie ihrer Wirkung auf Stückkosten.

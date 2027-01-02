@@ -23,7 +23,7 @@ translations:
       future:
         title: "Hedeflediğimiz gelecek"
         lead: "Bilgiyi bir kez, işi yapan kişi yazar. Yetkisi olan herkes aynı kaydı görür."
-        text: "{{corecore}} için 73 ürün planlıyoruz. Amacımız, bu ürünlerin tek bir şirketin parçaları gibi birlikte çalışması. Yazılım işi taşır. Önemli kararı insan verir."
+        text: "{{corecore}} için 73 ürün planı var. Amaç, bu ürünlerin tek bir şirketin parçaları gibi birlikte çalışması. Yazılım işi taşır. Önemli kararı insan verir."
       note:
         text: "Bu sayfadaki şirketler ve olaylar kurgudur. 73 ürün plan aşamasındadır ve henüz kullanıma açık değildir."
       finder:
@@ -60,7 +60,7 @@ translations:
       future:
         title: "The future we are working towards"
         lead: "The person doing the work records information once. Everyone with permission sees the same record."
-        text: "We are planning 73 products for {{corecore}}. Our aim is for them to work together like parts of one company. Software carries the work, and people make the decisions that matter."
+        text: "There are 73 product plans for {{corecore}}. The aim is for the products to work together like parts of one company. Software carries the work, and people make the decisions that matter."
       note:
         text: "The companies and events on this page are fictional. All 73 products are plans and are not yet available."
       finder:
@@ -97,7 +97,7 @@ translations:
       future:
         title: "Die Zukunft, auf die wir hinarbeiten"
         lead: "Wer die Arbeit erledigt, erfasst die Information einmal. Alle Berechtigten sehen denselben Eintrag."
-        text: "Wir planen 73 Produkte für {{corecore}}. Sie sollen zusammenarbeiten wie Teile eines Unternehmens. Software trägt die Arbeit, wichtige Entscheidungen treffen Menschen."
+        text: "Für {{corecore}} gibt es 73 Produktpläne. Die Produkte sollen zusammenarbeiten wie Teile eines Unternehmens. Software trägt die Arbeit, wichtige Entscheidungen treffen Menschen."
       note:
         text: "Die Unternehmen und Ereignisse auf dieser Seite sind fiktiv. Alle 73 Produkte sind geplant und noch nicht verfügbar."
       finder:

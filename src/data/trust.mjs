@@ -178,8 +178,8 @@ export const CLAIMS = [
   // ---------- Separate company records ----------
   {
     id: 'company-data', topic: 'separation', scope: 'corecore', status: 'building',
-    text: l('Her şirket için ayrı site ve ayrı veritabanı tasarladık.', 'The design gives every company its own site and its own database.', 'Jedes Unternehmen erhält nach dem Entwurf eine eigene Site und eine eigene Datenbank.'),
-    limit: l('Tam ayrılık yalnız şirkete özel kurulum içindir. Gerçek sunucuda henüz denemedik.', 'Full separation applies only to an installation dedicated to one company. We have not tested it on a real server yet.', 'Die volle Trennung gilt nur für eine Installation, die einem einzigen Unternehmen gehört. Ein Test auf einem echten Server steht noch aus.'),
+    text: l('Tasarımda her şirketin ayrı sitesi ve ayrı veritabanı var.', 'The design gives every company its own site and its own database.', 'Jedes Unternehmen erhält nach dem Entwurf eine eigene Site und eine eigene Datenbank.'),
+    limit: l('Tam ayrılık yalnız şirkete özel kurulum içindir. Gerçek sunucuda henüz denenmedi.', 'Full separation applies only to an installation dedicated to one company. It has not been tested on a real server yet.', 'Die volle Trennung gilt nur für eine Installation, die einem einzigen Unternehmen gehört. Ein Test auf einem echten Server steht noch aus.'),
     proof: [
       coreTest('deploy/tests/test_cc_p358.py', 'örnek sunucuda ayrılık', 'separation on stand-in servers', 'Trennung auf Ersatzservern'),
       { repo: 'corecore', kind: 'doc', path: 'README.md', name: l('şirket başına ayrı veritabanı', 'a separate database per company', 'eigene Datenbank je Unternehmen') },
@@ -197,7 +197,7 @@ export const CLAIMS = [
   // ---------- Activity records ----------
   {
     id: 'support-log', topic: 'audit', scope: 'corecore', status: 'building',
-    text: l('Sistemi, destek erişimini gerekçesiyle kaydedecek biçimde geliştiriyoruz. Kayıt yazılamazsa bilgi gösterilmez.', 'We are building the system to record support access with its reason. If the entry cannot be written, no information is shown.', 'Wir entwickeln das System so, dass es Support-Zugriffe mit Grund erfasst. Lässt sich der Eintrag nicht schreiben, werden keine Angaben gezeigt.'),
+    text: l('Sistem, destek erişimini gerekçesiyle kaydedecek. Kayıt yazılamazsa bilgi gösterilmeyecek.', 'The system will record support access with its reason. If the entry cannot be written, no information will be shown.', 'Das System soll Support-Zugriffe mit Grund erfassen. Lässt sich der Eintrag nicht schreiben, sollen keine Angaben erscheinen.'),
     limit: l('Testler gerçek sunucu yerine bir örneğini kullanır.', 'The tests use a stand-in for the real server.', 'Die Tests nutzen einen Ersatz für den echten Server.'),
     proof: [
       coreTest('apps/press_tr/tests/test_support_service.py', 'kayıt yazılamazsa bilgi verilmez', 'no entry, no information', 'ohne Eintrag keine Angaben'),
@@ -206,7 +206,7 @@ export const CLAIMS = [
   },
   {
     id: 'ai-log', topic: 'audit', scope: 'corecore', status: 'building',
-    text: l('Sistemi, yapay zekâ işinde isteyen kişiyi, onayı ve sonucu kaydedecek biçimde geliştiriyoruz.', 'We are building the system to record who asked for AI work, the approval and the result.', 'Wir entwickeln das System so, dass es bei KI-Arbeiten die anfragende Person, die Freigabe und das Ergebnis erfasst.'),
+    text: l('Sistem, yapay zekâ işini isteyen kişiyi, onayı ve sonucu kaydedecek.', 'The system will record who asked for AI work, the approval and the result.', 'Das System soll bei KI-Arbeiten die anfragende Person, die Freigabe und das Ergebnis erfassen.'),
     limit: l('Bağlantıdaki test yalnız kaydın değişikliğe bağlandığını denetler.', 'The linked test checks only that the entry points to the change.', 'Der verlinkte Test prüft nur, ob der Eintrag auf die Änderung verweist.'),
     proof: [
       coreDoc('docs/handoff/privacy-audit.md', 'işlem kaydı testinin kapsamı', 'what the activity record test covers', 'Umfang des Tests zum Protokoll'),
@@ -243,8 +243,8 @@ export const CLAIMS = [
   },
   {
     id: 'restore', topic: 'backup', scope: 'corecore', status: 'building',
-    text: l('23 Aralık 2026 Çarşamba günü bir yedeği boş siteye yükledik. Denetlenen kayıt sayıları eşleşti.', 'On 23 December 2026, we restored a backup into an empty site. The record counts we checked matched.', 'Am 23. Dezember 2026 haben wir eine Sicherung in eine leere Site eingespielt. Die geprüften Datensatzzahlen stimmten überein.'),
-    limit: l('Denemeyi kendi bilgisayarımızda, deneme verisiyle yaptık.', 'The trial ran on our own computer with test data.', 'Der Versuch lief auf unserem eigenen Rechner mit Testdaten.'),
+    text: l('23 Aralık 2026 Çarşamba günü bir yedek boş siteye yüklendi. Denetlenen kayıt sayıları eşleşti.', 'On 23 December 2026, a backup was restored into an empty site. The record counts that were checked matched.', 'Am 23. Dezember 2026 wurde eine Sicherung in eine leere Site eingespielt. Die geprüften Datensatzzahlen stimmten überein.'),
+    limit: l('Deneme gerçek sunucuda değil, tek bir bilgisayarda yapıldı. Deneme verisi kullanıldı.', 'The trial ran on a single computer, not on a real server. It used test data.', 'Der Versuch lief auf einem einzelnen Rechner, nicht auf einem echten Server. Er nutzte Testdaten.'),
     proof: [
       { repo: 'corecore', kind: 'record', path: 'docs/evidence/g37-restore-drill.json', name: l('geri yükleme sonucu', 'restore result', 'Ergebnis der Wiederherstellung') },
       coreCode('deploy/restore_drill.py', 'geri yükleme denemesi', 'restore trial', 'Wiederherstellungsversuch'),
@@ -277,7 +277,7 @@ export const CLAIMS = [
   },
   {
     id: 'core-updates', topic: 'updates', scope: 'corecore', status: 'building',
-    text: l('Kullandığımız kod paketlerinin yeni sürümlerini her hafta otomatik ararız. Kodda güvenlik taraması çalışır.', 'Every week we check automatically for new versions of the code packages we use. Security scans run on the code.', 'Jede Woche suchen wir automatisch nach neuen Versionen genutzter Codepakete. Der Code wird auf Sicherheitsmängel geprüft.'),
+    text: l('{{corecore}}, kullandığı kod paketlerinin yeni sürümlerini her hafta otomatik arar. Kodda güvenlik taraması çalışır.', 'Every week {{corecore}} checks automatically for new versions of the code packages it uses. Security scans run on the code.', 'Jede Woche sucht {{corecore}} automatisch nach neuen Versionen genutzter Codepakete. Der Code wird auf Sicherheitsmängel geprüft.'),
     limit: l('Veritabanı gibi sunucu yazılımları bu aramada yoktur. {{corecore}} arayüzü ve {{idpass}} de henüz dahil değil.', 'Server software such as the database is not part of this check. The {{corecore}} interface and {{idpass}} are not included yet either.', 'Serversoftware wie die Datenbank gehört nicht zu dieser Suche. Auch die Oberfläche von {{corecore}} und {{idpass}} fehlen noch.'),
     proof: [
       coreCode('.github/dependabot.yml', 'haftalık arama ayarı', 'weekly check settings', 'Einstellung der wöchentlichen Suche'),
@@ -357,9 +357,9 @@ export const CLAIMS = [
 export const PRINCIPLES = [
   { id: 'consent', claim: 'consent', title: l('Önce size sorarız', 'We ask you first', 'Wir fragen Sie zuerst'), text: l('Onayınız olmadan ziyaretinizi ölçmeyiz.', 'We do not measure your visit without your consent.', 'Ohne Ihre Einwilligung messen wir Ihren Besuch nicht.') },
   { id: 'little', claim: 'no-account', title: l('Az bilgi isteriz', 'We ask for little', 'Wir fragen wenig ab'), text: l('Site üyelik istemez. Başvuru taslağınızı siz göndermeden almayız.', 'The site needs no account. We do not receive your draft enquiry until you send it.', 'Die Website verlangt kein Konto. Ihren Entwurf erhalten wir erst, wenn Sie ihn absenden.') },
-  { id: 'apart', claim: 'company-data', title: l('Şirketleri ayırırız', 'We keep companies apart', 'Wir trennen Unternehmen'), text: l('corecore üzerinde çalışacak ürünlerde her şirkete ayrı veritabanı tasarladık. Veritabanı, kayıtların durduğu yerdir. Ortak giriş sistemi idpass’te ayrımı yetki kuralı sağlar.', 'Products that run on corecore are designed to give each company its own database, the place where its records are kept. In idpass, the shared sign-in system, permission rules keep companies apart.', 'Produkte auf corecore sind so entworfen, dass jedes Unternehmen eine eigene Datenbank hat. Dort liegen seine Datensätze. Beim gemeinsamen Anmeldesystem idpass trennen Zugriffsregeln die Unternehmen.') },
-  { id: 'human', claim: 'ai-approval', title: l('Son kararı insan verir', 'A person decides', 'Ein Mensch entscheidet'), text: l('Ürünlerimizde yapay zekâ önerir. İnsan onaylar.', 'In our products, AI suggests and a person approves.', 'In unseren Produkten schlägt KI vor. Ein Mensch gibt frei.') },
-  { id: 'open', claim: 'open-code', title: l('Kodumuzu gösteririz', 'We show our code', 'Wir zeigen unseren Code'), text: l('Sözümüzü kodu okuyarak denetleyebilirsiniz.', 'You can check what we say by reading the code.', 'Sie können unsere Aussagen im Code nachprüfen.') },
+  { id: 'apart', claim: 'company-data', title: l('Şirketleri ayırırız', 'We keep companies apart', 'Wir trennen Unternehmen'), text: l('corecore üzerinde çalışacak ürünlerde her şirketin ayrı veritabanı olacak. Veritabanı, kayıtların durduğu yerdir. Ortak giriş sistemi idpass’te ayrımı yetki kuralı sağlar.', 'Products that run on corecore are designed to give each company its own database, the place where its records are kept. In idpass, the shared sign-in system, permission rules keep companies apart.', 'Produkte auf corecore sind so entworfen, dass jedes Unternehmen eine eigene Datenbank hat. Dort liegen seine Datensätze. Beim gemeinsamen Anmeldesystem idpass trennen Zugriffsregeln die Unternehmen.') },
+  { id: 'human', claim: 'ai-approval', title: l('Son kararı insan verir', 'A person decides', 'Ein Mensch entscheidet'), text: l('Bu ürünlerde yapay zekâ önerir. İnsan onaylar.', 'In these products, AI suggests and a person approves.', 'In diesen Produkten schlägt KI vor. Ein Mensch gibt frei.') },
+  { id: 'open', claim: 'open-code', title: l('Kod herkese açıktır', 'The code is open', 'Der Code ist offen'), text: l('Sözümüzü kodu okuyarak denetleyebilirsiniz.', 'You can check what we say by reading the code.', 'Sie können unsere Aussagen im Code nachprüfen.') },
   { id: 'missing', hash: '#gaps', title: l('Eksiğimizi söyleriz', 'We say what is missing', 'Wir sagen, was fehlt'), text: l('Henüz yapmadığımız işleri bu sayfada yazıyoruz.', 'This page lists what we have not done yet.', 'Diese Seite nennt auch, was wir noch nicht getan haben.') },
 ];
 
