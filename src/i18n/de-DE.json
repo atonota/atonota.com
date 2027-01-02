@@ -279,6 +279,116 @@
     "close": "Schließen",
     "note": "Sie können die Sprache später im Menü ändern."
   },
+  "access": {
+    "tab": "Barrierefreiheit",
+    "open": "Einstellungen zur Barrierefreiheit öffnen",
+    "title": "Einstellungen zur Barrierefreiheit",
+    "close": "Schließen",
+    "error": "Die Einstellungen konnten nicht geladen werden. Drücken Sie die Taste erneut.",
+    "intro": "Einstellungen gelten sofort und bleiben in diesem Browser gespeichert.",
+    "introVisit": "Ihr Browser erlaubt keine Speicherung. Die Einstellungen gelten nur für diesen Besuch. Wählen Sie nach dem Neuladen einer Seite erneut.",
+    "level": "Ansicht wählen",
+    "auto": "Wie mein Gerät",
+    "autoText": "Die Website folgt den Einstellungen Ihres Browsers und Ihres Geräts.",
+    "aa": "WCAG 2.2 AA",
+    "aaText": "Die Website richtet sich ohnehin nach dieser Stufe. Diese Option unterstreicht zusätzlich alle Links im Text. Auf dem Telefon ist die Linie schon da.",
+    "aaa": "WCAG 2.2 AAA",
+    "aaaText": "Schaltet die AAA-Kriterien ein, die diese Website unterstützt. Zum Beispiel steigt der Kontrast und Bewegung stoppt.",
+    "wcag": "WCAG sind die internationalen Regeln für Webseiten, die alle nutzen können. AAA umfasst mehr Kriterien als AA.",
+    "now": "Aktueller Stand",
+    "nowPlain": "Ihr Browser hat keinen Wunsch nach mehr Kontrast, weniger Bewegung oder weniger Transparenz gemeldet. Ihre Schriftgröße und Ihr Design bleiben erhalten.",
+    "nowDevice": "Passend zu Ihrem Gerät eingeschaltet: {list}.",
+    "nowLevel": "Die gewählte Stufe schaltet ein: {list}.",
+    "nowOwn": "Von Ihnen geändert: {list}.",
+    "item": "{name} ({value})",
+    "details": "Einzelne Einstellungen",
+    "reset": "Zurücksetzen",
+    "done": "Fertig",
+    "detailsText": "Sie können jede Einstellung einzeln wählen. Ihre Wahl gilt sofort.",
+    "follow": "Wie in der fertigen Möglichkeit",
+    "followNow": "Jetzt: {value}",
+    "lockedMotion": "Ihr Gerät wünscht weniger Bewegung. Die Website hält sich immer daran. Deshalb lässt sich die Einstellung hier nicht ändern.",
+    "lockedContrast": "Ihr Gerät verwendet eigene Farben. Die Website hält sich immer daran. Deshalb lässt sich die Einstellung hier nicht ändern.",
+    "settings": {
+      "text": {
+        "name": "Schriftgröße",
+        "text": "Vergrößert alle Texte.",
+        "values": {
+          "100": "100 %",
+          "125": "125 %",
+          "150": "150 %",
+          "200": "200 %"
+        }
+      },
+      "spacing": {
+        "name": "Zeilen- und Absatzabstand",
+        "text": "Vergrößert den Abstand zwischen Zeilen und Absätzen. „Sehr weit“ vergrößert auch den Abstand zwischen Buchstaben.",
+        "values": {
+          "normal": "Normal",
+          "wide": "Weit",
+          "widest": "Sehr weit"
+        }
+      },
+      "width": {
+        "name": "Zeilenlänge",
+        "text": "Eine kurze Zeile hat höchstens 80 Zeichen.",
+        "values": {
+          "normal": "Normal",
+          "narrow": "Kurz"
+        }
+      },
+      "contrast": {
+        "name": "Kontrast",
+        "text": "Erhöht den Farbunterschied zwischen Text und Hintergrund.",
+        "values": {
+          "normal": "Normal",
+          "high": "Hoch",
+          "forced": "Farben Ihres Geräts"
+        }
+      },
+      "motion": {
+        "name": "Bewegung",
+        "text": "Hält Übergänge und bewegte Grafiken an.",
+        "values": {
+          "normal": "Normal",
+          "still": "Angehalten"
+        }
+      },
+      "links": {
+        "name": "Linkunterstreichung",
+        "text": "Unterstreicht alle Links im Text der Seite.",
+        "values": {
+          "normal": "Normal",
+          "underlined": "Immer"
+        }
+      },
+      "targets": {
+        "name": "Druckfläche",
+        "text": "Vergrößert die Fläche, auf die Sie bei Schaltflächen und Links drücken können.",
+        "values": {
+          "normal": "Normal",
+          "large": "Groß"
+        }
+      },
+      "focus": {
+        "name": "Tastaturmarkierung",
+        "text": "Zeigt, wo Sie sich mit der Tastatur befinden.",
+        "values": {
+          "bar": "Linie darunter",
+          "filled": "Volle Farbe",
+          "forced": "Markierung Ihres Geräts"
+        }
+      },
+      "surfaces": {
+        "name": "Transparente Flächen",
+        "text": "Ersetzt Fotos und transparente Ebenen hinter Text durch eine einfache Farbe.",
+        "values": {
+          "normal": "Normal",
+          "solid": "Einfarbig"
+        }
+      }
+    }
+  },
   "sitemap": {
     "total": {
       "one": "{count} Seite auf Deutsch",

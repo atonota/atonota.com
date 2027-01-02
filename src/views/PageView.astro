@@ -64,6 +64,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 ---
 {!hero && (
   <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where}>
+    {record.id === 'accessibility' && <div class="actions"><button class="btn btn-secondary" type="button" data-access-open hidden>{ctx.t('access.open')}</button></div>}
     {record.id === 'cookies' && <button class="btn btn-secondary" type="button" data-consent-policy hidden>{ctx.t('footer.cookieSettings')}</button>}
     {record.id === 'contact' && <MailLink slot="first" />}
     {record.id === 'media' && <PressHead ctx={ctx} />}

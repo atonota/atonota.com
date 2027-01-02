@@ -279,6 +279,116 @@
     "close": "Kapat",
     "note": "Dili daha sonra menüden değiştirebilirsiniz."
   },
+  "access": {
+    "tab": "Erişilebilirlik",
+    "open": "Erişilebilirlik ayarlarını açın",
+    "title": "Erişilebilirlik ayarları",
+    "close": "Kapatın",
+    "error": "Ayarlar yüklenemedi. Düğmeye yeniden basın.",
+    "intro": "Ayarlar hemen uygulanır ve bu tarayıcıda saklanır.",
+    "introVisit": "Tarayıcınız kayda izin vermiyor. Ayarlar yalnızca bu ziyaret boyunca geçerli olur. Sayfayı yenilerseniz yeniden seçin.",
+    "level": "Görünümü seçin",
+    "auto": "Cihazıma göre",
+    "autoText": "Site, tarayıcınızın ve cihazınızın ayarlarına uyar.",
+    "aa": "WCAG 2.2 AA",
+    "aaText": "Site temelde bu düzeyi esas alır. Bu seçenek ayrıca metindeki bağlantıların altını hep çizer. Telefonda bu çizgi zaten vardır.",
+    "aaa": "WCAG 2.2 AAA",
+    "aaaText": "Sitenin uyguladığı AAA ölçütlerini açar. Örneğin kontrast artar ve hareket durur.",
+    "wcag": "WCAG, web sayfalarını herkesin kullanabilmesi için hazırlanan uluslararası kurallardır. AAA, AA düzeyinden daha çok ölçüt içerir.",
+    "now": "Şu anki durum",
+    "nowPlain": "Tarayıcınız daha çok kontrast, daha az hareket ya da daha az saydamlık için bir istek bildirmedi. Yazı boyutunuz ve temanız korunur.",
+    "nowDevice": "Cihazınıza göre açılan ayarlar: {list}.",
+    "nowLevel": "Seçtiğiniz düzeyin açtığı ayarlar: {list}.",
+    "nowOwn": "Sizin değiştirdiğiniz ayarlar: {list}.",
+    "item": "{name} ({value})",
+    "details": "Ayrıntılı ayarlar",
+    "reset": "Sıfırlayın",
+    "done": "Bitti",
+    "detailsText": "Her ayarı ayrı ayrı seçebilirsiniz. Seçiminiz hemen uygulanır.",
+    "follow": "Hazır seçeneğe göre",
+    "followNow": "Şu an: {value}",
+    "lockedMotion": "Cihazınız daha az hareket istiyor. Site bu isteğe her zaman uyar. Bu yüzden ayar burada değişmez.",
+    "lockedContrast": "Cihazınız kendi renklerini kullanıyor. Site bu renklere her zaman uyar. Bu yüzden ayar burada değişmez.",
+    "settings": {
+      "text": {
+        "name": "Yazı boyutu",
+        "text": "Bütün yazıları büyütür.",
+        "values": {
+          "100": "%100",
+          "125": "%125",
+          "150": "%150",
+          "200": "%200"
+        }
+      },
+      "spacing": {
+        "name": "Satır ve paragraf aralığı",
+        "text": "Satırların ve paragrafların arasını açar. “Çok geniş” harflerin arasını da açar.",
+        "values": {
+          "normal": "Normal",
+          "wide": "Geniş",
+          "widest": "Çok geniş"
+        }
+      },
+      "width": {
+        "name": "Satır uzunluğu",
+        "text": "Kısa satırda en çok 80 karakter bulunur.",
+        "values": {
+          "normal": "Normal",
+          "narrow": "Kısa"
+        }
+      },
+      "contrast": {
+        "name": "Kontrast",
+        "text": "Yazı ile zemin arasındaki renk farkını artırır.",
+        "values": {
+          "normal": "Normal",
+          "high": "Yüksek",
+          "forced": "Cihazınızın renkleri"
+        }
+      },
+      "motion": {
+        "name": "Hareket",
+        "text": "Geçişleri ve hareketli çizimleri durdurur.",
+        "values": {
+          "normal": "Normal",
+          "still": "Durur"
+        }
+      },
+      "links": {
+        "name": "Bağlantı çizgisi",
+        "text": "Sayfa metnindeki bağlantıların altını hep çizer.",
+        "values": {
+          "normal": "Normal",
+          "underlined": "Hep çizili"
+        }
+      },
+      "targets": {
+        "name": "Basma alanı",
+        "text": "Düğmelerin ve bağlantıların basılan alanını büyütür.",
+        "values": {
+          "normal": "Normal",
+          "large": "Büyük"
+        }
+      },
+      "focus": {
+        "name": "Klavye işareti",
+        "text": "Klavyeyle geldiğiniz yeri gösterir.",
+        "values": {
+          "bar": "Alt çizgi",
+          "filled": "Dolu renk",
+          "forced": "Cihazınızın işareti"
+        }
+      },
+      "surfaces": {
+        "name": "Saydam yüzeyler",
+        "text": "Yazının arkasındaki fotoğrafları ve saydam katmanları düz renk yapar.",
+        "values": {
+          "normal": "Normal",
+          "solid": "Düz renk"
+        }
+      }
+    }
+  },
   "sitemap": {
     "total": {
       "one": "Türkçe sitede {count} sayfa var.",

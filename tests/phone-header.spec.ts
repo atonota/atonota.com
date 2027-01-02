@@ -102,6 +102,9 @@ test('by keyboard: every entry comes into view above the contact button; leaving
     await page.keyboard.press(keys.next);
     await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
     await expect(nav(page)).toBeHidden();
+    // The accessibility tab hangs between the header and the main content, so it is the one stop before it.
+    await expect(page.locator('.access-tab > button')).toBeFocused();
+    await page.keyboard.press(keys.next);
     expect(await page.evaluate(() => !!document.activeElement!.closest('main'))).toBe(true);
   }
 });
