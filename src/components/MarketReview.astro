@@ -42,7 +42,7 @@ const mode = ['focus_space', 'focus_quantum', 'focus_mobility', 'industry_logist
       <header>
         <p class="eyebrow">{field ? copy('Bu teknoloji nasıl işe yarar?','How does this technology help?','Wie hilft diese Technologie?') : copy('Bu iş nasıl ilerler?','How does this work run?','Wie läuft diese Arbeit ab?')}</p>
         <h2 id="market-question">{spell(current.question[lang])}</h2>
-        <p class="thesis">{spell(model.idea[lang])}</p>
+        <p class="market-idea">{spell(model.idea[lang])}</p>
         <svg class="route" viewBox="0 0 360 112" fill="none" stroke="currentColor" aria-hidden="true">
           {[0,1,2].map(n => (
             <g transform={'translate('+(52+n*128)+' 56)'}>
@@ -95,13 +95,13 @@ const mode = ['focus_space', 'focus_quantum', 'focus_mobility', 'industry_logist
   </div>
 </section>
 <style>
-  [data-market] { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; }
+  [data-market] { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; }
   .wrap { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--sp-6); }
   .chain, .considerations, li { display: grid; gap: var(--sp-4) var(--sp-7); grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--lab-comparison-min)),1fr)); }
   .chain { align-items: start; }
   h2, h3, ul, p { margin: 0; }
   h2 { font-size: var(--fs-quote); }
-  .thesis { margin-block-start: var(--sp-4); }
+  .market-idea { margin-block-start: var(--sp-4); }
   .eyebrow, .step { color: var(--c-primary-ink); font-weight: var(--fw-strong); }
   .eyebrow { margin-block-end: var(--sp-3); }
   .route { display: block; width: min(100%,var(--lab-comparison-min)); color: var(--c-primary-ink); margin-block-start: var(--sp-4); }

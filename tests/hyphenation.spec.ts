@@ -62,6 +62,9 @@ const LONG_GERMAN = live([
   'de/rechtliches/datenschutz',
   'de/ueber-uns/corporate-governance',
   'de/wertschoepfung',
+  // The field review compares options with compounds such as "Datenübertragungskosten".
+  'de/investitionsschwerpunkte/cloud-computing',
+  'de/investitionsschwerpunkte/verteidigungstechnologien',
   // The legal notice carries the long registered address.
   'de/impressum',
 ]);
@@ -107,7 +110,7 @@ test('where hyphenation works, the fallback stays off', async ({ page, browserNa
 
 // The same simulation with the menu and every submenu open (the CI failures on Linux WebKit),
 // and the forced-split check: without a dictionary only words longer than their line may break.
-for (const path of live(['de', 'de/portfolio/corecore', 'de/karriere', 'de/ueber-uns', ...LONG_GERMAN.slice(0, 5)])) {
+for (const path of live(['de', 'de/portfolio/corecore', 'de/karriere', 'de/ueber-uns', ...LONG_GERMAN])) {
   test(`without a hyphenation dictionary /${path}: open submenus fit, only over-long words break`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await open(page, path);

@@ -100,7 +100,7 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
         },
         {
           label:investor,
-          body:t('İstanbul merkezli anonim şirket yapımızla araştırma kapsamını, geliştirilen yazılımları ve açıklanan ortaklıkları ayrı kayıtlarla yayımlıyoruz.','From our Istanbul joint-stock parent company, we separate research fields, software in development and disclosed investments.','Als Aktiengesellschaft in Istanbul trennen wir Forschungsfelder, Software in Entwicklung und freigegebene Beteiligungen.'),
+          body:t('İstanbul merkezli anonim şirket yapımızla araştırma kapsamını, açık kaynak yazılımları ve açıklanan ortaklıkları ayrı kayıtlarla yayımlıyoruz.','From our Istanbul joint-stock parent company, we separate research fields, open-source software and disclosed investments.','Als Aktiengesellschaft in Istanbul trennen wir Forschungsfelder, Open-Source-Software und freigegebene Beteiligungen.'),
           columns:[
             [t('Kurumsal dayanak','Corporate basis','Rechtliche Basis'),t('Künye, grup mimarisi ve tarihli ürün durumu kayıtları açıkça doğrulanabilir.','Legal notice, group architecture and dated product status records are publicly verifiable.','Impressum, Gruppenstruktur und datierter Produktstatus sind öffentlich prüfbar.')],
             [t('Belge talebi','Document enquiries','Unterlagen anfragen'),scope]

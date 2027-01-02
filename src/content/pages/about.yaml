@@ -84,7 +84,7 @@ translations:
       scope:
         title: Wie unsere öffentlichen Verzeichnisse zu lesen sind
         text: Vier Begriffe auf dieser Website erfüllen unterschiedliche Zwecke und dürfen nicht gleichgesetzt werden.
-        caption: Abgrenzung zwischen Technologiefeldern, Portfolioangaben, Plattformen in Entwicklung und Produktkatalog
+        caption: Abgrenzung zwischen Technologiefeldern, Portfolioangaben, Open-Source-Plattformen und Produktkatalog
         head:
           - "Verzeichnis"
           - "Was es beschreibt"
@@ -93,7 +93,7 @@ translations:
         rows:
           - ["15 Technologiefelder", "Themen unserer technischen und wirtschaftlichen Investitionsanalyse", "Keine Aussage über 15 bestehende Beteiligungen", "Investitionsschwerpunkte"]
           - ["Portfolio", "Beteiligungen mit ausdrücklicher Freigabe zur öffentlichen Nennung", "Keine vollständige Liste vertraulicher Gespräche oder Konditionen", "Portfolio"]
-          - ["{{corecore}} und {{idpass}}", "Beteiligungen von {{holding}}, beide in Entwicklung", "Noch kein geöffneter produktiver Betrieb oder Zahlungsverkehr", "Produktstatus"]
+          - ["{{corecore}} und {{idpass}}", "Beteiligungen von {{holding}}, beide quelloffen", "Noch kein geöffneter produktiver Betrieb oder Zahlungsverkehr", "Produktstatus"]
           - ["73 Produktpläne", "Langfristiger Modulkatalog innerhalb der {{corecore}} Produktvision", "Keine 73 eigenständigen Tochtergesellschaften", "Produktvision"]
         note: Jede Statusangabe stützt sich auf das dokumentierte Prüfdatum im Produktstatus und im Impressum.
       governance:
@@ -119,7 +119,7 @@ translations:
           - ["Primary activity", "Equity investment in technology ventures"]
           - ["Research coverage", "15 technology fields across five connected axes"]
           - ["Governance stance", "Shareholder stewardship without operational micro-management"]
-          - ["Disclosure standard", "Strict separation of research, software in development and permitted portfolio records"]
+          - ["Disclosure standard", "Strict separation of research, open-source software and permitted portfolio records"]
       intro:
         title: Why {{holding}} exists as a holding company
         lead: Technical breakthroughs create durable economic value only when capital horizons match real engineering and adoption timelines.
@@ -152,7 +152,7 @@ translations:
         text: We compare new solutions against a customer’s existing workflow under equivalent conditions, giving equal weight to observations that challenge an initial thesis.
       clear_records:
         title: Disciplined public boundaries
-        text: Our disclosures separate research theses, platforms in development and confirmed equity stakes so readers never mistake a plan for a completed transaction.
+        text: Our disclosures separate research theses, open-source platforms and confirmed equity stakes so readers never mistake a plan for a completed transaction.
       decisions:
         title: Where shareholder stewardship ends and venture leadership begins
         lead: We decide where to commit our capital, while founders decide how to build their products, lead their teams and serve their customers.
@@ -165,7 +165,7 @@ translations:
       scope:
         title: How to read our public directories
         text: Four distinct concepts appear across this website, each serving a separate informational purpose.
-        caption: Distinction between research fields, disclosed investments, platforms in development and planned software modules
+        caption: Distinction between research fields, disclosed investments, open-source platforms and planned software modules
         head:
           - "Directory"
           - "What it represents"
@@ -174,7 +174,7 @@ translations:
         rows:
           - ["15 technology fields", "Domains of ongoing technical and economic investment research", "Does not indicate 15 completed company investments", "Investment focus"]
           - ["Portfolio records", "Equity stakes published with explicit permission from the parties", "Not an exhaustive list of confidential holdings or deal terms", "Portfolio"]
-          - ["{{corecore}} and {{idpass}}", "{{holding}} investments, both in development", "Not yet open for live commercial registration or billing", "Product status"]
+          - ["{{corecore}} and {{idpass}}", "{{holding}} investments, both open source", "Not yet open for live commercial registration or billing", "Product status"]
           - ["73 planned products", "Long-term application module catalogue for {{corecore}}", "Does not represent 73 separate subsidiary companies", "Product vision"]
         note: Availability and corporate statements are anchored to the verification dates recorded in product status and the legal notice.
       governance:
@@ -246,7 +246,7 @@ translations:
       scope:
         title: Kamuya açık dizinlerimizi nasıl okumalısınız?
         text: Sitedeki dört temel kavram birbirinden farklı faaliyet düzeylerini anlatır ve birbirinin yerine kullanılmaz.
-        caption: Araştırma alanları, portföy kayıtları, geliştirilen platformlar ve ürün planları arasındaki farklar
+        caption: Araştırma alanları, portföy kayıtları, açık kaynak platformlar ve ürün planları arasındaki farklar
         head:
           - "Kayıt dizini"
           - "Neyi ifade eder?"
@@ -255,7 +255,7 @@ translations:
         rows:
           - ["15 teknoloji alanı", "Teknik ve ekonomik yatırım araştırması yürüttüğümüz konular", "15 ayrı şirkete yatırım yapıldığını göstermez", "Yatırım alanları"]
           - ["Portföy açıklamaları", "Tarafların açık yayın izniyle duyurulan sermaye ortaklıkları", "Gizli görüşmelerin tamamını veya sözleşme şartlarını içermez", "Portföy"]
-          - ["{{corecore}} ve {{idpass}}", "{{holding}} yatırımları, ikisi de geliştiriliyor", "Canlı kayıt veya ticari satışın açıldığını göstermez", "Ürün durumu"]
+          - ["{{corecore}} ve {{idpass}}", "{{holding}} yatırımları, ikisi de açık kaynaklı", "Canlı kayıt veya ticari satışın açıldığını göstermez", "Ürün durumu"]
           - ["73 ürün planı", "{{corecore}} ürün vizyonundaki uzun vadeli uygulama kataloğu", "73 ayrı bağlı şirket bulunduğu anlamına gelmez", "Ürün vizyonu"]
         note: Ürün erişim bilgileri ve kurumsal kayıtlar, ürün durumu ile künye sayfalarındaki kontrol tarihlerine dayanır.
       governance:

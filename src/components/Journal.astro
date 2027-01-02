@@ -19,7 +19,11 @@ const list=essay?[(entries.findIndex(([key])=>key===id)+1)%entries.length]:route
     <div>{paragraphs.map(text=><p>{text}</p>)}</div>
   </section>)}
   <WorkedExample example={id as keyof typeof data} locale={ctx.locale} />
-  <div class="topics">{essay.fields.map(key=><a class="more" href={ctx.page('focus_'+key)}>{label('focus_'+key)} <span aria-hidden="true">↗</span></a>)}</div>
+  <ul class="topics" role="list">
+    {essay.fields.map(key=><li>
+      <a class="more" href={ctx.page('focus_'+key)}>{label('focus_'+key)} <span aria-hidden="true">↗</span></a>
+    </li>)}
+  </ul>
 </article>}
 {list.length>0&&<section class="section band" aria-labelledby="edition-title">
   <div class="wrap edition">
@@ -50,8 +54,9 @@ const list=essay?[(entries.findIndex(([key])=>key===id)+1)%entries.length]:route
 .spread h2 span,.story span{display:block;color:var(--c-primary-ink);font-size:var(--fs-body);margin-bottom:var(--sp-3)}
 .spread p{max-width:var(--measure);font-size:var(--fs-lead);line-height:var(--lh-body)}
 p+p{margin-block-start:var(--sp-4)}
-.topics a{display:inline-block;white-space:normal;max-width:100%;min-height:var(--hit);padding-block:var(--sp-3);cursor:pointer}
-.topics{display:flex;flex-wrap:wrap;gap:var(--sp-4)}
+.topics a{min-width:0;white-space:normal;max-width:100%;min-height:var(--hit);padding-block:var(--sp-3);cursor:pointer;display:inline-grid;grid-template-columns:minmax(0,1fr) auto}
+.topics{display:flex;flex-wrap:wrap;gap:var(--sp-4);list-style:none}
+.topics li{min-width:0}
 .story{color:var(--c-ink);text-decoration:none;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .story p{font-weight:var(--fw-regular);color:var(--c-ink-2);margin-top:var(--sp-2);max-width:60ch}
 .story h3,.story b{font-size:var(--fs-quote)}

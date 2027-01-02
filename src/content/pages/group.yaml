@@ -84,7 +84,7 @@ translations:
         md: |-
           Ein einzelnes Unternehmen kann mehrere Anwendungen unter verschiedenen Marken entwickeln. Ebenso trennen wir in unserer Kommunikation vier Sachverhalte konsequent voneinander.
 
-          Im [Portfolio](/~page/portfolio) erscheinen ausschließlich Beteiligungen, deren Nennung von den beteiligten Parteien freigegeben wurde. Unter [Produktstatus](/~page/product_status) dokumentieren wir den Entwicklungsstand der Plattformen {{corecore}} und {{idpass}}, die derzeit entwickelt werden.
+          Im [Portfolio](/~page/portfolio) erscheinen ausschließlich Beteiligungen, deren Nennung von den beteiligten Parteien freigegeben wurde. Unter [Produktstatus](/~page/product_status) steht, wo {{corecore}} und {{idpass}} heute stehen.
 
           Die [15 Investitionsschwerpunkte](/~page/investment_focus) beschreiben Felder unserer technischen und wirtschaftlichen Analyse. Die [73 Produktpläne](/~page/product_vision) bilden den langfristigen Anwendungskatalog für {{corecore}}. Keines dieser Verzeichnisse stellt eine Liste bestehender Konzerngesellschaften dar.
 
@@ -97,7 +97,7 @@ translations:
         text: Vergleichen Sie bei Verträgen und Rechnungen den vollständigen Namen der Gesellschaft inklusive Rechtsform mit den Angaben im Vertrag. Ein Produktname ersetzt keinen Rechtsträger.
       check_relationship:
         title: Art der Verbindung bestimmen
-        text: Prüfen Sie, ob es sich um eine veröffentlichte Kapitalbeteiligung, eine Plattform in Entwicklung oder eine rein vertragliche Lieferbeziehung handelt.
+        text: Prüfen Sie, ob es sich um eine veröffentlichte Kapitalbeteiligung, eine Open-Source-Plattform oder eine rein vertragliche Lieferbeziehung handelt.
       check_channel:
         title: Zuständige Stelle direkt ansprechen
         text: Richten Sie Fragen zu Rechnungen und Produktfunktionen an das ausstellende Unternehmen. Anliegen zur Dachgesellschaft senden Sie über die Kontaktangaben im Impressum.
@@ -168,7 +168,7 @@ translations:
         md: |-
           A single legal entity may develop multiple software products under distinct brand names. Across our public records we maintain a strict distinction between four categories.
 
-          The [portfolio](/~page/portfolio) lists only equity investments that the parties have agreed to disclose publicly. Our [product status](/~page/product_status) page tracks the development state of {{corecore}} and {{idpass}}, both currently in development.
+          The [portfolio](/~page/portfolio) lists only equity investments that the parties have agreed to disclose publicly. Our [product status](/~page/product_status) page shows where {{corecore}} and {{idpass}} stand today.
 
           Our [15 investment focus areas](/~page/investment_focus) define the technical domains we research. The [73 planned products](/~page/product_vision) represent the long-term enterprise application catalogue for {{corecore}}. Neither directory represents a list of incorporated subsidiaries.
 
@@ -181,7 +181,7 @@ translations:
         text: Compare the full legal title and corporate form on an agreement or invoice with the legal entity you intend to deal with. A product brand name does not identify a legal person.
       check_relationship:
         title: Confirm the nature of the tie
-        text: Verify whether a reference describes a disclosed equity stake, a platform in development or an arm’s-length commercial integration.
+        text: Verify whether a reference describes a disclosed equity stake, an open-source platform or an arm’s-length commercial integration.
       check_channel:
         title: Direct enquiries to the responsible entity
         text: Send billing and product questions to the company named on your invoice or contract. Direct parent-company correspondence through the legal notice details.
@@ -252,7 +252,7 @@ translations:
         md: |-
           Tek bir şirket farklı markalar altında birden fazla yazılım veya hizmet geliştirebilir. Kamuya açık kayıtlarımızda birbiriyle karıştırılmaması gereken dört ayrı kategori bulunur.
 
-          [Portföy sayfasında](/~page/portfolio) yalnızca tarafların yayın izni verdiği sermaye ortaklıkları yer alır. [Ürün durumu sayfasında](/~page/product_status) ise geliştirme çalışmaları süren {{corecore}} ve {{idpass}} platformlarının güncel erişim aşaması izlenir.
+          [Portföy sayfasında](/~page/portfolio) yalnızca tarafların yayın izni verdiği sermaye ortaklıkları yer alır. [Ürün durumu sayfası](/~page/product_status) ise {{corecore}} ve {{idpass}} ürünlerinin bugünkü durumunu gösterir.
 
           [15 yatırım alanı](/~page/investment_focus) teknik ve ekonomik araştırma yürüttüğümüz konuları tanımlar. [73 ürün planı](/~page/product_vision) ise {{corecore}} için tasarlanan uzun vadeli kurumsal uygulama kataloğudur. Bu iki dizin mevcut bağlı ortaklık listesi değildir.
 
@@ -265,7 +265,7 @@ translations:
         text: Fatura veya sözleşme üzerindeki tam şirket unvanını kendi anlaşmanızdaki tüzel kişiyle eşleştirin. Ürün veya marka adı tek başına sözleşme tarafını göstermez.
       check_relationship:
         title: İlişkinin niteliğini ayırın
-        text: İncelediğiniz kaydın açıklanmış bir sermaye ortaklığı mı, geliştirme aşamasındaki bir yazılım mı yoksa ticari bir iş birliği mi olduğunu ilgili sayfadan kontrol edin.
+        text: İncelediğiniz kaydın açıklanmış bir sermaye ortaklığı mı, açık kaynaklı bir yazılım mı yoksa ticari bir iş birliği mi olduğunu ilgili sayfadan kontrol edin.
       check_channel:
         title: Sorunuzu doğrudan sorumlu kuruma iletin
         text: Fatura kalemleri ve ürün desteği için belgeyi düzenleyen şirkete yazın. Çatı şirketi ilgilendiren resmî başvurular için künyedeki kayıtları kullanın.

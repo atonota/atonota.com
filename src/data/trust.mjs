@@ -13,7 +13,7 @@ export const COMMITS = {
   corecore: 'fe16103aca4f64139e2d8dafe5c38c2df6e13780',
   'corecore-web': '584516613246e63f08f59ad2544ea8b60eb1da13',
   idpass: 'e51e8d80c0d59516fb52d31177e2b0f82ee5a36a',
-  'atonota.com': 'b248750dccd1b61b43eb81446802d6c97b8b241c',
+  'atonota.com': 'f007abe2b0df0ba41487e0a5c15d2d03250e5117',
 };
 
 const l = (tr, en, de) => ({ 'tr-TR': tr, 'en-GB': en, 'de-DE': de });
@@ -40,7 +40,7 @@ export const PROOF_KINDS = {
 
 export const STATUSES = [
   { id: 'live', name: l('Çalışıyor', 'Working', 'In Betrieb'), text: l('Koruma bugün kullanımda.', 'The protection is in use today.', 'Der Schutz ist heute im Einsatz.') },
-  { id: 'building', name: l('Geliştiriliyor', 'In development', 'In Entwicklung'), text: l('Geliştirme sürüyor. Henüz kullanıma açık değil.', 'Development is under way. It is not yet available.', 'Die Entwicklung läuft. Es ist noch nicht verfügbar.') },
+  { id: 'building', name: l('Kodu açık', 'Open code', 'Code öffentlich'), text: l('Kodu ya da testi herkes okuyabilir. Ürün bugün satışta değil.', 'Anyone can read the code or the test. The product is not on sale today.', 'Den Code oder den Test kann jeder lesen. Das Produkt ist heute nicht im Verkauf.') },
   { id: 'none', name: l('Henüz yok', 'Not yet available', 'Noch nicht vorhanden'), text: l('Bu konuda gösterebileceğimiz bir çalışma yok.', 'We have nothing to show on this point.', 'Dazu können wir noch nichts vorlegen.') },
 ];
 
@@ -69,7 +69,7 @@ export const CLAIMS = [
   {
     id: 'consent', topic: 'privacy', scope: 'site', status: 'live',
     text: l('Siz onay vermeden hiçbir ölçüm hizmeti yüklenmez.', 'No measurement service loads until you agree.', 'Ohne Ihre Einwilligung lädt kein Messdienst.'),
-    limit: l('Tarayıcınızın gönderdiği itiraz sinyalini site henüz okumaz.', 'The site does not yet read an opt-out signal sent by your browser.', 'Ein Widerspruchssignal Ihres Browsers wertet die Website noch nicht aus.'),
+    limit: l('Tarayıcınız itiraz sinyali gönderirse site size onay sormaz. Siz sonra kendiniz onay verirseniz sizin kararınız geçerlidir.', 'If your browser sends an opt-out signal, the site does not ask for consent. If you then agree yourself, your own choice counts.', 'Sendet Ihr Browser ein Widerspruchssignal, fragt die Website nicht nach einer Einwilligung. Stimmen Sie danach selbst zu, gilt Ihre eigene Wahl.'),
     proof: [
       siteTest('tests/measurement.spec.ts', 'onaydan önce dış istek yok', 'no outside request before consent', 'keine externe Anfrage vor der Einwilligung'),
       siteCode('src/components/ConsentBanner.astro', 'onay penceresi', 'consent banner', 'Einwilligungsfenster'),
@@ -96,7 +96,7 @@ export const CLAIMS = [
   {
     id: 'retention', topic: 'privacy', scope: 'site', status: 'live',
     text: l('Hangi bilgiyi ne kadar sakladığımızı gizlilik bildiriminde yazıyoruz.', 'Our privacy notice states which data we keep and for how long.', 'Im Datenschutzhinweis steht, welche Daten wir wie lange speichern.'),
-    limit: l('Bildirimin son hâli hukukçu onayı bekliyor.', 'The latest version of the notice is awaiting legal review.', 'Die aktuelle Fassung wartet noch auf die rechtliche Prüfung.'),
+    limit: l('Bazı kayıtlar belirli bir süreye değil, sizin isteğinize ya da yasaya bağlı olarak silinir.', 'Some records are deleted at your request or when the law says so, not after a fixed time.', 'Einige Daten löschen wir auf Ihren Wunsch oder nach gesetzlicher Vorgabe, nicht nach einer festen Frist.'),
     proof: [{ kind: 'page', page: 'privacy', name: l('gizlilik bildirimi', 'privacy notice', 'Datenschutzhinweis') }],
   },
   {
@@ -235,7 +235,7 @@ export const CLAIMS = [
   {
     id: 'backup-key', topic: 'backup', scope: 'corecore', status: 'building',
     text: l('Her şirketin yedeği ayrı bir anahtarla şifrelenir. Yanlış anahtar yedeği açmaz.', 'Each company’s backup is encrypted with its own key. A wrong key does not open it.', 'Jede Sicherung wird mit einem eigenen Schlüssel verschlüsselt. Ein falscher Schlüssel öffnet sie nicht.'),
-    limit: l('Düzenli yedekleme takvimi henüz canlı ortamda çalışmıyor.', 'A regular backup schedule is not yet running in live use.', 'Ein regelmäßiger Sicherungsplan läuft noch nicht im Livebetrieb.'),
+    limit: l('Canlı ortamda çalışan düzenli bir yedekleme takvimi yok.', 'There is no regular backup schedule in live use.', 'Einen regelmäßigen Sicherungsplan im Livebetrieb gibt es nicht.'),
     proof: [
       coreTest('deploy/tests/test_live_backup_encryption.py', 'yanlış anahtar reddedilir', 'a wrong key is refused', 'falscher Schlüssel wird abgelehnt'),
       coreCode('deploy/live/backup_encryption.py', 'yedeği şifreleme', 'encrypting the backup', 'Verschlüsselung der Sicherung'),
@@ -373,7 +373,7 @@ export const JOURNEYS = [
         id: 'open', claim: 'retention', name: l('Sayfayı açarsınız', 'You open a page', 'Sie öffnen eine Seite'),
         what: l('Sunucu IP adresinizi, saati ve açtığınız sayfayı kaydeder. Tarayıcınızın ve işletim sisteminizin bilgisini de yazar. IP adresi, internet bağlantınızın numarasıdır.', 'The server records your IP address, the time and the page, and details of your browser and operating system. An IP address is the number of your internet connection.', 'Der Server erfasst Ihre IP-Adresse, die Uhrzeit und die Seite sowie Angaben zu Browser und Betriebssystem. Die IP-Adresse ist die Nummer Ihres Internetanschlusses.'),
         where: l('Kayıt sunucuda durur. Siteyi Almanya’daki sunucumuza taşıyoruz.', 'The record stays on the server. We are moving the site to our server in Germany.', 'Die Daten liegen auf dem Server. Wir ziehen die Website auf unseren Server in Deutschland um.'),
-        who: l('Kayıtları yalnız sunucuyu yöneten kişiler görür. Site taşınırken sayfayı GitHub da iletebilir. GitHub kendi kaydını tutar.', 'Only the people who run the server see these logs. While the site is moving, GitHub may also deliver pages and keeps its own logs.', 'Nur die Personen, die den Server betreiben, sehen diese Protokolle. Während des Umzugs kann auch GitHub Seiten ausliefern. GitHub führt eigene Protokolle.'),
+        who: l('Kayıtları yalnız sunucuyu yöneten kişiler görür. Bugün sayfaları GitHub iletir. GitHub kendi kaydını tutar.', 'Only the people who run the server see these logs. Today GitHub delivers the pages and keeps its own logs.', 'Nur die Personen, die den Server betreiben, sehen diese Protokolle. Heute liefert GitHub die Seiten aus. GitHub führt eigene Protokolle.'),
       },
       {
         id: 'choose', claim: 'consent', name: l('Ölçüme karar verirsiniz', 'You decide on measurement', 'Sie entscheiden über die Messung'),
@@ -504,7 +504,7 @@ export const GAPS = [
   {
     id: 'status-page', title: l('Hizmet durum sayfası', 'Service status page', 'Statusseite'),
     text: l('Hizmetlerin anlık durumunu gösteren bir sayfamız yok.', 'We have no page that shows the current state of the services.', 'Wir haben keine Seite, die den aktuellen Zustand der Dienste zeigt.'),
-    today: l('Ürünler henüz kullanıma açık değil. Ürün durumu sayfası geliştirme aşamasını gösterir.', 'The products are not yet available. The product status page shows their stage of development.', 'Die Produkte sind noch nicht verfügbar. Die Seite zum Produktstatus zeigt den Entwicklungsstand.'),
+    today: l('Ürünler henüz kullanıma açık değil. Ürün durumu sayfası bugünkü durumu gösterir.', 'The products are not yet available. The product status page shows their current status.', 'Die Produkte sind noch nicht verfügbar. Die Seite zum Produktstatus zeigt den heutigen Stand.'),
     link: { page: 'product_status' },
   },
   {

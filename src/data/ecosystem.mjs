@@ -31,9 +31,9 @@ const ui = {
 
   planTitle: x('Kendi senaryonuzu kurun', 'Build your own scenario', 'Ihr eigenes Szenario'),
   planLead: x(
-    'Dört seçim yapın. Sayfa devreye giren parçaları, adımları ve geçerli kuralları gösterir. Bu bir örnektir. Sistem geliştiriliyor.',
-    'Make four choices. The page shows the parts involved, the steps and the rules that apply. This is an example. The system is still in development.',
-    'Treffen Sie vier Entscheidungen. Die Seite zeigt beteiligte Teile, Schritte und geltende Regeln. Dies ist ein Beispiel. Das System ist noch in Entwicklung.',
+    'Dört seçim yapın. Sayfa devreye giren parçaları, adımları ve geçerli kuralları gösterir. Bu bir örnektir. Bugün bir hizmet olarak satılmıyor.',
+    'Make four choices. The page shows the parts involved, the steps and the rules that apply. This is an example. It is not sold as a service today.',
+    'Treffen Sie vier Entscheidungen. Die Seite zeigt beteiligte Teile, Schritte und geltende Regeln. Dies ist ein Beispiel. Als Dienst wird es heute nicht verkauft.',
   ),
   role: x('Kişinin rolü', 'Role of the person', 'Rolle der Person'),
   sector: x('Şirketin sektörü', 'Industry of the company', 'Branche des Unternehmens'),
@@ -62,9 +62,9 @@ const ui = {
     'Rollen und Berechtigungen sind Beispiele. Jedes Unternehmen soll seine Berechtigungen selbst festlegen.',
   ),
   lawNote: x(
-    'Bu listedeki bir yasa her ziyarette kendiliğinden geçerli olmaz. Ülke kuralları gizlilik bildirimimizden gelir. Kuralları ülkeye göre uygulayan sistem henüz çalışmıyor.',
-    'A law in this list does not automatically apply to every visit. The country rules come from our privacy notice. The system that applies rules by country is not running yet.',
-    'Ein Gesetz in dieser Liste gilt nicht automatisch für jeden Besuch. Die Länderregeln stammen aus unserem Datenschutzhinweis. Das System, das Regeln je Land anwendet, läuft noch nicht.',
+    'Bu listedeki bir yasa her ziyarette kendiliğinden geçerli olmaz. Ülke kuralları gizlilik bildirimimizden gelir. Gizlilik bildirimi, bulunduğunuz yere uyan kuralları gösterir.',
+    'A law in this list does not automatically apply to every visit. The country rules come from our privacy notice. The privacy notice shows the rules that fit your place.',
+    'Ein Gesetz in dieser Liste gilt nicht automatisch für jeden Besuch. Die Länderregeln stammen aus unserem Datenschutzhinweis. Der Datenschutzhinweis zeigt die Regeln für Ihren Standort.',
   ),
   lawLink: x('Gizlilik bildirimini okuyun', 'Read the privacy notice', 'Datenschutzhinweis lesen'),
   common: x('Ortak adımlar', 'Shared steps', 'Gemeinsame Schritte'),
@@ -93,7 +93,7 @@ const ui = {
   area: x('İş alanı', 'Area of work', 'Arbeitsbereich'),
   all: x('Tümü', 'All', 'Alle'),
 
-  statusTitle: x('Bugün hazır olan, geliştirilen ve planlanan', 'Ready today, in development and planned', 'Heute verfügbar, in Entwicklung und geplant'),
+  statusTitle: x('Bugün hazır olan, kodu açık olan ve planlanan', 'Ready today, open source and planned', 'Heute verfügbar, quelloffen und geplant'),
   checked: x('Ürün durumunu son kontrol ettiğimiz gün', 'Product status last checked on', 'Produktstatus zuletzt geprüft am'),
 
   rightsTitle: x('Aynı kişi, iki şirket, iki ayrı yetki', 'One person, two companies, separate permissions', 'Eine Person, zwei Unternehmen, getrennte Rechte'),
@@ -179,7 +179,7 @@ const nodes = [
     x('Site, ekran tasarımı ve ekip takibi için yazdığımız yardımcı kodlardır.', 'Helper code we write for websites, screen design and team planning.', 'Hilfscode, den wir für Websites, Bildschirmgestaltung und Teamplanung schreiben.'),
     x('Hata bildirimi ve değişiklik önerisi.', 'Fault reports and suggested changes.', 'Fehlermeldungen und Änderungsvorschläge.'),
     x('MIT lisanslı, herkese açık kod.', 'Public code under the MIT licence.', 'Öffentlichen Code unter der MIT-Lizenz.'),
-    { title: x('Açık kaynak araçlar', 'Open source tools', 'Open-Source-Werkzeuge'), state: x('Kodları bugün açık. Geliştirme sürüyor.', 'The code is public today. Development continues.', 'Der Code ist heute öffentlich. Die Entwicklung läuft weiter.'), anchor: 'eco-repos' }),
+    { title: x('Açık kaynak araçlar', 'Open source tools', 'Open-Source-Werkzeuge'), state: x('Kodları bugün açık.', 'The code is public today.', 'Der Code ist heute öffentlich.'), anchor: 'eco-repos' }),
 ];
 
 const roles = [
@@ -266,7 +266,7 @@ const rules = {
   'approve-own': rule(ready, x('Kişinin onaylama izni var.', 'The person may approve it.', 'Die Person darf freigeben.'), x('Kişi işi onaylar ve iş ilerler.', 'The person approves the job and it moves on.', 'Die Person gibt die Aufgabe frei und sie läuft weiter.')),
   'approve-other': rule(ready, x('Kişi işi başlatabilir ama onaylayamaz.', 'The person may start the job but may not approve it.', 'Die Person darf starten, aber nicht freigeben.'), x('Yöneticiye onay isteği gider. İş bekler.', 'The manager receives a request. The job waits.', 'Die Leitung erhält eine Anfrage. Die Aufgabe wartet.')),
   measure: rule(x('Bir ziyaretçi web sitesini açar.', 'A visitor opens the website.', 'Jemand öffnet die Website.'), x('Ziyaretçi ölçüme onay vermemiş. Yaşadığı yer fark etmez.', 'The visitor has not agreed to measurement, wherever they live.', 'Diese Person hat der Messung nicht zugestimmt. Der Wohnort spielt keine Rolle.'), x('Ölçüm hizmeti yüklenmez.', 'No measurement service loads.', 'Es lädt kein Messdienst.')),
-  signal: rule(x('Tarayıcı bir itiraz sinyali gönderir.', 'The browser sends an opt-out signal.', 'Der Browser sendet ein Widerspruchssignal.'), x('Ziyaretçi Kaliforniya’da ve sinyal açık.', 'The visitor is in California and the signal is on.', 'Diese Person ist in Kalifornien und das Signal ist aktiv.'), x('Sistem iki koşulu birlikte değerlendirecek.', 'The system will consider both conditions together.', 'Das System wird beide Bedingungen zusammen berücksichtigen.')),
+  signal: rule(x('Tarayıcı bir itiraz sinyali gönderir.', 'The browser sends an opt-out signal.', 'Der Browser sendet ein Widerspruchssignal.'), x('Sinyal açık. Ziyaretçinin yaşadığı yer fark etmez.', 'The signal is on, wherever the visitor lives.', 'Das Signal ist aktiv. Der Wohnort spielt keine Rolle.'), x('Site onay sormaz ve paylaşımı kapalı tutar.', 'The website does not ask for consent and keeps sharing off.', 'Die Website fragt nicht nach einer Einwilligung und lässt die Weitergabe aus.')),
 };
 const sectorCondition = x('Şirket bu sektörde çalışıyor', 'The company works in this industry', 'Das Unternehmen arbeitet in dieser Branche');
 
@@ -367,13 +367,13 @@ const repos = [
 const today = [
   x('MIT lisanslı on deponun kodunu okuyabilirsiniz.', 'You can read the code in ten repositories with an MIT licence.', 'Sie können den Code in zehn Repositorys mit MIT-Lizenz lesen.'),
   x('Geliştiriciler {{idpass}} paketinin 0.1.0 sürümünü indirip deneyebilir. Bu, açık bir giriş hizmeti değildir.', 'Developers can download and try version 0.1.0 of the {{idpass}} package. It is not a public sign-in service.', 'Entwickler können Version 0.1.0 des Pakets {{idpass}} herunterladen und testen. Ein öffentlicher Anmeldedienst ist das nicht.'),
+  x('Bu sitenin gizlilik bildirimi, bulunduğunuz yere göre yasayı ve yanıt süresini gösterir.', 'The privacy notice of this website shows the law and the response time for your place.', 'Der Datenschutzhinweis dieser Website zeigt das Gesetz und die Antwortfrist für Ihren Standort.'),
   x('Site bulunabilirlik aracı bu sitede çalışıyor.', 'The search visibility tool runs on this website.', 'Das Werkzeug für die Auffindbarkeit läuft auf dieser Website.'),
 ];
-const building = [x('Ülkeye göre gizlilik kuralı uygulayan sistem. Bu sitede henüz çalışmıyor.', 'The system that applies privacy rules by country. It does not run on this website yet.', 'Das System für Datenschutzregeln je Land. Auf dieser Website läuft es noch nicht.')];
 const stages = [
   x('Bugün hazır', 'Ready today', 'Heute verfügbar'),
-  x('Geliştiriliyor', 'In development', 'In Entwicklung'),
-  x('Planlanıyor', 'Planned', 'Geplant'),
+  x('Kodu açık', 'Open source', 'Quelloffen'),
+  x('Plan', 'Planned', 'Geplant'),
 ];
 const plannedText = x('Sekiz iş alanındaki ürünlerin hepsi plan aşamasında. Hiçbiri henüz satışta değil.', 'All products in the eight areas of work are planned. None is on sale yet.', 'Alle Produkte der acht Arbeitsbereiche sind in Planung. Noch keines ist im Verkauf.');
 
@@ -401,5 +401,5 @@ const paths = [
 ];
 
 /** Everything above with American English added. Brand tokens are filled by the component. */
-export const ecosystem = withAmerican({ ui, nodes, roles, sectors, countries, jobs, shared, rules, sectorCondition, cases, repos, today, building, stages, plannedText, paths });
+export const ecosystem = withAmerican({ ui, nodes, roles, sectors, countries, jobs, shared, rules, sectorCondition, cases, repos, today, stages, plannedText, paths });
 export const { ui: UI, nodes: NODES, roles: ROLES, sectors: SECTORS, countries: COUNTRIES, jobs: JOBS, cases: CASES, repos: REPOS, paths: PATHS } = ecosystem;

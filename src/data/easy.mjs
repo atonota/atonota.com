@@ -55,9 +55,9 @@ const TEXTS = {
     ['Ein Cookie ist eine kleine Notiz in Ihrem Browser.', 'Ohne Ihr Ja nutzen wir keine Cookies.', 'Wenn Sie Ja sagen, zählen wir, wie die Seiten genutzt werden.', 'Das tun für uns Google, Yandex und Microsoft.', 'Sie können Ihre Wahl immer ändern.'],
   ],
   privacy: [
-    ['Bu sayfa hangi bilginizi aldığımızı anlatır.', 'Siteyi Almanya’da bir sunucuya taşıyoruz.', 'Şimdilik sayfaları GitHub da gönderebilir.', 'Sayfayı açınca sunucu IP adresinizi görür.', 'Analize izin verirseniz Google, Yandex ve Microsoft ziyaretinizi ölçer.', 'Bu araçlar sayfadaki hareketlerinizi kaydedebilir.', 'Bu bilgiler Rusya’ya ve ABD’ye gidebilir.', 'Bize yazarsanız yazınızı size yanıt vermek için okuruz.', 'Bizde ne olduğunu sorabilirsiniz.', 'Silmemizi de isteyebilirsiniz.'],
-    ['This page tells you which data about you we use.', 'We are moving the site to a server in Germany.', 'For now, GitHub may send you the pages too.', 'When you open a page, the server sees your IP address.', 'If you allow analytics, Google, Yandex and Microsoft measure your visit.', 'They may record what you do on the page.', 'This data may go to Russia and the USA.', 'If you write to us, we use your words to answer you.', 'You can ask what we hold and ask us to delete it.'],
-    ['Die Seite zeigt, welche Daten von Ihnen wir nutzen.', 'Wir ziehen mit der Website auf einen Server in Deutschland um.', 'Bis dahin kann auch GitHub die Seiten senden.', 'Wenn Sie eine Seite öffnen, sieht der Server Ihre IP-Adresse.', 'Wenn Sie Analyse erlauben, messen Google, Yandex und Microsoft Ihren Besuch.', 'Sie können aufzeichnen, was Sie auf der Seite tun.', 'Diese Daten können nach Russland und in die USA gehen.', 'Wenn Sie uns schreiben, nutzen wir den Text für die Antwort.', 'Sie können fragen, was wir haben, und es löschen lassen.'],
+    ['Bu sayfa hangi bilginizi aldığımızı anlatır.', 'Siteyi Almanya’da bir sunucuya taşıyoruz.', 'Bugün sayfaları GitHub gönderir.', 'Sayfayı açınca sunucu IP adresinizi görür.', 'Analize izin verirseniz Google, Yandex ve Microsoft ziyaretinizi ölçer.', 'Bu araçlar sayfadaki hareketlerinizi kaydedebilir.', 'Bu bilgiler Rusya’ya ve ABD’ye gidebilir.', 'Bize yazarsanız yazınızı size yanıt vermek için okuruz.', 'Bizde ne olduğunu sorabilirsiniz.', 'Silmemizi de isteyebilirsiniz.'],
+    ['This page tells you which data about you we use.', 'We are moving the site to a server in Germany.', 'Today GitHub sends you the pages.', 'When you open a page, the server sees your IP address.', 'If you allow analytics, Google, Yandex and Microsoft measure your visit.', 'They may record what you do on the page.', 'This data may go to Russia and the USA.', 'If you write to us, we use your words to answer you.', 'You can ask what we hold and ask us to delete it.'],
+    ['Die Seite zeigt, welche Daten von Ihnen wir nutzen.', 'Wir ziehen mit der Website auf einen Server in Deutschland um.', 'Heute sendet GitHub die Seiten.', 'Wenn Sie eine Seite öffnen, sieht der Server Ihre IP-Adresse.', 'Wenn Sie Analyse erlauben, messen Google, Yandex und Microsoft Ihren Besuch.', 'Sie können aufzeichnen, was Sie auf der Seite tun.', 'Diese Daten können nach Russland und in die USA gehen.', 'Wenn Sie uns schreiben, nutzen wir den Text für die Antwort.', 'Sie können fragen, was wir haben, und es löschen lassen.'],
   ],
   terms: [
     ['Bu sayfa siteyi nasıl kullanabileceğinizi anlatır.', 'Kaynak yazarak kısa alıntı yapabilirsiniz.', 'Daha fazlası için bize sorun.', 'Basın yazılarını kaynak yazarak kullanabilirsiniz.', 'Logomuz için bize posta ile yazın.', 'Sitedeki bilgiler yatırım önerisi değildir.'],
@@ -120,14 +120,14 @@ const TEXTS = {
     ['AtonotA sucht Firmen in 15 Feldern.', 'Chips, Strom und Software sind drei davon.', 'Wählen Sie ein Feld, dann sehen Sie unsere Fragen.', 'Die Seite hat eine Karte und eine Liste.'],
   ],
   portfolio: [
-    ['Bu sayfa ortak olduğumuz şirketleri ve ürünleri anlatır.', 'Bir adı ancak izin alınca yazarız.', 'corecore ve idpass iki yatırımımızdır.', 'İkisi de hâlâ geliştiriliyor.'],
-    ['This page shows the firms and products we put money into.', 'We only name a firm when it has said yes.', 'corecore and idpass are two of them.', 'Both are still being built.'],
-    ['Die Seite zeigt, wo wir Geld anlegen.', 'Wir nennen eine Firma nur, wenn sie Ja sagt.', 'corecore und idpass sind zwei davon.', 'Beide werden noch gebaut.'],
+    ['Bu sayfa ortak olduğumuz şirketleri ve ürünleri anlatır.', 'Bir adı ancak izin alınca yazarız.', 'corecore ve idpass iki yatırımımızdır.', 'İkisinin de kodunu herkes okuyabilir.'],
+    ['This page shows the firms and products we put money into.', 'We only name a firm when it has said yes.', 'corecore and idpass are two of them.', 'Anyone can read the code of both.'],
+    ['Die Seite zeigt, wo wir Geld anlegen.', 'Wir nennen eine Firma nur, wenn sie Ja sagt.', 'corecore und idpass sind zwei davon.', 'Den Code von beiden kann jeder lesen.'],
   ],
   product_status: [
-    ['Bu sayfa hangi ürünün ne durumda olduğunu gösterir.', 'corecore ve idpass şu anda geliştiriliyor.', 'Öteki ürünler henüz yalnızca plandır.', 'İki ürünü seçip karşılaştırabilirsiniz.'],
-    ['This page shows how far each product is.', 'corecore and idpass are being built now.', 'The others are only plans so far.', 'You can choose products and compare them.'],
-    ['Die Seite zeigt, wie weit jedes Produkt ist.', 'corecore und idpass werden gerade gebaut.', 'Die anderen sind bisher nur Pläne.', 'Sie können Produkte wählen und vergleichen.'],
+    ['Bu sayfa hangi ürünün ne durumda olduğunu gösterir.', 'corecore ve idpass kodunu herkes okuyabilir.', 'Öteki ürünler henüz yalnızca plandır.', 'İki ürünü seçip karşılaştırabilirsiniz.'],
+    ['This page shows how far each product is.', 'Anyone can read the code of corecore and idpass.', 'The others are only plans so far.', 'You can choose products and compare them.'],
+    ['Die Seite zeigt, wie weit jedes Produkt ist.', 'Den Code von corecore und idpass kann jeder lesen.', 'Die anderen sind bisher nur Pläne.', 'Sie können Produkte wählen und vergleichen.'],
   ],
   product_vision: [
     ['Burada 73 ürün planı var.', 'Bu ürünler henüz hazır değil.', 'Her plan, ürünün hangi işi yapacağını gösterir.', 'Bir grup seçip planları açabilirsiniz.'],
@@ -239,9 +239,9 @@ const RECORDS = {
     ['Hier geht es um die Idee für ein Produkt.', 'Es soll alle Ihre Posts in einem Kalender zeigen.', 'Es zeigt auch, was viele Leute fragen.', 'Man kann es noch nicht nutzen.'],
   ],
   'portfolio/corecore': [
-    ['corecore birçok şirketin birlikte kullanacağı bir yazılımdır.', 'Her şirket kendi verisini ayrı tutacak.', 'Her şirket kimin girebileceğini kendisi seçecek.', 'Yazılım hâlâ geliştiriliyor.'],
-    ['corecore is a program that many firms will share.', 'Each firm will keep its own data apart.', 'Each firm will choose who may come in.', 'We cannot offer it yet, as the work still goes on.'],
-    ['corecore ist ein Programm für viele Firmen.', 'Jede Firma soll ihre Daten für sich haben.', 'Jede Firma wählt selbst, wer hinein darf.', 'Daran wird noch gebaut.'],
+    ['corecore birçok şirketin birlikte kullanacağı bir yazılımdır.', 'Her şirket kendi verisini ayrı tutacak.', 'Her şirket kimin girebileceğini kendisi seçecek.', 'Yazılımın kodunu herkes okuyabilir.'],
+    ['corecore is a program that many firms will share.', 'Each firm will keep its own data apart.', 'Each firm will choose who may come in.', 'Anyone can read its code.'],
+    ['corecore ist ein Programm für viele Firmen.', 'Jede Firma soll ihre Daten für sich haben.', 'Jede Firma wählt selbst, wer hinein darf.', 'Den Code kann jeder lesen.'],
   ],
   'portfolio/idp-pass': [
     ['idpass giriş yapmak içindir.', 'Tek hesapla birçok programa girebileceksiniz.', 'Her program neye izin vereceğini kendisi seçer.', 'idpass henüz kullanıma açık değil.'],

@@ -22,7 +22,7 @@ translations:
 
       > „Wir hätten unseren Code auch hinter Schloss und Riegel halten können. Aber Unternehmen vertrauen keiner Software, in die sie nicht hineinschauen dürfen. Mit der MIT-Lizenz geben wir ihnen den Schlüssel gleich mit.“ Selim Aydemir, CEO von {{corecore}}
 
-      Zum SDK gehört ein KI-Assistent, der Handlungen vorschlägt, aber erst ausführt, wenn ein Mensch zugestimmt hat. Jede dieser Handlungen wird protokolliert. Als erste Anwendung auf dem Fundament entsteht HRMS TR, eine Personalsoftware für die Türkei. {{corecore}} ist noch in der Entwicklung und nicht live. Anmeldungen und Zahlungen sind noch nicht möglich. Open-Source-Bausteine Dritter, etwa für ERP und HRMS, behalten ihre eigenen Lizenzen. Die vollständige Liste schicken wir auf Anfrage.
+      Zum SDK gehört ein KI-Assistent, der Handlungen vorschlägt, aber erst ausführt, wenn ein Mensch zugestimmt hat. Jede dieser Handlungen wird protokolliert. Als erste Anwendung auf dem Fundament entsteht HRMS TR, eine Personalsoftware für die Türkei. {{corecore}} ist quelloffen und nicht live. Anmeldungen und Zahlungen sind noch nicht möglich. Open-Source-Bausteine Dritter, etwa für ERP und HRMS, behalten ihre eigenen Lizenzen. Die vollständige Liste schicken wir auf Anfrage.
 
       Für {{holding}} ist die Veröffentlichung die Probe aufs Exempel für ihre Investmentthese. „Wir haben immer gesagt, dass Offenheit ein Wettbewerbsvorteil ist“, sagt Dr. Helena Vossberg, Vorsitzende des Vorstands der {{holding}}. „Heute zeigt {{corecore}}, dass wir es ernst gemeint haben.“ Mehr über das Unternehmen lesen Sie im [Porträt von {{corecore}}](/~portfolio/corecore) und auf {{corecore_dev}}.
 
@@ -44,7 +44,7 @@ translations:
 
       > "We could have kept our code under lock and key. But companies do not trust software they are not allowed to look inside. With the MIT licence, we hand them the key as well." Selim Aydemir, CEO of {{corecore}}
 
-      The SDK includes an AI assistant that proposes actions but carries them out only once a person has approved them. Every one of those actions is logged. HRMS TR, HR software for Türkiye, is taking shape as the first application on the foundation. {{corecore}} is still in development and not live. Sign-ups and payments are not yet possible. Third-party open-source components, for example for ERP and HRMS, keep their own licences. The full list is available on request.
+      The SDK includes an AI assistant that proposes actions but carries them out only once a person has approved them. Every one of those actions is logged. HRMS TR, HR software for Türkiye, is taking shape as the first application on the foundation. {{corecore}} is open source and not live. Sign-ups and payments are not yet possible. Third-party open-source components, for example for ERP and HRMS, keep their own licences. The full list is available on request.
 
       For {{holding}}, the release puts its investment thesis to the test. "We have always said that openness is a competitive advantage," says Dr Helena Vossberg, Chief Executive Officer of {{holding}}. "Today {{corecore}} shows that we meant it." You can read more in our [profile of {{corecore}}](/~portfolio/corecore) and at {{corecore_dev}}.
 
@@ -66,7 +66,7 @@ translations:
 
       > “Kodumuzu kilit altında da tutabilirdik. Ama şirketler, içine bakamadıkları yazılıma güvenmez. MIT lisansıyla onlara anahtarı da veriyoruz.” Selim Aydemir, {{corecore}} CEO'su
 
-      SDK'nın içinde bir yapay zekâ asistanı da var. Asistan işlemler önerir. Bir işlemi ancak bir insan onay verdikten sonra yürütür. Bu işlemlerin her biri kayda geçer. Bu temel üzerindeki ilk uygulama olarak HRMS TR şekilleniyor. HRMS TR, Türkiye için bir insan kaynakları yazılımı. {{corecore}} hâlâ geliştirme aşamasında ve canlıda değil. Henüz kayıt olunamıyor ve ödeme yapılamıyor. ERP ve HRMS için kullanılan üçüncü taraf açık kaynak parçalar kendi lisanslarını koruyor. Tam listeyi istek üzerine gönderiyoruz.
+      SDK'nın içinde bir yapay zekâ asistanı da var. Asistan işlemler önerir. Bir işlemi ancak bir insan onay verdikten sonra yürütür. Bu işlemlerin her biri kayda geçer. Bu temel üzerindeki ilk uygulama olarak HRMS TR şekilleniyor. HRMS TR, Türkiye için bir insan kaynakları yazılımı. {{corecore}} açık kaynaklı ve canlıda değil. Henüz kayıt olunamıyor ve ödeme yapılamıyor. ERP ve HRMS için kullanılan üçüncü taraf açık kaynak parçalar kendi lisanslarını koruyor. Tam listeyi istek üzerine gönderiyoruz.
 
       {{holding}} için bu yayın, yatırım tezinin sınandığı an. {{holding}} CEO'su Dr. Helena Vossberg şöyle diyor: “Açıklığın bir rekabet avantajı olduğunu hep söyledik. {{corecore}} bugün bu sözde ne kadar ciddi olduğumuzu gösteriyor.” Şirketi [{{corecore}} tanıtım sayfasında](/~portfolio/corecore) ve {{corecore_dev}} adresinde daha yakından tanıyabilirsiniz.
 

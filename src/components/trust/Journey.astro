@@ -14,7 +14,7 @@ const claimOf = (id: string): any => CLAIMS.find((c) => c.id === id);
   <div class="wrap">
     <div class="section-head">
       <h2 id="journey-title">{t('Verinizin yolculuğu', 'The journey of your data', 'Der Weg Ihrer Daten')}</h2>
-      <p class="section-lead">{t('Bu site bugün açık. Ürünler ise geliştiriliyor. İkisini bu yüzden ayrı gösteriyoruz.', 'This website is open today. The products are still in development, so we show the two separately.', 'Diese Website ist heute verfügbar. Die Produkte sind in Entwicklung. Deshalb zeigen wir beides getrennt.')}</p>
+      <p class="section-lead">{t('Bu site bugün açık. Ürünlerin kaynak kodu açık, satışı kapalı. İkisini bu yüzden ayrı gösteriyoruz.', 'This website is open today. The products have public source code but are not on sale, so we show the two separately.', 'Diese Website ist heute verfügbar. Der Quellcode der Produkte ist öffentlich, der Verkauf ist geschlossen. Deshalb zeigen wir beides getrennt.')}</p>
     </div>
     <div class="scope"><Segmented name="scope" columns="two" legend={t('Yolculuğu seçin', 'Choose a journey', 'Weg auswählen')} options={JOURNEYS.map((j) => ({ value: j.id, label: say(j.name, ctx.locale) }))} /></div>
     {JOURNEYS.map((j, n) => (

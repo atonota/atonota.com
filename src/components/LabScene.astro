@@ -123,8 +123,6 @@ const tileWidth=count>5?31:50;
     const wires=[...scene.querySelectorAll('[data-wire]')];
     const gauge=scene.querySelector<SVGCircleElement>('[data-gauge]');
     const index=root.hasAttribute('data-guide-index');
-    const source=root.dataset.companyLab==='girisim-basvurusu' ? document.querySelector('#founder-draft') : root;
-    if(!source) continue;
     function draw(){
       if(gauge){
         const [a,b]=[...root.querySelectorAll<HTMLInputElement>('input[type=number]')];
@@ -133,27 +131,25 @@ const tileWidth=count>5?31:50;
         gauge.style.opacity=available?'1':'0';
         return;
       }
-      const items=source!.querySelectorAll<HTMLElement>('[data-topic]');
-      const docs=source!.querySelectorAll<HTMLInputElement>('[name=doc]');
-      const draft=source!.querySelectorAll<HTMLInputElement>('#founder-draft input,#founder-draft textarea');
-      const picker=source!.querySelector<HTMLElement>('[data-choice][aria-pressed=true]');
-      const radios=[...source!.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+      const items=root.querySelectorAll<HTMLElement>('[data-topic]');
+      const docs=root.querySelectorAll<HTMLInputElement>('[name=doc]');
+      const picker=root.querySelector<HTMLElement>('[data-choice][aria-pressed=true]');
+      const radios=[...root.querySelectorAll<HTMLInputElement>('input[type=radio]')];
       const first=radios.filter(input=>input.name===radios[0].name);
       const selected=picker?Number(picker.dataset.choice):first.findIndex(input=>input.checked);
       const secondary=radios.filter(r=>(picker||r.name!==first[0]?.name)&&r.checked);
       const accent=secondary.reduce((n,r)=>n*3+(Number(r.value)||0),0);
-      const difference=source!.querySelector('[data-difference]:checked');
-      scene.style.setProperty('--tilt',(difference?90:accent*52)+'deg');
+      scene.style.setProperty('--tilt',accent*52+'deg');
       stations.forEach((station,i)=>{
-        const on=index?!items[i]?.hidden:docs.length?docs[i].checked:draft.length?!!draft[i].value.trim():i===selected;
+        const on=index?!items[i]?.hidden:docs.length?docs[i].checked:i===selected;
         station.classList.toggle('selected',on);
         wires[i]?.classList.toggle('selected',on);
       });
     }
     const refresh=()=>queueMicrotask(draw);
-    for(const action of ['input','change','click','reset']) source.addEventListener(action,refresh);
-    window.addEventListener('pageshow',refresh);
-    window.addEventListener('hashchange',refresh);
+    for(const action of ['input','change','click','reset']) root.addEventListener(action,refresh);
+    addEventListener('pageshow',refresh);
+    addEventListener('hashchange',refresh);
     refresh();
   }
 </script>

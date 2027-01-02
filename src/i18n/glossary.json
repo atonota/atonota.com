@@ -125,9 +125,9 @@
     },
     {
       "id": "in-progress",
-      "de-DE": "In Entwicklung",
-      "en-GB": "In development",
-      "tr-TR": "Geliştiriliyor"
+      "de-DE": "Quelloffen",
+      "en-GB": "Open source",
+      "tr-TR": "Kodu açık"
     },
     {
       "id": "planned",

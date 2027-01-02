@@ -2,14 +2,15 @@ id: privacy
 type: page
 owner: legal
 legal: true
-legal_draft: true
+legal_draft: false
 written: "2027-01-02"
-# Earlier version reviewed on 27 December. The new draft describes the local email workflow.
+# Approved by a lawyer (owner, 2 January 2027).
 # Hosting: the site is moving from GitHub Pages to our own server in Germany. The name of the
 # hosting company stays out of the site (white label guard, owner's order of 1 December 2026). When the move is
-# complete, remove the last paragraph of `hosting` and the GitHub sentence in `transfers` in every language.
+# complete, remove the last paragraph of `hosting`, the GitHub sentence in `transfers` and the moving sentences in
+# `overview` and `hosting` in every language; the same facts stand in src/data/trust.mjs and src/data/easy.mjs.
 # The log periods come from the server's Caddy setting (10 MiB per file, 5 old files, 90 days by default).
-# The location rules (`rules`) are in development: change that section when they go live.
+# The location rules (`rules`) run in the browser: src/lib/privacy-rules.mjs and src/components/PrivacyPlace.astro.
 # Since 26 December 2026 the site measures visits after consent (GTM, GA4, Yandex Metrica, Microsoft Clarity).
 sections:
   - { id: overview, type: prose }
@@ -67,19 +68,19 @@ translations:
       rules:
         title: Regeln nach Ihrem Standort
         md: |
-          Ein neues System, das Datenschutzregeln nach dem Standort der Besucherinnen und Besucher anwendet, ist in Entwicklung. Auf dieser Website läuft es noch nicht.
+          Wenn Sie diese Seite öffnen, schätzt die Website Ihren Standort. Dann zeigt sie das Gesetz, die Antwortfrist und die Behörde für diesen Ort. Für Orte außerhalb der Liste zeigt sie allgemeine Angaben.
 
-          Heute gilt für alle dieselbe Regel. Wo Sie auch sind: Ohne Ihre Einwilligung lädt kein Messdienst.
+          Die Messregel ist überall gleich. Wo Sie auch sind: Ohne Ihre Einwilligung lädt kein Messdienst.
 
-          Das neue System wird mit ECA-Regeln arbeiten. ECA steht für die englischen Wörter „event, condition, action“, also Ereignis, Bedingung und Aktion.
+          Die Website nutzt dafür ECA-Regeln. ECA steht für die englischen Wörter „event, condition, action“, also Ereignis, Bedingung und Aktion.
 
-          - **Ereignis:** Es setzt das System in Gang. Sie öffnen zum Beispiel eine Seite, ändern Ihre Einwilligung oder senden eine Anfrage.
-          - **Bedingung:** Sie wird vom System geprüft. Beispiele sind Ihr Land oder Bundesstaat, das dort geltende Gesetz, Ihre Entscheidung und ein Widerspruchssignal Ihres Browsers.
-          - **Aktion:** Das führt das System dann aus. Es zeigt zum Beispiel den passenden Hinweis, lässt einen Dienst ausgeschaltet oder startet die richtige Frist für Ihre Anfrage.
+          - **Ereignis:** Es setzt die Website in Gang. Sie öffnen zum Beispiel diese Seite, wählen Ihren Standort oder ändern Ihre Einwilligung.
+          - **Bedingung:** Das prüft die Website. Es sind Ihr Standort, Ihre Entscheidung und ein Widerspruchssignal Ihres Browsers.
+          - **Aktion:** Das führt die Website dann aus. Sie zeigt die passende Auskunft oder lässt die Messdienste ausgeschaltet.
 
-          Eine Regel wird mehrere Bedingungen zusammen prüfen können. Auf dasselbe Ereignis werden auch mehrere Regeln reagieren können. Sendet zum Beispiel der Browser einer Person in Kalifornien ein Widerspruchssignal, berücksichtigt das System beide Bedingungen zusammen.
+          Eine Regel kann mehrere Bedingungen zusammen prüfen. Der Browser einer Person in Kalifornien kann zum Beispiel ein Widerspruchssignal senden. Dann fragt die Website nicht nach einer Einwilligung, lässt die Messung aus und erklärt, was das Signal in Kalifornien bedeutet.
 
-          Bevor wir das System einschalten, aktualisieren wir diesen Hinweis. Dann steht hier, mit welchen Daten wir Ihren Standort bestimmen und wie lange wir diese Daten speichern.
+          Die Website schätzt Ihren Standort nur aus der Zeitzone Ihres Browsers. Diese Angabe verlässt Ihr Gerät nicht. Die Website speichert sie nicht. Eine Zeitzone zeigt nicht Ihren genauen Ort. Deshalb können Sie ihn unten auch selbst wählen.
       hosting:
         title: Bereitstellung und Server-Protokolle
         md: |
@@ -91,7 +92,7 @@ translations:
 
           Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Auslieferung der Website (Art. 6 Abs. 1 lit. f DSGVO und UK GDPR, Art. 5 Abs. 2 lit. f KVKK).
 
-          Der Umzug läuft. Bis er abgeschlossen ist, kann auch GitHub Pages die Seiten ausliefern. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. In diesem Fall protokolliert GitHub Ihre IP-Adresse aus Sicherheitsgründen. Auf die Protokolle von GitHub haben wir keinen Zugriff. Einzelheiten nennt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
+          Heute liefert GitHub Pages die Seiten aus. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. GitHub protokolliert dabei Ihre IP-Adresse aus Sicherheitsgründen. Auf die Protokolle von GitHub haben wir keinen Zugriff. Einzelheiten nennt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
       storage:
         title: Einstellungen im lokalen Speicher
         text: Höchstens fünf Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ein Eintrag entsteht erst, wenn Sie die jeweilige Wahl treffen. Ohne Ihre Einwilligung setzt die Website keine Cookies. Stimmen Sie der Analyse zu, können Yandex und Microsoft eigene Einträge hinzufügen.
@@ -177,9 +178,9 @@ translations:
         md: |
           Nach dem CCPA nennen wir die Kategorien der Daten. Wir erheben drei. Die erste Kategorie sind Kennungen, zum Beispiel Ihre IP-Adresse und Ihre E-Mail-Adresse. Die zweite Kategorie sind Angaben zur Internetnutzung, zum Beispiel die aufgerufenen Seiten. Die dritte Kategorie ist Ihr ungefährer Standort. Ihn verarbeiten die Messdienste nur, wenn Sie der Analyse zustimmen.
 
-          Stimmen Sie der Analyse zu, gehen diese Daten an Google, Yandex und Microsoft. Stimmen Sie nur dem Marketing zu, erhält allein Google Ihre IP-Adresse. Der CCPA kann das als Weitergabe („sharing“) einordnen. Mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich beenden Sie die Weitergabe.
+          Stimmen Sie der Analyse zu, gehen Ihre IP-Adresse, die Angaben zur Nutzung und Ihr ungefährer Standort an Google, Yandex und Microsoft. Stimmen Sie nur dem Marketing zu, erhält allein Google Ihre IP-Adresse. Der CCPA kann das als Weitergabe („sharing“) einordnen. Mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich beenden Sie die Weitergabe.
 
-          Die Website liest das Signal Global Privacy Control noch nicht. Mit diesem Signal widerspricht Ihr Browser der Weitergabe. Ohne Ihre Einwilligung ist die Weitergabe ohnehin ausgeschaltet.
+          Die Website liest das Signal Global Privacy Control. Mit diesem Signal widerspricht Ihr Browser der Weitergabe. Die Website fragt dann nicht nach einer Einwilligung und lässt die Weitergabe ausgeschaltet. Eine Einwilligung von früher gilt dann nicht mehr. Stimmen Sie bei aktivem Signal erneut selbst zu, gilt Ihre eigene Wahl.
 
           Wir behandeln Sie nicht anders, weil Sie Ihre Rechte nutzen.
       exercise:
@@ -207,7 +208,7 @@ translations:
         md: |
           Unser Server steht in Deutschland. Dort und damit in der EU speichern wir die Server-Protokolle. Das Vereinigte Königreich erkennt das Schutzniveau in Deutschland als angemessen an.
 
-          Bis der Umzug abgeschlossen ist, kann auch GitHub die Seiten ausliefern. Die GitHub, Inc. hat ihren Sitz in den USA. Für die USA besteht ein Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, dem GitHub nach eigenen Angaben beigetreten ist. Ergänzend gelten Standardvertragsklauseln.
+          Heute liefert GitHub die Seiten aus. Die GitHub, Inc. hat ihren Sitz in den USA. Für die USA besteht ein Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, dem GitHub nach eigenen Angaben beigetreten ist. Ergänzend gelten Standardvertragsklauseln.
 
           Haben Sie der Analyse zugestimmt, können Daten auch außerhalb der EU und der Türkei verarbeitet werden. Google kann Daten an die Google LLC in den USA übermitteln. Microsoft kann Daten an die Microsoft Corporation in den USA übermitteln. Yandex verarbeitet die Daten in Russland. Für Russland gibt es keinen Angemessenheitsbeschluss, die Übermittlung beruht dort allein auf Ihrer ausdrücklichen Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO. Einzelheiten nennt die [Cookie-Richtlinie](/~page/cookies).
 
@@ -253,19 +254,19 @@ translations:
       rules:
         title: Rules that follow your location
         md: |
-          A new system that applies privacy rules according to where the visitor is located is in development. It does not run on this website yet.
+          When you open this page, the website estimates where you are. It then shows the law, the response time and the authority for that place. For places that are not listed, it shows general information.
 
-          Today the same rule applies to every visitor. Wherever you are, no measurement service loads without your consent.
+          The measurement rule is the same everywhere. Wherever you are, no measurement service loads without your consent.
 
-          The new system will work with ECA rules. ECA stands for event, condition and action.
+          The website uses ECA rules for this. ECA stands for event, condition and action.
 
-          - **Event:** what sets the system in motion. For example, you open a page, change your consent or send a request.
-          - **Condition:** what the system checks. For example, your country or state, the law that applies there, the choice you made and an opt-out signal from your browser.
-          - **Action:** what the system then does. For example, it shows the notice that fits, keeps a service switched off or starts the correct period for your request.
+          - **Event:** what sets the website in motion. For example, you open this page, choose your place or change your consent.
+          - **Condition:** what the website checks. These are your place, the choice you made and an opt-out signal from your browser.
+          - **Action:** what the website then does. It shows the information that fits or keeps the measurement services switched off.
 
-          One rule will be able to check several conditions together, and several rules will be able to respond to the same event. For example, if the browser of a visitor in California sends an opt-out signal, the system will consider both conditions together.
+          One rule can check several conditions together. For example, the browser of a visitor in California may send an opt-out signal. The website then does not ask for consent, keeps measurement off and explains what the signal means in California.
 
-          We will update this notice before we switch the system on. It will then say which data we use to determine your location and how long we keep that data.
+          The website estimates your place only from your browser's time zone. This information does not leave your device, and the website does not store it. A time zone does not show your exact place, so you can also choose it yourself below.
       hosting:
         title: Hosting and server logs
         md: |
@@ -277,7 +278,7 @@ translations:
 
           The legal basis is our legitimate interest in delivering the website securely and reliably (Art. 6(1)⁠(f) GDPR and UK GDPR, Art. 5(2)⁠(f) KVKK).
 
-          The move is under way. Until it is complete, GitHub Pages may also deliver the pages. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. In that case GitHub logs your IP address for security purposes. We have no access to GitHub's logs. Details are in [GitHub's privacy statement]({{github_privacy}}).
+          Today GitHub Pages delivers the pages. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. GitHub logs your IP address for security purposes. We have no access to GitHub's logs. Details are in [GitHub's privacy statement]({{github_privacy}}).
       storage:
         title: Settings in local storage
         text: At most five entries in your browser's local storage (localStorage). An entry appears only when you make that choice. Without your consent the website sets no cookies. If you agree to analytics, Yandex and Microsoft may add entries of their own.
@@ -363,9 +364,9 @@ translations:
         md: |
           The CCPA asks us to name the categories of data. We collect three. The first is identifiers, such as your IP address and your email address. The second is internet activity, such as the pages you open. The third is your approximate location. The measurement services process it only if you agree to analytics.
 
-          If you agree to analytics, this data goes to Google, Yandex and Microsoft. If you agree only to marketing, only Google receives your IP address. The CCPA may treat this as “sharing”. To stop it, use the “Cookie settings” button in the footer.
+          If you agree to analytics, your IP address, your activity and your approximate location go to Google, Yandex and Microsoft. If you agree only to marketing, only Google receives your IP address. The CCPA may treat this as “sharing”. To stop it, use the “Cookie settings” button in the footer.
 
-          The website does not yet read the Global Privacy Control signal, an opt-out sent by your browser. Without your consent, sharing is switched off in any case.
+          The website reads the Global Privacy Control signal, an opt-out sent by your browser. If it receives this signal, the website does not ask for consent and keeps sharing switched off. Consent you gave before the signal no longer counts. If you agree again while the signal is on, your own choice counts.
 
           We do not treat you differently because you use your rights.
       exercise:
@@ -393,7 +394,7 @@ translations:
         md: |
           Our server is in Germany. We store the server logs there, and so within the EU. The United Kingdom recognises Germany as a country with adequate protection.
 
-          Until the move is complete, GitHub may also deliver the pages. GitHub, Inc. is based in the USA. The European Commission has adopted an adequacy decision for the USA under the EU-US Data Privacy Framework, which GitHub states it has joined. Standard contractual clauses apply in addition.
+          Today GitHub delivers the pages. GitHub, Inc. is based in the USA. The European Commission has adopted an adequacy decision for the USA under the EU-US Data Privacy Framework, which GitHub states it has joined. Standard contractual clauses apply in addition.
 
           If you have agreed to analytics, data may also be processed outside the EU and Türkiye. Google may transfer data to Google LLC in the USA. Microsoft may transfer data to Microsoft Corporation in the USA. Yandex processes the data in Russia. There is no adequacy decision for Russia, so that transfer rests solely on your explicit consent under Art. 49(1)⁠(a) GDPR. Our [cookie policy](/~page/cookies) gives the details.
 
@@ -439,19 +440,19 @@ translations:
       rules:
         title: Konuma göre çalışan kurallar
         md: |
-          Gizlilik kurallarını ziyaretçinin bulunduğu yere göre uygulayan yeni bir sistem geliştiriliyor. Sistem henüz bu sitede çalışmıyor.
+          Sayfayı açtığınızda site bulunduğunuz yeri tahmin eder. Sonra o yerdeki yasayı, yanıt süresini ve başvuracağınız makamı gösterir. Listede olmayan yerler için genel bilgi verir.
 
-          Bugün bütün ziyaretçilere aynı kural uygulanır. Nerede olursanız olun, onayınız olmadan hiçbir ölçüm hizmeti yüklenmez.
+          Ölçüm kuralı her yerde aynıdır. Nerede olursanız olun, onayınız olmadan hiçbir ölçüm hizmeti yüklenmez.
 
-          Yeni sistem ECA kurallarıyla çalışacak. ECA, İngilizce “event, condition, action” sözcüklerinin kısaltmasıdır. Türkçesi olay, koşul ve eylemdir.
+          Site bunun için ECA kurallarını kullanır. ECA, İngilizce “event, condition, action” sözcüklerinin kısaltmasıdır. Türkçesi olay, koşul ve eylemdir.
 
-          - **Olay:** Sistemi harekete geçiren şeydir. Örneğin bir sayfayı açarsınız, onayınızı değiştirirsiniz ya da bir talep gönderirsiniz.
-          - **Koşul:** Sistemin baktığı bilgidir. Örneğin bulunduğunuz ülke veya eyalet, orada geçerli yasa, verdiğiniz karar ve tarayıcınızın gönderdiği itiraz sinyali.
-          - **Eylem:** Sistemin yaptığı iştir. Örneğin size uygun bildirimi gösterir, bir hizmeti kapalı tutar ya da talebiniz için doğru süreyi başlatır.
+          - **Olay:** Siteyi harekete geçiren şeydir. Örneğin bu sayfayı açarsınız, yerinizi seçersiniz ya da onayınızı değiştirirsiniz.
+          - **Koşul:** Sitenin baktığı bilgidir. Bunlar bulunduğunuz yer, verdiğiniz karar ve tarayıcınızın gönderdiği itiraz sinyalidir.
+          - **Eylem:** Sitenin yaptığı iştir. Size uygun bilgiyi gösterir ya da ölçüm hizmetlerini kapalı tutar.
 
-          Bir kural birden çok koşula birlikte bakabilecek. Aynı olay için birden çok kural da çalışabilecek. Örneğin Kaliforniya'daki bir ziyaretçinin tarayıcısı itiraz sinyali gönderirse sistem iki koşulu birlikte değerlendirecek.
+          Bir kural birden çok koşula birlikte bakabilir. Örneğin Kaliforniya'daki bir ziyaretçinin tarayıcısı itiraz sinyali gönderebilir. Site o zaman onay sormaz, ölçümü kapalı tutar ve bu sinyalin Kaliforniya'daki anlamını yazar.
 
-          Sistemi açmadan önce bu bildirimi güncelleyeceğiz. Konumunuzu hangi veriyle belirlediğimizi ve bu veriyi ne kadar sakladığımızı burada yazacağız.
+          Site yerinizi yalnızca tarayıcınızın saat diliminden tahmin eder. Bu bilgi cihazınızdan çıkmaz. Site bu bilgiyi kaydetmez. Saat dilimi kesin yerinizi göstermez. Bu yüzden yerinizi aşağıda kendiniz de seçebilirsiniz.
       hosting:
         title: Barındırma ve sunucu kayıtları
         md: |
@@ -463,7 +464,7 @@ translations:
 
           Meşru menfaat, haklarınıza zarar vermeyen haklı bir ihtiyaçtır. Hukuki dayanak, sitenin güvenli ve kesintisiz sunulmasındaki meşru menfaatimizdir (GDPR ve UK GDPR 6. madde 1. fıkra f bendi, KVKK 5. madde 2. fıkra f bendi).
 
-          Taşıma sürüyor. Taşıma bitene kadar sayfaları GitHub Pages da iletebilir. Sağlayıcı GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, ABD adresindedir. Bu durumda GitHub, IP adresinizi güvenlik amacıyla kaydeder. GitHub'daki kayıtlara erişimimiz yoktur. Ayrıntıları [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
+          Bugün sayfaları GitHub Pages iletir. Sağlayıcı GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, ABD adresindedir. GitHub, IP adresinizi güvenlik amacıyla kaydeder. GitHub'daki kayıtlara erişimimiz yoktur. Ayrıntıları [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
       storage:
         title: Yerel bellekteki ayarlar
         text: Tarayıcınızın yerel belleğinde (localStorage) en çok beş kayıt bulunur. Her kayıt, siz o seçimi yapınca oluşur. Onayınız olmadan site çerez kullanmaz. Analize onay verirseniz Yandex ve Microsoft buraya kendi kayıtlarını da ekleyebilir.
@@ -549,9 +550,9 @@ translations:
         md: |
           CCPA, topladığımız veri gruplarını adıyla saymamızı ister. Biz üç grup veri toplarız. Birincisi kimlik belirleyicilerdir. IP adresiniz ve e-posta adresiniz buna örnektir. İkincisi internet kullanım bilgileridir. Açtığınız sayfalar buna örnektir. Üçüncüsü yaklaşık konumunuzdur. Bu bilgiyi yalnızca analize onay verirseniz ölçüm hizmetleri işler.
 
-          Analize onay verirseniz bu veriler Google, Yandex ve Microsoft şirketlerine gider. Yalnızca pazarlamaya onay verirseniz IP adresiniz yalnızca Google'a gider. CCPA bunu “paylaşma” sayabilir. Paylaşımı durdurmak için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
+          Analize onay verirseniz IP adresiniz, kullanım bilgileriniz ve yaklaşık konumunuz Google, Yandex ve Microsoft şirketlerine gider. Yalnızca pazarlamaya onay verirseniz IP adresiniz yalnızca Google'a gider. CCPA bunu “paylaşma” sayabilir. Paylaşımı durdurmak için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
 
-          Site, Global Privacy Control sinyalini henüz okumaz. Bu sinyal tarayıcınızın gönderdiği bir itirazdır. Onayınız yoksa paylaşım zaten kapalıdır.
+          Site, Global Privacy Control sinyalini okur. Bu sinyal tarayıcınızın gönderdiği bir itirazdır. Site bu sinyali alınca size onay sormaz ve paylaşımı kapalı tutar. Sinyalden önce verdiğiniz onay da geçersiz olur. Sinyal açıkken kendiniz yeniden onay verirseniz sizin kararınız geçerlidir.
 
           Haklarınızı kullandığınız için size farklı davranmayız.
       exercise:
@@ -579,7 +580,7 @@ translations:
         md: |
           Sunucumuz Almanya'dadır. Sunucu kayıtlarını orada, yani AB içinde saklarız. Birleşik Krallık, Almanya'yı yeterli koruma sağlayan bir ülke sayar.
 
-          Taşıma bitene kadar sayfaları GitHub da iletebilir. GitHub, Inc. ABD'de yerleşiktir. Avrupa Komisyonu, AB-ABD Veri Gizliliği Çerçevesi (Data Privacy Framework) için bir yeterlilik kararı verdi. Bu karar, çerçeveye katılan şirketlerin verileri yeterince koruduğunu kabul eder. GitHub kendi açıklamasına göre bu çerçeveye katılmıştır. Buna ek olarak standart sözleşme hükümleri uygulanır. Bunlar Avrupa Komisyonu'nun hazırladığı veri koruma kurallarıdır.
+          Bugün sayfaları GitHub iletir. GitHub, Inc. ABD'de yerleşiktir. Avrupa Komisyonu, AB-ABD Veri Gizliliği Çerçevesi (Data Privacy Framework) için bir yeterlilik kararı verdi. Bu karar, çerçeveye katılan şirketlerin verileri yeterince koruduğunu kabul eder. GitHub kendi açıklamasına göre bu çerçeveye katılmıştır. Buna ek olarak standart sözleşme hükümleri uygulanır. Bunlar Avrupa Komisyonu'nun hazırladığı veri koruma kurallarıdır.
 
           Analize onay verdiyseniz veriler AB ve Türkiye dışında da işlenebilir. Google verileri ABD'deki Google LLC şirketine aktarabilir. Microsoft verileri ABD'deki Microsoft Corporation şirketine aktarabilir. Yandex verileri Rusya'da işler. Rusya için bir yeterlilik kararı yoktur. Bu yüzden bu aktarım yalnızca GDPR 49. madde 1. fıkra a bendi uyarınca açık onayınıza dayanır. Ayrıntıları [çerez politikamız](/~page/cookies) verir.
 

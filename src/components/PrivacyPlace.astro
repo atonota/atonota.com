@@ -1,0 +1,114 @@
+---
+// The part of the privacy notice that follows the visitor's place (src/lib/privacy-rules.mjs). Every text is in
+// the page, so it can be read without JavaScript and by search engines; the script only picks what applies.
+// The choice and the status need the script, so they are hidden until it runs and stay out of the text copies.
+import Segments from './Segments.astro';
+import { translator } from '../i18n/pick.mjs';
+import { PLACES } from '../lib/privacy-rules.mjs';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+const places: Record<string, { name: string; law: string; time: string; where: string }> = {
+  eu: {
+    name: t('Avrupa Birliği', 'European Union', 'Europäische Union'),
+    law: t('GDPR sizi korur. Aynı kurallar Avrupa Ekonomik Alanı’nda da geçerlidir.', 'The GDPR protects you. The same rules apply in the European Economic Area.', 'Die DSGVO schützt Sie. Dieselben Regeln gelten im Europäischen Wirtschaftsraum.'),
+    time: t('Talebinize bir ay içinde yanıt veririz.', 'We answer your request within one month.', 'Wir beantworten Ihre Anfrage innerhalb eines Monats.'),
+    where: t('Yaşadığınız ülkedeki veri koruma makamına şikâyet edebilirsiniz.', 'You can complain to the data protection authority in your country.', 'Sie können sich bei der Datenschutzbehörde Ihres Landes beschweren.'),
+  },
+  tr: {
+    name: t('Türkiye', 'Türkiye', 'Türkei'),
+    law: t('KVKK sizi korur.', 'The KVKK protects you.', 'Das KVKK schützt Sie.'),
+    time: t('Başvurunuza 30 gün içinde yanıt veririz.', 'We answer your request within 30 days.', 'Wir beantworten Ihren Antrag innerhalb von 30 Tagen.'),
+    where: t('Önce bize başvurun. Sonra Kişisel Verileri Koruma Kurulu’na şikâyet edebilirsiniz.', 'Contact us first. You can then complain to the Personal Data Protection Board.', 'Wenden Sie sich zuerst an uns. Danach können Sie sich beim türkischen Datenschutzrat beschweren.'),
+  },
+  uk: {
+    name: t('Birleşik Krallık', 'United Kingdom', 'Vereinigtes Königreich'),
+    law: t('UK GDPR ve Data Protection Act 2018 sizi korur.', 'The UK GDPR and the Data Protection Act 2018 protect you.', 'Die UK GDPR und der Data Protection Act 2018 schützen Sie.'),
+    time: t('Talebinize bir ay içinde yanıt veririz. Şikâyetinizi aldığımızı 30 gün içinde bildiririz.', 'We answer your request within one month. We confirm a complaint within 30 days.', 'Wir beantworten Ihre Anfrage innerhalb eines Monats. Den Eingang einer Beschwerde bestätigen wir innerhalb von 30 Tagen.'),
+    where: t('Information Commission kurumuna (ICO) şikâyet edebilirsiniz.', 'You can complain to the Information Commission (ICO).', 'Sie können sich bei der Information Commission (ICO) beschweren.'),
+  },
+  california: {
+    name: t('Kaliforniya', 'California', 'Kalifornien'),
+    law: t('CCPA, yasadaki eşikleri aşan şirketler için geçerlidir. Bu yasa size paylaşıma itiraz hakkı verir.', 'The CCPA applies to companies above the thresholds in the law. It gives you the right to opt out of sharing.', 'Der CCPA gilt für Unternehmen oberhalb der gesetzlichen Schwellen. Er gibt Ihnen das Recht, der Weitergabe zu widersprechen.'),
+    time: t('CCPA geçerliyse talebinize 45 gün içinde yanıt veririz.', 'Where the CCPA applies, we answer your request within 45 days.', 'Gilt der CCPA, beantworten wir Ihren Antrag innerhalb von 45 Tagen.'),
+    where: t('California Privacy Protection Agency’ye ya da Başsavcılığa başvurabilirsiniz.', 'You can turn to the California Privacy Protection Agency or the Attorney General.', 'Sie können sich an die California Privacy Protection Agency oder die Generalstaatsanwaltschaft wenden.'),
+  },
+  india: {
+    name: t('Hindistan', 'India', 'Indien'),
+    law: t('DPDP, Hindistan’ın veri koruma yasasıdır. Haklara ilişkin hükümler 13 Mayıs 2027 Perşembe günü yürürlüğe girer.', 'The DPDP is India’s data protection law. The provisions on rights take effect on 13 May 2027.', 'Das DPDP ist das indische Datenschutzgesetz. Die Vorschriften zu den Rechten gelten ab 13. Mai 2027.'),
+    time: t('O günden sonra şikâyetinizi en geç 90 gün içinde sonuçlandırırız.', 'From that day, we settle your complaint within 90 days at the latest.', 'Ab diesem Tag klären wir Ihre Beschwerde innerhalb von höchstens 90 Tagen.'),
+    where: t('Önce bize başvurun. Yetkili makam Data Protection Board of India’dır.', 'Contact us first. The Data Protection Board of India is responsible.', 'Wenden Sie sich zuerst an uns. Zuständig ist das Data Protection Board of India.'),
+  },
+  other: {
+    name: t('Başka bir yer', 'Somewhere else', 'Anderer Ort'),
+    law: t('Ölçüm kuralı sizin için de aynıdır. Yaşadığınız yerin yasası size başka haklar da verebilir.', 'The same measurement rule applies to you. The law where you live may give you further rights.', 'Für Sie gilt dieselbe Messregel. Das Gesetz an Ihrem Wohnort kann Ihnen weitere Rechte geben.'),
+    time: t('Talebinize bir ay içinde yanıt veririz.', 'We answer your request within one month.', 'Wir beantworten Ihre Anfrage innerhalb eines Monats.'),
+    where: t('Bize e-posta ya da mektupla yazabilirsiniz.', 'You can write to us by email or post.', 'Sie können uns per E-Mail oder Post schreiben.'),
+  },
+};
+const states = [
+  ['measure-off', t('Ziyaret ölçümü kapalı. Çünkü onay vermediniz.', 'Measurement is off, because you have not agreed to it.', 'Die Messung ist aus, weil Sie nicht eingewilligt haben.')],
+  ['measure-on', t('Onay verdiğiniz hizmetler açık. Sayfanın altındaki “Çerez ayarları” düğmesiyle kapatabilirsiniz.', 'The services you agreed to are on. You can switch them off with “Cookie settings” in the footer.', 'Die Dienste, denen Sie zugestimmt haben, sind an. Über „Cookie-Einstellungen“ im Fußbereich schalten Sie sie aus.')],
+  ['marketing-only', t('Yalnızca pazarlamaya onay verdiniz. Ziyaret ölçümü kapalı. Site yalnızca Google Tag Manager aracını yükler.', 'You agreed only to marketing. Measurement is off. The website loads only Google Tag Manager.', 'Sie haben nur dem Marketing zugestimmt. Die Messung ist aus. Die Website lädt nur den Google Tag Manager.')],
+  ['withdrawn', t('Ölçüm onayınızı geri aldınız. Sonraki sayfadan başlayarak hiçbir ölçüm hizmeti yüklenmez.', 'You have withdrawn your consent to measurement. From the next page on, no measurement service loads.', 'Sie haben Ihre Einwilligung in die Messung widerrufen. Ab der nächsten Seite lädt kein Messdienst mehr.')],
+  ['signal-kept', t('Tarayıcınız itiraz sinyali gönderiyor. Bu yüzden size onay sormadık.', 'Your browser sends an opt-out signal, so we did not ask for consent.', 'Ihr Browser sendet ein Widerspruchssignal. Deshalb haben wir nicht nach einer Einwilligung gefragt.')],
+  ['signal-overruled', t('Tarayıcınız itiraz sinyali gönderiyor. Ama siz bu sitede kendiniz onay verdiniz. Sizin kararınız geçerlidir.', 'Your browser sends an opt-out signal, but you agreed on this website yourself. Your own choice counts.', 'Ihr Browser sendet ein Widerspruchssignal. Sie haben auf dieser Website aber selbst zugestimmt. Ihre eigene Wahl gilt.')],
+  ['signal-california', t('Kaliforniya’da bu sinyal, verinin paylaşılmasına itiraz sayılır. Paylaşım kapalı.', 'In California this signal counts as opting out of sharing. Sharing is off.', 'In Kalifornien gilt dieses Signal als Widerspruch gegen die Weitergabe. Die Weitergabe ist aus.')],
+];
+---
+<div class="place" data-privacy-place>
+  <fieldset data-live hidden>
+    <legend>{t('Bulunduğunuz yer', 'Where you are', 'Ihr Standort')}</legend>
+    <p class="hint">{t('Yerinizi tarayıcınızın saat diliminden tahmin ettik. Yanlışsa doğrusunu seçin.', 'We guessed your place from your browser’s time zone. If it is wrong, choose the right one.', 'Ihren Standort haben wir aus der Zeitzone Ihres Browsers geschätzt. Stimmt er nicht, wählen Sie den richtigen.')}</p>
+    <Segments wrap>
+      {PLACES.map((id) => <label><input type="radio" name="privacy-place" value={id} autocomplete="off" />{places[id].name}</label>)}
+    </Segments>
+  </fieldset>
+  <div class="answer">
+    {PLACES.map((id) => (
+      <div data-action={`place-${id}`}>
+        <h3>{places[id].name}</h3>
+        <ul><li>{places[id].law}</li><li>{places[id].time}</li><li>{places[id].where}</li></ul>
+      </div>
+    ))}
+    <div data-live hidden>
+      <h3>{t('Bu ziyaretteki durum', 'Status of this visit', 'Stand dieses Besuchs')}</h3>
+      <ul>{states.map(([id, text]) => <li data-action={id} hidden>{text}</li>)}</ul>
+    </div>
+  </div>
+</div>
+<script>
+  import { actions, placeOf } from '../lib/privacy-rules.mjs';
+  const root = document.querySelector<HTMLElement>('[data-privacy-place]')!;
+  const inputs = [...root.querySelectorAll<HTMLInputElement>('input')];
+  const facts = { place: placeOf(Intl.DateTimeFormat().resolvedOptions().timeZone), signal: (navigator as any).globalPrivacyControl === true, consent: false, marketing: false, withdrawn: false };
+  const look = () => {
+    const c = (window as any).consent;
+    const was = facts.consent;
+    facts.consent = !!c?.analytics;
+    facts.marketing = !!c?.marketing;
+    facts.withdrawn = !facts.consent && (was || facts.withdrawn);
+  };
+  const run = () => {
+    look();
+    const now = actions(facts);
+    root.querySelectorAll<HTMLElement>('[data-action]').forEach((el) => { el.hidden = !now.includes(el.dataset.action!); });
+  };
+  for (const input of inputs) {
+    input.checked = input.value === facts.place;
+    input.addEventListener('change', () => { facts.place = input.value; run(); });
+  }
+  // Announced only once the visitor uses the choice, so opening the page reads nothing out.
+  root.addEventListener('focusin', () => root.querySelector('.answer')!.setAttribute('aria-live', 'polite'), { once: true });
+  document.addEventListener('consentchange', run);
+  root.querySelectorAll<HTMLElement>('[data-live]').forEach((el) => { el.hidden = false; });
+  run();
+</script>
+<style>
+  .place { display: grid; gap: var(--sp-5); margin-block-start: var(--sp-6); }
+  fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+  legend { padding: 0; font-weight: var(--fw-medium); font-size: var(--fs-lead); }
+  .hint { color: var(--c-ink-2); margin-block: var(--sp-1) var(--sp-3); }
+  .answer { display: grid; gap: var(--sp-5); max-inline-size: var(--text-max); }
+  ul { padding-inline-start: var(--sp-5); display: grid; gap: var(--sp-2); margin-block-start: var(--sp-2); }
+</style>

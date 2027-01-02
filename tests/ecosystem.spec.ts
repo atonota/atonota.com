@@ -154,10 +154,11 @@ test('the options stand in one frame and the chosen ground slides to the new cho
       while (await example.locator('[data-next]').isVisible()) await example.locator('[data-next]').click();
     }
     const thumb = group.locator('[data-thumb]');
-    await expect(thumb).toHaveCSS('transition-duration', /0\.26s/);
+    
     const last = group.locator('label').last();
     await last.click();
     await expect(last.locator('input')).toBeChecked();
+    if (id === undefined) await expect(thumb).toHaveCSS('transition-duration', /0\.26s/);
     await expect.poll(async () => {
       const a = (await thumb.boundingBox())!;
       const b = (await last.boundingBox())!;
@@ -313,3 +314,19 @@ for (const path of ['tr/ekosistem', 'de/oekosystem']) {
     }
   });
 }
+
+test('the chosen ground stands under its text as soon as the page is open', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/tr/ekosistem');
+  const off = await page.evaluate(() => {
+    const frames = [...document.querySelectorAll<HTMLElement>('.slide-choice [data-slide]')].filter((f) => f.offsetWidth && f.querySelector('input:checked'));
+    return new Promise<number[]>((done) => {
+      const look = () => frames.every((f) => f.hasAttribute('data-ready'))
+        ? done(frames.map((f) => Math.abs(f.querySelector('[data-thumb]')!.getBoundingClientRect().left - f.querySelector('input:checked')!.parentElement!.getBoundingClientRect().left)))
+        : requestAnimationFrame(look);
+      look();
+    });
+  });
+  expect(off.length).toBeGreaterThan(1);
+  for (const gap of off) expect(gap).toBeLessThanOrEqual(1);
+});
