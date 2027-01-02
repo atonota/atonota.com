@@ -129,7 +129,7 @@ test('map: open all, close all, and a page shows its summary and related pages',
   await expect(info).toBeInViewport();
   expect(await info.locator('.info-related a').count()).toBeGreaterThanOrEqual(2);
   await info.locator('.info-related a').first().click();
-  await expect(page).toHaveURL(/\/tr\/portfoy\//);
+  await expect(page).toHaveURL(/\/tr\/urunler\//);
 });
 
 test('a choice made before the script has loaded stays', async ({ page }) => {

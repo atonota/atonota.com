@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { live, open } from './helpers';
+import { live, open, pathOf } from './helpers';
+import { productSlug } from '../src/data/product-slugs.mjs';
 import { pick } from '../src/i18n/pick.mjs';
 import { cases } from '../src/data/product-cases/index.mjs';
 
@@ -8,7 +9,7 @@ for (const path of live(['tr/urunler/dijital-beyaz-tahta', 'tr/urunler/web-iceri
   test(`/${path}: each choice answers with its result sentence`, async ({ page }) => {
     await open(page, path);
     const locale = (await page.locator('html').getAttribute('lang'))!;
-    const { options, results } = pick(cases[path.split('/').pop() as keyof typeof cases], locale);
+    const { options, results } = pick(cases[Object.keys(cases).find((key) => productSlug(key, locale) === path.split('/').pop()) as keyof typeof cases], locale);
     const lab = page.locator('product-lab');
     const group = lab.getByRole('group', { name: /^(Bir örnek daha|One more example|Noch ein Beispiel)$/ });
     await expect(lab.getByRole('heading')).toHaveCount(0);
@@ -29,9 +30,10 @@ const TYPED: Record<string, string> = {
   'en-us': 'The example below now shows your text.',
   de: 'Das Beispiel unten zeigt jetzt Ihren Text.',
 };
+const CODE: Record<string, string> = { tr: 'tr-TR', 'en-gb': 'en-GB', 'en-us': 'en-US', de: 'de-DE' };
 for (const [lang, typed] of Object.entries(TYPED)) {
   test(`${lang}: a typed text replaces the prepared result until a choice or the way back`, async ({ page }) => {
-    await open(page, `${lang}/${lang === 'tr' ? 'portfoy' : 'portfolio'}/email-marketing`);
+    await open(page, `${pathOf('pages', 'product_vision', CODE[lang])}/${productSlug('email-marketing', CODE[lang])}`);
     const locale = (await page.locator('html').getAttribute('lang'))!;
     const { results } = pick(cases['email-marketing'], locale);
     const lab = page.locator('product-lab');
