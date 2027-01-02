@@ -101,7 +101,8 @@ const current = LOCALES.find((l) => l.code === locale)!;
                   </li>
                 ) : l.version ? (
                   <li>
-                    <a class="nav-link lang-option" href={l.version.path} hreflang={l.code} lang={l.code}><Flag locale={l.code} />{l.name}</a>
+                    {/* A choice kept in the address (comparison, site map, founder form) stays when the language changes. */}
+                    <a class="nav-link lang-option" href={l.version.path} hreflang={l.code} lang={l.code} onclick="this.search=location.search"><Flag locale={l.code} />{l.name}</a>
                   </li>
                 ) : (
                   <li>

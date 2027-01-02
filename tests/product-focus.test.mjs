@@ -10,7 +10,7 @@ test('Each product has a published investment focus', () => {
   const { products, pages } = readRawRecords()
   for (const locale of LOCALE_CODES) {
     for (const product of products) {
-      const { slug } = product.translations[locale]
+      const { key: slug } = product.translations[locale]
       const focus = pages.find(page => page.id === productFocus[slug])
       assert.equal(focus?.translations[locale]?.status, 'published', slug)
       assert.ok(focus.translations[locale].texts.evidence.lead)

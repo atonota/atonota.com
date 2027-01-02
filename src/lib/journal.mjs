@@ -24,21 +24,21 @@ export const JOURNAL = {
     ],
     "de-DE": [
       "Was Kapazität kostet",
-      "/analysen/kosten-der-kapazitaet"
+      "/analysen/kapazitaetskosten"
     ]
   },
   "essay_yield": {
     "tr-TR": [
       "İkinci vardiyanın ekonomisi",
-      "/incelemeler/hatta-ikinci-vardiya"
+      "/incelemeler/ikinci-vardiya"
     ],
     "en-GB": [
       "The economics of a second shift",
-      "/perspectives/the-second-shift"
+      "/perspectives/second-shift"
     ],
     "de-DE": [
       "Die zweite Schicht",
-      "/analysen/die-zweite-schicht"
+      "/analysen/zweite-schicht"
     ]
   },
   "essay_trustchain": {
@@ -58,11 +58,11 @@ export const JOURNAL = {
   "essay_evidence": {
     "tr-TR": [
       "Bir bulgunun ömrü",
-      "/incelemeler/kanitin-omru"
+      "/incelemeler/bulgunun-omru"
     ],
     "en-GB": [
       "The life of a finding",
-      "/perspectives/life-of-evidence"
+      "/perspectives/finding-lifespan"
     ],
     "de-DE": [
       "Die Aussagekraft eines Befunds",

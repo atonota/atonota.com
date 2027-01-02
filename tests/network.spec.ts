@@ -9,7 +9,7 @@ const BUDGET = { js: 10 * 1024, css: 30 * 1024, font: 90 * 1024, html: 40 * 1024
 const origin = new URL(BASE_URL).origin;
 
 for (const width of [320, 1366]) {
-  for (const path of live(['de', 'de/portfolio/corecore', 'en-gb/contact', 'tr/haberler', 'de/investor-relations/berichte', 'tr/hakkimizda', 'tr/ekosistem', 'tr/kullanim-ornekleri', 'de/branchen', 'de/portfolio/crm', 'tr/portfoy/idpass', 'tr/guven-merkezi', 'tr/acik-kaynak', 'tr/marka', 'de/presseraum', 'tr/girisim-basvurusu'])) {
+  for (const path of live(['de', 'de/portfolio/corecore', 'en-gb/contact', 'tr/haberler', 'de/investor-relations/berichte', 'tr/hakkimizda', 'tr/ekosistem', 'tr/kullanim-ornekleri', 'de/branchen', 'de/produkte/crm', 'tr/portfoy/idpass', 'tr/guven-merkezi', 'tr/acik-kaynak', 'tr/marka', 'de/presseraum', 'tr/girisim-basvurusu'])) {
     test(`network /${path} at ${width}: local only, no failures, within budget`, async ({ browser }, testInfo) => {
       // A cold, isolated context: no cache and no service worker.
       const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });

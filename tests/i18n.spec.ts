@@ -54,7 +54,7 @@ test('message files have the same keys and no empty value', () => {
   for (const term of glossary.terms) for (const l of LOCALE_CODES.filter((c) => c !== 'en-US')) expect(term[l], `glossary ${term.id} ${l}`).toBeTruthy();
 });
 
-test('canonical is self-referencing and hreflang is absolute, reciprocal, with x-default to de-DE', async ({ request }) => {
+test('canonical is self-referencing and hreflang is absolute, reciprocal, with x-default to en-GB', async ({ request }) => {
   const problems: string[] = [];
   for (const r of INDEXABLE) {
     const doc = await get(request, r.path);
@@ -119,9 +119,9 @@ test('every header and footer link resolves to a published page', async ({ reque
   expect([...new Set(problems)]).toEqual([]);
 });
 
-test('the language selector lists Deutsch, English (UK), English (US), Türkçe and goes to the same record', async ({ page }) => {
+test('the language selector lists English (UK), English (US), Deutsch, Türkçe and goes to the same record', async ({ page }) => {
   const names = LOCALES.map((l) => l.name);
-  expect(names).toEqual(['Deutsch', 'English (UK)', 'English (US)', 'Türkçe']);
+  expect(names).toEqual(['English (UK)', 'English (US)', 'Deutsch', 'Türkçe']);
   test.setTimeout(90_000 + ROUTES.length * 1_000); // Each route requires a browser navigation.
   for (const r of ROUTES.filter((x) => x.kind === 'detail' || ['home', 'portfolio', 'contact', 'impressum', 'thank_you'].includes(x.id))) {
     await open(page, rel(r.path));
@@ -233,7 +233,7 @@ test('dates and numbers use the page locale', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
-test('the root address sends visitors to the German home page without guessing', async ({ request }) => {
+test('the root address sends visitors to the British English home page without guessing', async ({ request }) => {
   const res = await request.get(`${origin}${SITE_BASE}/`);
   expect(res.status()).toBe(200);
   const doc = await res.text();
@@ -267,14 +267,14 @@ for (const [path, lang, title, homeText] of [
   });
 }
 
-test('without JavaScript the 404 page lists Deutsch, English (UK), English (US), Türkçe in this order', async ({ browser }) => {
+test('without JavaScript the 404 page lists English (UK), English (US), Deutsch, Türkçe in this order', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   const response = await page.goto('tr/yok-boyle-bir-sayfa');
   expect(response?.status()).toBe(404);
-  expect(await page.locator('.nf-block').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))).toEqual(['de-DE', 'en-GB', 'en-US', 'tr-TR']);
+  expect(await page.locator('.nf-block').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))).toEqual(['en-GB', 'en-US', 'de-DE', 'tr-TR']);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-GB');
   await context.close();
 });
 

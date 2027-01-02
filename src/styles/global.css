@@ -3802,6 +3802,17 @@ html.no-hyphenation .footer-company .footer-link {
   gap: var(--sp-2);
 }
 
+/* On a phone with large text the four languages stand under each other. Tight rows keep the accessibility tab on the first screen. */
+@media (max-width: 29.99rem) {
+  .min-langs .nav-link {
+    min-height: var(--hit);
+    padding: 0;
+    padding-inline-end: var(--sp-2);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
+
 .not-found {
   display: grid;
   gap: var(--sp-4);

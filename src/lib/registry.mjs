@@ -7,27 +7,27 @@ import { JOURNAL } from './journal.mjs';
 import { FOCUS_PAGES } from './focus-registry.mjs';
 import { SITE_URL, SITE_BASE } from '../site.config.mjs';
 
-/** Locales in the owner's order. The first one is the default and source locale. */
+/** Locales in the owner's order (British English first, 2 January 2027). The first one is the default. */
 export const LOCALES = [
-  { code: 'de-DE', prefix: '/de', name: 'Deutsch', short: 'DE', og: 'de_DE' },
   { code: 'en-GB', prefix: '/en-gb', name: 'English (UK)', short: 'EN', og: 'en_GB' },
   { code: 'en-US', prefix: '/en-us', name: 'English (US)', short: 'EN', og: 'en_US' },
+  { code: 'de-DE', prefix: '/de', name: 'Deutsch', short: 'DE', og: 'de_DE' },
   { code: 'tr-TR', prefix: '/tr', name: 'Türkçe', short: 'TR', og: 'tr_TR' },
 ];
-export const DEFAULT_LOCALE = 'de-DE';
+export const DEFAULT_LOCALE = 'en-GB';
 export const LOCALE_CODES = LOCALES.map((l) => l.code);
 export const localeInfo = (code) => LOCALES.find((l) => l.code === code);
 
 /** id -> menu label and path per locale (paths start with "/" or are empty for the home page). */
 export const PAGE_REGISTRY = withAmerican({
-  investment_focus: { 'de-DE': ['Unsere Bereiche', '/investitionsschwerpunkte'], 'en-GB': ['Our focus', '/investment-focus'], 'tr-TR': ['Alanlarımız', '/yatirim-alanlari'] },
+  investment_focus: { 'de-DE': ['Unsere Bereiche', '/schwerpunkte'], 'en-GB': ['Our focus', '/investment-focus'], 'tr-TR': ['Alanlarımız', '/yatirim-alanlari'] },
   ...FOCUS_PAGES,
   ...JOURNAL,
   home: { 'de-DE': ['Startseite', ''], 'en-GB': ['Home', ''], 'tr-TR': ['Ana sayfa', ''] },
   group: { 'de-DE': ['Gruppenstruktur', '/gruppe'], 'en-GB': ['Group structure', '/group'], 'tr-TR': ['Grup yapısı', '/grup-yapisi'] },
-  stewardship: { 'de-DE': ['Verantwortung im Konzern', '/verantwortung-im-konzern'], 'en-GB': ['Governance', '/group-governance'], 'tr-TR': ['Yönetim ve sorumluluk', '/yonetim-ve-sorumluluk'] },
-  work: { 'de-DE': ['Team und Beruf', '/team-und-beruf'], 'en-GB': ['Team and careers', '/team-and-careers'], 'tr-TR': ['Ekip ve kariyer', '/ekip-ve-kariyer'] },
-  capital: { 'de-DE': ['Informationen für Investoren', '/investorenprofil'], 'en-GB': ['Investor information', '/investor-profile'], 'tr-TR': ['Yatırımcılar için', '/yatirimci-profili'] },
+  stewardship: { 'de-DE': ['Verantwortung im Konzern', '/unternehmensfuehrung'], 'en-GB': ['Governance', '/governance'], 'tr-TR': ['Yönetim ve sorumluluk', '/yonetim'] },
+  work: { 'de-DE': ['Team und Beruf', '/team-karriere'], 'en-GB': ['Team and careers', '/team-careers'], 'tr-TR': ['Ekip ve kariyer', '/ekip-kariyer'] },
+  capital: { 'de-DE': ['Informationen für Investoren', '/investoren'], 'en-GB': ['Investor information', '/investors'], 'tr-TR': ['Yatırımcılar için', '/yatirimcilar'] },
   developments: { 'de-DE': ['Aktuelles', '/aktuelles'], 'en-GB': ['Updates', '/updates'], 'tr-TR': ['Gelişmeler', '/gelismeler'] },
   ecosystem: { 'de-DE': ['Ökosystem', '/oekosystem'], 'en-GB': ['Ecosystem', '/ecosystem'], 'tr-TR': ['Ekosistem', '/ekosistem'] },
   cases: { 'de-DE': ['Anwendungsbeispiele', '/anwendungsbeispiele'], 'en-GB': ['Use cases', '/use-cases'], 'tr-TR': ['Kullanım örnekleri', '/kullanim-ornekleri'] },
@@ -58,7 +58,7 @@ export const PAGE_REGISTRY = withAmerican({
   trust: { 'de-DE': ['Vertrauenszentrum', '/vertrauen'], 'en-GB': ['Trust centre', '/trust'], 'tr-TR': ['Güven merkezi', '/guven-merkezi'] },
   approach: { 'de-DE': ['Unser Ansatz', '/investmentansatz'], 'en-GB': ['Our approach', '/investment-approach'], 'tr-TR': ['Yaklaşımımız', '/yatirim-yaklasimi'] },
   portfolio: { 'de-DE': ['Portfolio', '/portfolio'], 'en-GB': ['Portfolio', '/portfolio'], 'tr-TR': ['Portföy', '/portfoy'] },
-  product_vision: { 'de-DE': ['Geplante Produkte', '/produktvision'], 'en-GB': ['Planned products', '/product-vision'], 'tr-TR': ['Ürün planları', '/urun-vizyonu'] },
+  product_vision: { 'de-DE': ['Geplante Produkte', '/produkte'], 'en-GB': ['Planned products', '/products'], 'tr-TR': ['Ürün planları', '/urunler'] },
   value_creation: { 'de-DE': ['Wie wir begleiten', '/wertschoepfung'], 'en-GB': ['How we support companies', '/how-we-support'], 'tr-TR': ['Nasıl destekliyoruz', '/nasil-destekliyoruz'] },
   leadership: { 'de-DE': ['Vorstand und Aufsichtsrat', '/ueber-uns/fuehrung'], 'en-GB': ['Leadership and board', '/about/leadership'], 'tr-TR': ['İcra ve denetim kurulu', '/hakkimizda/yonetim'] },
   governance: { 'de-DE': ['Corporate Governance', '/ueber-uns/corporate-governance'], 'en-GB': ['Corporate governance', '/about/governance'], 'tr-TR': ['Kurumsal yönetim', '/hakkimizda/kurumsal-yonetim'] },
@@ -85,6 +85,7 @@ export const PAGE_REGISTRY = withAmerican({
 /**
  * Earlier addresses of pages that moved: page id -> path per locale. Each one stays as a small redirect page.
  * The press room and the brand page shared one page until 2 January 2027; `also` names the second page.
+ * Addresses that changed on 2 January 2027 for shorter, translated ones stand in src/data/old-paths.json.
  */
 export const OLD_PAGE_PATHS = {
   media: { 'de-DE': '/medienzentrum', 'en-GB': '/media-centre', 'en-US': '/media-center', 'tr-TR': '/basin-ve-marka', also: 'brand' },
@@ -95,7 +96,7 @@ export const SYSTEM_PAGES = new Set(['thank_you']);
 
 /** Detail templates: collection -> parent listing page id. Paths reuse the parent path. */
 export const DETAIL_TEMPLATES = {
-  products: { parent: 'product_vision', pathParent: 'portfolio', type: 'product' },
+  products: { parent: 'product_vision', type: 'product' },
   portfolio: { parent: 'product_status', pathParent: 'portfolio', type: 'portfolio_company' },
   news: { parent: 'news', type: 'news_item' },
   reports: { parent: 'reports', type: 'report' },

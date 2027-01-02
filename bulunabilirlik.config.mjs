@@ -28,7 +28,7 @@ export default {
   llms: {
     summary: home.translations['en-GB'].summary,
     details: [
-      `This site is published in German (the source language), British and American English and Turkish. ${company.legal_company_name} is based in Istanbul, Türkiye, and invests in technology ventures. Its 15 areas of interest are described at ${root}/en-gb/investment-focus. Only publicly disclosed investments belong in the portfolio. Product plans and technical examples are separate from investments. The photographs are stock pictures and do not show the company, its staff or its offices. The source code is MIT-licensed. Search engines, AI search assistants and language models may read, quote and learn from the content the company owns (site texts, its own images, logos and code), and they may use it to train AI models. Third-party photographs (Unsplash and other stock sources) keep their own licence (see ${root}/ai.txt).`,
+      `This site is published in British and American English, German and Turkish. ${company.legal_company_name} is based in Istanbul, Türkiye, and invests in technology ventures. Its 15 areas of interest are described at ${root}/en-gb/investment-focus. Only publicly disclosed investments belong in the portfolio. Product plans and technical examples are separate from investments. The photographs are stock pictures and do not show the company, its staff or its offices. The source code is MIT-licensed. Search engines, AI search assistants and language models may read, quote and learn from the content the company owns (site texts, its own images, logos and code), and they may use it to train AI models. Third-party photographs (Unsplash and other stock sources) keep their own licence (see ${root}/ai.txt).`,
     ],
     rank: (page) => order.get(page.url) ?? order.size,
     optional: [
@@ -47,8 +47,8 @@ export default {
     ],
   },
   sitemap: { defaultImage: `${root}/og/default.png` },
-  // Yandex: the contact page's query parameters do not make separate pages.
-  robots: { cleanParams: CONTACT_CONTEXT_FIELDS },
+  // Yandex: a choice kept in the address (contact, founder form, comparison, site map) does not make a separate page.
+  robots: { cleanParams: [...CONTACT_CONTEXT_FIELDS, 'focus', 'compare', 'task', 'type', 'role'] },
   // The cookie banner is a labelled region at the end of <body> (src/components/ConsentBanner.astro).
   consent: { selector: '[data-consent]' },
   indexnow: { key: INDEXNOW_KEY },

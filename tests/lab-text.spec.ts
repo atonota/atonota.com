@@ -1,14 +1,15 @@
 import { test, expect } from '@playwright/test';
-import { live, open } from './helpers';
+import { live, open, pathOf } from './helpers';
+import { productSlug } from '../src/data/product-slugs.mjs';
 import { pick } from '../src/i18n/pick.mjs';
 import { cases } from '../src/data/product-cases/index.mjs';
 
 // Every choice answers with its own whole sentence, never with "label: value" pairs.
-for (const path of live(['tr/portfoy/whiteboards', 'tr/portfoy/web-content', 'tr/portfoy/graphic-design', 'en-gb/portfolio/real-estate', 'en-us/portfolio/erp', 'de/portfolio/payment-gateways'])) {
+for (const path of live(['tr/urunler/dijital-beyaz-tahta', 'tr/urunler/web-icerik-yonetimi', 'tr/urunler/grafik-tasarim', 'en-gb/products/real-estate', 'en-us/products/erp', 'de/produkte/zahlungsschnittstellen'])) {
   test(`/${path}: each choice answers with its result sentence`, async ({ page }) => {
     await open(page, path);
     const locale = (await page.locator('html').getAttribute('lang'))!;
-    const { options, results } = pick(cases[path.split('/').pop() as keyof typeof cases], locale);
+    const { options, results } = pick(cases[Object.keys(cases).find((key) => productSlug(key, locale) === path.split('/').pop()) as keyof typeof cases], locale);
     const lab = page.locator('product-lab');
     const group = lab.getByRole('group', { name: /^(Bir örnek daha|One more example|Noch ein Beispiel)$/ });
     await expect(lab.getByRole('heading')).toHaveCount(0);
@@ -29,9 +30,10 @@ const TYPED: Record<string, string> = {
   'en-us': 'The example below now shows your text.',
   de: 'Das Beispiel unten zeigt jetzt Ihren Text.',
 };
+const CODE: Record<string, string> = { tr: 'tr-TR', 'en-gb': 'en-GB', 'en-us': 'en-US', de: 'de-DE' };
 for (const [lang, typed] of Object.entries(TYPED)) {
   test(`${lang}: a typed text replaces the prepared result until a choice or the way back`, async ({ page }) => {
-    await open(page, `${lang}/${lang === 'tr' ? 'portfoy' : 'portfolio'}/email-marketing`);
+    await open(page, `${pathOf('pages', 'product_vision', CODE[lang])}/${productSlug('email-marketing', CODE[lang])}`);
     const locale = (await page.locator('html').getAttribute('lang'))!;
     const { results } = pick(cases['email-marketing'], locale);
     const lab = page.locator('product-lab');
@@ -53,14 +55,14 @@ for (const [lang, typed] of Object.entries(TYPED)) {
 }
 
 test('the result names what is missing or shortened after typing', async ({ page }) => {
-  await open(page, 'tr/portfoy/email-marketing');
+  await open(page, 'tr/urunler/e-posta-pazarlama');
   const lab = page.locator('product-lab');
   const result = lab.getByRole('status');
   await lab.locator('input[data-cell="1"]').fill('Yeni eğitim takvimi ve ayrıntılı kayıt bilgileri');
   await expect(result).toHaveText(TYPED.tr + ' Mobil görünümde konu kısalıyor.');
   await lab.locator('input[data-cell="3"]').fill('');
   await expect(result).toContainText('Görsel açıklaması eksik.');
-  await open(page, 'tr/portfoy/web-content');
+  await open(page, 'tr/urunler/web-icerik-yonetimi');
   await lab.locator('input[data-cell="3"]').fill('');
   await expect(result).toHaveText(TYPED.tr + ' Bağlantı eksik.');
 });

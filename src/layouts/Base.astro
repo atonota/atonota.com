@@ -39,7 +39,8 @@ interface Props {
 
 const { ctx, title, description, alternates, versions, canonical, noindex = false, home = false, minimal = false, trail, reading = false, language } = Astro.props;
 const { locale } = ctx;
-const fullTitle = home ? `${site.productName}: ${title}` : `${title} | ${site.productName}`;
+// A search result shows about 65 characters, so a long title goes without the name of the site.
+const fullTitle = home ? `${site.productName}: ${title}` : title.length > 55 ? title : `${title} | ${site.productName}`;
 ---
 <!doctype html>
 <html lang={locale} dir="ltr" data-language-wait={language ? '' : undefined}>

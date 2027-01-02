@@ -89,13 +89,13 @@ for (const [name, visitor, expected] of [
   ['Australian English gets the first English', { locale: 'en-AU', timezoneId: 'Australia/Sydney' }, 'en-GB'],
   ['the first supported entry of the list wins', { languages: ['fr-FR', 'en-US', 'tr-TR'] }, 'en-US'],
   ['no supported language: the time zone decides', { languages: ['fr-FR'], timezoneId: 'Europe/London' }, 'en-GB'],
-  ['no supported language and an unknown market: German', { languages: ['ja-JP'], timezoneId: 'Asia/Tokyo' }, 'de-DE'],
+  ['no supported language and an unknown market: British English', { languages: ['ja-JP'], timezoneId: 'Asia/Tokyo' }, 'en-GB'],
 ] as [string, Visitor, Locale][]) {
-  test(`root address, ${name}: the window opens on /de and offers ${expected}`, async ({ browser }) => {
+  test(`root address, ${name}: the window opens on /en-gb and offers ${expected}`, async ({ browser }) => {
     const { context, page } = await visit(browser, '/', visitor);
     await expectWindow(page, expected);
-    expect(page.url()).toBe(`${origin}/de`);
-    expect(await dialog(page).locator('.choice').allInnerTexts()).toEqual(['Deutsch', 'English (UK)', 'English (US)', 'Türkçe']);
+    expect(page.url()).toBe(`${origin}/en-gb`);
+    expect(await dialog(page).locator('.choice').allInnerTexts()).toEqual(['English (UK)', 'English (US)', 'Deutsch', 'Türkçe']);
     await context.close();
   });
 }
@@ -109,10 +109,10 @@ test('an earlier choice comes before the browser language: the root address lead
   }
 });
 
-test('the root address after closing the window leads to /de without a window', async ({ browser }) => {
+test('the root address after closing the window leads to /en-gb without a window', async ({ browser }) => {
   const { context, page } = await visit(browser, '/', { stored: 'closed' });
   await expectNoWindow(page);
-  expect(page.url()).toBe(`${origin}/de`);
+  expect(page.url()).toBe(`${origin}/en-gb`);
   await context.close();
 });
 
@@ -177,12 +177,12 @@ test('confirming leads to the same page in the other language; the cookie questi
 test('confirming the language of the page stays on the page; the cookie question follows after the window', async ({ browser }) => {
   const { context, page } = await visit(browser, '/');
   await expectWindow(page, 'tr-TR');
-  await dialog(page).getByText('Deutsch', { exact: true }).click();
+  await dialog(page).getByText('English (UK)', { exact: true }).click();
   await dialog(page).getByRole('button', { name: 'Devam edin' }).click();
-  await expect(page.getByRole('region', { name: TEXT['de-DE'].consent })).toBeVisible();
+  await expect(page.getByRole('region', { name: TEXT['en-GB'].consent })).toBeVisible();
   await expect(dialog(page)).toHaveCount(0);
-  expect(pathname(page)).toBe('/de');
-  expect(await choice(page)).toBe('de-DE');
+  expect(pathname(page)).toBe('/en-gb');
+  expect(await choice(page)).toBe('en-GB');
   expect(await page.evaluate(() => (window as any).together), 'frames with both on screen').toBe(0);
   await context.close();
 });
@@ -206,7 +206,7 @@ for (const way of ['button', 'Escape'] as const) {
     await expectNoWindow(page);
     await go(page, '/');
     await expectNoWindow(page);
-    expect(pathname(page)).toBe('/de');
+    expect(pathname(page)).toBe('/en-gb');
     expect(requests.filter((u) => !u.startsWith(origin) && !u.startsWith('data:'))).toEqual([]);
     await context.close();
   });
@@ -383,6 +383,8 @@ test('keyboard: focus starts on the selected language, arrows change it, Tab sta
   }
   expect([...stops].sort()).toEqual(['Devam edin', 'Kapatın', 'language']);
   await dialog(page).locator('input[value="tr-TR"]').focus();
+  await page.keyboard.press('ArrowUp');
+  await expect(dialog(page).locator('input[value="de-DE"]')).toBeChecked();
   await page.keyboard.press('ArrowUp');
   await expect(dialog(page).locator('input[value="en-US"]')).toBeChecked();
   await page.keyboard.press('ArrowUp');
@@ -568,15 +570,15 @@ test('reduced motion: no travel and nothing longer than 1 ms', async ({ browser 
 
 // ---------- Without JavaScript, crawlers, sister sites ----------
 
-test('without JavaScript the root address leads to /de; the page has no window and keeps hreflang and canonical', async ({ browser }) => {
+test('without JavaScript the root address leads to /en-gb; the page has no window and keeps hreflang and canonical', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, locale: 'tr-TR' });
   const page = await context.newPage();
   await page.goto(BASE_URL).catch(() => undefined);
-  await page.waitForURL('**/de');
+  await page.waitForURL('**/en-gb');
   await expect(page.locator('h1')).toBeVisible();
   await expect(dialog(page)).toHaveCount(0);
   await expect(page.getByText('Sprache wählen')).toHaveCount(0);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://atonota.com/de');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://atonota.com/en-gb');
   for (const code of ['de-DE', 'en-GB', 'en-US', 'tr-TR', 'x-default']) await expect(page.locator(`link[rel="alternate"][hreflang="${code}"]`)).toHaveCount(1);
   await context.close();
 });
@@ -587,9 +589,9 @@ test('every page carries one inert window per language that points to its own ve
     const html = await (await request.get(`${origin}${r.path}`)).text();
     const block = html.match(/<template[^>]*data-language-choice[\s\S]*?<\/template>/)?.[0] ?? '';
     if (!/<html[^>]* data-language-wait/.test(html)) problems.push(`${r.path}: no wait mark`);
-    if (!block.includes(`data-page-locale="${r.locale}"`) || !block.includes('data-default-locale="de-DE"') || !block.includes('data-base="/"')) problems.push(`${r.path}: template data`);
+    if (!block.includes(`data-page-locale="${r.locale}"`) || !block.includes('data-default-locale="en-GB"') || !block.includes('data-base="/"')) problems.push(`${r.path}: template data`);
     const langs = [...block.matchAll(/<dialog[^>]* lang="([^"]+)"/g)].map((m) => m[1]);
-    if (langs.join() !== 'de-DE,en-GB,en-US,tr-TR') problems.push(`${r.path}: dialogs ${langs}`);
+    if (langs.join() !== 'en-GB,en-US,de-DE,tr-TR') problems.push(`${r.path}: dialogs ${langs}`);
     for (const l of LOCALES) {
       const version = ROUTES.find((x) => x.collection === r.collection && x.id === r.id && x.locale === l.code)?.path ?? l.prefix;
       const hrefs = [...block.matchAll(new RegExp(`value="${l.code}" data-href="([^"]+)"`, 'g'))].map((m) => m[1]);
@@ -673,4 +675,11 @@ test('the notice of a legal page gives the date the text itself gives', async ({
     for (const own of text.matchAll(/Stand: (\d+\. \S+ \d{4})/g)) expect(own[1], path).toBe(notice);
     if (path.endsWith('cookies')) expect(text, path).toContain(`Stand: ${notice}`);
   }
+});
+
+test('a choice kept in the address stays when the language changes in the header', async ({ page }) => {
+  await page.goto('en-gb/founders?focus=ai', { waitUntil: 'load' });
+  const link = page.locator('[data-language-links] a[hreflang="tr-TR"]').first();
+  await link.evaluate((a: HTMLAnchorElement) => { a.addEventListener('click', (e) => e.preventDefault()); a.click(); history.replaceState(null, '', '?focus=cloud'); a.click(); });
+  expect(new URL(await link.evaluate((a: HTMLAnchorElement) => a.href)).search).toBe('?focus=cloud');
 });

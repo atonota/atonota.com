@@ -27,7 +27,7 @@ for(const locale of LOCALE_CODES){
     await expect(page.locator('#development')).toBeVisible();
     await expect(page.locator('#planned')).toBeVisible();
     await open(page,pathOf('pages','sectors',locale));
-    expect(await page.locator('main a[href*="/portfo"]').count()).toBeGreaterThanOrEqual(15);
+    expect(await page.locator(`main a[href*="/${pathOf('pages','product_vision',locale)}/"]`).count()).toBeGreaterThanOrEqual(15);
     await open(page,pathOf('pages','founders',locale));
     await expect(page.locator('#founder-draft')).toBeVisible();
     await expect(page.locator('#founder-preview')).toHaveCount(1);

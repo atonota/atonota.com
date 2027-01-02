@@ -21,7 +21,7 @@ test('peaks, live branch selection and reduced motion',async({page})=>{
 });
 test('product orbit scrolls with the page and stops on request',async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await open(page,'tr/portfoy/crm');
+  await open(page,'tr/urunler/crm');
   const ring=page.locator('.orbits [data-depth]:not([data-depth="0"])').first();
   await expect.poll(()=>ring.evaluate(e=>e.style.getPropertyValue('--depth-y'))).not.toBe('');
   const fixed=page.locator('.orbits [data-depth="0"]').first();
@@ -35,7 +35,7 @@ test('product orbit scrolls with the page and stops on request',async({page})=>{
 });
 test('graphic title persists across aspect ratios until reset',async({page})=>{
   await page.setViewportSize({width:320,height:740});
-  await open(page,'tr/portfoy/graphic-design');
+  await open(page,'tr/urunler/grafik-tasarim');
   const input=page.locator('product-lab input[data-cell]').first();
   const original=await input.inputValue();
   const title='Kurumsal teknoloji ve yatırımlar';
@@ -54,16 +54,16 @@ test('graphic title persists across aspect ratios until reset',async({page})=>{
   await expect(input).toHaveValue(original);
 });
 test('subject preview indicates truncation',async({page})=>{
-  await open(page,'tr/portfoy/email-marketing');
+  await open(page,'tr/urunler/e-posta-pazarlama');
   const input=page.locator('product-lab input[data-cell="1"]');
   await input.fill('Yeni eğitim takvimi ve ayrıntılı kayıt bilgileri');
   await expect(page.locator('[data-frame]:visible [data-cut]')).toBeVisible();
   await input.fill('Yeni takvim');
   await expect(page.locator('[data-frame]:visible [data-cut]')).toBeHidden();
 });
-for(const slug of ['web-content','email-marketing']){
+for(const slug of ['web-icerik-yonetimi','e-posta-pazarlama']){
   test('missing editorial fields give visible feedback '+slug,async({page})=>{
-    await open(page,'tr/portfoy/'+slug);
+    await open(page,'tr/urunler/'+slug);
     const lab=page.locator('product-lab');
     await lab.locator('[data-choice="1"]').click();
     const frame=lab.locator('[data-frame]:visible');
@@ -81,7 +81,7 @@ test('scene icons remain within their nodes',async({page})=>{
   expect(await icons.evaluateAll(list=>list.every(icon=>icon.getBoundingClientRect().width<32))).toBe(true);
 });
 test('a press near the edge leaves the control in place',async({page})=>{
-  await open(page,'tr/portfoy/crm');
+  await open(page,'tr/urunler/crm');
   const button=page.locator('product-lab button[data-choice="1"]');
   await button.scrollIntoViewIfNeeded();
   const box=(await button.boundingBox())!;
@@ -95,7 +95,7 @@ test('a press near the edge leaves the control in place',async({page})=>{
 test('the keyboard focus bar stays visible throughout a Space press',async({page,browserName})=>{
   const keys=tabKeys(browserName);
   await page.setViewportSize({width:320,height:740});
-  await open(page,'tr/portfoy/crm');
+  await open(page,'tr/urunler/crm');
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');
   const controls=page.locator('product-lab button[data-choice]');
   await controls.first().focus();

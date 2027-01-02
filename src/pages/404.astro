@@ -1,7 +1,7 @@
 ---
 // One 404 page for every address (GitHub Pages serves a single 404.html). It has a minimal
 // header and footer with the logo and the locale homes, and one block per language in
-// the order Deutsch, English (UK), English (US), Türkçe. A small script reads the path prefix, moves the
+// the order English (UK), English (US), Deutsch, Türkçe. A small script reads the path prefix, moves the
 // matching block first and sets the page language and title. Without JavaScript the order stays.
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
@@ -16,15 +16,15 @@ const blocks = LOCALES.map((l) => {
   const ctx = makeContext({ locale: l.code, records, routes, route: null });
   return { ...l, ctx, home: ctx.page('home'), map: ctx.page('site_map'), title: `${ctx.t('notFound.title')} | ${site.productName}` };
 });
-const [de] = blocks;
+const [first] = blocks;
 const versions = routes.filter((r) => r.collection === 'pages' && r.id === 'home').map((r) => ({ locale: r.locale, path: r.path }));
 const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
 ---
-<Base ctx={de.ctx} title={de.ctx.t('notFound.title')} description={de.ctx.t('notFound.text')} alternates={[]} versions={versions} noindex minimal>
+<Base ctx={first.ctx} title={first.ctx.t('notFound.title')} description={first.ctx.t('notFound.text')} alternates={[]} versions={versions} noindex minimal>
   <header class="site-header site-header-minimal" slot="header">
     <div class="wrap header-wrap">
       <div class="header-min">
-        <a class="brand" href={de.home}>
+        <a class="brand" href={first.home}>
           <Logo />
         </a>
         <ul class="min-langs" data-language-links>

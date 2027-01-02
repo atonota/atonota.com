@@ -14,6 +14,8 @@ const L = (map: any) => map[ctx.locale];
 const short = (id: string) => L(nodes.find((node: any) => node.id === id).short);
 const count = (n: number) => `${ctx.number(n)} ${L(ui.plans)}`;
 const first = groups[0];
+// The script only needs to tell products apart, so a short number keeps the page light.
+const key = (id: string) => products.findIndex((p: any) => p.id === id);
 ---
 <div class="eco-stack products eco" data-eco-products data-area={first.id}>
   <SlideChoice
@@ -28,7 +30,7 @@ const first = groups[0];
       <h3 id={`eco-list-${group.id}`}>{L(group.title)}</h3>
       <ul role="list">
         {group.items.map((item: any) => (
-          <li data-slug={item.slug} data-related={products.find((p: any) => p.id === `product-${item.slug}`)!.topic.related.map((id: string) => id.slice(8)).join(' ')}>
+          <li data-slug={key(`product-${item.slug}`)} data-related={products.find((p: any) => p.id === `product-${item.slug}`)!.topic.related.map(key).join(' ')}>
             <a href={ctx.record('products', `product-${item.slug}`)}>{L(item)}</a>
             <p class="eco-note">{lead(item.slug, ctx.locale, {})}</p>
           </li>

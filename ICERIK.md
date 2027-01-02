@@ -241,6 +241,6 @@ Portföydeki iş modülleri için `accordion` bölümünü kullanın.
 
 ### Ürün ayrıntıları
 
-Her ürünün kalıcı adresi, `src/data/product-vision.json` içindeki `slug` değerinden gelir. Adres örneği `/tr/portfoy/crm`. Aynı anahtarla `src/data/product-stories.json` içinde üç dilde kısa özet, örnek kullanım senaryosu ve iki ilgili ürünün adres anahtarı tutulur. Başlığı değiştirirken yayımlanmış adresi koruyun. Ürün planında yer almak satışa veya kullanıma açıldığı anlamına gelmez.
+Her ürünün bir anahtarı vardır. Anahtar, `src/data/product-vision.json` içindeki `slug` değeridir. Ürünün her dildeki adresi `src/data/product-slugs.mjs` dosyasındadır. Örneğin `payroll` anahtarının Türkçe adresi `/tr/urunler/bordro` olur. Adresi değiştirirseniz eski adresi `src/data/old-paths.json` dosyasına ekleyin. Aynı anahtarla `src/data/product-stories.json` içinde üç dilde kısa özet, örnek kullanım senaryosu ve iki ilgili ürünün anahtarı tutulur. Başlığı değiştirirken yayımlanmış adresi koruyun. Ürün planında yer almak satışa veya kullanıma açıldığı anlamına gelmez.
 
 Portföy, ürün vizyonu, dil seçenekleri ve site haritaları aynı ürün kayıtlarını kullanır. İçerik değiştiğinde `npm run build`, `npm run test:scripts` ve `npx playwright test tests/product-directory.spec.ts tests/vision.spec.ts tests/seo.spec.ts` komutlarını çalıştırın.
