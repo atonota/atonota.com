@@ -386,14 +386,17 @@ const policy = ctx.page('cookies');
       document.head.appendChild(s);
     });
     publish(state);
+    // Global Privacy Control: the browser has already refused for the visitor, so nothing is asked and nothing loads.
+    // The footer button still opens the banner, and the visitor's own choice counts.
+    var ask = () => { if (navigator.globalPrivacyControl !== true) show(); };
     // While the language window may still open (LanguageDialog.astro), the first question waits for its
     // end. The visitor may have decided elsewhere by then, so the stored choice is read again.
     if (d.hasAttribute('data-language-wait')) document.addEventListener('languagesettled', () => {
       if (state) return;
       state = read();
       if (state) publish(state);
-      else show();
+      else ask();
     });
-    else if (!state) show();
+    else if (!state) ask();
   })();
 </script>

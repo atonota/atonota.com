@@ -14,6 +14,7 @@ import ProductIndex from './ProductIndex.astro';
 
 import MailLink from './MailLink.astro';
 import Photo from './Photo.astro';
+import PrivacyPlace from './PrivacyPlace.astro';
 import PhotoBand from './PhotoBand.astro';
 import Form from './Form.astro';
 import RecordList from './RecordList.astro';
@@ -581,6 +582,7 @@ const tone = (s: any) => (s.band === 'ink' ? ' band-ink' : s.band ? ' band' : ''
             <div class="prose-col">
               {head.title && <h2 id={hid}>{head.title}</h2>}
               <div class="prose" set:html={ctx.html(head.html, where)} />
+              {record.id === 'privacy' && s.id === 'rules' && <PrivacyPlace ctx={ctx} />}
             </div>
           </div>
         </section>

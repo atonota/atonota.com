@@ -9,8 +9,8 @@ const t = translator(ctx.locale);
 const { laws } = ctx.tr(ctx.records.pages.find((p: any) => p.id === 'privacy')).texts;
 const rules = [
   [t('Olay', 'Event', 'Ereignis'), t('Örneğin bir sayfayı açarsınız ya da onayınızı değiştirirsiniz.', 'For example, you open a page or change your consent.', 'Sie öffnen zum Beispiel eine Seite oder ändern Ihre Einwilligung.')],
-  [t('Koşul', 'Condition', 'Bedingung'), t('Sistem bulunduğunuz yere, oradaki yasaya ve kararınıza bakacak.', 'The system will check where you are, the law there and your choice.', 'Das System prüft dann Ihren Standort, das dortige Gesetz und Ihre Entscheidung.')],
-  [t('Eylem', 'Action', 'Aktion'), t('Sistem size uygun bildirimi gösterecek ya da bir hizmeti kapalı tutacak.', 'The system will show the notice that fits or keep a service switched off.', 'Das System zeigt dann den passenden Hinweis oder lässt einen Dienst ausgeschaltet.')],
+  [t('Koşul', 'Condition', 'Bedingung'), t('Site bulunduğunuz yere, kararınıza ve tarayıcınızın itiraz sinyaline bakar.', 'The website checks where you are, your choice and your browser’s opt-out signal.', 'Die Website prüft Ihren Standort, Ihre Entscheidung und das Widerspruchssignal Ihres Browsers.')],
+  [t('Eylem', 'Action', 'Aktion'), t('Site size uygun bilgiyi gösterir ya da ölçümü kapalı tutar.', 'The website shows the information that fits or keeps measurement switched off.', 'Die Website zeigt die passende Auskunft oder lässt die Messung ausgeschaltet.')],
 ];
 ---
 <section class="section" id="laws" aria-labelledby="laws-title">
@@ -31,8 +31,8 @@ const rules = [
     <div class="rules">
       <div class="intro">
         <h3>{t('Konuma göre çalışan kurallar', 'Rules that follow your location', 'Regeln nach Ihrem Standort')}</h3>
-        <Status ctx={ctx} id="building" />
-        <p>{t('Gizlilik kuralını bulunduğunuz yere göre seçen bir sistem geliştiriliyor. Sistem bu sitede henüz çalışmıyor. Bugün herkes için tek kural geçerlidir. Onayınız yoksa hiçbir ölçüm hizmeti yüklenmez.', 'A system that chooses the privacy rule according to where you are is in development. It does not run on this site yet. Today one rule applies to everyone. Without your consent, no measurement service loads.', 'Ein System, das die Datenschutzregel nach Ihrem Standort wählt, ist in Entwicklung. Auf dieser Website läuft es noch nicht. Heute gilt für alle eine Regel. Ohne Ihre Einwilligung lädt kein Messdienst.')}</p>
+        <Status ctx={ctx} id="live" />
+        <p>{t('Gizlilik bildirimi bulunduğunuz yeri saat diliminizden tahmin eder. Sonra oradaki yasayı, yanıt süresini ve yetkili makamı gösterir. Ölçüm kuralı herkes için aynıdır. Onayınız yoksa hiçbir ölçüm hizmeti yüklenmez.', 'The privacy notice estimates your place from your time zone. It then shows the law, the response time and the authority there. The measurement rule is the same for everyone. Without your consent, no measurement service loads.', 'Der Datenschutzhinweis schätzt Ihren Standort aus Ihrer Zeitzone. Dann zeigt er das Gesetz, die Antwortfrist und die Behörde dort. Die Messregel ist für alle gleich. Ohne Ihre Einwilligung lädt kein Messdienst.')}</p>
         <a class="more" href={`${ctx.page('privacy')}#sec-rules`}>{t('Ayrıntıyı gizlilik bildiriminde okuyun', 'Read the details in the privacy notice', 'Zum Datenschutzhinweis')}<Icon name="arrow" /></a>
       </div>
       <ol>{rules.map(([name, text]) => <li><h4>{name}</h4><p>{text}</p></li>)}</ol>

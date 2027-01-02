@@ -50,7 +50,7 @@ translations:
         cta: Ekosistem mimarisini açın
       source:
         title: Açık kaynak ve kod katkısı
-        text: Geliştirilen bileşenlere kod, belge veya hata düzeltmesi önermek için açık kaynak depolarımızı ve lisans kurallarını görün.
+        text: Açık kaynak bileşenlere kod, belge veya hata düzeltmesi önermek için açık kaynak depolarımızı ve lisans kurallarını görün.
         cta: Kod depolarını inceleyin
       invest:
         title: Sermaye ortaklığı ayrımı
@@ -64,7 +64,7 @@ translations:
         md: |-
           Uygulamalar arası kimlik doğrulama, veri aktarımı veya açık protokol uyumu gerektiren teknik çalışmalardır. Başlangıçta bağlanacak sistemler, aktarılacak veri alanları ve hata durumunda geri dönüş davranışı yazılı tanımlanır.
 
-          Geliştirme aşamasındaki [ürün durumunu](/~page/product_status) inceleyerek hangi arayüzlerin bugün test ortamında, hangilerinin plan aşamasında olduğunu kontrol edin.
+          Önce [ürün durumunu](/~page/product_status) inceleyerek hangi arayüzlerin bugün test ortamında, hangilerinin plan aşamasında olduğunu kontrol edin.
       tab_pilot:
         title: Saha ve pilot denemesi
         md: |-
@@ -153,7 +153,7 @@ translations:
         md: |-
           Covers interoperability across authentication, data exchange and open protocol interfaces. Before engineering begins, both teams document target systems, transferred fields and rollback behaviour on failure.
 
-          Check [product status](/~page/product_status) to distinguish architectures currently in development from long-term product plans.
+          Check [product status](/~page/product_status) to distinguish products with public source code from long-term product plans.
       tab_pilot:
         title: Field and pilot trials
         md: |-
@@ -242,7 +242,7 @@ translations:
         md: |-
           Umfasst Schnittstellen für Authentifizierung, Datenaustausch und offene Protokolle. Vorab werden beteiligte Systeme, übertragene Datenfelder und das Rückfallverhalten bei Störungen schriftlich festgehalten.
 
-          Im [Produktstatus](/~page/product_status) sehen Sie, welche Plattformen sich aktuell in Entwicklung befinden.
+          Im [Produktstatus](/~page/product_status) sehen Sie, welche Plattformen heute quelloffen sind.
       tab_pilot:
         title: Praxis- und Pilotversuch
         md: |-

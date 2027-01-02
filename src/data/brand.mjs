@@ -39,9 +39,9 @@ export const LONG = [
     `${NAME} stellt Kapital bereit und erhält dafür Anteile am Unternehmen. Über Produkt, Team und Kundschaft entscheiden die Gründungsteams.`,
   ],
   [
-    `${NAME}, Aralık 2025’ten beri ${corecore.name} ve ${idpass.name} yatırımcısıdır. İki ürün de geliştirme aşamasındadır. Ürünler henüz kullanıma açık değildir.`,
-    `${NAME} has been an investor in ${corecore.name} and ${idpass.name} since December 2025. Both products are in development. They are not yet available.`,
-    `${NAME} investiert seit Dezember 2025 in ${corecore.name} und ${idpass.name}. Beide Produkte sind in Entwicklung. Sie sind noch nicht verfügbar.`,
+    `${NAME}, Aralık 2025’ten beri ${corecore.name} ve ${idpass.name} yatırımcısıdır. İki ürünün de kaynak kodu herkese açıktır. Ürünler bugün satışta değildir.`,
+    `${NAME} has been an investor in ${corecore.name} and ${idpass.name} since December 2025. The source code of both products is public. They are not on sale today.`,
+    `${NAME} investiert seit Dezember 2025 in ${corecore.name} und ${idpass.name}. Der Quellcode beider Produkte ist öffentlich. Sie sind heute nicht im Verkauf.`,
   ],
   [
     `Şirket 28 Aralık 2026 Pazartesi günü ${PLANS.products} ürün planı yayımladı. Planlar ${PLANS.groups} grupta toplanır. Bu planlar satışta olan ürünler değildir.`,
@@ -55,20 +55,20 @@ export const PRODUCTS = [
   {
     name: corecore.name, record: 'corecore', url: corecore.devUrl,
     text: [
-      'Birden çok şirket aynı uygulamayı kullanabilsin diye geliştiriliyor. Her şirket kendi verisini ve yetkilerini ayrı yönetecek.',
-      'It is being developed so that several companies can use the same application. Each company will manage its own data and permissions.',
-      'Es entsteht, damit mehrere Unternehmen dieselbe Anwendung nutzen können. Jedes Unternehmen soll seine Daten und Rechte selbst verwalten.',
+      'Birden çok şirket aynı uygulamayı kullanabilsin diye yazıldı. Her şirket kendi verisini ve yetkilerini ayrı yönetir.',
+      'It lets several companies use the same application. Each company will manage its own data and permissions.',
+      'Damit nutzen mehrere Unternehmen dieselbe Anwendung. Jedes Unternehmen soll seine Daten und Rechte selbst verwalten.',
     ],
-    state: ['Geliştiriliyor. Kayıt ve ödeme henüz açık değil.', 'In development. Registration and payments are not yet available.', 'In Entwicklung. Registrierung und Zahlung sind noch nicht möglich.'],
+    state: ['Kaynak kodu herkese açık. Kayıt ve ödeme bugün kapalı.', 'The source code is public. Registration and payments are closed today.', 'Der Quellcode ist öffentlich. Registrierung und Zahlung sind heute geschlossen.'],
   },
   {
     name: idpass.name, record: 'idp-pass', url: idpass.url,
     text: [
-      'Birden çok uygulamaya tek hesapla giriş için geliştiriliyor. İzinleri her uygulama kendisi belirler.',
-      'It is being developed so that people can sign in to several applications with one account. Each application sets its own permissions.',
-      'Es entsteht, damit ein Konto für die Anmeldung bei mehreren Anwendungen genügt. Die Rechte legt jede Anwendung selbst fest.',
+      'Birden çok uygulamaya tek hesapla giriş için yazıldı. İzinleri her uygulama kendisi belirler.',
+      'It lets people sign in to several applications with one account. Each application sets its own permissions.',
+      'Damit genügt ein Konto für die Anmeldung bei mehreren Anwendungen. Die Rechte legt jede Anwendung selbst fest.',
     ],
-    state: ['Geliştiriliyor. Canlı kullanıma henüz açılmadı.', 'In development. Not yet available for production use.', 'In Entwicklung. Noch nicht für den produktiven Einsatz verfügbar.'],
+    state: ['Kaynak kodu herkese açık. Canlı giriş hizmeti bugün kapalı.', 'The source code is public. There is no live sign-in service today.', 'Der Quellcode ist öffentlich. Einen Live-Anmeldedienst gibt es heute nicht.'],
   },
   {
     name: [`${PLANS.products} ürün planı`, `${PLANS.products} product plans`, `${PLANS.products} Produktpläne`], page: 'product_vision',
@@ -171,7 +171,7 @@ export const VOICE = [
   {
     rule: ['Ürünün bugünkü durumunu yazın.', 'State where the product stands today.', 'Nennen Sie den heutigen Stand des Produkts.'],
     avoid: ['corecore şirketlerin işini kolaylaştırıyor.', 'corecore makes work easier for companies.', 'corecore erleichtert Unternehmen die Arbeit.'],
-    write: ['corecore geliştiriliyor. Henüz kullanıma açık değil.', 'corecore is in development. It is not yet available.', 'corecore ist in Entwicklung. Es ist noch nicht verfügbar.'],
+    write: ['corecore açık kaynaklı. Bugün satışta değil.', 'corecore is open source. It is not on sale today.', 'corecore ist quelloffen. Es ist heute nicht im Verkauf.'],
   },
   {
     rule: ['Sayının ne anlattığını yazın.', 'Say what a number counts.', 'Schreiben Sie, was eine Zahl zählt.'],

@@ -40,7 +40,7 @@ export const PROOF_KINDS = {
 
 export const STATUSES = [
   { id: 'live', name: l('Çalışıyor', 'Working', 'In Betrieb'), text: l('Koruma bugün kullanımda.', 'The protection is in use today.', 'Der Schutz ist heute im Einsatz.') },
-  { id: 'building', name: l('Geliştiriliyor', 'In development', 'In Entwicklung'), text: l('Geliştirme sürüyor. Henüz kullanıma açık değil.', 'Development is under way. It is not yet available.', 'Die Entwicklung läuft. Es ist noch nicht verfügbar.') },
+  { id: 'building', name: l('Kodu açık', 'Open code', 'Code öffentlich'), text: l('Kodu ya da testi herkes okuyabilir. Ürün bugün satışta değil.', 'Anyone can read the code or the test. The product is not on sale today.', 'Den Code oder den Test kann jeder lesen. Das Produkt ist heute nicht im Verkauf.') },
   { id: 'none', name: l('Henüz yok', 'Not yet available', 'Noch nicht vorhanden'), text: l('Bu konuda gösterebileceğimiz bir çalışma yok.', 'We have nothing to show on this point.', 'Dazu können wir noch nichts vorlegen.') },
 ];
 
@@ -373,7 +373,7 @@ export const JOURNEYS = [
         id: 'open', claim: 'retention', name: l('Sayfayı açarsınız', 'You open a page', 'Sie öffnen eine Seite'),
         what: l('Sunucu IP adresinizi, saati ve açtığınız sayfayı kaydeder. Tarayıcınızın ve işletim sisteminizin bilgisini de yazar. IP adresi, internet bağlantınızın numarasıdır.', 'The server records your IP address, the time and the page, and details of your browser and operating system. An IP address is the number of your internet connection.', 'Der Server erfasst Ihre IP-Adresse, die Uhrzeit und die Seite sowie Angaben zu Browser und Betriebssystem. Die IP-Adresse ist die Nummer Ihres Internetanschlusses.'),
         where: l('Kayıt sunucuda durur. Siteyi Almanya’daki sunucumuza taşıyoruz.', 'The record stays on the server. We are moving the site to our server in Germany.', 'Die Daten liegen auf dem Server. Wir ziehen die Website auf unseren Server in Deutschland um.'),
-        who: l('Kayıtları yalnız sunucuyu yöneten kişiler görür. Site taşınırken sayfayı GitHub da iletebilir. GitHub kendi kaydını tutar.', 'Only the people who run the server see these logs. While the site is moving, GitHub may also deliver pages and keeps its own logs.', 'Nur die Personen, die den Server betreiben, sehen diese Protokolle. Während des Umzugs kann auch GitHub Seiten ausliefern. GitHub führt eigene Protokolle.'),
+        who: l('Kayıtları yalnız sunucuyu yöneten kişiler görür. Bugün sayfaları GitHub iletir. GitHub kendi kaydını tutar.', 'Only the people who run the server see these logs. Today GitHub delivers the pages and keeps its own logs.', 'Nur die Personen, die den Server betreiben, sehen diese Protokolle. Heute liefert GitHub die Seiten aus. GitHub führt eigene Protokolle.'),
       },
       {
         id: 'choose', claim: 'consent', name: l('Ölçüme karar verirsiniz', 'You decide on measurement', 'Sie entscheiden über die Messung'),
@@ -504,7 +504,7 @@ export const GAPS = [
   {
     id: 'status-page', title: l('Hizmet durum sayfası', 'Service status page', 'Statusseite'),
     text: l('Hizmetlerin anlık durumunu gösteren bir sayfamız yok.', 'We have no page that shows the current state of the services.', 'Wir haben keine Seite, die den aktuellen Zustand der Dienste zeigt.'),
-    today: l('Ürünler henüz kullanıma açık değil. Ürün durumu sayfası geliştirme aşamasını gösterir.', 'The products are not yet available. The product status page shows their stage of development.', 'Die Produkte sind noch nicht verfügbar. Die Seite zum Produktstatus zeigt den Entwicklungsstand.'),
+    today: l('Ürünler henüz kullanıma açık değil. Ürün durumu sayfası bugünkü durumu gösterir.', 'The products are not yet available. The product status page shows their stage of development.', 'Die Produkte sind noch nicht verfügbar. Die Seite zum Produktstatus zeigt den Entwicklungsstand.'),
     link: { page: 'product_status' },
   },
   {

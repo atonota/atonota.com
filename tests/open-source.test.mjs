@@ -62,8 +62,8 @@ test('each event of the timeline has a date and a link to its source', () => {
   assert.match(WORLD.note[0], /Microsoft.*ortaklık/);
 });
 
-test('the first section says that the products are not available yet', () => {
-  for (const [i, phrase] of ['henüz kullanıma hazır değil', 'not yet available', 'noch nicht verfügbar'].entries()) assert.ok(VIEW.status[i].includes(phrase), phrase);
+test('the first section says that the products are not on sale', () => {
+  for (const [i, phrase] of ['bugün satışta değil', 'not on sale today', 'heute nicht im Verkauf'].entries()) assert.ok(VIEW.status[i].includes(phrase), phrase);
 });
 
 test('a built text copy for AI keeps words apart (when a build exists)', { skip: !existsSync('dist/tr/acik-kaynak.md') }, () => {

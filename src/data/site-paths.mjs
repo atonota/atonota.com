@@ -40,8 +40,8 @@ export const PATHS = withAmerican([
     id: 'source', ...text('Kaynak koda bakmak', 'View the source code', 'Quellcode ansehen'),
     steps: [
       step('pages/open_source', 'Kod depolarını ve lisans bilgisini bulun.', 'Find the code repositories and licence information.', 'Finden Sie die Code-Repositorys und die Lizenzangaben.'),
-      step('portfolio/corecore', 'Şirket hesapları için geliştirilen ürünü inceleyin.', 'Explore the product being developed for company accounts.', 'Sehen Sie sich das Produkt für Unternehmenskonten an.'),
-      step('portfolio/idp-pass', 'Ortak giriş için geliştirilen ürünü inceleyin.', 'Explore the product being developed for shared sign-in.', 'Sehen Sie sich das Produkt für die gemeinsame Anmeldung an.'),
+      step('portfolio/corecore', 'Şirket hesapları için yazılan ürünü inceleyin.', 'Explore the product for company accounts.', 'Sehen Sie sich das Produkt für Unternehmenskonten an.'),
+      step('portfolio/idp-pass', 'Ortak giriş için yazılan ürünü inceleyin.', 'Explore the product for shared sign-in.', 'Sehen Sie sich das Produkt für die gemeinsame Anmeldung an.'),
     ],
   },
   {

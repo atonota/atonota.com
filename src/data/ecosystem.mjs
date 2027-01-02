@@ -31,9 +31,9 @@ const ui = {
 
   planTitle: x('Kendi senaryonuzu kurun', 'Build your own scenario', 'Ihr eigenes Szenario'),
   planLead: x(
-    'Dört seçim yapın. Sayfa devreye giren parçaları, adımları ve geçerli kuralları gösterir. Bu bir örnektir. Sistem geliştiriliyor.',
-    'Make four choices. The page shows the parts involved, the steps and the rules that apply. This is an example. The system is still in development.',
-    'Treffen Sie vier Entscheidungen. Die Seite zeigt beteiligte Teile, Schritte und geltende Regeln. Dies ist ein Beispiel. Das System ist noch in Entwicklung.',
+    'Dört seçim yapın. Sayfa devreye giren parçaları, adımları ve geçerli kuralları gösterir. Bu bir örnektir. Bugün bir hizmet olarak satılmıyor.',
+    'Make four choices. The page shows the parts involved, the steps and the rules that apply. This is an example. It is not sold as a service today.',
+    'Treffen Sie vier Entscheidungen. Die Seite zeigt beteiligte Teile, Schritte und geltende Regeln. Dies ist ein Beispiel. Als Dienst wird es heute nicht verkauft.',
   ),
   role: x('Kişinin rolü', 'Role of the person', 'Rolle der Person'),
   sector: x('Şirketin sektörü', 'Industry of the company', 'Branche des Unternehmens'),
@@ -93,7 +93,7 @@ const ui = {
   area: x('İş alanı', 'Area of work', 'Arbeitsbereich'),
   all: x('Tümü', 'All', 'Alle'),
 
-  statusTitle: x('Bugün hazır olan, geliştirilen ve planlanan', 'Ready today, in development and planned', 'Heute verfügbar, in Entwicklung und geplant'),
+  statusTitle: x('Bugün hazır olan, kodu açık olan ve planlanan', 'Ready today, open source and planned', 'Heute verfügbar, quelloffen und geplant'),
   checked: x('Ürün durumunu son kontrol ettiğimiz gün', 'Product status last checked on', 'Produktstatus zuletzt geprüft am'),
 
   rightsTitle: x('Aynı kişi, iki şirket, iki ayrı yetki', 'One person, two companies, separate permissions', 'Eine Person, zwei Unternehmen, getrennte Rechte'),
@@ -367,12 +367,12 @@ const repos = [
 const today = [
   x('MIT lisanslı on deponun kodunu okuyabilirsiniz.', 'You can read the code in ten repositories with an MIT licence.', 'Sie können den Code in zehn Repositorys mit MIT-Lizenz lesen.'),
   x('Geliştiriciler {{idpass}} paketinin 0.1.0 sürümünü indirip deneyebilir. Bu, açık bir giriş hizmeti değildir.', 'Developers can download and try version 0.1.0 of the {{idpass}} package. It is not a public sign-in service.', 'Entwickler können Version 0.1.0 des Pakets {{idpass}} herunterladen und testen. Ein öffentlicher Anmeldedienst ist das nicht.'),
+  x('Bu sitenin gizlilik bildirimi, bulunduğunuz yere göre yasayı ve yanıt süresini gösterir.', 'The privacy notice of this website shows the law and the response time for your place.', 'Der Datenschutzhinweis dieser Website zeigt das Gesetz und die Antwortfrist für Ihren Standort.'),
   x('Site bulunabilirlik aracı bu sitede çalışıyor.', 'The search visibility tool runs on this website.', 'Das Werkzeug für die Auffindbarkeit läuft auf dieser Website.'),
 ];
-const building = [x('Ülkeye göre gizlilik kuralı uygulayan sistem. Bu sitede henüz çalışmıyor.', 'The system that applies privacy rules by country. It does not run on this website yet.', 'Das System für Datenschutzregeln je Land. Auf dieser Website läuft es noch nicht.')];
 const stages = [
   x('Bugün hazır', 'Ready today', 'Heute verfügbar'),
-  x('Geliştiriliyor', 'In development', 'In Entwicklung'),
+  x('Kodu açık', 'Open source', 'Quelloffen'),
   x('Planlanıyor', 'Planned', 'Geplant'),
 ];
 const plannedText = x('Sekiz iş alanındaki ürünlerin hepsi plan aşamasında. Hiçbiri henüz satışta değil.', 'All products in the eight areas of work are planned. None is on sale yet.', 'Alle Produkte der acht Arbeitsbereiche sind in Planung. Noch keines ist im Verkauf.');
@@ -401,5 +401,5 @@ const paths = [
 ];
 
 /** Everything above with American English added. Brand tokens are filled by the component. */
-export const ecosystem = withAmerican({ ui, nodes, roles, sectors, countries, jobs, shared, rules, sectorCondition, cases, repos, today, building, stages, plannedText, paths });
+export const ecosystem = withAmerican({ ui, nodes, roles, sectors, countries, jobs, shared, rules, sectorCondition, cases, repos, today, stages, plannedText, paths });
 export const { ui: UI, nodes: NODES, roles: ROLES, sectors: SECTORS, countries: COUNTRIES, jobs: JOBS, cases: CASES, repos: REPOS, paths: PATHS } = ecosystem;

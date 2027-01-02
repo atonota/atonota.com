@@ -87,12 +87,12 @@ translations:
         md: |-
           Geleneksel ortak tablolu yazılımlarda tüm müşterilerin kayıtları tek veritabanında satır düzeyinde ayrılır. Bu yaklaşımda tek bir şirketin geçmiş tarihli yedeğini geri yüklemek veya veri taşınabilirliği sağlamak için diğer şirketlerin kayıtlarını ayıklayan karmaşık sorgular gerekir.
 
-          Ayrı veritabanında ise amaç, bir şirketin yedeğini tek başına almaktır. Bu tasarımın ayrıntılarını [{{corecore}} geliştirici belgelerinde]({{corecore_dev}}) inceleyebilir, platformların güncel geliştirme aşamasını [ürün durumu sayfasından](/~page/product_status) takip edebilirsiniz.
+          Ayrı veritabanında ise amaç, bir şirketin yedeğini tek başına almaktır. Bu tasarımın ayrıntılarını [{{corecore}} geliştirici belgelerinde]({{corecore_dev}}) inceleyebilir, platformların bugünkü durumunu [ürün durumu sayfasından](/~page/product_status) takip edebilirsiniz.
       source:
         title: Açık kaynak depoları, teknik belgeler ve güvenli bildirim
         lead: Araştırma çıktılarımızı incelenebilir kod, açık teknik sözleşmeler ve sorumlu güvenlik kanallarıyla destekliyoruz.
         md: |-
-          Uygulamaların açık standartlarla kimlik katmanına nasıl bağlandığını [{{idpass}} teknik belgelerinde]({{idpass_url}}) okuyabilirsiniz. Geliştirilen yazılım bileşenlerinin kaynak kodlarına ve lisans bilgilerine [açık kaynak sayfasından](/~page/open_source) ulaşabilirsiniz.
+          Uygulamaların açık standartlarla kimlik katmanına nasıl bağlandığını [{{idpass}} teknik belgelerinde]({{idpass_url}}) okuyabilirsiniz. Yazılım bileşenlerinin kaynak kodlarına ve lisans bilgilerine [açık kaynak sayfasından](/~page/open_source) ulaşabilirsiniz.
 
           Sektörel ve ekonomik araştırma yazılarımızı [incelemeler dizininde](/~page/journal) yayımlıyoruz. Kod veya mimari belgelerde güvenlik açısından hassas bir bulgu tespit ederseniz herkese açık kayıt açmak yerine [güven merkezindeki özel bildirim kanalını](/~page/trust) kullanın.
   en-GB:

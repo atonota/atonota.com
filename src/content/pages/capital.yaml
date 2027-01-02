@@ -61,7 +61,7 @@ translations:
         text: Bir ortaklık duyurusu yayımlandığı tarihteki doğrulanmış durumu gösterir. Pay oranı, yatırım tutarı ve şirket adı ayrı yayın izinlerine tabidir.
       direct_verification:
         title: Tahmine yer bırakmayan kaynak yapısı
-        text: Araştırma alanlarımızı, geliştirme aşamasındaki yazılımları ve tamamlanmış yatırımları ayrı dizinlerde tutarak paydaşların kayıtları karıştırmasını önleriz.
+        text: Araştırma alanlarımızı, açık kaynak yazılımları ve tamamlanmış yatırımları ayrı dizinlerde tutarak paydaşların kayıtları karıştırmasını önleriz.
       records:
         title: Kurumsal bilgi ve belge erişim matrisi
         text: İnceleme dosyanızda ihtiyaç duyabileceğiniz kayıt türlerinin kapsamı ve doğrulama adresleri.
@@ -141,7 +141,7 @@ translations:
         text: Every announcement reflects verified facts on its publication date. Company naming, deal size and equity stake each require separate consent.
       direct_verification:
         title: Unambiguous directory separation
-        text: Research theses, platforms in development and disclosed equity holdings live in distinct directories so records are never conflated.
+        text: Research theses, open-source platforms and disclosed equity holdings live in distinct directories so records are never conflated.
       records:
         title: Corporate information and document access matrix
         text: Scope and verification routes for corporate records commonly referenced in due diligence files.
@@ -221,7 +221,7 @@ translations:
         text: Jede Angabe beschreibt den geprüften Stand zum Stichtag. Firmenname, Betrag und Beteiligungsquote erfordern gesonderte Freigaben.
       direct_verification:
         title: Klare Trennung der Verzeichnisse
-        text: Forschungsfelder, Software in Entwicklung und freigegebene Beteiligungen werden getrennt geführt, um Fehlschlüsse auszuschließen.
+        text: Forschungsfelder, Open-Source-Software und freigegebene Beteiligungen werden getrennt geführt, um Fehlschlüsse auszuschließen.
       records:
         title: Übersicht zu Unternehmensangaben und Unterlagen
         text: Umfang und Fundstellen öffentlicher Nachweise für Prüfungsunterlagen.

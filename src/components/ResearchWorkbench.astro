@@ -53,7 +53,7 @@ const content: Record<
         methodLabel: 'Nasıl çalışıyoruz ve neyi deniyoruz?',
         method: 'Yedek alma, güncelleme ve erişim denetimi her şirket için ayrı ayrı deneniyor. Bu denemeler bugün örnek sunucuda çalışıyor.',
         boundaryLabel: 'Bugünkü durum ve sınırlar',
-        boundary: `${site.corecore.name} mimarisi geliştirme aşamasındadır. Tasarım belgelerinin açık olması canlı ticari hizmetin başladığı anlamına gelmez.`,
+        boundary: `${site.corecore.name} mimarisinin belgeleri herkese açıktır. Tasarım belgelerinin açık olması canlı ticari hizmetin başladığı anlamına gelmez.`,
         links: [
           { label: `${site.corecore.name} profilini açın`, href: ctx.record('portfolio', 'corecore') },
           { label: 'Ürün durumunu kontrol edin', href: ctx.page('product_status') },
@@ -70,7 +70,7 @@ const content: Record<
         methodLabel: 'Nasıl çalışıyoruz ve neyi deniyoruz?',
         method: `${site.idpass.name} yalnız kişinin kim olduğunu doğrular. Bunun için OpenID Connect adlı açık yöntemi kullanır. ${site.corecore.name} her şirket değişiminde üyeliği ve işlem iznini yeniden kontrol eder.`,
         boundaryLabel: 'Bugünkü durum ve sınırlar',
-        boundary: `${site.idpass.name} geliştirme aşamasındadır ve canlı üretim kullanımına henüz açılmamıştır. Güvenlik bildirimleri özel kanaldan kabul edilir.`,
+        boundary: `${site.idpass.name} kaynak kodu herkese açıktır. Canlı giriş hizmeti bugün kapalıdır. Güvenlik bildirimleri özel kanaldan kabul edilir.`,
         links: [
           { label: `${site.idpass.name} profilini açın`, href: ctx.record('portfolio', 'idp-pass') },
           { label: 'Güven merkezini inceleyin', href: ctx.page('trust') },
@@ -147,7 +147,7 @@ const content: Record<
         methodLabel: 'Architectural approach and verification',
         method: `${site.idpass.name} verifies only the identity, using OpenID Connect. ${site.corecore.name} checks membership and permission again on every switch of company.`,
         boundaryLabel: 'Development state and scope limit',
-        boundary: `${site.idpass.name} is currently in development and not yet open for production use. Security findings follow our private reporting channel.`,
+        boundary: `${site.idpass.name} source code is public. There is no live sign-in service today. Security findings follow our private reporting channel.`,
         links: [
           { label: `View ${site.idpass.name} profile`, href: ctx.record('portfolio', 'idp-pass') },
           { label: 'Visit the trust centre', href: ctx.page('trust') },
@@ -207,7 +207,7 @@ const content: Record<
         methodLabel: 'Architekturansatz und Prüfgröße',
         method: 'Sicherung, Aktualisierung und Zugriff werden für jedes Unternehmen einzeln getestet. Diese Tests laufen heute auf Ersatzservern.',
         boundaryLabel: 'Entwicklungsstand und Abgrenzung',
-        boundary: `${site.corecore.name} befindet sich in Entwicklung. Öffentliche Architekturunterlagen bedeuten noch keinen geöffneten Livebetrieb.`,
+        boundary: `${site.corecore.name} ist quelloffen. Öffentliche Architekturunterlagen bedeuten noch keinen geöffneten Livebetrieb.`,
         links: [
           { label: `Profil von ${site.corecore.name}`, href: ctx.record('portfolio', 'corecore') },
           { label: 'Produktstatus prüfen', href: ctx.page('product_status') },
@@ -224,7 +224,7 @@ const content: Record<
         methodLabel: 'Architekturansatz und Prüfgröße',
         method: `${site.idpass.name} bestätigt die Identität über OpenID Connect. ${site.corecore.name} prüft Mitgliedschaft und Rechte bei jedem Wechsel des Unternehmens erneut.`,
         boundaryLabel: 'Entwicklungsstand und Abgrenzung',
-        boundary: `${site.idpass.name} wird derzeit entwickelt und ist noch nicht produktiv nutzbar. Sicherheitshinweise nimmt der vertrauliche Meldeweg entgegen.`,
+        boundary: `${site.idpass.name} ist quelloffen. Einen Live-Anmeldedienst gibt es heute nicht. Sicherheitshinweise nimmt der vertrauliche Meldeweg entgegen.`,
         links: [
           { label: `Profil von ${site.idpass.name}`, href: ctx.record('portfolio', 'idp-pass') },
           { label: 'Vertrauenszentrum öffnen', href: ctx.page('trust') },

@@ -120,14 +120,14 @@ const TEXTS = {
     ['AtonotA sucht Firmen in 15 Feldern.', 'Chips, Strom und Software sind drei davon.', 'Wählen Sie ein Feld, dann sehen Sie unsere Fragen.', 'Die Seite hat eine Karte und eine Liste.'],
   ],
   portfolio: [
-    ['Bu sayfa ortak olduğumuz şirketleri ve ürünleri anlatır.', 'Bir adı ancak izin alınca yazarız.', 'corecore ve idpass iki yatırımımızdır.', 'İkisi de hâlâ geliştiriliyor.'],
-    ['This page shows the firms and products we put money into.', 'We only name a firm when it has said yes.', 'corecore and idpass are two of them.', 'Both are still being built.'],
-    ['Die Seite zeigt, wo wir Geld anlegen.', 'Wir nennen eine Firma nur, wenn sie Ja sagt.', 'corecore und idpass sind zwei davon.', 'Beide werden noch gebaut.'],
+    ['Bu sayfa ortak olduğumuz şirketleri ve ürünleri anlatır.', 'Bir adı ancak izin alınca yazarız.', 'corecore ve idpass iki yatırımımızdır.', 'İkisinin de kodunu herkes okuyabilir.'],
+    ['This page shows the firms and products we put money into.', 'We only name a firm when it has said yes.', 'corecore and idpass are two of them.', 'Anyone can read the code of both.'],
+    ['Die Seite zeigt, wo wir Geld anlegen.', 'Wir nennen eine Firma nur, wenn sie Ja sagt.', 'corecore und idpass sind zwei davon.', 'Den Code von beiden kann jeder lesen.'],
   ],
   product_status: [
-    ['Bu sayfa hangi ürünün ne durumda olduğunu gösterir.', 'corecore ve idpass şu anda geliştiriliyor.', 'Öteki ürünler henüz yalnızca plandır.', 'İki ürünü seçip karşılaştırabilirsiniz.'],
-    ['This page shows how far each product is.', 'corecore and idpass are being built now.', 'The others are only plans so far.', 'You can choose products and compare them.'],
-    ['Die Seite zeigt, wie weit jedes Produkt ist.', 'corecore und idpass werden gerade gebaut.', 'Die anderen sind bisher nur Pläne.', 'Sie können Produkte wählen und vergleichen.'],
+    ['Bu sayfa hangi ürünün ne durumda olduğunu gösterir.', 'corecore ve idpass kodunu herkes okuyabilir.', 'Öteki ürünler henüz yalnızca plandır.', 'İki ürünü seçip karşılaştırabilirsiniz.'],
+    ['This page shows how far each product is.', 'Anyone can read the code of corecore and idpass.', 'The others are only plans so far.', 'You can choose products and compare them.'],
+    ['Die Seite zeigt, wie weit jedes Produkt ist.', 'Den Code von corecore und idpass kann jeder lesen.', 'Die anderen sind bisher nur Pläne.', 'Sie können Produkte wählen und vergleichen.'],
   ],
   product_vision: [
     ['Burada 73 ürün planı var.', 'Bu ürünler henüz hazır değil.', 'Her plan, ürünün hangi işi yapacağını gösterir.', 'Bir grup seçip planları açabilirsiniz.'],
@@ -239,9 +239,9 @@ const RECORDS = {
     ['Hier geht es um die Idee für ein Produkt.', 'Es soll alle Ihre Posts in einem Kalender zeigen.', 'Es zeigt auch, was viele Leute fragen.', 'Man kann es noch nicht nutzen.'],
   ],
   'portfolio/corecore': [
-    ['corecore birçok şirketin birlikte kullanacağı bir yazılımdır.', 'Her şirket kendi verisini ayrı tutacak.', 'Her şirket kimin girebileceğini kendisi seçecek.', 'Yazılım hâlâ geliştiriliyor.'],
-    ['corecore is a program that many firms will share.', 'Each firm will keep its own data apart.', 'Each firm will choose who may come in.', 'We cannot offer it yet, as the work still goes on.'],
-    ['corecore ist ein Programm für viele Firmen.', 'Jede Firma soll ihre Daten für sich haben.', 'Jede Firma wählt selbst, wer hinein darf.', 'Daran wird noch gebaut.'],
+    ['corecore birçok şirketin birlikte kullanacağı bir yazılımdır.', 'Her şirket kendi verisini ayrı tutacak.', 'Her şirket kimin girebileceğini kendisi seçecek.', 'Yazılımın kodunu herkes okuyabilir.'],
+    ['corecore is a program that many firms will share.', 'Each firm will keep its own data apart.', 'Each firm will choose who may come in.', 'Anyone can read its code.'],
+    ['corecore ist ein Programm für viele Firmen.', 'Jede Firma soll ihre Daten für sich haben.', 'Jede Firma wählt selbst, wer hinein darf.', 'Den Code kann jeder lesen.'],
   ],
   'portfolio/idp-pass': [
     ['idpass giriş yapmak içindir.', 'Tek hesapla birçok programa girebileceksiniz.', 'Her program neye izin vereceğini kendisi seçer.', 'idpass henüz kullanıma açık değil.'],

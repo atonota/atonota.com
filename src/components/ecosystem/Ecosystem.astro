@@ -107,7 +107,6 @@ const checked = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'full', timeZon
         <h3><Icon name="code" /><span>{L(eco.stages[1])}</span></h3>
         <ul role="list">
           {ventures.map((v: any) => <li><strong translate="no">{ctx.tr(v).title}</strong><br />{ctx.tr(v).stage_label}</li>)}
-          {eco.building.map((text: any) => <li>{L(text)}</li>)}
         </ul>
       </div>
       <div>

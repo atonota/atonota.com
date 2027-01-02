@@ -3,16 +3,16 @@
   "products": {
     "corecore": {
       "labels": {
-        "tr-TR": "Geliştiriliyor. Kayıt ve ödeme henüz açık değil.",
-        "de-DE": "In Entwicklung. Registrierung und Zahlung sind noch nicht möglich.",
-        "en-GB": "In development. Registration and payments are not yet available."
+        "tr-TR": "Kaynak kodu herkese açık. Kayıt ve ödeme bugün kapalı.",
+        "de-DE": "Der Quellcode ist öffentlich. Registrierung und Zahlung sind heute geschlossen.",
+        "en-GB": "The source code is public. Registration and payments are closed today."
       }
     },
     "idp-pass": {
       "labels": {
-        "tr-TR": "Geliştiriliyor. Canlı kullanıma henüz açılmadı.",
-        "de-DE": "In Entwicklung. Noch nicht für den produktiven Einsatz verfügbar.",
-        "en-GB": "In development. Not yet available for production use."
+        "tr-TR": "Kaynak kodu herkese açık. Canlı giriş hizmeti bugün kapalı.",
+        "de-DE": "Der Quellcode ist öffentlich. Einen Live-Anmeldedienst gibt es heute nicht.",
+        "en-GB": "The source code is public. There is no live sign-in service today."
       }
     }
   }

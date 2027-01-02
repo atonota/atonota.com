@@ -28,10 +28,10 @@ translations:
         text: "{{holding}} teknoloji girişimlerine yatırım yapar. Sermaye sağlar ve karşılığında girişimde pay sahibi olur. Ürün, ekip ve müşteri kararlarını girişimin kurucuları verir."
       q_link:
         title: "{{holding}} ile {{corecore}} ve {{idpass}} arasındaki ilişki nedir?"
-        text: "{{holding}}, Aralık 2025’ten beri {{corecore}} ve {{idpass}} yatırımcısıdır. İki ürün de geliştirme aşamasındadır. Ürünler henüz kullanıma açık değildir."
+        text: "{{holding}}, Aralık 2025’ten beri {{corecore}} ve {{idpass}} yatırımcısıdır. İki ürünün de kaynak kodu herkese açıktır. Ürünler bugün satışta değildir."
       q_use:
         title: Ürünler bugün kullanılabiliyor mu?
-        text: Hayır. {{corecore}} ve {{idpass}} geliştiriliyor. Ürün planları da kullanıma açık değil.
+        text: Hayır. {{corecore}} ve {{idpass}} için yalnızca kaynak kodu açıktır. Ürün planları da kullanıma açık değil.
       q_plans:
         title: 73 ürün planı ne demek?
         text: Plan, bir iş yazılımı için ürün fikridir. 73 plan sekiz grupta toplanır. Bu planlar satışta olan ürünler değildir.
@@ -56,10 +56,10 @@ translations:
         text: "{{holding}} invests in technology ventures. It provides capital and receives a stake in the venture in return. The founders decide on product, team and customers."
       q_link:
         title: How is {{holding}} connected with {{corecore}} and {{idpass}}?
-        text: "{{holding}} has been an investor in {{corecore}} and {{idpass}} since December 2025. Both products are in development. They are not yet available."
+        text: "{{holding}} has been an investor in {{corecore}} and {{idpass}} since December 2025. The source code of both products is public. They are not on sale today."
       q_use:
         title: Can people use the products today?
-        text: No. {{corecore}} and {{idpass}} are in development. The product plans are not available either.
+        text: No. For {{corecore}} and {{idpass}}, only the source code is public. The product plans are not available either.
       q_plans:
         title: What are the 73 product plans?
         text: A plan is an idea for business software. The 73 plans stand in eight groups. They are not products on sale.
@@ -84,10 +84,10 @@ translations:
         text: "{{holding}} investiert in Technologieunternehmen. Es stellt Kapital bereit und erhält dafür Anteile am Unternehmen. Über Produkt, Team und Kundschaft entscheiden die Gründungsteams."
       q_link:
         title: Wie ist {{holding}} mit {{corecore}} und {{idpass}} verbunden?
-        text: "{{holding}} investiert seit Dezember 2025 in {{corecore}} und {{idpass}}. Beide Produkte sind in Entwicklung. Sie sind noch nicht verfügbar."
+        text: "{{holding}} investiert seit Dezember 2025 in {{corecore}} und {{idpass}}. Der Quellcode beider Produkte ist öffentlich. Sie sind heute nicht im Verkauf."
       q_use:
         title: Lassen sich die Produkte heute nutzen?
-        text: Nein. {{corecore}} und {{idpass}} sind in Entwicklung. Auch die Produktpläne sind nicht nutzbar.
+        text: Nein. Bei {{corecore}} und {{idpass}} ist nur der Quellcode öffentlich. Auch die Produktpläne sind nicht nutzbar.
       q_plans:
         title: Was bedeuten die 73 Produktpläne?
         text: Ein Plan ist eine Idee für Unternehmenssoftware. Die 73 Pläne sind in acht Gruppen geordnet. Sie sind keine Produkte im Verkauf.

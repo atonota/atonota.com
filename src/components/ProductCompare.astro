@@ -64,7 +64,7 @@ const copy={
   copied:t('Bağlantı kopyalandı.','The link is copied.','Der Link ist kopiert.'),
   failed:t('Bağlantı kopyalanamadı. Tarayıcınızın adres satırındaki adresi kopyalayın.','The link could not be copied. Copy the address from your browser’s address bar.','Der Link konnte nicht kopiert werden. Kopieren Sie die Adresse aus der Adresszeile Ihres Browsers.'),
 };
-const json=JSON.stringify({products:data,copy}).replaceAll('<','\\u003c');
+const json=JSON.stringify({copy}).replaceAll('<','\\u003c');
 const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
 ---
 <div class="compare" data-compare>
@@ -114,6 +114,19 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
       </li>)}
     </ul>
   </section>
+  <section aria-labelledby="all-facts">
+    <h2 id="all-facts">{t('Bütün ürünlerin bilgileri','Facts about every product','Angaben zu allen Produkten')}</h2>
+    <p>{t('Bir ürüne basın. Bilgileri altında açılır.','Press a product. Its facts open below it.','Wählen Sie ein Produkt. Die Angaben öffnen sich darunter.')}</p>
+    {products.map(({id,title,href})=>
+      <details class="facts-of" data-facts={id} data-title={title} data-href={href}>
+        <summary>{title}<Icon name="chevron" class="chevron" /></summary>
+        <dl>{ROWS.filter(key=>(data[id].rows as any)[key]?.length).map(key=><div data-fact={key}>
+          <dt>{labels[key]}</dt>
+          {(data[id].rows as any)[key].map(([name,text]:[string,string])=><dd>{name && <strong>{name}:</strong>} <span>{text}</span></dd>)}
+        </div>)}</dl>
+        <p><a class="more" href={href}>{copy.open.replace('{a}',title)}<Icon name="arrow" /></a></p>
+      </details>)}
+  </section>
   <script type="application/json" data-compare-data is:inline set:html={json}></script>
 </div>
 <script>
@@ -121,7 +134,12 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
   type Product={title:string,href:string,rows:Record<string,Value>};
   document.querySelectorAll<HTMLElement>('[data-compare]').forEach(root=>{
     const find=<T extends HTMLElement>(q:string)=>root.querySelector<T>(q)!;
-    const {products,copy}:{products:Record<string,Product>,copy:any}=JSON.parse(find('[data-compare-data]').textContent!);
+    const {copy}:{copy:any}=JSON.parse(find('[data-compare-data]').textContent!);
+    const products:Record<string,Product>=Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-facts]')].map(box=>[box.dataset.facts!,{
+      title:box.dataset.title!,href:box.dataset.href!,
+      rows:Object.fromEntries([...box.querySelectorAll<HTMLElement>('[data-fact]')].map(row=>[row.dataset.fact!,
+        [...row.querySelectorAll('dd')].map(dd=>[dd.querySelector('strong')?.textContent!.slice(0,-1)??'',dd.querySelector('span')!.textContent!] as [string,string])])),
+    }]));
     const fill=(text:string,values:Record<string,string>)=>text.replace(/\{(\w)\}/g,(_,key)=>values[key]);
     const first=(text:string)=>text.match(/^.+?\.(?=\s|$)/)?.[0]??text;
     const list=new Intl.ListFormat(document.documentElement.lang,{type:'conjunction'});
@@ -323,6 +341,12 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
   h3 {font-size:var(--fs-h3);margin-block:var(--sp-6) var(--sp-3);}
   h4 {font-size:var(--fs-text);margin-block-end:var(--sp-2);}
   section > p {color:var(--c-ink-2);}
+  .facts-of {border-block-end:var(--line-w) solid var(--c-line);}
+  .facts-of summary {display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);min-block-size:var(--hit);padding-block:var(--sp-2);font-weight:var(--fw-medium);cursor:pointer;list-style:none;}
+  .facts-of summary::-webkit-details-marker {display:none;}
+  .facts-of dl {display:grid;gap:var(--sp-4);margin-block:var(--sp-2) var(--sp-4);max-inline-size:var(--text-max);}
+  .facts-of dt {font-weight:var(--fw-medium);}
+  .facts-of dd {margin-inline-start:0;margin-block-start:var(--sp-1);color:var(--c-ink-2);}
   .pairs {
     margin-block-start:var(--sp-4);
     display:grid;

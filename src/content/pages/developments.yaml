@@ -19,8 +19,8 @@ translations:
         lead: Örnekler, bir çalışanın hangi kararı vereceğini ve sonucunu gösteriyor. Her plandan ilgili ürün fikirlerine geçebilirsiniz. Örneğin siparişin satıştan depoya nasıl aktarıldığını inceleyin. Ardından iki ekibin aynı sipariş için hangi bilgilere ihtiyaç duyduğunu karşılaştırın.
         md: "[Perakendede mağazadan teslim örneğini okuyun](/~page/industry_retail)."
       vision:
-        title: Planlar ve geliştirme aşamasındaki ürünler
-        md: "[Ürün planlarını inceleyin](/~page/product_vision). [Ürün durumunda](/~page/product_status) geliştirme aşamasındaki çalışmaları görebilirsiniz."
+        title: Ürün planları ve açık kaynak ürünler
+        md: "[Ürün planlarını inceleyin](/~page/product_vision). [Ürün durumunda](/~page/product_status) her ürünün bugünkü durumunu görebilirsiniz."
   en-GB:
     status: published
     title: Company updates
@@ -31,8 +31,8 @@ translations:
         lead: Examples show the decision a person needs to make and its outcome. Each plan links to related product ideas. For example, follow an order from sales to the warehouse. Compare the information each team needs for the same order.
         md: "[Read the retail collection example](/~page/industry_retail)."
       vision:
-        title: Plans and products in development
-        md: "[Browse product plans](/~page/product_vision). [Product status](/~page/product_status) lists projects in development."
+        title: Product plans and open-source products
+        md: "[Browse product plans](/~page/product_vision). [Product status](/~page/product_status) shows where each product stands today."
   de-DE:
     status: published
     title: Aktuelles
@@ -43,5 +43,5 @@ translations:
         lead: Die Beispiele zeigen, welche Entscheidung ansteht und welches Ergebnis sie hat. Jeder Plan führt zu verwandten Produktideen. Verfolgen Sie etwa eine Bestellung vom Vertrieb bis zum Lager. Vergleichen Sie, welche Informationen beide Teams für dieselbe Bestellung benötigen.
         md: "[Beispiel zur Abholung im Einzelhandel lesen](/~page/industry_retail)."
       vision:
-        title: Pläne und Produkte in Entwicklung
-        md: "[Produktpläne ansehen](/~page/product_vision). Der [Produktstatus](/~page/product_status) zeigt die Projekte in Entwicklung."
+        title: Produktpläne und Open-Source-Produkte
+        md: "[Produktpläne ansehen](/~page/product_vision). Der [Produktstatus](/~page/product_status) zeigt den heutigen Stand jedes Produkts."

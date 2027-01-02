@@ -59,7 +59,7 @@ test('the visitor follows the journey step by step and changes between site and 
   await expect(page.locator('[data-journey-note]')).toContainText('2');
   await pickOption(page, 'scope', 'products');
   await shows('products', JOURNEYS[1].steps[0].id);
-  await expect(visible.locator('[data-status]')).toHaveText('Geliştiriliyor');
+  await expect(visible.locator('[data-status]')).toHaveText('Kodu açık');
   // The last step has no next one; the button stays in the Tab order and says so.
   for (let i = 1; i < JOURNEYS[1].steps.length; i += 1) await next.click();
   await expect(next).toHaveAttribute('aria-disabled', 'true');

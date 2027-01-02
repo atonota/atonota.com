@@ -12,7 +12,7 @@ translations:
         text: Unternehmensprofil, Gruppenstruktur, Unternehmensführung und Karriere.
       group-products:
         title: Produkte
-        text: Produkte in Entwicklung und geplante Produkte, nach Arbeitsbereichen geordnet.
+        text: Open-Source-Produkte und geplante Produkte, nach Arbeitsbereichen geordnet.
       group-technology:
         title: Technologie und Branchen
         text: Branchenbeispiele, Forschung, Quellcode und Sicherheit.
@@ -38,7 +38,7 @@ translations:
         text: Company profile, group structure, governance and careers.
       group-products:
         title: Products
-        text: Products in development and planned products, arranged by area of work.
+        text: Open-source products and planned products, arranged by area of work.
       group-technology:
         title: Technology and industries
         text: Industry examples, research, source code and security.
@@ -64,7 +64,7 @@ translations:
         text: Şirket, grup yapısı, yönetim ve kariyer.
       group-products:
         title: Ürünler
-        text: Geliştirilen ürünler ve iş alanlarına göre ayrılmış ürün planları.
+        text: Açık kaynak ürünler ve iş alanlarına göre ayrılmış ürün planları.
       group-technology:
         title: Teknoloji ve sektörler
         text: Sektör örnekleri, araştırma, kaynak kod ve güvenlik.

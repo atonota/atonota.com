@@ -93,7 +93,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
     {record.id === 'work' && (
       <dl class="facts">
         {[
-          [t('Ekip yapısı', 'Team composition', 'Teamgröße'), t(`İstanbul merkezli ${ctx.number(9)} kişilik disiplinler arası ekip`, `${ctx.number(9)} specialists based in Istanbul`, `${ctx.number(9)} Fachkräfte in Istanbul`)],
+          [t('Ekip yapısı', 'Team composition', 'Teamgröße'), t(`İstanbul merkezli ${ctx.number(10)} kişilik disiplinler arası ekip`, `${ctx.number(10)} specialists based in Istanbul`, `${ctx.number(10)} Fachkräfte in Istanbul`)],
           [t('Uzmanlık alanları', 'Disciplines', 'Disziplinen'), t('Yazılım, DevOps, araştırma, kullanıcı deneyimi, çevik koçluk ve görsel üretim', 'Software, infrastructure, research, UX, agile coaching and cinematography', 'Software, Infrastruktur, Forschung, UX, Agile Begleitung und Bildgestaltung')],
           [t('Açık pozisyon durumu', 'Open vacancies', 'Stellenangebote'), t('Şu anda ilan bulunmuyor, çalışma örneğiyle tanışma başvurusu açık', 'No advertised roles at present, speculative introductions welcome', 'Derzeit keine offenen Ausschreibungen, Initiativvorstellung möglich')],
         ].map(([term, desc]) => (
@@ -109,7 +109,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
         <dl class="facts">
           {[
             [t('Ar-Ge tüzel kişiliği', 'Research entity', 'Trägergesellschaft'), company.legal_company_name],
-            [t('İncelenen yatırımlar', 'Investments studied', 'Untersuchte Beteiligungen'), t('corecore ve idpass (geliştiriliyor)', 'corecore and idpass (in development)', 'corecore und idpass (in Entwicklung)')],
+            [t('İncelenen yatırımlar', 'Investments studied', 'Untersuchte Beteiligungen'), t('corecore ve idpass (açık kaynak)', 'corecore and idpass (open source)', 'corecore und idpass (Open Source)')],
             [t('Araştırma kapsamı', 'Analytical breadth', 'Analysebreite'), t(`${ctx.number(5)} eksende ${ctx.number(15)} teknoloji alanı`, `${ctx.number(15)} technology fields across ${ctx.number(5)} axes`, `${ctx.number(15)} Technologiefelder auf ${ctx.number(5)} Achsen`)],
           ].map(([term, desc]) => (
             <div>

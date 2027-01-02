@@ -18,9 +18,9 @@ export const VIEW = {
     '{{corecore}} und {{idpass}} sind Beteiligungen von {{holding}}. Der Code beider Produkte ist für alle offen.',
   ],
   status: [
-    'İki ürün de geliştiriliyor. Ürünler henüz kullanıma hazır değil.',
-    'Both products are in development. They are not yet available.',
-    'Beide Produkte sind in Entwicklung. Sie sind noch nicht verfügbar.',
+    'İki ürünün de kodu herkese açık. Ürünler bugün satışta değil.',
+    'The code of both products is public. They are not on sale today.',
+    'Der Code beider Produkte ist öffentlich. Sie sind heute nicht im Verkauf.',
   ],
   places: [
     'Bize göre değer artık şu dört yerde birikiyor.',

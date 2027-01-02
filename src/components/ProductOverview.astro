@@ -50,6 +50,7 @@ const withProduct = t('Bu ürünle', 'With this product', 'Mit diesem Produkt');
 <section class="section band" aria-labelledby="flow-features">
   <div class="wrap">
     <h2 id="flow-features">{t('Ürünün yapacakları', 'What the product will do', 'Was das Produkt können soll')}</h2>
+    <p class="section-lead">{t('Bu liste ürün planımızdır. Ürün bugün satışta değil.', 'This list is our product plan. The product is not on sale today.', 'Diese Liste ist unser Produktplan. Das Produkt ist heute nicht im Verkauf.')}</p>
     <ul class="icon-list features" role="list">
       {copy.features.map(({ title, text }) => (
         <li><Icon name="check" /><div><h3>{title}</h3><p>{text}</p></div></li>

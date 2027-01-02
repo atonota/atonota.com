@@ -30,7 +30,7 @@ test('each product stands on the page once', async ({ page }) => {
   const ids = await page.locator('[data-pick]').evaluateAll((list) => list.map((b) => (b as HTMLElement).dataset.pick));
   expect(ids).toHaveLength(75);
   expect(new Set(ids).size).toBe(75);
-  for (const id of ['corecore', 'idpass']) await expect(page.locator(`main a[href$="/${id}"]`), id).toHaveCount(1);
+  for (const id of ['corecore', 'idpass']) await expect(page.locator(`main a[href$="/${id}"]:not([data-facts] a)`), id).toHaveCount(1);
 });
 
 test('search, area filter, count and the empty result', async ({ page }) => {

@@ -49,7 +49,7 @@ const QUESTIONS = [
       { value: 'sales', label: ['Ödeme yapan müşterim var', 'I have paying customers', 'Ich habe zahlende Kunden'] },
     ] },
   { id: 'product', step: 'stage', when: [{ area: MAKERS, stage: TRIED }, { sector: [OTHER], stage: TRIED }],
-    label: ['Ne geliştiriyorsunuz?', 'What are you developing?', 'Was entwickeln Sie?'],
+    label: ['Ne yapıyorsunuz?', 'What are you building?', 'Was entwickeln Sie?'],
     hint: ['Cihaz yapanlara üretimi de sorarız.', 'If you make a device, we also ask about production.', 'Bei Geräten fragen wir auch nach der Fertigung.'],
     options: [
       { value: 'software', label: ['Yazılım', 'Software', 'Software'] },

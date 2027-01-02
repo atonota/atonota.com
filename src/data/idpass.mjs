@@ -133,9 +133,9 @@ export function idpassPage(t) {
         id: 'people',
         title: t('Kullanacak kişiler', 'Who it is for', 'Für wen es gedacht ist'),
         lead: t(
-          'Bir kurumda çalışanlar her gün birkaç uygulama açar. idpass bu uygulamalara tek hesapla girilmesi için geliştiriliyor.',
-          'People in an organisation open several applications every day. idpass is being built so that one account opens them all.',
-          'In einer Organisation öffnen Menschen täglich mehrere Anwendungen. idpass wird entwickelt, damit dafür ein Konto genügt.',
+          'Bir kurumda çalışanlar her gün birkaç uygulama açar. idpass bu uygulamalara tek hesapla girilmesi için yazıldı.',
+          'People in an organisation open several applications every day. idpass lets one account open them all.',
+          'In einer Organisation öffnen Menschen täglich mehrere Anwendungen. Mit idpass genügt dafür ein Konto.',
         ),
         items: [
           item(null, t('Çalışan', 'Employee', 'Beschäftigte'), t('Tek hesapla birkaç uygulamaya girer. Her uygulama için ayrı parola tutmaz.', 'Signs in to several applications with one account. There is no separate password for each one.', 'Beschäftigte melden sich mit einem Konto bei mehreren Anwendungen an. Ein eigenes Passwort je Anwendung entfällt.')),
@@ -207,7 +207,7 @@ export function idpassPage(t) {
         id: 'organisation',
         title: t('Kurum girişi ve alan adı', 'Company sign-in and domain', 'Firmenanmeldung und Domain'),
         lead: t(
-          'Birçok kurum çalışan hesaplarını kendi sisteminde tutar. idpass bu sistemle konuşacak biçimde hazırlanıyor.',
+          'Birçok kurum çalışan hesaplarını kendi sisteminde tutar. idpass bu sistemle konuşacak biçimde tasarlandı.',
           'Many organisations keep staff accounts in a system of their own. idpass is being prepared to work with it.',
           'Viele Organisationen führen Konten ihrer Beschäftigten im eigenen System. idpass wird auf die Zusammenarbeit damit vorbereitet.',
         ),
@@ -337,7 +337,7 @@ export function idpassPage(t) {
           item(null, t('Uygulama içindeki yetki', 'Permissions inside an application', 'Rechte innerhalb einer Anwendung'), t('Kişinin hangi kaydı görebileceğine uygulama karar verir.', 'The application decides which records a person may see.', 'Die Anwendung entscheidet, welche Daten eine Person sehen darf.')),
           item(null, t('Mesaj gönderimi', 'Sending messages', 'Versand von Nachrichten'), t('Kurum, e-posta ve kısa mesaj hizmetini kendisi sağlar.', 'The organisation provides its own email and text message services.', 'Die Organisation stellt die Dienste für E-Mail und SMS selbst.')),
           item(null, t('Dış hesapların silinmesi', 'Deleting outside accounts', 'Löschen fremder Konten'), t('idpass hesabı silinince Google ya da Apple hesabı olduğu gibi kalır.', 'Deleting an idpass account leaves a Google or Apple account as it is.', 'Wird ein idpass-Konto gelöscht, bleibt ein Google- oder Apple-Konto bestehen.')),
-          item(null, t('Çocuklara yönelik hizmetler', 'Services for children', 'Angebote für Kinder'), t('idpass kurumlar için geliştiriliyor. Çocuklara yönelik hizmetler için hazırlanmıyor.', 'idpass is being built for organisations. It is not intended for services aimed at children.', 'idpass wird für Organisationen entwickelt. Für Angebote an Kinder ist es nicht gedacht.')),
+          item(null, t('Çocuklara yönelik hizmetler', 'Services for children', 'Angebote für Kinder'), t('idpass kurumlar içindir. Çocuklara yönelik hizmetler için hazırlanmıyor.', 'idpass is for organisations. It is not intended for services aimed at children.', 'idpass ist für Organisationen. Für Angebote an Kinder ist es nicht gedacht.')),
         ],
       },
     ],

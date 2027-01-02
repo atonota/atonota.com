@@ -37,7 +37,7 @@ translations:
       forward-looking:
         title: Zukunftsgerichtete Aussagen
         md: |
-          Diese Website beschreibt Produkte in Entwicklung. Aussagen über ihre künftigen Funktionen beruhen auf unseren heutigen Einschätzungen und Annahmen.
+          Diese Website beschreibt auch Produkte, die heute nicht im Verkauf sind. Aussagen über ihre künftigen Funktionen beruhen auf unseren heutigen Einschätzungen und Annahmen.
 
           Solche Aussagen sind mit Risiken und Unsicherheiten verbunden. Die tatsächliche Entwicklung kann wesentlich davon abweichen, zum Beispiel durch Marktveränderungen, technische Verzögerungen, regulatorische Entscheidungen oder den Wettbewerb. Wir übernehmen keine Pflicht, zukunftsgerichtete Aussagen zu aktualisieren, soweit das Gesetz es nicht verlangt.
       no-advice:
@@ -114,7 +114,7 @@ translations:
       forward-looking:
         title: Forward-looking statements
         md: |
-          This website describes products that are still in development. Statements about their future features are based on our current assessments and assumptions.
+          This website also describes products that are not on sale today. Statements about their future features are based on our current assessments and assumptions.
 
           Such statements involve risks and uncertainties. Actual developments may differ materially, for example because of market changes, technical delays, regulatory decisions or competition. We undertake no obligation to update forward-looking statements unless the law requires it.
       no-advice:
