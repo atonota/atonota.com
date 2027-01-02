@@ -46,7 +46,7 @@ for (const locale of LOCALE_CODES) {
     const old = `${localeInfo(locale).prefix.slice(1)}${OLD_PAGE_PATHS.media[locale]}`;
     const html = await (await request.get(old)).text();
     expect(html).toContain(`content="0; url=/${press(locale)}"`);
-    expect(html).toMatch(/<meta name="robots" content="noindex/);
+    expect(html).not.toMatch(/<meta name="(robots|googlebot)" content="[^"]*noindex/); // noindex would block the old address instead of passing it on
     const body = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     expect(body).toContain(`href="/${press(locale)}"`);
     expect(body).toContain(`href="/${brand(locale)}"`);
