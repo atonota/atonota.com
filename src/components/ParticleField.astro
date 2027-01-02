@@ -7,7 +7,7 @@ interface Props {
 const { locale, scene } = Astro.props;
 const [pause, play] = pick({
   'de-DE': ['Animationen anhalten', 'Animationen starten'],
-  'tr-TR': ['Hareketi durdur', 'Hareketi başlat'],
+  'tr-TR': ['Hareketi durdurun', 'Hareketi başlatın'],
   'en-GB': ['Pause animations', 'Play animations'],
 } as Record<string, string[]>, locale) ?? [];
 // A given page has the same sculpture in each translation.

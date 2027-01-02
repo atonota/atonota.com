@@ -120,7 +120,7 @@ Taslak olarak işaretli maddeler sitede görünmez. Liste bu maddeleri de göste
 - Capital markets day 2026: bölüm `capital-markets-day`. Dosya: `src/content/pages/presentations.yaml`
 - Recordings and legal notices: bölüm `notes`. Dosya: `src/content/pages/presentations.yaml`
 - Join us at the next capital markets day: bölüm `cta`. Dosya: `src/content/pages/presentations.yaml`
-- Applications: bölüm `applications`. Dosya: `src/content/pages/privacy.yaml`
+- Job applications: bölüm `applications`. Dosya: `src/content/pages/privacy.yaml`
 - Reports worth reading to the end: kaydın tamamı. Dosya: `src/content/pages/reports.yaml`
 - How we report: bölüm `principles`. Dosya: `src/content/pages/reports.yaml`
 - Frequently asked questions about our reports: bölüm `questions`. Dosya: `src/content/pages/reports.yaml`

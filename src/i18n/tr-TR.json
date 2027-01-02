@@ -1,6 +1,6 @@
 {
   "meta": {
-    "skip": "İçeriğe geç",
+    "skip": "İçeriğe geçin",
     "homeName": "Ana sayfa",
     "mainNav": "Ana menü",
     "breadcrumb": "Sayfa yolu",
@@ -255,7 +255,7 @@
     }
   },
   "consent": {
-    "skip": "Çerez ayarlarına geç",
+    "skip": "Çerez ayarlarına geçin",
     "title": "Gizliliğiniz, sizin kararınız",
     "text": "Onay verirseniz ziyaretleri Google Analytics, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetler ancak onayınızdan sonra yüklenir. Onayınızı istediğiniz zaman geri alabilirsiniz.",
     "policy": "Çerez politikasını okuyun",
@@ -266,17 +266,17 @@
     "analyticsText": "Google Analytics, Yandex Metrica ve Microsoft Clarity hangi sayfaların okunduğunu gösterir.",
     "marketing": "Pazarlama",
     "marketingText": "Reklamların ölçülmesine izin verir. Bugün hiçbir reklam hizmeti kullanmıyoruz.",
-    "accept": "Tümünü kabul et",
-    "reject": "Tümünü reddet",
+    "accept": "Tümünü kabul edin",
+    "reject": "Tümünü reddedin",
     "settings": "Ayarlar",
-    "save": "Seçimi kaydet"
+    "save": "Seçimi kaydedin"
   },
   "language": {
     "name": "Türkçe",
     "title": "Dil seçin",
     "text": "Bu siteyi hangi dilde okumak istersiniz?",
-    "confirm": "Devam et",
-    "close": "Kapat",
+    "confirm": "Devam edin",
+    "close": "Kapatın",
     "note": "Dili daha sonra menüden değiştirebilirsiniz."
   },
   "access": {

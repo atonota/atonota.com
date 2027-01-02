@@ -110,8 +110,8 @@ translations:
         title: Bir girişimin ticari borç veya sözleşmesinden çatı şirket sorumlu tutulabilir mi?
         text: Her girişim ayrı bir tüzel kişiliktir. Yükümlülükler yalnızca ilgili sözleşmede imzacı olarak yer alan şirketi bağlar.
       q_reuse:
-        title: Araştırma yazılarını ve grup şemalarını kaynak göstererek kullanabilir miyiz?
-        text: Araştırma yazılarımızdan kaynak ve tarih yazarak kısa alıntı yapabilirsiniz. Daha uzun kullanımın kuralları kullanım koşullarındadır. Basın metinlerinin tamamını basın odasından kullanabilirsiniz. Logonun kuralları marka sayfasındadır.
+        title: Araştırma yazılarınızdan kaynak göstererek alıntı yapabilir miyiz?
+        text: Araştırma yazılarımızdan kaynak ve tarih yazarak kısa alıntı yapabilirsiniz. Daha uzun kullanımın kuralları kullanım koşullarındadır. Basın odasındaki metinlerin tamamını da kaynak yazarak kullanabilirsiniz. Logonun kuralları marka sayfasındadır.
   en-GB:
     status: published
     title: For investors
@@ -191,7 +191,7 @@ translations:
         text: Each venture is a distinct incorporated company. Contractual and commercial obligations bind only the signatory legal entity.
       q_reuse:
         title: May researchers or journalists cite your technology analyses?
-        text: You may quote short parts of our analyses if you name the source and the date. The rules for longer use are in our terms of use. You may use the press texts from the press room in full. The logo rules are on the brand page.
+        text: You may quote short parts of our analyses if you name the source and the date. The rules for longer use are in our terms of use. You may use the press texts from the press room in full if you name the source. The logo rules are on the brand page.
   de-DE:
     status: published
     title: Für Investoren
@@ -271,4 +271,4 @@ translations:
         text: Jedes Unternehmen ist ein eigener Rechtsträger. Vertragliche Pflichten binden ausschließlich die unterzeichnende Gesellschaft.
       q_reuse:
         title: Dürfen Technologieanalysen mit Quellenangabe zitiert werden?
-        text: Kurze Auszüge aus unseren Analysen dürfen Sie mit Quelle und Datum zitieren. Regeln für längere Auszüge stehen in den Nutzungsbedingungen. Pressetexte aus dem Presseraum dürfen Sie vollständig verwenden. Die Regeln für das Logo stehen auf der Seite Marke.
+        text: Kurze Auszüge aus unseren Analysen dürfen Sie mit Quelle und Datum zitieren. Regeln für längere Auszüge stehen in den Nutzungsbedingungen. Pressetexte aus dem Presseraum dürfen Sie mit Quellenangabe vollständig verwenden. Die Regeln für das Logo stehen auf der Seite Marke.

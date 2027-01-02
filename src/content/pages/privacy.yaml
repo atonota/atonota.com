@@ -103,7 +103,7 @@ translations:
           - ["Sprachwahl", "merkt sich, welche Sprache Sie gewählt haben oder dass Sie das Sprachfenster geschlossen haben", "bis Sie den Eintrag löschen", "lokaler Speicher, unbedingt erforderlich"]
           - ["Einstellungen zur Barrierefreiheit", "merkt sich die gewählte Stufe und Ihre eigenen Einstellungen, zum Beispiel Schriftgröße und Kontrast (Eintrag „atonota-access“)", "bis Sie die Einstellungen zurücksetzen oder den Browserspeicher leeren. Erlaubt Ihr Browser keine Speicherung, steht die Wahl nur in der geöffneten Seite und geht bei einem Link innerhalb der Website an die nächste Seite über", "lokaler Speicher, unbedingt erforderlich"]
           - ["Angehaltene Bewegung", "merkt sich, ob Sie die bewegten Grafiken angehalten haben (Eintrag „atonota-still“)", "bis Sie die Einstellungen zur Barrierefreiheit ändern oder den Browserspeicher leeren", "lokaler Speicher, unbedingt erforderlich"]
-        note: Alle Einträge bleiben auf Ihrem Gerät und werden an keinen Server übertragen. Die Wünsche Ihres Geräts, zum Beispiel weniger Bewegung, wertet nur Ihr Browser aus. Wir speichern sie nicht.
+        note: Alle Einträge bleiben auf Ihrem Gerät. Stimmen Sie der Analyse oder dem Marketing zu, teilt die Website Ihre Entscheidung dem Google Tag Manager mit. Die übrigen Einträge überträgt sie nicht. Die Wünsche Ihres Geräts, zum Beispiel weniger Bewegung, wertet nur Ihr Browser aus. Wir speichern sie nicht.
       tracking:
         title: Reichweitenmessung nur mit Einwilligung
         md: |
@@ -121,7 +121,7 @@ translations:
       forms:
         title: E-Mail-Entwürfe und Anfragen
         md: |
-          Für eine [Gründungsanfrage](/~page/founders) erstellt Ihr Browser einen E-Mail-Entwurf. Prüfen Sie ihn, bevor Sie ihn über Ihr E-Mail-Programm senden. Das Erstellen oder Öffnen des Entwurfs verschickt keine Nachricht. Geben Sie keine vertraulichen Daten ein.
+          Für eine [Anfrage für Start-ups](/~page/founders) erstellt Ihr Browser einen E-Mail-Entwurf. Prüfen Sie ihn, bevor Sie ihn über Ihr E-Mail-Programm senden. Das Erstellen oder Öffnen des Entwurfs verschickt keine Nachricht. Geben Sie keine vertraulichen Daten ein.
 
           Wir verwenden Ihre Kontaktdaten und Ihre Nachricht, um Ihre Anfrage zu beantworten.
 
@@ -289,7 +289,7 @@ translations:
           - ["Language choice", "remembers which language you chose, or that you closed the language window", "until you delete the entry", "local storage, strictly necessary"]
           - ["Accessibility settings", "remembers the level you chose and your own settings, for example text size and contrast (entry “atonota-access”)", "until you reset the settings or clear your browser storage. If your browser does not allow storage, only the open page holds the choice, and a link inside the website passes it to the next page", "local storage, strictly necessary"]
           - ["Paused motion", "remembers whether you paused the moving graphics (entry “atonota-still”)", "until you change the accessibility settings or clear your browser storage", "local storage, strictly necessary"]
-        note: All entries stay on your device and are never sent to a server. Only your browser reads your device's wishes, for example less motion. We do not store them.
+        note: All entries stay on your device. If you agree to analytics or marketing, the website tells Google Tag Manager your decision. It does not send the other entries. Only your browser reads your device's wishes, for example less motion. We do not store them.
       tracking:
         title: Audience measurement only with consent
         md: |
@@ -307,7 +307,7 @@ translations:
       forms:
         title: Email drafts and enquiries
         md: |
-          For a [startup application](/~page/founders), your browser prepares an email draft. Review it before sending it from your email app. Creating or opening the draft does not send us a message. Leave out confidential information.
+          For a [founder application](/~page/founders), your browser prepares an email draft. Review it before sending it from your email app. Creating or opening the draft does not send us a message. Leave out confidential information.
 
           We use your contact details and message to answer your enquiry.
 
@@ -323,7 +323,7 @@ translations:
 
           We keep business correspondence for as long as commercial and tax law require. Under Art. 82 of the Turkish Commercial Code (Türk Ticaret Kanunu) this is up to ten years.
       applications:
-        title: Applications
+        title: Job applications
         md: |
           We use applications sent by email only for the selection process. The legal basis is Art. 6(1)⁠(b) GDPR, because the processing serves steps prior to an employment relationship. The same provisions of the UK GDPR apply. Under the KVKK we rely on Art. 5(2)⁠(c).
 
@@ -412,7 +412,7 @@ translations:
         md: |
           Bu site statik bir sitedir. Siteyi Almanya'daki bir veri merkezinde bulunan sunucumuza taşıyoruz. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
-          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde en çok beş ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Üçüncüsü erişilebilirlik ayarlarınızdır. Dördüncüsü hareketi durdurma seçiminizdir. Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır.
+          Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde en çok beş ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Üçüncüsü erişilebilirlik ayarlarınızdır. Dördüncüsü hareketi durdurma seçiminizdir. Tarayıcınız dil seçiminizi de saklar. Dil penceresini kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır.
 
           Onay verirseniz ziyaretleri Google Analytics 4, Yandex Metrica ve Microsoft Clarity ile ölçeriz. Bu hizmetleri Google Tag Manager ile yükleriz. Ayrıntılar ziyaret ölçümü bölümünde ve [çerez politikamızda](/~page/cookies) yer alır.
 
@@ -475,7 +475,7 @@ translations:
           - ["Dil seçimi", "seçtiğiniz dili ya da dil penceresini kapattığınızı hatırlar", "siz kaydı silene kadar", "yerel bellek, zorunlu"]
           - ["Erişilebilirlik ayarları", "seçtiğiniz düzeyi ve kendi ayarlarınızı hatırlar, örneğin yazı boyutu ve kontrast (kaydın adı “atonota-access”)", "ayarları sıfırlayana ya da tarayıcı belleğini temizleyene kadar. Tarayıcınız kayda izin vermezse seçim yalnızca açık sayfada durur. Site içindeki bir bağlantı seçimi sonraki sayfaya taşır", "yerel bellek, zorunlu"]
           - ["Durdurulan hareket", "hareketli çizimleri durdurup durdurmadığınızı hatırlar (kaydın adı “atonota-still”)", "erişilebilirlik ayarlarını değiştirene ya da tarayıcı belleğini temizleyene kadar", "yerel bellek, zorunlu"]
-        note: Bütün kayıtlar cihazınızda kalır ve hiçbir sunucuya gönderilmez. Cihazınızın isteklerini yalnızca tarayıcınız okur. Az hareket isteği buna örnektir. Biz bu istekleri saklamayız.
+        note: Bütün kayıtlar cihazınızda kalır. Analize ya da pazarlamaya onay verirseniz site bu kararı Google Tag Manager'a bildirir. Öbür kayıtları göndermez. Cihazınızın isteklerini yalnızca tarayıcınız okur. Az hareket isteği buna örnektir. Biz bu istekleri saklamayız.
       tracking:
         title: Ziyaret ölçümü yalnızca onayla
         md: |

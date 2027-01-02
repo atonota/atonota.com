@@ -13,7 +13,7 @@ const TEXT = {
   'de-DE': { title: 'Sprache wählen', confirm: 'Weiter', close: 'Schließen', consent: 'Ihre Privatsphäre, Ihre Entscheidung' },
   'en-GB': { title: 'Choose your language', confirm: 'Continue', close: 'Close', consent: 'Your privacy, your decision' },
   'en-US': { title: 'Choose your language', confirm: 'Continue', close: 'Close', consent: 'Your privacy, your decision' },
-  'tr-TR': { title: 'Dil seçin', confirm: 'Devam et', close: 'Kapat', consent: 'Gizliliğiniz, sizin kararınız' },
+  'tr-TR': { title: 'Dil seçin', confirm: 'Devam edin', close: 'Kapatın', consent: 'Gizliliğiniz, sizin kararınız' },
 } as const;
 type Locale = keyof typeof TEXT;
 const PORTFOLIO = { de: pathOf('pages', 'portfolio', 'de-DE'), en: pathOf('pages', 'portfolio', 'en-GB'), tr: pathOf('pages', 'portfolio', 'tr-TR') };
@@ -154,7 +154,7 @@ test('confirming leads to the same page in the other language; the cookie questi
   const { context, page, requests } = await visit(browser, PORTFOLIO.de);
   await expectWindow(page, 'tr-TR');
   await dialog(page).getByText('English (UK)', { exact: true }).click();
-  await dialog(page).getByRole('button', { name: 'Devam et' }).click();
+  await dialog(page).getByRole('button', { name: 'Devam edin' }).click();
   await page.waitForURL(`**/${PORTFOLIO.en}`);
   await ready(page);
   expect(await choice(page)).toBe('en-GB');
@@ -178,7 +178,7 @@ test('confirming the language of the page stays on the page; the cookie question
   const { context, page } = await visit(browser, '/');
   await expectWindow(page, 'tr-TR');
   await dialog(page).getByText('Deutsch', { exact: true }).click();
-  await dialog(page).getByRole('button', { name: 'Devam et' }).click();
+  await dialog(page).getByRole('button', { name: 'Devam edin' }).click();
   await expect(page.getByRole('region', { name: TEXT['de-DE'].consent })).toBeVisible();
   await expect(dialog(page)).toHaveCount(0);
   expect(pathname(page)).toBe('/de');
@@ -193,7 +193,7 @@ for (const way of ['button', 'Escape'] as const) {
     await expectWindow(page, 'tr-TR');
     // Another radio does not matter: only the confirm button answers.
     await dialog(page).getByText('English (UK)', { exact: true }).click();
-    if (way === 'button') await dialog(page).getByRole('button', { name: 'Kapat' }).click();
+    if (way === 'button') await dialog(page).getByRole('button', { name: 'Kapatın' }).click();
     else await page.keyboard.press('Escape');
     await expect(page.getByRole('region', { name: TEXT['de-DE'].consent })).toBeVisible();
     await expect(dialog(page)).toHaveCount(0);
@@ -219,7 +219,7 @@ test('coming back to the page from the browser memory: no window, no scrim, menu
   await expectWindow(page, 'tr-TR');
   await context.route(`**/${PORTFOLIO.tr}`, (route) => route.fulfill({ status: 204 }));
   const asked = page.waitForRequest(`**/${PORTFOLIO.tr}`);
-  await dialog(page).getByRole('button', { name: 'Devam et' }).click();
+  await dialog(page).getByRole('button', { name: 'Devam edin' }).click();
   await asked;
   expect(pathname(page)).toBe(`/${PORTFOLIO.de}`);
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
@@ -240,7 +240,7 @@ test('the query and the section mark of the address go along to the other langua
   // The browser goes to the section while the page loads; the focus still ends up in the window.
   await page.waitForTimeout(300);
   await expect(dialog(page).locator('input[value="tr-TR"]')).toBeFocused();
-  await dialog(page).getByRole('button', { name: 'Devam et' }).click();
+  await dialog(page).getByRole('button', { name: 'Devam edin' }).click();
   await page.waitForURL(`**/${PORTFOLIO.tr}?utm_source=test&intent=sales#main`);
   await context.close();
 });
@@ -249,7 +249,7 @@ test('a cookie decision made elsewhere while the window is open counts on this p
   const { context, page } = await visit(browser, PORTFOLIO.de);
   await expectWindow(page, 'tr-TR');
   await page.evaluate(([key, value]) => localStorage.setItem(key, value), [CONSENT_KEY, JSON.stringify(CONSENT_PRESET)]);
-  await dialog(page).getByRole('button', { name: 'Kapat' }).click();
+  await dialog(page).getByRole('button', { name: 'Kapatın' }).click();
   await expectNoWindow(page);
   await expect(banner(page)).toBeHidden();
   expect(await page.evaluate(() => (window as any).consent.decided)).toBe(true);
@@ -260,7 +260,7 @@ test('the focus mark on the confirm button has 3:1 contrast in both themes', asy
   for (const colorScheme of ['light', 'dark'] as const) {
     const { context, page } = await visit(browser, PORTFOLIO.de, { colorScheme });
     await expectWindow(page, 'tr-TR');
-    const button = dialog(page).getByRole('button', { name: 'Devam et' });
+    const button = dialog(page).getByRole('button', { name: 'Devam edin' });
     await page.keyboard.press(tabKeys(browserName).next);
     await expect(button).toBeFocused();
     await still(page);
@@ -284,9 +284,9 @@ test('two tabs: closing the window in one keeps the language chosen in the other
   const second = await context.newPage();
   await go(second, PORTFOLIO.de);
   await expectWindow(second, 'tr-TR');
-  await dialog(second).getByRole('button', { name: 'Devam et' }).click();
+  await dialog(second).getByRole('button', { name: 'Devam edin' }).click();
   await second.waitForURL(`**/${PORTFOLIO.tr}`);
-  await dialog(page).getByRole('button', { name: 'Kapat' }).click();
+  await dialog(page).getByRole('button', { name: 'Kapatın' }).click();
   await expect(dialog(page)).toHaveCount(0);
   expect(await choice(page)).toBe('tr-TR');
   await context.close();
@@ -325,7 +325,7 @@ test('a click outside does not close the window', async ({ browser }) => {
 test('an earlier cookie decision still counts: no banner after the window, and the footer button works', async ({ browser }) => {
   const { context, page } = await visit(browser, '/', { consent: true });
   await expectWindow(page, 'tr-TR');
-  await dialog(page).getByRole('button', { name: 'Kapat' }).click();
+  await dialog(page).getByRole('button', { name: 'Kapatın' }).click();
   await expect(dialog(page)).toHaveCount(0);
   await expectNoWindow(page);
   await expect(banner(page)).toBeHidden();
@@ -345,7 +345,7 @@ test('blocked storage: the window works, closes and lets the cookie question thr
   page.on('pageerror', (e) => errors.push(e.message));
   await go(page, '/');
   await expectWindow(page, 'tr-TR');
-  await dialog(page).getByRole('button', { name: 'Kapat' }).click();
+  await dialog(page).getByRole('button', { name: 'Kapatın' }).click();
   await expect(banner(page)).toBeVisible();
   expect(errors).toEqual([]);
   await context.close();
@@ -381,7 +381,7 @@ test('keyboard: focus starts on the selected language, arrows change it, Tab sta
     if (at !== 'window') stops.add(at);
     expect(await focusIndicatorProblem(page), at).toBe('');
   }
-  expect([...stops].sort()).toEqual(['Devam et', 'Kapat', 'language']);
+  expect([...stops].sort()).toEqual(['Devam edin', 'Kapatın', 'language']);
   await dialog(page).locator('input[value="tr-TR"]').focus();
   await page.keyboard.press('ArrowUp');
   await expect(dialog(page).locator('input[value="en-US"]')).toBeChecked();
@@ -419,7 +419,7 @@ test('touch: tap a language and confirm; every target has the full hit size @tou
   }
   await dialog(page).getByText('English (UK)', { exact: true }).tap();
   await expect(dialog(page).locator('input[value="en-GB"]')).toBeChecked();
-  await dialog(page).getByRole('button', { name: 'Devam et' }).tap();
+  await dialog(page).getByRole('button', { name: 'Devam edin' }).tap();
   await page.waitForURL('**/en-gb');
   await expect(page.getByRole('region', { name: TEXT['en-GB'].consent })).toBeVisible();
   await context.close();
@@ -640,7 +640,7 @@ const STORED = {
   'de-DE': 'Ihr Browser speichert außerdem Ihre Sprachwahl oder dass Sie das Sprachfenster geschlossen haben (Eintrag site-language). Dieser Eintrag bleibt auf Ihrem Gerät, bis Sie ihn löschen.',
   'en-GB': 'Your browser also stores your language choice, or that you closed the language window (entry site-language). This entry stays on your device until you delete it.',
   'en-US': 'Your browser also stores your language choice, or that you closed the language window (entry site-language). This entry stays on your device until you delete it.',
-  'tr-TR': 'Tarayıcınız dil seçiminizi de saklar. Pencereyi kapattıysanız bunu saklar. Kaydın adı site-language olur. Siz silene kadar bu kayıt cihazınızda kalır.',
+  'tr-TR': 'Tarayıcınız dil seçiminizi de saklar. Dil penceresini kapattıysanız bunu saklar. Kaydın adı site-language olur. Siz silene kadar bu kayıt cihazınızda kalır.',
 } as const;
 const NECESSARY = {
   'de-DE': 'Speichert Ihre Wahl, Ihr Design und Ihre Sprache auf diesem Gerät. Immer aktiv.',

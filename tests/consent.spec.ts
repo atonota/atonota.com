@@ -13,7 +13,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
 const LABELS = {
   de: { path: 'de', title: 'Ihre Privatsphäre, Ihre Entscheidung', accept: 'Alle akzeptieren', reject: 'Alle ablehnen', settings: 'Einstellungen', save: 'Auswahl speichern', footer: 'Cookie-Einstellungen', policy: '/de/rechtliches/cookies' },
   'en-gb': { path: 'en-gb', title: 'Your privacy, your decision', accept: 'Accept all', reject: 'Reject all', settings: 'Settings', save: 'Save selection', footer: 'Cookie settings', policy: '/en-gb/legal/cookies' },
-  tr: { path: 'tr', title: 'Gizliliğiniz, sizin kararınız', accept: 'Tümünü kabul et', reject: 'Tümünü reddet', settings: 'Ayarlar', save: 'Seçimi kaydet', footer: 'Çerez ayarları', policy: '/tr/yasal/cerezler' },
+  tr: { path: 'tr', title: 'Gizliliğiniz, sizin kararınız', accept: 'Tümünü kabul edin', reject: 'Tümünü reddedin', settings: 'Ayarlar', save: 'Seçimi kaydedin', footer: 'Çerez ayarları', policy: '/tr/yasal/cerezler' },
 } as const;
 
 const banner = (page: Page) => page.locator('#consent');
