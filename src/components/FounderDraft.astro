@@ -1,115 +1,229 @@
 ---
+// The founder form: short steps whose questions follow the sector, the topic and the stage.
+// Questions and conditions: src/data/founder-questions.mjs. Rules: src/lib/founder-flow.mjs.
+// The page sends nothing and stores nothing. The founder sends the finished text from their own e-mail app.
+// Without JavaScript the questions and the address are readable as a list.
 import MailLink from './MailLink.astro';
+import Icon from './Icon.astro';
 import { company } from '../site.config.mjs';
 import { FOCUS_PAGES } from '../lib/focus-registry.mjs';
-import { pick } from '../i18n/pick.mjs';
-interface Props { locale: string; copy: any; title: string; guides: string }
-const { copy, title, guides, locale } = Astro.props;
-const focusError = locale === 'tr-TR'
-  ? 'Yatırım alanı tek başına yeterli değil. Kimin hangi sorununu çözdüğünüzü açıklayın.'
-  : locale === 'de-DE'
-    ? 'Der Investitionsschwerpunkt allein reicht nicht aus. Beschreiben Sie, welches Problem Sie für wen lösen.'
-    : 'The investment area alone is not enough. Describe the problem you solve and for whom.';
-const focusLabels = Object.fromEntries(Object.entries(FOCUS_PAGES).map(([id, page]) =>
-  [id.slice(6), pick(page, locale)[0]]));
-const mail = 'mailto:' + company.contact_channels.email + '?subject=' + encodeURIComponent(title);
+import { pick, translator } from '../i18n/pick.mjs';
+import founderForm from '../scripts/founder-form.js?url&no-inline';
+import founderFlow from '../lib/founder-flow.mjs?url&no-inline';
+import { FIELDS, LIMIT, OTHER, SECTORS, STEPS } from '../data/founder-questions.mjs';
+interface Props { ctx: any; copy: any; title: string }
+const { ctx, copy, title } = Astro.props;
+const t = translator(ctx.locale);
+const say = (text: string[]) => t(text[0], text[1], text[2]);
+const axes: string[] = ctx.tr(ctx.records.pages.find((page: any) => page.id === 'investment_focus')).axes;
+const areas: Record<string, string> = Object.fromEntries(Object.entries(FOCUS_PAGES).map(([id, page]) => [id.slice(6), pick(page, ctx.locale)[0]]));
+
+// The names of the sectors and topics come from the investment areas, so the form cannot drift away from them.
+const areaField: any = FIELDS.find((field: any) => field.id === 'area');
+const inSector = (sector: string): string[] => areaField.options.filter((o: any) => o.when?.[0].sector.includes(sector)).map((o: any) => areas[o.value]);
+const optionText = (field: any, option: any): string =>
+  option.label ? say(option.label) : option.value === OTHER ? copy.other : field.id === 'sector' ? axes[SECTORS.indexOf(option.value)] : areas[option.value];
+const mail = `mailto:${company.contact_channels.email}?subject=`;
+// The conditions stand as data beside the form: their keys are names for the code, not text for a reader.
+const rules = JSON.stringify(Object.fromEntries(FIELDS.map((field: any) => [field.id, { when: field.when, options: field.options && Object.fromEntries(field.options.map((o: any) => [o.value, o.when])) }])));
+const general = FIELDS.filter((field: any) => !field.area && !['sector', 'otherField', 'permit'].includes(field.id));
 ---
-<section class="section band">
-  <div class="wrap form-layout">
-    <div class="form-intro">
-      <h2>{copy.title}</h2>
-      <p>{copy.steps}</p>
-      <MailLink />
-      <p>{copy.privacy}</p>
-      <a class="more" href={guides}>{copy.guides}</a>
-    </div>
-    <div>
-      <form class="form" id="founder-draft" data-areas={JSON.stringify(focusLabels)} hidden novalidate autocomplete="off">
-        <p>{copy.required}</p>
-        {copy.fields.map((label: string, i: number) => (
-          <div class="field">
-            <label for={'answer-' + i}>{label}</label>
-            {i === 0
-              ? <input id={'answer-' + i} placeholder=" " required maxlength="90" aria-describedby={'error-' + i} />
-              : <textarea id={'answer-' + i} rows="3" placeholder=" " required maxlength="300" aria-describedby={'error-' + i}></textarea>}
-            <p class="field-error" id={'error-' + i} data-focus-error={i === 1 ? focusError : undefined} hidden>{copy.error}</p>
-          </div>
-        ))}
-        <button type="submit" class="btn btn-primary">{copy.build}</button>
+<section class="section band" aria-labelledby="founder-title">
+  <div class="wrap founder">
+    <div class="main">
+      <h2 id="founder-title">{copy.title}</h2>
+      <p class="opening">{copy.steps}</p>
+
+      <noscript>
+        <div class="plain">
+          <p>{copy.plain}</p>
+          <ol>{general.map((field: any) => <li>{say(field.label)}</li>)}</ol>
+          <h3>{copy.plain_areas}</h3>
+          <dl>{Object.entries(areas).map(([id, name]) => <><dt>{name}</dt>{FIELDS.filter((f: any) => f.area === id || (f.id === 'permit' && inSector(f.when[0].sector[0]).includes(name))).map((f: any) => <dd>{say(f.label)}</dd>)}</>)}</dl>
+        </div>
+      </noscript>
+
+      <form id="founder-draft" hidden novalidate autocomplete="off" data-limit={LIMIT} data-missing={copy.error} data-choose={copy.choose} data-long={copy.long}>
+        <script type="application/json" data-rules is:inline set:html={rules}></script>
+        <div class="track" aria-hidden="true"><span style="scale:0 1"></span></div>
+        <div class="form-errors" role="group" aria-labelledby="founder-errors" tabindex="-1" hidden>
+          <h3 class="form-errors-title" id="founder-errors">{copy.errors}</h3>
+          <ul></ul>
+        </div>
+        <div class="stack">
+          {STEPS.map((step: any) => (
+            <section class="step" data-step={step.id} aria-labelledby={`step-${step.id}`} hidden={step.id !== 'field'}>
+              <h3 id={`step-${step.id}`} tabindex="-1"><span data-count={copy.count}>{copy.count.replace('{n}', '1').replace('{all}', String(STEPS.length))}</span>{say(step.title)}</h3>
+              {step.note && <p>{say(step.note)}</p>}
+              {FIELDS.filter((field: any) => field.step === step.id).map((field: any) => {
+                const id = `q-${field.id}`;
+                const text = say(field.label);
+                const tag = field.required && <span class="req"> ({copy.must})</span>;
+                const attrs = { id: `ask-${field.id}`, 'data-must': field.required ? '' : undefined, 'data-name': text, hidden: field.id !== 'sector' };
+                const hint = <p class="hint" id={`${id}-hint`}>{say(field.hint)}</p>;
+                const error = <p class="field-error" id={`${id}-error`} hidden></p>;
+                return field.options ? (
+                  <fieldset class="field field-choice" role="radiogroup" aria-required={field.required ? 'true' : undefined} aria-describedby={`${id}-hint ${id}-error`} {...attrs}>
+                    <legend>{text}{tag}</legend>
+                    {hint}
+                    <div class="choices">
+                      {field.options.map((option: any) => (
+                        <label class="choice">
+                          <input type="radio" name={field.id} value={option.value} />
+                          <span><span data-text>{optionText(field, option)}</span>
+                            {field.id === 'sector' && option.value !== OTHER && <small>{inSector(option.value).join(', ')}</small>}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                    {error}
+                  </fieldset>
+                ) : (
+                  <div class="field" {...attrs}>
+                    <label for={id}>{text}{tag}</label>
+                    {hint}
+                    {field.short
+                      ? <input type="text" id={id} name={field.id} placeholder=" " aria-required={field.required ? 'true' : undefined} aria-describedby={`${id}-hint ${id}-error`} />
+                      : <textarea id={id} name={field.id} rows="3" placeholder=" " aria-required={field.required ? 'true' : undefined} aria-describedby={`${id}-hint ${id}-error`}></textarea>}
+                    {error}
+                  </div>
+                );
+              })}
+            </section>
+          ))}
+
+          <section class="step" data-step="summary" id="founder-preview" aria-labelledby="step-summary" hidden>
+            <h3 id="step-summary" tabindex="-1">{copy.preview}</h3>
+            <p>{copy.check}</p>
+            {STEPS.map((step: any) => (
+              <div class="part" data-part={step.id}>
+                <h4>{say(step.title)}</h4>
+                <button type="button" class="btn btn-secondary" data-edit aria-label={`${copy.edit}: ${say(step.title)}`}>{copy.edit}</button>
+                <dl></dl>
+                <p class="hint" data-left={copy.empty} hidden></p>
+              </div>
+            ))}
+            <div class="send">
+              <h4>{copy.send}</h4>
+              <MailLink />
+              <div class="actions">
+                <a class="btn btn-primary" data-mail={mail} data-subject={title}>{copy.open}</a>
+                <button type="button" class="btn btn-secondary" data-copy data-copied={copy.copied} data-failed={copy.failed}>{copy.copy}</button>
+              </div>
+              <p role="status" data-status></p>
+              <div class="field" data-manual hidden>
+                <label for="draft-body">{copy.preview}</label>
+                <textarea id="draft-body" rows="8" readonly></textarea>
+              </div>
+              <p>{copy.cut}</p>
+            </div>
+            <div>
+              <h4>{copy.after}</h4>
+              <p>{copy.after_text}</p>
+              <a class="more" href="#sec-stages">{copy.after_link}</a>
+            </div>
+          </section>
+        </div>
+        <p role="status" class="aside-note" data-note={copy.aside}></p>
+        <p role="alert" class="field-error" data-trouble={copy.trouble}></p>
+        <div class="actions" data-nav>
+          <button type="submit" class="btn btn-primary" data-next={copy.next} data-end={copy.build}>{copy.next}</button>
+          <button type="button" class="btn btn-secondary" data-back hidden>{copy.back}</button>
+        </div>
       </form>
-      <div id="founder-preview" class="form" hidden>
-        <div class="field">
-          <label for="draft-body">{copy.preview}</label>
-          <textarea id="draft-body" rows="12" readonly aria-describedby="draft-check"></textarea>
-        </div>
-        <p id="draft-check">{copy.check}</p>
-        <div class="actions">
-          <a class="btn btn-primary" data-mail={mail}>{copy.open}</a>
-          <button type="button" class="btn btn-secondary" data-copied={copy.copied} data-failed={copy.failed}>{copy.copy}</button>
-          <button type="button" class="btn btn-secondary" data-edit>{copy.edit}</button>
-        </div>
-        <p role="status"></p>
-      </div>
+    </div>
+
+    <div class="beside">
+      <h3>{copy.privacy_title}</h3>
+      <p>{copy.privacy}</p>
+      <h3>{copy.help_title}</h3>
+      <p>{copy.help}</p>
+      <MailLink />
+      <a class="more" href={ctx.page('founder_library')}>{copy.guides}<Icon name="arrow" /></a>
     </div>
   </div>
 </section>
-<script>
-  const form = document.querySelector<HTMLFormElement>('#founder-draft');
-  const preview = document.querySelector<HTMLElement>('#founder-preview');
-  if (form && preview) {
-    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
-    // Only the public area key travels in the URL. The founder can edit the suggestion.
-    const areas = JSON.parse(form.dataset.areas ?? '{}');
-    const key = new URLSearchParams(location.search).get('focus');
-    const suggestion = key && Object.hasOwn(areas, key) ? areas[key] : '';
-    const requiredError = document.getElementById('error-1')!.textContent;
-    if (suggestion && !fields[1].value) fields[1].value = suggestion + '\n';
-    const body = preview.querySelector('textarea')!;
-    const mail = preview.querySelector<HTMLAnchorElement>('[data-mail]')!;
-    const copy = preview.querySelector<HTMLButtonElement>('[data-copied]')!;
-    const message = preview.querySelector('[role=status]')!;
-    function validate(field: HTMLInputElement | HTMLTextAreaElement) {
-      const value = field.value.trim();
-      const suggestionOnly = field === fields[1] && Boolean(suggestion) && value === suggestion;
-      const valid = Boolean(value) && !suggestionOnly;
-      field.setAttribute('aria-invalid', String(!valid));
-      const error = document.getElementById(field.getAttribute('aria-describedby')!)!;
-      if (field === fields[1]) error.textContent = suggestionOnly ? error.dataset.focusError! : requiredError;
-      error.hidden = valid;
-      return valid;
-    }
-    fields.forEach(field => field.addEventListener('input', () => {
-      if (field.hasAttribute('aria-invalid')) validate(field);
-    }));
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const invalid = fields.filter(field => !validate(field));
-      if (invalid.length) return invalid[0].focus();
-      body.value = fields.map(field => field.labels![0].textContent + '\n' + field.value.trim()).join('\n\n');
-      mail.href = mail.dataset.mail + '&body=' + encodeURIComponent(body.value.replaceAll('\n', '\r\n'));
-      message.textContent = '';
-      form.hidden = true;
-      preview.hidden = false;
-      body.focus();
-    });
-    preview.querySelector('[data-edit]')!.addEventListener('click', () => {
-      preview.hidden = true;
-      mail.removeAttribute('href');
-      form.hidden = false;
-      fields[0].focus();
-    });
-    copy.addEventListener('click', async () => {
-      message.textContent = '';
-      try {
-        await navigator.clipboard.writeText(body.value);
-        message.textContent = copy.dataset.copied!;
-      } catch {
-        if (preview.hidden) return;
-        body.focus();
-        body.select();
-        message.textContent = copy.dataset.failed!;
-      }
-    });
-    form.hidden = false;
-  }
+
+<script is:inline define:vars={{ steps: founderForm, rules: founderFlow }}>
+  // The first question is ready at once. Everything after it is loaded with the first touch of the form.
+  const form = document.querySelector('#founder-draft');
+  const trouble = form.querySelector('[data-trouble]');
+  let loading;
+  const load = () => (loading ??= Promise.all([import(steps), import(rules)]).then(([view, flow]) => {
+    trouble.textContent = '';
+    for (const type of ['pointerover', 'focusin', 'change']) form.removeEventListener(type, load);
+    form.removeEventListener('submit', early);
+    view.setupFounderForm(form, flow);
+    return true;
+  }).catch(() => {
+    loading = null;
+    trouble.textContent = trouble.dataset.trouble;
+  }));
+  const early = (event) => {
+    event.preventDefault();
+    load().then((ready) => ready && form.requestSubmit());
+  };
+  for (const type of ['pointerover', 'focusin', 'change']) form.addEventListener(type, load);
+  form.addEventListener('submit', early);
+  if (new URLSearchParams(location.search).has('focus') || history.state?.founder) load();
+  form.hidden = false;
 </script>
+
+<style>
+  .founder {
+    display: grid;
+    gap: var(--sp-7);
+  }
+  .main, .beside, .plain, form, .step, .send, .send + div {
+    display: grid;
+    gap: var(--sp-5);
+    align-content: start;
+  }
+  .opening, form { max-inline-size: var(--measure); }
+  .beside { gap: var(--sp-3); max-inline-size: var(--text-max); }
+  .beside h3:not(:first-child) { margin-block-start: var(--sp-4); }
+  .beside h3, .step h4 { font-size: var(--fs-h3); }
+  .actions { margin-block-start: 0; }
+  /* The first step has one button: it keeps the width it has beside the other one. */
+  [data-nav] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--action-min)), 1fr)); }
+  form { scroll-margin-block-start: var(--sp-4); }
+  @media (min-width: 60rem) {
+    .founder { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: var(--sp-9); }
+  }
+
+  .track { block-size: var(--sp-1); background: var(--c-line); overflow: hidden; }
+  .track span { display: block; block-size: 100%; background: var(--c-primary-ink); transform-origin: 0 50%; }
+
+  .stack { position: relative; }
+  .step h3 { padding-block-end: var(--sp-2); font-size: var(--fs-quote); }
+  .step h3 span { display: block; margin-block-end: var(--sp-1); font-size: var(--fs-body); font-weight: var(--fw-regular); letter-spacing: normal; color: var(--c-ink-2); }
+  .field-choice .choice { padding-block: var(--sp-2); }
+  .choice small { display: block; font-size: var(--fs-small); font-weight: var(--fw-regular); color: var(--c-ink-2); }
+  .field-choice .hint { margin-block-end: var(--sp-2); }
+  .field[aria-invalid="true"] .choice input { border-color: var(--c-error); }
+  .aside-note:not(:empty) { padding: var(--sp-4); border-radius: var(--r-md); background: var(--c-primary-soft); }
+  .aside-note:empty, .field-error:empty { margin-block-start: calc(-1 * var(--sp-5)); }
+
+  /* In the summary the note stands above the answers it speaks about. */
+  form:has(#founder-preview:not([hidden], [inert])) .aside-note { order: -1; }
+
+  /* What to do now stands apart from the answers above it. */
+  .send { margin-block-start: var(--sp-5); padding-block-start: var(--sp-7); border-block-start: var(--line-w) solid var(--c-line); }
+  .send > h4 { font-size: var(--fs-quote); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding-block-start: var(--sp-4); border-block-start: var(--line-w) solid var(--c-line); }
+  .part :is(dl, p) { grid-column: 1 / -1; }
+  .part :global(dt) { font-weight: var(--fw-medium); }
+  .part :global(dd) { margin: 0 0 var(--sp-3); overflow-wrap: break-word; white-space: pre-line; }
+
+  /* The old step leaves above the new one; neither changes the layout of the other. */
+  .step[data-move^="out"] { position: absolute; inset: 0 0 auto; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .track span { transition: scale var(--dur) var(--ease); }
+    .step[data-move^="in"] { animation: step var(--dur) var(--ease); }
+    .step[data-move^="out"] { animation: step var(--dur) var(--ease) reverse forwards; }
+    .step:is([data-move="in-back"], [data-move="out"]) { --step-shift: calc(-1 * var(--sp-3)); }
+  }
+  @keyframes step {
+    from { opacity: 0; translate: var(--step-shift, var(--sp-3)) 0; }
+  }
+</style>

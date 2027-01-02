@@ -79,7 +79,7 @@ translations:
         text: Slayt sayısı, pazar büyüklüğü tahminleri ve finansal projeksiyonlar hakkında yanıtlar.
       q_slides:
         title: İlk görüşme öncesinde tam sunum dosyası göndermek zorunlu mu?
-        text: Hayır. Girişim başvurusu sayfasındaki beş soruluk yazılı özet ilk değerlendirme için tam sunum dosyasından daha hızlı ve yeterlidir.
+        text: Hayır. Girişim başvurusu sayfasındaki kısa yazılı özet ilk değerlendirme için tam sunum dosyasından daha hızlı ve yeterlidir.
       q_tam:
         title: Küresel milyar dolarlık pazar büyüklüğü slaytlarına nasıl bakıyorsunuz?
         text: Yukarıdan aşağıya genel pazar raporları yerine hedeflediğiniz ilk müşteri grubunun sayısı ve müşteri başına gerçekçi birim gelir hesabınız çok daha açıklayıcıdır.
@@ -140,7 +140,7 @@ translations:
         text: Guidance on slide decks, top-down TAM figures and multi-year financial models.
       q_slides:
         title: Do we need a polished slide deck before reaching out?
-        text: No. A clear five-question written summary via our founder application tool is completely sufficient for an initial review.
+        text: No. A clear, short written summary via our founder application tool is completely sufficient for an initial review.
       q_tam:
         title: How do you view top-down billion-pound market-size slides?
         text: Bottom-up counts of reachable target buyers multiplied by realistic unit economics tell us far more than generic analyst totals.
@@ -201,7 +201,7 @@ translations:
         text: Hinweise zu Foliensätzen, Marktgrößen und mehrjährigen Finanzplänen.
       q_slides:
         title: Ist vor dem ersten Kontakt ein ausgearbeiteter Foliensatz erforderlich?
-        text: Nein. Die schriftliche Zusammenfassung über unsere fünf Fragen auf der Anfrageseite genügt für die erste fachliche Prüfung vollkommen.
+        text: Nein. Die schriftliche Zusammenfassung über das kurze Formular auf der Anfrageseite genügt für die erste fachliche Prüfung vollkommen.
       q_tam:
         title: Welchen Stellenwert haben globale Milliarden-Marktschätzungen?
         text: Eine nachvollziehbare Rechnung aus konkret erreichbaren Zielkunden und realistischen Stückerlösen hilft wesentlich weiter als pauschale Branchenstudien.

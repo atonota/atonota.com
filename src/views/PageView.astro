@@ -161,7 +161,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
 {record.id === 'cases' && <CasePage ctx={ctx} texts={tr.texts} />}
 {record.id === 'sectors' && <SectorPlans ctx={ctx} copy={tr.texts.content} />}
-{record.id === 'founders' && <FounderDraft locale={ctx.locale} guides={ctx.page('founder_library')} copy={tr.texts.content} title={tr.title} />}
+{record.id === 'founders' && <FounderDraft ctx={ctx} copy={tr.texts.content} title={tr.title} />}
 {record.id === 'product_status' && <ProductStatus ctx={ctx} copy={tr.texts.content} />}
 {
   record.legal && record.id !== 'impressum' && (
