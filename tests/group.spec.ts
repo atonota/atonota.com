@@ -31,7 +31,7 @@ for(const locale of LOCALE_CODES){
     await open(page,pathOf('pages','founders',locale));
     await expect(page.locator('#founder-draft')).toBeVisible();
     await expect(page.locator('#founder-preview')).toHaveCount(1);
-    await open(page,pathOf('pages','media',locale));
+    await open(page,pathOf('pages','brand',locale));
     for(const ext of ['svg','png','zip']) await expect(page.locator('main a[href$=".'+ext+'"]').filter({visible:true}).first()).toBeVisible();
   });
 }

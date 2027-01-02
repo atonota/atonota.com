@@ -5,22 +5,24 @@ import DetailView from '../views/DetailView.astro';
 import { loadSite } from '../lib/content';
 import { makeContext } from '../lib/context.mjs';
 import { alternatesOf } from '../lib/site-data.mjs';
-import { DETAIL_TEMPLATES, PAGE_PARENT, absolute, detailPath, localPath, registryLabel } from '../lib/registry.mjs';
+import { DETAIL_TEMPLATES, OLD_PAGE_PATHS, PAGE_PARENT, absolute, detailPath, localPath, registryLabel } from '../lib/registry.mjs';
 import { SITE_BASE, company } from '../site.config.mjs';
 
 export async function getStaticPaths() {
   const { routes } = await loadSite();
   const pages = routes.map((route) => ({ params: { path: route.path.slice(SITE_BASE.length + 1) }, props: { route, legacy: null } }));
-  // A renamed detail record keeps its old address as a small redirect page (old_slugs on the record).
+  // A renamed detail record (old_slugs on the record) and a moved page (OLD_PAGE_PATHS) keep their old
+  // address as a small redirect page.
   const taken = new Set(routes.map((r) => r.path));
   const legacy = [];
   for (const route of routes) {
-    const old = route.kind === 'detail' && route.record.old_slugs?.[route.locale];
+    const moved = route.kind === 'page' ? OLD_PAGE_PATHS[route.id as keyof typeof OLD_PAGE_PATHS] : undefined;
+    const old = route.kind === 'detail' ? route.record.old_slugs?.[route.locale] : moved?.[route.locale as keyof typeof moved];
     if (!old) continue;
-    const path = localPath(route.locale, detailPath(route.collection, old, route.locale));
+    const path = localPath(route.locale, moved ? old : detailPath(route.collection, old, route.locale));
     if (taken.has(path)) continue;
     taken.add(path);
-    legacy.push({ params: { path: path.slice(SITE_BASE.length + 1) }, props: { route, legacy: { target: route.path } } });
+    legacy.push({ params: { path: path.slice(SITE_BASE.length + 1) }, props: { route, legacy: { target: route.path, also: moved?.also } } });
   }
   return [...pages, ...legacy];
 }
@@ -53,6 +55,7 @@ const trail =
           <h1 id="page-title">{tr.title}</h1>
           <p class="lead">{ctx.t(`${moved}Text`)}</p>
           <p><a class="btn btn-primary" href={legacy.target}>{ctx.t(`${moved}Link`)}</a></p>
+          {legacy.also && <p><a class="more" href={ctx.page(legacy.also)}>{registryLabel(legacy.also, route.locale)}</a></p>}
         </div>
       </div>
     </section>

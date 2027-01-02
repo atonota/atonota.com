@@ -297,9 +297,9 @@ export const MIT = {
   ],
   source: { href: 'https://opensource.org/license/mit', label: ['MIT lisansının tam metni', 'Full text of the MIT licence', 'Vollständiger Text der MIT-Lizenz'] },
   brand: [
-    'Bu sitenin metinleri, grafikleri ve tasarımı MIT lisansına girmez. Ayrıntılar kullanım koşullarındadır. Başkalarına ait yazı tipi, fotoğraf ve kod parçaları kendi lisansını korur. Logo kullanımı için basın ve marka sayfasını okuyun.',
-    'The MIT licence does not cover the texts, graphics and design of this website. The terms of use give the details. Fonts, photos and code from other people keep their own licences. For logo use, read the press and brand page.',
-    'Die MIT-Lizenz gilt nicht für Texte, Grafiken und Gestaltung dieser Website. Einzelheiten stehen in den Nutzungsbedingungen. Schriften, Fotos und Code anderer behalten ihre eigenen Lizenzen. Zur Logonutzung lesen Sie die Seite Presse und Marke.',
+    'Bu sitenin metinleri, grafikleri ve tasarımı MIT lisansına girmez. Ayrıntılar kullanım koşullarındadır. Başkalarına ait yazı tipi, fotoğraf ve kod parçaları kendi lisansını korur. Logo kullanımı için marka sayfasını okuyun.',
+    'The MIT licence does not cover the texts, graphics and design of this website. The terms of use give the details. Fonts, photos and code from other people keep their own licences. For logo use, read the brand page.',
+    'Die MIT-Lizenz gilt nicht für Texte, Grafiken und Gestaltung dieser Website. Einzelheiten stehen in den Nutzungsbedingungen. Schriften, Fotos und Code anderer behalten ihre eigenen Lizenzen. Zur Logonutzung lesen Sie die Seite Marke.',
   ],
 };
 

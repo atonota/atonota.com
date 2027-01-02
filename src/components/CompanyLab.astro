@@ -1,6 +1,6 @@
 ---
 import { translator } from '../i18n/pick.mjs';
-import BrandKit from './BrandKit.astro';
+import CopyScript from './CopyScript.astro';
 import { makeLab, type Translate } from './CompanyLabData';
 import CompanyLabSearch from './CompanyLabSearch.astro';
 import { site } from '../site.config.mjs';
@@ -14,12 +14,11 @@ const t:Translate = translator(ctx.locale);
 const data = makeLab(path,ctx,record,t);
 const copy = t('Kopyala','Copy','Kopieren');
 const reset = t('Başa dön','Start over','Neu beginnen');
-const brand = path==='basin-ve-marka';
 const cookies = path==='yasal/cerezler';
 const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
 ---
-{(data || brand || cookies || search) &&
-<section class="section section-tight company" data-company-lab={path}
+{(data || cookies || search) &&
+<section class="section section-tight company" data-company-lab={path} data-copy-root
  data-success={t('Kopyalandı.','Copied.','Kopiert.')}
  data-error={t('Kopyalanamadı. Metni seçip kopyalayın.','Copy failed. Select and copy the text.','Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text.')}>
  <div class="wrap">
@@ -92,7 +91,6 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
  )}
  {search && path!=='site-haritasi' && <LabScene topic={path} layout="map" count={3}/>}
  {search && <CompanyLabSearch ctx={ctx} path={path} t={t} />}
- {brand && <BrandKit copy={ctx.tr(record).texts.content} ctx={ctx} lang={lang} />}
  {cookies && <div data-cookie hidden data-on={t('Açık','On','An')} data-off={t('Kapalı','Off','Aus')} data-unset={t('Belirtilmedi','Unset','Nicht festgelegt')}>
    <h2>{ctx.t('footer.cookieSettings')}</h2>
    <p role="status">{t('Kayıtlı tercih','Saved choice','Gespeicherte Auswahl')}: {t('Analiz','Analytics','Analyse')} <b data-purpose="analytics"></b>, {t('Pazarlama','Marketing','Marketing')} <b data-purpose="marketing"></b></p>
@@ -162,55 +160,7 @@ const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
     }
   });
 </script>
-{(brand || data?.choices.some(item => item.copy)) && <script is:inline>
-  document.querySelectorAll('[data-company-lab]').forEach(root=>{
-    const notice=root.querySelector('[data-notice]');
-    let version=0;
-    root.querySelector('[data-pickers]')?.addEventListener('click',()=>version++);
-    root.querySelectorAll('[data-copy]').forEach(button=>{
-      button.hidden=false;
-      button.addEventListener('click',async ()=>{
-        const id=++version;
-        const status=button.parentElement?.querySelector('[data-copy-status]') ?? notice;
-        root.querySelectorAll('[data-copy-status]').forEach(el=>el.textContent='');
-        root.querySelectorAll('[data-copy-fallback]').forEach(el=>el.hidden=true);
-        status.textContent='';
-        try{
-          await navigator.clipboard.writeText(button.dataset.copy);
-          if(version===id) status.textContent=root.dataset.success;
-        }catch{
-          if(version===id) {
-            status.textContent=root.dataset.error;
-            const fallback=button.parentElement?.querySelector('[data-copy-fallback]');
-            if(fallback) fallback.hidden=false;
-          }
-        }
-      });
-    });
-  });
-</script>}
-{brand && <script is:inline>
-  document.querySelectorAll('[data-company-lab]').forEach(root=>{
-    const brand=root.querySelector('[data-brand]');
-    if(brand){
-      const updateLogo=()=>{
-        const variant=brand.querySelector('[value="1"]:checked')?'dark':'light';
-        root.querySelectorAll('[name=lab-asset]').forEach(asset=>{
-          const image=asset.querySelector('img');
-          const size=asset.querySelector('summary span');
-          const href=image.dataset[variant];
-          if(image.getAttribute('src')!==href) image.src=href;
-          size.textContent=size.dataset[variant];
-          const link=root.querySelector(`[data-logo-download="${asset.dataset.format}"]`);
-          if(link) link.href=href;
-        });
-      };
-      brand.addEventListener('change',updateLogo);
-      updateLogo();
-      brand.hidden=false;
-    }
-  });
-</script>}
+{data?.choices.some(item => item.copy) && <CopyScript />}
 {cookies && <script is:inline>
   document.addEventListener('DOMContentLoaded',()=>{
     const root=document.querySelector('[data-company-lab]');

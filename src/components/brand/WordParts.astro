@@ -1,0 +1,83 @@
+---
+// The typefaces, the spelling of the names and the way the company writes.
+import Icon from '../Icon.astro';
+import SourceLink from '../open-source/SourceLink.astro';
+import { translator } from '../../i18n/pick.mjs';
+import { FONTS, FONT_NOTE, NAMES, VOICE } from '../../data/brand.mjs';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+type Text = [string, string, string];
+---
+<section class="section" id="type" aria-labelledby="type-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="type-title">{t('Yazı tipleri', 'Typefaces', 'Schriften')}</h2>
+      <p class="section-lead">{t(...(FONT_NOTE as Text))}</p>
+    </div>
+    <div class="fonts">
+      {FONTS.map((font, i) => (
+        <article>
+          <h3 class:list={['specimen', { mono: i === 1 }]} translate="no">{font.name}</h3>
+          <p class:list={['letters', { mono: i === 1 }]} aria-hidden="true">AaBbCc ÇçĞğİıÖöŞşÜüß 0123456789</p>
+          <p>{t(...(font.text as Text))}</p>
+          <p class="quiet">{t('Kalınlık', 'Weight', 'Schriftstärke')}: {font.weights}</p>
+          <p class="quiet">{t('Lisans', 'Licence', 'Lizenz')}: {font.licence}</p>
+          <SourceLink ctx={ctx} href={font.url}>{t(`${font.name} sitesi`, `${font.name} website`, `Website von ${font.name}`)}</SourceLink>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="names" aria-labelledby="names-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="names-title">{t('Adların yazımı', 'Spelling of the names', 'Schreibweise der Namen')}</h2></div>
+    <ul class="names" role="list">
+      {NAMES.map(({ right, wrong, text }) => (
+        <li>
+          <h3 translate="no">{right}</h3>
+          <p>{t(...(text as Text))}</p>
+          {wrong.length > 0 && <p class="advice wrong"><Icon name="close" /><span><strong>{t('Yanlış', 'Wrong', 'Falsch')}:</strong> <span translate="no">{wrong.join(', ')}</span></span></p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="voice" aria-labelledby="voice-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="voice-title">{t('Marka dili', 'How we write', 'Unser Schreibstil')}</h2></div>
+    <ul class="voice" role="list">
+      {VOICE.map(({ rule, avoid, write }) => (
+        <li>
+          <h3>{t(...(rule as Text))}</h3>
+          <div>
+            <p class="advice wrong"><Icon name="close" /><span><strong>{t('Kaçının', 'Avoid', 'Vermeiden')}:</strong> {t(...(avoid as Text))}</span></p>
+            <p class="advice"><Icon name="check" /><span><strong>{t('Yazın', 'Write', 'Schreiben')}:</strong> {t(...(write as Text))}</span></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .wrap { overflow-wrap: break-word; }
+  .fonts, .names, .voice, article { display: grid; grid-template-columns: minmax(0, 1fr); list-style: none; }
+  .fonts, .names { gap: var(--sp-7) var(--sp-6); }
+  article { align-content: start; justify-items: start; gap: var(--sp-2); }
+  article > * { max-inline-size: 100%; }
+  .specimen { font-size: var(--fs-h2); font-weight: var(--fw-regular); line-height: 1.2; }
+  .letters { font-size: var(--fs-lead); }
+  .mono { font-family: var(--font-mono); }
+  .quiet, .names p { color: var(--c-ink-2); }
+  .names li, .voice div { display: grid; align-content: start; gap: var(--sp-2); }
+  .voice li { display: grid; gap: var(--sp-3) var(--sp-6); padding-block: var(--sp-5); border-block-start: var(--line-w) solid var(--c-line); }
+  .advice { display: flex; gap: var(--sp-2); }
+  .advice > :global(svg) { margin-block-start: 0.15em; color: var(--c-primary-ink); }
+  .advice > span { min-inline-size: 0; }
+  .advice strong { color: var(--c-ink); font-weight: var(--fw-strong); }
+  .advice.wrong > :global(svg) { color: var(--c-error); }
+  @media (min-width: 40rem) { .fonts, .names { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 56rem) { .voice li { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+</style>

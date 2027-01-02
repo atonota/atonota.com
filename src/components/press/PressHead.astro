@@ -1,0 +1,17 @@
+---
+// What a reporter needs first: the fact sheet and the address for questions.
+import MailLink from '../MailLink.astro';
+import FileLink from '../brand/FileLink.astro';
+import { translator } from '../../i18n/pick.mjs';
+import { documentFile } from '../../data/brand.mjs';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const t = translator(ctx.locale);
+---
+<div class="actions">
+  <FileLink ctx={ctx} file={documentFile('profile', ctx.locale)} label={t('Bilgi notunu aç', 'Open the fact sheet', 'Faktenblatt öffnen')} button="primary" />
+  <MailLink />
+</div>
+<style>
+  .actions { align-items: center; gap: var(--sp-3) var(--sp-5); }
+</style>

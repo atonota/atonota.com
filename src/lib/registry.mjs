@@ -32,7 +32,8 @@ export const PAGE_REGISTRY = withAmerican({
   ecosystem: { 'de-DE': ['Ökosystem', '/oekosystem'], 'en-GB': ['Ecosystem', '/ecosystem'], 'tr-TR': ['Ekosistem', '/ekosistem'] },
   cases: { 'de-DE': ['Anwendungsbeispiele', '/anwendungsbeispiele'], 'en-GB': ['Use cases', '/use-cases'], 'tr-TR': ['Kullanım örnekleri', '/kullanim-ornekleri'] },
   sectors: { 'de-DE': ['Anwendungsbereiche', '/branchen'], 'en-GB': ['Industry use cases', '/industries'], 'tr-TR': ['Uygulama sektörleri', '/sektorler'] },
-  media: { 'de-DE': ['Presse und Marke', '/medienzentrum'], 'en-GB': ['Press and brand', '/media-centre'], 'tr-TR': ['Basın ve marka', '/basin-ve-marka'] },
+  media: { 'de-DE': ['Presseraum', '/presseraum'], 'en-GB': ['Press room', '/press-room'], 'tr-TR': ['Basın odası', '/basin-odasi'] },
+  brand: { 'de-DE': ['Marke', '/marke'], 'en-GB': ['Brand', '/brand'], 'tr-TR': ['Marka', '/marka'] },
   founders: { 'de-DE': ['Für Gründer', '/gruendung'], 'en-GB': ['For founders', '/founders'], 'tr-TR': ['Girişim başvurusu', '/girisim-basvurusu'] },
   product_status: { 'de-DE': ['Produktstatus', '/produktstatus'], 'en-GB': ['Product status', '/product-status'], 'tr-TR': ['Ürün durumu', '/urun-durumu'] },
   founder_library: { 'de-DE': ['Gründerleitfäden', '/gruenderleitfaeden'], 'en-GB': ['Founder guides', '/founder-guides'], 'tr-TR': ['Kurucu rehberleri', '/kurucu-rehberleri'] },
@@ -80,6 +81,14 @@ export const PAGE_REGISTRY = withAmerican({
   thank_you: { 'de-DE': ['Danke', '/danke'], 'en-GB': ['Thank you', '/thank-you'], 'tr-TR': ['Teşekkürler', '/tesekkurler'] },
 });
 
+/**
+ * Earlier addresses of pages that moved: page id -> path per locale. Each one stays as a small redirect page.
+ * The press room and the brand page shared one page until 2 January 2027; `also` names the second page.
+ */
+export const OLD_PAGE_PATHS = {
+  media: { 'de-DE': '/medienzentrum', 'en-GB': '/media-centre', 'en-US': '/media-center', 'tr-TR': '/basin-ve-marka', also: 'brand' },
+};
+
 /** System pages are never indexed and never listed in navigation or sitemaps. */
 export const SYSTEM_PAGES = new Set(['thank_you']);
 
@@ -124,13 +133,13 @@ export const HEADER_NAV = [
   { id: 'investors_menu', type: 'dropdown', label: 'footer.investment', pages: ['approach', 'investment_focus', 'portfolio', 'capital', 'investors', 'value_creation', 'reports', 'calendar', 'shareholders', 'presentations'] },
   { id: 'founders_menu', type: 'dropdown', label: 'nav.founders', pages: ['founders', 'founder_library', 'founder_faq', 'partners'] },
   { id: 'technology_menu', type: 'dropdown', label: 'footer.technology', pages: ['research', 'product_vision', 'product_status', 'ecosystem', 'sectors', 'cases', 'open_source', 'trust'] },
-  { id: 'media_menu', type: 'dropdown', label: 'nav.media', pages: ['media', 'journal', 'developments', 'news'] },
+  { id: 'media_menu', type: 'dropdown', label: 'nav.media', pages: ['media', 'brand', 'journal', 'developments', 'news'] },
 ];
 export const PRIMARY_ACTION = { label: 'nav.primaryAction', page: 'contact', intent: 'general' };
 
 /** Footer structure. Empty columns are removed. */
 export const FOOTER_COLUMNS = [
-  { label: 'footer.holding', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'media', 'journal', 'developments', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
+  { label: 'footer.holding', pages: ['group', 'about', 'vision', 'stewardship', 'work', 'media', 'brand', 'journal', 'developments', 'leadership', 'governance', 'responsibility', 'news', 'careers', 'contact'] },
   { label: 'footer.technology', pages: ['product_vision', 'product_status', 'ecosystem', 'sectors', 'cases', 'research', 'open_source', 'trust'] },
   { label: 'footer.investment', pages: ['approach', 'investment_focus', 'portfolio', 'founder_library', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
 ];
@@ -146,7 +155,7 @@ export const SITEMAP_GROUPS = [
   { id: 'technology', pages: ['ecosystem', 'cases', 'research', 'open_source', 'trust', 'sectors'] },
   { id: 'investors', pages: ['approach', 'investment_focus', 'portfolio', 'capital', 'value_creation', 'investors'] },
   { id: 'founders', pages: ['founders', 'partners', 'founder_library'] },
-  { id: 'press', pages: ['media', 'developments', 'news', 'contact', 'journal'] },
+  { id: 'press', pages: ['media', 'brand', 'developments', 'news', 'contact', 'journal'] },
   { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },
 ];
 
