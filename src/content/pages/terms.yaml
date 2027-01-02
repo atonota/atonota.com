@@ -2,8 +2,9 @@ id: terms
 type: page
 owner: legal
 legal: true
+legal_draft: false
 written: "2027-01-02"
-# Draft terms of use awaiting legal review. The governing law and the place of jurisdiction need the
+# Terms of use, approved by a lawyer (owner, 2 January 2027). The governing law and the place of jurisdiction need the
 # owner's decision for the Turkish company: the `law` section stays demo until then.
 sections:
   - { id: scope, type: prose }

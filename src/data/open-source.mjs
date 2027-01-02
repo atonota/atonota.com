@@ -207,7 +207,7 @@ export const READERS = [
     id: 'founder',
     icon: 'leaf',
     title: ['Kurucu', 'Founder', 'Gründerin und Gründer'],
-    text: ['Ürünler hazır olunca hesap ve giriş parçalarını baştan yazmanız gerekmez. Zamanınızı müşterinizin sorununa ayırırsınız.', 'Once the products are ready, you will not have to write accounts and sign-in again. You spend your time on your customer’s problem.', 'Sind die Produkte fertig, müssen Sie Konten und Anmeldung nicht neu schreiben. Ihre Zeit gehört dem Problem Ihrer Kunden.'],
+    text: ['Ürünler kullanıma açılınca hesap ve giriş parçalarını baştan yazmanız gerekmez. Zamanınızı müşterinizin sorununa ayırırsınız.', 'Once the products are available, you will not have to write accounts and sign-in again. You spend your time on your customer’s problem.', 'Kann man die Produkte nutzen, müssen Sie Konten und Anmeldung nicht neu schreiben. Ihre Zeit gehört dem Problem Ihrer Kunden.'],
     example: ['Randevu uygulaması yapan bir kurucu, işe randevu ekranından başlar.', 'A founder building a booking app starts with the booking screen.', 'Wer eine Termin-App baut, beginnt mit dem Terminbildschirm.'],
   },
   {

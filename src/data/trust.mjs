@@ -69,7 +69,7 @@ export const CLAIMS = [
   {
     id: 'consent', topic: 'privacy', scope: 'site', status: 'live',
     text: l('Siz onay vermeden hiçbir ölçüm hizmeti yüklenmez.', 'No measurement service loads until you agree.', 'Ohne Ihre Einwilligung lädt kein Messdienst.'),
-    limit: l('Tarayıcınızın gönderdiği itiraz sinyalini site henüz okumaz.', 'The site does not yet read an opt-out signal sent by your browser.', 'Ein Widerspruchssignal Ihres Browsers wertet die Website noch nicht aus.'),
+    limit: l('Tarayıcınız itiraz sinyali gönderirse site size onay sormaz. Siz sonra kendiniz onay verirseniz sizin kararınız geçerlidir.', 'If your browser sends an opt-out signal, the site does not ask for consent. If you then agree yourself, your own choice counts.', 'Sendet Ihr Browser ein Widerspruchssignal, fragt die Website nicht nach einer Einwilligung. Stimmen Sie danach selbst zu, gilt Ihre eigene Wahl.'),
     proof: [
       siteTest('tests/measurement.spec.ts', 'onaydan önce dış istek yok', 'no outside request before consent', 'keine externe Anfrage vor der Einwilligung'),
       siteCode('src/components/ConsentBanner.astro', 'onay penceresi', 'consent banner', 'Einwilligungsfenster'),
@@ -96,7 +96,7 @@ export const CLAIMS = [
   {
     id: 'retention', topic: 'privacy', scope: 'site', status: 'live',
     text: l('Hangi bilgiyi ne kadar sakladığımızı gizlilik bildiriminde yazıyoruz.', 'Our privacy notice states which data we keep and for how long.', 'Im Datenschutzhinweis steht, welche Daten wir wie lange speichern.'),
-    limit: l('Bildirimin son hâli hukukçu onayı bekliyor.', 'The latest version of the notice is awaiting legal review.', 'Die aktuelle Fassung wartet noch auf die rechtliche Prüfung.'),
+    limit: l('Bazı kayıtlar belirli bir süreye değil, sizin isteğinize ya da yasaya bağlı olarak silinir.', 'Some records are deleted at your request or when the law says so, not after a fixed time.', 'Einige Daten löschen wir auf Ihren Wunsch oder nach gesetzlicher Vorgabe, nicht nach einer festen Frist.'),
     proof: [{ kind: 'page', page: 'privacy', name: l('gizlilik bildirimi', 'privacy notice', 'Datenschutzhinweis') }],
   },
   {
@@ -235,7 +235,7 @@ export const CLAIMS = [
   {
     id: 'backup-key', topic: 'backup', scope: 'corecore', status: 'building',
     text: l('Her şirketin yedeği ayrı bir anahtarla şifrelenir. Yanlış anahtar yedeği açmaz.', 'Each company’s backup is encrypted with its own key. A wrong key does not open it.', 'Jede Sicherung wird mit einem eigenen Schlüssel verschlüsselt. Ein falscher Schlüssel öffnet sie nicht.'),
-    limit: l('Düzenli yedekleme takvimi henüz canlı ortamda çalışmıyor.', 'A regular backup schedule is not yet running in live use.', 'Ein regelmäßiger Sicherungsplan läuft noch nicht im Livebetrieb.'),
+    limit: l('Canlı ortamda çalışan düzenli bir yedekleme takvimi yok.', 'There is no regular backup schedule in live use.', 'Einen regelmäßigen Sicherungsplan im Livebetrieb gibt es nicht.'),
     proof: [
       coreTest('deploy/tests/test_live_backup_encryption.py', 'yanlış anahtar reddedilir', 'a wrong key is refused', 'falscher Schlüssel wird abgelehnt'),
       coreCode('deploy/live/backup_encryption.py', 'yedeği şifreleme', 'encrypting the backup', 'Verschlüsselung der Sicherung'),
@@ -504,7 +504,7 @@ export const GAPS = [
   {
     id: 'status-page', title: l('Hizmet durum sayfası', 'Service status page', 'Statusseite'),
     text: l('Hizmetlerin anlık durumunu gösteren bir sayfamız yok.', 'We have no page that shows the current state of the services.', 'Wir haben keine Seite, die den aktuellen Zustand der Dienste zeigt.'),
-    today: l('Ürünler henüz kullanıma açık değil. Ürün durumu sayfası bugünkü durumu gösterir.', 'The products are not yet available. The product status page shows their stage of development.', 'Die Produkte sind noch nicht verfügbar. Die Seite zum Produktstatus zeigt den Entwicklungsstand.'),
+    today: l('Ürünler henüz kullanıma açık değil. Ürün durumu sayfası bugünkü durumu gösterir.', 'The products are not yet available. The product status page shows their current status.', 'Die Produkte sind noch nicht verfügbar. Die Seite zum Produktstatus zeigt den heutigen Stand.'),
     link: { page: 'product_status' },
   },
   {

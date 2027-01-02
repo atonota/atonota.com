@@ -34,6 +34,8 @@ test('an opt-out signal: no question, nothing loads; the visitor can still decid
   await page.locator('#consent [data-consent-action="accept"]').click();
   await expect(page.locator('[data-action="signal-overruled"]')).toBeVisible();
   await expect(page.locator('[data-action="signal-california"]')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('[data-action="signal-overruled"]')).toBeVisible();
   await context.close();
 });
 
@@ -53,4 +55,24 @@ test('the product facts stand in the page and feed the comparison', async ({ bro
   const fact = page.locator('[data-facts="crm"] [data-fact="who"] dd').first();
   await expect(who).toContainText((await fact.locator('span').textContent())!);
   await page.close();
+});
+
+test('consent from before the signal no longer counts; a withdrawal is said in plain words', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, locale: 'tr-TR', timezoneId: 'Europe/Istanbul' });
+  await blockTrackers(context);
+  const page = await context.newPage();
+  await page.goto('/tr/yasal/gizlilik');
+  await page.locator('#consent [data-consent-action="accept"]').click();
+  await expect(page.locator('[data-action="measure-on"]')).toBeVisible();
+  await context.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }));
+  await page.reload();
+  await expect(page.locator('[data-action="signal-kept"]')).toBeVisible();
+  expect(await page.evaluate(() => 'dataLayer' in window)).toBe(false);
+  await page.locator('button[data-consent-open]').click();
+  await page.locator('#consent [data-consent-action="accept"]').click();
+  await page.locator('button[data-consent-open]').click();
+  await page.locator('#consent [data-consent-action="reject"]').click();
+  await expect(page.locator('[data-action="withdrawn"]')).toBeVisible();
+  await expect(page.locator('[data-action="measure-off"]')).toBeHidden();
+  await context.close();
 });

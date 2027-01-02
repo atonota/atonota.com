@@ -34,7 +34,7 @@ const places: Record<string, { name: string; law: string; time: string; where: s
   },
   india: {
     name: t('Hindistan', 'India', 'Indien'),
-    law: t('DPDP sizi korur. Haklara ilişkin hükümler 13 Mayıs 2027 Perşembe günü yürürlüğe girer.', 'The DPDP protects you. The provisions on rights take effect on 13 May 2027.', 'Das DPDP schützt Sie. Die Vorschriften zu den Rechten gelten ab 13. Mai 2027.'),
+    law: t('DPDP, Hindistan’ın veri koruma yasasıdır. Haklara ilişkin hükümler 13 Mayıs 2027 Perşembe günü yürürlüğe girer.', 'The DPDP is India’s data protection law. The provisions on rights take effect on 13 May 2027.', 'Das DPDP ist das indische Datenschutzgesetz. Die Vorschriften zu den Rechten gelten ab 13. Mai 2027.'),
     time: t('O günden sonra şikâyetinizi en geç 90 gün içinde sonuçlandırırız.', 'From that day, we settle your complaint within 90 days at the latest.', 'Ab diesem Tag klären wir Ihre Beschwerde innerhalb von höchstens 90 Tagen.'),
     where: t('Önce bize başvurun. Yetkili makam Data Protection Board of India’dır.', 'Contact us first. The Data Protection Board of India is responsible.', 'Wenden Sie sich zuerst an uns. Zuständig ist das Data Protection Board of India.'),
   },
@@ -48,6 +48,7 @@ const places: Record<string, { name: string; law: string; time: string; where: s
 const states = [
   ['measure-off', t('Ziyaret ölçümü kapalı. Çünkü onay vermediniz.', 'Measurement is off, because you have not agreed to it.', 'Die Messung ist aus, weil Sie nicht eingewilligt haben.')],
   ['measure-on', t('Onay verdiğiniz hizmetler açık. Sayfanın altındaki “Çerez ayarları” düğmesiyle kapatabilirsiniz.', 'The services you agreed to are on. You can switch them off with “Cookie settings” in the footer.', 'Die Dienste, denen Sie zugestimmt haben, sind an. Über „Cookie-Einstellungen“ im Fußbereich schalten Sie sie aus.')],
+  ['withdrawn', t('Onayınızı geri aldınız. Sonraki sayfadan başlayarak hiçbir ölçüm hizmeti yüklenmez.', 'You have withdrawn your consent. From the next page on, no measurement service loads.', 'Sie haben Ihre Einwilligung widerrufen. Ab der nächsten Seite lädt kein Messdienst mehr.')],
   ['signal-kept', t('Tarayıcınız itiraz sinyali gönderiyor. Bu yüzden size onay sormadık.', 'Your browser sends an opt-out signal, so we did not ask for consent.', 'Ihr Browser sendet ein Widerspruchssignal. Deshalb haben wir nicht nach einer Einwilligung gefragt.')],
   ['signal-overruled', t('Tarayıcınız itiraz sinyali gönderiyor. Ama siz bu sitede kendiniz onay verdiniz. Sizin kararınız geçerlidir.', 'Your browser sends an opt-out signal, but you agreed on this website yourself. Your own choice counts.', 'Ihr Browser sendet ein Widerspruchssignal. Sie haben auf dieser Website aber selbst zugestimmt. Ihre eigene Wahl gilt.')],
   ['signal-california', t('Kaliforniya’da bu sinyal, verinin paylaşılmasına itiraz sayılır. Paylaşım kapalı.', 'In California this signal counts as opting out of sharing. Sharing is off.', 'In Kalifornien gilt dieses Signal als Widerspruch gegen die Weitergabe. Die Weitergabe ist aus.')],
@@ -61,7 +62,7 @@ const states = [
       {PLACES.map((id) => <label><input type="radio" name="privacy-place" value={id} autocomplete="off" />{places[id].name}</label>)}
     </Segments>
   </fieldset>
-  <div class="answer" aria-live="polite">
+  <div class="answer">
     {PLACES.map((id) => (
       <div data-action={`place-${id}`}>
         <h3>{places[id].name}</h3>
@@ -78,16 +79,21 @@ const states = [
   import { actions, placeOf } from '../lib/privacy-rules.mjs';
   const root = document.querySelector<HTMLElement>('[data-privacy-place]')!;
   const inputs = [...root.querySelectorAll<HTMLInputElement>('input')];
-  const facts = { place: placeOf(Intl.DateTimeFormat().resolvedOptions().timeZone), signal: (navigator as any).globalPrivacyControl === true, consent: false };
-  const look = () => { const c = (window as any).consent; facts.consent = !!(c && (c.analytics || c.marketing)); };
+  const facts = { place: placeOf(Intl.DateTimeFormat().resolvedOptions().timeZone), signal: (navigator as any).globalPrivacyControl === true, consent: false, withdrawn: false };
+  const look = () => {
+    const c = (window as any).consent;
+    const was = facts.consent;
+    facts.consent = !!(c && (c.analytics || c.marketing));
+    facts.withdrawn = !facts.consent && (was || facts.withdrawn);
+  };
   const run = () => {
     look();
-    const now = actions('open', facts);
+    const now = actions(facts);
     root.querySelectorAll<HTMLElement>('[data-action]').forEach((el) => { el.hidden = !now.includes(el.dataset.action!); });
   };
   for (const input of inputs) {
     input.checked = input.value === facts.place;
-    input.addEventListener('change', () => { facts.place = input.value; run(); });
+    input.addEventListener('change', () => { root.querySelector('.answer')!.setAttribute('aria-live', 'polite'); facts.place = input.value; run(); });
   }
   document.addEventListener('consentchange', run);
   run();

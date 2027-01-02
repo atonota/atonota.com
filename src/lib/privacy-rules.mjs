@@ -5,7 +5,7 @@
 const EEA = ('Amsterdam Athens Berlin Bratislava Brussels Bucharest Budapest Busingen Copenhagen Dublin Helsinki Lisbon Ljubljana ' +
   'Luxembourg Madrid Malta Mariehamn Oslo Paris Prague Riga Rome Sofia Stockholm Tallinn Vaduz Vienna Vilnius Warsaw Zagreb')
   .split(' ').map((city) => `Europe/${city}`)
-  .concat('Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Reykjavik', 'Africa/Ceuta', 'Asia/Nicosia', 'Asia/Famagusta', 'Arctic/Longyearbyen');
+  .concat('Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Reykjavik', 'Africa/Ceuta', 'Asia/Nicosia', 'Asia/Famagusta', 'Arctic/Longyearbyen', 'Indian/Reunion', 'Indian/Mayotte', 'America/Martinique', 'America/Guadeloupe', 'America/Marigot', 'America/Cayenne');
 const ZONES = {
   'Europe/Istanbul': 'tr', 'Asia/Istanbul': 'tr', Turkey: 'tr',
   'Europe/London': 'uk', 'Europe/Belfast': 'uk', GB: 'uk',
@@ -18,15 +18,17 @@ export const PLACES = ['eu', 'tr', 'uk', 'california', 'india', 'other'];
 export const placeOf = (zone) => ZONES[zone] ?? (EEA.includes(zone) ? 'eu' : 'other');
 
 /**
- * Facts: place, signal (the browser sends Global Privacy Control), consent (a measurement service is allowed).
- * Several rules can answer one event; a rule can look at several facts.
+ * The events are in PrivacyPlace.astro: the page opens, the visitor chooses a place, the consent changes.
+ * Facts: place, signal (the browser sends Global Privacy Control), consent (a measurement service is allowed),
+ * withdrawn (consent was taken back on this page). Several rules can answer; a rule can look at several facts.
  */
 export const RULES = [
-  { on: ['open', 'place'], when: () => true, then: (f) => `place-${f.place}` },
-  { on: ['open', 'consent'], when: (f) => f.consent, then: () => 'measure-on' },
-  { on: ['open', 'consent'], when: (f) => !f.consent, then: () => 'measure-off' },
-  { on: ['open', 'consent'], when: (f) => f.signal && !f.consent, then: () => 'signal-kept' },
-  { on: ['open', 'consent'], when: (f) => f.signal && f.consent, then: () => 'signal-overruled' },
-  { on: ['open', 'place', 'consent'], when: (f) => f.signal && f.place === 'california' && !f.consent, then: () => 'signal-california' },
+  { when: () => true, then: (f) => `place-${f.place}` },
+  { when: (f) => f.consent, then: () => 'measure-on' },
+  { when: (f) => !f.consent && !f.withdrawn, then: () => 'measure-off' },
+  { when: (f) => !f.consent && f.withdrawn, then: () => 'withdrawn' },
+  { when: (f) => f.signal && !f.consent && !f.withdrawn, then: () => 'signal-kept' },
+  { when: (f) => f.signal && f.consent, then: () => 'signal-overruled' },
+  { when: (f) => f.signal && f.place === 'california' && !f.consent && !f.withdrawn, then: () => 'signal-california' },
 ];
-export const actions = (event, facts) => RULES.filter((r) => r.on.includes(event) && r.when(facts)).map((r) => r.then(facts));
+export const actions = (facts) => RULES.filter((r) => r.when(facts)).map((r) => r.then(facts));

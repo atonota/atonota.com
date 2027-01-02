@@ -55,7 +55,7 @@ export const PRODUCTS = [
   {
     name: corecore.name, record: 'corecore', url: corecore.devUrl,
     text: [
-      'Birden çok şirket aynı uygulamayı kullanabilsin diye yazıldı. Her şirket kendi verisini ve yetkilerini ayrı yönetir.',
+      'Birden çok şirket aynı uygulamayı kullanabilsin diye yazıldı. Her şirket kendi verisini ve yetkilerini ayrı yönetecek.',
       'It lets several companies use the same application. Each company will manage its own data and permissions.',
       'Damit nutzen mehrere Unternehmen dieselbe Anwendung. Jedes Unternehmen soll seine Daten und Rechte selbst verwalten.',
     ],
@@ -68,7 +68,7 @@ export const PRODUCTS = [
       'It lets people sign in to several applications with one account. Each application sets its own permissions.',
       'Damit genügt ein Konto für die Anmeldung bei mehreren Anwendungen. Die Rechte legt jede Anwendung selbst fest.',
     ],
-    state: ['Kaynak kodu herkese açık. Canlı giriş hizmeti bugün kapalı.', 'The source code is public. There is no live sign-in service today.', 'Der Quellcode ist öffentlich. Einen Live-Anmeldedienst gibt es heute nicht.'],
+    state: ['Kaynak kodu herkese açık. Canlı giriş hizmeti bugün yok.', 'The source code is public. There is no live sign-in service today.', 'Der Quellcode ist öffentlich. Einen Live-Anmeldedienst gibt es heute nicht.'],
   },
   {
     name: [`${PLANS.products} ürün planı`, `${PLANS.products} product plans`, `${PLANS.products} Produktpläne`], page: 'product_vision',

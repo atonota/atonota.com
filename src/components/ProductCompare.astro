@@ -116,10 +116,10 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
   </section>
   <section aria-labelledby="all-facts">
     <h2 id="all-facts">{t('Bütün ürünlerin bilgileri','Facts about every product','Angaben zu allen Produkten')}</h2>
-    <p>{t('Bir ürüne basın. Bilgileri altında açılır.','Press a product. Its facts open below it.','Wählen Sie ein Produkt. Die Angaben öffnen sich darunter.')}</p>
+    <p>{t('Bir ürüne basın. Bilgileri altında açılır. Plan aşamasındaki ürünlerde bu bilgiler hedefi anlatır.','Press a product. Its facts open below it. For planned products, they describe the goal.','Wählen Sie ein Produkt. Die Angaben öffnen sich darunter. Bei geplanten Produkten beschreiben sie das Ziel.')}</p>
     {products.map(({id,title,href})=>
       <details class="facts-of" data-facts={id} data-title={title} data-href={href}>
-        <summary>{title}<Icon name="chevron" class="chevron" /></summary>
+        <summary><span>{title}</span><Icon name="chevron" class="chevron" /></summary>
         <dl>{ROWS.filter(key=>(data[id].rows as any)[key]?.length).map(key=><div data-fact={key}>
           <dt>{labels[key]}</dt>
           {(data[id].rows as any)[key].map(([name,text]:[string,string])=><dd>{name && <strong>{name}:</strong>} <span>{text}</span></dd>)}
@@ -343,6 +343,7 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
   section > p {color:var(--c-ink-2);}
   .facts-of {border-block-end:var(--line-w) solid var(--c-line);}
   .facts-of summary {display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);min-block-size:var(--hit);padding-block:var(--sp-2);font-weight:var(--fw-medium);cursor:pointer;list-style:none;}
+  .facts-of summary > span {min-inline-size:0;overflow-wrap:break-word;}
   .facts-of summary::-webkit-details-marker {display:none;}
   .facts-of dl {display:grid;gap:var(--sp-4);margin-block:var(--sp-2) var(--sp-4);max-inline-size:var(--text-max);}
   .facts-of dt {font-weight:var(--fw-medium);}

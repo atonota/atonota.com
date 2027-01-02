@@ -115,10 +115,12 @@ const policy = ctx.page('cookies');
     var skip = document.querySelector('[data-consent-skip]');
     if (!box) return;
     var d = document.documentElement;
+    var signal = navigator.globalPrivacyControl === true;
     var read = () => {
       try {
         var v = JSON.parse(localStorage.getItem(KEY) || 'null');
-        return v && v.v === VERSION ? v : null;
+        // Under an opt-out signal (Global Privacy Control), only a choice made under that signal counts.
+        return v && v.v === VERSION && (!signal || v.signal) ? v : null;
       } catch (e) {
         return null;
       }
@@ -298,7 +300,7 @@ const policy = ctx.page('cookies');
       setTimeout(done, ms + 20);
     };
     var save = (analytics, marketing) => {
-      state = { v: VERSION, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10) };
+      state = { v: VERSION, analytics: analytics, marketing: marketing, date: new Date().toISOString().slice(0, 10), signal: signal || undefined };
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       publish(state);
       press = last;
@@ -388,7 +390,7 @@ const policy = ctx.page('cookies');
     publish(state);
     // Global Privacy Control: the browser has already refused for the visitor, so nothing is asked and nothing loads.
     // The footer button still opens the banner, and the visitor's own choice counts.
-    var ask = () => { if (navigator.globalPrivacyControl !== true) show(); };
+    var ask = () => { if (!signal) show(); };
     // While the language window may still open (LanguageDialog.astro), the first question waits for its
     // end. The visitor may have decided elsewhere by then, so the stored choice is read again.
     if (d.hasAttribute('data-language-wait')) document.addEventListener('languagesettled', () => {

@@ -63,7 +63,7 @@ translations:
     status: published
     title: corecore
     slug: corecore
-    summary: "{{corecore}}, birden çok şirketin aynı uygulamayı kullanması için yazıldı. Her şirket kendi verisini ve yetkilerini ayrı yönetir."
+    summary: "{{corecore}}, birden çok şirketin aynı uygulamayı kullanması için yazıldı. Her şirket kendi verisini ve yetkilerini ayrı yönetecek."
     tagline: "Şirketlere özgü veri ve yetki yönetimi"
     sector: "Uygulama altyapısı"
     body: |

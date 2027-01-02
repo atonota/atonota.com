@@ -16,10 +16,9 @@ test('home pages identify the investor and offer 15 investment paths', async ({ 
   }
 });
 
-// The owner reported the lawyer's approval of the privacy and cookie texts on 27 December 2026. The other legal texts are still drafts.
-// The revised privacy text now describes the founder draft and awaits review.
-const REVIEWED = ['cookies'];
-const DRAFT_WORDS = /Entwurf|rechtliche Prüfung|juristische Prüfung|\bdraft\b|legal review|lawyers?\b|taslak|hukukçu|hukuki inceleme|hukuken incelen|rechtlich geprüft|legally reviewed/i;
+// The owner reported the lawyer's approval of these texts on 2 January 2027. The other legal texts are still drafts.
+const REVIEWED = ['privacy', 'cookies', 'terms'];
+const DRAFT_WORDS = /Entwurf:|Entwurf vom|rechtliche Prüfung|juristische Prüfung|Draft:|draft dated|legal review|lawyers?\b|Taslak:|Bu taslak|hukukçu|hukuki inceleme|hukuken incelen|rechtlich geprüft|legally reviewed/i;
 
 test('legal texts show their review status, with company details first on the legal notice', async ({ page }) => {
   const notice: Record<string, string> = { 'de-DE': 'Entwurf: rechtliche Prüfung ausstehend', 'en-GB': 'Draft: awaiting legal review', 'en-US': 'Draft: awaiting legal review', 'tr-TR': 'Taslak: hukukçu onayı bekliyor' };

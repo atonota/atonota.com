@@ -10,15 +10,16 @@ test('the time zone gives the place; an unknown zone is somewhere else', () => {
 });
 
 test('rules look at place, choice and browser signal together', () => {
-  for (const place of PLACES) assert.deepEqual(actions('open', { place, signal: false, consent: false }), [`place-${place}`, 'measure-off']);
-  assert.deepEqual(actions('open', { place: 'california', signal: true, consent: false }), ['place-california', 'measure-off', 'signal-kept', 'signal-california']);
-  assert.deepEqual(actions('open', { place: 'tr', signal: true, consent: false }), ['place-tr', 'measure-off', 'signal-kept']);
-  assert.deepEqual(actions('consent', { place: 'california', signal: true, consent: true }), ['measure-on', 'signal-overruled']);
+  for (const place of PLACES) assert.deepEqual(actions({ place, signal: false, consent: false }), [`place-${place}`, 'measure-off']);
+  assert.deepEqual(actions({ place: 'california', signal: true, consent: false }), ['place-california', 'measure-off', 'signal-kept', 'signal-california']);
+  assert.deepEqual(actions({ place: 'tr', signal: true, consent: false }), ['place-tr', 'measure-off', 'signal-kept']);
+  assert.deepEqual(actions({ place: 'tr', signal: false, consent: false, withdrawn: true }), ['place-tr', 'withdrawn']);
+  assert.deepEqual(actions({ place: 'california', signal: true, consent: true }), ['place-california', 'measure-on', 'signal-overruled']);
 });
 
 test('no page says that something is still being made (owner, 2 January 2027)', () => {
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : e.name.endsWith('.html') ? [`${dir}/${e.name}`] : []));
-  const banned = /geliştiriliyor|geliştirilmekte|geliştirme aşama|yapım aşama|(?<!not )\b(is|are|still|currently|products|software|platforms) (still |currently )?in development|being developed|under development|(ist|sind|Software|Produkte|Plattform(en)?|noch|sich) (noch )?in (der )?Entwicklung\b|wird derzeit entwickelt|wird noch gebaut|werden (noch|gerade) gebaut/iu;
+  const banned = /geliştiriliyor|geliştirme sürüyor|development continues|Entwicklung läuft|idpass (is being prepared|wird [^.]*vorbereitet)|sistem henüz çalışmıyor|signal(ini|ini site)? [^.]*henüz okumaz|geliştirilmekte|geliştirme aşama|yapım aşama|(?<!not )\b(is|are|still|currently|products|software|platforms) (still |currently )?in development|being developed|under development|(ist|sind|Software|Produkte|Plattform(en)?|noch|sich) (noch )?in (der )?Entwicklung\b|wird derzeit entwickelt|wird noch gebaut|werden (noch|gerade) gebaut/iu;
   const found = [];
   for (const file of walk('dist')) {
     const text = readFileSync(file, 'utf8').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');

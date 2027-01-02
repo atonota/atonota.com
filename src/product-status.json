@@ -10,7 +10,7 @@
     },
     "idp-pass": {
       "labels": {
-        "tr-TR": "Kaynak kodu herkese açık. Canlı giriş hizmeti bugün kapalı.",
+        "tr-TR": "Kaynak kodu herkese açık. Canlı giriş hizmeti bugün yok.",
         "de-DE": "Der Quellcode ist öffentlich. Einen Live-Anmeldedienst gibt es heute nicht.",
         "en-GB": "The source code is public. There is no live sign-in service today."
       }

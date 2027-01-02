@@ -208,8 +208,8 @@ export function idpassPage(t) {
         title: t('Kurum girişi ve alan adı', 'Company sign-in and domain', 'Firmenanmeldung und Domain'),
         lead: t(
           'Birçok kurum çalışan hesaplarını kendi sisteminde tutar. idpass bu sistemle konuşacak biçimde tasarlandı.',
-          'Many organisations keep staff accounts in a system of their own. idpass is being prepared to work with it.',
-          'Viele Organisationen führen Konten ihrer Beschäftigten im eigenen System. idpass wird auf die Zusammenarbeit damit vorbereitet.',
+          'Many organisations keep staff accounts in a system of their own. idpass is designed to work with it.',
+          'Viele Organisationen führen Konten ihrer Beschäftigten im eigenen System. idpass ist für die Zusammenarbeit damit ausgelegt.',
         ),
         items: [
           item('extra', t('Microsoft Entra ve SAML', 'Microsoft Entra and SAML', 'Microsoft Entra und SAML'), t('Çalışan, iş yerindeki hesabıyla girer. Kişisel Microsoft hesabı bu yolda geçmez. SAML, iki sistemin giriş bilgisini paylaştığı ortak bir yöntemdir.', 'Employees use their work account. A personal Microsoft account does not work here. SAML is a common way for two systems to share a sign-in.', 'Beschäftigte nutzen ihr Firmenkonto. Ein privates Microsoft-Konto gilt hier nicht. SAML ist ein verbreiteter Weg, eine Anmeldung zwischen Systemen weiterzugeben.')),

@@ -2,9 +2,9 @@ id: privacy
 type: page
 owner: legal
 legal: true
-legal_draft: true
+legal_draft: false
 written: "2027-01-02"
-# Earlier version reviewed on 27 December. The new draft describes the local email workflow.
+# Approved by a lawyer (owner, 2 January 2027).
 # Hosting: the site is moving from GitHub Pages to our own server in Germany. The name of the
 # hosting company stays out of the site (white label guard, owner's order of 1 December 2026). When the move is
 # complete, remove the last paragraph of `hosting` and the GitHub sentence in `transfers` in every language.
@@ -67,7 +67,7 @@ translations:
       rules:
         title: Regeln nach Ihrem Standort
         md: |
-          Wenn Sie diese Seite öffnen, schätzt die Website Ihren Standort. Dann zeigt sie das Gesetz, die Antwortfrist und die Behörde für diesen Ort.
+          Wenn Sie diese Seite öffnen, schätzt die Website Ihren Standort. Dann zeigt sie das Gesetz, die Antwortfrist und die Behörde für diesen Ort. Für Orte außerhalb der Liste zeigt sie allgemeine Angaben.
 
           Die Messregel ist überall gleich. Wo Sie auch sind: Ohne Ihre Einwilligung lädt kein Messdienst.
 
@@ -179,7 +179,7 @@ translations:
 
           Stimmen Sie der Analyse zu, gehen diese Daten an Google, Yandex und Microsoft. Stimmen Sie nur dem Marketing zu, erhält allein Google Ihre IP-Adresse. Der CCPA kann das als Weitergabe („sharing“) einordnen. Mit der Schaltfläche „Cookie-Einstellungen“ im Fußbereich beenden Sie die Weitergabe.
 
-          Die Website liest das Signal Global Privacy Control. Mit diesem Signal widerspricht Ihr Browser der Weitergabe. Die Website fragt dann nicht nach einer Einwilligung und lässt die Weitergabe ausgeschaltet. Stimmen Sie später selbst zu, gilt Ihre eigene Wahl.
+          Die Website liest das Signal Global Privacy Control. Mit diesem Signal widerspricht Ihr Browser der Weitergabe. Die Website fragt dann nicht nach einer Einwilligung und lässt die Weitergabe ausgeschaltet. Eine Einwilligung von früher gilt dann nicht mehr. Stimmen Sie bei aktivem Signal erneut selbst zu, gilt Ihre eigene Wahl.
 
           Wir behandeln Sie nicht anders, weil Sie Ihre Rechte nutzen.
       exercise:
@@ -253,7 +253,7 @@ translations:
       rules:
         title: Rules that follow your location
         md: |
-          When you open this page, the website estimates where you are. It then shows the law, the response time and the authority for that place.
+          When you open this page, the website estimates where you are. It then shows the law, the response time and the authority for that place. For places that are not listed, it shows general information.
 
           The measurement rule is the same everywhere. Wherever you are, no measurement service loads without your consent.
 
@@ -365,7 +365,7 @@ translations:
 
           If you agree to analytics, this data goes to Google, Yandex and Microsoft. If you agree only to marketing, only Google receives your IP address. The CCPA may treat this as “sharing”. To stop it, use the “Cookie settings” button in the footer.
 
-          The website reads the Global Privacy Control signal, an opt-out sent by your browser. It then does not ask for consent and keeps sharing switched off. If you agree yourself later, your own choice counts.
+          The website reads the Global Privacy Control signal, an opt-out sent by your browser. It then does not ask for consent and keeps sharing switched off. Consent you gave before the signal no longer counts. If you agree again while the signal is on, your own choice counts.
 
           We do not treat you differently because you use your rights.
       exercise:
@@ -439,7 +439,7 @@ translations:
       rules:
         title: Konuma göre çalışan kurallar
         md: |
-          Sayfayı açtığınızda site bulunduğunuz yeri tahmin eder. Sonra o yerdeki yasayı, yanıt süresini ve başvuracağınız makamı gösterir.
+          Sayfayı açtığınızda site bulunduğunuz yeri tahmin eder. Sonra o yerdeki yasayı, yanıt süresini ve başvuracağınız makamı gösterir. Listede olmayan yerler için genel bilgi verir.
 
           Ölçüm kuralı her yerde aynıdır. Nerede olursanız olun, onayınız olmadan hiçbir ölçüm hizmeti yüklenmez.
 
@@ -551,7 +551,7 @@ translations:
 
           Analize onay verirseniz bu veriler Google, Yandex ve Microsoft şirketlerine gider. Yalnızca pazarlamaya onay verirseniz IP adresiniz yalnızca Google'a gider. CCPA bunu “paylaşma” sayabilir. Paylaşımı durdurmak için sayfanın altındaki “Çerez ayarları” düğmesini kullanın.
 
-          Site, Global Privacy Control sinyalini okur. Bu sinyal tarayıcınızın gönderdiği bir itirazdır. Site bu sinyali alınca size onay sormaz ve paylaşımı kapalı tutar. Sonra kendiniz onay verirseniz sizin kararınız geçerlidir.
+          Site, Global Privacy Control sinyalini okur. Bu sinyal tarayıcınızın gönderdiği bir itirazdır. Site bu sinyali alınca size onay sormaz ve paylaşımı kapalı tutar. Sinyalden önce verdiğiniz onay da geçersiz olur. Sinyal açıkken kendiniz yeniden onay verirseniz sizin kararınız geçerlidir.
 
           Haklarınızı kullandığınız için size farklı davranmayız.
       exercise:
