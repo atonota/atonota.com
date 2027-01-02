@@ -464,7 +464,7 @@ for (const path of SAMPLE_PAGES) {
       const where = `${width} x ${height}${root !== 16 ? ', text 200 %' : ''}`;
       // Opening the same address again is a reload, and a reload may restore the last scroll position.
       await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-      await expect(tab(page)).toBeInViewport();
+      await expect(tab(page)).toBeInViewport({ ratio: 0.99 });
       expect(await covered(page), where).toEqual([]);
       expect(await pageOverflow(page), `overflow at ${where}`).toBeLessThanOrEqual(0);
       const fixed = await tab(page).evaluate((el) => getComputedStyle(el).position === 'fixed');
