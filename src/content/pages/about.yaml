@@ -93,7 +93,7 @@ translations:
         rows:
           - ["15 Technologiefelder", "Themen unserer technischen und wirtschaftlichen Investitionsanalyse", "Keine Aussage über 15 bestehende Beteiligungen", "Investitionsschwerpunkte"]
           - ["Portfolio", "Beteiligungen mit ausdrücklicher Freigabe zur öffentlichen Nennung", "Keine vollständige Liste vertraulicher Gespräche oder Konditionen", "Portfolio"]
-          - ["{{corecore}} und {{idpass}}", "Softwarearchitekturen der Gruppe im Entwicklungsstadium", "Noch kein geöffneter produktiver Betrieb oder Zahlungsverkehr", "Produktstatus"]
+          - ["{{corecore}} und {{idpass}}", "Beteiligungen von {{holding}}, beide in Entwicklung", "Noch kein geöffneter produktiver Betrieb oder Zahlungsverkehr", "Produktstatus"]
           - ["73 Produktpläne", "Langfristiger Modulkatalog innerhalb der {{corecore}} Produktvision", "Keine 73 eigenständigen Tochtergesellschaften", "Produktvision"]
         note: Jede Statusangabe stützt sich auf das dokumentierte Prüfdatum im Produktstatus und im Impressum.
       governance:
@@ -174,7 +174,7 @@ translations:
         rows:
           - ["15 technology fields", "Domains of ongoing technical and economic investment research", "Does not indicate 15 completed company investments", "Investment focus"]
           - ["Portfolio records", "Equity stakes published with explicit permission from the parties", "Not an exhaustive list of confidential holdings or deal terms", "Portfolio"]
-          - ["{{corecore}} and {{idpass}}", "Software architectures currently in active development", "Not yet open for live commercial registration or billing", "Product status"]
+          - ["{{corecore}} and {{idpass}}", "{{holding}} investments, both in development", "Not yet open for live commercial registration or billing", "Product status"]
           - ["73 planned products", "Long-term application module catalogue for {{corecore}}", "Does not represent 73 separate subsidiary companies", "Product vision"]
         note: Availability and corporate statements are anchored to the verification dates recorded in product status and the legal notice.
       governance:
@@ -255,7 +255,7 @@ translations:
         rows:
           - ["15 teknoloji alanı", "Teknik ve ekonomik yatırım araştırması yürüttüğümüz konular", "15 ayrı şirkete yatırım yapıldığını göstermez", "Yatırım alanları"]
           - ["Portföy açıklamaları", "Tarafların açık yayın izniyle duyurulan sermaye ortaklıkları", "Gizli görüşmelerin tamamını veya sözleşme şartlarını içermez", "Portföy"]
-          - ["{{corecore}} ve {{idpass}}", "Geliştirme aşamasındaki kimlik ve iş yazılımı mimarileri", "Canlı kayıt veya ticari satışın açıldığını göstermez", "Ürün durumu"]
+          - ["{{corecore}} ve {{idpass}}", "{{holding}} yatırımları, ikisi de geliştiriliyor", "Canlı kayıt veya ticari satışın açıldığını göstermez", "Ürün durumu"]
           - ["73 ürün planı", "{{corecore}} ürün vizyonundaki uzun vadeli uygulama kataloğu", "73 ayrı bağlı şirket bulunduğu anlamına gelmez", "Ürün vizyonu"]
         note: Ürün erişim bilgileri ve kurumsal kayıtlar, ürün durumu ile künye sayfalarındaki kontrol tarihlerine dayanır.
       governance:
