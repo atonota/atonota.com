@@ -39,6 +39,8 @@ import PressRoom from '../components/press/PressRoom.astro';
 import PressHead from '../components/press/PressHead.astro';
 import BrandCentre from '../components/brand/BrandCentre.astro';
 import BrandHead from '../components/brand/BrandHead.astro';
+import EasySummary from '../components/EasySummary.astro';
+import Glossary from '../components/Glossary.astro';
 import status from '../product-status.json';
 import ProductStatus from '../components/ProductStatus.astro';
 
@@ -64,6 +66,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 ---
 {!hero && (
   <PageHead ctx={ctx} title={tr.title} lead={tr.summary} trail={trail} image={record.image} where={where}>
+    <EasySummary ctx={ctx} id={record.id} />
     {record.id === 'accessibility' && <div class="actions"><button class="btn btn-secondary" type="button" data-access-open hidden>{ctx.t('access.open')}</button></div>}
     {record.id === 'cookies' && <button class="btn btn-secondary" type="button" data-consent-policy hidden>{ctx.t('footer.cookieSettings')}</button>}
     {record.id === 'contact' && <MailLink slot="first" />}
@@ -156,7 +159,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
 {record.id === 'work' && <Sections ctx={ctx} record={{ ...record, sections: (record.sections ?? []).filter((s: any) => ['team', 'disciplines'].includes(s.id)) }} where={where} />}
 {!hero && record.id !== 'trust' && <Institution ctx={ctx} id={record.id} />}
 {record.id === 'investment_focus' && <FocusMap ctx={ctx} directory />}
-{!hero && !record.legal && !['trust', 'product_status', 'site_map', 'ecosystem', 'cases', 'media', 'brand'].includes(record.id) && (guide
+{!hero && !record.legal && !['trust', 'product_status', 'site_map', 'glossary', 'ecosystem', 'cases', 'media', 'brand'].includes(record.id) && (guide
   ? <GuideLab lang={lang} path={path} ctx={ctx} />
   : <CompanyLab lang={lang} path={path} ctx={ctx} record={record} />)}
 {record.id === 'product_vision' && <ProductVision ctx={ctx} texts={tr.texts} />}
@@ -203,6 +206,7 @@ const toc = record.legal && record.id !== 'impressum' ? (record.sections ?? []).
     <div class="wrap"><DraftNotice ctx={ctx} record={record} /></div>
   </div>
 )}
+{record.id === 'glossary' && <Glossary ctx={ctx} />}
 {record.id === 'site_map' && <SiteMap ctx={ctx} record={record} />}
 {(record.id.startsWith('industry_') || ['pitch','pilot','validation','diligence','metrics','founder_faq'].includes(record.id)) && <IndustryReview ctx={ctx} id={record.id} />}
 {record.id.startsWith('focus_') && <FieldReview ctx={ctx} id={record.id} />}

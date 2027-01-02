@@ -13,13 +13,17 @@ const text = root.dataset as Record<string, string>;
 const pages = (n: number) => (n === 1 ? text.one : text.other).replace('{count}', String(n));
 
 const element = (tag: string, className: string, content = '') => Object.assign(document.createElement(tag), { className, textContent: content });
-const link = (page: { title: string; href: string }, className = 'map-link') => Object.assign(element('a', className, page.title), { href: page.href }) as HTMLAnchorElement;
+const link = (page: { title: string; href: string; label?: string | null }, className = 'map-link') => {
+  const a = Object.assign(element('a', className, page.title), { href: page.href }) as HTMLAnchorElement;
+  if (page.label) a.setAttribute('aria-label', page.label);
+  return a;
+};
 
 const entries = $$('[data-page]', tree).map((node) => {
   const a = $<HTMLAnchorElement>('.row a', node);
   const place = [$('.part-head h3', node.closest('.part')!), node.closest('.group')?.querySelector('h4')].map((h) => h?.textContent ?? '').filter(Boolean);
   return makeEntry({
-    node, places: place, place: place.join(' '), key: node.dataset.page!, title: a.textContent!, href: a.getAttribute('href')!, terms: node.dataset.terms!,
+    node, places: place, place: place.join(' '), key: node.dataset.page!, title: a.textContent!, label: a.getAttribute('aria-label'), href: a.getAttribute('href')!, terms: node.dataset.terms!,
     summary: $('.info-text', node).textContent!, kind: node.dataset.kind!, roles: node.dataset.roles!.split(' '),
   });
 }) as any[];
@@ -117,7 +121,7 @@ function choose(entry: any) {
       list.append(item);
     }
     info.prepend(element('p', 'info-title', entry.title));
-    info.append(link({ title: text.openPage, href: entry.href }, 'btn btn-secondary'), element('p', 'info-label', text.relatedTitle), list);
+    info.append(link({ title: text.openPage, href: entry.href, label: `${text.openPage}: ${entry.title}` }, 'btn btn-secondary'), element('p', 'info-label', text.relatedTitle), list);
     $('.btn', info).setAttribute('aria-label', `${text.openPage}: ${entry.title}`);
   }
   entry.node.dataset.current = '';

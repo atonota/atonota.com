@@ -1,0 +1,19 @@
+---
+// "In plain words": a closed line under the page title that opens into a short, easy summary (src/data/easy.mjs).
+import Icon from './Icon.astro';
+import { EASY } from '../data/easy.mjs';
+interface Props { ctx: any; id: string }
+const { ctx, id } = Astro.props;
+const text = (EASY as any)[id]?.[ctx.locale];
+---
+{text && (
+  <details class="easy">
+    <summary>{ctx.t('meta.easy')}<span class="chevron"><Icon name="chevron" /></span></summary>
+    <ul>{text.map((line: string) => <li>{line}</li>)}</ul>
+  </details>
+)}
+<style>
+  .easy { margin-block-start: var(--sp-3); max-inline-size: var(--measure, 36rem); }
+  summary { display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: var(--hit); padding-inline: var(--sp-1); margin-inline-start: calc(-1 * var(--sp-1)); font-weight: var(--fw-medium); color: var(--c-primary-ink); cursor: pointer; }
+  ul { display: grid; gap: var(--sp-1); margin: var(--sp-1) 0 0; padding-inline-start: 1.2em; }
+</style>

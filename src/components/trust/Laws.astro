@@ -32,7 +32,7 @@ const rules = [
       <div class="intro">
         <h3>{t('Konuma göre çalışan kurallar', 'Rules that follow your location', 'Regeln nach Ihrem Standort')}</h3>
         <Status ctx={ctx} id="building" />
-        <p>{t('Gizlilik kuralını bulunduğunuz yere göre seçen bir sistem geliştiriyoruz. Sistem bu sitede henüz çalışmıyor. Bugün herkes için tek kural geçerlidir. Onayınız yoksa hiçbir ölçüm hizmeti yüklenmez.', 'We are developing a system that chooses the privacy rule according to where you are. It does not run on this site yet. Today one rule applies to everyone. Without your consent, no measurement service loads.', 'Wir entwickeln ein System, das die Datenschutzregel nach Ihrem Standort wählt. Auf dieser Website läuft es noch nicht. Heute gilt für alle eine Regel. Ohne Ihre Einwilligung lädt kein Messdienst.')}</p>
+        <p>{t('Gizlilik kuralını bulunduğunuz yere göre seçen bir sistem geliştiriliyor. Sistem bu sitede henüz çalışmıyor. Bugün herkes için tek kural geçerlidir. Onayınız yoksa hiçbir ölçüm hizmeti yüklenmez.', 'A system that chooses the privacy rule according to where you are is in development. It does not run on this site yet. Today one rule applies to everyone. Without your consent, no measurement service loads.', 'Ein System, das die Datenschutzregel nach Ihrem Standort wählt, ist in Entwicklung. Auf dieser Website läuft es noch nicht. Heute gilt für alle eine Regel. Ohne Ihre Einwilligung lädt kein Messdienst.')}</p>
         <a class="more" href={`${ctx.page('privacy')}#sec-rules`}>{t('Ayrıntıyı gizlilik bildiriminde okuyun', 'Read the details in the privacy notice', 'Zum Datenschutzhinweis')}<Icon name="arrow" /></a>
       </div>
       <ol>{rules.map(([name, text]) => <li><h4>{name}</h4><p>{text}</p></li>)}</ol>

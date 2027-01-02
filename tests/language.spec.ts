@@ -644,8 +644,8 @@ const STORED = {
 } as const;
 const NECESSARY = {
   'de-DE': 'Speichert Ihre Auswahl auf diesem Gerät, etwa Design und Barrierefreiheit. Immer aktiv.',
-  'en-GB': 'Keeps your consent, theme, language, accessibility and paused motion choices on this device. Always on.',
-  'en-US': 'Keeps your consent, theme, language, accessibility and paused motion choices on this device. Always on.',
+  'en-GB': 'Keeps choices such as consent, theme, language and accessibility on this device. Always on.',
+  'en-US': 'Keeps choices such as consent, theme, language and accessibility on this device. Always on.',
   'tr-TR': 'Onay, tema, dil, erişilebilirlik ve hareket seçiminizi bu cihazda saklar. Her zaman açık.',
 } as const;
 test('privacy notice and cookie policy describe the language entry in every language', async ({ page }) => {

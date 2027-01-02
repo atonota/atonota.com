@@ -15,7 +15,9 @@
     "themeToDark": "Dark theme",
     "themeToAuto": "Match system theme",
     "ogDefaultAlt": "The AtonotA mark: a peak crossed by a horizon line.",
-    "externalLink": "(external website)"
+    "externalLink": "(external website)",
+    "easy": "This page in plain words",
+    "glossaryParts": "Parts of the glossary"
   },
   "nav": {
     "founders": "Founders",
@@ -261,9 +263,9 @@
     "policy": "Read the cookie policy",
     "categories": "Categories",
     "necessary": "Strictly necessary",
-    "necessaryText": "Keeps your consent, theme, language, accessibility and paused motion choices on this device. Always on.",
+    "necessaryText": "Keeps choices such as consent, theme, language and accessibility on this device. Always on.",
     "analytics": "Analytics",
-    "analyticsText": "Google Analytics, Yandex Metrica and Microsoft Clarity show us which pages are read.",
+    "analyticsText": "Google, Yandex (Russia) and Microsoft measure visits. Yandex and Microsoft may record your actions.",
     "marketing": "Marketing",
     "marketingText": "We use no advertising service today. Google Tag Manager still loads. Google sees your IP address.",
     "accept": "Accept all",
@@ -346,6 +348,18 @@
           "forced": "Your device’s colours"
         }
       },
+      "colors": {
+        "name": "Colours",
+        "text": "Changes the colour of the text and the background. It also hides photographs. Your colours replace the theme and the contrast setting.",
+        "values": {
+          "normal": "Colours of the site",
+          "light": "Black on white",
+          "cream": "Black on cream",
+          "dark": "White on black",
+          "yellow": "Yellow on black",
+          "forced": "Colours of your device"
+        }
+      },
       "motion": {
         "name": "Motion",
         "text": "Stops transitions and moving graphics.",
@@ -418,5 +432,7 @@
   "toc": {
     "title": "On this page"
   },
-  "table": { "scrollHint": "The table is wider than the screen. Scroll it sideways to see the rest." }
+  "table": {
+    "scrollHint": "The table is wider than the screen. Scroll it sideways to see the rest."
+  }
 }

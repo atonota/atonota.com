@@ -6,6 +6,7 @@ import ReadingPaths from '../components/ReadingPaths.astro';
 // Repeated building blocks (figures, bars, quote, milestones) reuse the section renderer
 // with a small section list built from the record.
 import PageHead from '../components/PageHead.astro';
+import EasySummary from '../components/EasySummary.astro';
 import ProductDetail from '../components/ProductDetail.astro';
 import IdpassFlow from '../components/IdpassFlow.astro';
 import IdpassDetail from '../components/IdpassDetail.astro';
@@ -150,6 +151,7 @@ const band = BANDS[collection] && collection !== 'portfolio' ? { href: ctx.page(
     {requestReport && <a class="btn btn-primary" href={requestReport}>{ctx.t('report.request')}<Icon name="arrow" /></a>}
     {listing && <a class="btn btn-secondary" href={listing}>{ctx.t(`detail.back.${collection}`)}</a>}
   </div>
+  <EasySummary ctx={ctx} id={where} />
 </PageHead>
   {detailed && <IdpassFlow ctx={ctx} record={record} />}
   {overview && <ProductOverview copy={overview} locale={locale}><ProductFlow flow={pick(corecoreFlow, locale)} locale={locale} /></ProductOverview>}

@@ -77,6 +77,7 @@ export const PAGE_REGISTRY = withAmerican({
   cookies: { 'de-DE': ['Cookie-Richtlinie', '/rechtliches/cookies'], 'en-GB': ['Cookie policy', '/legal/cookies'], 'tr-TR': ['Çerez politikası', '/yasal/cerezler'] },
   terms: { 'de-DE': ['Nutzungsbedingungen', '/rechtliches/nutzungsbedingungen'], 'en-GB': ['Terms of use', '/legal/terms'], 'tr-TR': ['Kullanım koşulları', '/yasal/kullanim-kosullari'] },
   accessibility: { 'de-DE': ['Barrierefreiheit', '/barrierefreiheit'], 'en-GB': ['Accessibility', '/accessibility'], 'tr-TR': ['Erişilebilirlik', '/erisilebilirlik'] },
+  glossary: { 'de-DE': ['Glossar', '/glossar'], 'en-GB': ['Glossary', '/glossary'], 'tr-TR': ['Sözlük', '/sozluk'] },
   site_map: { 'de-DE': ['Sitemap', '/sitemap'], 'en-GB': ['Sitemap', '/sitemap'], 'tr-TR': ['Site haritası', '/site-haritasi'] },
   thank_you: { 'de-DE': ['Danke', '/danke'], 'en-GB': ['Thank you', '/thank-you'], 'tr-TR': ['Teşekkürler', '/tesekkurler'] },
 });
@@ -143,7 +144,7 @@ export const FOOTER_COLUMNS = [
   { label: 'footer.technology', pages: ['product_vision', 'product_status', 'ecosystem', 'sectors', 'cases', 'research', 'open_source', 'trust'] },
   { label: 'footer.investment', pages: ['approach', 'investment_focus', 'portfolio', 'founder_library', 'founders', 'partners', 'capital', 'value_creation', 'investors', 'reports', 'calendar', 'shareholders', 'presentations'] },
 ];
-export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'];
+export const FOOTER_BOTTOM = ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'glossary', 'site_map'];
 
 /**
  * Parts of the visitor's site map: part id -> page ids. Pages below a listing page and detail records
@@ -156,7 +157,7 @@ export const SITEMAP_GROUPS = [
   { id: 'investors', pages: ['approach', 'investment_focus', 'portfolio', 'capital', 'value_creation', 'investors'] },
   { id: 'founders', pages: ['founders', 'partners', 'founder_library'] },
   { id: 'press', pages: ['media', 'brand', 'developments', 'news', 'contact', 'journal'] },
-  { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'site_map'] },
+  { id: 'legal', pages: ['impressum', 'privacy', 'cookies', 'terms', 'accessibility', 'glossary', 'site_map'] },
 ];
 
 /** Contact intents and the query parameters the contact page reads. */

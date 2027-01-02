@@ -17,6 +17,9 @@ const texts = ctx.tr(record).texts;
 const map = buildMap(ctx.routes, locale);
 const pages = pagesOf(map);
 const byKey = new Map(pages.map((p: any) => [p.key, p]));
+// A sector and a product may share a title; the product's link then says what it is (WCAG 2.4.9).
+const shared = pages.filter((p: any) => p.key.startsWith('products/') && pages.some((q: any) => q !== p && q.title === p.title));
+const twins = new Map<string, string>(shared.map((p: any) => [p.key, `${p.title} (${t('ürün planı', 'product plan', 'Produktplan')})`]));
 const name = (x: any) => x[locale];
 const steps = (n: number) => t(`${n} adım`, `${n} steps`, `${n} Schritte`);
 // Message patterns for the script; "{count}" is filled in there.
@@ -99,11 +102,11 @@ const summary = t('Özet', 'Summary', 'Kurzinfo');
           <details class="part" open>
             <summary class="part-head"><h3>{part.title ?? texts[`group-${part.id}`]?.title ?? part.id}</h3><span class="count" data-total-count={part.count}>{ctx.tp('sitemap.count', part.count)}</span><Icon name="chevron" class="chevron" /></summary>
             {texts[`group-${part.id}`]?.text && <p class="part-text">{texts[`group-${part.id}`].text}</p>}
-            {part.pages.length > 0 && <Rows pages={part.pages} label={summary} />}
+            {part.pages.length > 0 && <Rows pages={part.pages} label={summary} twins={twins} />}
             {part.groups.map((g: any) => (
               <details class="group">
                 <summary class="group-head"><h4>{g.title}</h4><span class="count" data-total-count={g.pages.length}>{ctx.tp('sitemap.count', g.pages.length)}</span><Icon name="chevron" class="chevron" /></summary>
-                <Rows pages={g.pages} label={summary} />
+                <Rows pages={g.pages} label={summary} twins={twins} />
               </details>
             ))}
           </details>

@@ -9,6 +9,7 @@ export const SETTINGS = {
   spacing: ['normal', 'wide', 'widest'],
   width: ['normal', 'narrow'],
   contrast: ['normal', 'high'],
+  colors: ['normal', 'light', 'cream', 'dark', 'yellow'],
   motion: ['normal', 'still'],
   links: ['normal', 'underlined'],
   targets: ['normal', 'large'],
@@ -17,7 +18,7 @@ export const SETTINGS = {
 };
 
 /** What the site does when nobody asks for anything else. */
-export const SITE = { text: '100', spacing: 'normal', width: 'normal', contrast: 'normal', motion: 'normal', links: 'normal', targets: 'normal', focus: 'bar', surfaces: 'normal' };
+export const SITE = { text: '100', spacing: 'normal', width: 'normal', contrast: 'normal', colors: 'normal', motion: 'normal', links: 'normal', targets: 'normal', focus: 'bar', surfaces: 'normal' };
 
 /** What each ready-made choice adds. A level only adds: it never names a site default, so it cannot switch off what the device asks for. */
 export const LEVELS = {
@@ -32,7 +33,7 @@ const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 
 /** The settings the device asks for. The same conditions stand as media queries in src/styles/access.css. */
 export const fromDevice = (signal) => ({
-  ...(signal.forcedColors ? { contrast: 'forced', focus: 'forced' } : signal.moreContrast ? { contrast: 'high' } : {}),
+  ...(signal.forcedColors ? { contrast: 'forced', colors: 'forced', focus: 'forced' } : signal.moreContrast ? { contrast: 'high' } : {}),
   ...(signal.lessMotion ? { motion: 'still' } : {}),
   ...(signal.lessTransparency ? { surfaces: 'solid' } : {}),
   ...(signal.coarse ? { targets: 'large' } : {}),
@@ -236,7 +237,7 @@ function buildDialog() {
     return el('fieldset', { 'data-access-setting': key, 'aria-describedby': `${id}-about ${id}-lock` },
       el('legend', {}, name),
       el('p', { class: 'hint', id: `${id}-about` }, text),
-      el('p', { class: 'access-lock', id: `${id}-lock`, hidden: true }, (key === 'motion' ? words.lockedMotion : key === 'contrast' || key === 'focus' ? words.lockedContrast : '')),
+      el('p', { class: 'access-lock', id: `${id}-lock`, hidden: true }, (key === 'motion' ? words.lockedMotion : key === 'contrast' || key === 'colors' || key === 'focus' ? words.lockedContrast : '')),
       el('div', { class: 'access-options' }, option(id, '', words.follow, '', pick), ...SETTINGS[key].map((value) => option(id, value, values[value], undefined, pick))));
   };
   return el('dialog', { class: 'access-dialog', 'aria-labelledby': 'access-details-title', 'aria-describedby': 'access-details-text' },

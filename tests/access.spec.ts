@@ -10,7 +10,7 @@ import { LEVELS, SETTINGS, record, tokens } from '../src/scripts/access.js';
 const KEY = 'atonota-access';
 const PAUSED = 'atonota-still';
 /** One page of every kind that differs in its head, its surfaces or its controls. */
-const KINDS = ['tr', 'de/branchen', 'tr/erisilebilirlik', 'tr/iletisim', 'tr/portfoy/crm', 'tr/portfoy/idpass', 'tr/ekosistem', 'de/portfolio', 'tr/is-ortaklari', 'tr/urun-vizyonu', 'en-gb/contact', 'tr/ar-ge', 'tr/grup-yapisi', 'tr/kullanim-ornekleri', 'tr/guven-merkezi', 'tr/site-haritasi', 'tr/acik-kaynak', 'tr/yatirim-alanlari', 'tr/kurucu-rehberleri', '404.html'];
+const KINDS = ['tr', 'de/branchen', 'tr/erisilebilirlik', 'tr/iletisim', 'tr/portfoy/crm', 'tr/portfoy/idpass', 'tr/ekosistem', 'de/portfolio', 'tr/is-ortaklari', 'tr/urun-vizyonu', 'en-gb/contact', 'tr/ar-ge', 'tr/grup-yapisi', 'tr/kullanim-ornekleri', 'tr/guven-merkezi', 'tr/site-haritasi', 'tr/acik-kaynak', 'tr/yatirim-alanlari', 'tr/kurucu-rehberleri', 'tr/sozluk', 'tr/yasal/gizlilik', 'de/rechtliches/cookies', 'en-gb/legal/terms', '404.html'];
 const tab = (page: Page) => page.locator('.access-tab > button');
 const panel = (page: Page) => page.locator('.access-panel');
 const dialog = (page: Page) => page.locator('.access-dialog');
@@ -657,7 +657,7 @@ async function violations(page: Page, enhanced: boolean) {
   const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']);
   if (enhanced) builder.options({ rules: { 'color-contrast-enhanced': { enabled: true } }, runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice', 'wcag2aaa'] } });
   const result = await builder.analyze();
-  return result.violations.filter((v) => v.id !== 'identical-links-same-purpose').map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')} ${/contrast/.test(v.id) ? n.any.map((a) => a.message).join(' ').slice(0, 130) : ''}`).slice(0, 5).join(' | ')}`);
+  return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')} ${/contrast/.test(v.id) ? n.any.map((a) => a.message).join(' ').slice(0, 130) : ''}`).slice(0, 5).join(' | ')}`);
 }
 
 for (const path of KINDS) {
@@ -700,8 +700,8 @@ test('panel, window and cookie banner pass axe in AA and AAA', async ({ page }) 
 
 // ---------- The filled keyboard mark (WCAG 2.4.13) ----------
 
-/** Large regions keep the bar at one edge; they are listed in the accessibility statement as partly met. */
-const BAR_ONLY = 'main, [role="tabpanel"], [role="group"], .form-errors, #apply, pre, h2, h3, table, .table-wrap, .table-scroll, [role="region"], input[type="range"]';
+/** The mark of a large region lies outside its start and top edge, so the picture takes in this much around every control. */
+const AROUND = 7;
 
 async function markProblem(page: Page, index: number, selector: string) {
   const handle = page.locator(selector).nth(index);
@@ -713,7 +713,8 @@ async function markProblem(page: Page, index: number, selector: string) {
     return { x: r.left, y: r.top, width: r.width, height: r.height, name: `${shape.localName}.${shape.getAttribute('class') ?? ''} "${(shape.textContent ?? '').trim().slice(0, 30)}"`, focused: document.activeElement === el, over: r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight };
   });
   if (!box.focused || box.over || box.width < 2 || box.height < 2) return '';
-  const clip = { x: Math.floor(box.x), y: Math.floor(box.y), width: Math.ceil(box.width), height: Math.ceil(box.height) };
+  const [x, y] = [Math.max(0, Math.floor(box.x) - AROUND), Math.max(0, Math.floor(box.y) - AROUND)];
+  const clip = { x, y, width: Math.ceil(box.x + box.width) - x, height: Math.ceil(box.y + box.height) - y };
   const shot = async () => sharp(await page.screenshot({ clip, scale: 'css', animations: 'disabled', caret: 'hide' })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const on = await shot();
   await handle.evaluate((el) => (el as HTMLElement).blur());
@@ -724,7 +725,7 @@ async function markProblem(page: Page, index: number, selector: string) {
     const [a, b] = [lum(on.data, i), lum(off.data, i)];
     if ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 3) changed += 1;
   }
-  const needed = 4 * (clip.width + clip.height) - 16;
+  const needed = 4 * (Math.ceil(box.width) + Math.ceil(box.height)) - 16;
   return changed >= needed ? '' : `${box.name}: ${changed} of ${needed} px change by 3:1`;
 }
 
@@ -739,16 +740,16 @@ for (const path of KINDS) {
       await page.keyboard.press(tabKeys(browserName).next);
       const selector = 'body :is(a[href], button, summary, input, textarea, [tabindex="0"]):not([disabled], .skip-link, .skip-link-consent)';
       // One control of every look: the class names of the control and of the boxes around it.
-      const picks = await page.locator(selector).evaluateAll((all, skip) => {
+      const picks = await page.locator(selector).evaluateAll((all) => {
         const seen = new Set<string>();
         return all.flatMap((el, i) => {
-          if (!el.checkVisibility({ visibilityProperty: true }) || el.matches(skip) || el.closest('[inert]')) return [];
+          if (!el.checkVisibility({ visibilityProperty: true }) || el.id === 'main' || el.closest('[inert]')) return [];
           const look = [el, el.parentElement!, el.parentElement!.parentElement!, el.closest('section, footer, header') ?? el].map((n) => `${n.localName}.${n.getAttribute('class')}`).join(' ') + el.getAttribute('aria-pressed') + el.getAttribute('aria-selected') + (el as HTMLInputElement).checked;
           if (seen.has(look)) return [];
           seen.add(look);
           return [i];
         });
-      }, BAR_ONLY);
+      });
       const problems: string[] = [];
       for (const i of picks) problems.push(await markProblem(page, i, selector));
       expect(problems.filter(Boolean)).toEqual([]);
@@ -756,6 +757,68 @@ for (const path of KINDS) {
     });
   }
 }
+
+for (const colors of ['light', 'cream', 'dark', 'yellow']) {
+  test(`the filled keyboard mark is large enough with the colours ${colors}`, async ({ page, browserName }) => {
+    test.slow();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await choose(page, { level: 'aaa', own: { colors } });
+    await open(page, 'tr/iletisim');
+    await page.keyboard.press(tabKeys(browserName).next);
+    const selector = 'body :is(a[href], button, summary, input, textarea):not([disabled], .skip-link, .skip-link-consent)';
+    const shown = await page.locator(selector).evaluateAll((all) => all.flatMap((el, i) => (el.checkVisibility({ visibilityProperty: true }) ? [i] : [])));
+    const problems: string[] = [];
+    for (const i of shown.filter((_, k) => k % 3 === 0)) problems.push(await markProblem(page, i, selector));
+    expect(problems.filter(Boolean)).toEqual([]);
+  });
+}
+
+test('the main content gets two bars, together larger than a line of 2 px around it', async ({ page, browserName }) => {
+  for (const width of [320, 1366]) {
+    await page.setViewportSize({ width, height: 900 });
+    await choose(page, { level: 'aaa' });
+    await open(page, 'tr');
+    await page.keyboard.press(tabKeys(browserName).next);
+    const mark = await page.evaluate(() => {
+      const main = document.getElementById('main')!;
+      main.tabIndex = -1;
+      main.focus({ preventScroll: true });
+      const r = main.getBoundingClientRect();
+      const side = getComputedStyle(main, '::after');
+      return { shown: main.matches(':focus-visible'), area: parseFloat(side.width) * parseFloat(side.height), needed: 4 * (r.width + r.height) };
+    });
+    expect(mark.shown).toBe(true);
+    expect(mark.area, `${width}`).toBeGreaterThanOrEqual(mark.needed);
+  }
+});
+
+const COLORS = ['light', 'cream', 'dark', 'yellow'];
+for (const path of KINDS) {
+  test(`every choice of colours reaches 7:1 on ${label(path)}`, async ({ page }) => {
+    test.slow();
+    for (const [i, colors] of COLORS.entries()) {
+      // The other theme than the chosen ground, so nothing of the site's own palette may be left over.
+      await page.emulateMedia({ colorScheme: i < 2 ? 'dark' : 'light', reducedMotion: 'reduce' });
+      await page.setViewportSize({ width: i % 2 ? 320 : 1366, height: 900 });
+      await open(page, path);
+      await page.evaluate((on) => document.documentElement.setAttribute('data-access', on), tokens({ level: 'aaa', own: { colors } }));
+      expect(await violations(page, true), colors).toEqual([]);
+    }
+  });
+}
+
+test('with AAA the language window does not open by itself, without it it does', async ({ browser }) => {
+  for (const level of ['aaa', 'aa']) {
+    const context = await browser.newContext({ locale: 'de-DE' });
+    const page = await context.newPage();
+    await page.addInitScript((value) => localStorage.setItem('atonota-access', value), record({ level, own: {} })!);
+    await page.goto('tr');
+    if (level === 'aaa') await expect(page.locator('.consent')).toBeInViewport();
+    await expect(page.locator('.language-dialog[open]')).toHaveCount(level === 'aaa' ? 0 : 1);
+    await context.close();
+  }
+});
 
 test('levels name only settings that exist', () => {
   for (const set of Object.values(LEVELS) as Record<string, string>[]) for (const [key, value] of Object.entries(set)) expect((SETTINGS as any)[key]).toContain(value);

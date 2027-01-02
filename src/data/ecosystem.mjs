@@ -23,6 +23,7 @@ const ui = {
   gives: x('Verdiği bilgi', 'What it passes on', 'Was er weitergibt'),
   links: x('Bağlı olduğu parçalar', 'Connected parts', 'Verbundene Teile'),
   state: x('Bugünkü durum', 'Status today', 'Stand heute'),
+  onMap: x('haritada', 'on the map', 'auf der Karte'),
   more: x('Ayrıntılar', 'More details', 'Weitere Einzelheiten'),
   planned: x('Plan aşamasında. Henüz kullanıma açık değil.', 'Planned. Not yet available.', 'Geplant. Noch nicht verfügbar.'),
   showArea: x('Bu alanın ürünlerini listede gösterin', 'Show the products of this area in the list', 'Produkte dieses Bereichs in der Liste zeigen'),

@@ -1,0 +1,33 @@
+---
+// The glossary: every unusual word and abbreviation of the site, part by part (src/data/glossary.mjs).
+// A plain definition list, so the browser's own search finds every word and nothing depends on a script.
+import Icon from './Icon.astro';
+import { glossary } from '../data/glossary.mjs';
+interface Props { ctx: any }
+const { ctx } = Astro.props;
+const parts = glossary(ctx.locale);
+---
+<nav class="section section-tight" aria-labelledby="glossary-parts">
+  <div class="wrap">
+    <h2 id="glossary-parts">{ctx.t('meta.glossaryParts')}</h2>
+    <ul class="jump" role="list">
+      {parts.map((part) => <li><a class="more" href={`#terms-${part.id}`}>{part.title}<Icon name="arrow-down" /></a></li>)}
+    </ul>
+  </div>
+</nav>
+{parts.map((part, i) => (
+  <section class:list={['section', 'section-tight', { band: i % 2 === 0 }]} aria-labelledby={`terms-${part.id}`}>
+    <div class="wrap">
+      <h2 id={`terms-${part.id}`}>{part.title}</h2>
+      <dl class="terms">
+        {part.entries.map((entry: any) => <div><dt>{entry.term}</dt><dd>{entry.text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+))}
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
+  .terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--sp-4) var(--sp-5); margin: var(--sp-4) 0 0; }
+  dt { font-weight: var(--fw-strong); }
+  dd { margin: var(--sp-1) 0 0; }
+</style>

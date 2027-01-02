@@ -15,7 +15,9 @@
     "themeToDark": "Dunkles Design",
     "themeToAuto": "Design wie im System",
     "ogDefaultAlt": "Das Zeichen von AtonotA: ein Gipfel, durchzogen von einer Horizontlinie.",
-    "externalLink": "(externe Website)"
+    "externalLink": "(externe Website)",
+    "easy": "Diese Seite in einfachen Worten",
+    "glossaryParts": "Teile des Glossars"
   },
   "nav": {
     "founders": "Gründer",
@@ -263,7 +265,7 @@
     "necessary": "Unbedingt erforderlich",
     "necessaryText": "Speichert Ihre Auswahl auf diesem Gerät, etwa Design und Barrierefreiheit. Immer aktiv.",
     "analytics": "Analyse",
-    "analyticsText": "Google Analytics, Yandex Metrica und Microsoft Clarity zeigen uns, welche Seiten gelesen werden.",
+    "analyticsText": "Google, Yandex (Russland) und Microsoft messen Besuche. Yandex und Microsoft können Ihre Aktionen aufzeichnen.",
     "marketing": "Marketing",
     "marketingText": "Heute nutzen wir keinen Werbedienst. Der Google Tag Manager lädt und sieht Ihre IP-Adresse.",
     "accept": "Alle akzeptieren",
@@ -346,6 +348,18 @@
           "forced": "Farben Ihres Geräts"
         }
       },
+      "colors": {
+        "name": "Farben",
+        "text": "Ändert die Farbe von Schrift und Hintergrund. Fotos werden ausgeblendet. Ihre Farben ersetzen das Design und die Einstellung für Kontrast.",
+        "values": {
+          "normal": "Farben der Website",
+          "light": "Schwarz auf Weiß",
+          "cream": "Schwarz auf Creme",
+          "dark": "Weiß auf Schwarz",
+          "yellow": "Gelb auf Schwarz",
+          "forced": "Farben Ihres Geräts"
+        }
+      },
       "motion": {
         "name": "Bewegung",
         "text": "Hält Übergänge und bewegte Grafiken an.",
@@ -418,5 +432,7 @@
   "toc": {
     "title": "Auf dieser Seite"
   },
-  "table": { "scrollHint": "Die Tabelle ist breiter als der Bildschirm. Schieben Sie sie zur Seite, um den Rest zu sehen." }
+  "table": {
+    "scrollHint": "Die Tabelle ist breiter als der Bildschirm. Schieben Sie sie zur Seite, um den Rest zu sehen."
+  }
 }

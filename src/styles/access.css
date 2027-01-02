@@ -228,6 +228,46 @@ html.js {
   }
 }
 
+/* ---------- Colours: the visitor picks the pair of text and ground (WCAG 1.4.8) ---------- */
+/* One ground, one ink and one link colour carry the whole page; every other token follows from the three. */
+
+:root[data-access~="colors-light"] { --k-bg: #ffffff; --k-ink: #000000; --k-link: #00387a; --k-soft: #f0f0f0; color-scheme: light; }
+:root[data-access~="colors-cream"] { --k-bg: #fbf3dc; --k-ink: #000000; --k-link: #0a3470; --k-soft: #f3e7c4; color-scheme: light; }
+:root[data-access~="colors-dark"] { --k-bg: #000000; --k-ink: #ffffff; --k-link: #9fd0ff; --k-soft: #1c1c1c; color-scheme: dark; }
+:root[data-access~="colors-yellow"] { --k-bg: #000000; --k-ink: #ffe600; --k-link: #8fe3ff; --k-soft: #1f1d00; color-scheme: dark; }
+
+:root:is([data-access~="colors-light"], [data-access~="colors-cream"], [data-access~="colors-dark"], [data-access~="colors-yellow"])[data-access][data-access] {
+  /* Hairlines and the tracks of bars: between ink and ground, so a filled part stands out from its track. */
+  --k-line: color-mix(in srgb, var(--k-ink) 42%, var(--k-bg));
+  --c-bg: var(--k-bg); --c-surface: var(--k-bg); --c-surface-2: var(--k-soft); --c-surface-3: var(--k-soft);
+  --c-ink: var(--k-ink); --c-ink-2: var(--k-ink); --c-line: var(--k-line); --c-line-strong: var(--k-ink);
+  --c-primary: var(--k-ink); --c-primary-hover: var(--k-link); --c-primary-press: var(--k-link); --c-on-primary: var(--k-bg);
+  --c-primary-focus-bg: var(--k-bg); --c-primary-focus: var(--k-ink);
+  --c-inverse-primary-focus-bg: var(--k-bg); --c-inverse-primary-focus: var(--k-ink);
+  --c-scrim-primary-focus-bg: var(--k-bg); --c-scrim-primary-focus: var(--k-ink);
+  --c-primary-ink: var(--k-link); --c-primary-ink-hover: var(--k-ink); --c-primary-soft: var(--k-soft);
+  --c-focus: var(--k-ink); --c-inverse: var(--k-bg); --c-inverse-2: var(--k-soft);
+  --c-on-inverse: var(--k-ink); --c-on-inverse-2: var(--k-ink); --c-inverse-link: var(--k-link); --c-inverse-line: var(--k-line);
+  --c-inverse-selected: var(--k-link); --c-inverse-focus: var(--k-ink);
+  --c-scrim: var(--k-bg); --c-scrim-strong: var(--k-bg); --c-on-scrim: var(--k-ink);
+  --hero-base: var(--k-bg); --hero-light: var(--k-ink); --hero-glow: transparent; --hero-photo: 0; --field-wash: transparent;
+  --field-control: var(--k-soft); --field-control-press: var(--k-soft);
+  --c-error: var(--k-ink); --c-error-soft: var(--k-soft);
+  --c-field: var(--k-bg); --c-field-hover: var(--k-soft); --c-field-focus: var(--k-bg); --c-field-filled: var(--k-bg);
+  --c-field-disabled: var(--k-soft); --c-field-invalid: var(--k-soft); --c-field-border: var(--k-ink); --c-field-border-hover: var(--k-ink);
+  --scrim-blur: 0px; --window-line: var(--k-ink); --photo-layer: hidden;
+}
+
+/* With two colours only, a chosen part swaps them, and a part under the pointer keeps its text readable. */
+:root:is([data-access~="colors-light"], [data-access~="colors-cream"], [data-access~="colors-dark"], [data-access~="colors-yellow"]) :is(.tier-btn, .wb-btn) {
+  --c-inverse-line: var(--k-soft);
+}
+
+:root:is([data-access~="colors-light"], [data-access~="colors-cream"], [data-access~="colors-dark"], [data-access~="colors-yellow"]) :is(.tier-btn, .wb-btn)[aria-selected="true"] {
+  --c-inverse-selected: var(--k-ink);
+  --c-on-inverse: var(--k-bg);
+}
+
 /* ---------- Link underlines ---------- */
 
 /* Devices without hover: the line that appears under a pointer elsewhere stands there from the start. */
@@ -276,8 +316,9 @@ html.js {
 :is(.hero-media, .band-media) .photo { visibility: var(--photo-layer, visible); }
 
 /* ---------- Keyboard marker: the whole control changes sides, text and ground (WCAG 2.4.13) ---------- */
-/* Large regions (main content, tab panels, code boxes, the list of form errors) keep the bar of global.css: a filled
-   page would hide what it holds. High-contrast colours of the system keep their outline. */
+/* Large regions (tab panels, tables that scroll, code boxes, headings, the list of form errors) get a thick corner outside
+   their start and top edge instead: a filled page would hide what it holds. Two edges of 6 px are more than the area of a
+   2 px line around the region. High-contrast colours of the system keep their outline. */
 
 html[data-access~="focus-filled"] {
   --f-bg: var(--c-ink);
@@ -327,4 +368,26 @@ html[data-kbd][data-access~="focus-filled"] :is(:is(a, button, summary, textarea
 
 html[data-kbd][data-access~="focus-filled"] :is(input, textarea):focus-visible::placeholder {
   color: inherit;
+}
+
+html[data-kbd][data-access~="focus-filled"] :focus-visible:not(a, button, summary, input, textarea, label, main, [role="tab"]),
+html[data-kbd][data-access~="focus-filled"] input[type="range"]:focus-visible {
+  box-shadow: calc(-1 * var(--focus-corner)) calc(-1 * var(--focus-corner)) 0 0 var(--c-focus) !important;
+  border-radius: 0;
+}
+
+/* The main content begins at the edge of the window, so its two bars lie inside it: one on top (global.css), one at its start. */
+html[data-kbd][data-access~="focus-filled"] main:focus-visible {
+  position: relative;
+}
+
+html[data-kbd][data-access~="focus-filled"] main:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 17;
+  inline-size: var(--focus-side);
+  background: var(--c-focus);
+  pointer-events: none;
 }

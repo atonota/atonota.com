@@ -153,6 +153,7 @@ export const ALIASES = withAmerican(Object.fromEntries(Object.entries({
   cookies: ['çerez izin analiz ölçüm', 'tracking consent analytics', 'einwilligung analyse messung'],
   terms: ['şartlar sözleşme telif', 'conditions copyright', 'agb bedingungen urheberrecht'],
   accessibility: ['engelli ekran okuyucu wcag', 'disability screen reader wcag', 'behinderung screenreader wcag bfsg'],
+  glossary: ['terim kısaltma anlam kelime tanım', 'terms abbreviations meaning words definitions', 'begriffe abkürzungen bedeutung wörter'],
   site_map: ['harita bütün sayfalar', 'all pages index', 'alle seiten übersicht'],
   'idp-pass': ['idpass sso tek oturum açma giriş', 'idpass sso single sign-on login', 'idpass sso single sign-on anmeldung'],
   corecore: ['core platform çok şirketli', 'core platform multi-tenant', 'core plattform mandantenfähig'],

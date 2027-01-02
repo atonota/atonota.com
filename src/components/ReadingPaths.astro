@@ -16,7 +16,7 @@ const paths:Record<string,string[]>={
   portfolio:['investment_focus','group'], product_vision:['cases','sectors'], partners:['pilot','trust'],
   contact:['founders','media','capital'], impressum:['group','stewardship'],
   privacy:['cookies','contact'],cookies:['privacy','accessibility'],terms:['brand','impressum'],
-  accessibility:['site_map','contact'],site_map:['about','founders','product_vision'],
+  accessibility:['glossary','site_map','contact'],glossary:['accessibility','site_map'],site_map:['about','founders','product_vision'],
   corecore:['research','open_source'], 'idp-pass':['ecosystem','trust']
 }
 const topics:Record<string,string>={
@@ -45,12 +45,13 @@ const topics:Record<string,string>={
  cookies:t('Veri kullanımı ve erişim seçenekleri','Data use and access options','Datennutzung und Zugangsmöglichkeiten'),
  terms:t('Marka kullanımı ve hak sahibi','Brand use and rights holder','Markennutzung und Rechteinhaber'),
  accessibility:t('İçeriğe ulaşma ve sorun bildirme','Finding content and reporting barriers','Inhalte finden und Barrieren melden'),
+ glossary:t('Siteyi daha kolay kullanın','Use the site more easily','Die Website leichter nutzen'),
  site_map:t('Sık başvurulan konular','Selected starting points','Ausgewählte Einstiege'),
  corecore:t('Mimari kararları inceleyin','Explore architectural decisions','Architekturentscheidungen nachvollziehen'),
  'idp-pass':t('Oturum ve erişim güvenliği','Session and access security','Sitzungs- und Zugriffssicherheit')
 }
 const items=(paths[id]||[]).map(key=>({href:ctx.page(key),...ctx.tr(ctx.records.pages.find((p:any)=>p.id===key))}))
-const compact=['privacy','cookies','terms','accessibility','impressum','site_map'].includes(id)
+const compact=['privacy','cookies','terms','accessibility','impressum','glossary','site_map'].includes(id)
 ---
 {items.length>0 && <section class="section band" aria-labelledby="reading-paths">
  <div class="wrap">

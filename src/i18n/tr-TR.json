@@ -15,7 +15,9 @@
     "themeToDark": "Koyu tema",
     "themeToAuto": "Sistem teması",
     "ogDefaultAlt": "AtonotA işareti: bir ufuk çizgisinin kestiği zirve.",
-    "externalLink": "(dış site)"
+    "externalLink": "(dış site)",
+    "easy": "Bu sayfanın kısa özeti",
+    "glossaryParts": "Sözlüğün bölümleri"
   },
   "nav": {
     "founders": "Kurucular",
@@ -263,7 +265,7 @@
     "necessary": "Zorunlu",
     "necessaryText": "Onay, tema, dil, erişilebilirlik ve hareket seçiminizi bu cihazda saklar. Her zaman açık.",
     "analytics": "Analiz",
-    "analyticsText": "Google Analytics, Yandex Metrica ve Microsoft Clarity hangi sayfaların okunduğunu gösterir.",
+    "analyticsText": "Google, Yandex (Rusya) ve Microsoft ziyaretleri ölçer. Yandex ve Microsoft sayfadaki hareketlerinizi kaydedebilir.",
     "marketing": "Pazarlama",
     "marketingText": "Bugün hiçbir reklam hizmeti kullanmıyoruz. Yine de Google Tag Manager yüklenir ve Google IP adresinizi görür.",
     "accept": "Tümünü kabul edin",
@@ -346,6 +348,18 @@
           "forced": "Cihazınızın renkleri"
         }
       },
+      "colors": {
+        "name": "Renkler",
+        "text": "Yazının ve zeminin rengini değiştirir. Fotoğrafları da gizler. Seçtiğiniz renkler temanın ve kontrast ayarının yerine geçer.",
+        "values": {
+          "normal": "Sitenin renkleri",
+          "light": "Beyaz zeminde siyah",
+          "cream": "Krem zeminde siyah",
+          "dark": "Siyah zeminde beyaz",
+          "yellow": "Siyah zeminde sarı",
+          "forced": "Cihazınızın renkleri"
+        }
+      },
       "motion": {
         "name": "Hareket",
         "text": "Geçişleri ve hareketli çizimleri durdurur.",
@@ -418,5 +432,7 @@
   "toc": {
     "title": "Bu sayfada"
   },
-  "table": { "scrollHint": "Tablo ekrana sığmıyor. Devamını görmek için tabloyu yana kaydırın." }
+  "table": {
+    "scrollHint": "Tablo ekrana sığmıyor. Devamını görmek için tabloyu yana kaydırın."
+  }
 }

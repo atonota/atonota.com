@@ -67,7 +67,7 @@ translations:
       rules:
         title: Regeln nach Ihrem Standort
         md: |
-          Wir entwickeln ein neues System, das Datenschutzregeln nach dem Standort der Besucherinnen und Besucher anwendet. Auf dieser Website läuft es noch nicht.
+          Ein neues System, das Datenschutzregeln nach dem Standort der Besucherinnen und Besucher anwendet, ist in Entwicklung. Auf dieser Website läuft es noch nicht.
 
           Heute gilt für alle dieselbe Regel. Wo Sie auch sind: Ohne Ihre Einwilligung lädt kein Messdienst.
 
@@ -94,7 +94,7 @@ translations:
           Der Umzug läuft. Bis er abgeschlossen ist, kann auch GitHub Pages die Seiten ausliefern. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. In diesem Fall protokolliert GitHub Ihre IP-Adresse aus Sicherheitsgründen. Auf die Protokolle von GitHub haben wir keinen Zugriff. Einzelheiten nennt die [Datenschutzerklärung von GitHub]({{github_privacy}}).
       storage:
         title: Einstellungen im lokalen Speicher
-        text: Höchstens fünf Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ein Eintrag entsteht erst, wenn Sie die jeweilige Wahl treffen. Ohne Ihre Einwilligung setzt die Website keine Cookies.
+        text: Höchstens fünf Einträge im lokalen Speicher (localStorage) Ihres Browsers. Ein Eintrag entsteht erst, wenn Sie die jeweilige Wahl treffen. Ohne Ihre Einwilligung setzt die Website keine Cookies. Stimmen Sie der Analyse zu, können Yandex und Microsoft eigene Einträge hinzufügen.
         caption: Einträge, die diese Website im Browser ablegt
         head: ["Eintrag", "Zweck", "Speicherdauer", "Art"]
         rows:
@@ -253,7 +253,7 @@ translations:
       rules:
         title: Rules that follow your location
         md: |
-          We are developing a new system that applies privacy rules according to where the visitor is. It does not run on this website yet.
+          A new system that applies privacy rules according to where the visitor is located is in development. It does not run on this website yet.
 
           Today the same rule applies to every visitor. Wherever you are, no measurement service loads without your consent.
 
@@ -280,7 +280,7 @@ translations:
           The move is under way. Until it is complete, GitHub Pages may also deliver the pages. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. In that case GitHub logs your IP address for security purposes. We have no access to GitHub's logs. Details are in [GitHub's privacy statement]({{github_privacy}}).
       storage:
         title: Settings in local storage
-        text: At most five entries in your browser's local storage (localStorage). An entry appears only when you make that choice. Without your consent the website sets no cookies.
+        text: At most five entries in your browser's local storage (localStorage). An entry appears only when you make that choice. Without your consent the website sets no cookies. If you agree to analytics, Yandex and Microsoft may add entries of their own.
         caption: Entries this website keeps in the browser
         head: ["Entry", "Purpose", "Storage period", "Type"]
         rows:
@@ -410,7 +410,7 @@ translations:
       overview:
         title: Ziyaret sırasında işlenen veriler
         md: |
-          Bu site statik bir sitedir. Siteyi Almanya'daki bir veri merkezinde bulunan sunucumuza taşıyoruz. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
+          Bu site durağan bir sitedir. Siteyi Almanya'daki bir veri merkezinde bulunan sunucumuza taşıyoruz. Sayfalar önceden hazırlanmıştır ve ziyaretinizde yalnızca size iletilir.
 
           Onayınız yoksa çerez kullanmayız. Başka sağlayıcıların hizmetlerini de yüklemeyiz. Bu durumda tarayıcınızın belleğinde en çok beş ayar saklarız. Bu ayarlar cihazınızdan çıkmaz. Birincisi tema tercihinizdir. İkincisi çerez bildirimindeki kararınızdır. Üçüncüsü erişilebilirlik ayarlarınızdır. Dördüncüsü hareketi durdurma seçiminizdir. Tarayıcınız dil seçiminizi de saklar. Dil penceresini kapattıysanız bunu saklar. Kaydın adı “site-language” olur. Siz silene kadar bu kayıt cihazınızda kalır.
 
@@ -439,7 +439,7 @@ translations:
       rules:
         title: Konuma göre çalışan kurallar
         md: |
-          Gizlilik kurallarını ziyaretçinin bulunduğu yere göre uygulayan yeni bir sistem geliştiriyoruz. Sistem henüz bu sitede çalışmıyor.
+          Gizlilik kurallarını ziyaretçinin bulunduğu yere göre uygulayan yeni bir sistem geliştiriliyor. Sistem henüz bu sitede çalışmıyor.
 
           Bugün bütün ziyaretçilere aynı kural uygulanır. Nerede olursanız olun, onayınız olmadan hiçbir ölçüm hizmeti yüklenmez.
 
@@ -466,7 +466,7 @@ translations:
           Taşıma sürüyor. Taşıma bitene kadar sayfaları GitHub Pages da iletebilir. Sağlayıcı GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, ABD adresindedir. Bu durumda GitHub, IP adresinizi güvenlik amacıyla kaydeder. GitHub'daki kayıtlara erişimimiz yoktur. Ayrıntıları [GitHub gizlilik bildirimi]({{github_privacy}}) açıklar.
       storage:
         title: Yerel bellekteki ayarlar
-        text: Tarayıcınızın yerel belleğinde (localStorage) en çok beş kayıt bulunur. Her kayıt, siz o seçimi yapınca oluşur. Onayınız olmadan site çerez kullanmaz.
+        text: Tarayıcınızın yerel belleğinde (localStorage) en çok beş kayıt bulunur. Her kayıt, siz o seçimi yapınca oluşur. Onayınız olmadan site çerez kullanmaz. Analize onay verirseniz Yandex ve Microsoft buraya kendi kayıtlarını da ekleyebilir.
         caption: Bu sitenin tarayıcıda sakladığı kayıtlar
         head: ["Kayıt", "Amaç", "Saklama süresi", "Tür"]
         rows:

@@ -91,14 +91,14 @@ const byId = Object.fromEntries(parts.map((part: any) => [part.id, part]));
             </dl>
             <p class="linked-title">{L(ui.links)}</p>
             <ul class="linked" role="list">
-              {part.linked.map((id: string) => <li><a class="jump" href={`#eco-${id}`} data-go={id}>{byId[id].name}</a></li>)}
+              {part.linked.map((id: string) => <li><a class="jump" href={`#eco-${id}`} data-go={id}>{byId[id].name}<span class="sr-only"> ({L(ui.onMap)})</span></a></li>)}
             </ul>
             {part.group && <div class="eco-stack area-products" data-area-products hidden>
               <p class="linked-title">{L(ui.areaProducts)}</p>
               <ul class="linked" role="list" data-product-buttons></ul>
             </div>}
             {part.group && <a class="more to-list" href="#eco-products">{L(ui.showArea)}<Icon name="arrow-down" /></a>}
-            {part.record && <a class="more" href={ctx.record('portfolio', part.record.id)}>{L(ui.more)}<Icon name="arrow" /></a>}
+            {part.record && <a class="more" href={ctx.record('portfolio', part.record.id)}>{L(ui.more)}<span class="sr-only">: {part.name}</span><Icon name="arrow" /></a>}
             {part.page && <a class="more" href={ctx.page(part.page)}>{registryLabel(part.page, ctx.locale)}<Icon name="arrow" /></a>}
             {part.anchor && <a class="more" href={`#${part.anchor}`}>{L(ui.reposTitle)}<Icon name="arrow-down" /></a>}
           </div>

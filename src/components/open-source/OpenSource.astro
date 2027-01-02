@@ -103,7 +103,7 @@ const date = (iso: string) =>
           <h3>{t(group.title)}</h3>
           <ul role="list">
             {group.items.map((item) => (
-              <li><SourceLink ctx={ctx} href={`${site.githubOrgUrl}/${item.repo}`}><span translate="no">{item.repo}</span></SourceLink><p>{t(item.text)}</p></li>
+              <li><SourceLink ctx={ctx} href={`${site.githubOrgUrl}/${item.repo}`}><span translate="no">{item.repo}</span> {t(['kaynak kodu', 'source code', 'Quellcode'])}</SourceLink><p>{t(item.text)}</p></li>
             ))}
           </ul>
         </div>

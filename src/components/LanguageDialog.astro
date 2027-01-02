@@ -5,6 +5,8 @@
 // markup. It sits in a <template>, so the HTML that crawlers fetch and the page without JavaScript stay as
 // before. A crawler that runs scripts may see the open window; data-nosnippet keeps its text out of search
 // results. Search engines read that attribute on div, span and section only, so it sits on the inner <div>.
+// With the AAA choice of the accessibility settings nothing opens by itself (WCAG 2.2.4, 3.2.5): the small script below takes
+// the window away before it can open. The language menu stays.
 // The answer is kept on this device only (localStorage "site-language").
 import { DEFAULT_LOCALE, LOCALES, localPath } from '../lib/registry.mjs';
 import { SITE_BASE } from '../site.config.mjs';
@@ -54,3 +56,8 @@ const options = LOCALES.map((l) => ({
     ))
   }
 </template>
+<script is:inline>
+  try {
+    if (/"aaa"/.test(window.access || localStorage['atonota-access'])) document.querySelector('[data-language-choice]').remove();
+  } catch {}
+</script>

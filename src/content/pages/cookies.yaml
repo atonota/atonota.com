@@ -145,7 +145,7 @@ translations:
 
           Wie Sie diese Rechte geltend machen und welche Behörden zuständig sind, erklärt unser [Datenschutzhinweis](/~page/privacy).
       contact:
-        title: Kontakt
+        title: Ihre Fragen zu Cookies
         md: |
           Verantwortlich ist {{company}}, {{address}}. Fragen zu Cookies und Einwilligungen richten Sie bitte an [{{email}}](mailto:{{email}}) oder per Post an diese Anschrift.
       changes:
@@ -276,7 +276,7 @@ translations:
 
           Our [privacy notice](/~page/privacy) explains how to exercise these rights and which authorities are responsible.
       contact:
-        title: Contact
+        title: Your questions about cookies
         md: |
           The controller is {{company}}, {{address}}. Please send questions about cookies and consent to [{{email}}](mailto:{{email}}) or by post to this address.
       changes:
@@ -407,7 +407,7 @@ translations:
 
           Bu hakları nasıl kullanacağınızı ve hangi makamların yetkili olduğunu [gizlilik bildirimimiz](/~page/privacy) açıklar.
       contact:
-        title: İletişim
+        title: Çerez sorularınız
         md: |
           Veri sorumlusu {{company}} şirketidir. Adresimiz şudur: {{address}}. Çerezler ve onaylarla ilgili sorularınızı [{{email}}](mailto:{{email}}) adresine ya da bu adrese posta ile gönderebilirsiniz.
       changes:

@@ -43,8 +43,8 @@ const prefixes = Object.fromEntries(blocks.map((b) => [b.prefix, b.code]));
             {i === 0 ? <h1 id={`nf-${b.code}`}>{b.ctx.t('notFound.title')}</h1> : <h2 id={`nf-${b.code}`}>{b.ctx.t('notFound.title')}</h2>}
             <p class="lead">{b.ctx.t('notFound.text')}</p>
             <div class="actions">
-              <a class="btn btn-primary" href={b.home}>{b.ctx.t('notFound.home')}</a>
-              {b.map && <a class="btn btn-secondary" href={b.map}>{b.ctx.t('notFound.map')}</a>}
+              <a class="btn btn-primary" href={b.home}>{b.ctx.t('notFound.home')}<span class="sr-only"> ({b.name})</span></a>
+              {b.map && <a class="btn btn-secondary" href={b.map}>{b.ctx.t('notFound.map')}<span class="sr-only"> ({b.name})</span></a>}
             </div>
           </div>
         </div>

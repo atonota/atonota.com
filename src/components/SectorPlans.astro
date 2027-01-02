@@ -41,7 +41,7 @@ const guides = ctx.records.pages.filter((page: any) => page.id.startsWith('indus
       <div class="form-intro">
         <p class="kicker" aria-hidden="true">{ctx.number(i+1, {minimumIntegerDigits: 2})}</p>
         <h2 id={sector.id}>{ctx.tr(sector).title}</h2>
-        <a class="more" href={ctx.record('products', sector.id)}>{copy.detail}<Icon name="arrow" /></a>
+        <a class="more" href={ctx.record('products', sector.id)}>{copy.detail}<span class="sr-only">: {ctx.tr(sector).title}</span><Icon name="arrow" /></a>
       </div>
       <div class="form-intro">
         <p class="statement-lead">{ctx.tr(sector).summary}</p>
