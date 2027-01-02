@@ -17,7 +17,7 @@ type Copy = {
 };
 
 const DATA = flows as unknown as Record<string, Record<string, Copy>>;
-const products = (locale: string) => ROUTES.filter((r) => r.collection === 'products' && r.locale === locale).map((r) => ({ path: rel(r.path), slug: r.record.translations[locale].slug as string }));
+const products = (locale: string) => ROUTES.filter((r) => r.collection === 'products' && r.locale === locale).map((r) => ({ path: rel(r.path), slug: r.record.translations[locale].key as string }));
 const written = (locale: string) => products(locale).filter((p) => DATA[p.slug]);
 const copyOf = (slug: string, locale: string) => pick(DATA[slug], locale) as Copy;
 // Both options have two steps here, so the tests reach every kind of step.

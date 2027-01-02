@@ -10,7 +10,7 @@ import { LEVELS, SETTINGS, record, tokens } from '../src/scripts/access.js';
 const KEY = 'atonota-access';
 const PAUSED = 'atonota-still';
 /** One page of every kind that differs in its head, its surfaces or its controls. */
-const KINDS = ['tr', 'de/branchen', 'tr/erisilebilirlik', 'tr/iletisim', 'tr/portfoy/crm', 'tr/portfoy/idpass', 'tr/ekosistem', 'de/portfolio', 'tr/is-ortaklari', 'tr/urun-vizyonu', 'en-gb/contact', 'tr/ar-ge', 'tr/grup-yapisi', 'tr/kullanim-ornekleri', 'tr/guven-merkezi', 'tr/site-haritasi', 'tr/acik-kaynak', 'tr/yatirim-alanlari', 'tr/kurucu-rehberleri', 'tr/sozluk', 'tr/yasal/gizlilik', 'de/rechtliches/cookies', 'en-gb/legal/terms', '404.html'];
+const KINDS = ['tr', 'de/branchen', 'tr/erisilebilirlik', 'tr/iletisim', 'tr/urunler/crm', 'tr/portfoy/idpass', 'tr/ekosistem', 'de/portfolio', 'tr/is-ortaklari', 'tr/urunler', 'en-gb/contact', 'tr/ar-ge', 'tr/grup-yapisi', 'tr/kullanim-ornekleri', 'tr/guven-merkezi', 'tr/site-haritasi', 'tr/acik-kaynak', 'tr/yatirim-alanlari', 'tr/kurucu-rehberleri', 'tr/sozluk', 'tr/yasal/gizlilik', 'de/rechtliches/cookies', 'en-gb/legal/terms', '404.html'];
 const tab = (page: Page) => page.locator('.access-tab > button');
 const panel = (page: Page) => page.locator('.access-panel');
 const dialog = (page: Page) => page.locator('.access-dialog');

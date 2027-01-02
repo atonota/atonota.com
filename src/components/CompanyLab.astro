@@ -15,7 +15,7 @@ const data = makeLab(path,ctx,record,t);
 const copy = t('Kopyalayın','Copy','Kopieren');
 const reset = t('Başa dönün','Start over','Neu beginnen');
 const cookies = path==='yasal/cerezler';
-const search = ['urun-vizyonu','site-haritasi','urun-durumu'].includes(path);
+const search = ['urunler','site-haritasi','urun-durumu'].includes(path);
 ---
 {(data || cookies || search) &&
 <section class="section section-tight company" data-company-lab={path} data-copy-root

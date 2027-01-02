@@ -177,12 +177,12 @@ test('confirming leads to the same page in the other language; the cookie questi
 test('confirming the language of the page stays on the page; the cookie question follows after the window', async ({ browser }) => {
   const { context, page } = await visit(browser, '/');
   await expectWindow(page, 'tr-TR');
-  await dialog(page).getByText('Deutsch', { exact: true }).click();
+  await dialog(page).getByText('English (UK)', { exact: true }).click();
   await dialog(page).getByRole('button', { name: 'Devam edin' }).click();
-  await expect(page.getByRole('region', { name: TEXT['de-DE'].consent })).toBeVisible();
+  await expect(page.getByRole('region', { name: TEXT['en-GB'].consent })).toBeVisible();
   await expect(dialog(page)).toHaveCount(0);
-  expect(pathname(page)).toBe('/de');
-  expect(await choice(page)).toBe('de-DE');
+  expect(pathname(page)).toBe('/en-gb');
+  expect(await choice(page)).toBe('en-GB');
   expect(await page.evaluate(() => (window as any).together), 'frames with both on screen').toBe(0);
   await context.close();
 });
@@ -206,7 +206,7 @@ for (const way of ['button', 'Escape'] as const) {
     await expectNoWindow(page);
     await go(page, '/');
     await expectNoWindow(page);
-    expect(pathname(page)).toBe('/de');
+    expect(pathname(page)).toBe('/en-gb');
     expect(requests.filter((u) => !u.startsWith(origin) && !u.startsWith('data:'))).toEqual([]);
     await context.close();
   });
@@ -568,15 +568,15 @@ test('reduced motion: no travel and nothing longer than 1 ms', async ({ browser 
 
 // ---------- Without JavaScript, crawlers, sister sites ----------
 
-test('without JavaScript the root address leads to /de; the page has no window and keeps hreflang and canonical', async ({ browser }) => {
+test('without JavaScript the root address leads to /en-gb; the page has no window and keeps hreflang and canonical', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, locale: 'tr-TR' });
   const page = await context.newPage();
   await page.goto(BASE_URL).catch(() => undefined);
-  await page.waitForURL('**/de');
+  await page.waitForURL('**/en-gb');
   await expect(page.locator('h1')).toBeVisible();
   await expect(dialog(page)).toHaveCount(0);
   await expect(page.getByText('Sprache wählen')).toHaveCount(0);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://atonota.com/de');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://atonota.com/en-gb');
   for (const code of ['de-DE', 'en-GB', 'en-US', 'tr-TR', 'x-default']) await expect(page.locator(`link[rel="alternate"][hreflang="${code}"]`)).toHaveCount(1);
   await context.close();
 });

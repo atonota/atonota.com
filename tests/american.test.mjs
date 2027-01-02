@@ -36,7 +36,7 @@ test('a text written for American readers wins over the derived one', () => {
 });
 
 test('every page has one address per language', () => {
-  assert.deepEqual(LOCALE_CODES, ['de-DE', 'en-GB', 'en-US', 'tr-TR']);
+  assert.deepEqual(LOCALE_CODES, ['en-GB', 'en-US', 'de-DE', 'tr-TR']);
   for (const [id, entry] of Object.entries(PAGE_REGISTRY)) assert.equal(typeof entry['en-US']?.[1], 'string', id);
 });
 

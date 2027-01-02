@@ -4,7 +4,7 @@ import { pick } from '../src/i18n/pick.mjs';
 import { cases } from '../src/data/product-cases/index.mjs';
 
 // Every choice answers with its own whole sentence, never with "label: value" pairs.
-for (const path of live(['tr/portfoy/whiteboards', 'tr/portfoy/web-content', 'tr/portfoy/graphic-design', 'en-gb/portfolio/real-estate', 'en-us/portfolio/erp', 'de/portfolio/payment-gateways'])) {
+for (const path of live(['tr/urunler/dijital-beyaz-tahta', 'tr/urunler/web-icerik-yonetimi', 'tr/urunler/grafik-tasarim', 'en-gb/products/real-estate', 'en-us/products/erp', 'de/produkte/zahlungsschnittstellen'])) {
   test(`/${path}: each choice answers with its result sentence`, async ({ page }) => {
     await open(page, path);
     const locale = (await page.locator('html').getAttribute('lang'))!;
@@ -53,14 +53,14 @@ for (const [lang, typed] of Object.entries(TYPED)) {
 }
 
 test('the result names what is missing or shortened after typing', async ({ page }) => {
-  await open(page, 'tr/portfoy/email-marketing');
+  await open(page, 'tr/urunler/e-posta-pazarlama');
   const lab = page.locator('product-lab');
   const result = lab.getByRole('status');
   await lab.locator('input[data-cell="1"]').fill('Yeni eğitim takvimi ve ayrıntılı kayıt bilgileri');
   await expect(result).toHaveText(TYPED.tr + ' Mobil görünümde konu kısalıyor.');
   await lab.locator('input[data-cell="3"]').fill('');
   await expect(result).toContainText('Görsel açıklaması eksik.');
-  await open(page, 'tr/portfoy/web-content');
+  await open(page, 'tr/urunler/web-icerik-yonetimi');
   await lab.locator('input[data-cell="3"]').fill('');
   await expect(result).toHaveText(TYPED.tr + ' Bağlantı eksik.');
 });

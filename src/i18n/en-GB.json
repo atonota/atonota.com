@@ -422,8 +422,8 @@
   },
   "redirect": {
     "title": "On to AtonotA",
-    "text": "You are being taken to the German home page.",
-    "link": "Go to the German home page",
+    "text": "You are being taken to the English home page.",
+    "link": "Go to the English home page",
     "movedText": "This job advert has a new address.",
     "movedLink": "Go to the job advert",
     "pageText": "This page has a new address.",

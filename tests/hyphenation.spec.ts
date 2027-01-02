@@ -63,8 +63,8 @@ const LONG_GERMAN = live([
   'de/ueber-uns/corporate-governance',
   'de/wertschoepfung',
   // The field review compares options with compounds such as "Datenübertragungskosten".
-  'de/investitionsschwerpunkte/cloud-computing',
-  'de/investitionsschwerpunkte/verteidigungstechnologien',
+  'de/investitionen/cloud-computing',
+  'de/investitionen/verteidigungstechnologien',
   // The legal notice carries the long registered address.
   'de/impressum',
 ]);

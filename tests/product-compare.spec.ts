@@ -1,4 +1,5 @@
 // The product comparison on the status page: choose two products, read them side by side, share the address.
+import { productSlug } from '../src/data/product-slugs.mjs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { open, pathOf } from './helpers';
@@ -100,7 +101,7 @@ test('unknown or repeated products in the address are left out', async ({ page }
 test('every product page is linked in the HTML itself', async ({ request }) => {
   const html = await (await request.get(status('tr-TR'))).text();
   const outside = html.replace(/<template[\s\S]*?<\/template>|<script[\s\S]*?<\/script>/g, '');
-  for (const { slug } of groups.flatMap((g) => g.items)) expect(outside, slug).toMatch(new RegExp(`<a [^>]*href="[^"]*/portfoy/${slug}"`));
+  for (const { slug } of groups.flatMap((g) => g.items)) expect(outside, slug).toMatch(new RegExp(`<a [^>]*href="[^"]*/urunler/${productSlug(slug, 'tr-TR')}"`));
 });
 
 for (const locale of LOCALE_CODES) {

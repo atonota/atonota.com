@@ -54,7 +54,7 @@ test('message files have the same keys and no empty value', () => {
   for (const term of glossary.terms) for (const l of LOCALE_CODES.filter((c) => c !== 'en-US')) expect(term[l], `glossary ${term.id} ${l}`).toBeTruthy();
 });
 
-test('canonical is self-referencing and hreflang is absolute, reciprocal, with x-default to de-DE', async ({ request }) => {
+test('canonical is self-referencing and hreflang is absolute, reciprocal, with x-default to en-GB', async ({ request }) => {
   const problems: string[] = [];
   for (const r of INDEXABLE) {
     const doc = await get(request, r.path);
@@ -233,7 +233,7 @@ test('dates and numbers use the page locale', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
-test('the root address sends visitors to the German home page without guessing', async ({ request }) => {
+test('the root address sends visitors to the British English home page without guessing', async ({ request }) => {
   const res = await request.get(`${origin}${SITE_BASE}/`);
   expect(res.status()).toBe(200);
   const doc = await res.text();

@@ -122,8 +122,9 @@ test('the product status directory links to its product pages, and corecore to t
       await expect(page.locator(`main a[href="${SITE_BASE}/${portfolio}/${slug}"]`).first()).toHaveText(slug === 'corecore' ? 'corecore' : 'idpass');
     }
     await page.goto(({de:'de/produktstatus','en-gb':'en-gb/product-status',tr:'tr/urun-durumu'} as Record<string,string>)[lang]);
-    for (const slug of ['core-hr', 'crm', 'ecommerce', 'corecore']) {
-      expect(await page.locator(`main a[href="${SITE_BASE}/${portfolio}/${slug}"]`).count(), `${portfolio} to ${slug}`).toBeGreaterThan(0);
+    const products = { de: ['produkte/personalverwaltung', 'produkte/crm', 'produkte/e-commerce'], 'en-gb': ['products/core-hr', 'products/crm', 'products/ecommerce'], tr: ['urunler/insan-kaynaklari', 'urunler/crm', 'urunler/e-ticaret'] }[lang]!;
+    for (const path of [...products.map((p) => `${lang}/${p}`), `${portfolio}/corecore`]) {
+      expect(await page.locator(`main a[href="${SITE_BASE}/${path}"]`).count(), `${portfolio} to ${path}`).toBeGreaterThan(0);
     }
     await page.goto(`${portfolio}/corecore`);
     await expect(page.locator(`main a[href="https://corecore.app/${lang}"]`), portfolio).toHaveCount(1);

@@ -28,7 +28,7 @@ test('the settings are valid and follow the site config', () => {
 
 test('the build expects exactly the published, indexable routes of AtonotA\'s own collections', () => {
   assert.deepEqual([...findability.expectedPages()].sort(), [...INDEXABLE].sort());
-  assert.ok(INDEXABLE.some((p) => p.startsWith('/de/portfolio/')) && INDEXABLE.some((p) => p.startsWith('/en-gb/portfolio/')));
+  assert.ok(INDEXABLE.some((p) => p.startsWith('/de/produkte/')) && INDEXABLE.some((p) => p.startsWith('/en-gb/products/')));
   // Demo records never ship, so the sitemap never expects them (src/lib/demo.mjs).
   assert.ok(!INDEXABLE.some((p) => p.startsWith('/en-gb/investor-relations')));
 });

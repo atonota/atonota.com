@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { open } from './helpers';
 import groups from '../src/data/product-vision.json' with { type: 'json' };
 
-for (const [locale, home, path] of [['tr-TR','tr','urun-vizyonu'], ['en-GB','en-gb','product-vision'], ['de-DE','de','produktvision']] as const) {
+for (const [locale, home, path] of [['tr-TR','tr','urunler'], ['en-GB','en-gb','products'], ['de-DE','de','produkte']] as const) {
   test(`all 73 product areas are visible and deep links work in ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await open(page, home + '/' + path);

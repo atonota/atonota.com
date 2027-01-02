@@ -125,7 +125,7 @@ for (const locale of LOCALE_CODES) {
   });
 }
 
-for (const path of ['tr/portfoy/crm','tr/portfoy/accounts-payable','en-gb/portfolio/construction','de/portfolio/erp']) {
+for (const path of ['tr/urunler/crm','tr/urunler/borc-hesaplari','en-gb/products/construction-management','de/produkte/erp']) {
   test('interactive product example '+path, async ({page})=>{
     await open(page,path);
     const lab = page.locator('[data-product-lab]');

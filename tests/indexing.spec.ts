@@ -25,10 +25,10 @@ test('production addresses: the custom domain at its root', () => {
   for (const loc of locs) expect(loc).toMatch(/^https:\/\/atonota\.com\/(de|en-gb|en-us|tr)(\/|$)/);
   const home = readFileSync(join(DIST, 'de.html'), 'utf8');
   expect(home).toContain('<link rel="canonical" href="https://atonota.com/de">');
-  expect(home).toContain('hreflang="x-default" href="https://atonota.com/de"');
+  expect(home).toContain('hreflang="x-default" href="https://atonota.com/en-gb"');
   // No address of a sister site's build leaks in as this site's own address.
   expect(home).not.toMatch(/<link rel="canonical" href="https:\/\/(corecore|idpass)/);
-  expect(readFileSync(join(DIST, 'index.html'), 'utf8')).toContain('<meta http-equiv="refresh" content="0; url=/de">');
+  expect(readFileSync(join(DIST, 'index.html'), 'utf8')).toContain('<meta http-equiv="refresh" content="0; url=/en-gb">');
 });
 
 test('every built page carries the robots and googlebot tags the indexing switch asks for', () => {
@@ -49,15 +49,15 @@ test('every built page carries the robots and googlebot tags the indexing switch
 });
 
 // Google treats an instant meta refresh as a permanent redirect. A "noindex" next to it, or next to a canonical
-// link to another page, contradicts that: it blocks the page instead of passing it on to the German home page.
-test('the root address hands over to the German home page without a contradicting noindex', () => {
+// link to another page, contradicts that: it blocks the page instead of passing it on to the British English home page.
+test('the root address hands over to the British English home page without a contradicting noindex', () => {
   test.skip(!SEARCH_INDEXING, 'indexing is switched off');
   const root = readFileSync(join(DIST, 'index.html'), 'utf8');
   const home = readFileSync(join(DIST, 'de.html'), 'utf8');
   const title = (html: string) => html.match(/<title>([^<]+)<\/title>/)![1];
   const description = (html: string) => html.match(/<meta name="description" content="([^"]+)">/)![1];
   expect(root).not.toMatch(/<meta name="(robots|googlebot)" content="[^"]*(noindex|none)/);
-  expect(root).toContain('<meta http-equiv="refresh" content="0; url=/de">');
+  expect(root).toContain('<meta http-equiv="refresh" content="0; url=/en-gb">');
   expect(root.match(/<link rel="canonical"[^>]*>/g)).toEqual(['<link rel="canonical" href="https://atonota.com/de">']);
   // A search result or a shared link for the bare domain names the company, not the redirect.
   expect(title(root)).toBe(title(home));

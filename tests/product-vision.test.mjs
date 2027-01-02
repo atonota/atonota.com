@@ -13,7 +13,7 @@ test('Product plans are grouped with technology, separate from the investment po
   }
 });
 
-for (const [locale, path] of Object.entries({ 'de-DE': '/produktvision', 'tr-TR': '/urun-vizyonu', 'en-GB': '/product-vision' })) {
+for (const [locale, path] of Object.entries({ 'de-DE': '/produkte', 'tr-TR': '/urunler', 'en-GB': '/products' })) {
   test('Eight product areas and 73 titles in ' + locale, () => {
     assert.equal(registryPath('product_vision', locale), path);
     const page = parse(read('content/pages/product_vision.yaml')).translations[locale];

@@ -7,22 +7,30 @@ import { makeContext } from '../lib/context.mjs';
 import { alternatesOf } from '../lib/site-data.mjs';
 import { DETAIL_TEMPLATES, OLD_PAGE_PATHS, PAGE_PARENT, absolute, detailPath, localPath, registryLabel } from '../lib/registry.mjs';
 import { SITE_BASE, company } from '../site.config.mjs';
+import { groups } from '../lib/products.mjs';
+import oldPaths from '../data/old-paths.json';
 
 export async function getStaticPaths() {
   const { routes } = await loadSite();
   const pages = routes.map((route) => ({ params: { path: route.path.slice(SITE_BASE.length + 1) }, props: { route, legacy: null } }));
-  // A renamed detail record (old_slugs on the record) and a moved page (OLD_PAGE_PATHS) keep their old
-  // address as a small redirect page.
+  // A renamed detail record (old_slugs on the record) and a moved page (OLD_PAGE_PATHS, old-paths.json) keep
+  // every old address as a small redirect page that leads straight to the current one.
   const taken = new Set(routes.map((r) => r.path));
   const legacy = [];
   for (const route of routes) {
     const moved = route.kind === 'page' ? OLD_PAGE_PATHS[route.id as keyof typeof OLD_PAGE_PATHS] : undefined;
-    const old = route.kind === 'detail' ? route.record.old_slugs?.[route.locale] : moved?.[route.locale as keyof typeof moved];
-    if (!old) continue;
-    const path = localPath(route.locale, moved ? old : detailPath(route.collection, old, route.locale));
-    if (taken.has(path)) continue;
-    taken.add(path);
-    legacy.push({ params: { path: path.slice(SITE_BASE.length + 1) }, props: { route, legacy: { target: route.path, also: moved?.also } } });
+    const renamed = route.kind === 'detail' ? route.record.old_slugs?.[route.locale] : undefined;
+    const old = [
+      moved?.[route.locale as keyof typeof moved],
+      renamed && detailPath(route.collection, renamed, route.locale),
+      ...((oldPaths as Record<string, Record<string, string[]>>)[`${route.collection}/${route.id}`]?.[route.locale] ?? []),
+    ].filter(Boolean);
+    for (const inside of old) {
+      const path = localPath(route.locale, inside);
+      if (taken.has(path)) continue;
+      taken.add(path);
+      legacy.push({ params: { path: path.slice(SITE_BASE.length + 1) }, props: { route, legacy: { target: route.path, also: moved?.also } } });
+    }
   }
   return [...pages, ...legacy];
 }
@@ -63,7 +71,7 @@ const trail =
 ) : (
 <Base
   ctx={ctx}
-  title={route.id.startsWith('industry_') ? ctx.tr(ctx.records.pages.find((page: any) => page.id === 'sectors')).title + ': ' + tr.title : tr.title}
+  title={route.collection === 'products' && tr.title.length < 5 ? `${tr.title}: ${groups.find((group: any) => group.id === route.record.topic.group).title[route.locale]}` : route.id.startsWith('industry_') ? ctx.tr(ctx.records.pages.find((page: any) => page.id === 'sectors')).title + ': ' + tr.title : tr.title}
   description={route.id === 'impressum' ? `${tr.title}: ${company.legal_company_name}, ${company.postal_address.postal_code} ${company.postal_address.locality}, ${company.postal_address.region}, Türkiye` : tr.summary}
   alternates={alternates}
   versions={versions}

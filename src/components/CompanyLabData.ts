@@ -152,13 +152,13 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
         }
       ]
     };
-    case 'yonetim-ve-sorumluluk': return {style:'register',title:t('Sorumluluk alanları ve başvuru yolları','Responsibilities and contact points','Zuständigkeiten und Kontaktwege'),choices:[
+    case 'yonetim': return {style:'register',title:t('Sorumluluk alanları ve başvuru yolları','Responsibilities and contact points','Zuständigkeiten und Kontaktwege'),choices:[
       {label:t('Yetki','Authority','Zuständigkeit'),body:t('Sermaye tahsisi AtonotA’nın, işletmenin günlük yönetimi kurucuların sorumluluğundadır.','AtonotA allocates capital. Founders run their businesses.','AtonotA entscheidet über den Kapitaleinsatz. Die Gründerteams leiten das Tagesgeschäft.'),links:pages('group')},
       {label:t('Kamuyu bilgilendirme','Public disclosure','Veröffentlichung'),body:t('Bir şirketin adını veya anlaşma koşullarını duyurmak için tarafların yayın iznini gözetiriz.','We check publication permissions before disclosing a company name or the terms of a transaction.','Vor der Veröffentlichung von Firmennamen oder Vertragsbedingungen prüfen wir die Freigaben der Beteiligten.'),links:pages('portfolio','media')},
       {label:t('Düzeltme','Corrections','Berichtigung'),body:t('Hatalı ifadeyi, sayfa adresini ve doğrulamaya imkân veren açık kaynağı paylaşın.','Send the incorrect statement, its URL and a public source for verification.','Bitte nennen Sie die fehlerhafte Aussage, die Seitenadresse und eine öffentliche Quelle zur Prüfung.'),links:[contact]},
       {label:security,body:t('Teknik ayrıntıları özel bildirim kanalından iletin.','Use the private channel for technical details.','Übermitteln Sie technische Einzelheiten über den vertraulichen Meldeweg.'),links:pages('trust')}
     ]};
-    case 'ekip-ve-kariyer': return {style:'journal',title:t('Çalışma örneği seçimi','Choosing a work sample','Auswahl einer Arbeitsprobe'),choices:[
+    case 'ekip-kariyer': return {style:'journal',title:t('Çalışma örneği seçimi','Choosing a work sample','Auswahl einer Arbeitsprobe'),choices:[
       {label:t('İnceleme','Analysis','Analyse'),body:t('Bir alandaki görüşünüzü değiştiren bulguyu ve kaynağını anlatın.','Describe a finding that changed your view of a field and cite its source.','Nennen Sie einen Befund, der Ihre Einschätzung eines Bereichs verändert hat, und seine Quelle.'),links:pages('investment_focus')},
       {label:t('Karar notu','Decision memo','Entscheidungsvorlage'),body:t('İki seçeneği hangi ölçütle karşılaştırdınız ve hangi riski kabul ettiniz?','How did you compare two options and which risk did you accept?','Wie haben Sie zwei Optionen verglichen und welches Risiko nahmen Sie in Kauf?'),links:pages('approach')},
       {label:t('Kişisel katkı','Your contribution','Eigener Beitrag'),body:t('Ekibin sonucunu ve kendi sorumluluğunuzu ayrı ayrı belirtin. Gizli belgeleri paylaşmayın.','Distinguish your role from the team’s result. Leave out confidential material.','Beschreiben Sie Ihren Beitrag und das Teamergebnis getrennt. Verzichten Sie auf vertrauliche Unterlagen.'),links:[mail(t('Kariyer','Careers','Karriere'))]}
@@ -186,7 +186,7 @@ export function makeLab(path:string, ctx:any, record:any, t:Translate):Lab|undef
     case 'iletisim': return {style:'register',title:t('E-posta konusunu seçin','Choose an email subject','E-Mail-Betreff wählen'),choices:[
       [t('Basın','Press','Presse'),'media'],[t('Yatırım','Investment','Investition'),'approach'],[t('Teknik soru','Technical question','Technische Frage'),'open_source'],[security,'trust']
     ].map(([label,id])=>({label,body:label+': '+site.productName,copy:company.contact_channels.email,links:[mail(label+': '+site.productName),page(id)]}))};
-    case 'urun-vizyonu': return {style:'map',title:t('Bağlantılı alanlar','Connected areas','Verbundene Bereiche'),choices:groups.map(group=>{
+    case 'urunler': return {style:'map',title:t('Bağlantılı alanlar','Connected areas','Verbundene Bereiche'),choices:groups.map(group=>{
       const locale = ctx.locale as keyof typeof group.title;
       const topic = ctx.records.products.find((r:any)=>r.id==='product-'+group.items[0].slug);
       const neighbours = new Set(ctx.records.products

@@ -24,7 +24,7 @@ export const JOURNAL = {
     ],
     "de-DE": [
       "Was Kapazität kostet",
-      "/analysen/kosten-der-kapazitaet"
+      "/analysen/kapazitaetskosten"
     ]
   },
   "essay_yield": {
@@ -34,11 +34,11 @@ export const JOURNAL = {
     ],
     "en-GB": [
       "The economics of a second shift",
-      "/perspectives/the-second-shift"
+      "/perspectives/second-shift"
     ],
     "de-DE": [
       "Die zweite Schicht",
-      "/analysen/die-zweite-schicht"
+      "/analysen/zweite-schicht"
     ]
   },
   "essay_trustchain": {

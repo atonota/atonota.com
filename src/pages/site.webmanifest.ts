@@ -3,7 +3,7 @@ import { site, SITE_BASE } from '../site.config.mjs';
 import { DEFAULT_LOCALE, localPath } from '../lib/registry.mjs';
 import messages from '../i18n/de-DE.json';
 
-// Web app manifest: name, colours and icons for "add to home screen" (German, the default locale).
+// Web app manifest: name, colours and icons for "add to home screen" (British English, the default locale).
 export const GET: APIRoute = () => {
   const manifest = {
     name: site.productName,

@@ -47,7 +47,7 @@ const labels = pick(copy, locale);
 const status = ctx.tr(ctx.records.pages.find((page: any) => page.id === 'product_status'));
 const { group, related } = record.topic;
 const area = groups.find(g => g.id === group)!;
-const written = flows[tr.slug as keyof typeof flows];
+const written = flows[tr.key as keyof typeof flows];
 const product = written && pick(written, locale);
 const others = related.map((id: string) => ctx.records.products.find((p: any) => p.id === id))
   .filter((p: any) => p?.translations[locale]?.status === 'published');
@@ -68,7 +68,7 @@ const corecore = ctx.record('portfolio', 'corecore');
           <h1 id="page-title">{tr.title}</h1>
           <p class="section-lead">{product ? product.what : tr.summary}</p>
           <p>{status.texts.content.access} <a href={ctx.page('product_status')}>{status.title}</a></p>
-          <EasySummary ctx={ctx} id={`products/${tr.slug}`} />
+          <EasySummary ctx={ctx} id={`products/${tr.key}`} />
         </div>
         <!-- Each ring represents a product area. Highlight the current concept on its ring. -->
         <ParticleField locale={ctx.locale} scene={`products/${record.id}`}>
@@ -80,7 +80,7 @@ const corecore = ctx.record('portfolio', 'corecore');
                 <circle r={radius} stroke="currentColor" stroke-width={g.id === group ? 2 : 1} />
                 {g.items.map((item, i) => {
                   const angle = 2 * Math.PI * i / g.items.length + index * .6 - Math.PI / 3;
-                  const active = tr.slug === item.slug;
+                  const active = tr.key === item.slug;
                   return (
                     <g transform={`translate(${Math.cos(angle) * radius} ${Math.sin(angle) * radius})`}>
                       {active && <circle r="16" stroke="currentColor" />}
@@ -114,8 +114,8 @@ const corecore = ctx.record('portfolio', 'corecore');
       </div>
     </div>
   </section>
-  {!otherWork.includes(tr.slug) && <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.slug} locale={locale} />}
-  <ProductInvestment ctx={ctx} focus={productFocus[tr.slug as keyof typeof productFocus]} />
+  {!otherWork.includes(tr.key) && <ProductLab lang={ctx.locale.slice(0, 2)} slug={tr.key} locale={locale} />}
+  <ProductInvestment ctx={ctx} focus={productFocus[tr.key as keyof typeof productFocus]} />
   {others.length > 0 && (
     <section class="section band" aria-labelledby="related-products">
       <div class="wrap">
@@ -128,7 +128,7 @@ const corecore = ctx.record('portfolio', 'corecore');
               <a class="link-row" href={ctx.record('products', other.id)}>
                 <span class="link-row-title"><span>{linked.title}</span><Icon name="arrow" /></span>
               </a>
-              <p>{lead(linked.slug, locale, { summary: linked.summary })}</p>
+              <p>{lead(linked.key, locale, { summary: linked.summary })}</p>
             </li>
             );
           })}
