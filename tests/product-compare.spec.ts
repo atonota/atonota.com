@@ -38,8 +38,7 @@ test('any two products fill every row that is shown', async ({ page }) => {
       click(id === 'crm' ? 'erp' : 'crm');
       const rows = [...document.querySelectorAll('[data-compare-table] tbody tr')];
       // A row stands while one product has a text; the sentence below the table names what both lack.
-      const missing = (document.querySelector('[data-missing]')!.textContent!.match(/“/g) ?? []).length;
-      if (rows.length + missing !== 10) out.push(`${id}: ${rows.length} rows, ${missing} named as missing`);
+      if (rows.length !== 10) out.push(`${id}: ${rows.length} rows`);
       for (const cell of document.querySelectorAll('[data-compare-table] [data-value]')) if (!cell.textContent!.trim()) out.push(`${id}: empty cell`);
     }
     return out;
@@ -166,14 +165,14 @@ test('the summary names what both products offer, in every language', async ({ p
   }
 });
 
-test('a text that is not written yet is not shown as a difference', async ({ page }) => {
-  await open(page, pair('idpass', 'corecore'));
-  await expect(page.locator('[data-sides]')).not.toContainText('henüz yazılmadı');
-  // The directory data grows product by product, so this takes any product that has no text yet.
-  const empty = await page.evaluate(() => Object.entries(JSON.parse(document.querySelector('[data-compare-data]')!.textContent!).products as Record<string, any>).find(([, p]) => !p.rows.who)?.[0]);
-  test.skip(!empty, 'every product has its full text');
-  await open(page, pair('idpass', empty!));
-  await expect(page.locator('[data-sides] > div').nth(1)).toContainText('henüz yazılmadı');
+test('every product has every fact in the page, in every language', async ({ page }) => {
+  for (const locale of ['tr-TR', 'en-GB', 'en-US', 'de-DE']) {
+    await open(page, status(locale));
+    const short = await page.locator('[data-facts]').evaluateAll((all) => all
+      .map((box) => [(box as HTMLElement).dataset.facts, [...box.querySelectorAll('[data-fact]')].filter((row) => row.querySelector('dd')?.textContent?.trim()).length] as const)
+      .filter(([, n]) => n !== 9));
+    expect(short, locale).toEqual([]);
+  }
 });
 
 for (const keyboard of [false, true]) {

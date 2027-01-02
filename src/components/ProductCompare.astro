@@ -45,8 +45,6 @@ const labels:Record<string,string>={
 const copy={
   labels,rows:ROWS,
   open:t('{a} sayfasını açın','Open the {a} page','Seite zu {a} öffnen'),
-  unwritten:t('Bu bilgi henüz yazılmadı.','This information has not been written yet.','Diese Angabe ist noch nicht geschrieben.'),
-  missing:t('Bu iki ürün için henüz yazılmayan bilgiler: {x}.','Not written yet for these two products: {x}.','Für diese beiden Produkte noch nicht geschrieben: {x}.'),
   one:t('{a} seçildi. Bir ürün daha seçin.','{a} is selected. Choose one more product.','{a} ist ausgewählt. Wählen Sie ein weiteres Produkt.'),
   two:t('{a} ve {b} seçildi. Karşılaştırma aşağıda.','{a} and {b} are selected. The comparison is below.','{a} und {b} sind ausgewählt. Der Vergleich steht unten.'),
   none:t('Ürün seçilmedi.','No product is selected.','Kein Produkt ist ausgewählt.'),
@@ -55,7 +53,6 @@ const copy={
   sameArea:t('İki ürün de aynı iş alanında: {x}.','Both products belong to the same business area: {x}.','Beide Produkte gehören zum selben Bereich: {x}.'),
   sameWho:t('İki ürün de şu kişilere yardım eder: {x}.','Both products help these people: {x}.','Beide Produkte helfen diesen Personen: {x}.'),
   sameFeatures:t('İki ürün de şu işleri yapacak: {x}.','Both products will offer: {x}.','Beide Produkte sollen Folgendes können: {x}.'),
-  gap:t('Kimin işine yaradığı ve neyi yapmadığı henüz yazılmadı.','Who it helps and what it does not do have not been written yet.','Wem es hilft und was es nicht macht, ist noch nicht geschrieben.'),
   quotes:t('“”','“”','„“'),
   sameStatus:t('İki ürünün durumu aynı: {x}','Both products have the same status: {x}','Beide Produkte haben denselben Stand: {x}'),
   area:t('İş alanı: {x}.','Business area: {x}.','Bereich: {x}.'),
@@ -92,7 +89,6 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
         <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{t('Konu','Topic','Thema')}</th><th role="columnheader" scope="col"></th><th role="columnheader" scope="col"></th></tr></thead>
         <tbody role="rowgroup"></tbody>
       </table>
-      <p class="missing" data-missing></p>
       <div class="summary" data-compare-summary>
         <h3>{t('Kısaca farkları','The differences in short','Die Unterschiede in Kürze')}</h3>
         <div class="sides" data-sides></div>
@@ -185,10 +181,10 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
       return tr;
     }
     function summary(pair:Product[]){
-      const names=(p:Product,key:string)=>(p.rows[key]??[]).map(([name])=>name).filter(Boolean);
+      const names=(p:Product,key:string)=>p.rows[key].map(([name])=>name).filter(Boolean);
       const people=pair.map(p=>names(p,'who'));
       const both=people[0].filter(name=>people[1].includes(name));
-      const offered=names(pair[0],'features').filter(name=>pair.every(p=>p.rows.who) && names(pair[1],'features').includes(name));
+      const offered=names(pair[0],'features').filter(name=>names(pair[1],'features').includes(name));
       const only=(key:string)=>pair[0].rows[key][0][1]!==pair[1].rows[key][0][1];
       find('[data-sides]').replaceChildren(...pair.map((p,i)=>{
         const side=el('div');
@@ -196,14 +192,10 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
         if(only('area')) points.push(fill(copy.area,{x:p.rows.area[0][1]}));
         const own=people[i].filter(name=>!both.includes(name));
         if(own.length) points.push(fill(copy.who,{x:list.format(own)}));
-        const offers=(p.rows.who?names(p,'features'):[]).filter(name=>!offered.includes(name));
+        const offers=names(p,'features').filter(name=>!offered.includes(name));
         if(offers.length) points.push(fill(copy.features,{x:list.format(offers)}));
-        // Without the full text the expected result is what tells two products apart.
-        if(!p.rows.who && p.rows.after) points.push(p.rows.after[0].filter(Boolean).join(': '));
         if(only('status')) points.push(p.rows.status[0][1]);
-        if(p.rows.limits) points.push(p.rows.limits[0][1]);
-        // A text that is not written yet is no difference, so the summary says so.
-        if(!p.rows.who && pair[1-i].rows.who) points.push(copy.gap);
+        points.push(p.rows.limits[0][1]);
         const ul=el('ul');
         ul.append(...points.map(text=>el('li',text)));
         side.append(el('h4',p.title),el('p',first(p.rows.what[0][1])),ul);
@@ -247,17 +239,13 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
       if(announce) find('[data-compare-status]').textContent=fill(hint,names);
       if(ready){
         heads.forEach((head,i)=>{head.textContent=pair[i].title;});
-        // A row stands as long as one product has something to say. The other cell then says that its text is missing.
         find('tbody').replaceChildren(
-          ...copy.rows.filter((key:string)=>pair.some(p=>p.rows[key]?.length)).map((key:string)=>row(key,pair,p=>value(p.rows[key]??[['',copy.unwritten]]))),
+          ...copy.rows.map((key:string)=>row(key,pair,p=>value(p.rows[key]))),
           row('page',pair,p=>{
             const box=el('div','',{'data-value':''});
             box.append(el('a',fill(copy.open,{a:p.title}),{href:p.href,class:'more'}));
             return box;
           }));
-        const gaps=copy.rows.filter((key:string)=>!pair.some(p=>p.rows[key]?.length)).map((key:string)=>copy.quotes[0]+copy.labels[key]+copy.quotes[1]);
-        find('[data-missing]').hidden=!gaps.length;
-        find('[data-missing]').textContent=gaps.length?fill(copy.missing,{x:list.format(gaps)}):'';
         summary(pair);
       }
     }
@@ -437,7 +425,6 @@ const empty=t('Seçilmedi','Not selected','Nicht ausgewählt');
   table :global(p) {margin:0;}
   table :global(.more) {align-items:start;}
 
-  .missing {margin-block-start:var(--sp-4);color:var(--c-ink-2);}
   .summary {margin-block-start:var(--sp-6);padding:var(--sp-5);border-radius:var(--r-lg);background:var(--c-surface-2);}
   .summary h3 {margin-block:0 var(--sp-4);}
   .summary h4 {margin-block-start:var(--sp-5);}
